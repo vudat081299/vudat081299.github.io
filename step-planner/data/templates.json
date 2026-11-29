@@ -1263,7 +1263,7 @@
             {
               "title": "Lệnh dựng một lần và thử khói (Bootstrap and Smoke Test)",
               "doneWhen": "make up tạo infra/.env nếu thiếu, chạy docker compose up -d --wait, in 5 dịch vụ (healthy) và URL (lần đầu 10–30 phút, sau đó khoảng một phút); make smoke (infra/smoke.py) in 16 dòng PASS, dòng cuối smoke: 16/16 PASS, khoảng 5 giây; chạy make up hai lần không lỗi.",
-              "notes": "docker compose up --wait chờ dịch vụ running hoặc healthy rồi mới trả về: https://docs.docker.com/reference/cli/docker/compose/up/\nĐầu ra mẫu của make smoke: PASS svc_bi denied READ on bronze -- GetTableInformation endpoint returned response code Forbidden_403 … Principal 'svc_bi' … (lớp catalog); PASS svc_transform denied WRITE on bronze -- HTTP PUT error uploading … (403) (lớp MinIO).\nLệnh, đầu ra, lỗi đã gặp: starter/infra/README.md; giải thích: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#kien-truc",
+              "notes": "docker compose up --wait chờ dịch vụ running hoặc healthy rồi mới trả về: https://docs.docker.com/reference/cli/docker/compose/up/\nĐầu ra mẫu của make smoke: PASS svc_bi denied READ on bronze -- GetTableInformation endpoint returned response code Forbidden_403 … Principal 'svc_bi' … (lớp catalog); PASS svc_transform denied WRITE on bronze -- HTTP Error: HTTP PUT error uploading to 's3://epl-warehouse/warehouse/bronze/…' (lớp MinIO; smoke.py cắt chi tiết ở 140 ký tự).\nLệnh, đầu ra, lỗi đã gặp: starter/infra/README.md; giải thích: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#kien-truc",
               "outs": [
                 {
                   "key": "bootstrap",
@@ -1511,14 +1511,14 @@
             },
             {
               "title": "Test chống rò rỉ thời gian (Point-in-time Tests)",
-              "doneWhen": "tests/analytics/test_point_in_time.py cho bảng dùng chung: đổi các trận sau mốc t thì thứ tự trận của đội (team_match_no) và mọi cột tính tới t không đổi. Test chống rò rỉ của từng BQ viết ở bước của BQ ấy theo cùng khuôn (mức nền CUSUM ở bước 13, p1 ở bước 14).",
-              "notes": "Test theo bảng Verification của architecture.md (Anti-Leakage), viết cho trận thay cho cầu thủ. Starter có hai test theo khuôn này: mức nền BQ-3 (μ0, σ0) không nhìn mùa đang giám sát, p1 của BQ-4 không nhìn các mùa đem kiểm: https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/starter",
+              "doneWhen": "make test xanh với các test chống rò rỉ có sẵn của starter: tests/transform/test_silver.py::test_fact_match_shape_and_leakage_columns_dropped (bảng dùng chung không còn cột số cuối mùa SeasonPos*); tests/analytics/test_cusum.py::test_cusum_up_to_t_ignores_matches_after_t (đổi các trận sau mốc t, C⁺, C⁻, báo động tới t không đổi) và test_baseline_does_not_peek_at_the_monitored_season; tests/analytics/test_sprt.py::test_p1_does_not_peek_at_the_tested_seasons. BQ mới viết test của mình theo cùng khuôn ở bước của BQ ấy.",
+              "notes": "Khuôn chung: đổi dữ liệu sau mốc t (hay đổi mùa đang kiểm), rồi kiểm số tại t (hay mức nền, p1) không đổi. Test theo bảng Verification của architecture.md (Anti-Leakage), viết cho trận thay cho cầu thủ: https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/starter",
               "outs": [
                 {
                   "key": "pit-tests",
                   "name": "Test điểm thời gian",
-                  "ref": "tests/analytics/test_point_in_time.py",
-                  "note": "Đổi tương lai không đổi quá khứ trên bảng dùng chung; khuôn cho test của từng BQ"
+                  "ref": "tests/analytics/test_cusum.py",
+                  "note": "Test chống rò rỉ: bảng dùng chung (test_silver.py), CUSUM (test_cusum.py), SPRT (test_sprt.py); khuôn cho BQ mới"
                 }
               ],
               "ins": [
