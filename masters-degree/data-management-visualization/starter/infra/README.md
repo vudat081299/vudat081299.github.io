@@ -35,7 +35,7 @@ và khoảng 8 GB đĩa. Không cần cài Python, dbt hay Dagster trên máy: t
       dq_gate                1.1 s   47        gold_bq1 7.5 s · gold_bq2 1.7 s · gold_bq3 7.3 s · gold_bq4 10.3 s
       gold_audit             1.5 s             promote_gold     4.0 s  (gold.* = 21 bảng)
 
-- Số trong gold khớp `python -m pipelines.run_local` trên cùng dữ liệu: 16/16 bảng bằng nhau (DQ-301 cách ly
+- Số trong gold khớp `python -m pipelines.run_local` trên cùng dữ liệu: các bảng có ở cả hai đường bằng nhau từng dòng (DQ-301 cách ly
   xG cả 7 mùa 2019-20..2025-26, BQ-1 biến thể B rỗng, BQ-3 chỉ còn tín hiệu gd).
 
 ## Đường tối thiểu để nộp

@@ -965,7 +965,7 @@
             "pick": [
               "dbt-tests"
             ],
-            "note": "dbt test là cổng WAP: gold_staging → test → gold; severity error chặn publish, warn lên Data Health (bước 7)."
+            "note": "dbt test mức error dừng silver_matches, luật chặn dừng dq_gate, warn lên Data Health (bước 6); cổng WAP: gold_staging → gold_audit → promote_gold → gold (bước 7)."
           },
           "store": {
             "pick": [
@@ -995,7 +995,7 @@
             "pick": [
               "superset"
             ],
-            "note": "Dashboard sản phẩm bốn panel và dashboard Data Health; lùi về biểu đồ Python tĩnh nếu Superset không vẽ được bậc thang (bước 13)."
+            "note": "Dashboard sản phẩm bảy panel, mỗi BQ một hàng, và dashboard Data Health; lùi về biểu đồ Python tĩnh nếu Superset không vẽ được bậc thang (bước 13)."
           },
           "package": {
             "pick": [

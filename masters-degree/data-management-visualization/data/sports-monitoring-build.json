@@ -120,7 +120,7 @@
         "Với mỗi BQ, ghi: phương pháp, grain (một dòng là gì), cột thật dùng, ai dùng kết quả để quyết định gì.",
         "Ghi phạm vi: 26 mùa, chỉ số liệu mức trận; không dữ liệu cầu thủ, không dự đoán.",
         "Hỏi giảng viên điều chỉ giảng viên trả lời (hạn nộp, thời lượng, sản phẩm nộp); ghi câu trả lời kèm ngày.",
-        "Hỏi nhóm về phần cầu thủ FPL và báo nhóm chuyện xG (khối “Hỏi nhóm” dưới đây)."
+        "Hỏi nhóm về phần cầu thủ FPL và báo nhóm chuyện xG (khối “Hỏi nhóm” ở trên)."
       ],
       "done_html": "<code>docs/questions.md</code> có câu hỏi tổng và bốn BQ nguyên văn, mỗi BQ một phương pháp, grain, cột; <code>docs/scope.md</code> ghi mùa, sản phẩm nộp, việc không làm.",
       "traps": [
@@ -558,7 +558,7 @@
       "decisions": [
         {
           "topic": "Trận không khán giả",
-          "pick_html": "Xác định theo ngày (lịch ở trên); cửa sổ có giới hạn tách riêng.",
+          "pick_html": "Xác định theo ngày (lịch khán giả ở thẻ “Kiểu, ngày, thời kỳ” của mục Làm sạch); cửa sổ có giới hạn tách riêng.",
           "alts": [
             {
               "name_html": "<code>Attendance = 0</code>",
@@ -624,7 +624,7 @@
           "title": "Grain và mô hình sao",
           "core_html": "Grain là câu “một dòng là gì”. Bảng fact ghi sự kiện ở một grain (<code>fact_match</code>: một trận); bảng dimension mô tả thực thể (<code>dim_team</code>, <code>dim_referee</code>, <code>dim_season</code>; lần thay HLV ở <code>silver.manager_events</code>). Mô hình sao: fact ở giữa, dimension quanh nó, nối bằng khoá.",
           "more_label": "Grain của từng bảng Gold",
-          "more_html": "<ul><li><code>bq1_outliers_a</code>, <code>bq1_outliers_b</code>: một trận, mỗi bộ chiều một bảng; <code>bq1_summary</code>: một bộ chiều.</li><li><code>bq2_referee_anom</code>: trọng tài × thời kỳ × loại thẻ.</li><li><code>bq3_cusum_path</code>: đội × trận giám sát × tín hiệu; <code>bq3_alarms</code>: một báo động; <code>bq3_manager_vs_change</code>: một lần thay HLV.</li><li><code>bq4_sprt_runs</code>: một lượt chạy; <code>bq4_home_table</code>: một mùa; <code>bq4_oc_asn</code>: một giá trị p.</li></ul><p>Tên bảng theo starter. Lệch grain là lỗi hay gặp nhất: nối bảng trận với bảng đội × trận mà không lọc một phía thì mọi tổng nhân đôi.</p>"
+          "more_html": "<ul><li><code>bq1_outliers_a</code>, <code>bq1_outliers_b</code>: một trận, mỗi bộ chiều một bảng; <code>bq1_summary</code>: một bộ chiều.</li><li><code>bq2_referee_anom</code>: trọng tài × thời kỳ × loại thẻ; <code>bq2_summary</code>: thời kỳ × loại thẻ.</li><li><code>bq3_cusum_path</code>: đội × trận giám sát × tín hiệu; <code>bq3_alarms</code>: một báo động; <code>bq3_manager_vs_change</code>: một lần thay HLV; <code>bq3_summary</code>: một tín hiệu.</li><li><code>bq4_sprt_runs</code>: một lượt chạy; <code>bq4_home_table</code>: một mùa; <code>bq4_oc_asn</code>: một giá trị p; <code>bq4_summary</code>: một dòng (p1, ngưỡng, số mùa dừng ở H0).</li></ul><p>Tên bảng theo starter. Lệch grain là lỗi hay gặp nhất: nối bảng trận với bảng đội × trận mà không lọc một phía thì mọi tổng nhân đôi.</p>"
         },
         {
           "title": "WAP: ghi, kiểm, công bố",
@@ -778,7 +778,7 @@
         }
       ],
       "do_html": [
-        "Hình tỉ lệ chủ nhà thắng, hoà, khách thắng theo mùa (hình dưới): một phép đếm nhóm theo mùa trên <code>fact_match</code>, chưa phải phương pháp của BQ nào.",
+        "Hình tỉ lệ chủ nhà thắng, hoà, khách thắng theo mùa (hình đầu mục): một phép đếm nhóm theo mùa trên <code>fact_match</code>, chưa phải phương pháp của BQ nào.",
         "Số thẻ, lỗi, cú sút mỗi trận theo mùa và theo thời kỳ; xG có từ mùa nào, và có khớp trận không (tương quan với bàn thắng theo mùa).",
         "Tỉ số phương sai / trung bình cho từng số đếm.",
         "Ghi <code>docs/eda-findings.md</code>. Không chạy bốn phương pháp trên dữ liệu thật ở bước này."
@@ -842,12 +842,12 @@
         }
       ],
       "do_html": [
-        "Viết <code>docs/analysis-plan.md</code> theo bảng tham số dưới (giống README của starter, mục “Locked analysis plan”).",
+        "Viết <code>docs/analysis-plan.md</code> theo bảng Tham số đã khoá ở trên (giống README của starter, mục “Locked analysis plan”).",
         "Ghi ngày đóng băng, SHA, revision Wikipedia, snapshot Bronze vào <code>docs/data-freeze.md</code>.",
         "Commit, gắn tag <code>plan-locked</code>.",
         "Mở mục “Sai lệch so với kế hoạch”: mỗi thay đổi sau tag một dòng, kèm lý do và ngày."
       ],
-      "done_html": "<code>docs/analysis-plan.md</code> có mọi tham số ở bảng dưới và tag <code>plan-locked</code>; <code>docs/data-freeze.md</code> có ngày, SHA, revision, snapshot Bronze; mỗi thay đổi sau tag có một dòng lý do.",
+      "done_html": "<code>docs/analysis-plan.md</code> có mọi tham số ở bảng Tham số đã khoá và tag <code>plan-locked</code>; <code>docs/data-freeze.md</code> có ngày, SHA, revision, snapshot Bronze; mỗi thay đổi sau tag có một dòng lý do.",
       "traps": [
         {
           "trap_html": "Chỉnh ngưỡng CUSUM hay q của BH sau khi thấy quá ít báo động.",
@@ -862,7 +862,13 @@
           "fix_html": "Báo cáo ghi rõ: tham số lấy từ starter, chọn trước khi bạn chạy, không chỉnh theo kết quả của bạn."
         }
       ],
-      "decisions": [{"topic": "Tham số", "pick_html": "Như bảng dưới, giống README của starter.", "alts": []}],
+      "decisions": [
+        {
+          "topic": "Tham số",
+          "pick_html": "Như bảng Tham số đã khoá của mục Kế hoạch phân tích, giống README của starter.",
+          "alts": []
+        }
+      ],
       "codes": [
         {
           "file": "pipelines/analytics/outliers.py",
@@ -1179,7 +1185,7 @@
         }
       ],
       "do_html": [
-        "Viết <code>report/</code> theo dàn ý dưới.",
+        "Viết <code>report/</code> theo dàn ý ở trên.",
         "Slide theo bốn hồi: mỗi BQ một câu hỏi, một hình, một kết luận; một slide kiến trúc, một slide quản trị dữ liệu; giới hạn ở cuối.",
         "Tập dượt bấm giờ."
       ],
@@ -1218,7 +1224,7 @@
         },
         {
           "title": "Cùng số trên Iceberg và trên Parquet",
-          "core_html": "Số trong <code>gold.*</code> của stack khớp <code>python -m pipelines.run_local</code> trên cùng dữ liệu: 16/16 bảng bằng nhau. Hai thứ giữ điều đó. <code>conform</code> ép kiểu bảng đọc từ Iceberg về đúng kiểu pandas mà <code>run_local</code> thấy. Cột <code>_row_order</code> giữ thứ tự dòng, vì bảng Iceberg không có thứ tự.",
+          "core_html": "Số trong <code>gold.*</code> của stack khớp <code>python -m pipelines.run_local</code> trên cùng dữ liệu: các bảng có ở cả hai đường bằng nhau từng dòng. Hai thứ giữ điều đó. <code>conform</code> ép kiểu bảng đọc từ Iceberg về đúng kiểu pandas mà <code>run_local</code> thấy. Cột <code>_row_order</code> giữ thứ tự dòng, vì bảng Iceberg không có thứ tự.",
           "more_label": "Vì sao thứ tự dòng làm đổi số?",
           "more_html": "<p>Đọc lại sau <code>DELETE</code> + <code>INSERT</code>, hay khi Bronze có nhiều lần nạp, Iceberg trả dòng theo thứ tự file. BQ-3 (hoán vị có seed) và BQ-1 (MCD) cho số khác khi thứ tự đầu vào đổi: chưa có cột này, BQ-3 trên Iceberg ra <code>mgr_null_mean_share</code> 0,05039 thay vì 0,05097. Nên <code>LakeStore.write</code> thêm <code>_row_order</code> (0, 1, 2…) và <code>LakeStore.read</code> sắp theo nó rồi bỏ cột.</p>"
         },
@@ -1226,7 +1232,7 @@
           "title": "Một lệnh",
           "core_html": "Stack đầy đủ: <code>make up</code> rồi <code>make run</code>, một lượt <code>epl_batch</code> khoảng 75 giây. Đường lùi: <code>make up-lite</code> rồi <code>make run-lite</code>. Không Docker: <code>python -m pipelines.run_local</code>, 35,35 giây khi không tải. Luật chặn sai thì cả ba dừng trước Gold.",
           "more_label": "Bước nào tốn thời gian?",
-          "more_html": "<p>Ba bước mô phỏng nặng nhất: BQ-4 (OC, ASN bằng 20.000 lần mô phỏng mỗi p), BQ-3 (chọn h, hoán vị), BQ-1 (200 điểm xuất phát MCD). Đọc Wikipedia từ cache mất khoảng 6 giây. Hình dưới.</p>"
+          "more_html": "<p>Ba bước mô phỏng nặng nhất: BQ-4 (OC, ASN bằng 20.000 lần mô phỏng mỗi p), BQ-3 (chọn h, hoán vị), BQ-1 (200 điểm xuất phát MCD). Đọc Wikipedia từ cache mất khoảng 6 giây. Hình đầu mục.</p>"
         }
       ],
       "do_html": [
@@ -1368,7 +1374,7 @@
       "q": "Tỷ lệ rút thẻ vàng/đỏ của từng trọng tài có khác biệt đáng kể so với mức trung bình của cả giải đấu không?",
       "q_detail": "Lấy mức rút thẻ trung bình của toàn bộ trọng tài làm chuẩn, vẽ ra một \"vùng an toàn\" (Decision Intervals). Ông trọng tài nào nằm vọt lên trên vùng này là quá nghiêm khắc, nằm tụt xuống dưới là quá hiền/dễ dãi.",
       "sources": "DS-01: Referee, thẻ vàng, thẻ đỏ hai đội",
-      "gold": "gold.bq2_referee_anom",
+      "gold": "gold.bq2_referee_anom, gold.bq2_summary",
       "chart": "Phễu ANOM O/E theo trọng tài, mỗi thời kỳ",
       "status": "Có đáp án tham chiếu (starter)",
       "learn": [
@@ -1388,7 +1394,7 @@
           "title": "Quá phân tán trong ANOM",
           "core_html": "Giới hạn Poisson giả định phương sai bằng trung bình. Khi φ &gt; 1, vùng quyết định phải nở ra √φ lần; giữ vùng Poisson thì báo “nghiêm”, “dễ dãi” nhiều hơn α.",
           "more_label": "Starter ước lượng φ thế nào?",
-          "more_html": "<p>Thống kê Pearson χ² chia bậc tự do của mô hình “mức mùa × hệ số trọng tài” trên mọi trận của thời kỳ; h chỉnh tìm bằng mô phỏng nhị thức âm cùng phương sai. Ở cả bốn biểu đồ, giới hạn Poisson và giới hạn chỉnh cho cùng kết luận.</p>"
+          "more_html": "<p>Thống kê Pearson χ² chia bậc tự do của mô hình “mức mùa × hệ số trọng tài” trên mọi trận của thời kỳ; c chỉnh tìm bằng mô phỏng nhị thức âm cùng phương sai. Ở cả bốn biểu đồ, giới hạn Poisson và giới hạn chỉnh cho cùng kết luận.</p>"
         }
       ],
       "team_html": "Tài liệu nhóm: so tỉ lệ thẻ mỗi trận của từng trọng tài với trung bình nhóm, một “vùng an toàn” (decision intervals); cột <code>Referee</code>, <code>HY/AY</code>, <code>HR/AR</code>, <code>HF/AF</code>.",
@@ -1457,7 +1463,7 @@
       "q": "Tại thời điểm chính xác nào trong mùa giải, phong độ của một đội bóng thay đổi mang tính cấu trúc và sự thay đổi đó có trùng với lúc thay HLV không?",
       "q_detail": "Nhiều đội bóng sa sút từ từ (thua sát nút, sút kém hiệu quả dần) mà nhìn từng trận không thấy rõ. CUSUM cộng dồn các sai lệch nhỏ này lại để chỉ ra đúng vòng đấu (change-point) mà đội bóng bắt đầu \"rơi tự do\" hoặc \"hồi sinh\". Sau đó đối chiếu mốc thời gian đó với ngày bổ nhiệm HLV mới để xem \"thay tướng có đổi vận\" thật không.",
       "sources": "DS-01: hiệu số bàn (hiệu số xG bỏ: DQ-301); DS-02 (Wikipedia): ngày thay HLV",
-      "gold": "gold.bq3_cusum_path, gold.bq3_alarms, gold.bq3_manager_vs_change",
+      "gold": "gold.bq3_cusum_path, gold.bq3_alarms, gold.bq3_manager_vs_change, gold.bq3_summary",
       "chart": "Tỉ lệ trùng thay HLV so với nền hoán vị",
       "status": "Có đáp án tham chiếu (starter)",
       "learn": [
@@ -1554,7 +1560,7 @@
       "q": "Lợi thế sân nhà có thực sự tồn tại về mặt thống kê không và nó có sụp đổ về mức may rủi (50-50) trong mùa giải COVID 2020/21 không có khán giả hay không?",
       "q_detail": "Thay vì đợi hết cả mùa giải 380 trận mới tổng kết, SPRT kiểm định tuần tự qua từng trận đấu: cộng dồn bằng chứng sau mỗi trận cho đến khi chạm ngưỡng kết luận (chấp nhận hay bác bỏ giả thuyết). Ta chạy thử nghiệm này tách biệt cho mùa COVID (Attendance = 0) và các mùa bình thường để xem mất khán giả thì đội chủ nhà mất lợi thế nhanh đến mức nào.",
       "sources": "DS-01: Result (H/D/A), ngày giờ bóng lăn; lịch khán giả theo ngày",
-      "gold": "gold.bq4_sprt_runs, gold.bq4_home_table, gold.bq4_oc_asn",
+      "gold": "gold.bq4_sprt_runs, gold.bq4_home_table, gold.bq4_oc_asn, gold.bq4_summary",
       "chart": "Trận tới quyết định theo mùa; đường OC",
       "status": "Có đáp án tham chiếu (starter)",
       "learn": [
@@ -1827,7 +1833,7 @@
     [
       "BQ-3",
       "CUSUM",
-      "k: lệch nhỏ nhất đáng bắt; h: ngưỡng báo, cứ 200 trận một báo giả",
+      "k: nửa mức lệch cần bắt (k = 0,5 nhắm lệch 1σ); h: ngưỡng báo, trung bình 200 trận một báo giả",
       "k = 0,5; h chọn cho ARL0 = 200 (10.000 chuỗi mỗi lần thử); về 0 sau báo động"
     ],
     [
@@ -2950,11 +2956,7 @@
     },
     {"id": "run-id", "term": "run_id", "def": "Mã của một lượt chạy, gắn vào mọi dòng và log của lượt ấy."},
     {"id": "wap", "term": "WAP", "def": "Ghi bản chờ, kiểm, đạt mới công bố.", "full": "Write–Audit–Publish"},
-    {
-      "id": "promote",
-      "term": "promote",
-      "def": "Bước chép bảng từ gold_staging sang gold sau khi mọi test mức error đạt."
-    },
+    {"id": "promote", "term": "promote", "def": "Bước chép bảng từ gold_staging sang gold khi gold_audit đạt."},
     {
       "id": "dq",
       "term": "DQ",
