@@ -12,6 +12,8 @@
      cũng chặn bên nhận cùng ô với bên giao (treo); test-core kiểm lại trên dự án mở từ mẫu. `ref`: đường dẫn hay link https, một dòng.
      Link tới trang của repo (https://vudat081299.github.io/…): file có trong repo, neo `#id` có trên trang.
      Mẫu có đáp án tham chiếu (STARTER_OF): đường dẫn code trong chữ của mẫu có trong thư mục đáp án (check_starter_paths).
+     Mẫu mỏng (THIN, PLAN-047): checklist, giải thích ở trang học — tên thẻ ≤ 8 chữ, Done when ≤ 20 chữ, ghi chú bước và thẻ
+     một dòng, không outs / ins, cả các bước ≤ 1.800 chữ (check_thin).
      `design` (tuỳ chọn, PLAN-033): {profile, path?, arch?} đặt sẵn cho System design khi tạo dự án; câu và câu trả lời có trong
      hồ sơ của system-design.json, `path` là lối có thật, hồ sơ không rỗng. `arch` (PLAN-042): nhóm kiến trúc → kiến trúc
      chọn sẵn, đều có thật; kiến trúc mang lối (nhóm app) không ở đây, ghi `path`. `archWhy`: nhóm → lý do một dòng (≤ 120),
@@ -209,6 +211,31 @@ def check_starter_paths(where, tid, steps):
                 err(f'{where} steps[{j}]: nhắc {p} nhưng {root}/ không có')
 
 
+# Mẫu mỏng (PLAN-047): mẫu chỉ là checklist và chỗ người làm ghi; giải thích, lệnh, số đích nằm ở trang học. Chữ đếm theo khoảng trắng.
+THIN = {'epl-performance-monitoring': {'title': 8, 'done': 20, 'total': 1800}}
+
+
+def check_thin(where, tid, steps):
+    lim = THIN.get(tid)
+    if not lim:
+        return
+    words = lambda v: len(str(v).split())
+    total = sum(words(x) for x in _strings(steps))
+    if total > lim['total']:
+        err(f'{where}: mẫu mỏng tối đa {lim["total"]} chữ, đang có {total}')
+    for j, step in enumerate(steps):
+        items = [(f'steps[{j}]', step, False)] + [(f'steps[{j}].subs[{k}]', x, True) for k, x in enumerate(step.get('subs') or [])]
+        for w, it, card in items:
+            if card and words(it.get('title', '')) > lim['title']:
+                err(f'{where} {w}: tên thẻ tối đa {lim["title"]} chữ')
+            if words(it.get('doneWhen', '')) > lim['done']:
+                err(f'{where} {w}: Done when tối đa {lim["done"]} chữ, một điều kiện')
+            if '\n' in str(it.get('notes', '')):
+                err(f'{where} {w}: ghi chú một dòng (link tới trang học, hay "Ghi: …")')
+            if it.get('outs') or it.get('ins'):
+                err(f'{where} {w}: mẫu mỏng không có outs / ins')
+
+
 def check_templates(data):
     if set(data) != {'note', 'templates'}:
         err(f'templates.json: khoá gốc phải là note, templates (đang có {sorted(data)})')
@@ -267,6 +294,7 @@ def check_templates(data):
         check_flow(f'{w} ({tid})', steps)
         check_site_links(f'{w} ({tid})', json.dumps(t, ensure_ascii=False))
         check_starter_paths(f'{w} ({tid})', tid, steps)
+        check_thin(f'{w} ({tid})', tid, steps)
     if blanks != 1:
         err(f'templates.json: cần đúng một mẫu trống (steps rỗng), đang có {blanks}')
 
@@ -1068,7 +1096,12 @@ def self_test():
         ('mẫu: design — khoá lạ', preset('lakehouse-oss', lambda t: t['design'].update(edges={})), 'phải là {profile, path?, arch?, archWhy?, stages?}'),
         ('mẫu: design — hồ sơ rỗng', preset('lakehouse-oss', lambda t: t['design'].update(profile={})), 'phải là {profile, path?, arch?, archWhy?, stages?}'),
         ('mẫu: design — stages rỗng', preset('lakehouse-oss', lambda t: t['design'].update(stages={})), '`stages` là object'),
-        ('mẫu: đường dẫn starter không có', preset('epl-performance-monitoring', lambda t: t['steps'][4]['subs'][0]['outs'][0].update(ref='dbt/models/silver/nope.sql')), 'nhắc dbt/models/silver/nope.sql'),
+        ('mẫu mỏng: tên thẻ dài', preset('epl-performance-monitoring', lambda t: t['steps'][1]['subs'][0].update(title='Một hai ba bốn năm sáu bảy tám chín')), 'tên thẻ tối đa'),
+        ('mẫu mỏng: Done when dài', preset('epl-performance-monitoring', lambda t: t['steps'][2].update(doneWhen='chữ ' * 21)), 'Done when tối đa'),
+        ('mẫu mỏng: ghi chú thẻ nhiều dòng', preset('epl-performance-monitoring', lambda t: t['steps'][0]['subs'][0].update(notes='Ghi: số.\nThêm dòng.')), 'ghi chú một dòng'),
+        ('mẫu mỏng: có đầu ra', preset('epl-performance-monitoring', lambda t: t['steps'][0]['subs'][0].update(outs=[{'key': 'x', 'name': 'Bảng x', 'final': True}])), 'không có outs / ins'),
+        ('mẫu mỏng: quá số chữ', preset('epl-performance-monitoring', lambda t: t['steps'][3].update(goal='chữ ' * 1800)), 'mẫu mỏng tối đa'),
+        ('mẫu: đường dẫn starter không có', preset('epl-performance-monitoring', lambda t: t['steps'][4]['subs'][0].update(notes='dbt/models/silver/nope.sql')), 'nhắc dbt/models/silver/nope.sql'),
         ('mẫu: design — khâu không có', preset('epl-performance-monitoring', lambda t: t['design']['stages'].update(warehouse={'pick': ['minio']})), 'stages.warehouse: khâu không có'),
         ('mẫu: design — phương án không có', preset('epl-performance-monitoring', lambda t: t['design']['stages']['raw']['pick'].append('ceph')), 'phương án "ceph" không thuộc'),
         ('mẫu: design — phương án của khâu khác', preset('epl-performance-monitoring', lambda t: t['design']['stages']['ingest']['pick'].append('superset')), 'phương án "superset" không thuộc'),

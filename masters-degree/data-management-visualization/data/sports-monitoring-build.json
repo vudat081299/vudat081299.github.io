@@ -11,14 +11,14 @@
   "template": {
     "id": "epl-performance-monitoring",
     "name": "Giám sát Premier League 2000–2026 (EPL Performance Monitoring)",
-    "steps": 17
+    "steps": 15
   },
   "steps": [
     {
       "id": "khoi-dong",
       "title": "Khởi động",
       "layer": "khung",
-      "tpl": [],
+      "tpl": [1],
       "q": "Trang này, mẫu trong Step Planner và starter dùng thế nào khi làm một mình?",
       "in_html": "Tài liệu nhóm (bản chép <a href=\"https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/project/premier-league-tracker\"><code>project/premier-league-tracker/</code></a>), mẫu “Giám sát Premier League 2000–2026” (<code>epl-performance-monitoring</code>) của Step Planner, thư mục <a href=\"https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/starter\"><code>starter/</code></a>.",
       "out_html": "Máy có Docker, Python 3.13, git; starter chạy xong trên máy bạn và ra đúng các số ở bảng dưới; một dự án trong Step Planner tạo từ mẫu <code>epl-performance-monitoring</code>.",
@@ -85,15 +85,15 @@
       ],
       "codes": [],
       "lessons": [],
-      "tpl_en": [],
-      "tpl_titles": [],
+      "tpl_en": ["Setup"],
+      "tpl_titles": ["Khởi động (Setup)"],
       "effort_html": "Nửa ngày: cài Docker, chạy starter không cần Docker, tạo dự án trong Step Planner."
     },
     {
       "id": "bai-toan",
       "title": "Bài toán",
       "layer": "khung",
-      "tpl": [1],
+      "tpl": [2],
       "q": "Đồ án trả lời câu hỏi tổng nào, qua bốn câu hỏi nghiệp vụ nào, và không trả lời điều gì?",
       "in_html": "<code>EPL Part 1 Problem Statement.md</code> trong <a href=\"https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/project/premier-league-tracker\">bản chép tài liệu nhóm</a>.",
       "out_html": "<code>docs/questions.md</code> (câu hỏi tổng, bốn BQ nguyên văn), <code>docs/scope.md</code> (mùa, sản phẩm nộp, việc không làm).",
@@ -169,14 +169,14 @@
         {"href": "data-management-visualization.html#b12", "name": "Bài 12 · Kể chuyện với dữ liệu"}
       ],
       "tpl_en": ["Problem Framing"],
-      "tpl_titles": ["Bài toán, câu hỏi tổng và phạm vi (Problem Framing)"],
+      "tpl_titles": ["Bài toán (Problem Framing)"],
       "effort_html": "Nửa ngày: câu hỏi tổng, phạm vi, câu hỏi gửi nhóm."
     },
     {
       "id": "nguon-du-lieu",
       "title": "Nguồn dữ liệu",
       "layer": "nen",
-      "tpl": [2],
+      "tpl": [3],
       "q": "Lấy dữ liệu ở đâu, bản nào, được dùng tới đâu, và cột nào thật sự có?",
       "in_html": "Zenodo record 22055597 (DS-01); 26 bài mùa giải Premier League trên Wikipedia (DS-02).",
       "out_html": "<code>docs/sources.md</code> (DOI, phiên bản, URL, SHA-256, giấy phép), <code>docs/data-dictionary.md</code> (85 cột), <code>docs/licences.md</code>.",
@@ -272,12 +272,12 @@
         {
           "file": "pipelines/ingestion/zenodo_matches.py",
           "fn": "download",
-          "src": "def download(raw_dir: Path, run_id: str, force: bool = False, from_file: Path | None = None,\n             get: Callable[[str], bytes] | None = None, accept_new_version: bool = False,\n             pinned: str = PINNED_SHA256) -> dict:\n    \"\"\"Make sure raw_dir/FILE_NAME exists and is the pinned version; return the manifest row.\"\"\"\n    raw_dir.mkdir(parents=True, exist_ok=True)\n    dest = raw_dir / FILE_NAME\n    action = \"verified\"\n    if from_file is not None and (force or not dest.exists()):\n        tmp = dest.with_suffix(\".part\")\n        shutil.copyfile(from_file, tmp)\n        action = \"copied\"\n    elif force or not dest.exists():\n        if get is None:\n            s = PoliteSession()\n            get = lambda u: s.get(u).content            # noqa: E731\n        tmp = dest.with_suffix(\".part\")\n        tmp.write_bytes(get(URL))\n        action = \"downloaded\"\n    if action != \"verified\":\n        digest = sha256_file(tmp)\n        if digest != pinned and not accept_new_version:\n            tmp.unlink()\n            raise SystemExit(f\"SHA-256 {digest} != pinned {pinned}: new dataset version? Review it, then \"\n                             f\"rerun with --accept-new-version. Existing file left untouched.\")\n        tmp.replace(dest)\n    digest = sha256_file(dest)\n    row = {\"source_id\": SOURCE_ID, \"file\": dest.name, \"url\": URL, \"action\": action,\n           \"bytes\": dest.stat().st_size, \"sha256\": digest, \"pinned_match\": digest == pinned,\n           \"at_utc\": _now(), \"run_id\": run_id}\n    append_manifest(row, raw_dir.parent / \"manifest.csv\")\n    if digest != pinned and not accept_new_version:\n        raise SystemExit(f\"{dest} has SHA-256 {digest}, pinned {pinned}: file changed on disk.\")\n    return row"
+          "src": "def download(raw_dir: Path, run_id: str, force: bool = False, from_file: Path | None = None,\n             get: Callable[[str], bytes] | None = None, accept_new_version: bool = False,\n             pinned: str = PINNED_SHA256, offline: bool = False) -> dict:\n    \"\"\"Make sure raw_dir/FILE_NAME exists and is the pinned version; return the manifest row.\"\"\"\n    raw_dir.mkdir(parents=True, exist_ok=True)\n    dest = raw_dir / FILE_NAME\n    action = \"verified\"\n    if offline and from_file is None and (force or not dest.exists()):\n        raise SystemExit(f\"--offline: {dest} is missing and no download is allowed; pass --from-file <EPL.csv>.\")\n    if from_file is not None and (force or not dest.exists()):\n        tmp = dest.with_suffix(\".part\")\n        shutil.copyfile(from_file, tmp)\n        action = \"copied\"\n    elif force or not dest.exists():\n        if get is None:\n            s = PoliteSession()\n            get = lambda u: s.get(u).content            # noqa: E731\n        tmp = dest.with_suffix(\".part\")\n        tmp.write_bytes(get(URL))\n        action = \"downloaded\"\n    if action != \"verified\":\n        digest = sha256_file(tmp)\n        if digest != pinned and not accept_new_version:\n            tmp.unlink()\n            raise SystemExit(f\"SHA-256 {digest} != pinned {pinned}: new dataset version? Review it, then \"\n                             f\"rerun with --accept-new-version. Existing file left untouched.\")\n        tmp.replace(dest)\n    digest = sha256_file(dest)\n    row = {\"source_id\": SOURCE_ID, \"file\": dest.name, \"url\": URL, \"action\": action,\n           \"bytes\": dest.stat().st_size, \"sha256\": digest, \"pinned_match\": digest == pinned,\n           \"at_utc\": _now(), \"run_id\": run_id}\n    append_manifest(row, raw_dir.parent / \"manifest.csv\")\n    if digest != pinned and not accept_new_version:\n        raise SystemExit(f\"{dest} has SHA-256 {digest}, pinned {pinned}: file changed on disk.\")\n    return row"
         },
         {
           "file": "pipelines/ingestion/wiki_managers.py",
           "fn": "article_title,fetch_pages",
-          "src": "def article_title(start_year: int) -> str:\n    \"\"\"The league was branded 'FA Premier League' until 2006-07.\"\"\"\n    league = \"FA Premier League\" if start_year <= 2006 else \"Premier League\"\n    return f\"{start_year}–{(start_year + 1) % 100:02d} {league}\"\n\n\ndef fetch_pages(cache: Path, years: range, force: bool = False, session: PoliteSession | None = None) -> list[dict]:\n    cache.mkdir(parents=True, exist_ok=True)\n    rows, s = [], None\n    for y in years:\n        sid = f\"{y}-{(y + 1) % 100:02d}\"\n        dest = cache / f\"{sid}.html\"\n        action = \"cached\"\n        if force or not dest.exists():\n            s = s or session or PoliteSession(delay_s=2.0)\n            dest.write_bytes(s.get(article_url(y)).content)\n            action = \"fetched\"\n        html = dest.read_text(encoding=\"utf-8\")\n        rev = re.search(r'\"wgRevisionId\":(\\d+)', html)\n        rows.append({\"source_id\": SOURCE_ID, \"season_id\": sid, \"url\": article_url(y), \"action\": action,\n                     \"revision_id\": rev.group(1) if rev else \"\", \"bytes\": dest.stat().st_size,\n                     \"at_utc\": dt.datetime.now(dt.timezone.utc).isoformat(timespec=\"seconds\")})\n        if action == \"fetched\":\n            print(f\"{sid}: fetched {rows[-1]['bytes']} bytes rev {rows[-1]['revision_id']}\")\n    if s is not None and session is None:\n        s.close()\n    return rows"
+          "src": "def article_title(start_year: int) -> str:\n    \"\"\"The league was branded 'FA Premier League' until 2006-07.\"\"\"\n    league = \"FA Premier League\" if start_year <= 2006 else \"Premier League\"\n    return f\"{start_year}–{(start_year + 1) % 100:02d} {league}\"\n\n\ndef fetch_pages(cache: Path, years: range, force: bool = False, session: PoliteSession | None = None) -> list[dict]:\n    cache.mkdir(parents=True, exist_ok=True)\n    rows, s = [], None\n    for y in years:\n        sid = f\"{y}-{(y + 1) % 100:02d}\"\n        dest = cache / f\"{sid}.html\"\n        action = \"cached\"\n        if force or not dest.exists():\n            s = s or session or PoliteSession(delay_s=2.0)\n            dest.write_bytes(s.get(article_url(y)).content)\n            action = \"fetched\"\n        rows.append({\"source_id\": SOURCE_ID, \"season_id\": sid, \"url\": article_url(y), \"action\": action,\n                     \"revision_id\": revision_id(dest.read_text(encoding=\"utf-8\")), \"bytes\": dest.stat().st_size,\n                     \"at_utc\": dt.datetime.now(dt.timezone.utc).isoformat(timespec=\"seconds\")})\n        if action == \"fetched\":\n            print(f\"{sid}: fetched {rows[-1]['bytes']} bytes rev {rows[-1]['revision_id']}\")\n    if s is not None and session is None:\n        s.close()\n    return rows"
         }
       ],
       "lessons": [
@@ -285,14 +285,14 @@
         {"href": "data-management-visualization.html#b3-tich-hop", "name": "Bài 3 · Tích hợp dữ liệu"}
       ],
       "tpl_en": ["Data Sources and Licensing"],
-      "tpl_titles": ["Nguồn dữ liệu và giấy phép (Data Sources and Licensing)"],
+      "tpl_titles": ["Nguồn dữ liệu (Data Sources and Licensing)"],
       "effort_html": "Nửa ngày: tải, kiểm SHA-256, đọc giấy phép, viết từ điển dữ liệu."
     },
     {
       "id": "kien-truc",
       "title": "Kiến trúc",
       "layer": "nen",
-      "tpl": [3, 7],
+      "tpl": [4, 8],
       "q": "Dữ liệu nằm ở đâu, ai được đọc ghi, cái gì chạy cái gì, và dựng cả hệ bằng một lệnh thế nào?",
       "in_html": "<code>docs/03-architecture/architecture.md</code> trong <a href=\"https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/project/premier-league-tracker\">bản chép tài liệu nhóm</a>.",
       "out_html": "<code>infra/docker-compose.yml</code>, <code>infra/.env.example</code>, <code>infra/polaris/bootstrap.py</code>, <code>infra/smoke.py</code>, <code>Makefile</code> (<code>make up</code>, <code>make smoke</code>), ADR chọn stack, phiên bản ghim.",
@@ -485,14 +485,14 @@
         }
       ],
       "tpl_en": ["Infrastructure as Code", "Phase 2 Streaming"],
-      "tpl_titles": ["Hạ tầng trước: dựng và thử khói (Infrastructure as Code)", "Luồng dữ liệu, tuỳ chọn (Phase 2 Streaming)"],
+      "tpl_titles": ["Hạ tầng (Infrastructure as Code)", "Luồng, tuỳ chọn (Phase 2 Streaming)"],
       "effort_html": "Dựng theo starter: nửa ngày tới một ngày (cài Docker 30–60 phút, <code>make up</code> lần đầu 10–30 phút, <code>make smoke</code> 5 giây, còn lại là đọc compose, bootstrap, smoke cho hiểu). Tự viết lại cả hạ tầng: 3–5 ngày. Quá 2 giờ sửa mà chưa đủ 5 dịch vụ healthy: <a href=\"#khi-nao-lui\">lùi</a>."
     },
     {
       "id": "thu-nap",
       "title": "Thu nạp",
       "layer": "nen",
-      "tpl": [4],
+      "tpl": [5],
       "q": "Đưa file nguồn vào Bronze nguyên dạng thế nào, để nạp lại không nhân đôi và dòng hỏng không lặng lẽ mất?",
       "in_html": "File Zenodo (DS-01), 26 trang Wikipedia (DS-02).",
       "out_html": "<code>data/landing/</code> (byte gốc, <code>.sha256</code>), <code>bronze.zenodo_matches_raw</code>, <code>bronze.wiki_manager_changes</code>, <code>quarantine.zenodo_matches_rejected</code>, <code>ops.ingest_checks</code>, <code>ops.pipeline_runs</code>.",
@@ -614,14 +614,14 @@
         {"href": "data-management-visualization.html#b1-vong-doi", "name": "Bài 1 · Vòng đời dữ liệu"}
       ],
       "tpl_en": ["Bronze Ingestion"],
-      "tpl_titles": ["Bronze: nạp nguyên dạng (Bronze Ingestion)"],
+      "tpl_titles": ["Bronze: thu nạp (Bronze Ingestion)"],
       "effort_html": "Nửa ngày theo starter: lượt <code>make run</code> đầu khoảng 75 giây, thêm khoảng 60 giây lấy 26 trang Wikipedia. Tự viết bộ tách bảng Wikipedia: thêm một ngày."
     },
     {
       "id": "lam-sach",
       "title": "Làm sạch",
       "layer": "nen",
-      "tpl": [5],
+      "tpl": [6],
       "q": "Một trận, một đội, một trọng tài, một mùa đã có đúng một khoá chưa; lỗi dữ liệu nào chặn, lỗi nào chỉ gắn cờ?",
       "in_html": "<code>bronze.*</code>",
       "out_html": "<code>silver.fact_match</code>, <code>silver.fact_team_match</code>, <code>silver.manager_events</code>, dbt test cho từng luật, <code>docs/dq-issues.md</code>.",
@@ -775,14 +775,14 @@
         {"href": "data-management-visualization.html#b3-lam-sach", "name": "Bài 3 · Làm sạch"}
       ],
       "tpl_en": ["Silver Layer"],
-      "tpl_titles": ["Silver: khoá chuẩn, kiểu, chất lượng (Silver Layer)"],
+      "tpl_titles": ["Silver: làm sạch (Silver Layer)"],
       "effort_html": "Một tới hai ngày: đọc bảy model SQL và các test DQ, chạy <code>make test</code> (khoảng 40 giây), viết sổ lỗi dữ liệu."
     },
     {
       "id": "mo-hinh-du-lieu",
       "title": "Mô hình dữ liệu",
       "layer": "nen",
-      "tpl": [6],
+      "tpl": [7],
       "q": "Bảng Gold nào trả lời BQ nào, một dòng là gì, và làm sao chỉ công bố khi đã kiểm đạt?",
       "in_html": "<code>silver.*</code>, dbt test.",
       "out_html": "<code>gold_staging.*</code>, <code>gold.*</code>, <code>ops.dq_results</code>, <code>docs/data-model.md</code>, dbt docs.",
@@ -899,14 +899,14 @@
         {"href": "data-management-visualization.html#b3-mo-hinh", "name": "Bài 3 · Mô hình dữ liệu"}
       ],
       "tpl_en": ["Data Model"],
-      "tpl_titles": ["Mô hình dữ liệu, cổng WAP, dòng dõi (Data Model)"],
+      "tpl_titles": ["Mô hình dữ liệu và cổng WAP (Data Model)"],
       "effort_html": "Một ngày theo starter: mô hình, cổng WAP, thử cài lỗi. Tự viết phần đọc ghi Iceberg (<code>LakeStore</code>): thêm một ngày."
     },
     {
       "id": "eda",
       "title": "EDA",
       "layer": "cau-hoi",
-      "tpl": [9],
+      "tpl": [10],
       "q": "Mức “bình thường” của giải là bao nhiêu, dao động trong dải nào, và đổi gì quanh 2019/20 và 2020/21?",
       "in_html": "<code>silver.fact_match</code>, <code>silver.fact_team_match</code>.",
       "out_html": "<code>docs/eda-findings.md</code>, hình đường nền của hồi 1.",
@@ -973,14 +973,14 @@
         {"href": "data-management-visualization.html#b8-mot-phan-phoi", "name": "Bài 8 · Một phân phối"}
       ],
       "tpl_en": ["EDA and Analysis Plan"],
-      "tpl_titles": ["Khám phá dữ liệu và khoá kế hoạch (EDA and Analysis Plan)"],
+      "tpl_titles": ["EDA và khoá kế hoạch (EDA and Analysis Plan)"],
       "effort_html": "Một ngày."
     },
     {
       "id": "ke-hoach-phan-tich",
       "title": "Kế hoạch phân tích",
       "layer": "cau-hoi",
-      "tpl": [9],
+      "tpl": [10],
       "q": "Tham số nào chốt trước khi nhìn kết quả, và đổi thì ghi ở đâu?",
       "in_html": "<code>docs/eda-findings.md</code>.",
       "out_html": "<code>docs/analysis-plan.md</code>, tag git <code>plan-locked</code>, ngày đóng băng dữ liệu.",
@@ -1045,14 +1045,14 @@
       ],
       "lessons": [],
       "tpl_en": ["EDA and Analysis Plan"],
-      "tpl_titles": ["Khám phá dữ liệu và khoá kế hoạch (EDA and Analysis Plan)"],
+      "tpl_titles": ["EDA và khoá kế hoạch (EDA and Analysis Plan)"],
       "effort_html": "Nửa ngày: ghi tham số, commit, tag <code>plan-locked</code>."
     },
     {
       "id": "kiem-chung",
       "title": "Kiểm chứng",
       "layer": "cau-hoi",
-      "tpl": [10],
+      "tpl": [11],
       "q": "Làm sao biết code phương pháp đúng trước khi tin con số trên dữ liệu thật?",
       "in_html": "<code>pipelines/analytics/*.py</code>, <code>samples/</code>.",
       "out_html": "<code>tests/analytics/</code> (tính tay, mô phỏng, chống rò rỉ), CI xanh.",
@@ -1133,14 +1133,14 @@
       ],
       "lessons": [],
       "tpl_en": ["Method Verification"],
-      "tpl_titles": ["Kiểm chứng phương pháp trước dữ liệu thật (Method Verification)"],
+      "tpl_titles": ["Kiểm chứng (Method Verification)"],
       "effort_html": "Một tới hai ngày: test tính tay và mô phỏng cho bốn phương pháp. <code>make test</code> chạy khoảng 40 giây."
     },
     {
       "id": "phuong-phap",
       "title": "Phương pháp",
       "layer": "cau-hoi",
-      "tpl": [11, 12, 13, 14],
+      "tpl": [12],
       "q": "Mỗi BQ dùng phương pháp nào, sửa gì so với tài liệu nhóm, và kết quả thật là gì?",
       "in_html": "<code>silver.fact_match</code>, <code>silver.fact_team_match</code>, <code>silver.manager_events</code>; tham số đã khoá.",
       "out_html": "<code>gold.bq1_*</code> … <code>gold.bq4_*</code>; bản CSV trong <code>results/</code>.",
@@ -1187,20 +1187,15 @@
       ],
       "codes": [],
       "lessons": [],
-      "tpl_en": ["Outlier Detection", "Analysis of Means", "Change-point Detection", "Sequential Probability Ratio Test"],
-      "tpl_titles": [
-        "BQ-1: trận bất thường nhiều chiều (Outlier Detection)",
-        "BQ-2: ANOM thẻ phạt theo trọng tài (Analysis of Means)",
-        "BQ-3: CUSUM phong độ và thay HLV (Change-point Detection)",
-        "BQ-4: SPRT lợi thế sân nhà (Sequential Probability Ratio Test)"
-      ],
+      "tpl_en": ["Business Questions"],
+      "tpl_titles": ["Bốn BQ (Business Questions)"],
       "effort_html": "Mỗi BQ một tới hai ngày khi đọc theo starter, ba tới năm ngày khi tự viết phương pháp. Bốn asset BQ chạy khoảng 27 giây mỗi lượt."
     },
     {
       "id": "truc-quan",
       "title": "Trực quan",
       "layer": "cau-hoi",
-      "tpl": [15],
+      "tpl": [13],
       "q": "Mỗi BQ hiện thành một panel thế nào, và ai xem sức khoẻ dữ liệu?",
       "in_html": "<code>gold.*</code>, <code>ops.*</code>.",
       "out_html": "Dashboard “EPL product: four questions” (bốn panel), dashboard “EPL data health” (bốn panel), bản xuất <code>bi/superset/epl_dashboards.zip</code>.",
@@ -1289,14 +1284,14 @@
         {"href": "data-management-visualization.html#b12", "name": "Bài 12 · Kể chuyện với dữ liệu"}
       ],
       "tpl_en": ["Data Visualization"],
-      "tpl_titles": ["Trực quan hoá: dashboard Superset (Data Visualization)"],
+      "tpl_titles": ["Trực quan (Data Visualization)"],
       "effort_html": "Kết nối chỉ đọc và biểu đồ BQ-4 có sẵn sau <code>make run</code> (2 phút để mở xem). Bốn panel, Data Health, luật biểu đồ, bản xuất: hai tới ba ngày. Superset không lên sau 1 giờ: <a href=\"#khi-nao-lui\">lùi</a>."
     },
     {
       "id": "gioi-han",
       "title": "Giới hạn",
       "layer": "ra",
-      "tpl": [17],
+      "tpl": [15],
       "q": "Kết quả nói được gì, và không nói được gì?",
       "in_html": "Kết quả bốn BQ, <code>docs/dq-issues.md</code>, <code>starter/docs/limitations.md</code>.",
       "out_html": "<code>report/limitations.md</code> theo khuôn L-xx.",
@@ -1331,14 +1326,14 @@
       "codes": [],
       "lessons": [{"href": "data-management-visualization.html#b1", "name": "Bài 1 · Data governance"}],
       "tpl_en": ["Limitations, Demo, Report, Reproducibility"],
-      "tpl_titles": ["Giới hạn, demo, báo cáo, tái lập (Limitations, Demo, Report, Reproducibility)"],
+      "tpl_titles": ["Ra sản phẩm (Limitations, Demo, Report, Reproducibility)"],
       "effort_html": "Nửa ngày."
     },
     {
       "id": "demo",
       "title": "Demo",
       "layer": "ra",
-      "tpl": [17],
+      "tpl": [15],
       "q": "Người chấm thấy hệ chạy thật thế nào trong vài phút?",
       "in_html": "Hệ đã dựng, hai dashboard, lượt chạy đóng băng.",
       "out_html": "<code>docs/demo.md</code> (kịch bản theo phút), video dự phòng.",
@@ -1375,14 +1370,14 @@
       "codes": [],
       "lessons": [],
       "tpl_en": ["Limitations, Demo, Report, Reproducibility"],
-      "tpl_titles": ["Giới hạn, demo, báo cáo, tái lập (Limitations, Demo, Report, Reproducibility)"],
+      "tpl_titles": ["Ra sản phẩm (Limitations, Demo, Report, Reproducibility)"],
       "effort_html": "Một ngày: kịch bản, tập trên máy sạch, quay video dự phòng."
     },
     {
       "id": "bao-cao",
       "title": "Báo cáo",
       "layer": "ra",
-      "tpl": [17],
+      "tpl": [15],
       "q": "Báo cáo và slide kể bốn hồi thế nào, từ cùng một lượt chạy?",
       "in_html": "Lượt chạy đóng băng, <code>docs/*</code>, hai dashboard.",
       "out_html": "<code>report/</code>, <code>slides/</code>.",
@@ -1420,14 +1415,14 @@
       "codes": [],
       "lessons": [{"href": "data-management-visualization.html#b12", "name": "Bài 12 · Kể chuyện với dữ liệu"}],
       "tpl_en": ["Limitations, Demo, Report, Reproducibility"],
-      "tpl_titles": ["Giới hạn, demo, báo cáo, tái lập (Limitations, Demo, Report, Reproducibility)"],
+      "tpl_titles": ["Ra sản phẩm (Limitations, Demo, Report, Reproducibility)"],
       "effort_html": "Hai tới ba ngày: báo cáo và slide."
     },
     {
       "id": "tai-lap",
       "title": "Tái lập",
       "layer": "ra",
-      "tpl": [17],
+      "tpl": [15],
       "q": "Người khác chạy lại từ đầu trên máy sạch có ra cùng số không?",
       "in_html": "Repo, <code>requirements.txt</code>, <code>docker-compose.yml</code>, kế hoạch đã khoá.",
       "out_html": "<code>README.md</code> (cách dựng, cách tải dữ liệu, lệnh chạy), một lệnh chạy cả lô.",
@@ -1486,22 +1481,22 @@
         {
           "file": "pipelines/run_local.py",
           "fn": "main",
-          "src": "def main(argv: list[str] | None = None) -> int:\n    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])\n    ap.add_argument(\"--from-file\", type=Path)\n    ap.add_argument(\"--offline\", action=\"store_true\")\n    ap.add_argument(\"--force\", action=\"store_true\", help=\"download the CSV and the Wikipedia pages again\")\n    a = ap.parse_args(argv)\n    run_id = uuid.uuid4().hex[:12]\n    timings = []\n\n    def step(name, fn):\n        t0 = time.perf_counter()\n        out = fn()\n        timings.append({\"step\": name, \"seconds\": round(time.perf_counter() - t0, 3)})\n        print(f\"[{timings[-1]['seconds']:7.2f} s] {name}\")\n        return out\n\n    zargs = [\"--run-id\", run_id] + ([\"--from-file\", str(a.from_file)] if a.from_file else []) \\\n        + ([\"--force\"] if a.force else [])\n    step(\"bronze: zenodo csv\", lambda: zenodo_matches.main(zargs))\n    step(\"bronze: wikipedia manager changes\",\n         lambda: wiki_managers.main([\"--offline\"] if a.offline else ([\"--force\"] if a.force else [])))\n    fact, tm = step(\"silver: fact_match + fact_team_match\", lambda: silver.main([]))\n    events, zch, per_event, per_season = step(\"silver: manager events + cross-check\", lambda: managers.main([]))\n\n    def dq():\n        summary, rows = quality.run_rules(fact)\n        summary = pd.concat([summary, pd.DataFrame([quality.manager_rule(per_season),\n                                                    quality.referee_rule(fact)])], ignore_index=True)\n        io.write(summary, \"gold\", \"dq_results\")\n        io.write(rows, \"gold\", \"dq_rows\")\n        res = paths.results()\n        summary.to_csv(res / \"dq_report.csv\", index=False)\n        rows.to_csv(res / \"dq_rows.csv\", index=False)\n        quality.referee_name_variants(fact).to_csv(res / \"dq_referee_variants.csv\", index=False)\n        per_season.to_csv(res / \"manager_crosscheck_by_season.csv\", index=False)\n        per_event.to_csv(res / \"manager_crosscheck_events.csv\", index=False)\n        zch.to_csv(res / \"zenodo_manager_changes.csv\", index=False)\n        return summary\n\n    summary = step(\"dq gate\", dq)\n    print(summary[[\"rule_id\", \"severity\", \"violations\"]].to_string(index=False))\n    if len(quality.blocking(summary)):\n        print(f\"STOP: blocking rules failed {list(quality.blocking(summary).rule_id)}; gold not built\")\n        return 1\n    for bq in BQS:                                     # registry: pipelines/analytics/__init__.py\n        step(f\"gold: {bq.label}\", lambda bq=bq: bq.load().main([]))\n    step(\"figures\", lambda: figures.main([]))\n    step(\"duckdb export\", lambda: io.export_duckdb())\n    res = paths.results()\n    pd.DataFrame(timings).to_csv(res / \"timings.csv\", index=False)\n    manifest = pd.read_csv(paths.layer(\"bronze\") / \"manifest.csv\").iloc[-1].to_dict()\n    meta = {\"run_id\": run_id, \"python\": platform.python_version(),\n            \"packages\": {p: metadata.version(p) for p in PACKAGES},\n            \"zenodo\": {k: manifest[k] for k in (\"file\", \"bytes\", \"sha256\", \"pinned_match\")},\n            \"params\": {bq.id: asdict(bq.load().Params()) for bq in BQS},\n            \"total_seconds\": round(sum(t[\"seconds\"] for t in timings), 2)}\n    (res / \"run_meta.json\").write_text(json.dumps(meta, indent=2, default=str))\n    print(f\"done in {meta['total_seconds']} s, run_id {run_id}\")\n    return 0"
+          "src": "def main(argv: list[str] | None = None) -> int:\n    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])\n    ap.add_argument(\"--from-file\", type=Path)\n    ap.add_argument(\"--offline\", action=\"store_true\")\n    ap.add_argument(\"--force\", action=\"store_true\", help=\"download the CSV and the Wikipedia pages again\")\n    a = ap.parse_args(argv)\n    run_id = uuid.uuid4().hex[:12]\n    timings = []\n\n    def step(name, fn):\n        t0 = time.perf_counter()\n        out = fn()\n        timings.append({\"step\": name, \"seconds\": round(time.perf_counter() - t0, 3)})\n        print(f\"[{timings[-1]['seconds']:7.2f} s] {name}\")\n        return out\n\n    zargs = [\"--run-id\", run_id] + ([\"--from-file\", str(a.from_file)] if a.from_file else []) \\\n        + ([\"--force\"] if a.force else []) + ([\"--offline\"] if a.offline else [])\n    step(\"bronze: zenodo csv\", lambda: zenodo_matches.main(zargs))\n    step(\"bronze: wikipedia manager changes\",\n         lambda: wiki_managers.main([\"--offline\"] if a.offline else ([\"--force\"] if a.force else [])))\n    fact, tm = step(\"silver: fact_match + fact_team_match\", lambda: silver.main([]))\n    events, zch, per_event, per_season = step(\"silver: manager events + cross-check\", lambda: managers.main([]))\n\n    def dq():\n        summary, rows = quality.run_rules(fact)\n        summary = pd.concat([summary, pd.DataFrame([quality.manager_rule(per_season),\n                                                    quality.referee_rule(fact)])], ignore_index=True)\n        io.write(summary, \"gold\", \"dq_results\")\n        io.write(rows, \"gold\", \"dq_rows\")\n        res = paths.results()\n        summary.to_csv(res / \"dq_report.csv\", index=False)\n        rows.to_csv(res / \"dq_rows.csv\", index=False)\n        quality.referee_name_variants(fact).to_csv(res / \"dq_referee_variants.csv\", index=False)\n        per_season.to_csv(res / \"manager_crosscheck_by_season.csv\", index=False)\n        per_event.to_csv(res / \"manager_crosscheck_events.csv\", index=False)\n        zch.to_csv(res / \"zenodo_manager_changes.csv\", index=False)\n        return summary\n\n    summary = step(\"dq gate\", dq)\n    print(summary[[\"rule_id\", \"severity\", \"violations\"]].to_string(index=False))\n    if len(quality.blocking(summary)):\n        print(f\"STOP: blocking rules failed {list(quality.blocking(summary).rule_id)}; gold not built\")\n        return 1\n    for bq in BQS:                                     # registry: pipelines/analytics/__init__.py\n        step(f\"gold: {bq.label}\", lambda bq=bq: bq.load().main([]))\n    step(\"figures\", lambda: figures.main([]))\n    step(\"duckdb export\", lambda: io.export_duckdb())\n    res = paths.results()\n    pd.DataFrame(timings).to_csv(res / \"timings.csv\", index=False)\n    manifest = pd.read_csv(paths.layer(\"bronze\") / \"manifest.csv\").iloc[-1].to_dict()\n    meta = {\"run_id\": run_id, \"python\": platform.python_version(),\n            \"packages\": {p: metadata.version(p) for p in PACKAGES},\n            \"zenodo\": {k: manifest[k] for k in (\"file\", \"bytes\", \"sha256\", \"pinned_match\")},\n            \"params\": {bq.id: asdict(bq.load().Params()) for bq in BQS},\n            \"total_seconds\": round(sum(t[\"seconds\"] for t in timings), 2)}\n    (res / \"run_meta.json\").write_text(json.dumps(meta, indent=2, default=str))\n    print(f\"done in {meta['total_seconds']} s, run_id {run_id}\")\n    return 0"
         }
       ],
       "lessons": [],
       "tpl_en": ["Limitations, Demo, Report, Reproducibility"],
-      "tpl_titles": ["Giới hạn, demo, báo cáo, tái lập (Limitations, Demo, Report, Reproducibility)"],
+      "tpl_titles": ["Ra sản phẩm (Limitations, Demo, Report, Reproducibility)"],
       "effort_html": "Nửa ngày: <code>make clean</code>, bốn lệnh trên máy sạch, so số."
     }
   ],
   "extras": [
-    {"id": "so-bq", "layer": "cau-hoi", "tpl_en": ["BQ Register"], "tpl": [8], "tpl_titles": ["Sổ BQ (BQ Register)"]},
+    {"id": "so-bq", "layer": "cau-hoi", "tpl_en": ["BQ Register"], "tpl": [9], "tpl_titles": ["Sổ BQ (BQ Register)"]},
     {
       "id": "them-bq",
       "layer": "cau-hoi",
       "tpl_en": ["Add a Business Question"],
-      "tpl": [16],
+      "tpl": [14],
       "tpl_titles": ["Thêm một BQ (Add a Business Question)"]
     }
   ],

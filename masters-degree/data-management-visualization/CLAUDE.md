@@ -84,7 +84,8 @@
 - Chỉ trường tên kết thúc bằng `_html` vào `innerHTML`, kể cả mảng; JS ném lỗi nếu trường khác bị đưa vào.
 - Thuật ngữ và nguồn gập chung trong `details#phu-luc`; link hay hash tới đích trong khối gập thì `openTo` mở khối.
 - Trang học, một người làm. Mẫu “Giám sát Premier League 2000–2026” (`epl-performance-monitoring`) của
-  `step-planner/` là sổ quản lý việc; `starter/` là đáp án tham chiếu.
+  `step-planner/` là checklist và chỗ người làm ghi (PLAN-047): giải thích, lệnh, số đích chỉ ở trang này, mẫu trỏ
+  tới neo. `starter/` là đáp án tham chiếu.
 - Hai tầng: nền tảng (nguồn → Bronze → Silver → cổng DQ → Gold qua WAP → Dagster → Superset) và câu hỏi
   (mỗi BQ một phần cắm). Thêm BQ chỉ chạm tầng câu hỏi; nguồn mới thì thêm Bronze, model Silver và luật DQ của nguồn ấy.
 - Thứ tự theo các bước của mẫu: `#khoi-dong` → `#bai-toan` (có `#hoi-nhom`) → `#tang-nen` → `#nguon-du-lieu`,
@@ -107,8 +108,8 @@
 - Mỗi BQ (`bqs[]`): câu hỏi nghiệp vụ do thành viên product của nhóm đặt (Part 1), nguyên văn (`q`, `q_detail`,
   không sửa chữ), khái niệm, tài liệu nhóm viết gì và vì sao sửa, cách làm, kết quả thật (bảng, hình), bẫy, code,
   “Xong khi”. Sổ BQ dựng từ `bqs[]`.
-- Trang không đánh số mục; mỗi mục ghi bước mẫu của nó (`tplNote`). Công thức thêm BQ (`add_bq.steps`) có đúng các
-  bước con của bước “Thêm một BQ” trong mẫu, cùng luật.
+- Trang không đánh số mục; mỗi mục ghi bước mẫu của nó (`tplNote`). Công thức thêm BQ (`add_bq.steps`) chi tiết hơn
+  các thẻ của bước “Thêm một BQ” trong mẫu: mỗi thẻ gom vài bước liền nhau, cùng thứ tự.
 - Mỗi chỗ phải chốt thì chốt một phương án và liệt kê phương án khác; không để “tuỳ”.
 - Số kết quả, code trích và số bước mẫu sinh bằng `tools/sync-build-data.py <results/>` từ một lần chạy `starter/`,
   từ `starter/` và từ mẫu trong `step-planner/data/templates.json`; `--keep-res` thay `<results/>` khi chỉ đổi code hay mẫu.

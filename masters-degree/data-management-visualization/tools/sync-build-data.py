@@ -14,7 +14,8 @@ Ghi đè `res` và trường `src` của mọi mục có `file` + `fn` trong dat
 Hai phần trích của file không phải Python cách nhau bằng một dòng chú thích `…`.
 Ghi đè `template` (tên, số bước) và `tpl`, `tpl_titles` của `steps[]`, `extras[]`, đọc từ mẫu
 `template.id` trong step-planner/data/templates.json; mục khai bước mẫu bằng tên tiếng Anh (`tpl_en`).
-Công thức thêm BQ (`add_bq.steps`) phải có đúng số bước con của bước mẫu mà mục `them-bq` trỏ tới.
+Công thức thêm BQ (`add_bq.steps`) chi tiết hơn bước mẫu mà mục `them-bq` trỏ tới: mỗi thẻ mẫu gom vài bước liền nhau,
+nên công thức có ít nhất số thẻ của bước ấy.
 Tên trọng tài không vào JSON: biểu đồ ANOM chỉ giữ số trận, E, O/E, giới hạn, kết luận.
 Chỉ dùng thư viện chuẩn.
 """
@@ -263,8 +264,8 @@ def fill_template(data):
     add = next(x for x in data['extras'] if x['id'] == 'them-bq')
     subs = [st['title'][:st['title'].rindex(' (')] if st['title'].endswith(')') else st['title']
             for st in tpl['steps'][add['tpl'][0] - 1]['subs']]
-    if len(subs) != len(data['add_bq']['steps']):
-        raise SystemExit(f'sync: công thức thêm BQ có {len(data["add_bq"]["steps"])} bước, mẫu có {len(subs)}: {subs}')
+    if not subs or len(subs) > len(data['add_bq']['steps']):
+        raise SystemExit(f'sync: công thức thêm BQ có {len(data["add_bq"]["steps"])} bước, ít hơn {len(subs)} thẻ của mẫu: {subs}')
 
 
 def main(argv):

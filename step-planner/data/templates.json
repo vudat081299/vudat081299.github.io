@@ -910,7 +910,7 @@
       "group": "specific",
       "name": "Giám sát Premier League 2000–2026 (EPL Performance Monitoring)",
       "output": "Đồ án môn IT5425 · demo",
-      "description": "Chọn khi làm đồ án môn IT5425 Data Management and Visualization một mình: nền tảng lakehouse dựng một lần, rồi cắm từng câu hỏi nghiệp vụ (BQ) vào qua sổ BQ và một công thức lặp lại; lô hiện tại là bốn BQ của Part 1 trên 26 mùa Premier League (ngoại lai, ANOM, CUSUM, SPRT). Dữ liệu: bộ trận Zenodo (CSV, CC BY-NC 4.0) và bảng thay HLV từ Wikipedia. Stack của nhóm: Docker Compose, MinIO + Iceberg + Polaris, Dagster, dbt + DuckDB, cổng WAP, Superset. Thiếu thời gian: Skip bước luồng (Kafka + Spark); lùi Dagster về Makefile, Superset về hình Python tĩnh, lý do ở ghi chú từng bước.",
+      "description": "Chọn khi làm đồ án môn IT5425 Data Management and Visualization một mình. Mẫu là checklist: mỗi bước một link sang trang học (giải thích, lệnh, số đích); ô ghi chú để bạn ghi số mình ra, quyết định vào Decision log, link commit vào Evidence. Nền tảng lakehouse dựng một lần, rồi bốn BQ của Part 1 và công thức thêm BQ. Thiếu thời gian: Skip bước luồng (Kafka + Spark).",
       "design": {
         "path": "pipeline",
         "profile": {
@@ -938,13 +938,13 @@
               "open-data",
               "web-scraping"
             ],
-            "note": "CSV Zenodo (DOI, CC BY-NC 4.0) tải theo URL API, kiểm SHA-256; bảng thay HLV từ trang mùa giải Wikipedia (CC BY-SA 4.0) đọc bằng Beautiful Soup (bước 2, 4)."
+            "note": "CSV Zenodo (DOI, CC BY-NC 4.0) tải theo URL API, kiểm SHA-256; bảng thay HLV từ trang mùa giải Wikipedia (CC BY-SA 4.0) đọc bằng Beautiful Soup (bước 3, 5)."
           },
           "ingest": {
             "pick": [
               "dagster"
             ],
-            "note": "Dagster của nhóm: software-defined assets trong orchestration/definitions.py, run_id cho lineage; asset silver_matches gọi dbt build. Dữ liệu nhỏ nên hồ sơ ghi Not a fit; giữ để học, lùi về make up-lite nếu không kịp (bước 3). Kafka chỉ ở bước 7."
+            "note": "Dagster của nhóm: software-defined assets trong orchestration/definitions.py, run_id cho lineage; asset silver_matches gọi dbt build. Dữ liệu nhỏ nên hồ sơ ghi Not a fit; giữ để học, lùi về make up-lite nếu không kịp (bước 4). Kafka chỉ ở bước 8."
           },
           "raw": {
             "pick": [
@@ -952,7 +952,7 @@
               "iceberg",
               "polaris"
             ],
-            "note": "MinIO ghim một image (repo cộng đồng đã lưu trữ); Iceberg V2; Polaris dùng metastore PostgreSQL, ba principal svc_ingest, svc_transform, svc_bi (bước 3)."
+            "note": "MinIO ghim một image (repo cộng đồng đã lưu trữ); Iceberg V2; Polaris dùng metastore PostgreSQL, ba principal svc_ingest, svc_transform, svc_bi (bước 4)."
           },
           "process": {
             "pick": [
@@ -965,13 +965,13 @@
             "pick": [
               "dbt-tests"
             ],
-            "note": "dbt test là cổng WAP: gold_staging → test → gold; severity error chặn publish, warn lên Data Health (bước 6)."
+            "note": "dbt test là cổng WAP: gold_staging → test → gold; severity error chặn publish, warn lên Data Health (bước 7)."
           },
           "store": {
             "pick": [
               "duckdb-iceberg"
             ],
-            "note": "Superset đọc gold.*, ops.* qua DuckDB :memory: ATTACH Polaris READ_ONLY bằng svc_bi; lùi về data/epl_local.duckdb chỉ đọc của make up-lite (bước 15)."
+            "note": "Superset đọc gold.*, ops.* qua DuckDB :memory: ATTACH Polaris READ_ONLY bằng svc_bi; lùi về data/epl_local.duckdb chỉ đọc của make up-lite (bước 13)."
           },
           "label": {
             "skip": true
@@ -995,13 +995,13 @@
             "pick": [
               "superset"
             ],
-            "note": "Dashboard sản phẩm bốn panel và dashboard Data Health; lùi về biểu đồ Python tĩnh nếu Superset không vẽ được bậc thang (bước 15)."
+            "note": "Dashboard sản phẩm bốn panel và dashboard Data Health; lùi về biểu đồ Python tĩnh nếu Superset không vẽ được bậc thang (bước 13)."
           },
           "package": {
             "pick": [
               "docker-compose"
             ],
-            "note": "Một lệnh dựng cả stack; profile streaming tuỳ chọn cho Kafka + Spark (bước 7). Không Kubernetes: một máy, vài người xem."
+            "note": "Một lệnh dựng cả stack; profile streaming tuỳ chọn cho Kafka + Spark (bước 8). Không Kubernetes: một máy, vài người xem."
           },
           "host": {
             "pick": [
@@ -1013,1324 +1013,287 @@
             "pick": [
               "logs-weekly"
             ],
-            "note": "ops.pipeline_runs, ops.dq_results, log JSON theo run_id, dashboard Data Health; sau mỗi lượt chạy xem lượt đỏ và quarantine."
+            "note": "ops.pipeline_runs, gold.dq_results, dashboard Data Health; lượt chạy đỏ xem ở Dagster Runs, sau mỗi lượt xem quarantine."
           }
         }
       },
       "steps": [
         {
-          "title": "Bài toán, câu hỏi tổng và phạm vi (Problem Framing)",
-          "goal": "Biết đồ án trả lời câu hỏi tổng nào, ai đặt câu hỏi, nộp gì; giảng viên và nhóm đã trả lời những điều chỉ họ biết.",
-          "doneWhen": "docs/questions.md có câu hỏi tổng; docs/scope.md ghi mùa, sản phẩm nộp, việc không làm, phần tuỳ chọn; câu trả lời của giảng viên và của nhóm ghi kèm ngày.",
-          "notes": "Sổ quản lý việc của đồ án: ghi việc, quyết định, bẫy, link. Giải thích dài ở trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#bai-toan\nHai tầng: nền tảng (bước 2–7: nguồn, hạ tầng, Bronze, Silver, mô hình dữ liệu và cổng WAP, luồng tuỳ chọn) dựng một lần, đứng yên khi câu hỏi đổi; tầng câu hỏi (bước 8–16) cắm từng BQ vào. Lô BQ hiện tại: câu hỏi nghiệp vụ do thành viên product của nhóm đặt (Part 1); lô sau thêm bằng công thức ở bước 16.\nTài liệu nhóm (bản chép trong repo này; Part 1 ở \"EPL Part 1 Problem Statement.md\", kiến trúc ở docs/03-architecture/architecture.md): https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/project/premier-league-tracker\nĐáp án tham chiếu: starter chạy trên laptop, ra đúng các số ghi ở từng bước (84 test xanh, cả lô khoảng 35 giây): https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/starter\nLàm một mình: không chia vai, không họp; mọi quyết định (tham số, ngưỡng, bỏ công cụ, đổi kế hoạch) ghi vào Decision log của dự án này kèm lý do.\nKiểm toán hồi cứu, không dự đoán. Mọi kết luận gắn nhãn Quan sát / Giả thuyết; không nói nhân quả (association ≠ causation).\nCông sức (ước lượng, một người): nửa ngày. Bảng đủ: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#cong-suc",
+          "title": "Khởi động (Setup)",
+          "goal": "Đáp án tham chiếu chạy trên máy bạn; repo đồ án sẵn sàng.",
+          "doneWhen": "Starter chạy xong, số khớp Số phải ra; repo riêng có commit đầu.",
+          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#khoi-dong · Số phải ra: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#khoi-dong",
           "subs": [
             {
-              "title": "Câu hỏi tổng (Research Question)",
-              "doneWhen": "docs/questions.md: câu hỏi tổng một câu, ai dùng câu trả lời; trỏ sang sổ BQ (bước 8) cho từng câu hỏi nghiệp vụ.",
-              "notes": "Câu hỏi tổng của Part 1: những mẫu bất thường, thay đổi cấu trúc và thiên lệch nào đã định hình Premier League qua 26 mùa (2000/01–2025/26), và hai cú sốc VAR (2019/20) và mùa không khán giả (2020/21) đã đổi chúng ra sao.\nBốn BQ nguyên văn nằm ở sổ BQ (bước 8) và ở bước của từng BQ: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#bai-toan",
-              "outs": [
-                {
-                  "key": "questions",
-                  "name": "Câu hỏi tổng",
-                  "ref": "docs/questions.md",
-                  "note": "Câu hỏi tổng, người dùng câu trả lời; sổ BQ và mô hình dữ liệu đọc"
-                }
-              ]
+              "title": "Chạy đáp án tham chiếu (Reference Run)",
+              "doneWhen": "pytest xanh; số ra khớp Số phải ra.",
+              "notes": "Ghi: số test và p1 bạn ra."
             },
             {
-              "title": "Hỏi giảng viên điều chỉ giảng viên trả lời (Lecturer Questions)",
-              "doneWhen": "Đã gửi và có trả lời: hạn nộp, hình thức nộp (cá nhân hay nhóm), dạng demo, tiêu chí chấm, có phải chạy đủ stack hay được dùng phương án lùi, repo nộp có phải public không.",
-              "notes": "Chưa có trả lời: để thẻ Pending, ghi \"Waiting on: giảng viên\"; bước 2, 3 làm tiếp được.\nCâu nên hỏi thêm: bộ dữ liệu CC BY-NC 4.0 có dùng được cho đồ án không (phi thương mại, có ghi nguồn), có cần phần luồng (bước 7) không: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#bai-toan",
-              "outs": [
-                {
-                  "key": "lecturer-answers",
-                  "name": "Câu trả lời của giảng viên",
-                  "ref": "docs/lecturer-answers.md",
-                  "note": "Câu hỏi, câu trả lời, ngày; phạm vi dựa vào đây"
-                }
-              ]
-            },
-            {
-              "title": "Hỏi nhóm: phần cầu thủ FPL (Team Question)",
-              "doneWhen": "Nhóm đã trả lời: phần cầu thủ FPL (UC-01 phong độ cầu thủ, UC-02 bất thường của cầu thủ trong README của nhóm) có còn trong phạm vi nộp không; nếu có thì BQ cụ thể là gì, cần xong lúc nào.",
-              "notes": "README, architecture.md, contracts/ của nhóm còn tả nền tảng cho dữ liệu cầu thủ FPL; Part 1 dùng nền tảng ấy cho dữ liệu trận. Trả lời \"có\" thì thêm phần cầu thủ như một lô BQ mới theo công thức ở bước 16 (nguồn mới, module Bronze mới), không sửa tầng nền tảng: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#hoi-nhom",
-              "outs": [
-                {
-                  "key": "team-answers",
-                  "name": "Câu trả lời của nhóm",
-                  "ref": "docs/team-answers.md",
-                  "note": "Phần cầu thủ FPL có trong phạm vi không, BQ nào, hạn nào"
-                }
-              ]
-            },
-            {
-              "title": "Chốt phạm vi và sản phẩm nộp (Scope)",
-              "doneWhen": "docs/scope.md: 26 mùa 2000/01–2025/26, dữ liệu mức trận, lô BQ Part 1, sản phẩm nộp (demo, báo cáo, slide), việc không làm (dự đoán, dữ liệu sự kiện, bình luận trận), phần tuỳ chọn (luồng, phần cầu thủ nếu nhóm xác nhận).",
-              "notes": "Ngoài phạm vi theo Part 1: dữ liệu sự kiện cầu thủ, văn bản bình luận. Một nguồn ngoài Zenodo chỉ cho mốc thay HLV (bước 2), vì cột HLV của file không dùng được.",
-              "outs": [
-                {
-                  "key": "scope",
-                  "name": "Phạm vi đồ án",
-                  "ref": "docs/scope.md",
-                  "note": "Mùa, lô BQ, sản phẩm nộp, việc không làm, phần tuỳ chọn; mọi bước sau đối chiếu"
-                }
-              ],
-              "ins": [
-                "questions",
-                "lecturer-answers",
-                "team-answers"
-              ]
+              "title": "Tạo repo riêng (Project Repo)",
+              "doneWhen": "Repo có commit đầu; dữ liệu thô và .env không vào git."
             }
           ]
         },
         {
-          "title": "Nguồn dữ liệu và giấy phép (Data Sources and Licensing)",
-          "goal": "Mỗi nguồn ghim đúng phiên bản (checksum hay revision) và có giấy phép; biết từng cột là gì, phủ mùa nào, được dùng tới đâu.",
-          "doneWhen": "docs/sources.md ghi DS-01 (Zenodo) và DS-02 (Wikipedia) với DOI hay URL, phiên bản, SHA-256 hay revision id, licence; docs/licences.md có câu ghi nguồn; docs/data-dictionary.md có đủ 85 cột; không file dữ liệu thô nào trong git.",
-          "notes": "Tầng nền tảng. DS-01: Zenodo, \"Comprehensive English Premier League Match Dataset (2000-2026)\", tác giả Reza Asadi, v1.1.0 (22/08/2026), DOI 10.5281/zenodo.22055597, CC BY-NC 4.0: https://zenodo.org/records/22055597\nREADME của record ghi DOI của bản trước (10.5281/zenodo.22050039) và \"65 cột\"; file thật 9.880 dòng × 85 cột, 26 mùa × 380 trận, 19/08/2000–24/05/2026. Trích DOI của bản đang dùng, ghi đúng 85 cột.\nRepo nộp có thể public: không commit file thô; commit script tải, checksum, seed tự viết. .gitignore chặn data/, results/, *.parquet, *.duckdb.\nGiải thích nguồn và lý do chọn: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#nguon-du-lieu\nCông sức (ước lượng, một người): nửa ngày: tải, kiểm SHA-256, đọc giấy phép, từ điển dữ liệu. Bảng đủ: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#cong-suc",
+          "title": "Bài toán (Problem Framing)",
+          "goal": "Biết đồ án trả lời câu hỏi gì, nộp gì, không làm gì.",
+          "doneWhen": "Câu hỏi tổng, bốn BQ, phạm vi đã viết; hai câu hỏi đã gửi.",
+          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#bai-toan · Hỏi nhóm: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#hoi-nhom",
           "subs": [
             {
-              "title": "Tải và ghim nguồn chính (Primary Source Pinning)",
-              "doneWhen": "Script tải theo URL API, so SHA-256 ad2fd638047e4c7fe4a46ff19e9ac8d841096acbb6d7e412336fec30996b79b3 (4.514.376 byte), lệch thì dừng và giữ file cũ; không ghi đè khi thiếu --force; docs/sources.md ghi DOI, phiên bản, ngày tải.",
-              "notes": "URL tải: https://zenodo.org/api/records/22055597/files/EPL_Match_Data_2000_2026.csv/content\nĐọc cột Season dạng chuỗi (dtype str): giá trị \"0001\" … \"2526\"; đọc thành số là mất số 0 đầu và lẫn mùa.\nBản mới trên Zenodo là phiên bản mới, DOI mới: không tự nâng; đổi bản là một quyết định, ghi Decision log và chạy lại cổng.",
-              "outs": [
-                {
-                  "key": "zenodo-pin",
-                  "name": "Nguồn chính đã ghim",
-                  "ref": "pipelines/ingestion/zenodo_matches.py",
-                  "note": "DS-01: DOI, phiên bản, URL, SHA-256, cỡ, ngày tải; dừng khi checksum lệch"
-                }
-              ],
-              "ins": [
-                "scope"
-              ]
+              "title": "Câu hỏi tổng, bốn BQ, phạm vi (Scope)",
+              "doneWhen": "docs/questions.md và docs/scope.md có trong repo."
             },
             {
-              "title": "Nguồn mốc thay HLV (Manager Changes Source)",
-              "doneWhen": "DS-02: bảng \"Managerial changes\" của 26 trang mùa giải Wikipedia, lưu HTML kèm revision id và ngày lưu; docs/sources.md ghi luật đối chiếu với cột HLV của Zenodo.",
-              "notes": "Vì sao cần: file không có cột ngày bổ nhiệm; cột HomeManager / AwayManager chỉ đổi ở trận đầu của năm dương lịch mới (168/168 lần đổi), và 2024/25, 2025/26 không đổi lần nào. Đây là ví dụ của công thức thêm BQ: BQ-3 cần dữ liệu chưa có nên nền tảng nhận thêm một nguồn và một module Bronze.\nBảng mẫu, có ngày rời và ngày bổ nhiệm, cả HLV tạm quyền: https://en.wikipedia.org/wiki/2021%E2%80%9322_Premier_League\nWikipedia: CC BY-SA 4.0, phải ghi nguồn và giữ cùng giấy phép cho phần phái sinh: https://en.wikipedia.org/wiki/Wikipedia:Copyrights\nTải trang /wiki/ tuần tự, nghỉ 2 giây, có cache (starter: action API trả 429 qua proxy); không giả User-Agent.",
-              "outs": [
-                {
-                  "key": "manager-source",
-                  "name": "Nguồn mốc thay HLV",
-                  "ref": "docs/sources.md",
-                  "note": "DS-02: trang mùa giải Wikipedia, revision id, ngày lưu, luật đối chiếu với cột HLV"
-                }
-              ],
-              "ins": [
-                "scope"
-              ]
+              "title": "Hỏi giảng viên (Lecturer Questions)",
+              "doneWhen": "Có câu trả lời, ghi kèm ngày; đang chờ thì để Pending."
             },
             {
-              "title": "Sổ giấy phép (Licence Review)",
-              "doneWhen": "docs/licences.md: mỗi nguồn ghi giấy phép, link, câu ghi nguồn dùng trên dashboard và báo cáo, có được commit không, phần phái sinh mang giấy phép nào.",
-              "notes": "CC BY-NC 4.0: ghi nguồn, không thương mại: https://creativecommons.org/licenses/by-nc/4.0/\nBảng ghép từ hai nguồn: ghi cả hai giấy phép; dòng nguồn dưới mỗi biểu đồ (bước 15) lấy từ sổ này.\nREADME của Zenodo kể các nguồn gốc của bộ dữ liệu: đó là dòng dõi phía trên, ghi vào sổ, không tự tải lại từng nguồn ấy.",
-              "outs": [
-                {
-                  "key": "licence-log",
-                  "name": "Sổ giấy phép nguồn",
-                  "ref": "docs/licences.md",
-                  "note": "Giấy phép, câu ghi nguồn, được commit không; dashboard, báo cáo chép câu ghi nguồn từ đây"
-                }
-              ],
-              "ins": [
-                "zenodo-pin",
-                "manager-source"
-              ]
-            },
-            {
-              "title": "Từ điển dữ liệu theo cột (Data Dictionary)",
-              "doneWhen": "docs/data-dictionary.md: một dòng mỗi cột trong 85 cột: tên, kiểu, đơn vị, nghĩa, mùa có dữ liệu, tỉ lệ trống, BQ dùng, cờ rò rỉ, cờ không tin được; thêm cột Silver, Gold khi dựng (dbt schema.yml mô tả cùng chữ).",
-              "notes": "Ghi sẵn từ lần đếm 29/11/2026:\n- XGHome, XGAway: trống 7.023 dòng (71,1%); trống hết 2000/01–2017/18, 2018/19 có 197/380 trận; từ 2019/20 đủ mọi trận nhưng không thuộc về trận của nó (r với bàn thắng 0,01–0,09 mỗi mùa, 2018/19 là 0,56; cặp xG lặp hay đảo giữa trận cùng ngày): cờ không tin được, luật DQ-301 ở bước 5; nhóm chọn Zenodo, nên báo nhóm. Trống là NULL, không phải 0.\n- VAR: cờ Yes / No, Yes từ 2019/20; không có số tình huống VAR.\n- Attendance: không tin được để xác định trận không khán giả (bước 5); có 521 trận chép số khán giả từ dòng trên, khác sân.\n- Round: từ 2019/20 chỉ có 24–35 giá trị khác nhau mỗi mùa, không phải vòng đấu: xếp trận theo ngày giờ bóng lăn.\n- Season* và QualificationOrRelegation*: số cuối mùa, dùng trong phân tích theo thời gian là rò rỉ.\n- HomeForm, AwayForm, H2HForm: chưa rõ tính trước hay sau trận; chưa kiểm thì không dùng.\n- 20 cột cúp, HomeTrophies: không BQ nào dùng.\nStarter có data-card mẫu ở docs/: https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/starter",
-              "outs": [
-                {
-                  "key": "data-dictionary",
-                  "name": "Từ điển dữ liệu theo cột",
-                  "ref": "docs/data-dictionary.md",
-                  "note": "Mỗi cột: kiểu, đơn vị, nghĩa, phủ mùa, tỉ lệ trống, BQ dùng, cờ rò rỉ; Bronze schema và Silver đọc"
-                }
-              ],
-              "ins": [
-                "zenodo-pin"
-              ]
+              "title": "Hỏi nhóm: cầu thủ FPL, xG (Team Questions)",
+              "doneWhen": "Nhóm đã trả lời, ghi kèm ngày; đang chờ thì để Pending."
             }
           ]
         },
         {
-          "title": "Hạ tầng trước: dựng và thử khói (Infrastructure as Code)",
-          "goal": "Một lệnh dựng cả lakehouse của nhóm trên laptop; thử khói chứng minh ghi, đọc được bảng Iceberg qua Polaris bằng đúng quyền của từng principal trước khi viết dòng pipeline nào.",
-          "doneWhen": "make up: 5 dịch vụ (healthy); make smoke: 16 dòng PASS, dòng cuối smoke: 16/16 PASS (5 dịch vụ trả lời; svc_ingest ghi bronze; svc_bi bị từ chối đọc bronze, tạo bảng ở cả sáu namespace, chèn vào gold; svc_transform bị từ chối ghi bronze; DuckDB đọc Iceberg bằng svc_bi); make down rồi make up vẫn còn catalog.",
-          "notes": "Tầng nền tảng. Stack theo docs/03-architecture/architecture.md của nhóm: Docker Compose chạy trên máy; MinIO + Apache Iceberg V2 + Apache Polaris (metastore PostgreSQL) với principal svc_ingest, svc_transform, svc_bi; Dagster (software-defined assets); dbt-duckdb build vào file DuckDB tạm của lượt chạy, một asset Python chép sang Iceberg; cổng WAP gold_staging → dbt test → gold; quarantine; bảng ops.*; Superset. Phần luồng (Kafka KRaft + Spark Structured Streaming, --profile streaming) là bước 7, tuỳ chọn.\narchitecture.md của nhóm viết bảng và nguồn cho dữ liệu cầu thủ FPL: giữ stack, thay nguồn và bảng theo lô BQ đang làm (bước 4–6).\nDữ liệu chỉ 4,5 MB: hồ sơ System design gợi ý thư mục dự án + một database, và Dagster ghi \"Not a fit\" với dữ liệu nhỏ. Đồ án vẫn dựng lakehouse và Dagster có chủ đích: môn chấm quản trị dữ liệu (catalog, snapshot, phân quyền, lineage, cổng chất lượng), không chấm dung lượng.\nSystem design của dự án đặt sẵn hồ sơ thật và stack ở mọi khâu: Open data portals (Zenodo) + Beautiful Soup (Wikipedia); Dagster; MinIO + Iceberg + Polaris; dbt + DuckDB; dbt tests; DuckDB on Iceberg; Superset; Docker Compose trên máy của bạn; log + kiểm tra hằng tuần. Training, Tracking, Serving: Not needed.\nStarter có hạ tầng chạy được: starter/infra/README.md (tiếng Việt) ghi lệnh theo thứ tự, đầu ra mẫu, lỗi đã gặp; Makefile, infra/, orchestration/, dbt/: https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/starter\nĐơn giản hoá so với tài liệu nhóm, ghi vào ADR: metadata của Dagster và Superset nằm trong SQLite, Postgres chỉ giữ Polaris; compose không có Kafka, Spark (bước 7); chưa có bảo trì Iceberg (gộp file, hết hạn snapshot).\nPhương án lùi, ghi vào Decision log nếu dùng: make up-lite (Dagster trên Parquet + data/epl_local.duckdb, cùng số gold, mất catalog, snapshot, phân quyền) khi make up chưa đủ 5 dịch vụ healthy sau 2 giờ sửa, make smoke còn FAIL sau 1 giờ, hay máy dưới 4 GB RAM trống cho Docker; không Docker: python -m pipelines.run_local: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#khi-nao-lui\nGiải thích kiến trúc: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#kien-truc\nCông sức (ước lượng, một người): dựng theo starter nửa ngày tới một ngày (cài Docker 30–60 phút, make up lần đầu 10–30 phút, make smoke 5 giây); tự viết lại cả hạ tầng 3–5 ngày. Bảng đủ: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#cong-suc",
+          "title": "Nguồn dữ liệu (Data Sources and Licensing)",
+          "goal": "Mỗi nguồn ghim được bản, rõ giấy phép, đủ cột.",
+          "doneWhen": "Sổ nguồn có DOI, SHA-256, giấy phép; từ điển dữ liệu đủ cột.",
+          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#nguon-du-lieu",
           "subs": [
             {
-              "title": "Quyết định stack và phiên bản (Stack ADR)",
-              "doneWhen": "docs/adr/0001-stack.md: mỗi lớp một công cụ, phiên bản ghim, giấy phép, tình trạng bảo trì, lý do; phương án lùi và điều kiện dùng nó; bản đã chạy thật của starter: Postgres 17.12-alpine, MinIO pgsty RELEASE.2026-08-04, Polaris 1.9.0, Python 3.13.18, Dagster 1.13.30, dbt-core 1.11.17, dbt-duckdb 1.11.1, DuckDB 2.0.1, Superset 6.1.0, duckdb-engine 0.17.0.",
-              "notes": "MinIO: repo cộng đồng minio/minio đã lưu trữ (archived), không còn bản vá: image minio/minio thôi phát từ 2025, starter ghim pgsty/minio (bản cộng đồng, cùng server); ghi rủi ro, hoặc đổi sang object storage S3 khác; code chỉ nói S3 API thì đổi được: https://github.com/minio/minio\nDuckDB: một bản cho mọi image (pipeline, Dagster, Superset); file do DuckDB 2.0 tạo thì bản dưới 2.0 không mở được: https://duckdb.org/2026/10/21/announcing-duckdb-200\ndbt-duckdb (dbt v1). Ghi Iceberg từ dbt + DuckDB chỉ có ở dbt v2 với cờ use_catalogs_v2, tài liệu dbt còn gọi là preview: đừng dựa vào. DuckDB 2.0.1 còn báo CREATE OR REPLACE not supported in DuckDB-Iceberg, mà materialization table của dbt-duckdb cần: starter cho dbt build vào file DuckDB tạm, rồi asset Python chép sang Iceberg (BEGIN; DELETE; INSERT; COMMIT); Bronze ghi bằng Python + DuckDB: https://docs.getdbt.com/docs/build/iceberg/adapters/duckdb-iceberg-support",
-              "outs": [
-                {
-                  "key": "stack-adr",
-                  "name": "Quyết định stack",
-                  "ref": "docs/adr/0001-stack.md",
-                  "note": "Mỗi lớp: công cụ, phiên bản, giấy phép, bảo trì, lý do; phương án lùi"
-                }
-              ],
-              "ins": [
-                "scope"
-              ]
+              "title": "Ghim nguồn và giấy phép (Source Pinning)",
+              "doneWhen": "docs/sources.md có DOI, phiên bản, SHA-256, giấy phép của hai nguồn."
             },
             {
-              "title": "Ghim môi trường Python (Pinned Environment)",
-              "doneWhen": "requirements.txt và requirements-lake.txt ghim == như starter: Python 3.13, duckdb 2.0.1, dbt-core 1.11.17, dbt-duckdb 1.11.1, dagster 1.13.30, pandas, numpy, scipy, pyarrow, beautifulsoup4, lxml, matplotlib, pytest; image dựng từ bản ghim; seed cố định cho mọi mô phỏng.",
-              "notes": "Starter đã chạy với Python 3.13, numpy 2.5, pandas 3.1, scipy 1.18, duckdb 2.0.1 (requirements.txt ghim ==): bản của bạn khác thì ghi vào ADR.\nuv sync --locked báo lỗi khi lockfile lệch với pyproject.toml thay vì tự cập nhật: https://docs.astral.sh/uv/concepts/projects/sync/",
-              "outs": [
-                {
-                  "key": "py-env",
-                  "name": "Môi trường Python đã ghim",
-                  "ref": "requirements-lake.txt",
-                  "note": "requirements.txt, requirements-lake.txt ghim ==; image Dagster và CI dựng từ đây"
-                }
-              ],
-              "ins": [
-                "stack-adr"
-              ]
-            },
-            {
-              "title": "Viết docker-compose.yml (Compose Services)",
-              "doneWhen": "infra/docker-compose.yml như starter: postgres, minio, minio-init, polaris-bootstrap, polaris, polaris-init, dagster (dagster dev: webserver và daemon), superset, superset-init; tools (make smoke, make test) và dagster-lite (make up-lite) chỉ chạy khi gọi; image ghim tag; healthcheck; volume có tên; cổng chỉ ở 127.0.0.1 (3000 Dagster, 8088 Superset, 8181 Polaris, 9001 MinIO console).",
-              "notes": "Compose chỉ chờ container chạy, không chờ sẵn sàng: healthcheck + depends_on condition service_healthy; job chạy một lần dùng service_completed_successfully: https://docs.docker.com/compose/how-tos/startup-order/\nBộ nhớ theo bảng của nhóm: khoảng 3–3,5 GB cho stack Phase 1 (Superset lớn nhất); laptop ít RAM thì tắt Superset khi chạy pipeline.\nPostgres chỉ giữ Polaris; Dagster và Superset giữ metadata trong SQLite (khác tài liệu nhóm: ghi vào ADR). RAM đo trên starter: Dagster khoảng 550 MB, Polaris 350 MB, Superset 220 MB, MinIO 200 MB, Postgres 40 MB.\nHealthcheck của Polaris: image không có curl, hỏi /q/health/ready bằng /dev/tcp của bash; polaris-bootstrap cần QUARKUS_DATASOURCE_JDBC_ADDITIONAL_JDBC_PROPERTIES_CURRENTSCHEMA: public.",
-              "outs": [
-                {
-                  "key": "compose-file",
-                  "name": "File cấu hình Compose",
-                  "ref": "infra/docker-compose.yml",
-                  "note": "Dịch vụ, image ghim tag, cổng, volume, healthcheck, mạng nội bộ"
-                }
-              ],
-              "ins": [
-                "stack-adr",
-                "py-env"
-              ]
-            },
-            {
-              "title": "Tách secret và dọn repo (.env, .gitignore)",
-              "doneWhen": "infra/.env.example đủ biến với giá trị giả; make up tự chép thành infra/.env; .env, data/, results/, *.parquet, *.duckdb trong .gitignore; git status sạch sau khi tải dữ liệu.",
-              "outs": [
-                {
-                  "key": "env-template",
-                  "name": "Mẫu biến môi trường",
-                  "ref": "infra/.env.example",
-                  "note": "Mọi biến compose và job cần, giá trị giả; chép thành .env rồi sửa"
-                }
-              ],
-              "ins": [
-                "compose-file"
-              ],
-              "notes": "Dagster và thử khói không nhận biến root nào của .env: chỉ đọc credential của ba principal trong volume polaris_credentials."
-            },
-            {
-              "title": "Catalog Polaris, Postgres và phân quyền (Polaris RBAC)",
-              "doneWhen": "infra/polaris/bootstrap.py (service polaris-init, chạy lại được) tạo catalog epl_lakehouse trên s3://epl-warehouse/warehouse (kmsUnavailable, pathStyleAccess), sáu namespace bronze, silver, gold_staging, gold, quarantine, ops; principal svc_ingest (ghi thêm bronze, quarantine, ops, không TABLE_DROP), svc_transform (đọc bronze; ghi silver, gold_staging, gold, quarantine, ops), svc_bi (chỉ đọc gold, ops); credential mỗi principal trong volume polaris_credentials.",
-              "notes": "Polaris gom principal vào principal role, gán catalog role mang quyền như TABLE_READ_DATA: https://polaris.apache.org/releases/1.9.0/managing-security/access-control/\nQuickstart dùng metastore trong bộ nhớ: khởi động lại là mất catalog; dùng PostgreSQL: https://polaris.apache.org/releases/1.9.0/metastores/\nDuckDB gắn catalog REST bằng ATTACH … (TYPE iceberg); cú pháp đổi giữa các bản, mở trang của đúng bản đang ghim: https://duckdb.org/docs/2.0/core_extensions/iceberg/catalogs\nCredential vending: Polaris xin MinIO (STS) khoá S3 ngắn hạn cho đúng thư mục của một bảng, đúng quyền của principal; nên svc_transform đọc bronze được nhưng ghi thì MinIO trả 403. MinIO từ chối session policy có khoá KMS: storage config ghi kmsUnavailable.",
-              "outs": [
-                {
-                  "key": "catalog-config",
-                  "name": "Catalog và phân quyền",
-                  "ref": "infra/polaris/bootstrap.py",
-                  "note": "Catalog, sáu namespace, ba principal và quyền; credential vending theo bảng"
-                }
-              ],
-              "ins": [
-                "compose-file",
-                "env-template"
-              ]
-            },
-            {
-              "title": "Dựng Dagster (Dagster Code Location)",
-              "doneWhen": "orchestration/definitions.py nạp được (dagster dev -m orchestration.definitions); http://127.0.0.1:3000 thấy job epl_batch, 12 asset, lịch 04:00 UTC; mỗi asset ghi một dòng ops.pipeline_runs với run_id của Dagster.",
-              "notes": "Dagster xem pipeline là tài sản dữ liệu (bảng) có phụ thuộc, thấy bảng nào cũ, lần chạy nào hỏng: https://dagster.io/docs/getting-started/quickstart\nLịch của nhóm (chạy hằng ngày, bảo trì Iceberg hằng tuần) viết cho dữ liệu cập nhật liên tục; ở đây chạy tay hay theo tuần là đủ, ghi lý do. Asset gọi hàm của pipelines/, không chứa logic: README của starter có bảng module → asset Dagster / model dbt.\nAsset chạy lần lượt trong một tiến trình: hai asset cùng tạo một bảng Iceberg song song thì một bên lỗi already exists. Đọc ghi bảng qua orchestration/lakehouse.py (LakeStore cho stack, LocalStore cho make up-lite).",
-              "outs": [
-                {
-                  "key": "dagster-defs",
-                  "name": "Định nghĩa Dagster",
-                  "ref": "orchestration/definitions.py",
-                  "note": "Asset gọi hàm thuần của pipelines/; job epl_batch chạy lần lượt (in_process_executor); lịch hằng ngày"
-                }
-              ],
-              "ins": [
-                "compose-file"
-              ]
-            },
-            {
-              "title": "Lệnh dựng một lần và thử khói (Bootstrap and Smoke Test)",
-              "doneWhen": "make up tạo infra/.env nếu thiếu, chạy docker compose up -d --wait, in 5 dịch vụ (healthy) và URL (lần đầu 10–30 phút, sau đó khoảng một phút); make smoke (infra/smoke.py) in 16 dòng PASS, dòng cuối smoke: 16/16 PASS, khoảng 5 giây; chạy make up hai lần không lỗi.",
-              "notes": "docker compose up --wait chờ dịch vụ running hoặc healthy rồi mới trả về: https://docs.docker.com/reference/cli/docker/compose/up/\nĐầu ra mẫu của make smoke: PASS svc_bi denied READ on bronze -- GetTableInformation endpoint returned response code Forbidden_403 … Principal 'svc_bi' … (lớp catalog); PASS svc_transform denied WRITE on bronze -- HTTP Error: HTTP PUT error uploading to 's3://epl-warehouse/warehouse/bronze/…' (lớp MinIO; smoke.py cắt chi tiết ở 140 ký tự).\nLệnh, đầu ra, lỗi đã gặp: starter/infra/README.md; giải thích: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#kien-truc",
-              "outs": [
-                {
-                  "key": "bootstrap",
-                  "name": "Lệnh dựng và thử khói",
-                  "ref": "Makefile",
-                  "note": "make up, make smoke, make down; chứng minh catalog, quyền, ghi đọc Iceberg"
-                }
-              ],
-              "ins": [
-                "catalog-config",
-                "dagster-defs"
-              ]
+              "title": "Từ điển dữ liệu (Data Dictionary)",
+              "doneWhen": "data-dictionary.md có mọi cột của file thật.",
+              "notes": "Ghi: số cột bạn đếm."
             }
           ]
         },
         {
-          "title": "Bronze: nạp nguyên dạng (Bronze Ingestion)",
-          "goal": "File nguồn nằm nguyên byte ở landing; Bronze là bảng Iceberg chỉ thêm, mỗi dòng biết nó đến từ file nào, lần chạy nào; dòng hỏng cấu trúc vào quarantine, không lặng lẽ mất.",
-          "doneWhen": "make run ZENODO=/đường/dẫn/EPL.csv ra RUN_SUCCESS; bronze.zenodo_matches_raw có 9.880 dòng, 85 cột gốc + 5 cột nguồn gốc; bronze.wiki_manager_changes có 278 dòng, đủ 26/26 mùa, 0 ngày không đọc được; chạy lại cùng file không thêm dòng (log: raw file unchanged since the last load); mỗi asset một dòng ops.pipeline_runs.",
-          "notes": "Tầng nền tảng: mỗi nguồn một module Bronze; BQ mới chỉ thêm module ở đây khi cần dữ liệu chưa có (bước 16).\nCột nguồn gốc (tên như starter): _source_id, _ingested_at, _run_id (run_id của Dagster), _schema_version, _row_in_file. SHA-256 của file ghi một lần ở manifest, không lặp trên từng dòng; _event_ts của nhóm bỏ, vì dòng trận không có thời điểm sự kiện riêng.\nBronze giữ giá trị gốc, không sửa; sửa và đổi kiểu ở Silver.\nMỗi lần ghi vào bảng Iceberg qua catalog là một snapshot: dùng cho lineage và quay lại bản cũ: https://duckdb.org/docs/2.0/core_extensions/iceberg/writing_to_iceberg.html\nGiải thích nạp dữ liệu: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#thu-nap\nCông sức (ước lượng, một người): nửa ngày theo starter; tự viết bộ tách bảng Wikipedia thêm một ngày. Bảng đủ: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#cong-suc\nLệnh: make run ZENODO=/đường/dẫn/EPL.csv chạy cả job epl_batch (khoảng 75 giây, thêm khoảng 60 giây lần đầu để lấy 26 trang Wikipedia); bỏ ZENODO= thì asset bronze_zenodo_matches tự tải CSV (4,5 MB, kiểm SHA-256). ops.pipeline_runs: bronze_zenodo_matches 0.5 s 9880.",
+          "title": "Hạ tầng (Infrastructure as Code)",
+          "goal": "Dựng stack bằng một lệnh; lùi đúng mốc nếu kẹt.",
+          "doneWhen": "Mọi dịch vụ healthy, make smoke toàn PASS; ADR stack đã viết.",
+          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#kien-truc · Khi nào lùi: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#khi-nao-lui",
           "subs": [
             {
-              "title": "Landing: file gốc kèm checksum (Landing Zone)",
-              "doneWhen": "pipelines/ingestion/landing.py (land) chép CSV Zenodo nguyên byte vào data/landing/{source_id}/ingest_date=YYYY-MM-DD/ kèm file .sha256; chạy lại cùng nội dung thì không chép (already landed). Starter giữ landing trên đĩa của mình (data/ gắn vào container), không lên bucket: chỉ Polaris cầm khoá MinIO. HTML Wikipedia nằm ở data/cache/wikipedia/.",
-              "outs": [
-                {
-                  "key": "landing",
-                  "name": "Vùng landing",
-                  "ref": "pipelines/ingestion/landing.py",
-                  "note": "data/landing/: file gốc theo nguồn và ngày nạp, kèm SHA-256; không sửa, không xoá"
-                }
-              ],
-              "ins": [
-                "zenodo-pin",
-                "bootstrap"
-              ]
+              "title": "ADR stack và phiên bản (Stack ADR)",
+              "doneWhen": "ADR ghi stack, phiên bản ghim, phương án lùi; đã commit."
             },
             {
-              "title": "Asset Bronze chỉ thêm (Append-only Bronze)",
-              "doneWhen": "Asset bronze_zenodo_matches ghi bronze.zenodo_matches_raw bằng svc_ingest: 85 cột gốc + 5 cột nguồn gốc, _run_id là run_id của Dagster; file không đổi so với lần nạp trước (SHA-256 khớp) thì không ghi dòng nào; số dòng landing = bronze + quarantine.",
-              "notes": "Season đọc dạng chuỗi ngay từ đây. Tên cột có dấu gạch (HomeGoal-HalfTime): đổi sang snake_case ở Silver, giữ nguyên ở Bronze.\nChỉ thêm do quyền giữ: svc_ingest không có TABLE_DROP, svc_transform chỉ đọc bronze. Thêm cột vào bảng đã có thì make run đỏ: máy dev make clean rồi make up; dữ liệu thật ALTER TABLE … ADD COLUMN trước.",
-              "outs": [
-                {
-                  "key": "bronze-matches",
-                  "name": "Bảng Bronze trận đấu",
-                  "ref": "pipelines/ingestion/zenodo_matches.py",
-                  "note": "bronze.zenodo_matches_raw: giá trị gốc, cột nguồn gốc, chỉ thêm"
-                }
-              ],
-              "ins": [
-                "landing",
-                "data-dictionary",
-                "catalog-config"
-              ]
-            },
-            {
-              "title": "Cách ly dòng hỏng cấu trúc (Quarantine)",
-              "doneWhen": "contracts/schemas/zenodo_matches.schema.json (một phần của JSON Schema: type, required, enum, minimum, maximum, minLength, pattern) kiểm từng dòng: đủ cột, Season bốn chữ số, ngày trong khoảng, Result thuộc H / D / A, số không âm; thiếu cột thì dừng cả file; dòng sai vào bảng quarantine.zenodo_matches_rejected (error_reason, _row_in_file, raw_json, _run_id); ops.ingest_checks: rows_in = rows_bronze + rows_rejected; tests/ingestion/test_landing.py cài hai dòng hỏng thì hai dòng vào quarantine; file thật 0 dòng.",
-              "notes": "Quarantine chỉ cho dòng hỏng cấu trúc. Dòng đúng cấu trúc mà đáng ngờ (sút trúng đích > tổng cú sút) vẫn vào Silver, mang cờ chất lượng (bước 5).\nFile thật: một dòng có giờ ghi \"18:30:\" (2013); starter sửa ở Silver và đếm ở DQ-108, không đưa vào quarantine: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#thu-nap",
-              "outs": [
-                {
-                  "key": "quarantine",
-                  "name": "Quarantine và schema nguồn",
-                  "ref": "contracts/schemas/zenodo_matches.schema.json",
-                  "note": "Hợp đồng từng dòng; dòng sai vào quarantine.zenodo_matches_rejected kèm error_reason, run_id"
-                }
-              ],
-              "ins": [
-                "bronze-matches"
-              ]
-            },
-            {
-              "title": "Tách bảng thay HLV từ Wikipedia (Manager Changes Parsing)",
-              "doneWhen": "Asset bronze_wiki_managers đọc HTML đã lưu bằng Beautiful Soup thành bronze.wiki_manager_changes (kèm bronze.wiki_manager_coverage) (mùa, CLB, HLV đi, cách đi, ngày trống ghế, HLV đến, ngày bổ nhiệm, tạm quyền); 278 dòng, 0 CLB không ánh xạ được; test chạy trên HTML tự bịa, không cần mạng.",
-              "notes": "HTML không có schema; trang đổi bố cục là bộ tách gãy: báo lỗi rõ khi không thấy bảng, không trả bảng rỗng.\nBảng có cả thay HLV giữa hai mùa (ngày trước vòng 1): giữ, Silver lọc theo ngày: https://en.wikipedia.org/wiki/2021%E2%80%9322_Premier_League",
-              "outs": [
-                {
-                  "key": "bronze-managers",
-                  "name": "Bảng Bronze thay HLV",
-                  "ref": "pipelines/ingestion/wiki_managers.py",
-                  "note": "bronze.wiki_manager_changes: mỗi lần thay HLV một dòng, revision id của trang"
-                }
-              ],
-              "ins": [
-                "manager-source",
-                "landing"
-              ]
-            },
-            {
-              "title": "Nhật ký lượt chạy (Run Telemetry)",
-              "doneWhen": "ops.pipeline_runs: mỗi asset mỗi lượt một dòng (run_id của Dagster, asset, mode, finished_at, seconds, rows_out, tables), như record() trong orchestration/definitions.py; ops.ingest_checks: mỗi lần nạp một dòng (rows_in, rows_bronze, rows_rejected, landing); Dagster lưu log mỗi lượt theo run_id.",
-              "notes": "Trường log theo architecture.md của nhóm (mục Logging & Audit). run_id nối Dagster, Bronze, quarantine và ops.*: https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/project/premier-league-tracker",
-              "outs": [
-                {
-                  "key": "ops-runs",
-                  "name": "Nhật ký lượt chạy",
-                  "ref": "orchestration/definitions.py",
-                  "note": "ops.pipeline_runs, một dòng mỗi asset; dashboard Data Health và lineage đọc"
-                }
-              ],
-              "ins": [
-                "bronze-matches"
-              ]
+              "title": "Dựng và thử khói (make up, make smoke)",
+              "doneWhen": "Mọi dịch vụ healthy; make smoke toàn PASS, khớp Số phải ra.",
+              "notes": "Ghi: số PASS, số giờ sửa lỗi."
             }
           ]
         },
         {
-          "title": "Silver: khoá chuẩn, kiểu, chất lượng (Silver Layer)",
-          "goal": "Một trận, một đội, một trọng tài, một mùa có đúng một khoá; kiểu và ngày chuẩn; mọi phát hiện chất lượng dữ liệu thành luật có mã, không sửa lặng lẽ.",
-          "doneWhen": "dbt build xanh: make test in Done. PASS=49 WARN=6 ERROR=0 trên samples/, make run in silver_matches … dbt: PASS=47 WARN=8 ERROR=0 trên dữ liệu thật; silver.fact_match 9.880 dòng, silver.fact_team_match 19.760 dòng (520 đội–mùa, 46 CLB); luật chặn DQ-001…010 đều 0 vi phạm; số vi phạm của luật gắn cờ khớp số ghi ở ghi chú; docs/dq-issues.md có mỗi phát hiện.",
-          "notes": "Tầng nền tảng. dbt-duckdb đọc Bronze qua Polaris bằng svc_transform (dbt/macros/attach_bronze.sql) và build vào file DuckDB tạm của lượt chạy, không :memory:: bảng phải còn sau khi dbt thoát để asset silver_matches chép sang Iceberg (LakeStore.publish_build); không file .duckdb dùng chung giữa các tiến trình: https://github.com/duckdb/dbt-duckdb\nSố phải ra (starter, 29/11/2026), luật gắn cờ: DQ-101 sút trúng đích > tổng cú sút 3 trận; DQ-102 bàn > sút trúng đích 51; DQ-103 xG trống trước 2019/20 7.023; DQ-104 có số khán giả trong trận không khán giả 86 (đều ở đợt đá lại 2019/20); DQ-105 khán giả = 0 ngoài cửa sổ COVID 0; DQ-106 số khán giả chép từ dòng trên, khác sân 521; DQ-107 ≥ 3 thẻ đỏ một đội 1; DQ-108 giờ sai dạng 1; DQ-201 HLV Zenodo lệch Wikipedia 137/520 đội–mùa; DQ-202 tên trọng tài gần giống 0 (câu \"5 biến thể tên\" của tài liệu nhóm không thấy).\nLịch khán giả theo ngày, không theo Attendance: 9.408 trận bình thường, 387 không khán giả (2019/20: 92 từ 17/06/2020, 2020/21: 295), 85 trận có khán giả giới hạn (12/2020 theo vùng, từ 17/05/2021); Attendance ghi 0 cho 301/387 trận không khán giả.\nTrọng tài: 85 người (61 trước VAR, 41 thời VAR), 11 người chỉ bắt 1 trận: BQ-2 cần ngưỡng số trận.\nLuật và mã của starter: docs/dq-rules.md: https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/starter\nGiải thích làm sạch: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#lam-sach\nCông sức (ước lượng, một người): một tới hai ngày: bảy model SQL, test DQ, sổ lỗi dữ liệu; make test khoảng 40 giây. Bảng đủ: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#cong-suc",
+          "title": "Bronze: thu nạp (Bronze Ingestion)",
+          "goal": "Dữ liệu gốc vào Bronze nguyên dạng; nạp lại không nhân đôi.",
+          "doneWhen": "Hai asset bronze xanh; số dòng khớp Số phải ra.",
+          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#thu-nap · Số phải ra: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#khoi-dong",
           "subs": [
             {
-              "title": "Dự án dbt-duckdb đọc Iceberg (dbt Project)",
-              "doneWhen": "dbt/ như starter: dbt_project.yml, profiles.yml ba target (ci đọc samples/, lite đọc Parquet, dev đọc Iceberg qua Polaris); make test chạy dbt build --project-dir dbt --profiles-dir dbt --target ci xanh; trên stack, asset silver_matches chạy dbt build rồi chép bảng sang Iceberg; test error đỏ thì asset đỏ, không bảng nào được chép.",
-              "notes": "Starter không dùng dagster-dbt: một asset gọi dbt build (orchestration/definitions.py, run_dbt). Muốn mỗi model một asset thì dagster-dbt: https://dagster.io/docs/integrations/libraries/dbt",
-              "outs": [
-                {
-                  "key": "dbt-project",
-                  "name": "Dự án dbt",
-                  "ref": "dbt/dbt_project.yml",
-                  "note": "Ba target ci, lite, dev; sources Bronze; thư mục staging / silver / gold_staging"
-                }
-              ],
-              "ins": [
-                "bronze-matches",
-                "dagster-defs",
-                "py-env"
-              ]
+              "title": "Nạp hai nguồn (Bronze Assets)",
+              "doneWhen": "bronze_zenodo_matches và bronze_wiki_managers xanh; số dòng khớp Số phải ra.",
+              "notes": "Ghi: số dòng bạn ra."
             },
             {
-              "title": "Khoá chuẩn và bảng ánh xạ (Canonical Keys)",
-              "doneWhen": "dbt/seeds/team_name_map.csv như starter (tên đội trên Wikipedia → tên trong Zenodo); team_id là slug của tên Zenodo; dim_referee lấy tên trọng tài trong file; season_id dạng 2000-01; match_id = {season_id}_{Round hai chữ số}_{home}_{away}, như starter (ví dụ 2007-08_08_portsmouth_reading); test unique, not_null.",
-              "notes": "Giữ số vòng trong match_id như quy ước của nhóm ({season_id}_{gw}_…) và như starter; DQ-001 kiểm cả match_id lẫn cặp (mùa, đội nhà, đội khách), nên khoá vẫn duy nhất. Round không dùng để xếp thứ tự trận (từ 2019/20 không phải vòng đấu): xếp theo giờ bóng lăn.\nTên CLB đổi theo thời gian, CLB lên xuống hạng: một team_id cho một CLB qua mọi mùa: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#lam-sach",
-              "outs": [
-                {
-                  "key": "xref-seeds",
-                  "name": "Bảng ánh xạ khoá",
-                  "ref": "dbt/seeds/",
-                  "note": "team_name_map; khoá team_id, season_id, match_id"
-                }
-              ],
-              "ins": [
-                "dbt-project"
-              ]
-            },
-            {
-              "title": "Chuẩn hoá kiểu, ngày, thời kỳ (Types and Epochs)",
-              "doneWhen": "dbt/models/staging/stg_zenodo_matches.sql (lần nạp mới nhất, sửa giờ 18:30:, ép kiểu) và silver.fact_match (dbt/models/silver/fact_match.sql, giờ bóng lăn sang UTC bằng timezone('Europe/London', …)): kiểu đúng, ngày ISO, snake_case, NULL cho xG trống (xG chỉ dùng ở mùa qua DQ-301), cột thời kỳ (trước VAR 2000/01–2018/19, VAR từ 2019/20) và chế độ khán giả theo ngày (bình thường, không khán giả, giới hạn); silver.fact_team_match: mỗi trận hai dòng (đội, sân, thứ tự trận trong mùa theo ngày giờ).",
-              "notes": "Hai cú sốc phải là cột, không phải điều kiện viết rải rác trong SQL: VAR theo mùa, khán giả theo ngày: https://en.wikipedia.org/wiki/2019%E2%80%9320_Premier_League\nNgày khán giả vào lại 12/2020 tuỳ vùng: \"giới hạn\" chỉ nghĩa là được phép có khán giả ở một số nơi, không biết trận cụ thể nào có.",
-              "outs": [
-                {
-                  "key": "silver-models",
-                  "name": "Các model Silver",
-                  "ref": "dbt/models/silver/",
-                  "note": "fact_match, fact_team_match, dim_referee: kiểu chuẩn, khoá duy nhất, cột thời kỳ, chế độ khán giả"
-                }
-              ],
-              "ins": [
-                "xref-seeds",
-                "data-dictionary"
-              ]
-            },
-            {
-              "title": "HLV theo trận từ nguồn thứ hai (Manager Spells)",
-              "doneWhen": "silver.manager_events (tên như starter): mỗi lần thay HLV giữa mùa một dòng (mùa, đội, HLV đi, HLV đến, ngày trống ghế, ngày bổ nhiệm, tạm quyền, trận đầu không có HLV cũ); 195 lần thay HLV giữa mùa (178 lần người ra đi không phải HLV tạm quyền); bảng lệch với cột HLV của Zenodo được in ra.",
-              "notes": "Luật đối chiếu: mỗi lần thay → trận đầu không còn HLV cũ; Zenodo và Wikipedia khác nhau thì tin Wikipedia, ghi DQ-201 (mức warn).\nKhớp theo sự kiện chỉ 18/195, đều quanh dịp năm mới; theo đội–mùa 383/520: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#them-bq",
-              "outs": [
-                {
-                  "key": "manager-spells",
-                  "name": "Bảng thay HLV (silver.manager_events)",
-                  "ref": "pipelines/transform/managers.py",
-                  "note": "Mỗi lần thay giữa mùa: đội, HLV đi, đến, ngày, tạm quyền, trận sự kiện; BQ-3 đối chiếu"
-                }
-              ],
-              "ins": [
-                "bronze-managers",
-                "silver-models"
-              ]
-            },
-            {
-              "title": "Kiểm chất lượng và sổ lỗi dữ liệu (Data Quality Tests)",
-              "doneWhen": "docs/dq-rules.md và dbt/models/silver/schema.yml (test dq_rule mỗi luật, mã ở meta.rule_id) có mã DQ-0xx (error, chặn publish), DQ-1xx và DQ-2xx (warn, gắn cờ), DQ-301 (cách ly cột: xG hợp lý theo mùa, r với bàn thắng và với sút trúng đích ≥ 0,3; mùa trượt thì phân tích bỏ cột, lượt chạy đi tiếp), chiều (completeness, uniqueness, validity, consistency); dbt test cho từng mã; số vi phạm khớp starter.",
-              "notes": "severity error chặn publish (cổng WAP, bước 6); warn chỉ báo trên dashboard Data Health.\nSổ lỗi theo khuôn DL-08 của nhóm: triệu chứng, ảnh hưởng, nguyên nhân ghi rõ giả thuyết hay đã xác nhận; giới hạn lâu dài chuyển thành L-xx ở bước 17. Mục bắt buộc: xG từ 2019/20 không thuộc về trận (DQ-301 cách ly 7 mùa, 2.660 trận; ảnh hưởng BQ-1 bộ B, BQ-3 xGD): https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/project/premier-league-tracker",
-              "outs": [
-                {
-                  "key": "dq-tests",
-                  "name": "Bộ kiểm chất lượng",
-                  "ref": "dbt/models/silver/schema.yml",
-                  "note": "Luật DQ-xxx thành test dq_rule, severity error hay warn; DQ-301 ở dbt/models/gold_staging/"
-                },
-                {
-                  "key": "dq-issues",
-                  "name": "Sổ lỗi dữ liệu",
-                  "ref": "docs/dq-issues.md",
-                  "note": "Mỗi phát hiện: triệu chứng, ảnh hưởng, nguyên nhân, xử lý; trang giới hạn đọc"
-                }
-              ],
-              "ins": [
-                "silver-models",
-                "manager-spells"
-              ]
+              "title": "Nạp lại không thêm dòng (Idempotency)",
+              "doneWhen": "Chạy lại cùng file, số dòng Bronze không đổi."
             }
           ]
         },
         {
-          "title": "Mô hình dữ liệu, cổng WAP, dòng dõi (Data Model)",
-          "goal": "Bảng dùng chung có grain rõ; cơ chế WAP chạy cho mọi bảng gold_staging.* (cả bảng BQ cắm vào sau); truy được mỗi con số về lượt chạy và file nguồn.",
-          "doneWhen": "docs/data-model.md có sơ đồ, grain, khoá và quy ước bảng gold.bqN_*; make run: gold_audit xanh, promote_gold ghi 21 bảng gold.*; cài lỗi (xoá gold_staging.bq4_oc_asn) thì gold_audit đỏ, promote_gold không chạy, snapshot của gold.bq4_home_table giữ nguyên; dbt docs và snapshot Iceberg chỉ ra đường từ file Zenodo tới bảng Gold; make test xanh.",
-          "notes": "Tầng nền tảng. Mô hình sao của nhóm: fact_match (một dòng mỗi trận) + dim_team, dim_referee, dim_season; thêm fact_team_match (đội × trận) và silver.manager_events (mỗi lần thay HLV giữa mùa một dòng; dim_manager của nhóm, tên như starter). Bảng riêng của mỗi BQ (gold_staging.bqN_*) do bước của BQ ấy viết, qua cùng cổng.\nWrite-Audit-Publish: ghi bản chờ, kiểm, rồi mới công bố. Iceberg làm bằng nhánh audit-branch rồi fast_forward (thủ tục của Spark): https://iceberg.apache.org/docs/latest/branching/\nĐồ án làm theo cách của nhóm, không cần Spark: asset BQ ghi gold_staging.*; gold_audit kiểm (thiếu bảng, BQ không ra dòng nào); đạt thì promote_gold đổi từng bảng gold.* bằng BEGIN; DELETE; INSERT; COMMIT, một commit Iceberg; bảng mới hay đổi cột thì DROP + CREATE. Trượt thì dừng, Gold cũ vẫn phục vụ. Trước đó test dbt mức error dừng silver_matches, luật chặn dừng dq_gate (ghi ops.dq_results).\nIceberg không giữ thứ tự dòng: mỗi bảng ghi từ pandas mang cột _row_order, LakeStore.read sắp theo nó; thiếu cột này BQ-3 trên Iceberg ra mgr_null_mean_share 0,05039 thay vì 0,05097.\nGiải thích mô hình dữ liệu: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#mo-hinh-du-lieu\nCông sức (ước lượng, một người): một ngày theo starter; tự viết phần đọc ghi Iceberg (LakeStore) thêm một ngày. Bảng đủ: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#cong-suc",
+          "title": "Silver: làm sạch (Silver Layer)",
+          "goal": "Khoá chuẩn, kiểu đúng; mỗi lỗi dữ liệu có test hoặc cờ.",
+          "doneWhen": "dbt build không ERROR; sổ lỗi dữ liệu đã viết.",
+          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#lam-sach · Số phải ra: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#khoi-dong",
           "subs": [
             {
-              "title": "Mô hình dữ liệu và grain (Data Model and Grain)",
-              "doneWhen": "Mỗi bảng: một câu \"một dòng là …\", khoá, nguồn, cột tính; sơ đồ quan hệ fact ↔ dim; quy ước tên gold.bqN_* cho bảng của từng BQ.",
-              "notes": "Grain của lô Part 1, tên bảng như starter: gold.bq1_outliers_a, gold.bq1_outliers_b một dòng mỗi trận (mỗi bộ chiều một bảng); gold.bq2_referee_anom trọng tài × thời kỳ × loại thẻ; gold.bq3_cusum_path đội × trận giám sát × tín hiệu, gold.bq3_alarms một báo động, gold.bq3_manager_vs_change một lần thay HLV; gold.bq4_sprt_runs một lượt chạy, gold.bq4_home_table một mùa, gold.bq4_oc_asn một giá trị p. Mỗi BQ đọc bảng Silver, không đọc bảng Gold của BQ khác.",
-              "outs": [
-                {
-                  "key": "data-model",
-                  "name": "Mô hình dữ liệu",
-                  "ref": "docs/data-model.md",
-                  "note": "Bảng, grain, khoá, quan hệ, quy ước gold.bqN_*; báo cáo dùng nguyên sơ đồ"
-                }
-              ],
-              "ins": [
-                "silver-models",
-                "questions"
-              ]
+              "title": "Chạy dbt build (dbt Build)",
+              "doneWhen": "dbt build không ERROR; PASS, WARN khớp Số phải ra.",
+              "notes": "Ghi: PASS / WARN / ERROR bạn ra."
             },
             {
-              "title": "Nửa SQL của từng BQ trong gold_staging (Gold Staging Models)",
-              "doneWhen": "dbt/models/gold_staging/ như starter: bq1_match_totals, bq2_referee_cards, bq3_team_signal, bq4_season_results (nửa SQL của từng BQ) và dq_xg_seasons (DQ-301), build cùng Silver trong asset silver_matches, có test trong schema.yml; số dòng khớp Silver; không cột Season*, QualificationOrRelegation*, Attendance nào trong bảng phân tích.",
-              "outs": [
-                {
-                  "key": "gold-staging",
-                  "name": "Bảng gold_staging dùng chung",
-                  "ref": "dbt/models/gold_staging/",
-                  "note": "Nửa SQL của BQ và DQ-301 trước cổng; nửa Python do asset gold_bqN ghi"
-                }
-              ],
-              "ins": [
-                "data-model",
-                "dq-tests",
-                "manager-spells"
-              ]
-            },
-            {
-              "title": "Test chống rò rỉ thời gian (Point-in-time Tests)",
-              "doneWhen": "make test xanh với các test chống rò rỉ có sẵn của starter: tests/transform/test_silver.py::test_fact_match_shape_and_leakage_columns_dropped (bảng dùng chung không còn cột số cuối mùa SeasonPos*); tests/analytics/test_cusum.py::test_cusum_up_to_t_ignores_matches_after_t (đổi các trận sau mốc t, C⁺, C⁻, báo động tới t không đổi) và test_baseline_does_not_peek_at_the_monitored_season; tests/analytics/test_sprt.py::test_p1_does_not_peek_at_the_tested_seasons. BQ mới viết test của mình theo cùng khuôn ở bước của BQ ấy.",
-              "notes": "Khuôn chung: đổi dữ liệu sau mốc t (hay đổi mùa đang kiểm), rồi kiểm số tại t (hay mức nền, p1) không đổi. Test theo bảng Verification của architecture.md (Anti-Leakage), viết cho trận thay cho cầu thủ: https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/starter",
-              "outs": [
-                {
-                  "key": "pit-tests",
-                  "name": "Test điểm thời gian",
-                  "ref": "tests/analytics/test_cusum.py",
-                  "note": "Test chống rò rỉ: bảng dùng chung (test_silver.py), CUSUM (test_cusum.py), SPRT (test_sprt.py); khuôn cho BQ mới"
-                }
-              ],
-              "ins": [
-                "gold-staging"
-              ]
-            },
-            {
-              "title": "Cổng WAP: kiểm rồi mới công bố (Write-Audit-Publish)",
-              "doneWhen": "Asset gold_audit (sau mọi asset gold_bqN) và promote_gold trong orchestration/definitions.py: gold_audit đạt thì promote_gold chép mọi bảng gold_staging.* sang gold.*, mỗi bảng một commit Iceberg; cài lỗi (xoá gold_staging.bq4_oc_asn) thì gold_audit đỏ, promote_gold không chạy, snapshot id của gold.bq4_home_table không đổi.",
-              "notes": "Công bố hỏng vẫn quay lại được bằng snapshot Iceberg trước đó (rollback), theo architecture.md của nhóm. Bảng BQ mới không cần sửa cổng: cổng đọc mọi model trong gold_staging.\nCài lỗi: docker compose -f infra/docker-compose.yml exec dagster python -c \"from orchestration.lakehouse import store; s = store(); print(s.snapshot_id('gold', 'bq4_home_table')); s.con.execute('DROP TABLE lake.gold_staging.bq4_oc_asn')\", rồi docker compose -f infra/docker-compose.yml exec dagster dagster asset materialize -m orchestration.definitions --select gold_audit,promote_gold; in lại snapshot id; make run dựng lại bảng đã xoá.",
-              "outs": [
-                {
-                  "key": "gold-tables",
-                  "name": "Bảng Gold đã qua cổng",
-                  "ref": "orchestration/definitions.py",
-                  "note": "gold.* chỉ có bản đã qua gold_audit; mỗi bảng một snapshot; run_id trong ops.pipeline_runs"
-                }
-              ],
-              "ins": [
-                "gold-staging",
-                "pit-tests"
-              ]
-            },
-            {
-              "title": "Dòng dõi dữ liệu (Lineage)",
-              "doneWhen": "dbt docs generate cho đồ thị model; docs/lineage.md ghi cách truy một con số: bảng Gold → model dbt → snapshot Iceberg → _run_id → file landing (SHA-256) → DOI; làm thử cho một ô trên dashboard.",
-              "notes": "Tài liệu dbt có mã model, đồ thị DAG của dự án, test trên từng cột: https://docs.getdbt.com/docs/build/documentation\nBảng metadata $snapshots, $history của Iceberg cho biết lần ghi nào tạo bản nào (architecture.md, mục Logging & Audit).",
-              "outs": [
-                {
-                  "key": "lineage",
-                  "name": "Dòng dõi dữ liệu",
-                  "ref": "docs/lineage.md",
-                  "note": "Đường từ ô dashboard về DOI: model dbt, snapshot, run_id, SHA-256"
-                }
-              ],
-              "ins": [
-                "gold-tables",
-                "ops-runs"
-              ]
-            },
-            {
-              "title": "CI trên dữ liệu mẫu (Tests and CI)",
-              "doneWhen": ".github/workflows/ci.yml chạy make test (pytest và dbt build --target ci trên samples/, dữ liệu tự bịa có cài lỗi): 84 passed, 6 skipped (CI không có dữ liệu thật), Done. PASS=49 WARN=6 ERROR=0; xanh trên nhánh chính.",
-              "notes": "CI không tải dữ liệu thật; starter sinh giải 4 đội bịa, 2 mùa bằng samples/make_samples.py. CI không cần MinIO, Polaris: chạy dbt trên DuckDB đọc Parquet mẫu: https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/starter",
-              "outs": [
-                {
-                  "key": "ci",
-                  "name": "CI của đồ án",
-                  "ref": ".github/workflows/ci.yml",
-                  "note": "Lint, pytest, dbt build trên mẫu; README dẫn cách chạy lại"
-                }
-              ],
-              "ins": [
-                "pit-tests",
-                "gold-tables"
-              ]
+              "title": "Sổ lỗi dữ liệu (Data Issues Log)",
+              "doneWhen": "Mỗi lỗi đã đếm có một test hoặc một cột cờ."
             }
           ]
         },
         {
-          "title": "Luồng dữ liệu, tuỳ chọn (Phase 2 Streaming)",
-          "goal": "Cho thấy cùng catalog nhận được dữ liệu luồng: phát lại các trận của một mùa theo ngày qua Kafka, Spark Structured Streaming ghi Bronze và một bảng trực tiếp.",
-          "doneWhen": "docker compose --profile streaming up thêm Kafka KRaft và một job Spark; phát lại một mùa vào topic epl.match.events.v1; bronze.match_events và gold.match_live có dữ liệu; batch Phase 1 vẫn chạy như cũ.",
-          "notes": "Bước tuỳ chọn của tầng nền tảng: thiếu thời gian thì Skip cả bước; không BQ nào của Part 1 cần nó.\nDữ liệu là bảng trận lịch sử, không phải luồng thật: đây là phát lại để học kiến trúc Lambda của nhóm, nói rõ trong báo cáo.\nSystem design của dự án chỉ ghi stack Phase 1; làm bước này thì thêm Kafka ở Ingestion và Spark Structured Streaming ở Processing, và đọc cảnh báo của trang Checks (dữ liệu theo lô mà dùng công cụ luồng).\nSpark Structured Streaming: https://spark.apache.org/docs/latest/streaming/index.html\nGiải thích: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#kien-truc\nCông sức (ước lượng, một người): hai tới ba ngày, thêm khoảng 1,5 GB RAM; chỉ làm khi phần lô đã xanh. Bảng đủ: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#cong-suc\nKhông có đáp án tham chiếu trong starter: compose của starter không có Kafka, Spark; tự thêm service dưới profile streaming; phần lô (make run) phải chạy như cũ khi bật hay tắt profile.",
+          "title": "Mô hình dữ liệu và cổng WAP (Data Model)",
+          "goal": "Gold chỉ công bố khi qua cổng kiểm; lần được dòng dõi.",
+          "doneWhen": "Lỗi cài thử bị cổng chặn; make run promote đủ bảng Gold.",
+          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#mo-hinh-du-lieu",
+          "subs": [
+            {
+              "title": "Mô hình, grain, dòng dõi (Data Model)",
+              "doneWhen": "docs/data-model.md ghi grain, khoá; lần được từ file Zenodo tới một bảng Gold."
+            },
+            {
+              "title": "Cổng WAP chặn lỗi (Write-Audit-Publish)",
+              "doneWhen": "Cài lỗi: gold_audit đỏ, snapshot Gold không đổi.",
+              "notes": "Ghi: số bảng Gold sau make run."
+            }
+          ]
+        },
+        {
+          "title": "Luồng, tuỳ chọn (Phase 2 Streaming)",
+          "goal": "Thấy dữ liệu chảy theo luồng; thiếu thời gian thì bỏ.",
+          "doneWhen": "Spark ghi luồng vào Bronze; hoặc Skipped kèm một dòng Decision log.",
+          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#kien-truc",
           "subs": [
             {
               "title": "Phát lại trận vào Kafka (Match Replayer)",
-              "doneWhen": "pipelines/streaming/replayer.py đọc trận của một mùa từ Bronze theo ngày, gửi từng trận vào epl.match.events.v1 (lỗi vào epl.dlq.v1); chạy lại cùng mùa không gửi trùng (khoá match_id).",
-              "outs": [
-                {
-                  "key": "replayer",
-                  "name": "Bộ phát lại trận",
-                  "ref": "pipelines/streaming/replayer.py",
-                  "note": "Mùa, tốc độ phát; mỗi trận một sự kiện khoá match_id"
-                }
-              ],
-              "ins": [
-                "bronze-matches"
-              ]
+              "doneWhen": "Topic Kafka nhận sự kiện khi phát lại."
             },
             {
-              "title": "Spark ghi Bronze và bảng trực tiếp (Streaming Sink)",
-              "doneWhen": "Job Spark Structured Streaming đọc topic, ghi bronze.match_events và gold.match_live (bảng xếp hạng chạy theo trận) qua Polaris; độ trễ, lag ghi ops.system_metrics.",
-              "notes": "Thiếu RAM: tắt Superset khi chạy profile luồng (nhóm ước thêm khoảng 1,5 GB).",
-              "outs": [
-                {
-                  "key": "streaming-demo",
-                  "name": "Demo luồng (tuỳ chọn)",
-                  "ref": "infra/docker-compose.streaming.yml",
-                  "note": "Profile streaming: Kafka KRaft, job Spark, bảng gold.match_live; mở trong buổi demo",
-                  "final": true
-                }
-              ],
-              "ins": [
-                "replayer"
-              ]
+              "title": "Spark ghi vào Bronze (Streaming Sink)",
+              "doneWhen": "Bảng Bronze của luồng có dòng mới khi phát lại."
             }
           ]
         },
         {
           "title": "Sổ BQ (BQ Register)",
-          "goal": "Một sổ duy nhất cho mọi câu hỏi nghiệp vụ: câu hỏi nguyên văn của người đặt, nguồn, phương pháp, bảng Gold, hình, trạng thái; sổ luôn khớp với việc đang làm.",
-          "doneWhen": "docs/bq-register.md có bốn dòng BQ-1…BQ-4 của Part 1 đủ bảy cột; trạng thái mỗi dòng khớp bước của BQ ấy; lô BQ mới vào sổ trước khi làm.",
-          "notes": "Tầng câu hỏi: mỗi BQ là một phần cắm, đi theo công thức ở bước 16. Giải thích sổ: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#so-bq\nSổ BQ, mỗi dòng: mã · câu hỏi nguyên văn · nguồn · phương pháp · bảng Gold · hình · trạng thái.\n- BQ-1: Trận đấu nào bất thường về mặt thống kê trên nhiều khía cạnh cùng lúc? Thay vì chỉ tìm trận có nhiều bàn thắng nhất (ví dụ 7-0) hay nhiều thẻ phạt nhất, câu hỏi này đi tìm những trận đấu \"lệch pha\" toàn tập, vừa bùng nổ bàn thắng/cú sút (xG cao), vừa phạm lỗi dày đặc, vừa mưa thẻ phạt. · DS-01 Zenodo: bàn thắng, sút trúng đích, lỗi, thẻ vàng + đỏ; xG không dùng được (DQ-301) · z bền theo mùa + Mahalanobis trên MCD + Benjamini–Hochberg · gold.bq1_outliers_a, gold.bq1_outliers_b · bảng trận bị cờ, điểm z từng chiều · Đề xuất (starter có đáp án tham chiếu)\n- BQ-2: Tỷ lệ rút thẻ vàng/đỏ của từng trọng tài có khác biệt đáng kể so với mức trung bình của cả giải đấu không? Lấy mức rút thẻ trung bình của toàn bộ trọng tài làm chuẩn, vẽ ra một \"vùng an toàn\" (Decision Intervals). Ông trọng tài nào nằm vọt lên trên vùng này là quá nghiêm khắc, nằm tụt xuống dưới là quá hiền/dễ dãi. · DS-01: Referee, thẻ vàng, thẻ đỏ hai đội · ANOM theo thời kỳ, chỉnh quá phân tán · gold.bq2_referee_anom · phễu ANOM O/E theo trọng tài, mỗi thời kỳ · Đề xuất (starter có đáp án tham chiếu)\n- BQ-3: Tại thời điểm chính xác nào trong mùa giải, phong độ của một đội bóng thay đổi mang tính cấu trúc và sự thay đổi đó có trùng với lúc thay HLV không? Nhiều đội bóng sa sút từ từ (thua sát nút, sút kém hiệu quả dần) mà nhìn từng trận không thấy rõ. CUSUM cộng dồn các sai lệch nhỏ này lại để chỉ ra đúng vòng đấu (change-point) mà đội bóng bắt đầu \"rơi tự do\" hoặc \"hồi sinh\". Sau đó đối chiếu mốc thời gian đó với ngày bổ nhiệm HLV mới để xem \"thay tướng có đổi vận\" thật không. · DS-01: hiệu số bàn (hiệu số xG bỏ: DQ-301); DS-02 Wikipedia: ngày thay HLV · CUSUM hai phía + nền hoán vị · gold.bq3_cusum_path, gold.bq3_alarms, gold.bq3_manager_vs_change · tỉ lệ trùng thay HLV so với nền hoán vị · Đề xuất (starter có đáp án tham chiếu)\n- BQ-4: Lợi thế sân nhà có thực sự tồn tại về mặt thống kê không và nó có sụp đổ về mức may rủi (50-50) trong mùa giải COVID 2020/21 không có khán giả hay không? Thay vì đợi hết cả mùa giải 380 trận mới tổng kết, SPRT kiểm định tuần tự qua từng trận đấu: cộng dồn bằng chứng sau mỗi trận cho đến khi chạm ngưỡng kết luận (chấp nhận hay bác bỏ giả thuyết). Ta chạy thử nghiệm này tách biệt cho mùa COVID (Attendance = 0) và các mùa bình thường để xem mất khán giả thì đội chủ nhà mất lợi thế nhanh đến mức nào. · DS-01: Result, ngày giờ bóng lăn; lịch khán giả theo ngày · SPRT của Wald trên trận có thắng thua · gold.bq4_sprt_runs, gold.bq4_home_table, gold.bq4_oc_asn · số trận tới quyết định theo mùa, đường OC · Đề xuất (starter có đáp án tham chiếu)\nTrạng thái: Đề xuất → (Chờ người đặt) → Đang làm → Có kết quả; BQ bị thay giữ dòng, ghi \"Thay bằng BQ-n\" và lý do; dữ liệu không trả lời được và người đặt không nhận đại lượng thay thế: \"Không trả lời được với dữ liệu hiện có\", giữ dòng kèm lý do.\nCông sức (ước lượng, một người): nửa ngày. Bảng đủ: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#cong-suc",
+          "goal": "Mọi BQ ở một chỗ: câu hỏi, nguồn, phương pháp, trạng thái.",
+          "doneWhen": "docs/bq-register.md có bốn dòng BQ; mạch bốn hồi đã viết.",
+          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#so-bq",
           "subs": [
             {
-              "title": "Ghi lô Part 1 vào sổ (Register Part 1 Batch)",
-              "doneWhen": "Bốn dòng BQ-1…BQ-4: câu hỏi chép nguyên văn cả phần giải thích, ai dùng câu trả lời, hồi trong mạch kể, nguồn (DS-01, DS-02), phương pháp, bảng Gold, hình, trạng thái Đề xuất.",
-              "notes": "Tài liệu nhóm ghi tên cột kiểu football-data (FTHG, HS, HY, xGH, HomeAdvantageIndex, ManagerStartDate, var_incidents): không có trong file. Cột nguồn ở sổ ghi tên thật: HomeGoal, HomeShot, HomeOnTargetShot, HomeFoul, HomeYellow, HomeRed, XGHome, Referee, Result.\nBản sổ trên trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#so-bq",
-              "outs": [
-                {
-                  "key": "bq-register",
-                  "name": "Sổ BQ",
-                  "ref": "docs/bq-register.md",
-                  "note": "Mỗi BQ: câu hỏi nguyên văn, nguồn, phương pháp, bảng Gold, hình, trạng thái"
-                }
-              ],
-              "ins": [
-                "questions",
-                "scope"
-              ]
+              "title": "Ghi bốn BQ vào sổ (Register Part 1)",
+              "doneWhen": "Bốn dòng BQ nguyên văn, trạng thái Đang làm."
             },
             {
-              "title": "Mạch kể bốn hồi của lô Part 1 (Storyline)",
-              "doneWhen": "docs/storyline.md: bốn hồi, mỗi hồi một câu kết luận dự kiến, BQ và biểu đồ của nó; biểu đồ không phục vụ hồi nào thì bỏ.",
-              "notes": "Theo Part 1:\n- Hồi 1, giải đấu là một hệ thống: đường nền bàn thắng, tỉ lệ thắng sân nhà, thẻ, hiệu suất sút (bước 9).\n- Hồi 2, bất thường ở mức trận: BQ-1, BQ-2.\n- Hồi 3, gãy cấu trúc theo thời gian: BQ-3, ngày thay HLV chồng lên.\n- Hồi 4, hai thí nghiệm giải tự chạy: VAR và mùa không khán giả; BQ-4, theo dõi sự hồi phục tới 2025/26.\nMột bước pipeline chỉ tồn tại nếu sinh ra cột mà một BQ dùng: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#bai-toan",
-              "outs": [
-                {
-                  "key": "storyline",
-                  "name": "Mạch kể bốn hồi",
-                  "ref": "docs/storyline.md",
-                  "note": "Bốn hồi, BQ và biểu đồ của mỗi hồi; dashboard và slide đi theo thứ tự này"
-                }
-              ],
-              "ins": [
-                "bq-register"
-              ]
-            },
-            {
-              "title": "Giữ sổ khớp với việc (Keep Register Current)",
-              "doneWhen": "Mỗi khi một bước BQ đổi trạng thái (Chờ người đặt, Đang làm, Có kết quả, Thay bằng BQ-n, Không trả lời được với dữ liệu hiện có), dòng sổ đổi cùng ngày; \"Có kết quả\" chỉ khi đủ mọi \"Done when\" của công thức ở bước 16.",
-              "notes": "Đổi trạng thái là một quyết định: ghi Decision log, gắn bước của BQ ấy: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#so-bq"
-            },
-            {
-              "title": "Nhận lô BQ mới (New Batch Intake)",
-              "doneWhen": "Lô mới (Part 2, …) vào sổ với trạng thái Đề xuất, câu hỏi nguyên văn; mỗi BQ mới có một bước \"BQ-n: …\" lập theo bước 16; phạm vi và kế hoạch phân tích cập nhật có ghi ngày.",
-              "notes": "BQ mới đổi kế hoạch đã khoá thì ghi vào mục \"Sai lệch so với kế hoạch\" (bước 9), không sửa lặng lẽ: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#them-bq"
+              "title": "Mạch kể bốn hồi (Storyline)",
+              "doneWhen": "Mỗi hồi một đoạn, trỏ tới BQ của nó."
             }
           ]
         },
         {
-          "title": "Khám phá dữ liệu và khoá kế hoạch (EDA and Analysis Plan)",
-          "goal": "Dựng đường nền của giải (hồi 1), biết phân phối và độ quá phân tán; khoá kế hoạch phân tích và ngày đóng băng dữ liệu trước khi nhìn kết quả của các BQ.",
-          "doneWhen": "docs/eda-findings.md trả lời: dải ổn định của từng chỉ số theo mùa, Poisson hay quá phân tán, đổi gì quanh 2019/20 và 2020/21; docs/analysis-plan.md có tag git plan-locked và mục \"Sai lệch so với kế hoạch\".",
-          "notes": "Khoá kế hoạch trước khi chạy phương pháp trên dữ liệu thật: đổi ngưỡng, h, p sau khi nhìn kết quả làm mất ý nghĩa của α, β, ARL.\nKế hoạch đã khoá của starter: README, mục \"Locked analysis plan\"; mọi giá trị cũng nằm trong Params của từng module: https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/starter\nGiải thích: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#eda và https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#ke-hoach-phan-tich\nCông sức (ước lượng, một người): một ngày rưỡi: EDA một ngày, khoá kế hoạch nửa ngày. Bảng đủ: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#cong-suc",
+          "title": "EDA và khoá kế hoạch (EDA and Analysis Plan)",
+          "goal": "Hiểu dữ liệu rồi khoá tham số, trước khi thấy kết quả thật.",
+          "doneWhen": "EDA trả lời ba câu của trang; tag plan-locked đã đẩy lên.",
+          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#eda · Kế hoạch: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#ke-hoach-phan-tich",
           "subs": [
             {
-              "title": "Đường nền của giải, hồi 1 (Baseline Profiling)",
-              "doneWhen": "notebooks/01_baseline.ipynb đọc silver.fact_match, silver.fact_team_match (chưa chạy phương pháp BQ nào): theo mùa, bàn thắng mỗi trận, tỉ lệ H / D / A, thẻ, lỗi, cú sút, sút trúng đích; dải ổn định; mọi hình chạy lại được.",
-              "notes": "Số phải ra: 2020/21 nhà thắng 37,9%, hoà 21,8%, khách thắng 40,3%, mùa duy nhất khách thắng nhiều hơn; trong trận có thắng thua 2000/01–2018/19, đội nhà thắng 0,6219.\nThẻ mỗi trận: vàng 3,154 trước VAR, 3,597 thời VAR; đỏ 0,157 và 0,117: so theo thời kỳ ở BQ-2, chuẩn hoá theo mùa ở BQ-1: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#eda",
-              "outs": [
-                {
-                  "key": "eda-notebook",
-                  "name": "Notebook đường nền",
-                  "ref": "notebooks/01_baseline.ipynb",
-                  "note": "Đường nền theo mùa của mọi chỉ số BQ dùng; chạy lại từ gold.*"
-                }
-              ],
-              "ins": [
-                "gold-tables"
-              ]
+              "title": "Khám phá dữ liệu (EDA)",
+              "doneWhen": "docs/eda-findings.md trả lời ba câu của trang."
             },
             {
-              "title": "Kiểm phân phối và quá phân tán (Dispersion Check)",
-              "doneWhen": "φ = Pearson χ² / df cho thẻ mỗi trận (theo trọng tài, thời kỳ) và hiệu số bàn mỗi trận (theo đội); ghi dùng Poisson hay chỉnh quá phân tán, tự tương quan của chuỗi trận một đội.",
-              "notes": "Quá phân tán khi so các đơn vị và cách xử lý: Spiegelhalter (2005): https://pmc.ncbi.nlm.nih.gov/articles/PMC1744077",
-              "outs": [
-                {
-                  "key": "eda-findings",
-                  "name": "Kết luận EDA",
-                  "ref": "docs/eda-findings.md",
-                  "note": "Dải ổn định, φ, tự tương quan, đổi quanh hai cú sốc; các BQ đọc"
-                }
-              ],
-              "ins": [
-                "eda-notebook"
-              ]
+              "title": "Đóng băng dữ liệu (Data Freeze)",
+              "doneWhen": "docs/data-freeze.md ghi ngày, SHA CSV, revision Wikipedia, snapshot Bronze."
             },
             {
-              "title": "Ngày đóng băng dữ liệu (Data Freeze)",
-              "doneWhen": "docs/data-freeze.md: ngày đóng băng trước buổi bảo vệ, phiên bản Zenodo + SHA-256, revision id của từng trang Wikipedia, snapshot Iceberg của gold.* dùng cho báo cáo; ghi Decision log.",
-              "notes": "Sau ngày này không nạp lại, không nâng phiên bản nguồn; số trong báo cáo, slide, dashboard demo đều lấy từ snapshot này: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#ke-hoach-phan-tich",
-              "outs": [
-                {
-                  "key": "data-freeze",
-                  "name": "Mốc đóng băng dữ liệu",
-                  "ref": "docs/data-freeze.md",
-                  "note": "Ngày, phiên bản nguồn, SHA-256, revision id, snapshot Gold dùng cho báo cáo"
-                }
-              ],
-              "ins": [
-                "zenodo-pin",
-                "gold-tables"
-              ]
-            },
-            {
-              "title": "Khoá kế hoạch phân tích (Analysis Plan Lock)",
-              "doneWhen": "docs/analysis-plan.md: với mỗi BQ trong sổ ghi giả thuyết, thống kê, tham số, ngưỡng, α, β, ARL0, cách kiểm soát số phép thử, mức nền, seed; commit rồi git tag plan-locked; mục \"Sai lệch so với kế hoạch\" có ngày, đổi gì, vì sao.",
-              "notes": "Tag git đánh dấu đúng commit đã khoá: https://git-scm.com/docs/git-tag\nĐổi kế hoạch sau tag không bị cấm: ghi vào mục sai lệch và báo cáo cả kết quả theo kế hoạch gốc. BQ thêm sau có mục riêng, khoá trước lượt chạy thật của nó.",
-              "outs": [
-                {
-                  "key": "analysis-plan",
-                  "name": "Kế hoạch phân tích đã khoá",
-                  "ref": "docs/analysis-plan.md",
-                  "note": "Giả thuyết, tham số, ngưỡng, seed mỗi BQ; tag plan-locked; mục sai lệch"
-                }
-              ],
-              "ins": [
-                "eda-findings",
-                "bq-register",
-                "data-freeze"
-              ]
+              "title": "Khoá kế hoạch (Analysis Plan Lock)",
+              "doneWhen": "docs/analysis-plan.md đủ tham số; tag plan-locked đã đẩy lên."
             }
           ]
         },
         {
-          "title": "Kiểm chứng phương pháp trước dữ liệu thật (Method Verification)",
-          "goal": "Mỗi phương pháp được chứng minh đúng theo ba tầng (ví dụ tính tay, mô phỏng biết trước đáp án, rồi dữ liệu thật); test viết trước khi thấy kết quả thật.",
-          "doneWhen": "tests/analytics/ có test tính tay và test mô phỏng cho cả bốn phương pháp, xanh trong CI; chỉ sau đó module phương pháp mới chạy trên gold.*; make test: 84 passed, 6 skipped sau make run (90 passed sau make run-lite hay run_local) và dbt Done. PASS=49 WARN=6 ERROR=0; venv không dbt, Dagster: 84 passed, 6 skipped khi có dữ liệu.",
-          "notes": "Ba tầng: (1) ví dụ nhỏ tính tay, đáp án ghi trong test; (2) dữ liệu mô phỏng có đáp án cài sẵn; (3) dữ liệu thật.\nMột phương pháp trượt tầng 1 hay 2 thì không chạy tầng 3; sửa code, không sửa test cho khớp. Starter: một test mô phỏng đã bắt được lỗi trong MCD (bước C dừng sau một vòng) trước lượt chạy thật.\nGiải thích kiểm chứng: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#kiem-chung\nCông sức (ước lượng, một người): một tới hai ngày. Bảng đủ: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#cong-suc",
+          "title": "Kiểm chứng (Method Verification)",
+          "goal": "Tin phương pháp trước khi chạy trên dữ liệu thật.",
+          "doneWhen": "Test tính tay và test mô phỏng xanh cho cả bốn phương pháp.",
+          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#kiem-chung · Số phải ra: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#khoi-dong",
           "subs": [
             {
-              "title": "Ví dụ tính tay (Hand-calculated Cases)",
-              "doneWhen": "tests/analytics/: z bền trên 5 số, giới hạn ANOM của 3 nhóm, chuỗi CUSUM 6 điểm, Λ của SPRT sau 4 trận; đáp án tính tay ghi trong chú thích test.",
-              "notes": "Viết test trước code (test đỏ là đúng lúc này).\nBiên Wald: A = (1 − β) / α, B = β / (1 − α); với α = 0,05, β = 0,10 thì ln A ≈ 2,890, ln B ≈ −2,251: https://projecteuclid.org/euclid.aoms/1177731118",
-              "outs": [
-                {
-                  "key": "hand-tests",
-                  "name": "Test tính tay",
-                  "ref": "tests/analytics/",
-                  "note": "Ca nhỏ có đáp án tính tay cho bốn phương pháp; chạy trong CI"
-                }
-              ],
-              "ins": [
-                "analysis-plan"
-              ]
+              "title": "Test tính tay (Hand-calculated Cases)",
+              "doneWhen": "Mỗi phương pháp có test tính tay xanh."
             },
             {
-              "title": "Thư viện phương pháp (Method Library)",
-              "doneWhen": "pipelines/analytics/outliers.py, anom.py, cusum.py, sprt.py: mỗi module có Params, hàm thuần, main(); không đọc catalog; test tính tay xanh.",
-              "notes": "h, ARL, OC, ASN tính bằng mô phỏng trong chính module, seed truyền vào; không dựa vào bảng tra của dữ liệu chuẩn cho đếm nhỏ: https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/starter",
-              "outs": [
-                {
-                  "key": "methods-lib",
-                  "name": "Thư viện phương pháp",
-                  "ref": "pipelines/analytics/",
-                  "note": "Hàm thuần của bốn phương pháp, Params; các bước BQ gọi"
-                }
-              ],
-              "ins": [
-                "hand-tests"
-              ]
-            },
-            {
-              "title": "Mô phỏng biết trước đáp án (Simulation with Known Answer)",
-              "doneWhen": "Mỗi phương pháp bắt được tín hiệu cài sẵn với tỉ lệ đúng như thiết kế (báo động giả gần α hay 1 / ARL0, phát hiện gần 1 − β); ví dụ CUSUM k = 0,5, h = 4 cho ARL0 ≈ 168 như bảng 9.3 của Montgomery.",
-              "notes": "Kết quả mô phỏng vào báo cáo (chương kiểm chứng): người chấm thấy phương pháp đúng trước khi thấy kết luận về giải: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#kiem-chung",
-              "outs": [
-                {
-                  "key": "sim-tests",
-                  "name": "Test mô phỏng",
-                  "ref": "tests/analytics/test_*.py",
-                  "note": "Phần tier 2 trong từng file test của phương pháp, như starter; báo cáo trích"
-                }
-              ],
-              "ins": [
-                "methods-lib"
-              ]
+              "title": "Mô phỏng biết đáp án (Known-answer Simulation)",
+              "doneWhen": "Mỗi phương pháp có test mô phỏng xanh; make test khớp Số phải ra.",
+              "notes": "Ghi: số test bạn ra."
             }
           ]
         },
         {
-          "title": "BQ-1: trận bất thường nhiều chiều (Outlier Detection)",
-          "goal": "Tìm những trận lệch cùng lúc ở nhiều chiều so với mùa của chính nó, tách lỗi dữ liệu khỏi trận thật sự lạ, kiểm soát số phép thử trên 9.880 trận.",
-          "doneWhen": "gold.bq1_outliers_a, gold.bq1_outliers_b qua cổng WAP; số trận bị cờ khớp starter (bộ A: 7; bộ B: 0 trận, không chạy vì không mùa nào qua DQ-301); mỗi trận bị cờ được đọc lại; dòng BQ-1 của sổ là Có kết quả.",
-          "notes": "BQ-1: Trận đấu nào bất thường về mặt thống kê trên nhiều khía cạnh cùng lúc?\nThay vì chỉ tìm trận có nhiều bàn thắng nhất (ví dụ 7-0) hay nhiều thẻ phạt nhất, câu hỏi này đi tìm những trận đấu \"lệch pha\" toàn tập, vừa bùng nổ bàn thắng/cú sút (xG cao), vừa phạm lỗi dày đặc, vừa mưa thẻ phạt.\nMột lần áp công thức thêm BQ (bước 16); nguồn đã có, không cần module Bronze mới.\nSửa phương pháp của tài liệu nhóm (\"multi-variate z-score + IQR\"): z bền (median / MAD) trong từng mùa; Mahalanobis trên MCD cho \"nhiều chiều cùng lúc\"; Benjamini–Hochberg q = 0,05.\nChi tiết phương pháp: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#bq-1\nCông sức (ước lượng, một người): một tới hai ngày theo starter, ba tới năm ngày khi tự viết phương pháp. Bảng đủ: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#cong-suc",
+          "title": "Bốn BQ (Business Questions)",
+          "goal": "Mỗi BQ có số, kết luận, dòng sổ cập nhật.",
+          "doneWhen": "Bốn dòng sổ ở trạng thái Có kết quả.",
+          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#phuong-phap",
           "subs": [
             {
-              "title": "Kiểm nguồn (Data Check)",
-              "doneWhen": "Bốn chiều có tên thật và đủ 26 mùa (tổng hai đội: bàn thắng, sút trúng đích, lỗi, thẻ vàng + đỏ); xG có mặt từ 2019/20 nhưng không qua DQ-301 (r với bàn thắng gần 0), nên bộ B không chạy: ghi thành phát hiện ở kết luận; trận có cờ DQ-101 gắn nhãn lỗi dữ liệu.",
-              "notes": "Hai bộ chiều: A không xG (26 mùa, 9.880 trận); B có xG chỉ trên mùa qua DQ-301 (hợp lý và có xG ở ≥ 95% số trận). File này: 2018/19 hợp lý nhưng có 197/380 trận, 2019/20–2025/26 không hợp lý; B có 0 trận. Sáu trận bộ B từng bị cờ (như Brighton–Man City 24/05/2023, tổng xG 6,1) là sản phẩm của xG gắn nhầm trận: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#bq-1"
+              "title": "BQ-1: trận bất thường (Outliers)",
+              "doneWhen": "Số khớp Kết quả thật của trang; kết luận đã viết; dòng sổ Có kết quả.",
+              "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#bq-1 · Ghi: số bạn ra, lệch gì."
             },
             {
-              "title": "Bảng Gold và dbt test (Gold Model)",
-              "doneWhen": "gold_staging.bq1_match_totals (dbt/models/gold_staging/bq1_match_totals.sql): một dòng mỗi trận, tổng từng chiều (bàn, sút trúng đích, lỗi, thẻ; xG chỉ ở mùa qua DQ-301); test khoá, 9.880 dòng; z bền theo mùa, MCD, BH tính ở Python (pipelines/analytics/outliers.py), không ở dbt; qua cổng WAP.",
-              "notes": "MAD bằng 0 (thẻ đỏ) thì lùi về IQR / 1,349, rồi độ lệch chuẩn, như starter.",
-              "outs": [
-                {
-                  "key": "bq1-gold",
-                  "name": "Bảng tổng theo trận của BQ-1",
-                  "ref": "dbt/models/gold_staging/bq1_match_totals.sql",
-                  "note": "Một dòng mỗi trận: tổng từng chiều, xG chỉ ở mùa qua DQ-301; z bền và d² ở Python"
-                }
-              ],
-              "ins": [
-                "gold-tables",
-                "analysis-plan"
-              ]
+              "title": "BQ-2: trọng tài và thẻ (ANOM)",
+              "doneWhen": "Số khớp Kết quả thật của trang; kết luận đã viết; dòng sổ Có kết quả.",
+              "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#bq-2 · Ghi: số bạn ra, lệch gì."
             },
             {
-              "title": "Phương pháp: MCD, Mahalanobis, FDR (Multivariate Flags)",
-              "doneWhen": "d² Mahalanobis trên MCD, p từ χ²(p), Benjamini–Hochberg q = 0,05; đếm số chiều |z| ≥ 2; bộ A: 7 trận bị cờ, 2 trận lệch ≥ 3 chiều; bộ B: không chạy (DQ-301).",
-              "notes": "Hàm khoảng cách bền: https://scikit-learn.org/stable/modules/generated/sklearn.covariance.MinCovDet.html\nHiệu chuẩn: 2,2% số trận có d² vượt phân vị 0,99 của χ² (lẽ ra 1%), nên p nhỏ hơn thật và BH không giữ FDR đúng 5%; starter không hiệu chuẩn lại (ghi giới hạn L-01): coi trận bị cờ là ứng viên xếp theo d², cần đọc lại, không phải kết luận.",
-              "outs": [
-                {
-                  "key": "bq1-table",
-                  "name": "Bảng trận bất thường",
-                  "ref": "pipelines/analytics/outliers.py",
-                  "note": "gold.bq1_outliers_a, gold.bq1_outliers_b: z từng chiều, d², p, q, số chiều vượt, cờ, bộ chiều"
-                }
-              ],
-              "ins": [
-                "bq1-gold",
-                "methods-lib"
-              ]
+              "title": "BQ-3: phong độ, thay HLV (CUSUM)",
+              "doneWhen": "Số khớp Kết quả thật của trang; kết luận đã viết; dòng sổ Có kết quả.",
+              "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#bq-3 · Ghi: số bạn ra, lệch gì."
             },
             {
-              "title": "Kết luận và dòng sổ (Conclusion and Register Update)",
-              "doneWhen": "docs/findings/bq-1.md: mỗi trận bị cờ: chiều nào vượt, lỗi dữ liệu hay trận thật (một trận 2001 có 57 lỗi, nghi lỗi ghi số); đoạn kết luận gắn nhãn, nêu việc bộ B bị bỏ vì xG sai; dòng sổ đủ cột, trạng thái Có kết quả.",
-              "notes": "Trận bị cờ là Quan sát, không phải giải thích; đừng đoán nguyên nhân khi không có dữ liệu: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#so-bq",
-              "outs": [
-                {
-                  "key": "bq1-findings",
-                  "name": "Kết luận BQ-1",
-                  "ref": "docs/findings/bq-1.md",
-                  "note": "Kết luận gắn nhãn Quan sát / Giả thuyết, giới hạn riêng; báo cáo đọc"
-                }
-              ],
-              "ins": [
-                "bq1-table"
-              ]
+              "title": "BQ-4: lợi thế sân nhà (SPRT)",
+              "doneWhen": "Số khớp Kết quả thật của trang; kết luận đã viết; dòng sổ Có kết quả.",
+              "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#bq-4 · Ghi: số bạn ra, lệch gì."
             }
           ]
         },
         {
-          "title": "BQ-2: ANOM thẻ phạt theo trọng tài (Analysis of Means)",
-          "goal": "Chỉ ra trọng tài nào rút thẻ nhiều hay ít hơn hẳn mức kỳ vọng của cùng thời kỳ, kiểm soát sai lầm cho cả nhóm trọng tài.",
-          "doneWhen": "gold.bq2_referee_anom qua cổng WAP: O/E, giới hạn Poisson và giới hạn chỉnh φ, cờ, cho từng thời kỳ × loại thẻ; số trọng tài trên biểu đồ và số cờ khớp starter; dòng BQ-2 của sổ là Có kết quả.",
-          "notes": "BQ-2: Tỷ lệ rút thẻ vàng/đỏ của từng trọng tài có khác biệt đáng kể so với mức trung bình của cả giải đấu không?\nLấy mức rút thẻ trung bình của toàn bộ trọng tài làm chuẩn, vẽ ra một \"vùng an toàn\" (Decision Intervals). Ông trọng tài nào nằm vọt lên trên vùng này là quá nghiêm khắc, nằm tụt xuống dưới là quá hiền/dễ dãi.\nMột lần áp công thức thêm BQ (bước 16); nguồn đã có.\nSửa phương pháp: tỉ lệ thẻ đổi theo thời kỳ (trước / sau VAR) và theo mùa; so thẻ thật với thẻ kỳ vọng của mùa (O / E) trong từng thời kỳ; chỉnh quá phân tán; ngưỡng số trận.\nGiới hạn ANOM, cỡ nhóm khác nhau: https://support.sas.com/documentation/cdl/en/qcug/68161/HTML/default/qcug_anom_sect080.htm\nKết luận là \"khác mức chung\", không phải \"thiên vị\": trọng tài được phân trận khác nhau (derby, trận lớn). Không ghi tên trọng tài trong sổ quản lý này.\nChi tiết phương pháp: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#bq-2\nCông sức (ước lượng, một người): một tới hai ngày theo starter, ba tới năm ngày khi tự viết phương pháp. Bảng đủ: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#cong-suc",
+          "title": "Trực quan (Data Visualization)",
+          "goal": "Dashboard trả lời thẳng từng BQ; có dashboard sức khoẻ dữ liệu.",
+          "doneWhen": "Hai dashboard mở được sau make run; mỗi BQ có panel trả lời nó.",
+          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#truc-quan",
           "subs": [
             {
-              "title": "Kiểm nguồn (Data Check)",
-              "doneWhen": "Referee không trống ở mọi trận (DQ-004), không có tên gần giống nhau (DQ-202 = 0); thẻ vàng, thẻ đỏ hai đội đủ 26 mùa; số trọng tài mỗi thời kỳ đã đếm.",
-              "notes": "85 trọng tài: 61 trước VAR, 41 thời VAR; 11 người chỉ 1 trận: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#bq-2"
+              "title": "Panel trả lời từng BQ (Product Dashboard)",
+              "doneWhen": "Panel đáp thẳng mỗi BQ: BQ-2 theo loại thẻ, BQ-3 báo động đội-ngày, BQ-4 lượt SPRT."
             },
             {
-              "title": "Bảng Gold và dbt test (Referee Card Rates)",
-              "doneWhen": "gold_staging.bq2_referee_cards (dbt/models/gold_staging/bq2_referee_cards.sql): một dòng mỗi trận với trọng tài, thời kỳ, thẻ vàng, thẻ đỏ; pipelines/analytics/anom.py gộp thành trọng tài × thời kỳ × loại thẻ: số trận, thẻ thật, thẻ kỳ vọng (tổng trung bình mùa trên các trận của trọng tài); ngưỡng ≥ 30 trận mỗi thời kỳ: 40/61 trước VAR, 25/41 thời VAR lên biểu đồ.",
-              "notes": "Thẻ vàng và thẻ đỏ báo riêng; đừng cộng thẳng.",
-              "outs": [
-                {
-                  "key": "bq2-rates",
-                  "name": "Tỉ lệ thẻ trọng tài",
-                  "ref": "dbt/models/gold_staging/bq2_referee_cards.sql",
-                  "note": "Một dòng mỗi trận: trọng tài, thời kỳ, thẻ vàng, thẻ đỏ; O, E, ngưỡng tính ở Python"
-                }
-              ],
-              "ins": [
-                "gold-tables",
-                "analysis-plan"
-              ]
-            },
-            {
-              "title": "Phương pháp: giới hạn ANOM, h bằng mô phỏng (Decision Limits)",
-              "doneWhen": "Giới hạn quyết định bất đối xứng: phân vị mô phỏng của O/E dưới H0 (nhị thức âm với φ), mức đuôi mỗi trọng tài chọn cho α = 0,05 cả biểu đồ; báo kèm dạng 1 ± h √(φ / E) √(1 − E / E_total) và h Šidák. Trước VAR thẻ vàng: φ = 1,10, h = 3,23, 3 trọng tài nghiêm, 5 dễ dãi; thời VAR thẻ vàng: 0 nghiêm, 1 dễ dãi; thẻ đỏ: không ai ngoài giới hạn, vì thiếu độ nhạy (E khoảng 5–75; dạng đối xứng cho giới hạn dưới âm ở 6/40 và 13/25 trọng tài).",
-              "notes": "Cỡ nhóm không đều và số đếm nhỏ thì không có bảng tra: mô phỏng, seed theo kế hoạch; thẻ đỏ cần giới hạn bất đối xứng (phân vị mô phỏng hay Poisson chính xác cho từng trọng tài): https://support.sas.com/documentation/cdl/en/qcug/68161/HTML/default/qcug_anom_sect080.htm",
-              "outs": [
-                {
-                  "key": "bq2-table",
-                  "name": "Bảng ANOM trọng tài",
-                  "ref": "pipelines/analytics/anom.py",
-                  "note": "gold.bq2_referee_anom: O/E, giới hạn, h, φ, cờ; bản Poisson và bản chỉnh"
-                }
-              ],
-              "ins": [
-                "bq2-rates",
-                "methods-lib"
-              ]
-            },
-            {
-              "title": "Chỉnh quá phân tán và hỗn hợp trận (Overdispersion)",
-              "doneWhen": "φ từ bước 9 và từ khớp mùa × trọng tài; báo cả giới hạn Poisson và giới hạn chỉnh φ, nêu trọng tài nào đổi cờ (starter: hai bản cùng kết luận); thử loại derby (IsDerby) để xem cờ có còn.",
-              "notes": "Quá phân tán khi so các đơn vị: Spiegelhalter (2005): https://pmc.ncbi.nlm.nih.gov/articles/PMC1744077",
-              "ins": [
-                "bq2-table",
-                "eda-findings"
-              ]
-            },
-            {
-              "title": "Kết luận và dòng sổ (Conclusion and Register Update)",
-              "doneWhen": "docs/findings/bq-2.md: số trọng tài ngoài giới hạn mỗi thời kỳ, O/E (nghiêm 1,13–1,23; dễ dãi 0,71–0,87), thẻ đỏ ghi là “không đủ nhạy”, không phải “trọng tài như nhau”; đoạn kết luận gắn nhãn; dòng sổ đủ cột, trạng thái Có kết quả.",
-              "notes": "Tên trọng tài chỉ nằm trong file kết quả, không chép vào sổ quản lý: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#so-bq",
-              "outs": [
-                {
-                  "key": "bq2-findings",
-                  "name": "Kết luận BQ-2",
-                  "ref": "docs/findings/bq-2.md",
-                  "note": "Kết luận gắn nhãn Quan sát / Giả thuyết, giới hạn riêng; báo cáo đọc"
-                }
-              ],
-              "ins": [
-                "bq2-table"
-              ]
-            }
-          ]
-        },
-        {
-          "title": "BQ-3: CUSUM phong độ và thay HLV (Change-point Detection)",
-          "goal": "Chỉ ra trận phong độ một đội bắt đầu đổi mang tính cấu trúc, và đối chiếu với ngày thay HLV bằng một tỉ lệ nền, không kết luận nhân quả.",
-          "doneWhen": "gold.bq3_cusum_path, gold.bq3_alarms và gold.bq3_manager_vs_change qua cổng WAP; số báo động, tỉ lệ trùng, p khớp starter; dòng BQ-3 của sổ là Có kết quả.",
-          "notes": "BQ-3: Tại thời điểm chính xác nào trong mùa giải, phong độ của một đội bóng thay đổi mang tính cấu trúc và sự thay đổi đó có trùng với lúc thay HLV không?\nNhiều đội bóng sa sút từ từ (thua sát nút, sút kém hiệu quả dần) mà nhìn từng trận không thấy rõ. CUSUM cộng dồn các sai lệch nhỏ này lại để chỉ ra đúng vòng đấu (change-point) mà đội bóng bắt đầu \"rơi tự do\" hoặc \"hồi sinh\". Sau đó đối chiếu mốc thời gian đó với ngày bổ nhiệm HLV mới để xem \"thay tướng có đổi vận\" thật không.\nLần áp công thức thêm BQ có nguồn mới: kiểm nguồn thấy cột HLV của Zenodo không định được ngày thay, nên nền tảng nhận DS-02 (Wikipedia) ở bước 2, module Bronze ở bước 4, mốc thay HLV ở bước 5. Đây là ví dụ mẫu của bước 16.\nChuỗi theo thứ tự trận của đội theo ngày giờ (cột Round không đáng tin). Tín hiệu: hiệu số bàn (26 mùa) và hiệu số xG (từ 2019/20).\nBẫy: đội bị sa thải HLV sau chuỗi trận tệ thường khá lên dù không đổi gì (hồi quy về trung bình): so với tỉ lệ nền, không kể chuyện.\nChi tiết phương pháp: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#bq-3\nCông sức (ước lượng, một người): một tới hai ngày theo starter, ba tới năm ngày khi tự viết phương pháp. Bảng đủ: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#cong-suc",
-          "subs": [
-            {
-              "title": "Kiểm nguồn (Data Check)",
-              "doneWhen": "Không có cột ngày thay HLV; HomeManager chỉ đổi ở trận đầu năm dương lịch mới (168/168), 2024/25 và 2025/26 không đổi lần nào; nguồn mới DS-02 có giấy phép, revision id, bảng Bronze (278 dòng, 26/26 mùa).",
-              "notes": "Ví dụ \"kiểm nguồn thấy thiếu → thêm nguồn, thêm module Bronze, không đổi phần nền tảng khác\": https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#them-bq"
-            },
-            {
-              "title": "Bảng Gold và mức nền Pha I (Phase I Baseline)",
-              "doneWhen": "Tín hiệu gold_staging.bq3_team_signal (dbt) từ silver.fact_team_match, đội × trận theo giờ bóng lăn: GD (xGD chỉ ở mùa qua DQ-301: không mùa nào, nên bỏ); μ0 = trung bình của đội ở mùa PL trước (425 đội–mùa), không có thì 10 trận đầu và giám sát từ trận 11 (95 đội–mùa); σ0 gộp trong đội của mùa trước (mùa đầu của dữ liệu: 10 vòng đầu, mọi đội giám sát từ trận 11); đóng băng trước khi giám sát.",
-              "notes": "Test chống rò rỉ của BQ này viết ở đây, theo khuôn test điểm thời gian của bước 6: đổi cả mùa đang giám sát (cộng, nhân, thêm nhiễu) thì μ0 và σ0 không đổi; starter: tests/analytics/test_cusum.py, test_baseline_does_not_peek_at_the_monitored_season.",
-              "outs": [
-                {
-                  "key": "bq3-baseline",
-                  "name": "Mức nền Pha I",
-                  "ref": "dbt/models/gold_staging/bq3_team_signal.sql",
-                  "note": "Đội × trận: GD (xGD chỉ ở mùa qua DQ-301), thứ tự trận; μ0, σ0 tính ở pipelines/analytics/cusum.py"
-                }
-              ],
-              "ins": [
-                "gold-tables",
-                "analysis-plan"
-              ]
-            },
-            {
-              "title": "Chọn h theo ARL bằng mô phỏng (ARL Simulation)",
-              "doneWhen": "k = 0,5; h = 4,171 cho ARL0 = 200 trận (mô phỏng kiểm lại 198,8); báo số báo động giả kỳ vọng mỗi mùa cả giải.",
-              "notes": "Đối chiếu ARL cho CUSUM bằng gói R spc khi dùng tín hiệu đếm: https://search.r-project.org/CRAN/refmans/spc/html/pois.cusum.crit.html",
-              "outs": [
-                {
-                  "key": "bq3-h",
-                  "name": "Hệ số h của CUSUM",
-                  "ref": "pipelines/analytics/cusum.py",
-                  "note": "k, h → ARL0, ARL1; seed cố định"
-                }
-              ],
-              "ins": [
-                "bq3-baseline",
-                "methods-lib"
-              ]
-            },
-            {
-              "title": "CUSUM hai phía và điểm đổi (Change Points)",
-              "doneWhen": "CUSUM dạng bảng hai phía, đặt lại sau báo động, điểm đổi là trận sau lần cuối S = 0; GD: 155 báo động (86 xuống, 69 lên), 24,0% đội–mùa có báo động (xáo thứ tự trận: 25,6%; mô phỏng chuỗi chuẩn độc lập: 15,2% trong 38 trận, 11,2% trong 28 trận).",
-              "notes": "Báo động không nhiều hơn khi xáo thứ tự trận: phần lớn phản ánh mức chênh so với mùa trước, không phải điểm gãy trong mùa. Ghi điều này ở kết luận.\nThống kê CUSUM (Page, 1954) và dạng có k, h: https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc323.htm",
-              "outs": [
-                {
-                  "key": "bq3-table",
-                  "name": "Bảng CUSUM đội",
-                  "ref": "pipelines/analytics/cusum.py",
-                  "note": "gold.bq3_cusum_path, gold.bq3_alarms: S⁺, S⁻, h, báo động, điểm đổi"
-                }
-              ],
-              "ins": [
-                "bq3-h",
-                "bq3-baseline"
-              ]
-            },
-            {
-              "title": "Đối chiếu với ngày thay HLV và tỉ lệ nền (Manager Change Comparison)",
-              "doneWhen": "Sự kiện = HLV chính thức ra đi giữa mùa, lần đầu mỗi đội–mùa; trùng = điểm đổi trong ± 3 trận; nền bằng 5.000 hoán vị vị trí sự kiện; GD: 11/150 (7,3%) so với nền 5,1% (p95 8,0%), p = 0,115.",
-              "notes": "HLV theo trận lấy từ Wikipedia (bước 5), không từ cột Zenodo. 6/11 lần trùng là phong độ đi xuống ngay trước khi HLV ra đi.\nKết luận là trùng thời điểm (Quan sát), không phải \"thay tướng làm đổi vận\".",
-              "outs": [
-                {
-                  "key": "bq3-managers",
-                  "name": "Đối chiếu thay HLV",
-                  "ref": "pipelines/analytics/cusum.py",
-                  "note": "gold.bq3_manager_vs_change: lần thay HLV, điểm đổi gần nhất, tỉ lệ trùng thật và nền, p"
-                }
-              ],
-              "ins": [
-                "bq3-table",
-                "manager-spells"
-              ]
-            },
-            {
-              "title": "Kết luận và dòng sổ (Conclusion and Register Update)",
-              "doneWhen": "docs/findings/bq-3.md: điểm đổi không trùng thay HLV nhiều hơn mức ngẫu nhiên; báo động phản ánh chênh so với mùa trước; giới hạn (bảng Wikipedia mùa cũ có thể thiếu dòng); dòng sổ đủ cột, trạng thái Có kết quả.",
-              "notes": "Kết luận gắn nhãn Quan sát; giới hạn chuyển vào trang giới hạn (bước 17): https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#so-bq",
-              "outs": [
-                {
-                  "key": "bq3-findings",
-                  "name": "Kết luận BQ-3",
-                  "ref": "docs/findings/bq-3.md",
-                  "note": "Kết luận gắn nhãn Quan sát / Giả thuyết, giới hạn riêng; báo cáo đọc"
-                }
-              ],
-              "ins": [
-                "bq3-managers"
-              ]
-            }
-          ]
-        },
-        {
-          "title": "BQ-4: SPRT lợi thế sân nhà (Sequential Probability Ratio Test)",
-          "goal": "Với từng mùa và đợt không khán giả, kết luận sớm nhất có thể đội nhà còn lợi thế hay đã về ngang khách, với sai lầm α, β đã khoá.",
-          "doneWhen": "gold.bq4_sprt_runs, gold.bq4_home_table và gold.bq4_oc_asn qua cổng WAP; quyết định và trận dừng của mỗi lượt chạy khớp starter; OC, ASN có từ mô phỏng; dòng BQ-4 của sổ là Có kết quả.",
-          "notes": "BQ-4: Lợi thế sân nhà có thực sự tồn tại về mặt thống kê không và nó có sụp đổ về mức may rủi (50-50) trong mùa giải COVID 2020/21 không có khán giả hay không?\nThay vì đợi hết cả mùa giải 380 trận mới tổng kết, SPRT kiểm định tuần tự qua từng trận đấu: cộng dồn bằng chứng sau mỗi trận cho đến khi chạm ngưỡng kết luận (chấp nhận hay bác bỏ giả thuyết). Ta chạy thử nghiệm này tách biệt cho mùa COVID (Attendance = 0) và các mùa bình thường để xem mất khán giả thì đội chủ nhà mất lợi thế nhanh đến mức nào.\nMột lần áp công thức thêm BQ (bước 16); nguồn đã có, thêm lịch khán giả theo ngày ở Silver.\nSửa giả thuyết của tài liệu nhóm (\"H0: p = 0,5, H1: p = 0,46\" với p là xác suất thắng sân nhà): hoà khoảng 25% nên P(thắng sân nhà) = 0,5 không phải \"50-50\", và 0,46 nhỏ hơn 0,5 thì không phải lợi thế.\nDùng: trên các trận có thắng thua, p = P(đội nhà thắng | không hoà); H0: p = 0,5, H1: p = 0,6219 (2000/01–2018/19); α = 0,05, β = 0,10. Không khán giả xác định theo ngày, không theo Attendance = 0. SPRT là kiểm định tỉ số hợp lý tần suất (Wald, 1945), không phải phương pháp Bayes.\nChi tiết phương pháp: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#bq-4\nCông sức (ước lượng, một người): một tới hai ngày theo starter, ba tới năm ngày khi tự viết phương pháp. Bảng đủ: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#cong-suc",
-          "subs": [
-            {
-              "title": "Kiểm nguồn (Data Check)",
-              "doneWhen": "Result khớp tỉ số (DQ-005 = 0); ngày giờ bóng lăn đọc được (DQ-108 đã sửa); lịch khán giả theo ngày có ba chế độ; Attendance không dùng.",
-              "notes": "Đợt không khán giả 17/06/2020–16/05/2021 (bỏ cửa sổ giới hạn), cả cửa sổ hạn chế là kiểm độ nhạy: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#bq-4"
-            },
-            {
-              "title": "Bảng Gold và giả thuyết (Hypotheses)",
-              "doneWhen": "gold_staging.bq4_season_results (dbt) và gold_staging.bq4_home_table (pipelines/analytics/sprt.py): mỗi mùa tỉ lệ H / D / A, P(nhà thắng | không hoà); p1 = 0,6219, biên −2,2513 / 2,8904, mỗi trận nhà thắng +0,2182, nhà thua −0,2794; danh sách lượt chạy: từng mùa, đợt không khán giả, chỉ đợt đá lại 2019/20.",
-              "notes": "p lịch sử ước lượng từ mùa không nằm trong giai đoạn đang kiểm, để không dùng chính dữ liệu kiểm làm giả thuyết. Test chống rò rỉ viết ở đây: đổi kết quả các mùa sau 2018/19 thì p1 không đổi (starter: tests/analytics/test_sprt.py, test_p1_does_not_peek_at_the_tested_seasons).",
-              "outs": [
-                {
-                  "key": "bq4-hyp",
-                  "name": "Bảng nhà / khách và giả thuyết",
-                  "ref": "dbt/models/gold_staging/bq4_season_results.sql",
-                  "note": "Mỗi mùa H / D / A, p̂; p1, H0, H1, α, β, biên"
-                }
-              ],
-              "ins": [
-                "gold-tables",
-                "analysis-plan"
-              ]
-            },
-            {
-              "title": "Phương pháp: SPRT theo từng khung giờ bóng lăn (Sequential Test)",
-              "doneWhen": "Λ cộng dồn theo trận có thắng thua, kiểm biên sau mỗi khung giờ bóng lăn (trận cùng giờ là một lần nhìn); 22/26 mùa nhận H1; nhận H0: 2015/16, 2020/21, 2021/22, 2024/25; đợt không khán giả nhận H0 ở trận quyết định thứ 140 (22/11/2020), p̂ = 0,497; chỉ đợt đá lại 2019/20: không kết luận. Mỗi lượt ghi cả p̂ cả lượt, p nhị thức so với 0,5, OC(p̂): 2015/16 dừng ở H0 dù p̂ cả mùa 0,575 (p = 0,015); số mùa có khán giả kỳ vọng dừng ở H0 do sai lầm loại II là 4,97 trên 25, thật là 3.",
-              "notes": "Xếp trận cùng giờ theo thứ tự khác làm điểm dừng đổi (123, 124, 126 hay 140): vì vậy kiểm theo khung giờ, có test bảo đảm thứ tự trong file không đổi kết quả.\nBiên Wald: nhận H1 khi Λ ≥ ln A, nhận H0 khi Λ ≤ ln B: https://projecteuclid.org/euclid.aoms/1177731118",
-              "outs": [
-                {
-                  "key": "bq4-table",
-                  "name": "Bảng SPRT sân nhà",
-                  "ref": "pipelines/analytics/sprt.py",
-                  "note": "gold.bq4_sprt_runs: một dòng mỗi lượt chạy: quyết định, trận dừng, p̂ cả lượt, p nhị thức, OC(p̂)"
-                }
-              ],
-              "ins": [
-                "bq4-hyp",
-                "methods-lib"
-              ]
-            },
-            {
-              "title": "OC và ASN bằng mô phỏng (Operating Characteristics)",
-              "doneWhen": "Mô phỏng 20.000 lần cạnh công thức Wald: p = 0,5: OC 0,950 / 0,954, ASN 65,1 / 68,8; p = 0,625: OC 0,089 / 0,080; cắt ở 286 trận: xác suất không kết luận cao nhất 6,1% (p = 0,575).",
-              "outs": [
-                {
-                  "key": "bq4-oc",
-                  "name": "OC và ASN của SPRT",
-                  "ref": "pipelines/analytics/sprt.py",
-                  "note": "Bảng p → P(nhận H0), ASN; báo cáo dùng để nói dừng sớm cỡ nào"
-                }
-              ],
-              "ins": [
-                "bq4-table"
-              ]
-            },
-            {
-              "title": "Kết luận và dòng sổ (Conclusion and Register Update)",
-              "doneWhen": "docs/findings/bq-4.md: lợi thế sân nhà có ở hầu hết các mùa; không khán giả thì về ngang (H0) sau 140 trận quyết định; vài mùa thường cũng dừng ở H0: ghi “đầu mùa hợp với 0,5 hơn p1”, không ghi “mất lợi thế”, kèm p̂ cả mùa; dòng sổ đủ cột, trạng thái Có kết quả.",
-              "notes": "Kết luận gắn nhãn Quan sát; giới hạn: khán giả giới hạn không biết trận cụ thể: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#so-bq",
-              "outs": [
-                {
-                  "key": "bq4-findings",
-                  "name": "Kết luận BQ-4",
-                  "ref": "docs/findings/bq-4.md",
-                  "note": "Kết luận gắn nhãn Quan sát / Giả thuyết, giới hạn riêng; báo cáo đọc"
-                }
-              ],
-              "ins": [
-                "bq4-table",
-                "bq4-oc"
-              ]
-            }
-          ]
-        },
-        {
-          "title": "Trực quan hoá: dashboard Superset (Data Visualization)",
-          "goal": "Dashboard sản phẩm có một panel cho mỗi BQ trong sổ, xếp theo bốn hồi; dashboard Data Health cho thấy độ mới, độ phủ, kết quả kiểm; Superset chỉ đọc gold.* và ops.*.",
-          "doneWhen": "make run in 11 dòng PASS superset (SELECT gold ra 26 dòng, INSERT bị chặn, SELECT bronze bị Polaris trả 403, mỗi biểu đồ trong tám biểu đồ có dữ liệu); hai dashboard epl-product và epl-data-health mở được trên máy sạch sau make up, make run; mọi biểu đồ theo luật biểu đồ; make export-bi ghi bi/superset/epl_dashboards.zip, make import-bi nạp lại được.",
-          "notes": "Kết nối theo architecture.md của nhóm: duckdb:///:memory: (duckdb-engine) ATTACH Polaris chỉ đọc bằng svc_bi; metadata của Superset nằm trong SQLite (volume superset_home). Lùi: make up-lite rồi nối URI duckdb:////ĐƯỜNG_DẪN_TUYỆT_ĐỐI/data/epl_local.duckdb?access_mode=read_only (DuckDB trong Superset phải đúng 2.0.1); starter chưa có service Superset cho đường này. Superset không lên sau 1 giờ: giữ stack, nộp hình results/fig/ từ make run-lite: https://superset.apache.org/user-docs/databases/supported/duckdb\nGiới hạn, biên, h tính sẵn ở Gold; Superset chỉ vẽ.\nSuperset không vẽ nổi biểu đồ bậc thang (ANOM, SPRT) hay tốn quá nhiều thời gian: dùng hình tĩnh của pipelines/reporting/figures.py (starter có 6 hình) trên trang HTML đọc cùng gold.*, ghi lý do vào Decision log; giữ Data Health trên Superset.\nGiải thích trực quan hoá: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#truc-quan\nCông sức (ước lượng, một người): kết nối chỉ đọc và biểu đồ BQ-4 có sẵn sau make run; bốn panel, Data Health, luật biểu đồ, bản xuất hai tới ba ngày. Bảng đủ: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#cong-suc",
-          "subs": [
-            {
-              "title": "Luật biểu đồ (Chart Rules)",
-              "doneWhen": "docs/chart-rules.md: tiêu đề là câu trả lời; trục có đơn vị; dòng nguồn (DOI Zenodo, CC BY-NC 4.0; Wikipedia, CC BY-SA 4.0); dòng bất định (giới hạn, khoảng tin cậy, số trận); đầu trang ghi độ mới, độ phủ; caveat L-xx; một biểu đồ một câu hỏi.",
-              "notes": "Tiêu đề kiểu \"2020/21: khách thắng nhiều hơn nhà\", không phải \"Tỉ lệ kết quả theo mùa\".\nLuật chung của nhóm (DB-01): mỗi chart một câu hỏi, một caveat ngắn; đầu mỗi page có freshness, coverage: https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/project/premier-league-tracker",
-              "outs": [
-                {
-                  "key": "chart-rules",
-                  "name": "Luật biểu đồ",
-                  "ref": "docs/chart-rules.md",
-                  "note": "Tiêu đề là câu trả lời, đơn vị, dòng nguồn, dòng bất định, caveat; mọi biểu đồ theo"
-                }
-              ],
-              "ins": [
-                "storyline"
-              ]
-            },
-            {
-              "title": "Kết nối Superset chỉ đọc (Read-only Serving)",
-              "doneWhen": "infra/superset/superset_config.py (attach_polaris: đăng nhập bằng svc_bi, ATTACH READ_ONLY, view gold.*, ops.*) và infra/superset/register.py: database “EPL lakehouse (svc_bi)” URI duckdb:///:memory:, allow_dml false; truy vấn gold.*, ops.* chạy, bronze.*, silver.* bị từ chối; SQL Lab chỉ thấy gold.*, ops.*; tài khoản xem có vai Viewer.",
-              "notes": "Test BI trong tài liệu nhóm: svc_bi đọc mọi view gold.*, ops.*, bị chặn ở bronze.*, silver.*; starter kiểm bằng infra/superset/register.py (11 dòng PASS): https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/project/premier-league-tracker\nĐăng nhập http://127.0.0.1:8088 bằng admin / mật khẩu trong infra/.env; Charts → BQ-4 home wins among decisive matches: đường 26 mùa, đáy ở 2020-21. Image phải là apache/superset:6.1.0-py312 (DuckDB 2.0 cần Python từ 3.11).",
-              "outs": [
-                {
-                  "key": "bi-conn",
-                  "name": "Kết nối Superset",
-                  "ref": "infra/superset/",
-                  "note": "Database svc_bi chỉ đọc, dataset trên gold.* và ops.*"
-                }
-              ],
-              "ins": [
-                "gold-tables",
-                "catalog-config"
-              ]
-            },
-            {
-              "title": "Dashboard sản phẩm theo sổ BQ (Product Dashboard)",
-              "doneWhen": "Dashboard epl-product, một panel mỗi BQ của sổ, theo bốn hồi. Starter (infra/superset/register.py, CHARTS) dựng: BQ-1 bảng từng dòng gold.bq1_outliers_a (trận bị cờ: z_goals, z_sot, z_fouls, z_cards, d2, p_value, pattern; xếp d2 giảm); BQ-2 đường gold.bq2_referee_anom (trục expected; ratio, ldl_adjusted, udl_adjusted; trước VAR, thẻ vàng); BQ-3 cột gold.bq3_summary (mgr_coincide_share so với mgr_null_mean_share, mgr_null_p95_share); BQ-4 đường gold.bq4_home_table (p_home_given_decisive theo season_id). Thêm: CUSUM một đội cho BQ-3, đường OC cho BQ-4; tiêu đề là câu trả lời.",
-              "notes": "Bộ lọc chung: mùa, thời kỳ, đội. BQ mới thêm panel mới, không sửa panel cũ.",
-              "outs": [
-                {
-                  "key": "product-dash",
-                  "name": "Dashboard sản phẩm",
-                  "ref": "bi/superset/epl_dashboards.zip",
-                  "note": "Một panel mỗi BQ; make export-bi ghi, make import-bi nạp lại"
-                }
-              ],
-              "ins": [
-                "bi-conn",
-                "chart-rules",
-                "bq1-table",
-                "bq2-table",
-                "bq3-managers",
-                "bq4-table"
-              ]
-            },
-            {
-              "title": "Dashboard sức khoẻ dữ liệu (Data Health Dashboard)",
-              "doneWhen": "Dashboard epl-data-health, starter dựng bốn panel: cột gold.dq_results (violations theo rule_id); bảng gold.dq_xg_seasons (coverage, r_xg_goals, r_xg_sot, usable: DQ-301); bảng ops.ingest_checks (rows_in, rows_bronze, rows_rejected, landing); bảng ops.pipeline_runs (asset, seconds, rows_out, run_id, mới nhất trước). Thêm: snapshot đang dùng, đường lineage của một ô.",
-              "notes": "Trang này là bằng chứng của phần quản trị dữ liệu; đừng bỏ khi thiếu thời gian.",
-              "outs": [
-                {
-                  "key": "health-dash",
-                  "name": "Dashboard sức khoẻ dữ liệu",
-                  "ref": "bi/superset/epl_dashboards.zip",
-                  "note": "Độ mới, độ phủ, DQ, quarantine, lượt chạy; cùng file xuất với dashboard sản phẩm"
-                }
-              ],
-              "ins": [
-                "bi-conn",
-                "ops-runs",
-                "quarantine",
-                "dq-tests",
-                "lineage"
-              ]
+              "title": "Dashboard sức khoẻ dữ liệu (Data Health)",
+              "doneWhen": "Data Health mở được, có lượt chạy và kết quả kiểm chất lượng."
             }
           ]
         },
         {
           "title": "Thêm một BQ (Add a Business Question)",
-          "goal": "Một công thức lặp lại được cho BQ-5, BQ-6… (và phần cầu thủ FPL nếu nhóm xác nhận). Luật: nguồn mới → Bronze + model Silver + luật DQ của nguồn ấy; mọi thứ khác chỉ ở tầng câu hỏi.",
-          "doneWhen": "Mỗi BQ mới có một bước \"BQ-n: …\" đi đủ tám bước con dưới đây, mỗi bước con đạt \"Done when\"; diff của BQ mới chỉ chạm tầng câu hỏi, một module, một dòng BQ(...) trong BQS, model dbt gold_staging/bqN_*.sql nếu có, và phần của nguồn mới nếu có (Bronze, model Silver, luật DQ của nguồn ấy).",
-          "notes": "Cách dùng: thêm bước \"BQ-n: tên (Method)\" sau bước BQ cuối; Duplicate tám bước con này rồi dời sang bước mới; đánh dấu Skipped bước con không cần (nguồn đã có). Bước 11–14 là bốn lần áp công thức cho lô Part 1; BQ-3 là ví dụ đủ nhất vì cần nguồn mới.\nNhóm xác nhận phần cầu thủ FPL (bước 1): mỗi use case UC-01, UC-02 là một BQ qua công thức này; kiểm nguồn sẽ cần nguồn cầu thủ (FPL) và module Bronze mới, giấy phép kiểm trước khi tải.\nGiải thích công thức: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#them-bq\nCông sức (ước lượng, một người): mỗi BQ không cần nguồn mới hai tới bốn ngày; cần nguồn mới thêm một tới hai ngày. Bảng đủ: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#cong-suc",
+          "goal": "Cắm một BQ mới vào tầng câu hỏi; nhân bản bước này cho mỗi BQ.",
+          "doneWhen": "Dòng sổ của BQ mới ở trạng thái cuối, kèm lý do.",
+          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#them-bq",
           "subs": [
             {
-              "title": "Viết câu hỏi vào sổ (Question)",
-              "doneWhen": "Dòng BQ-n trong sổ (bước 8): câu hỏi nguyên văn của người đặt, ai dùng câu trả lời để quyết định gì, thuộc hồi nào; trạng thái Đề xuất.",
-              "notes": "Ví dụ BQ-3: câu hỏi chép nguyên văn cả phần giải thích; người dùng là người phân tích CLB; hồi 3: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#so-bq"
+              "title": "Vào sổ, kiểm nguồn (Register and Data Check)",
+              "doneWhen": "Dòng sổ mới; cột cần dùng có thật, đủ mùa, hoặc đại lượng thay thế được xác nhận."
             },
             {
-              "title": "Kiểm nguồn: có cần nguồn mới không (Data Check)",
-              "doneWhen": "Mỗi cột cần dùng có tên thật, độ phủ theo mùa, có khớp trận không, luật DQ nếu có lỗi (đếm và đo trên file, đừng tin mô tả); thiếu hay sai thì có nguồn mới với giấy phép, bản ghim (SHA-256 hay revision id) và một module Bronze mới (bước 4) có test. Không có nguồn hợp lệ: đại lượng thay thế đã gửi người đặt xác nhận ở #hoi-nhom và ghi Decision log (trạng thái Chờ người đặt); không nhận và không có nguồn: dòng sổ ghi \"Không trả lời được với dữ liệu hiện có\" kèm lý do.",
-              "notes": "Ví dụ BQ-3: không có cột ngày thay HLV, HomeManager chỉ đổi ở trận đầu năm mới (168/168) → nguồn DS-02 Wikipedia, CC BY-SA 4.0, 278 dòng, 26/26 mùa; module pipelines/ingestion/wiki_managers.py.\nVí dụ không có dữ liệu: \"Đội nào phụ thuộc vào bàn thắng phút cuối?\" File không có phút ghi bàn, chỉ có tỉ số hiệp 1; phút ghi bàn là dữ liệu mức sự kiện (grain mới, fact_goal), FBref, Transfermarkt cấm cào. Không tự đổi câu hỏi: đề xuất đại lượng thay thế (điểm giành hay mất sau hiệp 1), chờ người đặt nhận: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#them-bq"
+              "title": "Code và test qua WAP (Code and Tests)",
+              "doneWhen": "make test xanh; bảng Gold mới được promote qua cổng WAP."
             },
             {
-              "title": "Model Silver và Gold (Silver and Gold Models)",
-              "doneWhen": "Luật: nguồn mới → Bronze + model Silver + luật DQ của nguồn ấy; mọi thứ khác chỉ ở tầng câu hỏi. Model Silver mới chỉ khi có nguồn mới (dữ liệu mức sự kiện là grain mới, ví dụ fact_goal); bảng gold_staging.bqN_* do run() của module trả về có grain, khoá ghi trong docs/data-model.md; chỉ đọc silver.*, không đọc bảng Gold của BQ khác; build xanh.",
-              "notes": "Ví dụ BQ-3: Silver thêm mốc thay HLV (mỗi lần thay → trận đầu không có HLV cũ, HLV tạm quyền tách riêng, pipelines/transform/managers.py); Gold thêm bq3_cusum_path, bq3_alarms, bq3_manager_vs_change: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#mo-hinh-du-lieu\nNửa SQL bằng dbt (tuỳ chọn): model dbt/models/gold_staging/bqN_*.sql, tên bắt đầu bằng id của BQ; asset silver_matches tìm theo tên (DBT_GOLD_STAGING), không sửa orchestration/definitions.py."
-            },
-            {
-              "title": "dbt test qua cổng WAP (dbt Tests)",
-              "doneWhen": "Test riêng của BQ (khoá, số dòng, chống rò rỉ); luật DQ mới của nguồn mới có mã và mức (chặn, gắn cờ, cách ly cột); cổng WAP promote bảng mới mà không sửa cổng.",
-              "notes": "Ví dụ BQ-3: DQ-201 (warn) Zenodo lệch Wikipedia 137/520 đội–mùa; test mức nền không nhìn mùa đang giám sát: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#lam-sach"
-            },
-            {
-              "title": "Phương pháp và kiểm chứng (Method and Verification)",
-              "doneWhen": "Module pipelines/analytics/{tên}.py: Params, run() thuần, main(), figures() nếu có hình; thêm một dòng BQ(...) vào BQS trong pipelines/analytics/__init__.py (id, nhãn, module, bảng Silver vào, bảng Gold ra, hàm hình); make test xanh (cả tests/infra/test_registry.py); make run: Dagster có asset gold_bqN, gold.bqN_* có dòng; tham số ghi vào kế hoạch (mục riêng của BQ, hay mục sai lệch nếu sau tag) và commit trước lượt chạy thật; test tầng 1 (tính tay) và tầng 2 (mô phỏng có đáp án) xanh trước tầng 3.",
-              "notes": "Ví dụ BQ-3: cusum.py, k = 0,5, h = 4,171 cho ARL0 = 200, nền 5.000 hoán vị; test CUSUM tính tay, ARL mô phỏng: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#kiem-chung\nDagster tự sinh asset gold_bqN từ BQS; gold_audit và promote_gold tự nhận bảng mới; run_local.py và pipelines/reporting/figures.py chỉ lặp qua BQS; tests/infra/test_registry.py giữ luật này."
-            },
-            {
-              "title": "Hình (Chart)",
-              "doneWhen": "Một panel mới trong dashboard sản phẩm theo luật biểu đồ: tiêu đề là câu trả lời, đơn vị, dòng nguồn ghi cả nguồn mới, dòng bất định; panel cũ không đổi.",
-              "notes": "Ví dụ BQ-3: tỉ lệ trùng thay HLV so với nền hoán vị; CUSUM một đội có vạch ngày thay HLV: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#truc-quan"
-            },
-            {
-              "title": "Kết luận (Conclusion)",
-              "doneWhen": "Đoạn kết luận gắn nhãn Quan sát / Giả thuyết, nói cả kết quả âm; giới hạn riêng của BQ thành L-xx ở trang giới hạn; số trong kết luận lấy từ snapshot đóng băng.",
-              "notes": "Ví dụ BQ-3: 11/150 trùng (7,3%) so với nền 5,1%, p = 0,115: không trùng nhiều hơn ngẫu nhiên; giới hạn: bảng Wikipedia mùa cũ có thể thiếu dòng: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#gioi-han"
-            },
-            {
-              "title": "Cập nhật sổ BQ (Register Update)",
-              "doneWhen": "Dòng sổ đủ nguồn, phương pháp, bảng Gold, hình; trạng thái Có kết quả (hay Không trả lời được với dữ liệu hiện có, kèm lý do); quyết định ghi Decision log gắn bước của BQ; báo cáo có mục của BQ mới.",
-              "notes": "Đóng dòng sổ là bước cuối; BQ thay BQ cũ thì giữ dòng cũ, ghi \"Thay bằng BQ-n\" và lý do: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#so-bq"
+              "title": "Panel, kết luận, cập nhật sổ (Wrap-up)",
+              "doneWhen": "Panel mới trong dashboard; kết luận đã viết; dòng sổ ở trạng thái cuối."
             }
           ]
         },
         {
-          "title": "Giới hạn, demo, báo cáo, tái lập (Limitations, Demo, Report, Reproducibility)",
-          "goal": "Người chấm thấy sản phẩm chạy thật trên máy sạch, hiểu mỗi BQ trả lời gì theo bốn hồi, biết phương pháp đã được kiểm chứng và giới hạn của dữ liệu.",
-          "doneWhen": "Máy sạch: clone, make up, chạy pipeline, mở hai dashboard trong một buổi; sổ BQ có bốn dòng Có kết quả; báo cáo có chương kiểm chứng, giới hạn, sai lệch so với kế hoạch; slide tập dượt đúng giờ.",
-          "notes": "Nói thật về big data: dữ liệu 4,5 MB, 9.880 dòng. Volume: không; Variety: CSV + HTML; Velocity: chỉ ở bước luồng tuỳ chọn; Veracity: trọng tâm (xG sai từ 2019/20, Attendance sai, cột HLV không dùng được, Round không đáng tin). Kiến trúc chọn vì quản trị dữ liệu, không vì dung lượng.\nTrích dữ liệu: tác giả, năm, tên bộ dữ liệu, phiên bản 1.1.0, DOI 10.5281/zenodo.22055597, CC BY-NC 4.0: https://zenodo.org/records/22055597\nGiải thích: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#gioi-han, https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#demo, https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#bao-cao, https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#tai-lap\nCông sức (ước lượng, một người): bốn tới năm ngày: giới hạn nửa ngày, demo một ngày, báo cáo và slide hai tới ba ngày, tái lập trên máy sạch nửa ngày. Bảng đủ: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#cong-suc",
+          "title": "Ra sản phẩm (Limitations, Demo, Report, Reproducibility)",
+          "goal": "Người chấm thấy hệ chạy trên máy sạch, hiểu kết quả và giới hạn.",
+          "doneWhen": "Máy sạch chạy lại được, đủ mục Xong của trang; báo cáo, slide đã nộp.",
+          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#gioi-han · https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#demo · https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#bao-cao · https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#tai-lap",
           "subs": [
             {
-              "title": "Giới hạn và tuyên bố (Limitations)",
-              "doneWhen": "report/limitations.md theo khuôn L-xx của nhóm: dữ liệu quan sát (không nhân quả), xG trống và sai từ 2019/20 (DQ-301), Attendance sai, cột HLV không dùng được và nguồn thay thế, khán giả giới hạn không biết trận cụ thể, trọng tài ít trận, thẻ đỏ thiếu độ nhạy, SPRT dừng ở H0 không phải “hết lợi thế”, đa kiểm định ở mức họ, p của BQ-1 là xấp xỉ, đội gặp khác nhau, hồi quy về trung bình ở BQ-3, rò rỉ đã chặn; mỗi giới hạn nói ảnh hưởng tới BQ nào và cách đã giảm nhẹ.",
-              "notes": "Mỗi L-xx là caveat ngắn trên biểu đồ liên quan (luật biểu đồ, bước 15): https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#gioi-han",
-              "outs": [
-                {
-                  "key": "limitations",
-                  "name": "Giới hạn và tuyên bố",
-                  "ref": "report/limitations.md",
-                  "note": "Mỗi L-xx: nguồn gốc, BQ bị ảnh hưởng, cách giảm nhẹ"
-                }
-              ],
-              "ins": [
-                "dq-issues",
-                "licence-log",
-                "eda-findings",
-                "bq3-findings"
-              ]
+              "title": "Giới hạn (Limitations)",
+              "doneWhen": "report/limitations.md có mọi giới hạn của trang và của hệ bạn dựng."
             },
             {
-              "title": "Tái lập trên máy sạch và kịch bản demo (Reproducibility and Demo Runbook)",
-              "doneWhen": "README: yêu cầu máy, make up, lệnh chạy pipeline cho đúng mốc đóng băng, URL hai dashboard, cách tải dữ liệu (không kèm file thô); số ra khớp bảng \"Số phải ra\" của starter; docs/demo.md: các bước theo thời lượng giảng viên cho, phương án khi Docker hay mạng lỗi (video quay sẵn, ảnh dashboard).",
-              "notes": "Thử trên máy sạch hay máy ảo trước buổi bảo vệ ít nhất một lần; ghi thời gian dựng (starter: lần đầu tải khoảng một phút, các lần sau khoảng 37 giây): https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#tai-lap",
-              "outs": [
-                {
-                  "key": "readme",
-                  "name": "README và kịch bản demo",
-                  "ref": "README.md",
-                  "note": "Dựng, chạy, mở dashboard trên máy sạch; docs/demo.md là kịch bản",
-                  "final": true
-                }
-              ],
-              "ins": [
-                "bootstrap",
-                "ci",
-                "product-dash",
-                "health-dash",
-                "data-freeze"
-              ]
+              "title": "Chốt snapshot Gold (Gold Snapshot)",
+              "doneWhen": "Ghi run_id và snapshot_id mọi bảng Gold của lượt chạy cuối."
             },
             {
-              "title": "Viết báo cáo (Report)",
-              "doneWhen": "report/: bài toán và hai tầng (nền tảng, sổ BQ), nguồn và giấy phép, kiến trúc lakehouse, mô hình dữ liệu, chất lượng dữ liệu và lineage, kế hoạch đã khoá và sai lệch, kiểm chứng phương pháp, mỗi BQ một mục (giả thuyết, tham số, kết quả, biểu đồ), giới hạn, kết luận.",
-              "notes": "Mỗi con số trong báo cáo dẫn về bảng Gold, snapshot đóng băng và biểu đồ của nó: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#bao-cao",
-              "outs": [
-                {
-                  "key": "report",
-                  "name": "Báo cáo đồ án",
-                  "ref": "report/",
-                  "note": "Bản nộp; mỗi kết quả dẫn về bảng Gold, snapshot, biểu đồ",
-                  "final": true
-                }
-              ],
-              "ins": [
-                "data-model",
-                "analysis-plan",
-                "sim-tests",
-                "bq-register",
-                "bq1-findings",
-                "bq2-findings",
-                "bq3-findings",
-                "bq4-findings",
-                "limitations",
-                "stack-adr",
-                "lineage"
-              ]
+              "title": "Tái lập và demo (Reproducibility and Demo)",
+              "doneWhen": "Máy sạch: clone, make up, make run; demo chạy được, có video dự phòng."
             },
             {
-              "title": "Slide và tập dượt (Slides)",
-              "doneWhen": "slides/: theo bốn hồi, mỗi BQ một câu hỏi, một biểu đồ, một kết luận; một slide kiến trúc hai tầng, một slide quản trị dữ liệu, giới hạn ở cuối; tập dượt bấm giờ.",
-              "outs": [
-                {
-                  "key": "slides",
-                  "name": "Slide thuyết trình",
-                  "ref": "slides/",
-                  "note": "Bốn hồi, mỗi BQ một biểu đồ và kết luận; giới hạn ở cuối",
-                  "final": true
-                }
-              ],
-              "ins": [
-                "storyline",
-                "product-dash",
-                "limitations"
-              ]
+              "title": "Báo cáo và slide (Report and Slides)",
+              "doneWhen": "Báo cáo có chương kiểm chứng, giới hạn, sai lệch kế hoạch; slide tập dượt đúng giờ."
             }
           ]
         }

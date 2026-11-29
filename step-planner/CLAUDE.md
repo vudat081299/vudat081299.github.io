@@ -145,8 +145,8 @@
 - `lakehouse-oss` (PLAN-029): mẫu chung cho mọi lakehouse mã nguồn mở; stack cụ thể chỉ là ví dụ ở ghi chú. Hạ tầng, dữ liệu trước,
   điều phối sau; bước cuối kiểm tuân thủ medallion. Ghi chú về giấy phép, tình trạng bảo trì công cụ ghi kèm link nguồn.
 - `app-feature` không theo chuẩn; việc phát hành theo tài liệu App Store Connect, Google Play, Flutter (link ở ghi chú bước).
-- `epl-performance-monitoring` (PLAN-040, PLAN-045, PLAN-046): sổ quản lý việc, viết tay; thứ tự bước theo trang `sports-monitoring-build.html` (nền tảng, câu hỏi, ra sản phẩm; link theo neo). Không tên người, không link repo của nhóm.
-  BQ nguyên văn ở bước Sổ BQ và ở bước của BQ ấy; bước "Thêm một BQ" không có đầu ra. Số liệu, link chỉ từ nguồn đã mở; mọi khâu đặt sẵn stack của nhóm, không luật báo (`test-core`). Đường dẫn code phải có trong `starter/` (`lint.py`).
+- `epl-performance-monitoring` (PLAN-040, PLAN-045, PLAN-046, PLAN-047): mẫu mỏng, checklist và chỗ người làm ghi; giải thích, lệnh, số đích chỉ ở trang `sports-monitoring-build.html`. Thứ tự bước theo trang, link theo neo. Không tên người, không link repo của nhóm.
+  Giới hạn chữ, ghi chú một dòng, không outs / ins: `check_thin` của `lint.py`. Mọi khâu đặt sẵn stack của nhóm, không luật báo (`test-core`). Đường dẫn code phải có trong `starter/` (`lint.py`).
 
 ## System design (`data/system-design.json`, PLAN-016)
 

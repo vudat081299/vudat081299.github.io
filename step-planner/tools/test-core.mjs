@@ -986,11 +986,12 @@ check('Markdown: __ dính chữ phía sau không đóng in đậm', under('a = x
   /* epl-performance-monitoring (PLAN-045, PLAN-042, PLAN-033): mẫu mang stack nhóm đã quyết ở mọi khâu (Zenodo + Wikipedia, Dagster, MinIO + Iceberg
    * + Polaris, dbt + DuckDB, dbt tests, Superset): dự án mới không còn khâu nào chưa quyết, không luật báo, sơ đồ đủ nút; Apply path không đổi gì. */
   const tEpl = templates.find((x) => x.id === 'epl-performance-monitoring');
-  /* "bước N", "bước N–M", "bước N, M" trong chữ của mẫu (ghi chú bước, design.stages…) phải trỏ tới bước có thật: đổi số bước mà quên sửa chữ thì đỏ. */
+  /* "bước N", "bước N–M", "bước N, M" trong chữ của mẫu (chủ yếu ghi chú design.stages) phải trỏ tới bước có thật: đổi số bước mà quên sửa chữ thì đỏ.
+   * Mẫu mỏng (PLAN-047) chỉ còn vài chỗ; > 5 để biết regex còn bắt được. */
   const stepRefs = (t) => [...JSON.stringify(t).matchAll(/[Bb]ước ((?:\d+(?:\s*[–-]\s*\d+)?)(?:\s*,\s*\d+(?:\s*[–-]\s*\d+)?)*)/g)]
     .flatMap((m) => m[1].match(/\d+/g).map(Number));
   const badRefs = stepRefs(tEpl).filter((n) => n < 1 || n > tEpl.steps.length);
-  check('mẫu epl-performance-monitoring: mọi "bước N" trong chữ của mẫu nằm trong 1…số bước', stepRefs(tEpl).length > 10 && !badRefs.length, badRefs.join(', '));
+  check('mẫu epl-performance-monitoring: mọi "bước N" trong chữ của mẫu nằm trong 1…số bước', stepRefs(tEpl).length > 5 && !badRefs.length, badRefs.join(', '));
   /* Ghi chú design.stages nói về luồng (Kafka, streaming) hay phục vụ (Superset, serving) thì "bước N" là đúng bước ấy. */
   const stepNo = (en) => tEpl.steps.findIndex((s) => s.title.endsWith(`(${en})`)) + 1;
   const topicRefs = Object.values(tEpl.design.stages).flatMap((st) => (st.note || '').split(/[.;]\s/))
