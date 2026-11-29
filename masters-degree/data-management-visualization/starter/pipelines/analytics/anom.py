@@ -30,6 +30,7 @@ import pandas as pd
 from scipy import stats
 
 from pipelines.common import io, paths
+from pipelines.reporting.style import BLUE, GRAY, INK, ORANGE
 
 
 @dataclass(frozen=True)
@@ -173,6 +174,30 @@ def run(fact: pd.DataFrame, params: Params = Params()) -> tuple[pd.DataFrame, pd
             charts.append(chart.assign(era=era, metric=metric))
             infos.append({"era": era, **info})
     return pd.concat(charts, ignore_index=True), pd.DataFrame(infos)
+
+# ---------------------------------------------------------------- figures
+# Registered in BQS (`figures="figures"`); pipelines/reporting/figures.py draws each {png name: draw(ax)} it returns.
+
+
+def draw_anom(chart: pd.DataFrame, era: str, ax) -> None:
+    c = chart[(chart.era == era) & (chart.metric == "yellow")].sort_values("expected").reset_index(drop=True)
+    x = np.arange(len(c))
+    ax.step(x, c.udl_adjusted, where="mid", color=GRAY, lw=1)
+    ax.step(x, c.ldl_adjusted, where="mid", color=GRAY, lw=1)
+    ax.axhline(1, color=INK, lw=1)
+    col = np.where(c.verdict_adjusted == "strict", ORANGE, np.where(c.verdict_adjusted == "lenient", BLUE, GRAY))
+    ax.scatter(x, c.ratio, s=28, color=col, zorder=3)
+    for i, r in c[c.verdict_adjusted != "within"].iterrows():
+        ax.annotate(f"{r.verdict_adjusted}", (i, r.ratio), xytext=(4, 0), textcoords="offset points", fontsize=8)
+    ax.set_xticks([])
+    ax.set_xlabel("referees, ordered by expected cards (more matches →)")
+    ax.set_ylabel("observed / expected yellows")
+    ax.set_title(f"BQ-2 · ANOM yellow cards, era {era}", loc="left")
+
+
+def figures(fact: pd.DataFrame) -> dict:
+    return {"bq2_anom_pre_var.png": lambda ax: draw_anom(io.read("gold", "bq2_referee_anom"), "pre_var", ax),
+            "bq2_anom_var.png": lambda ax: draw_anom(io.read("gold", "bq2_referee_anom"), "var", ax)}
 
 
 def main(argv: list[str] | None = None):

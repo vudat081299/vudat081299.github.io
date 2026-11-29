@@ -15,8 +15,6 @@ Giới hạn của hạ tầng trong `starter/infra/`. Trang đồ án và mẫu
 - Không có luồng: compose không có Kafka, Spark (bước Phase 2 của mẫu).
 - Không có bảo trì Iceberg (gộp file nhỏ, hết hạn snapshot, xoá file mồ côi): mỗi lượt `make run` thêm snapshot cho mọi bảng.
 - Đường lùi `make up-lite` chưa có service Superset; trang chỉ ghi URI để tự nối.
-- BQ mới có nửa SQL bằng dbt phải sửa `DBT_GOLD_STAGING` và `--select` của `silver_matches` trong
-  `orchestration/definitions.py`: starter chưa tự dò model dbt; phần Python chỉ cần một dòng trong `BQS`.
 
 ## CHỜ CHỦ TRANG
 

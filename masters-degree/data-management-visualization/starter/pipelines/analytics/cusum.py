@@ -31,6 +31,7 @@ import numpy as np
 import pandas as pd
 
 from pipelines.common import io, paths
+from pipelines.reporting.style import BLUE, GRAY, INK, ORANGE
 from pipelines.transform import quality
 
 
@@ -261,6 +262,31 @@ def run(tm: pd.DataFrame, events: pd.DataFrame, params: Params = Params()):
         cmp_.append(cmp.assign(signal=signal))
     return (pd.concat(paths_, ignore_index=True), pd.concat(alarms_, ignore_index=True),
             pd.concat(cmp_, ignore_index=True), pd.DataFrame(infos))
+
+# ---------------------------------------------------------------- figures
+# Registered in BQS (`figures="figures"`); pipelines/reporting/figures.py draws each {png name: draw(ax)} it returns.
+
+
+def draw_cusum(path: pd.DataFrame, cmp: pd.DataFrame, h: float, ax) -> None:
+    hit = cmp[(cmp.signal == "gd") & cmp.coincides]
+    row = hit.iloc[0] if len(hit) else cmp[cmp.signal == "gd"].iloc[0]
+    p = path[(path.signal == "gd") & (path.season_id == row.season_id) & (path.team == row.team)]
+    ax.plot(p.team_match_no, p.c_plus, color=BLUE, label="C+ (form up)")
+    ax.plot(p.team_match_no, -p.c_minus, color=ORANGE, label="−C− (form down)")
+    ax.axhline(h, color=GRAY, lw=1, ls="--")
+    ax.axhline(-h, color=GRAY, lw=1, ls="--")
+    ax.axvline(row.event_match_no, color=INK, lw=1)
+    ax.annotate("manager change", (row.event_match_no, h), xytext=(4, -10), textcoords="offset points", fontsize=8)
+    ax.set_xlabel("team match number")
+    ax.set_ylabel("CUSUM (σ units)")
+    ax.set_title("BQ-3 · CUSUM on goal difference, one team-season", loc="left")
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2)
+
+
+def figures(fact: pd.DataFrame) -> dict:
+    return {"bq3_cusum_example.png": lambda ax: draw_cusum(io.read("gold", "bq3_cusum_path"),
+                                                           io.read("gold", "bq3_manager_vs_change"),
+                                                           float(io.read("gold", "bq3_summary").h.iloc[0]), ax)}
 
 
 def main(argv: list[str] | None = None):

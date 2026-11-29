@@ -11,7 +11,8 @@
 Every asset wraps the starter's pure functions and appends one row to ops.pipeline_runs (Dagster run_id).
 Write-audit-publish: analytics write gold_staging.*; gold_audit checks them; only promote_gold touches gold.*.
 If any step fails, promote_gold does not run and gold keeps serving the previous snapshot.
-Adding a BQ: a module in pipelines/analytics + a line in BQS. This file does not change.
+Adding a BQ: a module in pipelines/analytics + a line in BQS (+ its dbt model in gold_staging/, found by name).
+This file does not change.
 """
 import os
 import subprocess
@@ -34,8 +35,10 @@ from pipelines.transform import managers, quality, silver
 STARTER = Path(__file__).resolve().parents[1]
 DBT_SILVER = [("silver", t) for t in ("fact_match", "fact_team_match", "dim_team", "dim_season", "dim_referee",
                                       "team_name_map")]
-DBT_GOLD_STAGING = [("gold_staging", t) for t in ("bq1_match_totals", "bq2_referee_cards", "bq3_team_signal",
-                                                  "bq4_season_results")]
+# The SQL half of each BQ, found by name: dbt/models/gold_staging/<BQ id>_*.sql (a BQ without one has no file).
+DBT_GOLD_STAGING = [("gold_staging", p.stem) for p in sorted((STARTER / "dbt/models/gold_staging").glob("bq*.sql"))]
+DBT_SELECT = " ".join("+" + n for n in ["fact_team_match", "dim_team", "dim_season", "dim_referee"]
+                      + [t for _, t in DBT_GOLD_STAGING])
 
 
 def record(context: AssetExecutionContext, t0: float, rows: dict, principal: str = "svc_transform") -> None:
@@ -110,8 +113,7 @@ def silver_matches(context: AssetExecutionContext) -> None:
     t0 = time.time()
     s = store()
     if mode() == "lake":
-        build = run_dbt(context, "+fact_team_match +dim_team +dim_season +dim_referee +bq1_match_totals "
-                                 "+bq2_referee_cards +bq3_team_signal +bq4_season_results")
+        build = run_dbt(context, DBT_SELECT)
         rows = s.publish_build(build, DBT_SILVER + DBT_GOLD_STAGING)
     else:
         fact = silver.build_fact_match(s.read("bronze", "zenodo_matches_raw"))

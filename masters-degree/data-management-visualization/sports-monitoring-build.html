@@ -594,7 +594,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
 
 <section id="them-bq" class="block">
   <h2>Thêm một BQ</h2>
-  <p>Công thức lặp lại được cho BQ-5, BQ-6… và cho phần cầu thủ nếu nhóm xác nhận. Luật: nguồn mới thì thêm Bronze, model Silver và luật DQ của nguồn ấy; mọi thứ khác chỉ ở tầng câu hỏi. Trong starter, BQ mới còn cần thêm một dòng <code>BQ(...)</code> vào <code>BQS</code> trong <code>pipelines/analytics/__init__.py</code>: Dagster tự sinh asset <code>gold_bqN</code>, cổng WAP tự nhận bảng mới, không sửa file nền tảng nào khác.</p>
+  <p>Công thức lặp lại được cho BQ-5, BQ-6… và cho phần cầu thủ nếu nhóm xác nhận. Luật: nguồn mới thì thêm Bronze, model Silver và luật DQ của nguồn ấy; mọi thứ khác chỉ ở tầng câu hỏi. Trong starter, BQ mới là một module <code>pipelines/analytics/&lt;tên&gt;.py</code> (tính toán và hình) cộng một dòng <code>BQ(...)</code> trong <code>BQS</code> (<code>pipelines/analytics/__init__.py</code>), thêm model dbt <code>dbt/models/gold_staging/bqN_*.sql</code> nếu có nửa SQL. Dagster tự sinh asset <code>gold_bqN</code>, dbt tìm model theo tên, cổng WAP và hình tự nhận BQ mới; không sửa file nền tảng nào khác.</p>
   <p class="sub" id="addEffort"></p>
   <figure class="dg2"><div class="dg-host" data-dg="Q1"></div>
     <figcaption>Ô viền đậm là phần thêm; ô xám là nền tảng, giữ nguyên. Nguồn mới (trên cùng) chỉ có khi kiểm nguồn thấy thiếu dữ liệu, và mang theo Bronze, model Silver, luật DQ của nó.</figcaption></figure>

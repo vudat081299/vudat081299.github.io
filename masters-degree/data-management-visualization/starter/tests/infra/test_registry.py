@@ -27,7 +27,7 @@ def test_module_contract(bq):
 
 @pytest.mark.parametrize("bq", [b for b in BQS if b.figures], ids=lambda b: b.id)
 def test_figure_function_exists(bq):
-    assert callable(getattr(figures, bq.figures))
+    assert callable(getattr(bq.load(), bq.figures))
 
 
 def test_run_local_and_figures_use_the_registry():
@@ -36,3 +36,12 @@ def test_run_local_and_figures_use_the_registry():
     for bq in BQS:                       # no BQ module is named in the shared code any more
         assert bq.module.rsplit(".", 1)[1] + ".main" not in src
     assert "BQS" in inspect.getsource(run_local) and "BQS" in inspect.getsource(figures.main)
+    assert not any(bq.id in inspect.getsource(figures) for bq in BQS), "figures.py only loops over BQS"
+
+
+def test_dbt_gold_staging_models_belong_to_a_bq():
+    """orchestration/definitions.py finds the SQL half of a BQ by name: dbt/models/gold_staging/<BQ id>_*.sql."""
+    from pathlib import Path
+    models = sorted(p.stem for p in (Path(__file__).resolve().parents[2] / "dbt/models/gold_staging").glob("bq*.sql"))
+    assert models, "no BQ model in dbt/models/gold_staging"
+    assert all(m.split("_", 1)[0] in {bq.id for bq in BQS} for m in models), models

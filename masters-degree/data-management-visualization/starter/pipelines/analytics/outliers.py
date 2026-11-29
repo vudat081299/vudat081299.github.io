@@ -27,6 +27,7 @@ import pandas as pd
 from scipy import stats
 
 from pipelines.common import io, paths
+from pipelines.reporting.style import GRAY, ORANGE
 from pipelines.transform import quality
 
 DIMS_A = ["goals", "sot", "fouls", "cards"]
@@ -173,6 +174,25 @@ def run(fact: pd.DataFrame, params: Params = Params()) -> tuple[pd.DataFrame, pd
     else:                                                                 # no season with valid xG: B is skipped
         b = pd.DataFrame(columns=list(a.columns) + ["z_xg"]).assign(variant="B_with_xg")
     return a, b, pd.concat([summarize(a, "A_no_xg"), summarize(b, "B_with_xg")], ignore_index=True)
+
+# ---------------------------------------------------------------- figures
+# Registered in BQS (`figures="figures"`); pipelines/reporting/figures.py draws each {png name: draw(ax)} it returns.
+
+
+def draw_outliers(a: pd.DataFrame, ax) -> None:
+    seasons = sorted(a.season_id.unique())
+    x = a.season_id.map({s: i for i, s in enumerate(seasons)}) + np.random.default_rng(0).uniform(-0.3, 0.3, len(a))
+    ax.scatter(x[~a.flagged], a.d2[~a.flagged], s=6, color=GRAY, alpha=0.4, linewidths=0, label="not flagged")
+    ax.scatter(x[a.flagged], a.d2[a.flagged], s=24, color=ORANGE, label="flagged (BH q = 0.05)")
+    ax.axhline(a.loc[a.flagged, "d2"].min(), color=ORANGE, lw=1, ls="--")
+    ax.set_xticks(range(0, len(seasons), 5), [seasons[i] for i in range(0, len(seasons), 5)])
+    ax.set_ylabel("robust Mahalanobis d²")
+    ax.set_title("BQ-1 · match outliers, 4 dims (goals, SOT, fouls, cards)", loc="left")
+    ax.legend(frameon=False, loc="upper left")
+
+
+def figures(fact: pd.DataFrame) -> dict:
+    return {"bq1_outliers.png": lambda ax: draw_outliers(io.read("gold", "bq1_outliers_a"), ax)}
 
 
 def main(argv: list[str] | None = None):

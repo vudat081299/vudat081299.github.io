@@ -30,6 +30,7 @@ import pandas as pd
 from scipy import optimize, stats
 
 from pipelines.common import io, paths
+from pipelines.reporting.style import BLUE, GRAY, INK, ORANGE
 
 
 @dataclass(frozen=True)
@@ -190,6 +191,46 @@ def run(fact: pd.DataFrame, params: Params = Params()) -> tuple[pd.DataFrame, pd
             "p_asn_max": p_flat,
             "asn_wald_max": float(wald_oc_asn(p_flat, params.p0, p1, params.alpha, params.beta)[1])}
     return table, runs, pd.DataFrame(oc), info
+
+# ---------------------------------------------------------------- figures
+# Registered in BQS (`figures="figures"`); pipelines/reporting/figures.py draws each {png name: draw(ax)} it returns.
+
+
+def draw_sprt_paths(fact: pd.DataFrame, p1: float, ax) -> None:
+    lo, hi = bounds(0.05, 0.10)
+    runs = {"2018-19 (crowds)": (fact.season_id == "2018-19", GRAY),
+            "closed doors Jun 2020–May 2021": (fact.crowd_regime == "closed_doors", ORANGE),
+            "2022-23 (crowds)": (fact.season_id == "2022-23", BLUE)}
+    for name, (mask, colr) in runs.items():
+        p = block_path(fact[mask], p1)
+        stop = np.nonzero(((p.llr >= hi) | (p.llr <= lo)).to_numpy())[0]
+        n = stop[0] + 1 if len(stop) else len(p)
+        ax.step(p.decisive_cum[:n], p.llr[:n], where="post", color=colr, label=name)
+    ax.axhline(hi, color=INK, lw=1, ls="--")
+    ax.axhline(lo, color=INK, lw=1, ls="--")
+    ax.annotate("accept H1: home advantage", (1, hi), xytext=(0, 4), textcoords="offset points", fontsize=8)
+    ax.annotate("accept H0: 50-50", (1, lo), xytext=(0, -12), textcoords="offset points", fontsize=8)
+    ax.set_xlabel("decisive matches (draws skipped)")
+    ax.set_ylabel("log-likelihood ratio")
+    ax.set_title("BQ-4 · SPRT paths until a boundary (checked after each kickoff slot)", loc="left")
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3)
+
+
+def draw_home_share(table: pd.DataFrame, p1: float, ax) -> None:
+    ax.plot(table.season_id, table.p_home_given_decisive, color=BLUE, marker="o", ms=4)
+    ax.axhline(0.5, color=INK, lw=1, ls="--")
+    ax.axhline(p1, color=GRAY, lw=1, ls="--")
+    ax.annotate("no advantage (0.5)", (0, 0.5), xytext=(0, -12), textcoords="offset points", fontsize=8)
+    ax.annotate(f"pre-COVID level ({p1:.3f})", (0, p1), xytext=(0, 4), textcoords="offset points", fontsize=8)
+    ax.set_xticks(range(0, len(table), 5), table.season_id.iloc[::5])
+    ax.set_ylabel("P(home win | not a draw)")
+    ax.set_title("Home wins among decisive matches, per season", loc="left")
+
+
+def figures(fact: pd.DataFrame) -> dict:
+    p1 = estimate_p1(fact)
+    return {"bq4_sprt_paths.png": lambda ax: draw_sprt_paths(fact, p1, ax),
+            "bq4_home_share.png": lambda ax: draw_home_share(io.read("gold", "bq4_home_table"), p1, ax)}
 
 
 def main(argv: list[str] | None = None):

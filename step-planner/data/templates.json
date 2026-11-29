@@ -2196,7 +2196,7 @@
         {
           "title": "Thêm một BQ (Add a Business Question)",
           "goal": "Một công thức lặp lại được cho BQ-5, BQ-6… (và phần cầu thủ FPL nếu nhóm xác nhận). Luật: nguồn mới → Bronze + model Silver + luật DQ của nguồn ấy; mọi thứ khác chỉ ở tầng câu hỏi.",
-          "doneWhen": "Mỗi BQ mới có một bước \"BQ-n: …\" đi đủ tám bước con dưới đây, mỗi bước con đạt \"Done when\"; diff của BQ mới chỉ chạm tầng câu hỏi, một dòng BQ(...) trong BQS, và phần của nguồn mới nếu có (Bronze, model Silver, luật DQ của nguồn ấy).",
+          "doneWhen": "Mỗi BQ mới có một bước \"BQ-n: …\" đi đủ tám bước con dưới đây, mỗi bước con đạt \"Done when\"; diff của BQ mới chỉ chạm tầng câu hỏi, một module, một dòng BQ(...) trong BQS, model dbt gold_staging/bqN_*.sql nếu có, và phần của nguồn mới nếu có (Bronze, model Silver, luật DQ của nguồn ấy).",
           "notes": "Cách dùng: thêm bước \"BQ-n: tên (Method)\" sau bước BQ cuối; Duplicate tám bước con này rồi dời sang bước mới; đánh dấu Skipped bước con không cần (nguồn đã có). Bước 11–14 là bốn lần áp công thức cho lô Part 1; BQ-3 là ví dụ đủ nhất vì cần nguồn mới.\nNhóm xác nhận phần cầu thủ FPL (bước 1): mỗi use case UC-01, UC-02 là một BQ qua công thức này; kiểm nguồn sẽ cần nguồn cầu thủ (FPL) và module Bronze mới, giấy phép kiểm trước khi tải.\nGiải thích công thức: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#them-bq\nCông sức (ước lượng, một người): mỗi BQ không cần nguồn mới hai tới bốn ngày; cần nguồn mới thêm một tới hai ngày. Bảng đủ: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#cong-suc",
           "subs": [
             {
@@ -2212,7 +2212,7 @@
             {
               "title": "Model Silver và Gold (Silver and Gold Models)",
               "doneWhen": "Luật: nguồn mới → Bronze + model Silver + luật DQ của nguồn ấy; mọi thứ khác chỉ ở tầng câu hỏi. Model Silver mới chỉ khi có nguồn mới (dữ liệu mức sự kiện là grain mới, ví dụ fact_goal); bảng gold_staging.bqN_* do run() của module trả về có grain, khoá ghi trong docs/data-model.md; chỉ đọc silver.*, không đọc bảng Gold của BQ khác; build xanh.",
-              "notes": "Ví dụ BQ-3: Silver thêm mốc thay HLV (mỗi lần thay → trận đầu không có HLV cũ, HLV tạm quyền tách riêng, pipelines/transform/managers.py); Gold thêm bq3_cusum_path, bq3_alarms, bq3_manager_vs_change: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#mo-hinh-du-lieu\nNửa SQL bằng dbt (tuỳ chọn): model dbt/models/gold_staging/bqN_*.sql, rồi thêm tên vào DBT_GOLD_STAGING và --select của silver_matches trong orchestration/definitions.py; starter chưa tự dò model dbt."
+              "notes": "Ví dụ BQ-3: Silver thêm mốc thay HLV (mỗi lần thay → trận đầu không có HLV cũ, HLV tạm quyền tách riêng, pipelines/transform/managers.py); Gold thêm bq3_cusum_path, bq3_alarms, bq3_manager_vs_change: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#mo-hinh-du-lieu\nNửa SQL bằng dbt (tuỳ chọn): model dbt/models/gold_staging/bqN_*.sql, tên bắt đầu bằng id của BQ; asset silver_matches tìm theo tên (DBT_GOLD_STAGING), không sửa orchestration/definitions.py."
             },
             {
               "title": "dbt test qua cổng WAP (dbt Tests)",
@@ -2221,8 +2221,8 @@
             },
             {
               "title": "Phương pháp và kiểm chứng (Method and Verification)",
-              "doneWhen": "Module pipelines/analytics/{tên}.py: Params, run() thuần, main(); thêm một dòng BQ(...) vào BQS trong pipelines/analytics/__init__.py (id, nhãn, module, bảng Silver vào, bảng Gold ra, hàm hình); make test xanh (cả tests/infra/test_registry.py); make run: Dagster có asset gold_bqN, gold.bqN_* có dòng; tham số ghi vào kế hoạch (mục riêng của BQ, hay mục sai lệch nếu sau tag) và commit trước lượt chạy thật; test tầng 1 (tính tay) và tầng 2 (mô phỏng có đáp án) xanh trước tầng 3.",
-              "notes": "Ví dụ BQ-3: cusum.py, k = 0,5, h = 4,171 cho ARL0 = 200, nền 5.000 hoán vị; test CUSUM tính tay, ARL mô phỏng: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#kiem-chung\nDagster tự sinh asset gold_bqN từ BQS; gold_audit và promote_gold tự nhận bảng mới; run_local.py và reporting/figures.py cũng đọc BQS."
+              "doneWhen": "Module pipelines/analytics/{tên}.py: Params, run() thuần, main(), figures() nếu có hình; thêm một dòng BQ(...) vào BQS trong pipelines/analytics/__init__.py (id, nhãn, module, bảng Silver vào, bảng Gold ra, hàm hình); make test xanh (cả tests/infra/test_registry.py); make run: Dagster có asset gold_bqN, gold.bqN_* có dòng; tham số ghi vào kế hoạch (mục riêng của BQ, hay mục sai lệch nếu sau tag) và commit trước lượt chạy thật; test tầng 1 (tính tay) và tầng 2 (mô phỏng có đáp án) xanh trước tầng 3.",
+              "notes": "Ví dụ BQ-3: cusum.py, k = 0,5, h = 4,171 cho ARL0 = 200, nền 5.000 hoán vị; test CUSUM tính tay, ARL mô phỏng: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#kiem-chung\nDagster tự sinh asset gold_bqN từ BQS; gold_audit và promote_gold tự nhận bảng mới; run_local.py và pipelines/reporting/figures.py chỉ lặp qua BQS; tests/infra/test_registry.py giữ luật này."
             },
             {
               "title": "Hình (Chart)",
