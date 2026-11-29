@@ -29,7 +29,7 @@ from dagster import (AssetExecutionContext, Definitions, Failure, MetadataValue,
 from orchestration.lakehouse import mode, store
 from pipelines.analytics import BQS
 from pipelines.common import io, paths
-from pipelines.ingestion import wiki_managers, zenodo_matches
+from pipelines.ingestion import landing, wiki_managers, zenodo_matches
 from pipelines.transform import managers, quality, silver
 
 STARTER = Path(__file__).resolve().parents[1]
@@ -51,7 +51,8 @@ def record(context: AssetExecutionContext, t0: float, rows: dict, principal: str
 
 
 # ---------------------------------------------------------------- bronze (svc_ingest)
-@asset(group_name="bronze", description="DS-01 Zenodo CSV, SHA-256 checked, every raw column + provenance")
+@asset(group_name="bronze", description="DS-01 Zenodo CSV, SHA-256 checked, landed, rows checked against the contract; "
+                                         "every raw column + provenance; rejected rows to quarantine")
 def bronze_zenodo_matches(context: AssetExecutionContext) -> None:
     t0 = time.time()
     raw_dir = paths.layer("bronze") / "raw"
@@ -61,10 +62,21 @@ def bronze_zenodo_matches(context: AssetExecutionContext) -> None:
     if mode() == "lake" and row["action"] == "verified" and "zenodo_matches_raw" in s.tables("bronze"):
         context.log.info("raw file unchanged since the last load: bronze not appended")
         return record(context, t0, {"bronze.zenodo_matches_raw": 0}, "svc_ingest")
-    df = zenodo_matches.load_bronze(raw_dir / zenodo_matches.FILE_NAME, context.run_id)
-    n = s.write("bronze", "zenodo_matches_raw", df, mode="append" if mode() == "lake" else "replace")
-    record(context, t0, {"bronze.zenodo_matches_raw": len(df)}, "svc_ingest")
-    context.log.info(f"{row['action']} sha256={row['sha256'][:12]}..., {n} rows in table")
+    landed = landing.land(raw_dir / zenodo_matches.FILE_NAME, zenodo_matches.SOURCE_ID, context.run_id, row["sha256"])
+    raw = zenodo_matches.load_bronze(raw_dir / zenodo_matches.FILE_NAME, context.run_id)
+    df, rejected = landing.split_rows(raw, landing.load_schema("zenodo_matches"), context.run_id)
+    how = "append" if mode() == "lake" else "replace"
+    n = s.write("bronze", "zenodo_matches_raw", df, mode=how)
+    if len(rejected):
+        s.write("quarantine", "zenodo_matches_rejected", rejected, mode=how)
+    s.write("ops", "ingest_checks", pd.DataFrame([{
+        "run_id": context.run_id, "source_id": zenodo_matches.SOURCE_ID, "file": row["file"], "sha256": row["sha256"],
+        "landing": landed["action"], "rows_in": len(raw), "rows_bronze": len(df), "rows_rejected": len(rejected),
+        "checked_at": datetime.now(timezone.utc).replace(tzinfo=None)}]), mode="append")
+    record(context, t0, {"bronze.zenodo_matches_raw": len(df), "quarantine.zenodo_matches_rejected": len(rejected)},
+           "svc_ingest")
+    context.log.info(f"{row['action']} sha256={row['sha256'][:12]}..., landing {landed['action']}, "
+                     f"{len(rejected)} rows rejected, {n} rows in table")
 
 
 @asset(group_name="bronze", description="DS-02 Wikipedia managerial changes (cached pages, 1 request / 2 s)")

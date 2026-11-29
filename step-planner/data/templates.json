@@ -1287,13 +1287,13 @@
           "subs": [
             {
               "title": "Landing: file gốc kèm checksum (Landing Zone)",
-              "doneWhen": "Asset landing chép CSV Zenodo và HTML Wikipedia lên s3://epl-warehouse/landing/{source_id}/ingest_date=YYYY-MM-DD/ nguyên byte, ghi SHA-256; chạy lại cùng file không chép trùng.",
+              "doneWhen": "pipelines/ingestion/landing.py (land) chép CSV Zenodo nguyên byte vào data/landing/{source_id}/ingest_date=YYYY-MM-DD/ kèm file .sha256; chạy lại cùng nội dung thì không chép (already landed). Starter giữ landing trên đĩa của mình (data/ gắn vào container), không lên bucket: chỉ Polaris cầm khoá MinIO. HTML Wikipedia nằm ở data/cache/wikipedia/.",
               "outs": [
                 {
                   "key": "landing",
                   "name": "Vùng landing",
                   "ref": "pipelines/ingestion/landing.py",
-                  "note": "Bucket s3://epl-warehouse/landing/: file gốc theo nguồn và ngày nạp, kèm SHA-256; không sửa, không xoá"
+                  "note": "data/landing/: file gốc theo nguồn và ngày nạp, kèm SHA-256; không sửa, không xoá"
                 }
               ],
               "ins": [
@@ -1321,14 +1321,14 @@
             },
             {
               "title": "Cách ly dòng hỏng cấu trúc (Quarantine)",
-              "doneWhen": "contracts/schemas/zenodo_matches.schema.json kiểm từng dòng (đủ cột, ngày đọc được, Result thuộc H / D / A, số không âm); dòng sai vào quarantine/{source_id}/ingest_date=…/run_id=…/rejected.jsonl kèm error_reason; test cài một dòng hỏng thì records_rejected = 1.",
+              "doneWhen": "contracts/schemas/zenodo_matches.schema.json (một phần của JSON Schema: type, required, enum, minimum, maximum, minLength, pattern) kiểm từng dòng: đủ cột, Season bốn chữ số, ngày trong khoảng, Result thuộc H / D / A, số không âm; thiếu cột thì dừng cả file; dòng sai vào bảng quarantine.zenodo_matches_rejected (error_reason, _row_in_file, raw_json, _run_id); ops.ingest_checks: rows_in = rows_bronze + rows_rejected; tests/ingestion/test_landing.py cài hai dòng hỏng thì hai dòng vào quarantine; file thật 0 dòng.",
               "notes": "Quarantine chỉ cho dòng hỏng cấu trúc. Dòng đúng cấu trúc mà đáng ngờ (sút trúng đích > tổng cú sút) vẫn vào Silver, mang cờ chất lượng (bước 5).\nFile thật: một dòng có giờ ghi \"18:30:\" (2013); starter sửa ở Silver và đếm ở DQ-108, không đưa vào quarantine: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#thu-nap",
               "outs": [
                 {
                   "key": "quarantine",
                   "name": "Quarantine và schema nguồn",
                   "ref": "contracts/schemas/zenodo_matches.schema.json",
-                  "note": "Schema từng dòng; dòng sai ghi rejected.jsonl kèm error_reason, run_id"
+                  "note": "Hợp đồng từng dòng; dòng sai vào quarantine.zenodo_matches_rejected kèm error_reason, run_id"
                 }
               ],
               "ins": [
@@ -1354,7 +1354,7 @@
             },
             {
               "title": "Nhật ký lượt chạy (Run Telemetry)",
-              "doneWhen": "ops.pipeline_runs: mỗi asset mỗi lượt một dòng (run_id của Dagster, asset, mode, finished_at, seconds, rows_out, tables), như record() trong orchestration/definitions.py; thêm records_rejected khi có quarantine; Dagster lưu log mỗi lượt theo run_id.",
+              "doneWhen": "ops.pipeline_runs: mỗi asset mỗi lượt một dòng (run_id của Dagster, asset, mode, finished_at, seconds, rows_out, tables), như record() trong orchestration/definitions.py; ops.ingest_checks: mỗi lần nạp một dòng (rows_in, rows_bronze, rows_rejected, landing); Dagster lưu log mỗi lượt theo run_id.",
               "notes": "Trường log theo architecture.md của nhóm (mục Logging & Audit). run_id nối Dagster, Bronze, quarantine và ops.*: https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/project/premier-league-tracker",
               "outs": [
                 {

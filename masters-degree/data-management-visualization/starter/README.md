@@ -30,9 +30,10 @@ layer), `results/*.csv`, `results/fig/*.png`, `results/timings.csv`, `results/ru
 
     pipelines/common/      paths, polite HTTP client, season ids + crowd calendar, team names, Parquet/DuckDB IO
     pipelines/ingestion/   zenodo_matches.py (DS-01), wiki_managers.py (DS-02)       -> bronze
+                           landing.py: landing copy + checksum, row contract -> quarantine
     pipelines/transform/   silver.py, managers.py, quality.py (DQ rules, WAP gate)   -> silver, gold.dq_*
     pipelines/analytics/   outliers.py, anom.py, cusum.py, sprt.py                   -> gold.bq*
-    pipelines/reporting/   figures.py (PNG; Superset replaces it later)
+    pipelines/reporting/   figures.py (PNG: loops over BQS; each BQ module draws its own), style.py
     pipelines/run_local.py the whole batch in asset order
     orchestration/         definitions.py (Dagster assets, job, schedule), lakehouse.py (Iceberg / local store)
     dbt/                   staging -> silver -> gold_staging models, DQ tests; targets ci (samples), lite, dev
@@ -40,6 +41,7 @@ layer), `results/*.csv`, `results/fig/*.png`, `results/timings.csv`, `results/ru
     Makefile               up, smoke, run, test, down, clean, up-lite, run-lite
     tests/                 ingestion/, transform/, analytics/ (hand-calculated, simulation, anti-leakage), infra/ (registry, dbt = silver.py, WAP store), test_real_data.py
     samples/               self-made fixtures only (make_samples.py writes zenodo_mini.csv); never real rows
+    contracts/schemas/     zenodo_matches.schema.json (one CSV row; broken rows go to quarantine)
     docs/                  data-card.md, dq-rules.md, limitations.md
 
 Rules kept from the team architecture: compute functions are pure (DataFrame + params in, DataFrame out,
@@ -55,7 +57,7 @@ Polaris or MinIO.
 
 | Here | In the stack (`orchestration/definitions.py`, `dbt/`) |
 |---|---|
-| `data/bronze/zenodo_matches_raw.parquet` | asset `bronze_zenodo_matches` (svc_ingest) -> Iceberg `bronze.zenodo_matches_raw`, append-only |
+| `data/bronze/zenodo_matches_raw.parquet` | asset `bronze_zenodo_matches` (svc_ingest) -> Iceberg `bronze.zenodo_matches_raw`, append-only; rejected rows -> `quarantine.zenodo_matches_rejected`; counts -> `ops.ingest_checks` |
 | `data/bronze/wiki_manager_changes.parquet` | asset `bronze_wiki_managers` -> `bronze.wiki_manager_changes` |
 | `transform/silver.py` | dbt `stg_zenodo_matches` -> `silver.fact_match`, `silver.fact_team_match`, `dim_team`, `dim_season`, `dim_referee` (asset `silver_matches`) |
 | `transform/managers.py` | stays Python (a loop over each team's timeline): asset `silver_manager_events` -> `silver.manager_events` |
@@ -68,7 +70,8 @@ Polaris or MinIO.
 Each module's `main()` is the CLI; a Dagster asset calls the same pure function with the table it reads
 from Iceberg, so the code is shared between the CLI and the orchestrator. `pipelines/analytics/__init__.py`
 holds `BQS`, the registry `run_local.py`, `figures.py` and Dagster loop over: a new question is one module
-plus one line there.
+(compute + figures) plus one line there, and `dbt/models/gold_staging/<id>_*.sql` if it has an SQL half
+(`orchestration/definitions.py` finds it by name).
 
 ## Locked analysis plan
 

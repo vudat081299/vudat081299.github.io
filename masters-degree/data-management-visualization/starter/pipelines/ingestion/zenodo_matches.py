@@ -8,8 +8,9 @@ Never overwrites an existing raw file unless --force. Every download or verifica
 data/bronze/manifest.csv (url, bytes, sha256, time, run id). A file whose SHA-256 differs from the pinned
 version stops the run: a new dataset version must be reviewed (schema, row count) before it is accepted
 with --accept-new-version.
-Dagster later: asset `bronze_zenodo_matches` calls download() + load_bronze(), partitioned by nothing
-(one file for all seasons).
+Then the raw file is copied to the landing zone and every row is checked against
+contracts/schemas/zenodo_matches.schema.json (pipelines/ingestion/landing.py): rows that break it go to
+quarantine.zenodo_matches_rejected, the rest to bronze. Dagster: asset `bronze_zenodo_matches` does the same.
 """
 from __future__ import annotations
 
@@ -27,6 +28,7 @@ import pandas as pd
 
 from pipelines.common import io, paths
 from pipelines.common.http_client import PoliteSession
+from pipelines.ingestion import landing
 
 SOURCE_ID = "DS-01"
 RECORD = "22055597"
@@ -114,9 +116,13 @@ def main(argv: list[str] | None = None) -> pd.DataFrame:
     raw = paths.layer("bronze") / "raw"
     row = download(raw, a.run_id, force=a.force, from_file=a.from_file, accept_new_version=a.accept_new_version)
     print(f"{row['action']}: {row['file']} {row['bytes']} bytes sha256={row['sha256']}")
-    df = load_bronze(raw / FILE_NAME, a.run_id)
+    landed = landing.land(raw / FILE_NAME, SOURCE_ID, a.run_id, row["sha256"])
+    print(f"landing: {landed['action']} {landed['path']}")
+    df, rejected = landing.split_rows(load_bronze(raw / FILE_NAME, a.run_id), landing.load_schema("zenodo_matches"), a.run_id)
     io.write(df, "bronze", "zenodo_matches_raw")
-    print(f"bronze.zenodo_matches_raw: {len(df)} rows x {df.shape[1]} columns")
+    if len(rejected):
+        io.write(rejected, "quarantine", "zenodo_matches_rejected")
+    print(f"bronze.zenodo_matches_raw: {len(df)} rows x {df.shape[1]} columns; quarantine: {len(rejected)} rows")
     return df
 
 
