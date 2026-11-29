@@ -1,0 +1,193 @@
+"""BQ-4 · Is home advantage real, and did it fall to 50-50 without crowds? (Wald SPRT, Bernoulli)
+
+    python -m pipelines.analytics.sprt
+
+Correct framing: about a quarter of matches are draws, so P(home win) = 0.5 is NOT "no advantage".
+No advantage means a home win is as likely as an away win. Use decisive matches only:
+    y = 1 if the home team won, 0 if the away team won (draws skipped)
+    p = P(home win | not a draw)
+    H0: p = 0.5 (no home advantage)      H1: p = p1, the pre-COVID level
+p1 is estimated from 2000-01..2018-19 (fixed before any test is run). alpha = 0.05, beta = 0.10.
+Log-likelihood ratio after each decisive match; stop at ln((1 - beta) / alpha) -> accept H1 (advantage)
+or at ln(beta / (1 - alpha)) -> accept H0 (50-50). A run that ends before a boundary = "no decision".
+Matches with the same kickoff time are one look: the boundary is checked after the whole slot, so the
+result does not depend on how simultaneous matches happen to be ordered in the file.
+Runs, each in kickoff order: every season from its first match; the closed-doors period
+(2020-06-17 .. 2021-05-16 without the capped windows); the whole restricted window as a sensitivity.
+Operating characteristic (OC) and average sample number (ASN) by simulation, next to Wald's formulas.
+Dagster later: asset `gold_home_advantage_sprt`; the per-season W/D/L table is a plain dbt model.
+"""
+from __future__ import annotations
+
+import sys
+from dataclasses import asdict, dataclass
+
+import numpy as np
+import pandas as pd
+from scipy import optimize
+
+from pipelines.common import io, paths
+
+
+@dataclass(frozen=True)
+class Params:
+    p0: float = 0.5
+    alpha: float = 0.05
+    beta: float = 0.10
+    p1_from: str = "2000-01"
+    p1_to: str = "2018-19"       # last full season before VAR and COVID
+    n_sim: int = 20000
+    seed: int = 20260104
+
+
+def bounds(alpha: float, beta: float) -> tuple[float, float]:
+    """(lower, upper) on the log-likelihood-ratio scale."""
+    return float(np.log(beta / (1 - alpha))), float(np.log((1 - beta) / alpha))
+
+
+def llr_steps(y: np.ndarray, p0: float, p1: float) -> np.ndarray:
+    return np.where(y == 1, np.log(p1 / p0), np.log((1 - p1) / (1 - p0)))
+
+
+def sprt(y: np.ndarray, p0: float, p1: float, alpha: float, beta: float) -> dict:
+    """Sequential test on a 0/1 sequence. n_decisive = observations used when a boundary was hit."""
+    lo, hi = bounds(alpha, beta)
+    llr = np.cumsum(llr_steps(np.asarray(y), p0, p1))
+    cross = np.nonzero((llr >= hi) | (llr <= lo))[0]
+    if len(cross):
+        i = int(cross[0])
+        return {"decision": "H1" if llr[i] >= hi else "H0", "n_decisive": i + 1, "llr_end": float(llr[i]),
+                "llr_path": llr}
+    return {"decision": "none", "n_decisive": len(llr), "llr_end": float(llr[-1]) if len(llr) else 0.0,
+            "llr_path": llr}
+
+
+def home_table(fact: pd.DataFrame) -> pd.DataFrame:
+    g = fact.groupby("season_id").result.value_counts().unstack(fill_value=0)
+    t = pd.DataFrame({"matches": g.sum(axis=1), "home_wins": g.get("H", 0), "draws": g.get("D", 0),
+                      "away_wins": g.get("A", 0)})
+    t["home_win_pct"] = t.home_wins / t.matches
+    t["draw_pct"] = t.draws / t.matches
+    t["away_win_pct"] = t.away_wins / t.matches
+    t["p_home_given_decisive"] = t.home_wins / (t.home_wins + t.away_wins)
+    gd = fact.home_goals.astype(float) - fact.away_goals.astype(float)
+    t["mean_home_goal_diff"] = gd.groupby(fact.season_id).mean()
+    return t.reset_index()
+
+
+def estimate_p1(fact: pd.DataFrame, params: Params = Params()) -> float:
+    f = fact[(fact.season_id >= params.p1_from) & (fact.season_id <= params.p1_to)]
+    return float((f.result == "H").sum() / f.result.isin(["H", "A"]).sum())
+
+
+def block_path(matches: pd.DataFrame, p1: float, p0: float = 0.5) -> pd.DataFrame:
+    """LLR after each kickoff slot. Matches that kick off at the same time have no order between them,
+    so the boundary is checked only after the whole slot (a group-sequential look). This makes the stop
+    point independent of how ties are sorted in the file."""
+    m = matches.assign(y=matches.result.map({"H": 1, "A": 0}))
+    m["step"] = np.where(m.y == 1, np.log(p1 / p0), np.where(m.y == 0, np.log((1 - p1) / (1 - p0)), 0.0))
+    g = m.groupby("kickoff_ts").agg(matches=("match_id", "size"), decisive=("y", "count"), step=("step", "sum"),
+                                    match_date=("match_date", "first")).sort_index()
+    g["matches_cum"] = g.matches.cumsum()
+    g["decisive_cum"] = g.decisive.cumsum()
+    g["llr"] = g.step.cumsum()
+    return g.reset_index()
+
+
+def run_sequence(matches: pd.DataFrame, p1: float, params: Params = Params()) -> dict:
+    lo, hi = bounds(params.alpha, params.beta)
+    path = block_path(matches, p1, params.p0)
+    y = matches.result[matches.result.isin(["H", "A"])].eq("H").astype(int)
+    cross = path[(path.llr >= hi) | (path.llr <= lo)]
+    out = {"matches": len(matches), "decisive": len(y), "home_wins": int(y.sum()),
+           "p_hat": float(y.mean()) if len(y) else np.nan, "decision": "none", "stop_decisive_no": pd.NA,
+           "stop_match_no": pd.NA, "stop_date": pd.NaT, "llr_end": float(path.llr.iloc[-1]) if len(path) else 0.0}
+    if len(cross):
+        s = cross.iloc[0]
+        out.update(decision="H1" if s.llr >= hi else "H0", stop_decisive_no=int(s.decisive_cum),
+                   stop_match_no=int(s.matches_cum), stop_date=s.match_date, llr_end=float(s.llr))
+    return out
+
+
+def wald_oc_asn(p: float, p0: float, p1: float, alpha: float, beta: float) -> tuple[float, float]:
+    """Wald approximations: OC(p) = P(accept H0), ASN(p) = expected decisive matches to a decision."""
+    a, b = np.log((1 - beta) / alpha), np.log(beta / (1 - alpha))
+    u, v = np.log(p1 / p0), np.log((1 - p1) / (1 - p0))
+    ez = p * u + (1 - p) * v
+    f = lambda hh: p * (p1 / p0) ** hh + (1 - p) * ((1 - p1) / (1 - p0)) ** hh - 1    # noqa: E731
+    if abs(ez) < 1e-12:
+        oc = a / (a - b)
+        asn = -a * b / (p * u * u + (1 - p) * v * v)
+        return oc, asn
+    hh = optimize.brentq(f, 1e-6, 50) if ez < 0 else optimize.brentq(f, -50, -1e-6)
+    A, B = np.exp(a), np.exp(b)
+    oc = (A ** hh - 1) / (A ** hh - B ** hh)
+    asn = (oc * b + (1 - oc) * a) / ez
+    return float(oc), float(asn)
+
+
+def simulate_oc_asn(p: float, p0: float, p1: float, alpha: float, beta: float, n_sim: int, seed: int,
+                    max_n: int | None = None) -> tuple[float, float, float]:
+    """(P(accept H0), mean decisive matches used, P(no decision)) when truncated at max_n."""
+    rng = np.random.default_rng(seed)
+    lo, hi = bounds(alpha, beta)
+    n = max_n or 1500                 # "untruncated": P(no boundary by 1,500) is negligible for these p
+    y = rng.random((n_sim, n)) < p
+    llr = np.cumsum(np.where(y, np.log(p1 / p0), np.log((1 - p1) / (1 - p0))), axis=1)
+    out = (llr >= hi) | (llr <= lo)
+    hit = out.any(axis=1)
+    first = np.where(hit, out.argmax(axis=1), n - 1)
+    end = llr[np.arange(n_sim), first]
+    acc0 = hit & (end <= lo)
+    return float(acc0.mean()), float((first + 1).mean()), float((~hit).mean())
+
+
+def run(fact: pd.DataFrame, params: Params = Params()) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, dict]:
+    p1 = estimate_p1(fact, params)
+    table = home_table(fact)
+    runs = []
+    for s, g in fact.groupby("season_id"):
+        runs.append({"run": f"season {s}", "kind": "season", **run_sequence(g, p1, params)})
+    special = {
+        "closed doors 2020-06-17..2021-05-16 (no capped windows)": fact.crowd_regime == "closed_doors",
+        "restricted window 2020-06-17..2021-05-23 (sensitivity)": fact.fanless_window,
+        "2019-20 restart only (92 matches)": (fact.season_id == "2019-20") & fact.fanless_window,
+        "2020-21 closed-doors matches only": (fact.season_id == "2020-21") & (fact.crowd_regime == "closed_doors"),
+    }
+    for name, mask in special.items():
+        runs.append({"run": name, "kind": "fanless", **run_sequence(fact[mask], p1, params)})
+    runs = pd.DataFrame(runs)
+    oc = []
+    trunc = int(round(table.home_wins.add(table.away_wins).median()))
+    for p in np.round(np.arange(0.40, 0.701, 0.025), 3):
+        w_oc, w_asn = wald_oc_asn(p, params.p0, p1, params.alpha, params.beta)
+        s_oc, s_asn, _ = simulate_oc_asn(p, params.p0, p1, params.alpha, params.beta, params.n_sim, params.seed)
+        t_oc, t_asn, t_none = simulate_oc_asn(p, params.p0, p1, params.alpha, params.beta, params.n_sim,
+                                              params.seed + 1, max_n=trunc)
+        oc.append({"p": p, "oc_wald": w_oc, "oc_sim": s_oc, "asn_wald": w_asn, "asn_sim": s_asn,
+                   "oc_sim_truncated": t_oc, "asn_sim_truncated": t_asn, "p_no_decision_truncated": t_none})
+    info = {"p1": p1, "p0": params.p0, "alpha": params.alpha, "beta": params.beta,
+            "lower_bound": bounds(params.alpha, params.beta)[0], "upper_bound": bounds(params.alpha, params.beta)[1],
+            "step_home_win": float(np.log(p1 / params.p0)), "step_away_win": float(np.log((1 - p1) / (1 - params.p0))),
+            "truncation_decisive_matches": trunc}
+    return table, runs, pd.DataFrame(oc), info
+
+
+def main(argv: list[str] | None = None):
+    table, runs, oc, info = run(io.read("silver", "fact_match"))
+    io.write(table, "gold", "bq4_home_table")
+    io.write(runs, "gold", "bq4_sprt_runs")
+    io.write(oc, "gold", "bq4_oc_asn")
+    out = paths.results()
+    table.to_csv(out / "bq4_home_table.csv", index=False)
+    runs.to_csv(out / "bq4_sprt_runs.csv", index=False)
+    oc.to_csv(out / "bq4_oc_asn.csv", index=False)
+    pd.DataFrame([info]).to_csv(out / "bq4_summary.csv", index=False)
+    print(info)
+    print(runs.to_string(index=False))
+    print("params:", asdict(Params()))
+    return table, runs, oc, info
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

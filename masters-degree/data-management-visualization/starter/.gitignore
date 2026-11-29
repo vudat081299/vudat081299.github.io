@@ -1,5 +1,10 @@
+# Raw data, layers, cache and results never go into git (CC BY-NC data, CC BY-SA page copies, outputs).
+data/
+results/
 .venv/
-data/raw/
-data/clean/
 __pycache__/
 .pytest_cache/
+*.duckdb
+*.parquet
+*.part
+*.tmp
