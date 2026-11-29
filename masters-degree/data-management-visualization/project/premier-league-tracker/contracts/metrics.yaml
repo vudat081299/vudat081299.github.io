@@ -1,0 +1,29 @@
+# PF-03 · Metric dictionary — nguồn duy nhất cho định nghĩa metric.
+# Module khác tham chiếu theo `id`. Đổi formula/nghĩa = MAJOR (xem AGENTS.md).
+# type: player_performance | data_kpi | product_kpi
+# status: example | draft | approved | deprecated
+
+metrics:
+  - id: M-001
+    name: goals_per90
+    label: Bàn thắng / 90 phút
+    type: player_performance
+    grain: player x season
+    formula: sum(goals) / sum(minutes_played) * 90
+    unit: goals/90
+    min_sample: sum(minutes_played) >= 450
+    inputs: [goals, minutes_played]
+    use_cases: [UC-01]
+    status: example
+
+  - id: M-900
+    phase: 2   # Phase 2 (optional streaming)
+    name: e2e_latency_s
+    label: Độ trễ event → serving
+    type: data_kpi
+    grain: event
+    formula: served_ts - _event_ts   # served_ts = lúc record có trong serving view
+    unit: s
+    inputs: [_event_ts]
+    use_cases: []
+    status: example

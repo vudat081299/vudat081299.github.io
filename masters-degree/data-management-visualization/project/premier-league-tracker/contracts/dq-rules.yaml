@@ -1,0 +1,18 @@
+# DL-05 · DQ rules. `dataset` theo tên trong AP-03.
+# dimension: completeness | uniqueness | validity | freshness | volume | consistency
+# severity: error (chặn publish gold/serving) | warn (chỉ alert)
+
+rules:
+  - id: DQ-001
+    dataset: silver.fact_player_match_stats
+    dimension: uniqueness
+    check: unique(player_id, match_id)
+    severity: error
+    status: example
+
+  - id: DQ-002
+    dataset: silver.fact_player_match_stats
+    dimension: freshness
+    check: max(_ingested_at) >= now() - <NFR-02>
+    severity: warn
+    status: example

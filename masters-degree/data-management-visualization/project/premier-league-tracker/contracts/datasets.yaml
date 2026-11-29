@@ -1,0 +1,33 @@
+# AP-03 · Dataset registry — mọi topic / bảng pipeline tạo ra.
+# 02 gắn lineage & DQ theo `name`. Đổi name / location / partition = MAJOR.
+# layer: topic | bronze | silver | gold
+# status: example | draft | active | deprecated
+
+datasets:
+  - name: epl.match.events.v1
+    phase: 2   # Phase 2 (optional streaming)
+    layer: topic
+    location: kafka://epl.match.events.v1
+    schema: contracts/schemas/<entity>.schema.json
+    partition_key: match_id
+    retention: 7d
+    producer: pipelines/ingestion/<job>
+    status: example
+
+  - name: bronze.match_events
+    phase: 2   # Phase 2 (streaming sink into Bronze)
+    layer: bronze
+    location: ${LAKE_URI}/bronze/match_events/
+    format: parquet
+    partitioning: [ingest_date]
+    inputs: [epl.match.events.v1]
+    producer: pipelines/streaming/<job>
+    status: example
+
+  - name: epl.dlq.v1
+    phase: 2   # Phase 2 (optional streaming DLQ)
+    layer: topic
+    location: kafka://epl.dlq.v1
+    retention: 30d
+    producer: pipelines/ingestion/*
+    status: draft

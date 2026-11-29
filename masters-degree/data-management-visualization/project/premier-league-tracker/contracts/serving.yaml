@@ -1,0 +1,34 @@
+# AP-04 · Serving contract — 04 (product) và 02 (ops) chỉ đọc qua các view này.
+# audience: product | ops     mode: batch | realtime | merged
+# Đổi field / bỏ view = MAJOR; thêm view / field = MINOR.
+
+views:
+  - name: player_form_batch
+    audience: product
+    mode: batch
+    store: elasticsearch
+    index: epl-player-form
+    source_dataset: gold.player_form
+    grain: player x match
+    fields: [player_id, match_id, match_date, TODO]
+    freshness: TODO (NFR-02)
+    serves: [QN-01]
+    status: example
+
+  - name: match_live
+    phase: 2   # Phase 2 (optional streaming speed layer)
+    audience: product
+    mode: realtime
+    store: elasticsearch
+    index: epl-match-live
+    source_dataset: epl.match.events.v1
+    freshness: TODO (NFR-01)
+    status: example
+
+  - name: ops_metrics
+    audience: ops
+    mode: realtime
+    store: elasticsearch
+    index: ops-metrics-*
+    implements: DL-06
+    status: draft

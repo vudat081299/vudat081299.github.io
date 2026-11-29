@@ -1,0 +1,29 @@
+# DL-01 · Source registry. 1 entry / nguồn. Chưa có contract → status: quarantine.
+# classification: REAL | PROXY | PARTIAL
+# mode: batch | stream     access: api | scrape | file
+# status: candidate | quarantine | active | deprecated
+
+sources:
+  - id: DS-01
+    name: TODO
+    domain: match | player | event | text
+    mode: batch
+    access: api
+    url: TODO
+    terms: TODO            # ToS / license / rate limit — bắt buộc trước khi active
+    classification: REAL
+    v3:
+      volume: TODO         # vd: số record / mùa
+      velocity: TODO       # vd: tần suất cập nhật
+      variety: TODO        # vd: JSON event, bảng thống kê, text
+    contract: contracts/schemas/<entity>.schema.json
+    known_gaps: TODO
+    status: candidate
+    owner: TODO
+
+# Ứng viên cần đánh giá (kiểm tra ToS & độ khả dụng trước khi dùng):
+# - Fantasy Premier League public endpoints — stats theo gameweek, cập nhật trong trận (velocity)
+# - football-data.org — fixtures / results (batch)
+# - StatsBomb Open Data — event data JSON (volume, variety)
+# - Understat — xG theo trận / cầu thủ
+# - Tin tức / Reddit — text (variety)
