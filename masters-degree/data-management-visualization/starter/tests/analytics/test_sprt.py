@@ -62,6 +62,18 @@ def test_result_does_not_depend_on_order_inside_a_kickoff_slot():
     assert repr(a) == repr(b)
 
 
+def test_p1_does_not_peek_at_the_tested_seasons(mini_fact):
+    # anti-leakage: p1 is fixed from p1_from..p1_to; results of later seasons (the ones tested) cannot move it
+    p = sprt.Params(p1_from="2019-20", p1_to="2019-20")
+    p1 = sprt.estimate_p1(mini_fact, p)
+    mutated = mini_fact.copy()
+    later = mutated.season_id > p.p1_to
+    mutated.loc[later, "result"] = "H"
+    assert sprt.estimate_p1(mutated, p) == p1
+    mutated.loc[~later, "result"] = "A"                  # the estimation window itself must move it
+    assert sprt.estimate_p1(mutated, p) != p1
+
+
 def test_mini_fixture_runs(mini_fact):
     table, runs, oc, info = sprt.run(mini_fact, sprt.Params(n_sim=500, p1_from="2019-20", p1_to="2019-20"))
     assert len(table) == 2 and runs.decision.isin(["H0", "H1", "none"]).all()

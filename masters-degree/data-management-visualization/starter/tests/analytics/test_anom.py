@@ -39,12 +39,24 @@ def _league(rng, n_ref=20, n_per=60, rate=3.2, boost=None, nb_phi=None):
 def test_false_alarm_rate_close_to_alpha():
     rng = np.random.default_rng(3)
     p = anom.Params(n_sim=2000, min_matches=30)
-    alarms = 0
+    alarms = alarms_adj = 0
     leagues = 150
     for _ in range(leagues):
         chart, _ = anom.anom(_league(rng), "yellow", p)
         alarms += (chart.verdict_poisson != "within").any()
+        alarms_adj += (chart.verdict_adjusted != "within").any()
     assert 0.01 <= alarms / leagues <= 0.10, alarms / leagues
+    assert 0.01 <= alarms_adj / leagues <= 0.10, alarms_adj / leagues
+
+
+def test_asymmetric_limits_for_small_counts():
+    # red-card-like rates: E ~ 5 per referee. Normal limits go below 0; simulated ones do not, and are skewed
+    rng = np.random.default_rng(6)
+    chart, info = anom.anom(_league(rng, rate=0.08), "yellow", anom.Params(n_sim=4000))
+    assert (chart.ldl_normal < 0).any()
+    assert (chart.ldl_adjusted >= 0).all()
+    assert ((chart.udl_adjusted - 1) > (1 - chart.ldl_adjusted)).all()     # longer tail upwards
+    assert info["lenient_detectable"] < info["referees_on_chart"]          # O = 0 is too likely for some
 
 
 def test_strict_referee_is_found():

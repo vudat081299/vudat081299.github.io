@@ -63,7 +63,14 @@ def test_planted_multi_axis_matches_are_found_and_null_is_quiet():
     assert len(flagged - set(planted)) <= 3                    # BH at q = 0.05 keeps false finds rare
 
 
-def test_variant_b_uses_full_xg_seasons_only(mini_fact):
-    a, b, summary = o.run(mini_fact, o.Params(mcd_starts=20))
-    assert summary.matches.tolist() == [24, 24]               # mini fixture: both seasons have xG, from 2019-20
-    assert set(b.season_id) == {"2019-20", "2020-21"}
+def test_variant_b_reads_only_the_seasons_dq301_allows(mini_fact, monkeypatch):
+    # DQ-301 itself is tested in tests/transform/test_quality.py; here: B follows its verdict
+    monkeypatch.setattr(o.quality, "xg_usable_seasons", lambda chk: ["2019-20", "2020-21"])
+    _, b, summary = o.run(mini_fact, o.Params(mcd_starts=20))
+    assert summary.matches.tolist() == [24, 24] and set(b.season_id) == {"2019-20", "2020-21"}
+
+
+def test_variant_b_is_skipped_when_no_season_has_valid_xg(mini_fact):
+    a, b, summary = o.run(mini_fact, o.Params(mcd_starts=20))   # fixture xG is unrelated to goals
+    assert b.empty and summary.set_index("variant").loc["B_with_xg", "matches"] == 0
+    assert len(a) == 24

@@ -11,6 +11,8 @@
 - Columns used: date parts, Time, Round, teams, goals (full and half time), Result, Attendance, Referee,
   shots, shots on target, fouls, corners, yellow and red cards, XGHome/XGAway, HomeManager/AwayManager,
   IsDerby, VAR.
+- `XGHome`/`XGAway`: empty before 2018-19, 197 of 380 matches in 2018-19, every match from 2019-20. From
+  2019-20 the values do not belong to their match (DQ-301): unusable; report it to the dataset author.
 - Columns dropped in silver: `Season*`/`Qualification*` (end-of-season table, leaks the future),
   trophies, form strings, 20 cup columns.
 - Not in the file (although some planning documents name them): football-data names (FTHG, HS, HY, xGH),

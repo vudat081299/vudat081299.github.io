@@ -8,12 +8,15 @@ Method (Params locked in README.md, "Locked analysis plan"):
 - Season drift removed by indirect standardisation: a referee's expected count E_i is the sum, over his
   matches, of the league mean of that season. Ratio R_i = O_i / E_i; league centre = sum O / sum E = 1.
 - Referees with fewer than min_matches matches in the era are not plotted (too little information).
-- Decision limits for unequal sample sizes: 1 +/- h * sqrt(phi / E_i) * sqrt(1 - E_i / E_total).
-  h by simulation of the max |standardised deviation| under H0 (exact for Poisson counts and the actual E_i);
-  the Sidak approximation h = z(1 - (1 - (1 - alpha)^(1/k)) / 2) is reported next to it.
+- Symmetric limits (normal approximation, the textbook form): 1 +/- h * sqrt(phi / E_i) * sqrt(1 - E_i / E_total),
+  h by simulation of the max |standardised deviation| under H0; the Sidak value
+  h = z(1 - (1 - (1 - alpha)^(1/k)) / 2) is reported next to it. Columns *_poisson (phi = 1), *_normal.
+- Deciding limits (*_adjusted): asymmetric, simulated quantiles of R_i - centre + 1 under H0 (negative
+  binomial with var = phi * mean, centre re-estimated in every simulated league), with one per-referee tail
+  a chosen so that P(any referee outside) = alpha. They never go below 0 and follow the skew of small counts.
+  When P(O_i = 0) > a / 2 a referee cannot fall below his lower limit: "lenient" is undetectable for him
+  (info column lenient_detectable counts the referees for whom it is). Red cards (E ~ 5-25): few or none.
 - Overdispersion: phi = Pearson chi2 / df of a season x referee multiplicative fit over all matches.
-  Poisson limits (phi = 1) and phi-adjusted limits (negative-binomial simulation) are both reported;
-  the adjusted limits decide "strict" / "lenient".
 Reference: Nelson, Wludyka & Copeland (2005), The Analysis of Means, SIAM, ch. 4 (ANOM for count data).
 Dagster later: asset `gold_referee_anom`; the per-match counts can come from a dbt model.
 """
@@ -63,28 +66,63 @@ def dispersion(t: pd.DataFrame, metric: str) -> float:
     return float(((t.loc[ok, metric] - mu[ok]) ** 2 / mu[ok]).sum() / df)
 
 
-def simulate_h(expected: np.ndarray, e_total: float, phi: float, alpha: float, n_sim: int, seed: int) -> float:
-    """1 - alpha quantile of max_i |R_i - centre| / se_i under H0. The referees not on the chart are pooled
+def null_leagues(expected: np.ndarray, e_total: float, phi: float, n_sim: int, seed: int
+                 ) -> tuple[np.ndarray, np.ndarray]:
+    """(R: n_sim x k simulated O_i / E_i, centre: n_sim x 1) under H0. The referees not on the chart are pooled
     in one extra 'rest' group so the centre is re-estimated in every simulated league, as in the data."""
     rng = np.random.default_rng(seed)
     rest = e_total - expected.sum()
-    e_all = np.append(expected, rest) if rest > 1e-9 else np.append(expected, 0.0)
+    mean = np.append(expected, rest) if rest > 1e-9 else np.append(expected, 0.0)
+    o = np.zeros((n_sim, len(mean)))
+    pos = mean > 0
+    if phi <= 1.0:
+        o[:, pos] = rng.poisson(mean[pos], size=(n_sim, pos.sum()))
+    else:
+        r = mean[pos] / (phi - 1.0)                  # NB with var = phi * mean
+        o[:, pos] = rng.negative_binomial(r, r / (r + mean[pos]), size=(n_sim, pos.sum()))
+    return o[:, :-1] / expected, o.sum(axis=1, keepdims=True) / e_total
 
-    def draw(mean):
-        out = np.zeros((n_sim, len(mean)))
-        pos = mean > 0
-        if phi <= 1.0:
-            out[:, pos] = rng.poisson(mean[pos], size=(n_sim, pos.sum()))
-        else:
-            r = mean[pos] / (phi - 1.0)              # NB with var = phi * mean
-            out[:, pos] = rng.negative_binomial(r, r / (r + mean[pos]), size=(n_sim, pos.sum()))
-        return out
 
-    o = draw(e_all)
-    centre = o.sum(axis=1, keepdims=True) / e_total
+def simulate_h(expected: np.ndarray, e_total: float, phi: float, alpha: float, n_sim: int, seed: int) -> float:
+    """1 - alpha quantile of max_i |R_i - centre| / se_i under H0 (h of the symmetric limits)."""
+    R, centre = null_leagues(expected, e_total, phi, n_sim, seed)
     se = np.sqrt(phi / expected) * np.sqrt(1 - expected / e_total)
-    z = (o[:, :-1] / expected - centre) / se
-    return float(np.quantile(np.abs(z).max(axis=1), 1 - alpha))
+    return float(np.quantile(np.abs((R - centre) / se).max(axis=1), 1 - alpha))
+
+
+def simulate_limits(expected: np.ndarray, e_total: float, phi: float, alpha: float, n_sim: int, seed: int
+                    ) -> tuple[np.ndarray, np.ndarray, float]:
+    """Asymmetric limits (ldl_i, udl_i, a): per-referee a/2 and 1 - a/2 quantiles of R_i - centre + 1 under H0,
+    with a found by bisection so that the share of simulated leagues with any referee outside is <= alpha.
+    A ratio is outside when it is strictly below ldl_i or strictly above udl_i."""
+    R, centre = null_leagues(expected, e_total, phi, n_sim, seed)
+    S = np.sort(R - centre + 1, axis=0)
+    n = len(S)
+
+    def limits(a):
+        lo = S[int(np.floor(a / 2 * (n - 1)))]
+        hi = S[int(np.ceil((1 - a / 2) * (n - 1)))]
+        return lo, hi
+
+    def fwer(a):
+        lo, hi = limits(a)
+        X = R - centre + 1
+        return float(((X < lo) | (X > hi)).any(axis=1).mean())
+
+    a_lo, a_hi = 0.0, alpha
+    for _ in range(30):
+        mid = (a_lo + a_hi) / 2
+        a_lo, a_hi = (mid, a_hi) if fwer(mid) <= alpha else (a_lo, mid)
+    lo, hi = limits(a_lo)
+    return np.maximum(lo, 0.0), hi, a_lo           # O_i / E_i >= 0: a limit below 0 decides nothing
+
+
+def p_zero(expected: np.ndarray, phi: float) -> np.ndarray:
+    """P(O_i = 0) under H0: Poisson when phi <= 1, else negative binomial with var = phi * mean."""
+    if phi <= 1.0:
+        return np.exp(-expected)
+    r = expected / (phi - 1.0)
+    return (r / (r + expected)) ** r
 
 
 def sidak_h(k: int, alpha: float) -> float:
@@ -104,17 +142,23 @@ def anom(t: pd.DataFrame, metric: str, params: Params = Params()) -> tuple[pd.Da
     shrink = np.sqrt(1 - e / e_total)
     elig["ldl_poisson"] = 1 - h_pois * np.sqrt(1 / e) * shrink
     elig["udl_poisson"] = 1 + h_pois * np.sqrt(1 / e) * shrink
-    elig["ldl_adjusted"] = 1 - h_adj * np.sqrt(max(phi, 1.0) / e) * shrink
-    elig["udl_adjusted"] = 1 + h_adj * np.sqrt(max(phi, 1.0) / e) * shrink
-    for kind in ("poisson", "adjusted"):
+    elig["ldl_normal"] = 1 - h_adj * np.sqrt(max(phi, 1.0) / e) * shrink
+    elig["udl_normal"] = 1 + h_adj * np.sqrt(max(phi, 1.0) / e) * shrink
+    lo, hi, a_each = simulate_limits(e, e_total, max(phi, 1.0), params.alpha, params.n_sim, params.seed + 2)
+    elig["ldl_adjusted"], elig["udl_adjusted"] = lo, hi
+    elig["lenient_detectable"] = p_zero(e, max(phi, 1.0)) <= a_each / 2
+    kinds = ("poisson", "normal", "adjusted")
+    for kind in kinds:
         elig[f"verdict_{kind}"] = np.select([elig.ratio > elig[f"udl_{kind}"], elig.ratio < elig[f"ldl_{kind}"]],
                                             ["strict", "lenient"], "within")
     info = {"metric": metric, "referees_total": len(ref), "referees_on_chart": k,
             "matches_on_chart": int(elig.matches.sum()), "matches_total": int(ref.matches.sum()),
             "league_rate_per_match": float(t[metric].mean()), "phi": phi,
             "h_poisson_sim": h_pois, "h_adjusted_sim": h_adj, "h_sidak": sidak_h(k, params.alpha),
+            "alpha_each": a_each, "lenient_detectable": int(elig.lenient_detectable.sum()),
+            "normal_ldl_below_0": int((elig.ldl_normal < 0).sum()),
             **{f"{v}_{kind}": int((elig[f"verdict_{kind}"] == v).sum())
-               for kind in ("poisson", "adjusted") for v in ("strict", "lenient")}}
+               for kind in kinds for v in ("strict", "lenient")}}
     return elig.sort_values("ratio", ascending=False).reset_index(drop=True), info
 
 

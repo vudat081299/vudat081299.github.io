@@ -9,8 +9,11 @@ Method (parameters in Params, locked in README.md before looking at results):
 3. Robust covariance of the z vectors with MCD (Minimum Covariance Determinant, Rousseeuw & Van Driessen 1999):
    squared robust Mahalanobis distance d2 ~ chi2(p) for a typical match.
 4. p = P(chi2_p > d2); Benjamini-Hochberg at q = 0.05 over all matches of the variant -> flagged.
+   The p-values are approximate: on count data d2 has a heavier tail than chi2 (summary column
+   share_d2_above_chi2_q99 shows by how much), so BH does not hold the FDR at q exactly. Flags are candidates.
 5. Axis count: number of dimensions with |z| >= 2. Flagged + >= 3 axes = "multi-axis", the matches BQ-1 asks for.
-Variant A: 4 dims, 26 seasons (2000-01..2025-26). Variant B: 5 dims with xG, 2019-20..2025-26.
+Variant A: 4 dims, 26 seasons (2000-01..2025-26). Variant B: 5 dims with xG, only on the seasons whose xG
+passes DQ-301 (plausible and complete). On the Zenodo file no season passes, so variant B has 0 matches.
 Compute functions are pure (DataFrame in, DataFrame out). dbt cannot do MCD: this stays a Python asset
 (Dagster `gold_match_outliers`) reading silver.fact_match.
 """
@@ -24,10 +27,10 @@ import pandas as pd
 from scipy import stats
 
 from pipelines.common import io, paths
+from pipelines.transform import quality
 
 DIMS_A = ["goals", "sot", "fouls", "cards"]
 DIMS_B = DIMS_A + ["xg"]
-XG_FIRST_FULL_SEASON = "2019-20"
 
 
 @dataclass(frozen=True)
@@ -144,6 +147,10 @@ def detect(tot: pd.DataFrame, dims: list[str], params: Params = Params()) -> pd.
 
 
 def summarize(res: pd.DataFrame, variant: str) -> pd.DataFrame:
+    if res.empty:
+        return pd.DataFrame([{"variant": variant, "matches": 0, "seasons": 0, "flagged": 0, "multi_axis": 0,
+                              "two_axis": 0, "single_axis": 0, "joint_only": 0, "multi_axis_all_high": 0,
+                              "d2_threshold": np.nan, "share_d2_above_chi2_q99": np.nan}])
     c = res.pattern.value_counts()
     return pd.DataFrame([{
         "variant": variant, "matches": len(res), "seasons": res.season_id.nunique(),
@@ -159,20 +166,28 @@ def summarize(res: pd.DataFrame, variant: str) -> pd.DataFrame:
 def run(fact: pd.DataFrame, params: Params = Params()) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     tot = match_totals(fact)
     a = detect(tot.dropna(subset=DIMS_A), DIMS_A, params).assign(variant="A_no_xg")
-    modern = tot[tot.season_id >= XG_FIRST_FULL_SEASON]            # 2018-19 has xG for half the matches only
-    b = detect(modern.dropna(subset=DIMS_B), DIMS_B, params).assign(variant="B_with_xg")
+    usable = quality.xg_usable_seasons(quality.xg_season_check(fact))      # DQ-301: column-level quarantine
+    modern = tot[tot.season_id.isin(usable)].dropna(subset=DIMS_B)
+    if len(modern) > len(DIMS_B) + 1:
+        b = detect(modern, DIMS_B, params).assign(variant="B_with_xg")
+    else:                                                                 # no season with valid xG: B is skipped
+        b = pd.DataFrame(columns=list(a.columns) + ["z_xg"]).assign(variant="B_with_xg")
     return a, b, pd.concat([summarize(a, "A_no_xg"), summarize(b, "B_with_xg")], ignore_index=True)
 
 
 def main(argv: list[str] | None = None):
-    a, b, summary = run(io.read("silver", "fact_match"))
+    fact = io.read("silver", "fact_match")
+    a, b, summary = run(fact)
+    xg = quality.xg_season_check(fact)                   # DQ-301 per season: which seasons variant B may use
     io.write(a, "gold", "bq1_outliers_a")
     io.write(b, "gold", "bq1_outliers_b")
     io.write(summary, "gold", "bq1_summary")
+    io.write(xg, "gold", "dq_xg_seasons")
     out = paths.results()
     summary.to_csv(out / "bq1_summary.csv", index=False)
+    xg.to_csv(out / "xg_season_check.csv", index=False)
     for v, df in (("a", a), ("b", b)):
-        df[df.flagged].to_csv(out / f"bq1_flagged_{v}.csv", index=False)
+        df[df.flagged.astype(bool)].to_csv(out / f"bq1_flagged_{v}.csv", index=False)
     print(summary.to_string(index=False))
     print("params:", asdict(Params()))
     return a, b, summary
