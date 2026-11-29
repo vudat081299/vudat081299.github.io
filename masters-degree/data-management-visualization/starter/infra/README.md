@@ -13,7 +13,7 @@ và khoảng 8 GB đĩa. Không cần cài Python, dbt hay Dagster trên máy: t
 | 3 | `make run ZENODO=/đường/dẫn/EPL.csv` | `RUN_SUCCESS`, rồi 11 dòng `PASS  superset: …` | ~75 giây (thêm ~60 giây lần đầu để lấy 26 trang Wikipedia) | đọc log |
 | 4 | Mở http://127.0.0.1:8088, đăng nhập `admin` / mật khẩu trong `infra/.env` | Dashboards → "EPL product: four questions" (bốn panel BQ) và "EPL data health" (bốn panel); biểu đồ BQ-4: đường 26 mùa, đáy ở 2020-21 | 2 phút | |
 | 5 | Mở http://127.0.0.1:3000 | Dagster: job `epl_batch`, 12 asset, lịch `04:00 UTC` | | |
-| 6 | `make test` | `78 passed` (84 khi có dữ liệu thật) và `Done. PASS=49 WARN=6 ERROR=0` của dbt | ~40 giây | |
+| 6 | `make test` | `84 passed, 6 skipped` sau `make run` (6 test dữ liệu thật đọc Parquet, stack để dữ liệu trong Iceberg; `90 passed` sau `make run-lite` hay `run_local`) và `Done. PASS=49 WARN=6 ERROR=0` của dbt | ~40 giây | |
 | 7 | `make down` (giữ dữ liệu) hoặc `make clean` (xoá hết volume) | | ~10 giây | |
 
 - `make up` tự chép `infra/.env.example` thành `infra/.env`; mật khẩu trong đó chỉ dùng cho máy mình.

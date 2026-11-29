@@ -1,7 +1,7 @@
 {
   "note": "Dữ liệu của sports-monitoring-build.html (trang học của đồ án). Khối lặp ở đây; văn xuôi độc nhất và sơ đồ ở HTML. res, mọi src của mục {file, fn}, template, tpl và tpl_titles sinh bằng tools/sync-build-data.py (từ results/ của starter, starter/ và step-planner/data/templates.json); đừng sửa tay. Chỉ trường tên kết thúc bằng _html được đưa vào innerHTML.",
   "checked": "29/11/2026",
-  "run": {"date": "29/11/2026", "tests": 78, "tests_seconds": 14.0},
+  "run": {"date": "29/11/2026", "tests": 84, "tests_seconds": 16.2},
   "layers": [
     {"id": "khung", "name": "Khung"},
     {"id": "nen", "name": "Tầng nền tảng"},
@@ -31,7 +31,7 @@
         },
         {
           "title": "Đáp án tham chiếu",
-          "core_html": "Một phân tích thống kê có nhiều chỗ lệch nhỏ: cách xếp các trận cùng giờ, cách tính MAD khi bằng 0, seed của mô phỏng. Starter đã chạy trên dữ liệu thật ngày 29/11/2026: 78 test xanh, cả lô 35,35 giây. Số của bạn lệch số starter thì một trong hai bên có lỗi: tìm ra, ghi lại.",
+          "core_html": "Một phân tích thống kê có nhiều chỗ lệch nhỏ: cách xếp các trận cùng giờ, cách tính MAD khi bằng 0, seed của mô phỏng. Starter đã chạy trên dữ liệu thật ngày 29/11/2026: 84 test xanh, cả lô 35,35 giây. Số của bạn lệch số starter thì một trong hai bên có lỗi: tìm ra, ghi lại.",
           "more_label": "Lệch bao nhiêu thì chấp nhận được?",
           "more_html": "<p>Số đếm (trận, vi phạm, báo động, quyết định H0/H1) phải trùng hẳn. Số từ mô phỏng (h, OC, ASN, tỉ lệ nền hoán vị) được lệch ở chữ số thứ ba nếu seed hoặc thứ tự rút khác; ghi seed của bạn vào kế hoạch đã khoá.</p>"
         }
@@ -39,12 +39,12 @@
       "do_html": [
         "Cài Docker (Desktop, hoặc Engine kèm Compose), cấp cho nó ít nhất 4 GB RAM và khoảng 8 GB đĩa; cài git. Stack đầy đủ không cần Python, dbt hay Dagster trên máy: tất cả nằm trong image. Python 3.13 chỉ cần cho đường không Docker.",
         "Chép <code>starter/</code> ra một repo riêng, tạo <code>.venv</code>, chạy <code>pip install -r requirements.txt</code>.",
-        "Chạy <code>python -m pipelines.run_local</code>: lần đầu tải 4,5 MB từ Zenodo và 26 trang Wikipedia (khoảng một phút), các lần sau khoảng 35 giây. Rồi chạy <code>python -m pytest</code>: 78 passed, 6 skipped (6 test cần dbt, Dagster; <code>make test</code> chạy cả 84 trong image).",
+        "Chạy <code>python -m pipelines.run_local</code>: lần đầu tải 4,5 MB từ Zenodo và 26 trang Wikipedia (khoảng một phút), các lần sau khoảng 35 giây. Rồi chạy <code>python -m pytest</code>: 84 passed, 6 skipped (6 test cần dbt, Dagster; <code>make test</code> chạy chúng trong image).",
         "So số in ra với bảng “Số phải ra” ở cuối mục này.",
         "Trong Step Planner, tạo dự án từ mẫu <code>epl-performance-monitoring</code>; đi theo thứ tự các bước của mẫu.",
         "Đọc <a href=\"#cong-suc\">công sức từng mục</a>, <a href=\"#duong-toi-thieu\">đường tối thiểu để nộp</a> và <a href=\"#khi-nao-lui\">khi nào lùi</a> ở cuối mục này trước khi dựng hạ tầng."
       ],
-      "done_html": "<code>pytest</code> báo 78 passed, 6 skipped khi đã có dữ liệu; <code>results/bq4_summary.csv</code> có p1 = 0,6219; dự án trong Step Planner đã tạo.",
+      "done_html": "<code>pytest</code> báo 84 passed, 6 skipped khi đã có dữ liệu; <code>results/bq4_summary.csv</code> có p1 = 0,6219; dự án trong Step Planner đã tạo.",
       "traps": [
         {
           "trap_html": "Chạy starter bằng Python hay gói khác bản ghim.",
@@ -655,7 +655,7 @@
         "Dự án dbt ở <code>dbt/</code>, ba target: <code>dev</code> đọc <code>bronze.zenodo_matches_raw</code> thẳng từ Iceberg bằng <code>svc_transform</code> (<code>dbt/macros/attach_bronze.sql</code>); <code>ci</code> đọc <code>samples/</code>; <code>lite</code> đọc Parquet của <code>make up-lite</code>.",
         "<code>stg_zenodo_matches</code>: lấy lần nạp mới nhất (Bronze chỉ thêm), sửa giờ <code>18:30:</code>, đổi tên, ép kiểu; xG trống giữ NULL.",
         "<code>fact_match</code>, <code>fact_team_match</code>, <code>dim_team</code>, <code>dim_referee</code>, <code>dim_season</code>; giờ bóng lăn sang UTC bằng <code>timezone('Europe/London', …)</code>; lịch khán giả và <code>era</code> theo ngày.",
-        "Thử không cần stack: <code>make test</code> chạy pytest rồi <code>dbt build --target ci</code> trên <code>samples/</code>: <code>78 passed</code> và <code>Done. PASS=49 WARN=6 ERROR=0</code>. <code>tests/infra/test_dbt_parity.py</code> kiểm dbt ra đúng bảng như <code>silver.py</code>, <code>quality.py</code>.",
+        "Thử không cần stack: <code>make test</code> chạy pytest rồi <code>dbt build --target ci</code> trên <code>samples/</code>: <code>84 passed, 6 skipped</code> sau <code>make run</code> (6 test dữ liệu thật đọc Parquet, stack để dữ liệu trong Iceberg; <code>90 passed</code> sau <code>make run-lite</code> hay <code>run_local</code>) và <code>Done. PASS=49 WARN=6 ERROR=0</code>. <code>tests/infra/test_dbt_parity.py</code> kiểm dbt ra đúng bảng như <code>silver.py</code>, <code>quality.py</code>.",
         "Trên stack, asset <code>silver_matches</code> chạy <code>dbt build</code> rồi chép bảng sang Iceberg; log: <code>silver_matches 9.2 s 69391</code> và <code>dbt: PASS=47 WARN=8 ERROR=0</code>.",
         "DQ-301 bằng SQL: <code>dq_xg_seasons</code> tính <code>corr()</code> theo mùa; test <code>dq_301_xg_implausible_seasons</code> mức warn; model BQ bỏ xG ở mùa trượt.",
         "<code>silver.manager_events</code> từ Wikipedia: trận đầu tiên không có HLV cũ của mỗi lần thay giữa mùa.",
@@ -1061,7 +1061,7 @@
           "title": "Ba tầng kiểm",
           "core_html": "Tầng 1: ví dụ nhỏ tính tay, đáp án ghi trong test. Tầng 2: dữ liệu mô phỏng có đáp án cài sẵn (trận lạ, trọng tài nghiêm, điểm đổi, p thật biết trước). Tầng 3: dữ liệu thật, chỉ khi hai tầng dưới xanh.",
           "more_label": "Starter có bao nhiêu test?",
-          "more_html": "<p>84 test: anom 7, cusum 8, outliers 8, sprt 10, Wikipedia 5, tải Zenodo 5, quality 9, silver 7, dữ liệu thật 6, hạ tầng 19 (sổ BQ 10, dbt so với Python 6, kho Parquet 3). Venv với <code>requirements.txt</code>, có dữ liệu: 78 xanh, 6 bỏ qua (cần dbt, Dagster) trong 14 giây. <code>make test</code> trong image: 78 xanh khi chưa có dữ liệu, 84 khi có.</p>"
+          "more_html": "<p>90 test: anom 7, cusum 8, outliers 8, sprt 10, Wikipedia 5, tải Zenodo 5, landing và hợp đồng dòng 5, quality 9, silver 7, dữ liệu thật 6, hạ tầng 20 (sổ BQ 11, dbt so với Python 6, kho Parquet 3). Venv với <code>requirements.txt</code>: có dữ liệu 84 xanh, 6 bỏ qua (cần dbt, Dagster) trong 16 giây; chưa có dữ liệu 78 xanh, 12 bỏ qua. <code>make test</code> trong image: 84 xanh, 6 bỏ qua sau <code>make run</code> (dữ liệu nằm trong Iceberg, test dữ liệu thật đọc Parquet); 90 xanh sau <code>make run-lite</code> hay <code>run_local</code>.</p>"
         },
         {
           "title": "Test bắt được lỗi thật",
@@ -1080,11 +1080,11 @@
         "Tầng 1 cho mỗi hàm thuần: <code>robust_z</code>, <code>benjamini_hochberg</code>, <code>standardise</code>, <code>cusum_path</code>, <code>bounds</code>…",
         "Tầng 2 cho mỗi phương pháp: tỉ lệ báo giả gần α, phát hiện được điều cài sẵn.",
         "Test chống rò rỉ cho từng BQ, viết ở bước của BQ ấy: mức nền BQ-3 (đổi cả mùa đang giám sát bằng cộng, nhân, thêm nhiễu; μ0 và σ0 không đổi) và p1 của BQ-4 (đổi kết quả các mùa sau 2018/19; p1 không đổi).",
-        "<code>make test</code>: pytest và <code>dbt build --target ci</code> trên <code>samples/</code>, không cần stack, khoảng 40 giây: <code>78 passed</code>, <code>Done. PASS=49 WARN=6 ERROR=0</code>. Không Docker: <code>python -m pytest</code> (78 passed, 6 skipped khi có dữ liệu).",
+        "<code>make test</code>: pytest và <code>dbt build --target ci</code> trên <code>samples/</code>, không cần stack, khoảng 40 giây: <code>84 passed, 6 skipped</code> sau <code>make run</code> (6 test dữ liệu thật đọc Parquet, stack để dữ liệu trong Iceberg; <code>90 passed</code> sau <code>make run-lite</code> hay <code>run_local</code>), <code>Done. PASS=49 WARN=6 ERROR=0</code>. Không Docker: <code>python -m pytest</code> (84 passed, 6 skipped khi có dữ liệu).",
         "CI chạy mọi test trên <code>samples/</code>.",
         "Đọc cổng lúc chạy: <code>dq_gate</code>, <code>gold_audit</code>, <code>promote_gold</code> và <code>LakeStore.promote</code> (code dưới)."
       ],
-      "done_html": "<code>tests/analytics/</code> có test tính tay và test mô phỏng cho cả bốn phương pháp; <code>make test</code>: <code>78 passed</code> và <code>PASS=49 WARN=6 ERROR=0</code>; chỉ sau đó asset phương pháp mới chạy trên dữ liệu thật.",
+      "done_html": "<code>tests/analytics/</code> có test tính tay và test mô phỏng cho cả bốn phương pháp; <code>make test</code>: <code>84 passed, 6 skipped</code> (90 khi có Parquet) và <code>PASS=49 WARN=6 ERROR=0</code>; chỉ sau đó asset phương pháp mới chạy trên dữ liệu thật.",
       "traps": [
         {"trap_html": "Sửa test cho khớp code.", "fix_html": "Đáp án của test tính tay ghi trước khi viết code."},
         {
@@ -1456,7 +1456,7 @@
         "Máy sạch (hay thư mục clone mới): <code>make clean</code>, <code>make up</code>, <code>make smoke</code>, <code>make run</code>, <code>make test</code>; so số với bảng <a href=\"#khoi-dong\">Số phải ra</a>.",
         "Ghi phiên bản vào báo cáo: bảng phiên bản ở mục Kiến trúc, <code>results/run_meta.json</code>."
       ],
-      "done_html": "Máy sạch: <code>make up</code> (5 dịch vụ healthy), <code>make smoke</code> (<code>16/16 PASS</code>), <code>make run</code> (<code>RUN_SUCCESS</code>, 4 dòng <code>PASS  superset</code>), <code>make test</code> (<code>78 passed</code>, <code>PASS=49 WARN=6 ERROR=0</code>); số khớp lượt chạy đóng băng.",
+      "done_html": "Máy sạch: <code>make up</code> (5 dịch vụ healthy), <code>make smoke</code> (<code>16/16 PASS</code>), <code>make run</code> (<code>RUN_SUCCESS</code>, 11 dòng <code>PASS  superset</code>), <code>make test</code> (<code>84 passed, 6 skipped</code>, <code>PASS=49 WARN=6 ERROR=0</code>); số khớp lượt chạy đóng băng.",
       "traps": [
         {"trap_html": "Ghim gói bằng <code>&gt;=</code>.", "fix_html": "Ghim <code>==</code>; nâng cấp có chủ đích."},
         {
@@ -1990,9 +1990,13 @@
       "0,6219; H0 sau 21; H0 sau 140; 3 / 4,97"
     ],
     ["Hạ tầng", "make smoke", "16/16 PASS"],
-    ["Hạ tầng", "make run: 12 asset; bảng gold.*", "RUN_SUCCESS; 21 bảng; 4 dòng PASS superset"],
-    ["Hạ tầng", "make test: pytest; dbt build trên samples/", "78 passed; PASS=49 WARN=6 ERROR=0"],
-    ["Test", "pytest khi có dữ liệu (venv, không dbt, Dagster)", "78 passed, 6 skipped"],
+    ["Hạ tầng", "make run: 12 asset; bảng gold.*", "RUN_SUCCESS; 21 bảng; 11 dòng PASS superset"],
+    [
+      "Hạ tầng",
+      "make test sau make run: pytest; dbt build trên samples/",
+      "84 passed, 6 skipped; PASS=49 WARN=6 ERROR=0"
+    ],
+    ["Test", "pytest khi có dữ liệu (venv, không dbt, Dagster)", "84 passed, 6 skipped"],
     ["Thời gian", "Cả lô, không tải", "35,35 giây"]
   ],
   "plan": [
