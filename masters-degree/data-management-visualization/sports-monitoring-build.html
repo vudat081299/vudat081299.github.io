@@ -439,10 +439,19 @@ table.mini th{font-weight:600;background:var(--sunk)}
     <figcaption>Ba thứ, ba việc. Trang này để hiểu, mẫu trong Step Planner để quản lý việc, starter để đối chiếu. Cả ba trỏ về một chỗ: hệ thống của bạn, ra đúng số của starter.</figcaption></figure>
   <div class="s-learn"></div>
   <h3 id="lich">Nhịp làm một mình</h3>
-  <p>Không có lịch cố định theo tuần: mỗi bước xong khi đủ dòng “Xong khi”, rồi mới sang bước sau. Thứ tự là hạ tầng trước, dữ liệu sau, phương pháp sau cùng; đừng viết phương pháp trên dữ liệu chưa qua cổng chất lượng. Thiếu thời gian thì bỏ bước luồng (Phase 2) trước, rồi lùi Dagster về Makefile, Superset về hình Python; mỗi lần lùi ghi vào Decision log.</p>
+  <p>Không có lịch cố định theo tuần: mỗi bước xong khi đủ dòng “Xong khi”, rồi mới sang bước sau. Thứ tự là hạ tầng trước, dữ liệu sau, phương pháp sau cùng; đừng viết phương pháp trên dữ liệu chưa qua cổng chất lượng. Thiếu thời gian thì bỏ bước luồng (Phase 2) trước, rồi lùi về <code>make up-lite</code> theo <a href="#khi-nao-lui">bảng mốc giờ</a>; mỗi lần lùi ghi vào Decision log.</p>
   <h3 id="vai">Không chia vai</h3>
   <p>Một người làm cả đồ án. Thay cho họp nhóm là Decision log của dự án: mỗi quyết định một dòng, có lý do và ngày. Điều chỉ giảng viên hay nhóm trả lời được thì ghi thành câu hỏi ở bước Bài toán.</p>
   <div class="s-core"></div>
+  <h3 id="cong-suc">Công sức từng mục</h3>
+  <p class="sub">Ước lượng cho một người, đọc starter khi bí. Thời gian của từng lệnh là số đo thật, từ <code>starter/infra/README.md</code>.</p>
+  <div class="tbl-wrap" data-tbl="effort"></div>
+  <h3 id="duong-toi-thieu">Đường tối thiểu để nộp</h3>
+  <p>Khi stack đầy đủ không lên kịp, nộp bằng đường này; nó cho cùng số liệu Gold. Mỗi lần lùi ghi vào Decision log.</p>
+  <ol class="checklist" data-list="min_path_html"></ol>
+  <h3 id="khi-nao-lui">Khi nào lùi</h3>
+  <p class="sub">Mốc giờ đếm từ lúc bắt đầu sửa lỗi ấy. Lùi không phải thất bại: số Gold giống nhau, chỉ phần lakehouse chưa chạy.</p>
+  <div class="tbl-wrap" data-tbl="fallback"></div>
   <h3>Số phải ra</h3>
   <p class="sub">Từ lần chạy starter trên dữ liệu thật, 29/11/2026. Hệ thống của bạn ra số khác thì dừng lại tìm vì sao.</p>
   <div class="tbl-wrap" data-tbl="targets"></div>
@@ -481,7 +490,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
 <section id="kien-truc" class="block step">
   <h2>Kiến trúc</h2>
   <figure class="dg2"><div class="dg-host" data-dg="A1"></div>
-    <figcaption>Stack Phase 1 theo <code>architecture.md</code> của nhóm, trên một máy. Năm namespace của catalog nằm trong khung lớn; mũi tên dọc là dbt. Hộp nét đứt bên trái là Phase 2 tuỳ chọn, ghi vào cùng catalog. Dải dưới cùng: Dagster điều phối mọi bước.</figcaption></figure>
+    <figcaption>Stack Phase 1 theo <code>architecture.md</code> của nhóm, trên một máy, như <code>starter/infra/</code>. Khung lớn là catalog: bốn namespace dữ liệu và <code>ops</code>; <code>quarantine</code> là namespace thứ sáu. Mũi tên dọc ghi asset làm bước ấy. Hộp nét đứt bên trái là Phase 2 tuỳ chọn, ghi vào cùng catalog. Dải dưới cùng: Dagster điều phối mọi bước.</figcaption></figure>
   <div class="s-learn"></div>
   <div class="s-core"></div>
 </section>
@@ -507,7 +516,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
 <section id="mo-hinh-du-lieu" class="block step">
   <h2>Mô hình dữ liệu</h2>
   <figure class="dg2"><div class="dg-host" data-dg="M1"></div>
-    <figcaption>Mỗi BQ đọc ba bảng Silver và ghi một bảng chờ trong <code>gold_staging</code>. dbt test chạy trên mọi bảng chờ; mọi luật error đạt thì promote sang <code>gold.*</code>, trượt thì dừng và Gold cũ vẫn phục vụ.</figcaption></figure>
+    <figcaption>Mỗi BQ đọc bảng Silver và ghi bảng chờ trong <code>gold_staging</code>. <code>gold_audit</code> kiểm mọi bảng chờ; đạt thì <code>promote_gold</code> chép sang <code>gold.*</code>, mỗi bảng một commit Iceberg; trượt thì dừng và Gold cũ vẫn phục vụ.</figcaption></figure>
   <div class="s-learn"></div>
   <div class="s-core"></div>
 </section>
@@ -585,7 +594,8 @@ table.mini th{font-weight:600;background:var(--sunk)}
 
 <section id="them-bq" class="block">
   <h2>Thêm một BQ</h2>
-  <p>Công thức lặp lại được cho BQ-5, BQ-6… và cho phần cầu thủ nếu nhóm xác nhận. Luật: nguồn mới thì thêm Bronze, model Silver và luật DQ của nguồn ấy; mọi thứ khác chỉ ở tầng câu hỏi. Trong starter, BQ mới còn cần thêm một dòng đăng ký BQ trong <code>pipelines/analytics/__init__.py</code>, không sửa file nền tảng nào khác.</p>
+  <p>Công thức lặp lại được cho BQ-5, BQ-6… và cho phần cầu thủ nếu nhóm xác nhận. Luật: nguồn mới thì thêm Bronze, model Silver và luật DQ của nguồn ấy; mọi thứ khác chỉ ở tầng câu hỏi. Trong starter, BQ mới còn cần thêm một dòng <code>BQ(...)</code> vào <code>BQS</code> trong <code>pipelines/analytics/__init__.py</code>: Dagster tự sinh asset <code>gold_bqN</code>, cổng WAP tự nhận bảng mới, không sửa file nền tảng nào khác.</p>
+  <p class="sub" id="addEffort"></p>
   <figure class="dg2"><div class="dg-host" data-dg="Q1"></div>
     <figcaption>Ô viền đậm là phần thêm; ô xám là nền tảng, giữ nguyên. Nguồn mới (trên cùng) chỉ có khi kiểm nguồn thấy thiếu dữ liệu, và mang theo Bronze, model Silver, luật DQ của nó.</figcaption></figure>
   <h3>Các bước con, như bước “Thêm một BQ” của mẫu</h3>
@@ -646,7 +656,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
   <div class="s-core"></div>
   <h3 id="xong">Xong khi nào cả đồ án</h3>
   <ul class="checklist">
-    <li>Máy sạch: clone, <code>make up</code>, một lệnh chạy pipeline, mở hai dashboard.</li>
+    <li>Máy sạch: clone, <code>make up</code>, <code>make smoke</code> (16/16 PASS), <code>make run</code>, mở hai dashboard; hoặc <a href="#duong-toi-thieu">đường tối thiểu</a>, ghi rõ trong báo cáo.</li>
     <li>Số trên dashboard, trong báo cáo và slide khớp nhau và khớp bảng “Số phải ra”.</li>
     <li>Sổ BQ có bốn dòng “Có kết quả”; mỗi BQ có câu hỏi nguyên văn, bảng Gold, panel, kết luận gắn nhãn.</li>
     <li>Cổng WAP chặn được lỗi cài thử; lineage lần được từ file nguồn tới từng panel.</li>
@@ -981,14 +991,14 @@ table.mini th{font-weight:600;background:var(--sunk)}
         { x: 0, y: 250, w: 290, h: 64, c: 'ghost', k: 'PHASE 2 · TUỲ CHỌN', t: 'Kafka → Spark Streaming', s: 'match_events, match_live' },
         { x: 480, y: 240, w: 110, h: 40, t: 'ops.*', mono: 1 },
         { x: 330, y: 360, w: 260, h: 50, t: 'Superset', s: 'svc_bi, chỉ đọc gold.*, ops.*' },
-        { x: 0, y: 424, w: 600, h: 30, c: 'band', s: 'Dagster: asset, lịch chạy, cảm biến lỗi; run_id nối mọi tầng' }];
+        { x: 0, y: 424, w: 600, h: 30, c: 'band', s: 'Dagster: job epl_batch, 12 asset, lịch 04:00 UTC; run_id nối mọi tầng' }];
       ns.forEach(function (q) { n.push({ x: 330, y: q[1], w: 140, h: 40, t: q[0], mono: 1 }); });
       var e = [{ p: [[120, 22], [150, 22]] }, { p: [[120, 82], [150, 82]] }, { p: [[290, 48], [330, 48]] }, { p: [[220, 104], [220, 134]], d: 1 },
         { p: [[400, 70], [400, 100]] }, { p: [[400, 140], [400, 170]] }, { p: [[400, 210], [400, 240]] },
         { p: [[400, 280], [400, 360]] }, { p: [[535, 280], [535, 360]] }, { p: [[290, 290], [310, 290], [310, 62], [330, 62]], d: 1 }];
       return { w: 600, h: 456, b: [{ x: 320, y: 0, w: 280, h: 330, c: 'band' }], label: 'Kiến trúc: nguồn, ingestion, MinIO Iceberg Polaris với năm namespace, Superset, Dagster', n: n, e: e,
-        t: [{ x: 480, y: 18, t: 'MINIO · ICEBERG · POLARIS', c: 'dg-k', a: 'middle' }, { x: 408, y: 90, t: 'dbt', c: 'dg-lm' }, { x: 408, y: 160, t: 'dbt', c: 'dg-lm' },
-          { x: 408, y: 224, t: 'dbt test → promote', c: 'dg-lm' }] };
+        t: [{ x: 480, y: 18, t: 'MINIO · ICEBERG · POLARIS', c: 'dg-k', a: 'middle' }, { x: 408, y: 90, t: 'silver_matches (dbt)', c: 'dg-lm' }, { x: 408, y: 160, t: 'gold_bqN, dbt', c: 'dg-lm' },
+          { x: 408, y: 224, t: 'gold_audit → promote_gold', c: 'dg-lm' }] };
     },
     T1: function () {
       return { w: 520, h: 350, label: 'Nạp Bronze: kiểm SHA, landing, quarantine, bảng Bronze',
@@ -1015,10 +1025,10 @@ table.mini th{font-weight:600;background:var(--sunk)}
         e.push({ p: [[x + 67, 82], [x + 67, 110]] }, { p: [[x + 67, 160], [x + 67, 186]], a: false });
       });
       e.push({ p: [[67, 186], [532, 186]], a: false }, { p: [[300, 186], [300, 206]] }, { p: [[410, 238], [450, 238]] }, { p: [[300, 270], [300, 292]] });
-      n.push({ x: 190, y: 206, w: 220, h: 64, c: 'dia', t: 'Mọi test error đạt?' },
-        { x: 450, y: 216, w: 150, h: 44, c: 'warn', t: 'Dừng', s: 'ghi ops.dq_results' },
+      n.push({ x: 190, y: 206, w: 220, h: 64, c: 'dia', t: 'gold_audit đạt?' },
+        { x: 450, y: 216, w: 150, h: 44, c: 'warn', t: 'Dừng', s: 'promote không chạy' },
         { x: 0, y: 216, w: 170, h: 44, c: 'ghost', s: ['Gold cũ', 'vẫn phục vụ'] },
-        { x: 200, y: 292, w: 200, h: 44, c: 'pick', t: 'promote → gold.*', mono: 1 });
+        { x: 200, y: 292, w: 200, h: 44, c: 'pick', t: 'promote_gold → gold.*', mono: 1 });
       return { w: 600, h: 340, label: 'Silver tới gold_staging, cổng dbt test, promote sang gold', n: n, e: e,
         t: [{ x: 414, y: 230, t: 'trượt' }, { x: 308, y: 286, t: 'đạt' }] };
     },
@@ -1311,6 +1321,8 @@ table.mini th{font-weight:600;background:var(--sunk)}
     done.appendChild(el('span', 'lab', 'Xong khi'));
     done.appendChild(html(el('p'), s, 'done_html'));
     core.appendChild(done);
+    var ef = el('p', 'sub'); ef.appendChild(el('b', null, 'Công sức (ước lượng): ')); ef.appendChild(html(el('span'), s, 'effort_html'));
+    core.appendChild(ef);
     if (s.traps.length) core.appendChild(trapsFold(s.traps));
     s.codes.forEach(function (c) { core.appendChild(codeFold(c)); });
     if (s.lessons.length) { var lp = el('p', 'sub'); lp.appendChild(el('b', null, 'Bài môn: ')); lp.appendChild(lessonLinks(s.lessons)); core.appendChild(lp); }
@@ -1364,6 +1376,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
       li.appendChild(p);
       ol.appendChild(li);
     });
+    html($('#addEffort'), D.add_bq, 'effort_html');
     var c = $('#addCode'); c.textContent = '';
     D.add_bq.codes.forEach(function (x) { c.appendChild(codeFold(x)); });
   }
@@ -1398,6 +1411,9 @@ table.mini th{font-weight:600;background:var(--sunk)}
   var ERA = { pre_var: 'Trước VAR', 'var': 'Thời VAR' };
   var TABLES = {
     targets: function () { return mkTable(['Tầng', 'Số', 'Phải ra'], D.targets); },
+    effort: function () { return mkTable(['Mục', 'Bước mẫu', 'Công sức (ước lượng)'],
+      D.steps.map(function (s) { return [link('#' + s.id, s.title), s.tpl.length ? s.tpl.join(', ') : '—', H(s, 'effort_html')]; })); },
+    fallback: function () { return mkTable(['Dấu hiệu', 'Lùi về'], D.fallback.map(function (r) { return [H(r, 'sign_html'), H(r, 'to_html')]; })); },
     register: function () { return mkTable(['Mã', 'Câu hỏi (nguyên văn)', 'Nguồn', 'Phương pháp', 'Bảng Gold', 'Hình', 'Trạng thái'],
       D.bqs.map(function (b) { return [link('#' + b.id, b.code), b.q, b.sources, b.method, b.gold, b.chart, b.status]; })); },
     dq: function () { var SEV = { error: 'chặn', warn: 'gắn cờ', quarantine: 'cách ly cột' };

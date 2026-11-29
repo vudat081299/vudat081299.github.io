@@ -1,7 +1,7 @@
 {
   "note": "Dữ liệu của sports-monitoring-build.html (trang học của đồ án). Khối lặp ở đây; văn xuôi độc nhất và sơ đồ ở HTML. res, mọi src của mục {file, fn}, template, tpl và tpl_titles sinh bằng tools/sync-build-data.py (từ results/ của starter, starter/ và step-planner/data/templates.json); đừng sửa tay. Chỉ trường tên kết thúc bằng _html được đưa vào innerHTML.",
   "checked": "29/11/2026",
-  "run": {"date": "29/11/2026", "tests": 65, "tests_seconds": 13.8},
+  "run": {"date": "29/11/2026", "tests": 78, "tests_seconds": 14.0},
   "layers": [
     {"id": "khung", "name": "Khung"},
     {"id": "nen", "name": "Tầng nền tảng"},
@@ -31,19 +31,20 @@
         },
         {
           "title": "Đáp án tham chiếu",
-          "core_html": "Một phân tích thống kê có nhiều chỗ lệch nhỏ: cách xếp các trận cùng giờ, cách tính MAD khi bằng 0, seed của mô phỏng. Starter đã chạy trên dữ liệu thật ngày 29/11/2026: 65 test xanh, cả lô 35,35 giây. Số của bạn lệch số starter thì một trong hai bên có lỗi: tìm ra, ghi lại.",
+          "core_html": "Một phân tích thống kê có nhiều chỗ lệch nhỏ: cách xếp các trận cùng giờ, cách tính MAD khi bằng 0, seed của mô phỏng. Starter đã chạy trên dữ liệu thật ngày 29/11/2026: 78 test xanh, cả lô 35,35 giây. Số của bạn lệch số starter thì một trong hai bên có lỗi: tìm ra, ghi lại.",
           "more_label": "Lệch bao nhiêu thì chấp nhận được?",
           "more_html": "<p>Số đếm (trận, vi phạm, báo động, quyết định H0/H1) phải trùng hẳn. Số từ mô phỏng (h, OC, ASN, tỉ lệ nền hoán vị) được lệch ở chữ số thứ ba nếu seed hoặc thứ tự rút khác; ghi seed của bạn vào kế hoạch đã khoá.</p>"
         }
       ],
       "do_html": [
-        "Cài Docker (Desktop, hoặc Engine kèm Compose), Python 3.13, git. Theo bảng dung lượng của <code>architecture.md</code>, cả stack Phase 1 cần khoảng 3–3,5 GB RAM.",
+        "Cài Docker (Desktop, hoặc Engine kèm Compose), cấp cho nó ít nhất 4 GB RAM và khoảng 8 GB đĩa; cài git. Stack đầy đủ không cần Python, dbt hay Dagster trên máy: tất cả nằm trong image. Python 3.13 chỉ cần cho đường không Docker.",
         "Chép <code>starter/</code> ra một repo riêng, tạo <code>.venv</code>, chạy <code>pip install -r requirements.txt</code>.",
-        "Chạy <code>python -m pipelines.run_local</code>: lần đầu tải 4,5 MB từ Zenodo và 26 trang Wikipedia (khoảng một phút), các lần sau khoảng 35 giây. Rồi chạy <code>python -m pytest</code>.",
+        "Chạy <code>python -m pipelines.run_local</code>: lần đầu tải 4,5 MB từ Zenodo và 26 trang Wikipedia (khoảng một phút), các lần sau khoảng 35 giây. Rồi chạy <code>python -m pytest</code>: 78 passed, 6 skipped (6 test cần dbt, Dagster; <code>make test</code> chạy cả 84 trong image).",
         "So số in ra với bảng “Số phải ra” ở cuối mục này.",
-        "Trong Step Planner, tạo dự án từ mẫu <code>epl-performance-monitoring</code>; đi theo thứ tự các bước của mẫu."
+        "Trong Step Planner, tạo dự án từ mẫu <code>epl-performance-monitoring</code>; đi theo thứ tự các bước của mẫu.",
+        "Đọc <a href=\"#cong-suc\">công sức từng mục</a>, <a href=\"#duong-toi-thieu\">đường tối thiểu để nộp</a> và <a href=\"#khi-nao-lui\">khi nào lùi</a> ở cuối mục này trước khi dựng hạ tầng."
       ],
-      "done_html": "<code>pytest</code> báo 65 passed khi đã có dữ liệu; <code>results/bq4_summary.csv</code> có p1 = 0,6219; dự án trong Step Planner đã tạo.",
+      "done_html": "<code>pytest</code> báo 78 passed, 6 skipped khi đã có dữ liệu; <code>results/bq4_summary.csv</code> có p1 = 0,6219; dự án trong Step Planner đã tạo.",
       "traps": [
         {
           "trap_html": "Chạy starter bằng Python hay gói khác bản ghim.",
@@ -85,7 +86,8 @@
       "codes": [],
       "lessons": [],
       "tpl_en": [],
-      "tpl_titles": []
+      "tpl_titles": [],
+      "effort_html": "Nửa ngày: cài Docker, chạy starter không cần Docker, tạo dự án trong Step Planner."
     },
     {
       "id": "bai-toan",
@@ -167,7 +169,8 @@
         {"href": "data-management-visualization.html#b12", "name": "Bài 12 · Kể chuyện với dữ liệu"}
       ],
       "tpl_en": ["Problem Framing"],
-      "tpl_titles": ["Bài toán, câu hỏi tổng và phạm vi (Problem Framing)"]
+      "tpl_titles": ["Bài toán, câu hỏi tổng và phạm vi (Problem Framing)"],
+      "effort_html": "Nửa ngày: câu hỏi tổng, phạm vi, câu hỏi gửi nhóm."
     },
     {
       "id": "nguon-du-lieu",
@@ -282,7 +285,8 @@
         {"href": "data-management-visualization.html#b3-tich-hop", "name": "Bài 3 · Tích hợp dữ liệu"}
       ],
       "tpl_en": ["Data Sources and Licensing"],
-      "tpl_titles": ["Nguồn dữ liệu và giấy phép (Data Sources and Licensing)"]
+      "tpl_titles": ["Nguồn dữ liệu và giấy phép (Data Sources and Licensing)"],
+      "effort_html": "Nửa ngày: tải, kiểm SHA-256, đọc giấy phép, viết từ điển dữ liệu."
     },
     {
       "id": "kien-truc",
@@ -291,7 +295,7 @@
       "tpl": [3, 7],
       "q": "Dữ liệu nằm ở đâu, ai được đọc ghi, cái gì chạy cái gì, và dựng cả hệ bằng một lệnh thế nào?",
       "in_html": "<code>docs/03-architecture/architecture.md</code> trong <a href=\"https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/project/premier-league-tracker\">bản chép tài liệu nhóm</a>.",
-      "out_html": "<code>docker-compose.yml</code>, <code>.env.example</code>, <code>Makefile</code> (<code>make up</code>, <code>make smoke</code>), ADR chọn stack, phiên bản ghim.",
+      "out_html": "<code>infra/docker-compose.yml</code>, <code>infra/.env.example</code>, <code>infra/polaris/bootstrap.py</code>, <code>infra/smoke.py</code>, <code>Makefile</code> (<code>make up</code>, <code>make smoke</code>), ADR chọn stack, phiên bản ghim.",
       "learn": [
         {
           "title": "Lakehouse",
@@ -306,33 +310,53 @@
           "more_html": "<div class=\"fx\"><div>metadata.json → manifest list → manifest → file Parquet</div></div><p>Lượt 1 ghi 9.880 dòng: một file Parquet, một manifest, metadata mới, snapshot s1. Lượt 2 với cùng file (SHA trùng): không thêm dòng, không có snapshot mới. Một lần ghi Gold sai thì <code>rollback_to_snapshot</code> đưa bảng về snapshot trước; không xoá file bằng tay. Bảng hệ thống <code>$snapshots</code>, <code>$history</code> cho biết lần ghi nào, lúc nào.</p>"
         },
         {
-          "title": "Catalog và phân quyền",
-          "core_html": "Catalog giữ con trỏ “bảng <code>gold.bq4_sprt_runs</code> hiện ở metadata nào”. Ghi xong một snapshot, catalog đổi con trỏ trong một thao tác nguyên tử: người đọc thấy bản cũ hoặc bản mới, không thấy nửa vời. Apache Polaris là catalog REST của nhóm: lưu trạng thái trong PostgreSQL, phân quyền theo principal.",
-          "more_label": "Ba principal là gì, vì sao phải tách?",
-          "more_html": "<table class=\"mini\"><tr><th>Principal</th><th>Được làm</th></tr><tr><td><code>svc_ingest</code></td><td>ghi <code>bronze</code>, <code>ops</code></td></tr><tr><td><code>svc_transform</code></td><td>đọc <code>bronze</code>; đọc ghi <code>silver</code>, <code>gold_staging</code>, <code>gold</code>, <code>ops</code></td></tr><tr><td><code>svc_bi</code></td><td>chỉ đọc <code>gold</code>, <code>ops</code></td></tr></table><p>Thử khói phải cho thấy <code>svc_bi</code> bị từ chối ghi, và bị từ chối đọc <code>bronze</code>. Phân quyền đúng là điều kiểm được, không phải điều tin.</p>"
+          "title": "Catalog và namespace",
+          "core_html": "Catalog giữ con trỏ “bảng <code>gold.bq4_home_table</code> hiện ở file metadata nào”. Ghi xong một snapshot, catalog đổi con trỏ trong một thao tác nguyên tử: người đọc thấy bản cũ hoặc bản mới, không thấy nửa vời. Bảng nằm trong namespace, giống thư mục: starter có sáu, <code>bronze</code>, <code>silver</code>, <code>gold_staging</code>, <code>gold</code>, <code>quarantine</code>, <code>ops</code>. Apache Polaris là catalog REST của nhóm, lưu trạng thái trong PostgreSQL.",
+          "more_label": "Catalog nằm ở đâu, bảng nằm ở đâu?",
+          "more_html": "<p>Polaris chỉ giữ tên và con trỏ, trong Postgres. File Parquet và metadata của bảng nằm trong MinIO, bucket <code>epl-warehouse</code>, dưới <code>s3://epl-warehouse/warehouse</code>. <code>infra/polaris/bootstrap.py</code> tạo catalog <code>epl_lakehouse</code> trỏ vào đó và sáu namespace; chạy lại không sao (bản đã có thì bỏ qua). Tắt rồi bật stack, catalog còn vì Postgres và MinIO có volume.</p>"
+        },
+        {
+          "title": "Principal, vai và quyền",
+          "core_html": "Principal là tài khoản của một chương trình, không phải của người. Polaris không gán quyền thẳng cho principal: principal nhận một principal role, principal role nhận các catalog role, catalog role mang quyền trên namespace (<code>TABLE_READ_DATA</code>, <code>TABLE_WRITE_DATA</code>…). Mỗi principal chỉ có quyền tối thiểu cho việc của nó.",
+          "more_label": "Ba principal được làm gì, và làm sao biết quyền đúng?",
+          "more_html": "<table class=\"mini\"><tr><th>Principal</th><th>Được làm</th></tr><tr><td><code>svc_ingest</code></td><td>ghi thêm <code>bronze</code>, <code>quarantine</code>, <code>ops</code>; không có <code>TABLE_DROP</code> nên không xoá được bảng bronze</td></tr><tr><td><code>svc_transform</code></td><td>đọc <code>bronze</code>; ghi <code>silver</code>, <code>gold_staging</code>, <code>gold</code>, <code>quarantine</code>, <code>ops</code></td></tr><tr><td><code>svc_bi</code></td><td>chỉ đọc <code>gold</code>, <code>ops</code></td></tr></table><p>Quyền đúng là điều kiểm được, không phải điều tin: <code>make smoke</code> thử từng quyền và chờ đúng chỗ bị từ chối. Credential của ba principal nằm trong volume <code>polaris_credentials</code>; Superset chỉ gắn thư mục <code>svc_bi/</code>, Dagster và smoke không nhận mật khẩu root nào trong <code>infra/.env</code>.</p>"
+        },
+        {
+          "title": "Credential vending",
+          "core_html": "Không chương trình nào cầm mật khẩu MinIO, trừ Polaris. Khi một principal mở một bảng, Polaris xin MinIO (qua STS) một khoá S3 ngắn hạn, chỉ dùng được cho thư mục của bảng ấy và chỉ với quyền của principal: đó là credential vending. Nên quyền bị chặn ở hai lớp: catalog từ chối khi thiếu quyền, MinIO từ chối khi khoá chỉ đọc mà đem đi ghi.",
+          "more_label": "Hai lớp chặn trông thế nào trong thử khói?",
+          "more_html": "<ul><li>Lớp catalog: <code>svc_bi</code> đọc <code>bronze</code> → Polaris trả <code>Forbidden_403 … not authorized for op LOAD_TABLE_WITH_READ_DELEGATION</code>; không có khoá nào được cấp.</li><li>Lớp lưu trữ: <code>svc_transform</code> được đọc <code>bronze</code>, nên Polaris cấp khoá chỉ đọc; chèn vào bảng bronze thì MinIO trả <code>HTTP PUT error uploading … (403)</code>.</li></ul><p>MinIO bỏ qua role ARN của AssumeRole, nhưng Polaris cần một ARN để xin khoá: <code>bootstrap.py</code> ghi một ARN giả. MinIO từ chối session policy có khoá KMS, nên storage config ghi <code>\"kmsUnavailable\": true</code>; <code>\"pathStyleAccess\": true</code> vì MinIO chạy ở một địa chỉ, không theo tên miền của bucket.</p>"
         },
         {
           "title": "Dagster, dbt, DuckDB, Superset",
-          "core_html": "Dagster điều phối: mỗi bảng là một asset, phụ thuộc khai bằng tham số của hàm. dbt viết biến đổi Silver, Gold bằng SQL và chạy test. DuckDB là máy SQL chạy trong bộ nhớ (<code>:memory:</code>), đọc ghi Iceberg qua Polaris. Superset vẽ dashboard, chỉ đọc <code>gold.*</code> và <code>ops.*</code>.",
-          "more_label": "Vì sao DuckDB <code>:memory:</code> mà không một file .duckdb chung?",
-          "more_html": "<p>Một file DuckDB chỉ cho một tiến trình ghi; Dagster chạy nhiều tiến trình. Nguồn sự thật đặt ở Iceberg, mỗi tiến trình mở DuckDB riêng trong bộ nhớ. Phương án lùi của nhóm cho Superset: asset promote ghi thêm <code>serving.duckdb</code> (ghi file tạm rồi đổi tên), Superset mở chỉ đọc.</p>"
+          "core_html": "Dagster điều phối: mỗi bảng là một asset; job <code>epl_batch</code> chạy 12 asset lần lượt trong một tiến trình. dbt viết Silver và nửa SQL của từng BQ, kèm test. DuckDB là máy SQL nhúng trong tiến trình, đọc ghi Iceberg qua Polaris bằng extension <code>iceberg</code>. Superset vẽ dashboard, chỉ đọc <code>gold.*</code> và <code>ops.*</code>.",
+          "more_label": "dbt có ghi thẳng vào Iceberg không?",
+          "more_html": "<p>Không. Với DuckDB 2.0.1 và Polaris 1.9.0, extension <code>iceberg</code> làm được <code>CREATE TABLE AS</code>, <code>INSERT</code>, <code>DELETE</code>, <code>DROP</code>, <code>BEGIN</code>/<code>COMMIT</code>, nhưng báo <code>CREATE OR REPLACE not supported in DuckDB-Iceberg</code>, mà materialization <code>table</code> của dbt-duckdb cần đúng lệnh ấy.</p><p>Nên asset <code>silver_matches</code> chạy <code>dbt build</code> vào một file DuckDB tạm của lượt chạy (<code>/tmp/epl_dbt_&lt;run&gt;/build.duckdb</code>), rồi <code>LakeStore.publish_build</code> chép từng bảng sang Iceberg. File tạm chứ không <code>:memory:</code>: bộ nhớ mất khi tiến trình dbt thoát, mà bước chép chạy sau đó. Test mức error đỏ thì dbt thoát mã 1, asset đỏ, không bảng nào được chép.</p>"
         },
         {
           "title": "Phase 2: luồng (tuỳ chọn)",
-          "core_html": "Kafka KRaft nhận sự kiện trận vào topic <code>epl.match.events.v1</code>; Spark Structured Streaming đọc topic, ghi <code>bronze.match_events</code> và <code>gold.match_live</code> vào cùng catalog. Bật bằng <code>docker compose --profile streaming</code>; bốn BQ không cần phần này.",
+          "core_html": "Kafka KRaft nhận sự kiện trận vào topic <code>epl.match.events.v1</code>; Spark Structured Streaming đọc topic, ghi <code>bronze.match_events</code> và <code>gold.match_live</code> vào cùng catalog. Compose của starter không có phần này: làm thì tự thêm service dưới profile <code>streaming</code>, khoảng 1,5 GB RAM nữa. Bốn BQ không cần nó.",
           "more_label": "Dữ liệu lịch sử thì luồng ở đâu ra?",
           "more_html": "<p>Không có luồng thật: một script phát lại các trận của một mùa theo ngày. Đây là bài tập kiến trúc Lambda (lô và luồng chung một catalog); báo cáo nói rõ. Thiếu thời gian thì bỏ cả bước; batch Phase 1 phải chạy như cũ khi bật hay tắt profile.</p>"
+        },
+        {
+          "title": "Phiên bản đã chạy thật",
+          "core_html": "Mọi image và gói ghim một bản cụ thể; <code>latest</code> đổi là hệ gãy mà không biết vì sao. DuckDB phải cùng một bản ở mọi image (Dagster, Superset): file do DuckDB 2.0 tạo thì bản cũ hơn không mở được.",
+          "more_label": "Bảng phiên bản và RAM đo được",
+          "more_html": "<table class=\"mini\"><tr><th>Thành phần</th><th>Bản</th></tr><tr><td>Postgres</td><td><code>postgres:17.12-alpine</code></td></tr><tr><td>MinIO</td><td><code>pgsty/minio:RELEASE.2026-08-04T00-00-00Z (cả mc cho minio-init)</code></td></tr><tr><td>Apache Polaris</td><td><code>apache/polaris:1.9.0, apache/polaris-admin-tool:1.9.0, lưu trên Postgres (relational-jdbc)</code></td></tr><tr><td>Python, Dagster</td><td><code>python:3.13.18-slim; dagster, dagster-webserver 1.13.30</code></td></tr><tr><td>dbt</td><td><code>dbt-core 1.11.17, dbt-duckdb 1.11.1</code></td></tr><tr><td>DuckDB</td><td><code>2.0.1, extension iceberg, httpfs, avro cài sẵn trong image</code></td></tr><tr><td>Superset</td><td><code>apache/superset:6.1.0-py312 + duckdb 2.0.1 + duckdb-engine 0.17.0</code></td></tr><tr><td>Docker</td><td><code>Engine 29.9.3, Compose v5.7.1</code></td></tr></table><p>RAM khi đang chạy: Dagster khoảng 550 MB, Polaris 350 MB, Superset 220 MB, MinIO 200 MB, Postgres 40 MB.</p>"
         }
       ],
       "do_html": [
-        "Viết ADR chọn stack: thành phần, phiên bản ghim, lý do, phương án lùi.",
-        "<code>docker-compose.yml</code>: <code>postgres</code>, <code>minio</code> (kèm bước tạo bucket <code>epl-warehouse</code>), <code>polaris</code> (kèm bước tạo catalog <code>epl_lakehouse</code>, năm namespace, ba principal), <code>dagster-webserver</code>, <code>dagster-daemon</code>, <code>superset</code>; mạng nội bộ; cổng chỉ mở ở 127.0.0.1.",
-        "Secret ở <code>.env</code> (không commit); <code>.env.example</code> liệt kê tên biến.",
-        "<code>make up</code> dựng cả hệ. <code>make smoke</code> ghi một bảng Iceberg 10 dòng bằng <code>svc_ingest</code>, đọc lại bằng <code>svc_bi</code>, thử ghi bằng <code>svc_bi</code> và thử đọc <code>bronze</code> bằng <code>svc_bi</code>, chờ cả hai bị từ chối.",
-        "Tắt rồi bật lại: catalog còn nguyên (Postgres có volume).",
-        "Phase 2, nếu làm: <code>--profile streaming</code> thêm Kafka KRaft, một job Spark, một script phát lại."
+        "Cài Docker, cấp ít nhất 4 GB RAM và 8 GB đĩa; <code>docker info</code> không báo lỗi.",
+        "<code>make up</code> ở thư mục <code>starter/</code>: tự chép <code>infra/.env.example</code> thành <code>infra/.env</code> (mật khẩu chỉ dùng trên máy mình), rồi <code>docker compose up -d --wait</code> năm dịch vụ <code>postgres</code>, <code>minio</code>, <code>polaris</code>, <code>dagster</code>, <code>superset</code>. Lần đầu 10–30 phút (tải khoảng 4 GB, build hai image), sau đó khoảng một phút.",
+        "Đọc thứ tự khởi động trong <code>infra/docker-compose.yml</code>: <code>minio-init</code> tạo bucket <code>epl-warehouse</code> và user <code>polaris-sts</code>; <code>polaris-bootstrap</code> tạo realm và principal root trong Postgres; <code>polaris-init</code> chạy <code>infra/polaris/bootstrap.py</code>: catalog <code>epl_lakehouse</code>, sáu namespace, ba principal, ghi credential vào volume.",
+        "<code>make smoke</code>: 16 kiểm tra, mỗi dòng <code>PASS</code> hay <code>FAIL</code>. Năm dịch vụ trả lời; <code>svc_ingest</code> ghi <code>bronze</code>; <code>svc_bi</code> bị chặn đọc <code>bronze</code>, bị chặn tạo bảng ở cả sáu namespace và chèn vào <code>gold</code>; <code>svc_transform</code> bị chặn ghi <code>bronze</code>; DuckDB đọc được bảng Iceberg bằng <code>svc_bi</code>.",
+        "Mở http://127.0.0.1:3000 (Dagster: job <code>epl_batch</code>, 12 asset, lịch <code>04:00 UTC</code>) và http://127.0.0.1:8088 (Superset, <code>admin</code> / mật khẩu trong <code>infra/.env</code>); MinIO console ở http://127.0.0.1:9001.",
+        "<code>make down</code> rồi <code>make up</code>: catalog còn nguyên. <code>make clean</code> xoá mọi volume, dựng lại từ đầu.",
+        "Viết ADR chọn stack: thành phần, phiên bản ghim, lý do, phương án lùi. Đỏ quá mốc giờ thì theo <a href=\"#khi-nao-lui\">khi nào lùi</a>.",
+        "Phase 2, nếu làm: tự thêm Kafka KRaft, một job Spark, một script phát lại vào compose dưới profile <code>streaming</code>."
       ],
-      "done_html": "<code>make up</code>: mọi dịch vụ healthy. <code>make smoke</code>: ghi 10 dòng, <code>svc_bi</code> đọc đủ 10, <code>svc_bi</code> ghi bị từ chối, đọc <code>bronze</code> bị từ chối. Khởi động lại vẫn còn catalog.",
+      "done_html": "<code>make up</code>: bảng in ra có 5 dịch vụ <code>(healthy)</code>. <code>make smoke</code>: 16 dòng <code>PASS</code>, dòng cuối <code>smoke: 16/16 PASS</code>; trong đó <code>svc_bi</code> bị từ chối đọc <code>bronze</code> và bị từ chối ghi mọi namespace, <code>svc_transform</code> bị từ chối ghi <code>bronze</code>. <code>make down</code> rồi <code>make up</code>: catalog còn nguyên.",
       "traps": [
         {
           "trap_html": "Dùng tag <code>latest</code> cho image.",
@@ -340,7 +364,7 @@
         },
         {
           "trap_html": "Một file <code>.duckdb</code> dùng chung giữa Dagster và Superset.",
-          "fix_html": "Khoá ghi làm tiến trình thứ hai lỗi. Đọc Iceberg qua Polaris, hoặc file serving chỉ đọc."
+          "fix_html": "Khoá ghi làm tiến trình thứ hai lỗi. Stack đầy đủ: mọi tiến trình đọc Iceberg qua Polaris. <code>make up-lite</code>: Superset mở <code>data/epl_local.duckdb</code> chỉ đọc."
         },
         {
           "trap_html": "Bỏ thử khói, viết pipeline ngay.",
@@ -349,33 +373,59 @@
         {
           "trap_html": "Mở cổng dịch vụ ra mọi địa chỉ.",
           "fix_html": "Chỉ bind 127.0.0.1, như <code>architecture.md</code>."
+        },
+        {
+          "trap_html": "Dùng image <code>minio/minio</code>.",
+          "fix_html": "MinIO thôi phát image cộng đồng từ 2025 (<code>object not found</code>, <code>401</code>). Dùng <code>pgsty/minio</code>, cùng server, có sẵn <code>mc</code>."
+        },
+        {
+          "trap_html": "<code>polaris-bootstrap</code>: <code>no schema has been selected to create in</code>.",
+          "fix_html": "Mặc định <code>currentSchema=POLARIS_SCHEMA</code> mà script không tự tạo: đặt <code>QUARKUS_DATASOURCE_JDBC_ADDITIONAL_JDBC_PROPERTIES_CURRENTSCHEMA: public</code>."
+        },
+        {
+          "trap_html": "Healthcheck của Polaris gọi <code>curl</code>.",
+          "fix_html": "Image không có curl. Hỏi <code>/q/health/ready</code> bằng <code>/dev/tcp</code> của bash, như compose của starter."
+        },
+        {
+          "trap_html": "<code>docker build</code> báo <code>CERTIFICATE_VERIFY_FAILED</code>.",
+          "fix_html": "Mạng có proxy ký lại TLS: <code>docker build --secret id=ca,src=&lt;ca.crt&gt; …</code>; Dockerfile của starter đọc secret <code>ca</code> nếu có."
         }
       ],
       "decisions": [
         {
           "topic": "Stack Phase 1",
-          "pick_html": "Theo <code>architecture.md</code>: MinIO + Iceberg V2 + Polaris (PostgreSQL), Dagster, dbt-duckdb (<code>:memory:</code>), cổng WAP, Superset; Docker Compose trên một máy.",
+          "pick_html": "Theo <code>architecture.md</code>: MinIO + Iceberg V2 + Polaris (PostgreSQL), Dagster, dbt-duckdb, cổng WAP, Superset; Docker Compose trên một máy. dbt build vào file DuckDB tạm của lượt chạy; một asset Python chép sang Iceberg. Metadata của Dagster và Superset nằm trong SQLite.",
           "alts": [
             {
               "name_html": "Thư mục Parquet + một file DuckDB",
               "why_html": "Mất catalog, snapshot, phân quyền: đúng phần môn chấm.",
-              "when_html": "Phương án lùi khi Polaris tốn quá nhiều thời gian; ghi vào Decision log."
+              "when_html": "Phương án lùi khi Polaris tốn quá nhiều thời gian: <code>make up-lite</code> (<a href=\"#khi-nao-lui\">khi nào lùi</a>); ghi vào Decision log."
             },
             {
               "name_html": "Spark cho batch",
               "why_html": "Dữ liệu vài MB; Spark thêm JVM, khởi động chậm.",
               "when_html": "Phase 2 luồng, hoặc dữ liệu sự kiện cầu thủ lớn."
+            },
+            {
+              "name_html": "dbt ghi thẳng Iceberg",
+              "why_html": "DuckDB 2.0.1 báo <code>CREATE OR REPLACE not supported in DuckDB-Iceberg</code>; materialization <code>table</code> của dbt-duckdb cần lệnh ấy.",
+              "when_html": "Extension <code>iceberg</code> có <code>CREATE OR REPLACE</code>, hoặc ghi Iceberg từ dbt hết là bản preview."
+            },
+            {
+              "name_html": "Postgres cho metadata của Dagster và Superset, như tài liệu nhóm",
+              "why_html": "Thêm hai database và cấu hình mà không đổi con số nào; một người, một máy thì SQLite đủ. Báo cáo ghi rõ điểm khác này.",
+              "when_html": "Nhiều người dùng Superset cùng lúc, hay Dagster chạy daemon và webserver ở hai container."
             }
           ]
         },
         {
           "topic": "Điều phối",
-          "pick_html": "Dagster asset. Mỗi module có <code>main()</code> chạy được từ CLI; asset gọi cùng hàm thuần.",
+          "pick_html": "Dagster asset trong <code>orchestration/definitions.py</code>; asset gọi hàm thuần của <code>pipelines/</code> và ghi một dòng <code>ops.pipeline_runs</code>. Một container chạy <code>dagster dev</code> (webserver và daemon); job chạy asset lần lượt.",
           "alts": [
             {
               "name_html": "Makefile gọi các module CLI",
               "why_html": "Không có đồ thị asset, partition, lịch chạy, cảm biến lỗi.",
-              "when_html": "Phương án lùi của nhóm khi Dagster quá nặng."
+              "when_html": "Không có Docker và không cài được Dagster: <code>python -m pipelines.run_local</code> chạy cả lô theo cùng thứ tự."
             }
           ]
         },
@@ -391,7 +441,38 @@
           ]
         }
       ],
-      "codes": [],
+      "codes": [
+        {
+          "file": "Makefile",
+          "fn": "up,smoke,run,up-lite",
+          "src": "up: env\n\t$(DC) up -d --wait postgres minio polaris dagster superset\n\t$(DC) ps --format 'table {{.Service}}\\t{{.Status}}'\n\t@echo \"Dagster http://127.0.0.1:3000 · Superset http://127.0.0.1:8088 · MinIO console http://127.0.0.1:9001\"\n# …\nsmoke: env\n\t$(DC) ps --format 'table {{.Service}}\\t{{.Status}}'\n\t$(DC) run --rm tools python infra/smoke.py\n# …\nrun: env zenodo\n\t$(DC) exec $(if $(ZENODO),-e EPL_ZENODO_FILE=data/import/EPL.csv) dagster $(JOB)\n\t$(DC) run --rm superset-init\n# …\nup-lite: env\n\t$(DC) --profile lite up -d --wait dagster-lite\n\t@echo \"Dagster (lite: Parquet + data/epl_local.duckdb) http://127.0.0.1:3000\""
+        },
+        {
+          "file": "infra/docker-compose.yml",
+          "fn": "services.polaris-bootstrap,services.polaris",
+          "src": "  polaris-bootstrap:\n    # Creates the realm POLARIS and the root principal in Postgres. Safe to rerun.\n    image: apache/polaris-admin-tool:1.9.0\n    depends_on:\n      postgres: {condition: service_healthy}\n    environment: &polaris-db\n      POLARIS_PERSISTENCE_TYPE: relational-jdbc\n      QUARKUS_DATASOURCE_JDBC_URL: jdbc:postgresql://postgres:5432/polaris\n      QUARKUS_DATASOURCE_USERNAME: ${POSTGRES_USER}\n      QUARKUS_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}\n      # Default is POLARIS_SCHEMA, which the bootstrap script expects to exist already. The database\n      # `polaris` is ours alone, so its `public` schema is enough.\n      QUARKUS_DATASOURCE_JDBC_ADDITIONAL_JDBC_PROPERTIES_CURRENTSCHEMA: public\n    # Second run prints \"Realm 'POLARIS' is already bootstrapped; skipping.\" and exits 0.\n    command: [\"bootstrap\", \"-r\", \"POLARIS\", \"-c\", \"POLARIS,${POLARIS_ROOT_CLIENT_ID},${POLARIS_ROOT_CLIENT_SECRET}\"]\n# …\n  polaris:\n    image: apache/polaris:1.9.0\n    depends_on:\n      polaris-bootstrap: {condition: service_completed_successfully}\n      minio-init: {condition: service_completed_successfully}\n    environment:\n      <<: *polaris-db\n      POLARIS_REALM_CONTEXT_REALMS: POLARIS\n      # Polaris itself talks to MinIO (metadata files, STS AssumeRole for credential vending) as this user.\n      AWS_ACCESS_KEY_ID: ${MINIO_POLARIS_USER}\n      AWS_SECRET_ACCESS_KEY: ${MINIO_POLARIS_PASSWORD}\n      AWS_REGION: us-east-1\n    ports:\n      - \"127.0.0.1:8181:8181\"\n    healthcheck:\n      # The image has no curl: ask the Quarkus health endpoint with bash's /dev/tcp.\n      test: [\"CMD-SHELL\", \"exec 3<>/dev/tcp/127.0.0.1/8182 && printf 'GET /q/health/ready HTTP/1.0\\\\r\\\\n\\\\r\\\\n' >&3 && grep -q '\\\"UP\\\"' <&3\"]\n      interval: 5s\n      retries: 30"
+        },
+        {
+          "file": "infra/polaris/bootstrap.py",
+          "fn": "ACCESS,create_catalog",
+          "src": "ACCESS = {\n    \"svc_ingest\": {\"ingest_writer\": ([\"bronze\", \"quarantine\", \"ops\"], APPEND)},\n    \"svc_transform\": {\"transform_reader\": ([\"bronze\"], READ),\n                      \"transform_writer\": ([\"silver\", \"gold_staging\", \"gold\", \"quarantine\", \"ops\"], WRITE)},\n    \"svc_bi\": {\"bi_reader\": ([\"gold\", \"ops\"], READ)},\n}\n\n\ndef create_catalog(p: Polaris) -> None:\n    base = f\"s3://{BUCKET}/warehouse\"\n    p.call(\"POST\", \"/api/management/v1/catalogs\", {\"catalog\": {\n        \"name\": CATALOG, \"type\": \"INTERNAL\",\n        \"properties\": {\"default-base-location\": base},\n        \"storageConfigInfo\": {\n            \"storageType\": \"S3\", \"allowedLocations\": [base],\n            # MinIO ignores the role ARN of AssumeRole; Polaris needs one to ask for scoped credentials.\n            \"roleArn\": \"arn:aws:iam::000000000000:role/epl-polaris\",\n            \"region\": \"us-east-1\", \"endpoint\": S3_ENDPOINT, \"stsEndpoint\": S3_ENDPOINT,\n            # MinIO rejects a session policy that names a KMS key ARN (README, lỗi 4).\n            \"pathStyleAccess\": True, \"kmsUnavailable\": True}}})\n    # Rerun after a config change: the catalog exists, so update its storage config in place.\n    cur = p.call(\"GET\", f\"/api/management/v1/catalogs/{CATALOG}\")\n    want = {**cur[\"storageConfigInfo\"], \"kmsUnavailable\": True, \"pathStyleAccess\": True}\n    if want != cur[\"storageConfigInfo\"]:\n        p.call(\"PUT\", f\"/api/management/v1/catalogs/{CATALOG}\",\n               {\"currentEntityVersion\": cur[\"entityVersion\"], \"storageConfigInfo\": want})\n    for ns in NAMESPACES:\n        p.call(\"POST\", f\"/api/catalog/v1/{CATALOG}/namespaces\", {\"namespace\": [ns]})"
+        },
+        {
+          "file": "infra/smoke.py",
+          "fn": "denied,main",
+          "src": "def denied(con, sql: str) -> tuple[bool, str]:\n    \"\"\"True when the statement fails with an authorization error (Polaris 403 or S3 AccessDenied).\"\"\"\n    try:\n        con.execute(sql)\n        return False, \"statement succeeded\"\n    except Exception as e:                       # noqa: BLE001\n        msg = str(e)\n        hit = any(k in msg for k in (\"403\", \"Forbidden\", \"not authorized\", \"AccessDenied\", \"Access Denied\"))\n        return hit, msg.splitlines()[0][:140]\n\n\ndef main() -> int:\n    # 1. health\n    try:\n        socket.create_connection((\"postgres\", 5432), timeout=5).close()\n        check(\"postgres accepts connections\", True, \"postgres:5432\")\n    except OSError as e:\n        check(\"postgres accepts connections\", False, str(e))\n    for name, url in [(\"minio\", \"http://minio:9000/minio/health/live\"),\n                      (\"polaris\", \"http://polaris:8182/q/health/ready\"),\n                      (\"dagster\", \"http://dagster:3000/server_info\"),\n                      (\"superset\", \"http://superset:8088/health\")]:\n        check(f\"{name} healthy\", *http_ok(url))\n\n    now = datetime.now(timezone.utc).replace(tzinfo=None)\n    ingest, transform, bi = connect(\"svc_ingest\"), connect(\"svc_transform\"), connect(\"svc_bi\")\n\n    # 2. svc_ingest writes bronze\n    try:\n        ingest.execute(\"CREATE TABLE IF NOT EXISTS lake.bronze.smoke_canary (checked_at TIMESTAMP, note VARCHAR)\")\n        before = ingest.execute(\"SELECT count(*) FROM lake.bronze.smoke_canary\").fetchone()[0]\n        ingest.execute(\"INSERT INTO lake.bronze.smoke_canary VALUES (?, 'svc_ingest')\", [now])\n        after = ingest.execute(\"SELECT count(*) FROM lake.bronze.smoke_canary\").fetchone()[0]\n        check(\"svc_ingest can write bronze\", after == before + 1, f\"bronze.smoke_canary {before} -> {after} rows\")\n    except Exception as e:                       # noqa: BLE001\n        check(\"svc_ingest can write bronze\", False, str(e)[:160])\n\n    # 3. svc_bi cannot read bronze\n    check(\"svc_bi denied READ on bronze\", *denied(bi, \"SELECT count(*) FROM lake.bronze.smoke_canary\"))\n\n    # 6 (setup). svc_transform publishes a gold canary for svc_bi to read\n    transform.execute(\"CREATE TABLE IF NOT EXISTS lake.gold.smoke_canary (checked_at TIMESTAMP, note VARCHAR)\")\n    transform.execute(\"INSERT INTO lake.gold.smoke_canary VALUES (?, 'svc_transform')\", [now])\n\n    # 4. svc_bi cannot write anywhere\n    for ns in NAMESPACES:\n        check(f\"svc_bi denied CREATE in {ns}\", *denied(bi, f\"CREATE TABLE lake.{ns}.smoke_bi (x INTEGER)\"))\n    check(\"svc_bi denied INSERT into gold\", *denied(bi, \"INSERT INTO lake.gold.smoke_canary VALUES (now(), 'bi')\"))\n\n    # 5. svc_transform reads bronze but cannot write it\n    check(\"svc_transform denied WRITE on bronze\",\n          *denied(transform, \"INSERT INTO lake.bronze.smoke_canary VALUES (now(), 'transform')\"))\n\n    # 6. DuckDB reads Iceberg through Polaris as svc_bi\n    try:\n        n = bi.execute(\"SELECT count(*) FROM lake.gold.smoke_canary\").fetchone()[0]\n        check(\"DuckDB reads Iceberg gold.smoke_canary as svc_bi\", n > 0, f\"{n} rows\")\n    except Exception as e:                       # noqa: BLE001\n        check(\"DuckDB reads Iceberg gold.smoke_canary as svc_bi\", False, str(e)[:160])\n\n    bad = [r for r in results if not r[1]]\n    print(f\"\\nsmoke: {len(results) - len(bad)}/{len(results)} PASS\")\n    return 1 if bad else 0"
+        },
+        {
+          "file": "orchestration/lakehouse.py",
+          "fn": "connect,LakeStore._put",
+          "src": "def connect(principal: str) -> duckdb.DuckDBPyConnection:\n    \"\"\"DuckDB :memory: with the Polaris catalog attached as `lake`, logged in as one service principal.\n    Polaris checks the principal's grants on every call and vends S3 credentials scoped to one table.\"\"\"\n    cred_file = Path(os.environ.get(\"POLARIS_CREDENTIALS_DIR\", \"/run/epl\")) / principal / \"credentials.json\"\n    cred = json.loads(cred_file.read_text())\n    uri = os.environ.get(\"POLARIS_URI\", \"http://polaris:8181/api/catalog\")\n    con = duckdb.connect()\n    con.execute(\"LOAD iceberg; LOAD httpfs; SET TimeZone = 'UTC'\")\n    con.execute(f\"\"\"CREATE SECRET polaris (TYPE iceberg, CLIENT_ID '{cred[\"client_id\"]}',\n                    CLIENT_SECRET '{cred[\"client_secret\"]}', OAUTH2_SERVER_URI '{uri}/v1/oauth/tokens',\n                    OAUTH2_SCOPE 'PRINCIPAL_ROLE:ALL')\"\"\")\n    catalog = os.environ.get(\"POLARIS_CATALOG\", \"epl_lakehouse\")\n    con.execute(f\"ATTACH '{catalog}' AS lake (TYPE iceberg, SECRET polaris, ENDPOINT '{uri}')\")\n    return con\n\n\n    def _put(self, target: str, source: str, append: bool = False) -> None:\n        \"\"\"Write `source` (any DuckDB relation) into the Iceberg table `target` as one commit.\"\"\"\n        layer, name = target.split(\".\")[1:]\n        select = f\"SELECT {iceberg_select(self.con, source)} FROM {source}\"\n        if not self.exists(layer, name):\n            self.con.execute(f\"CREATE TABLE {target} AS {select}\")\n        elif append:\n            self.con.execute(f\"INSERT INTO {target} {select}\")\n        elif _schema(self.con, target) == _schema(self.con, f\"({select})\"):\n            self.con.execute(\"BEGIN\")\n            self.con.execute(f\"DELETE FROM {target}\")\n            self.con.execute(f\"INSERT INTO {target} {select}\")\n            self.con.execute(\"COMMIT\")\n        else:\n            self.con.execute(f\"DROP TABLE {target}\")\n            self.con.execute(f\"CREATE TABLE {target} AS {select}\")"
+        },
+        {
+          "file": "orchestration/definitions.py",
+          "fn": "run_dbt,silver_matches",
+          "src": "def run_dbt(context: AssetExecutionContext, select: str) -> str:\n    \"\"\"dbt build (models + tests) into a scratch DuckDB file; returns its path. A failing error test\n    (DQ-0xx) makes dbt exit 1 and the asset fail before anything is published.\"\"\"\n    work = Path(tempfile.mkdtemp(prefix=f\"epl_dbt_{context.run_id[:8]}_\"))\n    target = \"dev\" if mode() == \"lake\" else \"lite\"\n    env = {**os.environ, \"DBT_TARGET\": target, \"DBT_DUCKDB_PATH\": str(work / \"build.duckdb\"),\n           \"DBT_TARGET_PATH\": str(work / \"target\"), \"DBT_LOG_PATH\": str(work / \"logs\")}\n    if target == \"dev\":\n        import json\n        cred = json.loads((Path(os.environ[\"POLARIS_CREDENTIALS_DIR\"]) / \"svc_transform\" / \"credentials.json\")\n                          .read_text())\n        env.update(POLARIS_CLIENT_ID=cred[\"client_id\"], POLARIS_CLIENT_SECRET=cred[\"client_secret\"])\n    cmd = [\"dbt\", \"--no-use-colors\", \"build\", \"--project-dir\", \"dbt\", \"--profiles-dir\", \"dbt\", \"--select\", select]\n    p = subprocess.run(cmd, cwd=STARTER, env=env, capture_output=True, text=True)\n    for line in p.stdout.splitlines():\n        if any(k in line for k in (\"WARN\", \"ERROR\", \"FAIL\", \"Done.\")):\n            context.log.info(line)\n    if p.returncode:\n        raise Failure(f\"dbt build failed (exit {p.returncode}); nothing published\", metadata={\n            \"dbt_log_tail\": MetadataValue.text(p.stdout[-4000:])})\n    return str(work / \"build.duckdb\")\n\n\n@asset(group_name=\"silver\", deps=[bronze_zenodo_matches],\n       description=\"lake: dbt stg_zenodo_matches -> silver.fact_match, fact_team_match, dim_* (+ DQ tests); \"\n                   \"lite: pipelines/transform/silver.py\")\ndef silver_matches(context: AssetExecutionContext) -> None:\n    t0 = time.time()\n    s = store()\n    if mode() == \"lake\":\n        build = run_dbt(context, \"+fact_team_match +dim_team +dim_season +dim_referee +bq1_match_totals \"\n                                 \"+bq2_referee_cards +bq3_team_signal +bq4_season_results\")\n        rows = s.publish_build(build, DBT_SILVER + DBT_GOLD_STAGING)\n    else:\n        fact = silver.build_fact_match(s.read(\"bronze\", \"zenodo_matches_raw\"))\n        tm = silver.build_team_match(fact)\n        rows = {\"silver.fact_match\": s.write(\"silver\", \"fact_match\", fact),\n                \"silver.fact_team_match\": s.write(\"silver\", \"fact_team_match\", tm)}\n    record(context, t0, rows)"
+        }
+      ],
       "lessons": [
         {
           "href": "../big-data-storage-processing/big-data-storage-processing.html#b9",
@@ -404,7 +485,8 @@
         }
       ],
       "tpl_en": ["Infrastructure as Code", "Phase 2 Streaming"],
-      "tpl_titles": ["Hạ tầng trước: dựng và thử khói (Infrastructure as Code)", "Luồng dữ liệu, tuỳ chọn (Phase 2 Streaming)"]
+      "tpl_titles": ["Hạ tầng trước: dựng và thử khói (Infrastructure as Code)", "Luồng dữ liệu, tuỳ chọn (Phase 2 Streaming)"],
+      "effort_html": "Dựng theo starter: nửa ngày tới một ngày (cài Docker 30–60 phút, <code>make up</code> lần đầu 10–30 phút, <code>make smoke</code> 5 giây, còn lại là đọc compose, bootstrap, smoke cho hiểu). Tự viết lại cả hạ tầng: 3–5 ngày. Quá 2 giờ sửa mà chưa đủ 5 dịch vụ healthy: <a href=\"#khi-nao-lui\">lùi</a>."
     },
     {
       "id": "thu-nap",
@@ -425,7 +507,7 @@
           "title": "Nguồn gốc và chỉ thêm",
           "core_html": "Mỗi dòng Bronze mang <code>_source_id</code>, <code>_ingested_at</code>, <code>_run_id</code>: biết nó đến từ nguồn nào, lượt chạy nào. Bronze chỉ thêm, không sửa, không xoá. Nạp lại cùng file (SHA trùng) không thêm dòng: thao tác idempotent.",
           "more_label": "Idempotent nghĩa là gì ở đây?",
-          "more_html": "<p>Chạy một lần hay mười lần với cùng đầu vào thì trạng thái cuối như nhau. Starter: lần đầu tải file (1,65 giây), các lần sau chỉ kiểm SHA (0,13 giây) và không ghi đè trừ khi có <code>--force</code>. Test <code>test_second_run_does_not_download_again</code> giữ luật này.</p>"
+          "more_html": "<p>Chạy một lần hay mười lần với cùng đầu vào thì trạng thái cuối như nhau. Starter: lần đầu tải file (1,65 giây), các lần sau chỉ kiểm SHA (0,13 giây) và không ghi đè trừ khi có <code>--force</code>. Test <code>test_second_run_does_not_download_again</code> giữ luật này. Trên stack, “chỉ thêm” còn do quyền giữ: <code>svc_ingest</code> không có <code>TABLE_DROP</code>, <code>svc_transform</code> chỉ được đọc <code>bronze</code>.</p>"
         },
         {
           "title": "Quarantine",
@@ -442,11 +524,13 @@
       ],
       "do_html": [
         "Landing: file gốc nguyên byte, kèm dòng manifest (URL, byte, SHA-256, lúc tải, <code>run_id</code>).",
-        "Asset <code>bronze_zenodo_matches</code>: đọc CSV dạng chuỗi, thêm cột nguồn gốc, ghi Iceberg bằng <code>svc_ingest</code>.",
-        "Asset <code>bronze_wiki_manager_changes</code>, mỗi mùa một partition; báo lỗi rõ khi không thấy bảng.",
-        "Quarantine cho dòng hỏng cấu trúc; <code>ops.pipeline_runs</code> cho mỗi lượt."
+        "Asset <code>bronze_zenodo_matches</code>: đọc CSV dạng chuỗi, thêm cột nguồn gốc (<code>_run_id</code> là run id của Dagster), ghi thêm vào <code>bronze.zenodo_matches_raw</code> bằng <code>svc_ingest</code>. File không đổi so với lần nạp trước thì không ghi dòng nào.",
+        "Asset <code>bronze_wiki_managers</code>: 26 trang, cache, một yêu cầu mỗi 2 giây; ghi <code>bronze.wiki_manager_changes</code> và <code>bronze.wiki_manager_coverage</code>; báo lỗi rõ khi không thấy bảng.",
+        "Chạy cả lượt: <code>make run ZENODO=/đường/dẫn/EPL.csv</code>. Bỏ <code>ZENODO=</code> thì asset tự tải CSV từ Zenodo (4,5 MB, kiểm SHA-256). Log có <code>RUN_SUCCESS</code>; <code>ops.pipeline_runs</code> có dòng <code>bronze_zenodo_matches 0.5 s 9880</code>.",
+        "Chạy <code>make run</code> lần nữa với cùng file: log ghi <code>raw file unchanged since the last load: bronze not appended</code>, Bronze vẫn 9.880 dòng.",
+        "Quarantine cho dòng hỏng cấu trúc; mỗi asset một dòng <code>ops.pipeline_runs</code>."
       ],
-      "done_html": "<code>bronze.zenodo_matches_raw</code> có 9.880 dòng, 85 cột gốc dạng chuỗi + cột nguồn gốc; <code>bronze.wiki_manager_changes</code> đủ 26 mùa (278 dòng ở lần chạy thử); nạp lại cùng file không thêm dòng; mỗi lượt một dòng <code>ops.pipeline_runs</code>.",
+      "done_html": "<code>bronze.zenodo_matches_raw</code> có 9.880 dòng, 85 cột gốc dạng chuỗi + 5 cột nguồn gốc; <code>bronze.wiki_manager_changes</code> đủ 26 mùa (278 dòng ở lần chạy thử); nạp lại cùng file không thêm dòng; mỗi asset một dòng <code>ops.pipeline_runs</code>, cùng <code>run_id</code> với lượt chạy trong Dagster.",
       "traps": [
         {
           "trap_html": "Ép kiểu ngay ở Bronze.",
@@ -460,6 +544,10 @@
         {
           "trap_html": "SHA lệch mà vẫn ghi đè file cũ.",
           "fix_html": "Dừng, giữ file cũ; xem bản mới (cột, số dòng) rồi mới nhận bằng <code>--accept-new-version</code>."
+        },
+        {
+          "trap_html": "<code>make run</code> đỏ ở asset Bronze sau khi thêm cột.",
+          "fix_html": "Bảng Bronze chỉ thêm đã có schema cũ. Máy dev: <code>make clean</code> rồi <code>make up</code>; dữ liệu thật: <code>ALTER TABLE … ADD COLUMN</code> trước."
         }
       ],
       "decisions": [
@@ -488,6 +576,11 @@
       ],
       "codes": [
         {
+          "file": "orchestration/definitions.py",
+          "fn": "record,bronze_zenodo_matches",
+          "src": "def record(context: AssetExecutionContext, t0: float, rows: dict, principal: str = \"svc_transform\") -> None:\n    \"\"\"ops.pipeline_runs: one row per asset per run; run_id links Dagster, bronze._run_id and ops.*.\"\"\"\n    row = {\"run_id\": context.run_id, \"asset\": context.asset_key.to_user_string(), \"mode\": mode(),\n           \"finished_at\": datetime.now(timezone.utc).replace(tzinfo=None), \"seconds\": round(time.time() - t0, 3),\n           \"rows_out\": int(sum(rows.values())), \"tables\": \"; \".join(f\"{k}={v}\" for k, v in rows.items())}\n    store(principal).write(\"ops\", \"pipeline_runs\", pd.DataFrame([row]), mode=\"append\")\n    context.add_output_metadata({\"rows\": MetadataValue.json(rows), \"seconds\": row[\"seconds\"]})\n\n\n@asset(group_name=\"bronze\", description=\"DS-01 Zenodo CSV, SHA-256 checked, every raw column + provenance\")\ndef bronze_zenodo_matches(context: AssetExecutionContext) -> None:\n    t0 = time.time()\n    raw_dir = paths.layer(\"bronze\") / \"raw\"\n    from_file = os.environ.get(\"EPL_ZENODO_FILE\")          # `make run ZENODO=...` avoids a download\n    row = zenodo_matches.download(raw_dir, context.run_id, from_file=Path(from_file) if from_file else None)\n    s = store(\"svc_ingest\")\n    if mode() == \"lake\" and row[\"action\"] == \"verified\" and \"zenodo_matches_raw\" in s.tables(\"bronze\"):\n        context.log.info(\"raw file unchanged since the last load: bronze not appended\")\n        return record(context, t0, {\"bronze.zenodo_matches_raw\": 0}, \"svc_ingest\")\n    df = zenodo_matches.load_bronze(raw_dir / zenodo_matches.FILE_NAME, context.run_id)\n    n = s.write(\"bronze\", \"zenodo_matches_raw\", df, mode=\"append\" if mode() == \"lake\" else \"replace\")\n    record(context, t0, {\"bronze.zenodo_matches_raw\": len(df)}, \"svc_ingest\")\n    context.log.info(f\"{row['action']} sha256={row['sha256'][:12]}..., {n} rows in table\")"
+        },
+        {
           "file": "pipelines/ingestion/zenodo_matches.py",
           "fn": "load_bronze",
           "src": "def load_bronze(csv_path: Path, run_id: str) -> pd.DataFrame:\n    \"\"\"Raw CSV -> DataFrame, every column kept as delivered, plus provenance columns.\"\"\"\n    df = pd.read_csv(csv_path, dtype={\"Season\": str})\n    df[\"_source_id\"] = SOURCE_ID\n    df[\"_ingested_at\"] = _now()\n    df[\"_run_id\"] = run_id\n    df[\"_schema_version\"] = SCHEMA_VERSION\n    df[\"_row_in_file\"] = range(len(df))          # file order is used by DQ-106\n    return df"
@@ -503,7 +596,8 @@
         {"href": "data-management-visualization.html#b1-vong-doi", "name": "Bài 1 · Vòng đời dữ liệu"}
       ],
       "tpl_en": ["Bronze Ingestion"],
-      "tpl_titles": ["Bronze: nạp nguyên dạng (Bronze Ingestion)"]
+      "tpl_titles": ["Bronze: nạp nguyên dạng (Bronze Ingestion)"],
+      "effort_html": "Nửa ngày theo starter: lượt <code>make run</code> đầu khoảng 75 giây, thêm khoảng 60 giây lấy 26 trang Wikipedia. Tự viết bộ tách bảng Wikipedia: thêm một ngày."
     },
     {
       "id": "lam-sach",
@@ -530,7 +624,7 @@
           "title": "dbt test và mức nghiêm trọng",
           "core_html": "Một dbt test là một câu SQL trả về các dòng vi phạm; 0 dòng là đạt. <code>severity: error</code> thì chặn, không công bố Gold; <code>warn</code> thì chạy tiếp, số vi phạm lên dashboard Data Health.",
           "more_label": "Một luật viết thành test ra sao? (DQ-002)",
-          "more_html": "<pre class=\"code\"><code>-- tests/dq_002_380_matches_per_season.sql\nselect season_id, count(*) as n\nfrom {{ ref('fact_match') }}\ngroup by season_id\nhaving count(*) &lt;&gt; 380</code></pre><p>Trả 0 dòng là đạt. Test chung có sẵn: <code>unique</code>, <code>not_null</code>, <code>accepted_values</code>, <code>relationships</code>. Starter có 10 luật chặn (DQ-001…010), 8 luật gắn cờ (DQ-101…108) , 2 luật đối chiếu (DQ-201, DQ-202) và 1 luật cách ly cột (DQ-301); mã luật ghi vào <code>meta</code> của test.</p>"
+          "more_html": "<p>Starter viết một test chung <code>dq_rule</code> (<code>dbt/macros/test_dq_rule.sql</code>): nó thêm vài cột đếm (số trận của mùa, số dòng cùng <code>match_id</code>…) rồi trả các dòng thoả điều kiện vi phạm. Mỗi luật là một mục trong <code>schema.yml</code>:</p><pre class=\"code\"><code>- dq_rule:\n    name: dq_002_matches_per_season\n    arguments:\n      violation: \"n_season &lt;&gt; 380\"\n    config: {meta: {rule_id: DQ-002}}</code></pre><p>Trả 0 dòng là đạt. Mức lấy từ <code>config</code>: không ghi là <code>error</code> (chặn), <code>severity: warn</code> là gắn cờ. Code đầy đủ ở khối dưới.</p>"
         },
         {
           "title": "Chặn, gắn cờ hay sửa",
@@ -540,13 +634,16 @@
         }
       ],
       "do_html": [
-        "Dự án dbt-duckdb đọc Iceberg qua Polaris bằng <code>svc_transform</code>.",
-        "<code>stg_zenodo_matches</code>: đổi tên, ép kiểu; xG trống giữ NULL.",
-        "<code>fact_match</code>, <code>fact_team_match</code>, <code>dim_team</code>, <code>dim_referee</code>, <code>dim_season</code>; lịch khán giả và <code>era</code> theo ngày.",
+        "Dự án dbt ở <code>dbt/</code>, ba target: <code>dev</code> đọc <code>bronze.zenodo_matches_raw</code> thẳng từ Iceberg bằng <code>svc_transform</code> (<code>dbt/macros/attach_bronze.sql</code>); <code>ci</code> đọc <code>samples/</code>; <code>lite</code> đọc Parquet của <code>make up-lite</code>.",
+        "<code>stg_zenodo_matches</code>: lấy lần nạp mới nhất (Bronze chỉ thêm), sửa giờ <code>18:30:</code>, đổi tên, ép kiểu; xG trống giữ NULL.",
+        "<code>fact_match</code>, <code>fact_team_match</code>, <code>dim_team</code>, <code>dim_referee</code>, <code>dim_season</code>; giờ bóng lăn sang UTC bằng <code>timezone('Europe/London', …)</code>; lịch khán giả và <code>era</code> theo ngày.",
+        "Thử không cần stack: <code>make test</code> chạy pytest rồi <code>dbt build --target ci</code> trên <code>samples/</code>: <code>78 passed</code> và <code>Done. PASS=49 WARN=6 ERROR=0</code>. <code>tests/infra/test_dbt_parity.py</code> kiểm dbt ra đúng bảng như <code>silver.py</code>, <code>quality.py</code>.",
+        "Trên stack, asset <code>silver_matches</code> chạy <code>dbt build</code> rồi chép bảng sang Iceberg; log: <code>silver_matches 9.2 s 69391</code> và <code>dbt: PASS=47 WARN=8 ERROR=0</code>.",
+        "DQ-301 bằng SQL: <code>dq_xg_seasons</code> tính <code>corr()</code> theo mùa; test <code>dq_301_xg_implausible_seasons</code> mức warn; model BQ bỏ xG ở mùa trượt.",
         "<code>silver.manager_events</code> từ Wikipedia: trận đầu tiên không có HLV cũ của mỗi lần thay giữa mùa.",
         "Mỗi luật ở bảng dưới thành một dbt test, mã luật trong <code>meta</code>; <code>docs/dq-issues.md</code> ghi triệu chứng, ảnh hưởng, nguyên nhân (giả thuyết hay đã xác nhận), cách xử lý. Mục xG: triệu chứng r(xG, bàn) ≈ 0 từ 2019/20; ảnh hưởng BQ-1 bộ B, BQ-3 hiệu số xG; nguyên nhân (giả thuyết) cặp xG gắn nhầm trận cùng ngày; xử lý DQ-301 cách ly cột, báo nhóm (<a href=\"#hoi-nhom\">Hỏi nhóm</a>)."
       ],
-      "done_html": "<code>dbt build</code> xanh; 10 luật chặn có 0 vi phạm; DQ-301 cách ly xG ở 7 mùa (2.660 trận); số vi phạm các luật gắn cờ khớp bảng dưới; mỗi phát hiện có một test hoặc một cột cờ.",
+      "done_html": "<code>dbt build</code> xanh (<code>make test</code>: <code>PASS=49 WARN=6 ERROR=0</code>; trên dữ liệu thật <code>PASS=47 WARN=8 ERROR=0</code>); 10 luật chặn có 0 vi phạm; DQ-301 cách ly xG ở 7 mùa (2.660 trận); số vi phạm các luật gắn cờ khớp bảng dưới; mỗi phát hiện có một test hoặc một cột cờ.",
       "traps": [
         {
           "trap_html": "Điền 0 cho xG trống.",
@@ -605,18 +702,49 @@
               "when_html": "Mọi BQ đều cần xG."
             }
           ]
+        },
+        {
+          "topic": "Silver viết bằng gì",
+          "pick_html": "dbt SQL cho mọi bảng đặt được thành câu SELECT (<code>stg_zenodo_matches</code>, <code>fact_match</code>, <code>fact_team_match</code>, <code>dim_*</code>) và test DQ; Python cho <code>silver.manager_events</code> (vòng lặp trên lịch đấu từng đội) và DQ-201, DQ-202.",
+          "alts": [
+            {
+              "name_html": "Silver toàn bằng Python (<code>silver.py</code>)",
+              "why_html": "Mất test dbt theo từng luật và đồ thị model của dbt docs.",
+              "when_html": "<code>make up-lite</code>: Silver bằng <code>silver.py</code>, cùng số; hay khi dbt đỏ mà <code>make test</code> xanh và hết giờ."
+            }
+          ]
         }
       ],
       "codes": [
         {
-          "file": "pipelines/common/calendar.py",
-          "fn": "crowd_regime",
-          "src": "def crowd_regime(match_date: pd.Series) -> pd.Series:\n    \"\"\"'normal' | 'closed_doors' | 'capped' (crowds allowed only in some places, with a cap).\"\"\"\n    d = pd.to_datetime(match_date)\n    capped = d.between(*CAPPED_1) | d.between(*CAPPED_2)\n    restricted = d.between(RESTART_BCD, RESTRICTED_END)\n    out = pd.Series(\"normal\", index=d.index, dtype=\"object\")\n    out[restricted] = \"closed_doors\"\n    out[capped] = \"capped\"\n    return out"
+          "file": "dbt/models/staging/stg_zenodo_matches.sql",
+          "fn": "*",
+          "src": "-- bronze.zenodo_matches_raw -> one row per match, renamed and cast. Same logic as\n-- pipelines/transform/silver.py:build_fact_match (first half). Bronze is append-only: keep the newest load.\nwith src as (\n    select * from {{ source('bronze', 'zenodo_matches_raw') }}\n    qualify _ingested_at = max(_ingested_at) over ()\n),\n\nparsed as (\n    select\n        *,\n        lpad(cast(\"Season\" as varchar), 4, '0') as season_code,\n        -- '18:30:' (one row in the file) -> '18:30'; anything without HH:MM stays NULL (DQ-108)\n        nullif(regexp_extract(cast(\"Time\" as varchar), '^\\s*(\\d{1,2}):(\\d{2})', 1), '') as hh,\n        nullif(regexp_extract(cast(\"Time\" as varchar), '^\\s*(\\d{1,2}):(\\d{2})', 2), '') as mm\n    from src\n)\n\nselect\n    -- '0001' -> '2000-01', '2526' -> '2025-26' (pipelines/common/calendar.py:season_id)\n    cast(2000 + cast(substr(season_code, 1, 2) as integer) as varchar) || '-' || substr(season_code, 3, 2) as season_id,\n    make_date(cast(\"Year\" as bigint), cast(\"Month\" as bigint), cast(\"Day\" as bigint))  as match_date,\n    lpad(hh, 2, '0') || ':' || mm                                                     as kickoff_local,\n    coalesce(hh is not null and not regexp_full_match(cast(\"Time\" as varchar), '\\d{2}:\\d{2}'), false)\n                                                                                      as kickoff_repaired,\n    cast(\"Round\" as bigint)                         as round,\n    \"HomeTeam\"                                      as home_team,\n    \"AwayTeam\"                                      as away_team,\n    \"Result\"                                        as result,\n    \"Result-HalfTime\"                               as ht_result,\n    \"Referee\"                                       as referee,\n    \"HomeManager\"                                   as home_manager_src,\n    \"AwayManager\"                                   as away_manager_src,\n    cast(\"HomeGoal\" as bigint)                      as home_goals,\n    cast(\"AwayGoal\" as bigint)                      as away_goals,\n    cast(\"HomeGoal-HalfTime\" as bigint)             as ht_home_goals,\n    cast(\"AwayGoal-HalfTime\" as bigint)             as ht_away_goals,\n    cast(\"HomeShot\" as bigint)                      as home_shots,\n    cast(\"AwayShot\" as bigint)                      as away_shots,\n    cast(\"HomeOnTargetShot\" as bigint)              as home_sot,\n    cast(\"AwayOnTargetShot\" as bigint)              as away_sot,\n    cast(\"HomeFoul\" as bigint)                      as home_fouls,\n    cast(\"AwayFoul\" as bigint)                      as away_fouls,\n    cast(\"HomeCorner\" as bigint)                    as home_corners,\n    cast(\"AwayCorner\" as bigint)                    as away_corners,\n    cast(\"HomeYellow\" as bigint)                    as home_yellow,\n    cast(\"AwayYellow\" as bigint)                    as away_yellow,\n    cast(\"HomeRed\" as bigint)                       as home_red,\n    cast(\"AwayRed\" as bigint)                       as away_red,\n    cast(\"XGHome\" as double)                        as xg_home,        -- NULL stays NULL, never 0.0\n    cast(\"XGAway\" as double)                        as xg_away,\n    cast(\"Attendance\" as bigint)                    as attendance_reported,\n    coalesce(\"IsDerby\" = 'Yes', false)              as is_derby,\n    coalesce(\"VAR\" = 'Yes', false)                  as var_flag,\n    _source_id, _ingested_at, _run_id, _schema_version, _row_in_file\nfrom parsed"
         },
         {
-          "file": "pipelines/transform/silver.py",
-          "fn": "build_team_match",
-          "src": "def build_team_match(fact: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Long table: one row per (match, team). *_for = this team, *_against = the opponent.\"\"\"\n    keep = [\"match_id\", \"season_id\", \"era\", \"match_date\", \"kickoff_ts\", \"round\", \"referee\", \"crowd_regime\",\n            \"fanless_window\", \"is_derby\"]\n    sides = []\n    for me, op, is_home in ((\"home\", \"away\", True), (\"away\", \"home\", False)):\n        s = fact[keep].copy()\n        s[\"team\"], s[\"opponent\"], s[\"is_home\"] = fact[f\"{me}_team\"], fact[f\"{op}_team\"], is_home\n        s[\"team_id\"] = fact[f\"{me}_team_id\"]\n        for metric, src in ((\"goals\", \"goals\"), (\"shots\", \"shots\"), (\"sot\", \"sot\"), (\"fouls\", \"fouls\"),\n                            (\"corners\", \"corners\"), (\"yellow\", \"yellow\"), (\"red\", \"red\")):\n            s[f\"{metric}_for\"] = fact[f\"{me}_{src}\"]\n            s[f\"{metric}_against\"] = fact[f\"{op}_{src}\"]\n        s[\"xg_for\"], s[\"xg_against\"] = fact[f\"xg_{me}\"], fact[f\"xg_{op}\"]\n        s[\"manager_src\"] = fact[f\"{me}_manager_src\"]\n        sides.append(s)\n    tm = pd.concat(sides, ignore_index=True)\n    tm[\"gd\"] = tm.goals_for - tm.goals_against\n    tm[\"xgd\"] = tm.xg_for - tm.xg_against\n    tm[\"outcome\"] = pd.Series(pd.NA, index=tm.index, dtype=\"object\")\n    tm.loc[tm.gd > 0, \"outcome\"], tm.loc[tm.gd == 0, \"outcome\"], tm.loc[tm.gd < 0, \"outcome\"] = \"W\", \"D\", \"L\"\n    tm[\"points\"] = tm.outcome.map({\"W\": 3, \"D\": 1, \"L\": 0}).astype(\"Int64\")\n    tm = tm.sort_values([\"season_id\", \"team\", \"kickoff_ts\", \"match_id\"], kind=\"stable\")\n    tm[\"team_match_no\"] = tm.groupby([\"season_id\", \"team\"]).cumcount() + 1\n    return tm.reset_index(drop=True)"
+          "file": "dbt/models/silver/fact_match.sql",
+          "fn": "*",
+          "src": "-- One row per match. Same columns, order and row order as pipelines/transform/silver.py:build_fact_match.\nwith s as (select * from {{ ref('stg_zenodo_matches') }}),\n\nids as (\n    select\n        *,\n        -- team_id = lowercase slug of the Zenodo name (pipelines/common/teams.py:team_id)\n        trim(regexp_replace(lower(home_team), '[^a-z0-9]+', '-', 'g'), '-') as home_team_id,\n        trim(regexp_replace(lower(away_team), '[^a-z0-9]+', '-', 'g'), '-') as away_team_id,\n        -- local wall-clock time in London -> instant in UTC (BST/GMT handled by the tz database)\n        timezone('Europe/London', cast(match_date as timestamp) + cast(kickoff_local || ':00' as interval))\n            as kickoff_ts,\n        -- crowd regime by DATE, never by the Attendance column (pipelines/common/calendar.py)\n        case\n            when match_date between date '2020-12-02' and date '2021-01-03'\n              or match_date between date '2021-05-17' and date '2021-05-23' then 'capped'\n            when match_date between date '2020-06-17' and date '2021-05-23' then 'closed_doors'\n            else 'normal'\n        end as crowd_regime\n    from s\n)\n\nselect\n    season_id || '_' || lpad(cast(round as varchar), 2, '0') || '_' || home_team_id || '_' || away_team_id\n        as match_id,\n    season_id,\n    case when season_id >= '2019-20' then 'var' else 'pre_var' end as era,\n    match_date, kickoff_ts, round, home_team, away_team,\n    kickoff_local, kickoff_repaired, result, ht_result, referee, home_manager_src, away_manager_src,\n    home_team_id, away_team_id,\n    home_goals, away_goals, ht_home_goals, ht_away_goals, home_shots, away_shots, home_sot, away_sot,\n    home_fouls, away_fouls, home_corners, away_corners, home_yellow, away_yellow, home_red, away_red,\n    xg_home, xg_away, attendance_reported, is_derby, var_flag,\n    crowd_regime,\n    crowd_regime <> 'normal' as fanless_window,\n    _source_id, _ingested_at, _run_id, _schema_version, _row_in_file\nfrom ids\norder by kickoff_ts nulls last, match_id"
+        },
+        {
+          "file": "dbt/macros/test_dq_rule.sql",
+          "fn": "*",
+          "src": "{#\n  One generic test for every DQ rule of docs/dq-rules.md: returns the violating rows of fact_match.\n  `violation` is a SQL predicate on fact_match plus these helper columns:\n    n_season    matches in the season              n_home / n_away  home / away matches of the team in the season\n    n_match_id  rows with the same match_id        n_pair           rows with the same (season, home, away)\n    prev_attendance, prev_home_team                the row before in the file (_row_in_file order), for DQ-106\n  Severity comes from the test config: error = DQ-0xx (blocks), warn = DQ-1xx (flags). Same ids as quality.py.\n#}\n{% test dq_rule(model, violation) %}\nwith m as (\n    select\n        *,\n        count(*) over (partition by season_id)                       as n_season,\n        count(*) over (partition by season_id, home_team)            as n_home,\n        count(*) over (partition by season_id, away_team)            as n_away,\n        count(*) over (partition by match_id)                        as n_match_id,\n        count(*) over (partition by season_id, home_team, away_team) as n_pair,\n        lag(attendance_reported) over (order by _row_in_file)        as prev_attendance,\n        lag(home_team) over (order by _row_in_file)                  as prev_home_team\n    from {{ model }}\n)\nselect * from m where {{ violation }}\n{% endtest %}"
+        },
+        {
+          "file": "dbt/models/silver/schema.yml",
+          "fn": "models.fact_match",
+          "src": "  - name: fact_match\n    description: One row per match (pipelines/transform/silver.py:build_fact_match).\n    config:\n      meta: {grain: match, key: match_id}\n    data_tests:\n      # severity error = blocking (DQ-0xx): `dbt build` stops, nothing is published to Iceberg.\n      - dq_rule:\n          name: dq_001_match_id_unique\n          arguments:\n            violation: \"n_match_id > 1 or n_pair > 1\"\n          config: {meta: {rule_id: DQ-001}}\n      - dq_rule:\n          name: dq_002_matches_per_season\n          # samples/ holds 4 teams per season (12 matches), the league 20 (380)\n          arguments:\n            violation: \"n_season <> {{ var('matches_per_season', 12 if target.name == 'ci' else 380) }}\"\n          config: {meta: {rule_id: DQ-002}}\n      - dq_rule:\n          name: dq_003_home_away_per_team\n          arguments:\n            violation: \"n_home <> {{ var('games_per_side', 3 if target.name == 'ci' else 19) }}\n                      or n_away <> {{ var('games_per_side', 3 if target.name == 'ci' else 19) }}\"\n          config: {meta: {rule_id: DQ-003}}\n      - dq_rule:\n          name: dq_004_core_not_null\n          arguments:\n            violation: \"match_date is null or kickoff_ts is null or home_team is null or away_team is null\n                      or home_goals is null or away_goals is null or result is null or referee is null\"\n          config: {meta: {rule_id: DQ-004}}\n      - dq_rule:\n          name: dq_005_result_matches_score\n          arguments:\n            violation: \"result is distinct from (case when home_goals > away_goals then 'H'\n                      when home_goals < away_goals then 'A' else 'D' end)\"\n          config: {meta: {rule_id: DQ-005}}\n      - dq_rule:\n          name: dq_006_counts_not_negative\n          arguments:\n            violation: \"least(home_goals, away_goals, ht_home_goals, ht_away_goals, home_shots, away_shots, home_sot,\n                      away_sot, home_fouls, away_fouls, home_corners, away_corners, home_yellow, away_yellow,\n                      home_red, away_red) < 0\"\n          config: {meta: {rule_id: DQ-006}}\n      - dq_rule:\n          name: dq_007_date_in_season_window\n          arguments:\n            violation: \"match_date < make_date(cast(substr(season_id, 1, 4) as integer), 7, 1)\n                      or match_date > make_date(cast(substr(season_id, 1, 4) as integer) + 1, 8, 31)\"\n          config: {meta: {rule_id: DQ-007}}\n      - dq_rule:\n          name: dq_008_match_stats_not_null\n          arguments:\n            violation: \"home_shots is null or away_shots is null or home_sot is null or away_sot is null\n                      or home_fouls is null or away_fouls is null or home_corners is null or away_corners is null\n                      or home_yellow is null or away_yellow is null or home_red is null or away_red is null\"\n          config: {meta: {rule_id: DQ-008}}\n      - dq_rule:\n          name: dq_009_half_time_not_above_full_time\n          arguments:\n            violation: \"ht_home_goals > home_goals or ht_away_goals > away_goals\"\n          config: {meta: {rule_id: DQ-009}}\n      - dq_rule:\n          name: dq_010_xg_present_from_2019_20\n          arguments:\n            violation: \"season_id >= '2019-20' and (xg_home is null or xg_away is null)\"\n          config: {meta: {rule_id: DQ-010}}\n      # severity warn = flag (DQ-1xx): counted in the log, the run continues.\n      - dq_rule:\n          name: dq_101_sot_above_shots\n          arguments:\n            violation: \"home_sot > home_shots or away_sot > away_shots\"\n          config: {severity: warn, meta: {rule_id: DQ-101}}\n      - dq_rule:\n          name: dq_102_goals_above_sot\n          arguments:\n            violation: \"home_goals > home_sot or away_goals > away_sot\"\n          config: {severity: warn, meta: {rule_id: DQ-102}}\n      - dq_rule:\n          name: dq_103_xg_null_before_2019_20\n          arguments:\n            violation: \"season_id < '2019-20' and (xg_home is null or xg_away is null)\"\n          config: {severity: warn, meta: {rule_id: DQ-103}}\n      - dq_rule:\n          name: dq_104_crowd_behind_closed_doors\n          arguments:\n            violation: \"crowd_regime = 'closed_doors' and attendance_reported > 0\"\n          config: {severity: warn, meta: {rule_id: DQ-104}}\n      - dq_rule:\n          name: dq_105_zero_crowd_outside_covid\n          arguments:\n            violation: \"crowd_regime = 'normal' and attendance_reported = 0\"\n          config: {severity: warn, meta: {rule_id: DQ-105}}\n      - dq_rule:\n          name: dq_106_attendance_copied\n          arguments:\n            violation: \"attendance_reported = prev_attendance and home_team <> prev_home_team and attendance_reported > 0\"\n          config: {severity: warn, meta: {rule_id: DQ-106}}\n      - dq_rule:\n          name: dq_107_three_reds_one_team\n          arguments:\n            violation: \"home_red >= 3 or away_red >= 3\"\n          config: {severity: warn, meta: {rule_id: DQ-107}}\n      - dq_rule:\n          name: dq_108_kickoff_repaired\n          arguments:\n            violation: \"kickoff_repaired\"\n          config: {severity: warn, meta: {rule_id: DQ-108}}"
+        },
+        {
+          "file": "dbt/models/gold_staging/dq_xg_seasons.sql",
+          "fn": "*",
+          "src": "-- DQ-301 per season, same numbers as pipelines/transform/quality.py:xg_season_check (one row per team-match):\n-- corr(xG, goals) and corr(xG, shots on target) must both reach 0.3 (plausible), and xG must cover 95 % of\n-- the season's team-matches (usable). Seasons that fail are quarantined: their xG is not analysed.\n-- Used inside dbt by bq1_match_totals and bq3_team_signal; the published gold_staging.dq_xg_seasons is the\n-- Python one written by the Dagster asset dq_gate.\nwith tm as (\n    select season_id, xg_for as xg, goals_for as goals, sot_for as sot from {{ ref('fact_team_match') }}\n),\n\nper_season as (\n    select\n        season_id,\n        count(*)                                                                    as team_matches,\n        count(*) filter (where xg is not null and goals is not null and sot is not null) as with_xg,\n        corr(xg, goals) filter (where xg is not null and goals is not null and sot is not null) as r_goals,\n        corr(xg, sot)   filter (where xg is not null and goals is not null and sot is not null) as r_sot\n    from tm\n    group by season_id\n)\n\nselect\n    season_id, team_matches, with_xg,\n    with_xg / team_matches                                       as coverage,\n    case when with_xg >= 2 * {{ var('xg_min_matches', 10) }} then r_goals end as r_xg_goals,\n    case when with_xg >= 2 * {{ var('xg_min_matches', 10) }} then r_sot end   as r_xg_sot,\n    coalesce(with_xg >= 2 * {{ var('xg_min_matches', 10) }}\n             and r_goals >= {{ var('xg_min_r', 0.3) }} and r_sot >= {{ var('xg_min_r', 0.3) }}, false) as plausible,\n    coalesce(with_xg >= 2 * {{ var('xg_min_matches', 10) }}\n             and r_goals >= {{ var('xg_min_r', 0.3) }} and r_sot >= {{ var('xg_min_r', 0.3) }}, false)\n        and with_xg / team_matches >= {{ var('xg_min_coverage', 0.95) }}                 as usable\nfrom per_season\norder by season_id"
+        },
+        {
+          "file": "dbt/models/gold_staging/schema.yml",
+          "fn": "models.dq_xg_seasons",
+          "src": "  - name: dq_xg_seasons\n    columns:\n      - name: season_id\n        data_tests: [unique, not_null]\n    data_tests:\n      # DQ-301, severity quarantine in quality.py. dbt has only warn/error: warn = the run goes on, and the\n      # failing seasons' xG is dropped by bq1_match_totals / bq3_team_signal (and by the Python methods).\n      - dq_rule_free:\n          name: dq_301_xg_implausible_seasons\n          arguments:\n            violation: \"with_xg > 0 and not plausible\"\n          config: {severity: warn, meta: {rule_id: DQ-301, quality_severity: quarantine}}"
         },
         {
           "file": "pipelines/transform/quality.py",
@@ -629,7 +757,8 @@
         {"href": "data-management-visualization.html#b3-lam-sach", "name": "Bài 3 · Làm sạch"}
       ],
       "tpl_en": ["Silver Layer"],
-      "tpl_titles": ["Silver: khoá chuẩn, kiểu, chất lượng (Silver Layer)"]
+      "tpl_titles": ["Silver: khoá chuẩn, kiểu, chất lượng (Silver Layer)"],
+      "effort_html": "Một tới hai ngày: đọc bảy model SQL và các test DQ, chạy <code>make test</code> (khoảng 40 giây), viết sổ lỗi dữ liệu."
     },
     {
       "id": "mo-hinh-du-lieu",
@@ -648,9 +777,9 @@
         },
         {
           "title": "WAP: ghi, kiểm, công bố",
-          "core_html": "Write–Audit–Publish: ghi bản chờ (<code>gold_staging.*</code>), kiểm bằng dbt test, đạt thì asset promote mới ghi sang <code>gold.*</code>. Trượt một test mức error thì dừng và ghi <code>ops.dq_results</code>; dashboard vẫn đọc bản Gold cũ, không thấy số hỏng.",
-          "more_label": "Iceberg có nhánh để làm WAP, sao không dùng?",
-          "more_html": "<p>Iceberg có nhánh audit rồi fast-forward, nhưng thủ tục ấy chạy trên Spark. Nhóm không dùng Spark cho batch, nên dựng hai namespace <code>gold_staging</code> và <code>gold</code>; promote là một lần ghi snapshot mới vào <code>gold.*</code> sau khi test xanh.</p>"
+          "core_html": "Write–Audit–Publish: các asset BQ ghi bản chờ <code>gold_staging.*</code>; <code>gold_audit</code> kiểm (thiếu bảng, BQ không ra dòng nào); đạt thì <code>promote_gold</code> chép sang <code>gold.*</code>. Trước đó còn hai cổng: test dbt mức error dừng <code>silver_matches</code>, luật chặn dừng <code>dq_gate</code>. Một bước đỏ thì <code>promote_gold</code> không chạy, dashboard vẫn đọc Gold cũ.",
+          "more_label": "Đổi một bảng Gold mà người đọc không thấy nửa vời: làm thế nào?",
+          "more_html": "<p><code>promote_gold</code> đổi từng bảng bằng <code>BEGIN; DELETE FROM gold.t; INSERT INTO gold.t SELECT … FROM gold_staging.t; COMMIT;</code>. Cả bốn lệnh là một commit Iceberg: một snapshot mới, catalog đổi con trỏ một lần. Tới lúc ấy Superset vẫn đọc snapshot cũ; sau đó đọc snapshot mới; bảng giữ lịch sử để quay lui theo snapshot id. Bảng mới, hay đổi cột: <code>DROP</code> rồi <code>CREATE TABLE AS</code>.</p><p>Đã thử: xoá <code>gold_staging.bq4_oc_asn</code> rồi chạy <code>gold_audit</code>, <code>promote_gold</code>: audit đỏ, promote bỏ qua, snapshot của <code>gold.bq4_home_table</code> giữ nguyên. Iceberg còn có nhánh audit rồi fast-forward, nhưng thủ tục ấy chạy trên Spark; extension của DuckDB không có, nên dùng hai namespace.</p>"
         },
         {
           "title": "Chống rò rỉ thời gian",
@@ -667,12 +796,12 @@
       ],
       "do_html": [
         "<code>docs/data-model.md</code>: sơ đồ, grain, khoá của mọi bảng Silver và Gold.",
-        "Model <code>gold_staging</code> cho từng BQ: dbt cho bảng đếm và tín hiệu; Python asset cho phần dbt không làm được (MCD, mô phỏng, SPRT tuần tự).",
-        "Asset promote: chỉ chạy khi mọi test error xanh.",
-        "Cài một lỗi (nhân đôi một trận) để thấy cổng chặn, rồi gỡ.",
-        "CI chạy dbt build và pytest trên <code>samples/</code> (dữ liệu tự bịa)."
+        "Nửa SQL của từng BQ là model dbt trong <code>dbt/models/gold_staging/</code> (<code>bq1_match_totals</code>, <code>bq2_referee_cards</code>, <code>bq3_team_signal</code>, <code>bq4_season_results</code>), build cùng Silver. Nửa Python (MCD, ANOM, CUSUM, SPRT) là asset <code>gold_bq1</code>…<code>gold_bq4</code>, mỗi dòng của <code>BQS</code> một asset. Cả hai ghi <code>gold_staging.*</code>.",
+        "<code>gold_audit</code> rồi <code>promote_gold</code> (code ở mục <a href=\"#kiem-chung\">Kiểm chứng</a>); <code>make run</code> in <code>gold_audit 1.5 s</code>, <code>promote_gold 4.0 s</code>, <code>gold.*</code> có 21 bảng.",
+        "Cài một lỗi để thấy cổng chặn: <code>docker compose -f infra/docker-compose.yml exec dagster python -c \"from orchestration.lakehouse import store; s = store(); print(s.snapshot_id('gold', 'bq4_home_table')); s.con.execute('DROP TABLE lake.gold_staging.bq4_oc_asn')\"</code>, rồi <code>docker compose -f infra/docker-compose.yml exec dagster dagster asset materialize -m orchestration.definitions --select gold_audit,promote_gold</code>: <code>gold_audit</code> đỏ, <code>promote_gold</code> không chạy; in lại snapshot id (lệnh đầu, bỏ phần <code>DROP</code>): vẫn như cũ. <code>make run</code> dựng lại bảng đã xoá.",
+        "CI: <code>make test</code> (pytest và <code>dbt build --target ci</code> trên <code>samples/</code>, dữ liệu tự bịa)."
       ],
-      "done_html": "Cổng WAP chặn được lỗi cài thử (DQ-001 đỏ) và <code>gold.*</code> giữ snapshot cũ; dbt docs và <code>$snapshots</code> lần được từ file Zenodo tới từng bảng Gold; CI xanh.",
+      "done_html": "Cổng WAP chặn được lỗi cài thử: <code>gold_audit</code> đỏ và <code>gold.*</code> giữ snapshot cũ; <code>make run</code> xanh promote 21 bảng; dbt docs và <code>$snapshots</code> lần được từ file Zenodo tới từng bảng Gold; <code>make test</code> xanh.",
       "traps": [
         {
           "trap_html": "Nối <code>fact_match</code> với <code>fact_team_match</code> không lọc phía.",
@@ -686,22 +815,35 @@
           "trap_html": "CI chạy trên dữ liệu thật.",
           "fix_html": "Dữ liệu thật không lên repo. CI dùng <code>samples/</code>; test dữ liệu thật tự bỏ qua khi thiếu file."
         },
-        {"trap_html": "Test mức warn không ai xem.", "fix_html": "Đưa lên dashboard Data Health, theo mùa."}
+        {"trap_html": "Test mức warn không ai xem.", "fix_html": "Đưa lên dashboard Data Health, theo mùa."},
+        {
+          "trap_html": "Kiểm bảng có trong namespace bằng <code>duckdb_tables()</code>.",
+          "fix_html": "Nó chỉ liệt kê namespace đã được chạm tới, nên tưởng bảng chưa có rồi <code>CREATE</code> lỗi <code>already exists</code>. Hỏi Polaris: <code>SHOW TABLES FROM lake.&lt;namespace&gt;</code>."
+        },
+        {
+          "trap_html": "Cho các asset chạy song song.",
+          "fix_html": "Hai tiến trình cùng tạo một bảng Iceberg (<code>pipeline_runs</code>) thì một bên lỗi. Job dùng <code>in_process_executor</code>: asset chạy lần lượt."
+        }
       ],
       "decisions": [
         {
           "topic": "Cách làm WAP",
-          "pick_html": "<code>gold_staging</code> → dbt test → promote sang <code>gold</code>.",
+          "pick_html": "<code>gold_staging</code> → <code>gold_audit</code> → <code>promote_gold</code>; mỗi bảng đổi bằng <code>BEGIN; DELETE; INSERT; COMMIT</code>, một commit Iceberg; bảng mới hay đổi cột thì <code>DROP</code> + <code>CREATE</code>.",
           "alts": [
             {
               "name_html": "Nhánh Iceberg + fast-forward",
-              "why_html": "Cần Spark.",
+              "why_html": "Thủ tục fast-forward chạy trên Spark; extension <code>iceberg</code> của DuckDB không có.",
               "when_html": "Đã có Spark ở Phase 2 và muốn một namespace."
             },
             {
               "name_html": "Ghi thẳng <code>gold</code> rồi kiểm",
               "why_html": "Người xem thấy số hỏng.",
               "when_html": "Không."
+            },
+            {
+              "name_html": "<code>CREATE OR REPLACE TABLE gold.t AS …</code>",
+              "why_html": "DuckDB 2.0.1 chưa hỗ trợ lệnh này trên Iceberg.",
+              "when_html": "Extension có lệnh ấy: một lệnh thay bốn."
             }
           ]
         },
@@ -719,6 +861,16 @@
       ],
       "codes": [
         {
+          "file": "dbt/models/silver/fact_team_match.sql",
+          "fn": "*",
+          "src": "-- Long table: one row per (match, team), *_for = this team, *_against = the opponent.\n-- Same as pipelines/transform/silver.py:build_team_match (UNION ALL of the home view and the away view).\nwith f as (select * from {{ ref('fact_match') }}),\n\nsides as (\n    {% for me, op, is_home in [('home', 'away', 'true'), ('away', 'home', 'false')] %}\n    select\n        match_id, season_id, era, match_date, kickoff_ts, round, referee, crowd_regime, fanless_window, is_derby,\n        {{ me }}_team as team, {{ op }}_team as opponent, {{ is_home }} as is_home, {{ me }}_team_id as team_id,\n        {% for m in ['goals', 'shots', 'sot', 'fouls', 'corners', 'yellow', 'red'] %}\n        {{ me }}_{{ m }} as {{ m }}_for, {{ op }}_{{ m }} as {{ m }}_against,\n        {% endfor %}\n        xg_{{ me }} as xg_for, xg_{{ op }} as xg_against,\n        {{ me }}_manager_src as manager_src\n    from f\n    {% if not loop.last %}union all{% endif %}\n    {% endfor %}\n),\n\nscored as (\n    select\n        *,\n        goals_for - goals_against as gd,\n        xg_for - xg_against       as xgd,\n        case when goals_for > goals_against then 'W'\n             when goals_for = goals_against then 'D'\n             when goals_for < goals_against then 'L' end as outcome\n    from sides\n)\n\nselect\n    *,\n    case outcome when 'W' then 3 when 'D' then 1 when 'L' then 0 end as points,\n    row_number() over (partition by season_id, team order by kickoff_ts nulls last, match_id) as team_match_no\nfrom scored\norder by season_id, team, kickoff_ts nulls last, match_id"
+        },
+        {
+          "file": "dbt/models/gold_staging/bq4_season_results.sql",
+          "fn": "*",
+          "src": "-- BQ-4 input: home wins, draws, away wins per season (pipelines/analytics/sprt.py:home_table, in SQL).\n-- The method (Wald SPRT, OC/ASN simulation) is Python: asset gold_bq4 -> gold_staging.bq4_*.\nwith g as (\n    select\n        season_id,\n        count(*)                                      as matches,\n        count(*) filter (where result = 'H')          as home_wins,\n        count(*) filter (where result = 'D')          as draws,\n        count(*) filter (where result = 'A')          as away_wins,\n        avg(cast(home_goals as double) - away_goals)  as mean_home_goal_diff\n    from {{ ref('fact_match') }}\n    group by season_id\n)\n\nselect\n    season_id, matches, home_wins, draws, away_wins,\n    home_wins / matches                    as home_win_pct,\n    draws / matches                        as draw_pct,\n    away_wins / matches                    as away_win_pct,\n    home_wins / (home_wins + away_wins)    as p_home_given_decisive,\n    mean_home_goal_diff\nfrom g\norder by season_id"
+        },
+        {
           "file": "pipelines/transform/quality.py",
           "fn": "blocking",
           "src": "def blocking(summary: pd.DataFrame) -> pd.DataFrame:\n    return summary[(summary.severity == \"error\") & (summary.violations > 0)]"
@@ -729,7 +881,8 @@
         {"href": "data-management-visualization.html#b3-mo-hinh", "name": "Bài 3 · Mô hình dữ liệu"}
       ],
       "tpl_en": ["Data Model"],
-      "tpl_titles": ["Mô hình dữ liệu, cổng WAP, dòng dõi (Data Model)"]
+      "tpl_titles": ["Mô hình dữ liệu, cổng WAP, dòng dõi (Data Model)"],
+      "effort_html": "Một ngày theo starter: mô hình, cổng WAP, thử cài lỗi. Tự viết phần đọc ghi Iceberg (<code>LakeStore</code>): thêm một ngày."
     },
     {
       "id": "eda",
@@ -802,7 +955,8 @@
         {"href": "data-management-visualization.html#b8-mot-phan-phoi", "name": "Bài 8 · Một phân phối"}
       ],
       "tpl_en": ["EDA and Analysis Plan"],
-      "tpl_titles": ["Khám phá dữ liệu và khoá kế hoạch (EDA and Analysis Plan)"]
+      "tpl_titles": ["Khám phá dữ liệu và khoá kế hoạch (EDA and Analysis Plan)"],
+      "effort_html": "Một ngày."
     },
     {
       "id": "ke-hoach-phan-tich",
@@ -873,7 +1027,8 @@
       ],
       "lessons": [],
       "tpl_en": ["EDA and Analysis Plan"],
-      "tpl_titles": ["Khám phá dữ liệu và khoá kế hoạch (EDA and Analysis Plan)"]
+      "tpl_titles": ["Khám phá dữ liệu và khoá kế hoạch (EDA and Analysis Plan)"],
+      "effort_html": "Nửa ngày: ghi tham số, commit, tag <code>plan-locked</code>."
     },
     {
       "id": "kiem-chung",
@@ -888,22 +1043,30 @@
           "title": "Ba tầng kiểm",
           "core_html": "Tầng 1: ví dụ nhỏ tính tay, đáp án ghi trong test. Tầng 2: dữ liệu mô phỏng có đáp án cài sẵn (trận lạ, trọng tài nghiêm, điểm đổi, p thật biết trước). Tầng 3: dữ liệu thật, chỉ khi hai tầng dưới xanh.",
           "more_label": "Starter có bao nhiêu test?",
-          "more_html": "<p>65 test: anom 7, cusum 8, outliers 8, sprt 10, Wikipedia 5, tải Zenodo 5, quality 9, silver 7, dữ liệu thật 6. Có dữ liệu: 65 xanh trong 13,8 giây. Chưa có dữ liệu: 59 xanh, 6 bỏ qua.</p>"
+          "more_html": "<p>84 test: anom 7, cusum 8, outliers 8, sprt 10, Wikipedia 5, tải Zenodo 5, quality 9, silver 7, dữ liệu thật 6, hạ tầng 19 (sổ BQ 10, dbt so với Python 6, kho Parquet 3). Venv với <code>requirements.txt</code>, có dữ liệu: 78 xanh, 6 bỏ qua (cần dbt, Dagster) trong 14 giây. <code>make test</code> trong image: 78 xanh khi chưa có dữ liệu, 84 khi có.</p>"
         },
         {
           "title": "Test bắt được lỗi thật",
           "core_html": "Test mô phỏng của MCD bắt một lỗi: bước C dừng sau một vòng, nên hiệp phương sai vẫn bị điểm ngoại lai kéo. Lỗi được sửa trước lần chạy cuối; mọi số trên trang là số sau khi sửa.",
           "more_label": "Hai test đáng chép",
           "more_html": "<p>Đối chiếu sách: tại h = 4, k = 0,5, ARL0 mô phỏng ≈ 168, khớp bảng 9.3 của Montgomery. Thứ tự: xáo các trận cùng giờ bóng lăn không đổi điểm dừng SPRT (code bên dưới).</p>"
+        },
+        {
+          "title": "Kiểm cả lúc chạy",
+          "core_html": "Test chạy một lần trên <code>samples/</code>; pipeline còn tự kiểm mỗi lượt trên dữ liệu thật. <code>dq_gate</code> dừng khi luật DQ-0xx có vi phạm; <code>gold_audit</code> dừng khi thiếu bảng chờ hay một BQ không ra dòng nào. Dừng ở đâu thì <code>promote_gold</code> không chạy.",
+          "more_label": "Một bảng rỗng có phải lỗi không?",
+          "more_html": "<p>Không hẳn. BQ-1 bộ B rỗng là câu trả lời đúng khi DQ-301 cách ly xG ở mọi mùa. <code>gold_audit</code> chỉ chặn khi mọi bảng của một BQ đều rỗng, hay bảng tóm tắt DQ rỗng; bảng rỗng được phép thì ghi vào log.</p>"
         }
       ],
       "do_html": [
         "Tầng 1 cho mỗi hàm thuần: <code>robust_z</code>, <code>benjamini_hochberg</code>, <code>standardise</code>, <code>cusum_path</code>, <code>bounds</code>…",
         "Tầng 2 cho mỗi phương pháp: tỉ lệ báo giả gần α, phát hiện được điều cài sẵn.",
         "Test chống rò rỉ cho từng BQ, viết ở bước của BQ ấy: mức nền BQ-3 (đổi cả mùa đang giám sát bằng cộng, nhân, thêm nhiễu; μ0 và σ0 không đổi) và p1 của BQ-4 (đổi kết quả các mùa sau 2018/19; p1 không đổi).",
-        "CI chạy mọi test trên <code>samples/</code>."
+        "<code>make test</code>: pytest và <code>dbt build --target ci</code> trên <code>samples/</code>, không cần stack, khoảng 40 giây: <code>78 passed</code>, <code>Done. PASS=49 WARN=6 ERROR=0</code>. Không Docker: <code>python -m pytest</code> (78 passed, 6 skipped khi có dữ liệu).",
+        "CI chạy mọi test trên <code>samples/</code>.",
+        "Đọc cổng lúc chạy: <code>dq_gate</code>, <code>gold_audit</code>, <code>promote_gold</code> và <code>LakeStore.promote</code> (code dưới)."
       ],
-      "done_html": "<code>tests/analytics/</code> có test tính tay và test mô phỏng cho cả bốn phương pháp, xanh trong CI; chỉ sau đó asset phương pháp mới chạy trên <code>gold.*</code>.",
+      "done_html": "<code>tests/analytics/</code> có test tính tay và test mô phỏng cho cả bốn phương pháp; <code>make test</code>: <code>78 passed</code> và <code>PASS=49 WARN=6 ERROR=0</code>; chỉ sau đó asset phương pháp mới chạy trên dữ liệu thật.",
       "traps": [
         {"trap_html": "Sửa test cho khớp code.", "fix_html": "Đáp án của test tính tay ghi trước khi viết code."},
         {
@@ -938,11 +1101,22 @@
           "file": "tests/analytics/test_sprt.py",
           "fn": "test_result_does_not_depend_on_order_inside_a_kickoff_slot,test_p1_does_not_peek_at_the_tested_seasons",
           "src": "def test_result_does_not_depend_on_order_inside_a_kickoff_slot():\n    rng = np.random.default_rng(4)\n    n = 300\n    ts = pd.to_datetime(\"2020-09-12 14:00\", utc=True) + pd.to_timedelta(np.repeat(np.arange(n // 5), 5), unit=\"D\")\n    m = pd.DataFrame({\"match_id\": range(n), \"kickoff_ts\": ts, \"match_date\": ts.tz_localize(None).normalize(),\n                      \"result\": rng.choice([\"H\", \"D\", \"A\"], size=n, p=[0.40, 0.25, 0.35])})\n    a = sprt.run_sequence(m, 0.62)\n    b = sprt.run_sequence(m.sample(frac=1, random_state=5), 0.62)\n    assert repr(a) == repr(b)\n\n\ndef test_p1_does_not_peek_at_the_tested_seasons(mini_fact):\n    # anti-leakage: p1 is fixed from p1_from..p1_to; results of later seasons (the ones tested) cannot move it\n    p = sprt.Params(p1_from=\"2019-20\", p1_to=\"2019-20\")\n    p1 = sprt.estimate_p1(mini_fact, p)\n    mutated = mini_fact.copy()\n    later = mutated.season_id > p.p1_to\n    mutated.loc[later, \"result\"] = \"H\"\n    assert sprt.estimate_p1(mutated, p) == p1\n    mutated.loc[~later, \"result\"] = \"A\"                  # the estimation window itself must move it\n    assert sprt.estimate_p1(mutated, p) != p1"
+        },
+        {
+          "file": "orchestration/definitions.py",
+          "fn": "dq_gate,gold_audit,promote_gold",
+          "src": "@asset(group_name=\"silver\", deps=[silver_manager_events],\n       description=\"pipelines/transform/quality.py: DQ-0xx block (no gold), DQ-1xx/2xx flag, \"\n                   \"DQ-301 quarantines xG per season (the BQ methods skip those seasons)\")\ndef dq_gate(context: AssetExecutionContext) -> None:\n    t0 = time.time()\n    s = store()\n    fact = s.read(\"silver\", \"fact_match\")\n    summary, rows = quality.run_rules(fact)\n    per_season = s.read(\"gold_staging\", \"dq_manager_crosscheck\")\n    summary = pd.concat([summary, pd.DataFrame([quality.manager_rule(per_season), quality.referee_rule(fact)])],\n                        ignore_index=True)\n    xg = quality.xg_season_check(fact)                     # DQ-301 per season (gold.dq_xg_seasons)\n    s.write(\"gold_staging\", \"dq_results\", summary)\n    s.write(\"gold_staging\", \"dq_rows\", rows)\n    s.write(\"gold_staging\", \"dq_xg_seasons\", xg)\n    s.write(\"ops\", \"dq_results\", summary.assign(run_id=context.run_id), mode=\"append\")\n    record(context, t0, {\"gold_staging.dq_results\": len(summary), \"gold_staging.dq_xg_seasons\": len(xg)})\n    context.add_output_metadata({\n        \"violations\": MetadataValue.md(summary[[\"rule_id\", \"severity\", \"violations\"]].to_markdown(index=False)),\n        \"xg_usable_seasons\": MetadataValue.json(quality.xg_usable_seasons(xg))})\n    blocked = quality.blocking(summary)\n    if len(blocked):\n        raise Failure(f\"blocking DQ rules failed: {list(blocked.rule_id)}; gold not built\")\n\n\n@asset(group_name=\"publish\", deps=BQ_ASSETS,\n       description=\"Audit of write-audit-publish: every staged table exists; no BQ comes out with nothing\")\ndef gold_audit(context: AssetExecutionContext) -> None:\n    t0 = time.time()\n    s = store()\n    have = set(s.tables(\"gold_staging\"))\n    missing = [n for n in staged_tables() if n not in have]\n    if missing:\n        raise Failure(f\"gold_staging tables missing: {missing}; gold keeps serving the previous run\")\n    rows = {n: len(s.read(\"gold_staging\", n)) for n in staged_tables()}\n    # One empty table can be a correct answer (BQ-1 variant B when DQ-301 quarantines every xG season);\n    # a BQ whose tables are all empty, or an empty DQ summary, is a broken run.\n    empty_bq = [bq.id for bq in BQS if all(rows[n] == 0 for n in bq.outputs)]\n    if empty_bq or rows[\"dq_results\"] == 0:\n        raise Failure(f\"nothing produced for {empty_bq or ['dq_results']}; gold keeps serving the previous run\")\n    context.log.info(f\"empty but allowed: {[n for n, r in rows.items() if r == 0]}\")\n    record(context, t0, {f\"gold_staging.{k}\": v for k, v in rows.items()})\n\n\n@asset(group_name=\"publish\", deps=[gold_audit],\n       description=\"Publish: gold_staging.* -> gold.*, one Iceberg commit per table (old gold serves until then)\")\ndef promote_gold(context: AssetExecutionContext) -> None:\n    t0 = time.time()\n    rows = store().promote(staged_tables())\n    record(context, t0, {f\"gold.{k}\": v for k, v in rows.items()})"
+        },
+        {
+          "file": "orchestration/lakehouse.py",
+          "fn": "LakeStore.promote",
+          "src": "    def promote(self, names: list[str]) -> dict[str, int]:\n        \"\"\"WAP publish: gold_staging.<name> -> gold.<name>. Each table swaps in one Iceberg commit; until\n        then readers (Superset as svc_bi) keep the previous gold snapshot.\"\"\"\n        out = {}\n        for name in names:\n            self._put(f\"lake.gold.{name}\", f\"lake.gold_staging.{name}\")\n            out[name] = self.con.execute(f\"SELECT count(*) FROM lake.gold.{name}\").fetchone()[0]\n        return out"
         }
       ],
       "lessons": [],
       "tpl_en": ["Method Verification"],
-      "tpl_titles": ["Kiểm chứng phương pháp trước dữ liệu thật (Method Verification)"]
+      "tpl_titles": ["Kiểm chứng phương pháp trước dữ liệu thật (Method Verification)"],
+      "effort_html": "Một tới hai ngày: test tính tay và mô phỏng cho bốn phương pháp. <code>make test</code> chạy khoảng 40 giây."
     },
     {
       "id": "phuong-phap",
@@ -1001,7 +1175,8 @@
         "BQ-2: ANOM thẻ phạt theo trọng tài (Analysis of Means)",
         "BQ-3: CUSUM phong độ và thay HLV (Change-point Detection)",
         "BQ-4: SPRT lợi thế sân nhà (Sequential Probability Ratio Test)"
-      ]
+      ],
+      "effort_html": "Mỗi BQ một tới hai ngày khi đọc theo starter, ba tới năm ngày khi tự viết phương pháp. Bốn asset BQ chạy khoảng 27 giây mỗi lượt."
     },
     {
       "id": "truc-quan",
@@ -1020,9 +1195,9 @@
         },
         {
           "title": "Superset chỉ đọc",
-          "core_html": "Superset nối <code>duckdb:///:memory:</code> (gói duckdb-engine), gắn Polaris bằng <code>svc_bi</code> chỉ đọc; nhiều worker cùng đọc snapshot bất biến an toàn. Phương án lùi: file <code>serving.duckdb</code> mở chỉ đọc.",
-          "more_label": "Dựng lại dashboard trên máy sạch",
-          "more_html": "<p>Xuất dashboard (YAML hoặc ZIP) vào <code>bi/superset/product/</code> và <code>bi/superset/ops/</code>, commit; máy sạch import lại sau <code>make up</code>.</p>"
+          "core_html": "Superset nối <code>duckdb:///:memory:</code> (gói duckdb-engine). Mỗi kết nối mới chạy <code>attach_polaris</code>: đăng nhập Polaris bằng <code>svc_bi</code>, gắn catalog <code>READ_ONLY</code>, tạo view <code>gold.&lt;bảng&gt;</code>, <code>ops.&lt;bảng&gt;</code>. Ba lớp chỉ đọc: Polaris không cấp quyền ghi cho <code>svc_bi</code>, ATTACH <code>READ_ONLY</code>, Superset tắt DML.",
+          "more_label": "Superset lưu gì, dựng lại trên máy sạch thế nào?",
+          "more_html": "<p>Metadata của Superset (kết nối, dataset, biểu đồ) nằm trong SQLite trên volume <code>superset_home</code>, không phải Postgres như tài liệu nhóm; một người dùng thì đủ. <code>infra/superset/register.py</code> tạo lại kết nối, dataset và biểu đồ BQ-4 mỗi lần <code>make run</code>. Dashboard tự làm thì xuất (YAML hoặc ZIP) vào <code>bi/superset/product/</code> và <code>bi/superset/ops/</code>, commit; máy sạch import lại sau <code>make up</code>.</p>"
         },
         {
           "title": "Data Health",
@@ -1032,12 +1207,14 @@
         }
       ],
       "do_html": [
+        "<code>make run</code> chạy <code>superset-init</code> (<code>infra/superset/register.py</code>) cuối lượt: kết nối “EPL lakehouse (svc_bi)”, dataset <code>gold.bq4_home_table</code>, biểu đồ “BQ-4 home wins among decisive matches”, rồi tự kiểm: 4 dòng <code>PASS  superset: …</code> (SELECT gold ra 26 dòng, INSERT bị chặn, SELECT bronze bị Polaris trả 403, biểu đồ có 26 điểm).",
+        "Mở http://127.0.0.1:8088, đăng nhập <code>admin</code> / mật khẩu trong <code>infra/.env</code>; Charts → “BQ-4 home wins among decisive matches”: đường 26 mùa, đáy ở 2020-21.",
         "Viết luật biểu đồ vào <code>docs/</code> và theo đúng nó.",
-        "Kết nối Superset chỉ đọc bằng <code>svc_bi</code>.",
         "Bốn panel: BQ-1 bảng trận bị cờ và điểm z; BQ-2 phễu ANOM; BQ-3 đường C⁺, C⁻ của một đội và bảng trùng thay HLV; BQ-4 bảng mùa và đường LLR.",
-        "Dashboard Data Health; xuất cả hai vào <code>bi/superset/</code>."
+        "Dashboard Data Health trên <code>ops.pipeline_runs</code>, <code>ops.dq_results</code>; xuất cả hai vào <code>bi/superset/</code>.",
+        "Superset không lên sau 1 giờ: giữ stack, nộp hình <code>results/fig/</code> từ <code>make run-lite</code> (<a href=\"#khi-nao-lui\">khi nào lùi</a>)."
       ],
-      "done_html": "Hai dashboard mở được trên máy sạch sau <code>make up</code>; mọi biểu đồ theo luật biểu đồ; bản xuất import lại được.",
+      "done_html": "<code>make run</code> in 4 dòng <code>PASS  superset: …</code>; hai dashboard mở được trên máy sạch sau <code>make up</code>, <code>make run</code>; mọi biểu đồ theo luật biểu đồ; bản xuất import lại được.",
       "traps": [
         {
           "trap_html": "Superset không vẽ được phễu ANOM hay đường bậc thang SPRT.",
@@ -1047,7 +1224,15 @@
           "trap_html": "Tính giới hạn trong SQL của chart.",
           "fix_html": "Hai nơi tính một con số sẽ lệch nhau. Tính ở Gold."
         },
-        {"trap_html": "Tô đỏ, xanh mà không có nhãn.", "fix_html": "Người mù màu và bản in đen trắng không đọc được."}
+        {"trap_html": "Tô đỏ, xanh mà không có nhãn.", "fix_html": "Người mù màu và bản in đen trắng không đọc được."},
+        {
+          "trap_html": "Tạo biểu đồ bằng API rồi gọi <code>/api/v1/chart/&lt;id&gt;/data/</code>: lỗi 400.",
+          "fix_html": "Biểu đồ tạo qua API chưa có <code>query_context</code>; <code>register.py</code> lưu kèm nó."
+        },
+        {
+          "trap_html": "Image <code>apache/superset:6.1.0</code> không cài được <code>duckdb==2.0.1</code>.",
+          "fix_html": "Tag mặc định chạy Python 3.10, DuckDB 2.0 cần từ 3.11: dùng <code>apache/superset:6.1.0-py312</code>."
+        }
       ],
       "decisions": [
         {
@@ -1067,7 +1252,18 @@
           ]
         }
       ],
-      "codes": [],
+      "codes": [
+        {
+          "file": "infra/superset/superset_config.py",
+          "fn": "attach_polaris",
+          "src": "@event.listens_for(Engine, \"connect\")\ndef attach_polaris(dbapi_connection, _record):\n    if not type(dbapi_connection).__module__.startswith(\"duckdb_engine\"):\n        return                                     # Superset's SQLite metadata DB, nothing to do\n    cred = json.loads(SVC_BI_CREDENTIALS.read_text())\n    cur = dbapi_connection.cursor()\n    for sql in (\n        f\"SET extension_directory = '{DUCKDB_EXTENSIONS}'\",\n        \"LOAD iceberg\", \"LOAD httpfs\", \"SET TimeZone = 'UTC'\",\n        f\"\"\"CREATE OR REPLACE SECRET polaris_svc_bi (TYPE iceberg, CLIENT_ID '{cred[\"client_id\"]}',\n            CLIENT_SECRET '{cred[\"client_secret\"]}', OAUTH2_SERVER_URI '{POLARIS_URI}/v1/oauth/tokens',\n            OAUTH2_SCOPE 'PRINCIPAL_ROLE:ALL')\"\"\",\n        f\"ATTACH IF NOT EXISTS '{POLARIS_CATALOG}' AS lake (TYPE iceberg, SECRET polaris_svc_bi, \"\n        f\"ENDPOINT '{POLARIS_URI}', READ_ONLY)\",\n    ):\n        cur.execute(sql)\n    for layer in SERVED_LAYERS:\n        cur.execute(f\"CREATE SCHEMA IF NOT EXISTS memory.{layer}\")\n        # SHOW TABLES asks Polaris; duckdb_tables() would stay empty until a table is touched\n        cur.execute(f\"SHOW TABLES FROM lake.{layer}\")\n        for (name,) in cur.fetchall():\n            cur.execute(f'CREATE OR REPLACE VIEW memory.{layer}.\"{name}\" AS SELECT * FROM lake.{layer}.\"{name}\"')\n    cur.close()"
+        },
+        {
+          "file": "infra/superset/register.py",
+          "fn": "register,check",
+          "src": "def register(s) -> tuple[int, int]:\n    db = find(s, \"database\", \"database_name\", DB_NAME) or post(s, \"/api/v1/database/\", {\n        \"database_name\": DB_NAME, \"sqlalchemy_uri\": DB_URI, \"expose_in_sqllab\": True,\n        \"allow_dml\": False, \"allow_file_upload\": False, \"allow_run_async\": False})[\"id\"]\n    ds = find(s, \"dataset\", \"table_name\", \"bq4_home_table\") or post(s, \"/api/v1/dataset/\", {\n        \"database\": db, \"schema\": \"gold\", \"table_name\": \"bq4_home_table\"})[\"id\"]\n    params = chart_params(ds)\n    body = {\"slice_name\": CHART, \"viz_type\": params[\"viz_type\"], \"datasource_id\": ds, \"datasource_type\": \"table\",\n            \"params\": json.dumps(params), \"query_context\": json.dumps(query_context(ds, params)),\n            \"description\": \"Share of home wins among decisive matches per season (gold.bq4_home_table). \"\n                           \"The 2020-21 dip is the closed-doors season.\"}\n    chart = find(s, \"chart\", \"slice_name\", CHART)\n    if chart:\n        s.put(f\"{BASE}/api/v1/chart/{chart}\", json=body).raise_for_status()\n    else:\n        chart = post(s, \"/api/v1/chart/\", body)[\"id\"]\n    print(f\"superset: database id {db} ({DB_URI}, allow_dml false), dataset gold.bq4_home_table id {ds}, \"\n          f\"chart '{CHART}' id {chart}\")\n    return db, chart\n\n\ndef check(s, db: int, chart: int) -> int:\n    fails = 0\n    tests = [\n        (\"SELECT on gold returns rows\", \"SELECT season_id, p_home_given_decisive FROM gold.bq4_home_table \"\n                                        \"ORDER BY season_id\", True),\n        (\"INSERT is refused (read-only database)\", \"INSERT INTO gold.bq4_home_table (season_id) VALUES ('x')\", False),\n        (\"bronze is refused (svc_bi has no grant)\", \"SELECT count(*) FROM lake.bronze.zenodo_matches_raw\", False),\n    ]\n    for name, query, want in tests:\n        ok, detail = sql(s, db, query)\n        good = ok == want\n        fails += not good\n        print(f\"{'PASS' if good else 'FAIL'}  superset: {name}  -- {detail}\")\n    r = s.get(f\"{BASE}/api/v1/chart/{chart}/data/\")\n    data = r.json()[\"result\"][0][\"data\"] if r.ok else []\n    fails += not data\n    detail = f\"{len(data)} points, first {data[0]}\" if data else f\"HTTP {r.status_code} {r.text[:200]}\"\n    print(f\"{'PASS' if data else 'FAIL'}  superset: chart '{CHART}' has data  -- {detail}\")\n    return fails"
+        }
+      ],
       "lessons": [
         {"href": "data-management-visualization.html#b7-marks-channels", "name": "Bài 7 · Marks và channels"},
         {"href": "data-management-visualization.html#b8-chon-bieu-do", "name": "Bài 8 · Chọn biểu đồ"},
@@ -1075,7 +1271,8 @@
         {"href": "data-management-visualization.html#b12", "name": "Bài 12 · Kể chuyện với dữ liệu"}
       ],
       "tpl_en": ["Data Visualization"],
-      "tpl_titles": ["Trực quan hoá: dashboard Superset (Data Visualization)"]
+      "tpl_titles": ["Trực quan hoá: dashboard Superset (Data Visualization)"],
+      "effort_html": "Kết nối chỉ đọc và biểu đồ BQ-4 có sẵn sau <code>make run</code> (2 phút để mở xem). Bốn panel, Data Health, luật biểu đồ, bản xuất: hai tới ba ngày. Superset không lên sau 1 giờ: <a href=\"#khi-nao-lui\">lùi</a>."
     },
     {
       "id": "gioi-han",
@@ -1116,7 +1313,8 @@
       "codes": [],
       "lessons": [{"href": "data-management-visualization.html#b1", "name": "Bài 1 · Data governance"}],
       "tpl_en": ["Limitations, Demo, Report, Reproducibility"],
-      "tpl_titles": ["Giới hạn, demo, báo cáo, tái lập (Limitations, Demo, Report, Reproducibility)"]
+      "tpl_titles": ["Giới hạn, demo, báo cáo, tái lập (Limitations, Demo, Report, Reproducibility)"],
+      "effort_html": "Nửa ngày."
     },
     {
       "id": "demo",
@@ -1159,7 +1357,8 @@
       "codes": [],
       "lessons": [],
       "tpl_en": ["Limitations, Demo, Report, Reproducibility"],
-      "tpl_titles": ["Giới hạn, demo, báo cáo, tái lập (Limitations, Demo, Report, Reproducibility)"]
+      "tpl_titles": ["Giới hạn, demo, báo cáo, tái lập (Limitations, Demo, Report, Reproducibility)"],
+      "effort_html": "Một ngày: kịch bản, tập trên máy sạch, quay video dự phòng."
     },
     {
       "id": "bao-cao",
@@ -1203,7 +1402,8 @@
       "codes": [],
       "lessons": [{"href": "data-management-visualization.html#b12", "name": "Bài 12 · Kể chuyện với dữ liệu"}],
       "tpl_en": ["Limitations, Demo, Report, Reproducibility"],
-      "tpl_titles": ["Giới hạn, demo, báo cáo, tái lập (Limitations, Demo, Report, Reproducibility)"]
+      "tpl_titles": ["Giới hạn, demo, báo cáo, tái lập (Limitations, Demo, Report, Reproducibility)"],
+      "effort_html": "Hai tới ba ngày: báo cáo và slide."
     },
     {
       "id": "tai-lap",
@@ -1218,20 +1418,27 @@
           "title": "Ghim mọi thứ",
           "core_html": "Cùng đầu vào, cùng code, cùng môi trường thì cùng số. Ghim: SHA-256 file nguồn, revision Wikipedia, phiên bản Python và gói (<code>==</code>), tag image Docker, seed của mọi mô phỏng.",
           "more_label": "Môi trường của lần chạy thử",
-          "more_html": "<p>Python 3.13.18; numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, pyarrow 26.0.1, duckdb 2.0.1, requests 2.34.2, beautifulsoup4 4.15.0, lxml 6.2.0, matplotlib 3.11.2. Seed 20260101…20260104 cho BQ-1…BQ-4.</p>"
+          "more_html": "<p>Python 3.13.18; numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, pyarrow 26.0.1, duckdb 2.0.1, requests 2.34.2, beautifulsoup4 4.15.0, lxml 6.2.0, matplotlib 3.11.2. Seed 20260101…20260104 cho BQ-1…BQ-4. Tag image Docker: bảng ở mục <a href=\"#kien-truc\">Kiến trúc</a>.</p>"
+        },
+        {
+          "title": "Cùng số trên Iceberg và trên Parquet",
+          "core_html": "Số trong <code>gold.*</code> của stack khớp <code>python -m pipelines.run_local</code> trên cùng dữ liệu: 16/16 bảng bằng nhau. Hai thứ giữ điều đó. <code>conform</code> ép kiểu bảng đọc từ Iceberg về đúng kiểu pandas mà <code>run_local</code> thấy. Cột <code>_row_order</code> giữ thứ tự dòng, vì bảng Iceberg không có thứ tự.",
+          "more_label": "Vì sao thứ tự dòng làm đổi số?",
+          "more_html": "<p>Đọc lại sau <code>DELETE</code> + <code>INSERT</code>, hay khi Bronze có nhiều lần nạp, Iceberg trả dòng theo thứ tự file. BQ-3 (hoán vị có seed) và BQ-1 (MCD) cho số khác khi thứ tự đầu vào đổi: chưa có cột này, BQ-3 trên Iceberg ra <code>mgr_null_mean_share</code> 0,05039 thay vì 0,05097. Nên <code>LakeStore.write</code> thêm <code>_row_order</code> (0, 1, 2…) và <code>LakeStore.read</code> sắp theo nó rồi bỏ cột.</p>"
         },
         {
           "title": "Một lệnh",
-          "core_html": "Starter: <code>python -m pipelines.run_local</code> chạy cả lô theo thứ tự asset trong 35,35 giây khi không tải; luật chặn sai thì dừng trước Gold. Lakehouse: <code>make up</code> rồi một lệnh materialize mọi asset trong Dagster.",
+          "core_html": "Stack đầy đủ: <code>make up</code> rồi <code>make run</code>, một lượt <code>epl_batch</code> khoảng 75 giây. Đường lùi: <code>make up-lite</code> rồi <code>make run-lite</code>. Không Docker: <code>python -m pipelines.run_local</code>, 35,35 giây khi không tải. Luật chặn sai thì cả ba dừng trước Gold.",
           "more_label": "Bước nào tốn thời gian?",
           "more_html": "<p>Ba bước mô phỏng nặng nhất: BQ-4 (OC, ASN bằng 20.000 lần mô phỏng mỗi p), BQ-3 (chọn h, hoán vị), BQ-1 (200 điểm xuất phát MCD). Đọc Wikipedia từ cache mất khoảng 6 giây. Hình dưới.</p>"
         }
       ],
       "do_html": [
-        "README: yêu cầu máy, <code>make up</code>, lệnh chạy pipeline cho đúng mốc đóng băng, URL hai dashboard, cách tải dữ liệu (không kèm file thô).",
-        "Chạy lại trên một máy sạch (hoặc thư mục clone mới), so số với lượt đóng băng."
+        "README: yêu cầu máy (Docker, ít nhất 4 GB RAM, 8 GB đĩa), <code>make up</code>, <code>make smoke</code>, <code>make run ZENODO=…</code>, <code>make test</code>, URL hai dashboard, cách tải dữ liệu (không kèm file thô).",
+        "Máy sạch (hay thư mục clone mới): <code>make clean</code>, <code>make up</code>, <code>make smoke</code>, <code>make run</code>, <code>make test</code>; so số với bảng <a href=\"#khoi-dong\">Số phải ra</a>.",
+        "Ghi phiên bản vào báo cáo: bảng phiên bản ở mục Kiến trúc, <code>results/run_meta.json</code>."
       ],
-      "done_html": "Máy sạch: clone, <code>make up</code>, một lệnh chạy, số khớp lượt chạy đóng băng.",
+      "done_html": "Máy sạch: <code>make up</code> (5 dịch vụ healthy), <code>make smoke</code> (<code>16/16 PASS</code>), <code>make run</code> (<code>RUN_SUCCESS</code>, 4 dòng <code>PASS  superset</code>), <code>make test</code> (<code>78 passed</code>, <code>PASS=49 WARN=6 ERROR=0</code>); số khớp lượt chạy đóng băng.",
       "traps": [
         {"trap_html": "Ghim gói bằng <code>&gt;=</code>.", "fix_html": "Ghim <code>==</code>; nâng cấp có chủ đích."},
         {
@@ -1254,6 +1461,11 @@
       ],
       "codes": [
         {
+          "file": "orchestration/lakehouse.py",
+          "fn": "_reference_dtypes,conform,LakeStore.read,LakeStore.write",
+          "src": "@functools.cache\ndef _reference_dtypes() -> dict[str, pd.Series]:\n    \"\"\"Silver dtypes exactly as the analytics get them in run_local: built by pipelines/transform/silver.py\n    from the samples, then written to Parquet and read back (io.write / io.read). A table read from Iceberg\n    is cast to these.\"\"\"\n    from pipelines.ingestion.zenodo_matches import load_bronze\n    from pipelines.transform import silver\n\n    def roundtrip(df: pd.DataFrame) -> pd.Series:\n        buf = BytesIO()\n        df.to_parquet(buf, index=False)\n        return pd.read_parquet(BytesIO(buf.getvalue())).dtypes\n    fact = silver.build_fact_match(load_bronze(SAMPLES / \"zenodo_mini.csv\", run_id=\"ref\"))\n    return {\"fact_match\": roundtrip(fact), \"fact_team_match\": roundtrip(silver.build_team_match(fact))}\n\n\ndef conform(name: str, df: pd.DataFrame, sql_types: dict[str, str] | None = None) -> pd.DataFrame:\n    ref = _reference_dtypes().get(name)\n    for c in df.columns:\n        if ref is not None and c in ref.index:\n            if isinstance(ref[c], pd.DatetimeTZDtype):\n                df[c] = pd.to_datetime(df[c], utc=True).dt.tz_convert(ref[c].tz).astype(ref[c])\n            else:\n                df[c] = df[c].astype(ref[c])\n        elif sql_types and sql_types.get(c, \"\").upper() in (\"BIGINT\", \"INTEGER\", \"SMALLINT\", \"TINYINT\"):\n            df[c] = df[c].astype(\"Int64\")        # NULL-able integers, as pandas wrote them\n        elif isinstance(df[c].dtype, pd.DatetimeTZDtype):\n            df[c] = df[c].dt.tz_convert(\"UTC\")\n    if name in ROW_ORDER:\n        df = df.sort_values(ROW_ORDER[name], kind=\"stable\")\n    return df.reset_index(drop=True)\n\n\n    def read(self, layer: str, name: str, latest_batch: bool = False) -> pd.DataFrame:\n        sql = f\"SELECT * FROM lake.{layer}.{name}\"\n        if latest_batch:      # bronze is append-only: the newest load wins\n            sql += f\" QUALIFY _ingested_at = max(_ingested_at) OVER ()\"\n        types = dict(_schema(self.con, f\"({sql})\"))\n        if ROW_COL in types:  # a table has no row order; this column brings back the order pandas wrote\n            sql += f\" ORDER BY {ROW_COL}\"\n        df = self.con.execute(sql).df()\n        return conform(name, df.drop(columns=[ROW_COL], errors=\"ignore\"), types)\n\n\n    def write(self, layer: str, name: str, df, mode: str = \"replace\") -> int:\n        df = as_frame(df)\n        # Iceberg returns rows in file order, which changes after DELETE + INSERT or with several appended\n        # batches. The analytics (seeded permutations, tie-breaks) need the order pandas produced.\n        df = df.assign(**{ROW_COL: range(len(df))})\n        # Through Arrow, the same conversion DataFrame.to_parquet uses in run_local: an object column of\n        # ints and <NA> is stored as BIGINT in both (pandas reads the Parquet one back as float64).\n        self.con.register(\"_df\", pa.Table.from_pandas(df, preserve_index=False))\n        try:\n            self._put(f\"lake.{layer}.{name}\", \"_df\", append=(mode == \"append\"))\n        finally:\n            self.con.unregister(\"_df\")\n        return len(df)"
+        },
+        {
           "file": "pipelines/run_local.py",
           "fn": "main",
           "src": "def main(argv: list[str] | None = None) -> int:\n    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])\n    ap.add_argument(\"--from-file\", type=Path)\n    ap.add_argument(\"--offline\", action=\"store_true\")\n    ap.add_argument(\"--force\", action=\"store_true\", help=\"download the CSV and the Wikipedia pages again\")\n    a = ap.parse_args(argv)\n    run_id = uuid.uuid4().hex[:12]\n    timings = []\n\n    def step(name, fn):\n        t0 = time.perf_counter()\n        out = fn()\n        timings.append({\"step\": name, \"seconds\": round(time.perf_counter() - t0, 3)})\n        print(f\"[{timings[-1]['seconds']:7.2f} s] {name}\")\n        return out\n\n    zargs = [\"--run-id\", run_id] + ([\"--from-file\", str(a.from_file)] if a.from_file else []) \\\n        + ([\"--force\"] if a.force else [])\n    step(\"bronze: zenodo csv\", lambda: zenodo_matches.main(zargs))\n    step(\"bronze: wikipedia manager changes\",\n         lambda: wiki_managers.main([\"--offline\"] if a.offline else ([\"--force\"] if a.force else [])))\n    fact, tm = step(\"silver: fact_match + fact_team_match\", lambda: silver.main([]))\n    events, zch, per_event, per_season = step(\"silver: manager events + cross-check\", lambda: managers.main([]))\n\n    def dq():\n        summary, rows = quality.run_rules(fact)\n        summary = pd.concat([summary, pd.DataFrame([quality.manager_rule(per_season),\n                                                    quality.referee_rule(fact)])], ignore_index=True)\n        io.write(summary, \"gold\", \"dq_results\")\n        io.write(rows, \"gold\", \"dq_rows\")\n        res = paths.results()\n        summary.to_csv(res / \"dq_report.csv\", index=False)\n        rows.to_csv(res / \"dq_rows.csv\", index=False)\n        quality.referee_name_variants(fact).to_csv(res / \"dq_referee_variants.csv\", index=False)\n        per_season.to_csv(res / \"manager_crosscheck_by_season.csv\", index=False)\n        per_event.to_csv(res / \"manager_crosscheck_events.csv\", index=False)\n        zch.to_csv(res / \"zenodo_manager_changes.csv\", index=False)\n        return summary\n\n    summary = step(\"dq gate\", dq)\n    print(summary[[\"rule_id\", \"severity\", \"violations\"]].to_string(index=False))\n    if len(quality.blocking(summary)):\n        print(f\"STOP: blocking rules failed {list(quality.blocking(summary).rule_id)}; gold not built\")\n        return 1\n    for bq in BQS:                                     # registry: pipelines/analytics/__init__.py\n        step(f\"gold: {bq.label}\", lambda bq=bq: bq.load().main([]))\n    step(\"figures\", lambda: figures.main([]))\n    step(\"duckdb export\", lambda: io.export_duckdb())\n    res = paths.results()\n    pd.DataFrame(timings).to_csv(res / \"timings.csv\", index=False)\n    manifest = pd.read_csv(paths.layer(\"bronze\") / \"manifest.csv\").iloc[-1].to_dict()\n    meta = {\"run_id\": run_id, \"python\": platform.python_version(),\n            \"packages\": {p: metadata.version(p) for p in PACKAGES},\n            \"zenodo\": {k: manifest[k] for k in (\"file\", \"bytes\", \"sha256\", \"pinned_match\")},\n            \"params\": {bq.id: asdict(bq.load().Params()) for bq in BQS},\n            \"total_seconds\": round(sum(t[\"seconds\"] for t in timings), 2)}\n    (res / \"run_meta.json\").write_text(json.dumps(meta, indent=2, default=str))\n    print(f\"done in {meta['total_seconds']} s, run_id {run_id}\")\n    return 0"
@@ -1261,7 +1473,8 @@
       ],
       "lessons": [],
       "tpl_en": ["Limitations, Demo, Report, Reproducibility"],
-      "tpl_titles": ["Giới hạn, demo, báo cáo, tái lập (Limitations, Demo, Report, Reproducibility)"]
+      "tpl_titles": ["Giới hạn, demo, báo cáo, tái lập (Limitations, Demo, Report, Reproducibility)"],
+      "effort_html": "Nửa ngày: <code>make clean</code>, bốn lệnh trên máy sạch, so số."
     }
   ],
   "extras": [
@@ -1649,7 +1862,7 @@
       },
       {
         "t": "Model Silver và Gold",
-        "do_html": "Luật: nguồn mới → Bronze + model Silver + luật DQ của nguồn ấy; mọi thứ khác chỉ ở tầng câu hỏi. Nguồn mới thì một module Bronze và một model Silver; dữ liệu mức sự kiện (phút ghi bàn) là grain mới, ví dụ <code>fact_goal</code>. Bảng của BQ: một model <code>gold_staging.bqN_*</code> đọc <code>silver.*</code>, không đọc Gold của BQ khác.",
+        "do_html": "Luật: nguồn mới → Bronze + model Silver + luật DQ của nguồn ấy; mọi thứ khác chỉ ở tầng câu hỏi. Nguồn mới thì một module Bronze và một model Silver; dữ liệu mức sự kiện (phút ghi bàn) là grain mới, ví dụ <code>fact_goal</code>. Bảng của BQ: <code>run()</code> của module trả về, đọc <code>silver.*</code>, không đọc Gold của BQ khác. Muốn nửa SQL bằng dbt thì thêm model <code>dbt/models/gold_staging/bqN_*.sql</code>, và tên nó vào <code>DBT_GOLD_STAGING</code> cùng <code>--select</code> của <code>silver_matches</code> trong <code>orchestration/definitions.py</code>: starter chưa tự dò model dbt.",
         "done_html": "Grain, khoá ghi trong <code>docs/data-model.md</code>; build xanh."
       },
       {
@@ -1659,8 +1872,8 @@
       },
       {
         "t": "Phương pháp và kiểm chứng",
-        "do_html": "Module <code>pipelines/analytics/&lt;tên&gt;.py</code>: <code>Params</code>, hàm thuần, <code>main()</code>; thêm một dòng đăng ký BQ trong <code>pipelines/analytics/__init__.py</code>; ghi tham số vào kế hoạch trước khi chạy dữ liệu thật.",
-        "done_html": "Test tầng 1 (tính tay) và tầng 2 (mô phỏng có đáp án) xanh; tham số trong <code>analysis-plan.md</code>, có commit trước lượt chạy thật."
+        "do_html": "Module <code>pipelines/analytics/&lt;tên&gt;.py</code>: <code>Params</code>, <code>run()</code> thuần, <code>main()</code>. Thêm một dòng <code>BQ(...)</code> vào <code>BQS</code> trong <code>pipelines/analytics/__init__.py</code>: id, nhãn, module, bảng Silver đầu vào, bảng Gold đầu ra, hàm hình. Dagster tự sinh asset <code>gold_bqN</code>; <code>gold_audit</code> và <code>promote_gold</code> tự nhận bảng mới. Ghi tham số vào kế hoạch trước khi chạy dữ liệu thật.",
+        "done_html": "<code>make test</code> xanh (cả <code>tests/infra/test_registry.py</code>); test tầng 1 (tính tay) và tầng 2 (mô phỏng có đáp án) xanh; tham số trong <code>analysis-plan.md</code>, có commit trước lượt chạy thật; <code>make run</code>: Dagster có asset <code>gold_bqN</code>, <code>gold.bqN_*</code> có dòng."
       },
       {
         "t": "Hình",
@@ -1724,11 +1937,22 @@
     ],
     "codes": [
       {
+        "file": "pipelines/analytics/__init__.py",
+        "fn": "BQ,BQS",
+        "src": "@dataclass(frozen=True)\nclass BQ:\n    id: str                       # bq1 ... ; key in run_meta.json \"params\", prefix of every output table\n    label: str                    # step name in results/timings.csv and the Dagster asset description\n    module: str                   # pipelines.analytics.<name>\n    inputs: tuple[str, ...]       # silver tables passed to run(), in order\n    outputs: tuple[str, ...]      # gold tables returned by run(), in order\n    figures: str | None = None    # function in pipelines/reporting/figures.py returning {png name: draw(ax)}\n\n    def load(self) -> ModuleType:\n        return importlib.import_module(self.module)\n\n\nBQS: list[BQ] = [\n    BQ(\"bq1\", \"BQ-1 outliers\", \"pipelines.analytics.outliers\", (\"fact_match\",),\n       (\"bq1_outliers_a\", \"bq1_outliers_b\", \"bq1_summary\"), \"bq1_figures\"),\n    BQ(\"bq2\", \"BQ-2 ANOM\", \"pipelines.analytics.anom\", (\"fact_match\",),\n       (\"bq2_referee_anom\", \"bq2_summary\"), \"bq2_figures\"),\n    BQ(\"bq3\", \"BQ-3 CUSUM\", \"pipelines.analytics.cusum\", (\"fact_team_match\", \"manager_events\"),\n       (\"bq3_cusum_path\", \"bq3_alarms\", \"bq3_manager_vs_change\", \"bq3_summary\"), \"bq3_figures\"),\n    BQ(\"bq4\", \"BQ-4 SPRT\", \"pipelines.analytics.sprt\", (\"fact_match\",),\n       (\"bq4_home_table\", \"bq4_sprt_runs\", \"bq4_oc_asn\", \"bq4_summary\"), \"bq4_figures\"),\n]"
+      },
+      {
+        "file": "orchestration/definitions.py",
+        "fn": "bq_asset,staged_tables",
+        "src": "def bq_asset(bq):\n    @asset(name=f\"gold_{bq.id}\", group_name=\"questions\", deps=[dq_gate],\n           description=f\"{bq.label}: {bq.module}.run -> gold_staging.{', '.join(bq.outputs)}\")\n    def _bq(context: AssetExecutionContext) -> None:\n        t0 = time.time()\n        s = store()\n        result = bq.load().run(*[s.read(\"silver\", t) for t in bq.inputs])\n        result = result if isinstance(result, tuple) else (result,)\n        if len(result) != len(bq.outputs):\n            raise Failure(f\"{bq.module}.run returned {len(result)} tables, BQS lists {len(bq.outputs)}\")\n        rows = {f\"gold_staging.{n}\": s.write(\"gold_staging\", n, df) for n, df in zip(bq.outputs, result)}\n        record(context, t0, rows)\n    return _bq\n\n\ndef staged_tables() -> list[str]:\n    names = [\"dq_results\", \"dq_rows\", \"dq_manager_crosscheck\", \"dq_xg_seasons\"] + [n for bq in BQS for n in bq.outputs]\n    return names + ([n for _, n in DBT_GOLD_STAGING] if mode() == \"lake\" else [])"
+      },
+      {
         "file": "pipelines/transform/managers.py",
         "fn": "zenodo_manager_changes,cross_check",
         "src": "def zenodo_manager_changes(team_match: pd.DataFrame) -> pd.DataFrame:\n    tm = team_match.sort_values([\"season_id\", \"team\", \"team_match_no\"])\n    prev = tm.groupby([\"season_id\", \"team\"]).manager_src.shift()\n    ch = tm[prev.notna() & (tm.manager_src != prev)].copy()\n    ch[\"previous_manager_src\"] = prev[ch.index]\n    prev_date = tm.groupby([\"season_id\", \"team\"]).match_date.shift()[ch.index]\n    ch[\"at_new_year\"] = prev_date.dt.year < ch.match_date.dt.year     # first match of a new calendar year\n    return ch[[\"season_id\", \"team\", \"team_match_no\", \"match_date\", \"previous_manager_src\", \"manager_src\",\n               \"at_new_year\"]] \\\n        .rename(columns={\"team_match_no\": \"first_match_no\", \"match_date\": \"first_match_date\"}).reset_index(drop=True)\n\n\ndef cross_check(events: pd.DataFrame, zchanges: pd.DataFrame, team_match: pd.DataFrame\n                ) -> tuple[pd.DataFrame, pd.DataFrame]:\n    \"\"\"(per_event, per_season). per_season columns are counts; rates are computed by the reader.\"\"\"\n    ev = events[events.in_season].copy()\n    ev[\"found_in_zenodo\"], ev[\"zenodo_name_agrees\"] = False, pd.NA\n    z_used = set()\n    for i, r in ev.iterrows():\n        lo = r.vacancy_date - pd.Timedelta(days=MATCH_WINDOW_BEFORE_D)\n        hi = (r.appointment_date if pd.notna(r.appointment_date) else r.vacancy_date) \\\n            + pd.Timedelta(days=MATCH_WINDOW_AFTER_D)\n        z = zchanges[(zchanges.season_id == r.season_id) & (zchanges.team == r.team)\n                     & zchanges.first_match_date.between(lo, hi)]\n        if len(z):\n            ev.at[i, \"found_in_zenodo\"] = True\n            ev.at[i, \"zenodo_name_agrees\"] = _surname(z.iloc[0].manager_src) == _surname(r.incoming)\n            z_used.update(z.index)\n    zc = zchanges.assign(found_in_wikipedia=zchanges.index.isin(z_used))\n    seasons = sorted(team_match.season_id.unique())\n    teamseasons = team_match[[\"season_id\", \"team\"]].drop_duplicates()\n    w_ts = ev[[\"season_id\", \"team\"]].drop_duplicates().assign(w=True)\n    z_ts = zc[[\"season_id\", \"team\"]].drop_duplicates().assign(z=True)\n    ts = teamseasons.merge(w_ts, how=\"left\").merge(z_ts, how=\"left\").fillna({\"w\": False, \"z\": False})\n    rows = []\n    for s in seasons:\n        e, z, t = ev[ev.season_id == s], zc[zc.season_id == s], ts[ts.season_id == s]\n        rows.append({\n            \"season_id\": s,\n            \"wiki_events_in_season\": len(e),\n            \"wiki_events_found_in_zenodo\": int(e.found_in_zenodo.sum()),\n            \"zenodo_changes\": len(z),\n            \"zenodo_changes_confirmed\": int(z.found_in_wikipedia.sum()),\n            \"zenodo_changes_at_new_year\": int(z.at_new_year.sum()),\n            \"teams_changed_wiki\": int(t.w.sum()),\n            \"teams_changed_zenodo\": int(t.z.sum()),\n            \"teams_agree\": int((t.w == t.z).sum()),\n            \"teams\": len(t),\n        })\n    return ev.reset_index(drop=True), pd.DataFrame(rows)"
       }
-    ]
+    ],
+    "effort_html": "Công sức: một BQ không cần nguồn mới hai tới bốn ngày; cần nguồn mới thì thêm một tới hai ngày (module Bronze, model Silver, luật DQ)."
   },
   "targets": [
     ["Bronze", "Số dòng × cột của file Zenodo", "9.880 × 85 (+ 5 cột nguồn gốc)"],
@@ -1747,7 +1971,10 @@
       "p1; mùa 2020/21; đợt không khán giả; mùa có khán giả dừng ở H0 (thật / kỳ vọng)",
       "0,6219; H0 sau 21; H0 sau 140; 3 / 4,97"
     ],
-    ["Test", "pytest khi có dữ liệu", "65 passed"],
+    ["Hạ tầng", "make smoke", "16/16 PASS"],
+    ["Hạ tầng", "make run: 12 asset; bảng gold.*", "RUN_SUCCESS; 21 bảng; 4 dòng PASS superset"],
+    ["Hạ tầng", "make test: pytest; dbt build trên samples/", "78 passed; PASS=49 WARN=6 ERROR=0"],
+    ["Test", "pytest khi có dữ liệu (venv, không dbt, Dagster)", "78 passed, 6 skipped"],
     ["Thời gian", "Cả lô, không tải", "35,35 giây"]
   ],
   "plan": [
@@ -1874,30 +2101,52 @@
     "Demo"
   ],
   "repo_map": [
-    ["data/bronze/zenodo_matches_raw.parquet", "asset bronze_zenodo_matches → Iceberg bronze.zenodo_matches_raw"],
-    ["data/bronze/wiki_manager_changes.parquet", "asset bronze_wiki_manager_changes, mỗi mùa một partition"],
-    ["transform/silver.py", "dbt stg_zenodo_matches → silver.fact_match, silver.fact_team_match"],
-    ["transform/managers.py", "dbt silver.manager_events + test DQ-201"],
+    [
+      "data/bronze/zenodo_matches_raw.parquet",
+      "asset bronze_zenodo_matches → Iceberg bronze.zenodo_matches_raw (chỉ thêm)"
+    ],
+    [
+      "data/bronze/wiki_manager_changes.parquet",
+      "asset bronze_wiki_managers → bronze.wiki_manager_changes, bronze.wiki_manager_coverage"
+    ],
+    [
+      "transform/silver.py",
+      "dbt stg_zenodo_matches → silver.fact_match, fact_team_match, dim_* (asset silver_matches); lite: silver.py"
+    ],
+    ["transform/managers.py", "asset silver_manager_events (Python) → silver.manager_events"],
     [
       "transform/quality.py",
-      "dbt test trên gold_staging.* (error = DQ-0xx; warn = DQ-1xx, DQ-2xx); promote khi mọi error đạt; DQ-301 (cách ly cột) thành bảng mùa × cột mà model Gold lọc theo"
+      "asset dq_gate: DQ-0xx chặn, DQ-1xx, DQ-2xx gắn cờ, DQ-301 cách ly; dbt test cùng mã chạy trong silver_matches"
     ],
+    ["analytics/*.py", "một asset gold_bqN mỗi dòng của BQS → gold_staging.bqN_*; gold_audit → promote_gold → gold.*"],
     [
-      "analytics/*.py",
-      "Python asset gold_match_outliers, gold_referee_anom, gold_team_cusum, gold_home_advantage_sprt, đọc silver.* qua DuckDB :memory:"
+      "data/epl_local.duckdb",
+      "make up-lite: file chỉ đọc cho Superset; stack đầy đủ: Superset đọc gold qua Polaris bằng svc_bi"
     ],
-    ["data/epl_local.duckdb", "file serving chỉ đọc cho Superset (svc_bi)"],
-    ["reporting/figures.py", "dashboard sản phẩm Superset, mỗi BQ một panel"],
-    ["results/timings.csv", "ops.pipeline_runs"]
+    ["reporting/figures.py", "make up-lite: asset serving vẽ 6 hình; stack đầy đủ: dashboard Superset"],
+    ["results/timings.csv", "ops.pipeline_runs: một dòng mỗi asset, run_id của Dagster"]
   ],
   "tree": [
     ["README.md", 0, "cách chạy, bảng module → asset, kế hoạch đã khoá"],
     ["requirements.txt", 0, "gói ghim =="],
+    ["requirements-lake.txt", 0, "dagster, dbt-duckdb ghim =="],
+    ["Makefile", 0, "up, smoke, run, test, down, clean, up-lite, run-lite"],
+    [
+      "infra/",
+      0,
+      "docker-compose.yml, .env.example, minio/init.sh, polaris/bootstrap.py, smoke.py, dagster/, superset/"
+    ],
+    [
+      "orchestration/",
+      0,
+      "definitions.py (asset Dagster, job epl_batch), lakehouse.py (đọc ghi Iceberg qua Polaris, hay Parquet)"
+    ],
+    ["dbt/", 0, "models/staging, silver, gold_staging; macros (test DQ); seeds/team_name_map.csv"],
     ["pipelines/common/", 0, "đường dẫn, HTTP lịch sự, mã mùa và lịch khán giả, tên đội, đọc ghi Parquet và DuckDB"],
     ["pipelines/ingestion/", 0, "zenodo_matches.py (DS-01), wiki_managers.py (DS-02) → bronze"],
     ["pipelines/transform/", 0, "silver.py, managers.py, quality.py (luật DQ, cổng) → silver, gold.dq_*"],
     ["pipelines/analytics/", 0, "outliers.py, anom.py, cusum.py, sprt.py → gold.bq*"],
-    ["pipelines/reporting/", 0, "figures.py (PNG; Superset thay sau)"],
+    ["pipelines/reporting/", 0, "figures.py (PNG cho đường lùi; stack đầy đủ dùng Superset)"],
     ["pipelines/run_local.py", 0, "cả lô theo thứ tự asset"],
     ["tests/", 0, "ingestion/, transform/, analytics/, test_real_data.py"],
     ["samples/", 0, "chỉ dữ liệu tự bịa (make_samples.py, HTML Wikipedia giả)"],
@@ -2771,7 +3020,7 @@
     {
       "id": "postgresql",
       "term": "PostgreSQL",
-      "def": "Hệ quản trị cơ sở dữ liệu quan hệ mã nguồn mở; ở đây giữ trạng thái của Polaris, Dagster, Superset.",
+      "def": "Hệ quản trị cơ sở dữ liệu quan hệ mã nguồn mở; ở đây giữ trạng thái của Polaris.",
       "aliases": ["Postgres"]
     },
     {
@@ -2800,7 +3049,7 @@
     {
       "id": "duckdb",
       "term": "DuckDB",
-      "def": "Cơ sở dữ liệu phân tích nhúng trong tiến trình; chạy được hoàn toàn trong bộ nhớ (:memory:)."
+      "def": "Cơ sở dữ liệu phân tích nhúng trong tiến trình; chạy trong bộ nhớ (:memory:) hay trên một file, đọc ghi Iceberg qua extension iceberg."
     },
     {
       "id": "superset",
@@ -3090,6 +3339,67 @@
       "term": "tương quan",
       "aliases": ["r"],
       "def": "Hệ số Pearson r từ −1 tới 1: hai số đi cùng nhau tới đâu. xG thật đi cùng bàn thắng (r ≈ 0,5–0,6); r ≈ 0 nghĩa là xG không thuộc về trận."
+    },
+    {
+      "id": "namespace",
+      "term": "namespace",
+      "def": "Nhóm bảng trong catalog, giống thư mục hay schema: bronze, silver, gold_staging, gold, quarantine, ops."
+    },
+    {
+      "id": "catalog-role",
+      "term": "catalog role",
+      "aliases": ["principal role"],
+      "def": "Trong Polaris: catalog role mang quyền trên namespace (TABLE_READ_DATA…); principal role gom các catalog role; principal nhận principal role."
+    },
+    {
+      "id": "credential-vending",
+      "term": "credential vending",
+      "def": "Catalog cấp cho người đọc ghi một khoá lưu trữ ngắn hạn, chỉ dùng được cho thư mục của một bảng và đúng quyền của họ; không ai khác cầm mật khẩu kho."
+    },
+    {
+      "id": "sts",
+      "term": "STS",
+      "full": "Security Token Service",
+      "def": "Dịch vụ cấp khoá tạm của API S3 (AssumeRole); MinIO có bản riêng, Polaris dùng nó để cấp credential cho từng bảng."
+    },
+    {
+      "id": "smoke",
+      "term": "thử khói",
+      "full": "smoke test",
+      "aliases": ["make smoke"],
+      "def": "Kiểm nhanh sau khi dựng: dịch vụ có trả lời không, quyền có đúng không. Starter: 16 kiểm tra, chạy trước khi viết pipeline."
+    },
+    {
+      "id": "healthcheck",
+      "term": "healthcheck",
+      "aliases": ["healthy"],
+      "def": "Lệnh Docker chạy định kỳ trong container để biết dịch vụ đã sẵn sàng; docker compose up --wait chờ tới khi mọi dịch vụ healthy."
+    },
+    {
+      "id": "makefile",
+      "term": "Makefile",
+      "def": "File khai các lệnh tắt của dự án (make up, make smoke…); mỗi lệnh gọi vài lệnh dài hơn."
+    },
+    {
+      "id": "sqlite",
+      "term": "SQLite",
+      "def": "Cơ sở dữ liệu nằm trong một file, không cần máy chủ; Dagster và Superset của starter giữ metadata ở đây."
+    },
+    {
+      "id": "up-lite",
+      "term": "make up-lite",
+      "aliases": ["make run-lite"],
+      "def": "Đường lùi của starter: một container Dagster, cùng đồ thị asset, ghi Parquet và data/epl_local.duckdb; không cần Polaris, MinIO, Superset."
+    },
+    {
+      "id": "iceberg-commit",
+      "term": "commit Iceberg",
+      "def": "Một lần ghi hoàn tất vào bảng Iceberg: tạo một snapshot mới và đổi con trỏ của catalog một lần; dở dang thì không ai thấy."
+    },
+    {
+      "id": "row-order",
+      "term": "_row_order",
+      "def": "Cột thứ tự dòng starter thêm vào mỗi bảng ghi từ pandas; Iceberg không giữ thứ tự dòng, đọc lại thì sắp theo cột này."
     }
   ],
   "refs": [
@@ -3144,6 +3454,34 @@
     {
       "name": "Wald (1945), Sequential tests of statistical hypotheses, Annals of Mathematical Statistics 16(2)",
       "url": "https://doi.org/10.1214/aoms/1177731118"
+    }
+  ],
+  "min_path_html": [
+    "<code>make up-lite</code> rồi <code>make run-lite ZENODO=/đường/dẫn/EPL.csv</code>: Dagster, cùng đồ thị asset, ghi Parquet vào <code>data/</code> và <code>data/epl_local.duckdb</code>, vẽ 6 hình vào <code>results/fig/</code>. Không cần Polaris, MinIO, Superset; một container khoảng 600 MB; cùng số gold với stack đầy đủ.",
+    "Không có cả Docker: <code>pip install -r requirements.txt -r requirements-lake.txt</code>, rồi <code>EPL_MODE=lite dagster dev -m orchestration.definitions</code>; hoặc chỉ <code>python -m pipelines.run_local</code>.",
+    "Báo cáo dùng <code>results/*.csv</code> và <code>results/fig/*.png</code>; mục <a href=\"#gioi-han\">Giới hạn</a> ghi rằng phần lakehouse chưa chạy.",
+    "Superset trên đường này (tuỳ chọn): kết nối URI <code>duckdb:////&lt;đường dẫn tuyệt đối&gt;/data/epl_local.duckdb?access_mode=read_only</code>. DuckDB trong Superset phải đúng bản 2.0.1, như <code>infra/superset/Dockerfile</code>. Starter chưa có service Superset cho đường này: tự chạy image <code>epl-superset:dev</code> hay một Superset cài tay."
+  ],
+  "fallback": [
+    {
+      "sign_html": "<code>make up</code> chưa có 5 dịch vụ <code>healthy</code> sau 2 giờ sửa",
+      "to_html": "<code>make up-lite</code>"
+    },
+    {
+      "sign_html": "<code>make smoke</code> còn <code>FAIL</code> sau 1 giờ sửa",
+      "to_html": "<code>make up-lite</code>; chép dòng <code>FAIL</code> vào báo cáo"
+    },
+    {
+      "sign_html": "Máy có dưới 4 GB RAM trống cho Docker",
+      "to_html": "<code>make up-lite</code> (một container, khoảng 600 MB)"
+    },
+    {
+      "sign_html": "<code>make run</code> đỏ ở <code>silver_matches</code> (dbt) mà <code>make test</code> xanh",
+      "to_html": "sửa model; gấp thì <code>make up-lite</code> (Silver bằng <code>silver.py</code>)"
+    },
+    {
+      "sign_html": "Superset không lên sau 1 giờ",
+      "to_html": "giữ stack, nộp hình <code>results/fig/</code> từ <code>make run-lite</code>"
     }
   ]
 }
