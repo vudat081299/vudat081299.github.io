@@ -4,10 +4,20 @@ Chỉ việc còn dở. Xong việc nào thì xoá nó khỏi đây.
 
 ## CHƯA LÀM
 
-- Hai trang đồ án (`sports-monitoring-project.html`, `sports-monitoring-build.html`) còn tả kế hoạch cũ (lợi thế sân nhà); chủ trang
-  đã chuyển sang giám sát chấn thương Premier League (mẫu `it5425-sports` của `step-planner/`). Xem lại hai trang khi chủ trang muốn.
+- Trang 1 (`sports-monitoring-project.html`) còn tả kế hoạch cũ (lợi thế sân nhà trên football-data, nhóm bảy vai, Streamlit);
+  trang 2 đã theo đề tài mới (bốn BQ trên dữ liệu Zenodo, mẫu `epl-performance-monitoring`, DMV-006). Chỉ nhãn thanh trang con và
+  nút sang trang 2 đã đổi. Viết lại trang 1 khi chủ trang muốn.
+- Trang 2: các trích dẫn sách và bài báo ở `#nguon` chưa đối chiếu với bản in; độ đủ của bảng thay HLV Wikipedia ở các mùa cũ
+  (2005/06 chỉ 3 dòng) chưa kiểm với nguồn thứ hai.
 
 ## CHỜ CHỦ TRANG
+
+### Hỏi nhóm (trang 2, `#hoi-nhom`)
+
+- Tài liệu nhóm (README, `architecture.md`, `contracts/`) còn mô tả phần cầu thủ FPL (UC-01, UC-02). Phần ấy có còn trong phạm vi
+  nộp không? Có thì thêm theo `#them-bq` (nguồn mới + BQ mới); không thì bỏ câu hỏi ở trang 2 và ở đây.
+
+### Trang 1
 
 Câu hỏi của trang đồ án `sports-monitoring-project.html`, mục `#can-xac-nhan` (ba phần: tin nhắn gửi giảng viên,
 thư gửi football-data.co.uk, việc nhóm tự chốt). Có câu trả lời thì sửa trang (và `data/sports-monitoring-project.json`

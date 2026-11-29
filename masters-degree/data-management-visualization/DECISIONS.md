@@ -5,6 +5,7 @@
 - DMV-003 · Trang đồ án chú giải mọi thuật ngữ · `masters-degree/data-management-visualization/sports-monitoring-project.*`, `masters-degree/data-management-visualization/data/sports-monitoring-project.json`
 - DMV-004 · Đồ án ghi điều nhóm phải thống nhất · `masters-degree/data-management-visualization/sports-monitoring-*`, `masters-degree/data-management-visualization/data/sports-monitoring-*.json`
 - DMV-005 · Đồ án có hai trang con: chọn đề tài, rồi làm đề tài A · `masters-degree/data-management-visualization/sports-monitoring-*`, `masters-degree/data-management-visualization/data/sports-monitoring-*.json`
+- DMV-006 · Trang 2 là trang học: nền tảng đứng yên, mỗi câu hỏi là một phần cắm · `masters-degree/data-management-visualization/sports-monitoring-build.*`, `masters-degree/data-management-visualization/data/sports-monitoring-build.json`
 <!-- index:end -->
 
 ## DMV-002 · Một bản giao diện, màu trang chủ
@@ -30,3 +31,10 @@ Mỗi câu hỏi nghiên cứu ghi ai dùng kết quả để quyết định g�
 Trang 1 dạy đi từ đề tài tới phương án và những điều phải chốt trước khi làm; trang 2 hướng dẫn làm đề tài A từ đầu tới cuối và là khung dùng lại cho dự án sau.
 Trang 2 chốt một phương án ở mỗi chỗ phải chọn, kèm phương án khác và lý do không chọn; chỗ giải thích được bằng sơ đồ thì có sơ đồ.
 Trang chủ chỉ có một mục đồ án, trỏ trang 1; hai trang nối nhau bằng thanh trang con.
+
+## DMV-006 · Trang 2 là trang học: nền tảng đứng yên, mỗi câu hỏi là một phần cắm
+29/11/2026 · `masters-degree/data-management-visualization/sports-monitoring-build.*`, `masters-degree/data-management-visualization/data/sports-monitoring-build.json`
+
+Chủ trang làm đồ án một mình, không chia vai. Đề tài: bốn câu hỏi nghiệp vụ (BQ-1…BQ-4, nguyên văn của chủ trang) trên dữ liệu trận Premier League 2000/01–2025/26 của Zenodo, cộng bảng thay HLV từ Wikipedia.
+Trang 2 dạy khái niệm và dẫn việc từ đầu tới cuối theo thứ tự các bước của mẫu Step Planner `epl-performance-monitoring`; mẫu là sổ quản lý việc, `starter/` là đáp án mà hệ của chủ trang phải tái lập.
+Nền tảng (nguồn, Bronze, Silver, cổng chất lượng, Gold, điều phối, dashboard) đứng yên khi câu hỏi đổi; thêm hay thay một BQ chỉ thêm phần của BQ ấy, và một nguồn mới khi cần. Phần cầu thủ FPL của tài liệu nhóm chỉ làm khi nhóm xác nhận.
