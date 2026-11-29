@@ -1034,10 +1034,14 @@ function wire() {
       repaint(`[data-skip="${id}"]`);
     }
   });
-  pane.addEventListener('toggle', (/** @type {any} */ e) => {
-    const m = e.target.dataset?.more;
-    if (m) { if (e.target.open) moreOpen.add(m); else moreOpen.delete(m); }
-  }, true);
+  /* Khối gập đóng / mở: ghi ngay ở vi tác vụ của lần bấm. Sự kiện toggle tới ở một lượt việc sau, có khi sau lần bấm kế
+   * (chọn một ô vẽ lại hộp): khi ấy khối vừa mở bị vẽ lại thành đóng. */
+  new MutationObserver((recs) => {
+    for (const r of recs) {
+      const el = /** @type {HTMLDetailsElement} */ (r.target), m = el.dataset.more;
+      if (m) { if (el.open) moreOpen.add(m); else moreOpen.delete(m); }
+    }
+  }).observe(pane, { subtree: true, attributes: true, attributeFilter: ['open'] });
   pane.addEventListener('change', (/** @type {any} */ e) => {
     const t = e.target;
     if (t.dataset.via) {

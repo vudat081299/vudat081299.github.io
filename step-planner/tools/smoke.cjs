@@ -2290,6 +2290,9 @@ const check = (name, ok, detail = '') => {
     check(`${tag}: dữ liệu liên tục, cần trả lời ngay — gợi ý nhóm xử lý thành stream, kiến trúc ấy viền xanh; chưa quyết Training thì nhóm model chưa gợi ý`,
       r.processing === 'streaming' && r.ml === null
       && !!(await ap.$(`#sd-pane .sd-arch.is-rec[data-arch="${r.processing}"]`)), JSON.stringify(r));
+    /* Sự kiện toggle tới ở lượt việc sau, có khi sau lần bấm kế (Chromium trên CI): chặn nó tới khi chọn xong Single app,
+     * để hộp phải nhớ thẻ mở mà không chờ toggle. */
+    await ap.evaluate(() => { window.__holdToggle = (e) => e.stopImmediatePropagation(); addEventListener('toggle', window.__holdToggle, true); });
     await ap.click(`#sd-pane [data-arch="${r.processing}"] > summary`);
     const open1 = await ap.$eval(`#sd-pane [data-arch="${r.processing}"]`, (d) => d.open && d.querySelectorAll('.sd-chain li').length > 1 && d.querySelectorAll('.sd-links a').length > 0);
     check(`${tag}: mở kiến trúc thấy luồng, công cụ theo khâu, nguồn`, open1);
@@ -2301,6 +2304,9 @@ const check = (name, ok, detail = '') => {
       && !Object.keys(ws.design.arch || {}).length
       && /Your deliverable/.test(await ap.textContent('#sd-pane [data-arch="monolith"] > summary')) && (await recs()).app === 'monolith'
       && !(await ap.$('#sd-pane .sd-tip[data-missing~="path"]')));
+    check(`${tag}: thẻ kiến trúc vừa mở vẫn mở sau khi chọn làm vẽ lại hộp, dù sự kiện toggle chưa tới`,
+      await ap.$eval(`#sd-pane [data-arch="${r.processing}"]`, (d) => d.open));
+    await ap.evaluate(() => removeEventListener('toggle', window.__holdToggle, true));
     const stage = cat.architectures.find((f) => f.id === 'processing').entries.find((e) => e.id === r.processing);
     const sid = Object.keys(stage.tools)[0];
     await ap.click(`#sd-pane [data-arch="${r.processing}"] .sd-arch-tools [data-at]`);
