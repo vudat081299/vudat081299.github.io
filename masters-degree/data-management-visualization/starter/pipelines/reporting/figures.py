@@ -15,6 +15,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
+from pipelines.analytics import BQS  # noqa: E402
 from pipelines.analytics import sprt as sprt_mod  # noqa: E402
 from pipelines.common import io, paths  # noqa: E402
 
@@ -99,20 +100,36 @@ def home_figure(table: pd.DataFrame, p1: float, ax) -> None:
     ax.set_title("Home wins among decisive matches, per season", loc="left")
 
 
+# One function per business question, named in its BQS entry (pipelines/analytics/__init__.py):
+# fact_match in, {png file name: draw(ax)} out. A BQ without figures leaves `figures=None`.
+def bq1_figures(fact: pd.DataFrame) -> dict:
+    return {"bq1_outliers.png": lambda ax: bq1_figure(io.read("gold", "bq1_outliers_a"), ax)}
+
+
+def bq2_figures(fact: pd.DataFrame) -> dict:
+    return {"bq2_anom_pre_var.png": lambda ax: bq2_figure(io.read("gold", "bq2_referee_anom"), "pre_var", ax),
+            "bq2_anom_var.png": lambda ax: bq2_figure(io.read("gold", "bq2_referee_anom"), "var", ax)}
+
+
+def bq3_figures(fact: pd.DataFrame) -> dict:
+    return {"bq3_cusum_example.png": lambda ax: bq3_figure(io.read("gold", "bq3_cusum_path"),
+                                                           io.read("gold", "bq3_manager_vs_change"),
+                                                           float(io.read("gold", "bq3_summary").h.iloc[0]), ax)}
+
+
+def bq4_figures(fact: pd.DataFrame) -> dict:
+    p1 = sprt_mod.estimate_p1(fact)
+    return {"bq4_sprt_paths.png": lambda ax: bq4_figure(fact, p1, ax),
+            "bq4_home_share.png": lambda ax: home_figure(io.read("gold", "bq4_home_table"), p1, ax)}
+
+
 def main(argv: list[str] | None = None) -> list[str]:
     out = paths.results("fig")
     fact = io.read("silver", "fact_match")
-    p1 = sprt_mod.estimate_p1(fact)
-    jobs = {
-        "bq1_outliers.png": lambda ax: bq1_figure(io.read("gold", "bq1_outliers_a"), ax),
-        "bq2_anom_pre_var.png": lambda ax: bq2_figure(io.read("gold", "bq2_referee_anom"), "pre_var", ax),
-        "bq2_anom_var.png": lambda ax: bq2_figure(io.read("gold", "bq2_referee_anom"), "var", ax),
-        "bq3_cusum_example.png": lambda ax: bq3_figure(io.read("gold", "bq3_cusum_path"),
-                                                       io.read("gold", "bq3_manager_vs_change"),
-                                                       float(io.read("gold", "bq3_summary").h.iloc[0]), ax),
-        "bq4_sprt_paths.png": lambda ax: bq4_figure(fact, p1, ax),
-        "bq4_home_share.png": lambda ax: home_figure(io.read("gold", "bq4_home_table"), p1, ax),
-    }
+    jobs = {}
+    for bq in BQS:
+        if bq.figures:
+            jobs.update(globals()[bq.figures](fact))
     for name, draw in jobs.items():
         fig, ax = plt.subplots(figsize=(7.5, 3.6), dpi=150)
         draw(ax)

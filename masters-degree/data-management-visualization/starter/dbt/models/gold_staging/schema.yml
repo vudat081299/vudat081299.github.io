@@ -1,0 +1,54 @@
+version: 2
+
+# The SQL half of each business question. Built in gold_staging, tested here, promoted to gold by the
+# Dagster asset promote_gold together with the Python method outputs (write-audit-publish).
+models:
+  - name: dq_xg_seasons
+    columns:
+      - name: season_id
+        data_tests: [unique, not_null]
+    data_tests:
+      # DQ-301, severity quarantine in quality.py. dbt has only warn/error: warn = the run goes on, and the
+      # failing seasons' xG is dropped by bq1_match_totals / bq3_team_signal (and by the Python methods).
+      - dq_rule_free:
+          name: dq_301_xg_implausible_seasons
+          arguments:
+            violation: "with_xg > 0 and not plausible"
+          config: {severity: warn, meta: {rule_id: DQ-301, quality_severity: quarantine}}
+  - name: bq1_match_totals
+    columns:
+      - name: match_id
+        data_tests: [unique, not_null]
+      - name: goals
+        data_tests: [not_null]
+    data_tests:
+      - dq_rule_free:
+          name: bq1_no_xg_in_quarantined_seasons
+          arguments:
+            violation: "not xg_usable and xg is not null"
+  - name: bq2_referee_cards
+    columns:
+      - name: match_id
+        data_tests: [unique, not_null]
+      - name: era
+        data_tests:
+          - accepted_values: {arguments: {values: [pre_var, var]}}
+  - name: bq3_team_signal
+    columns:
+      - name: gd
+        data_tests: [not_null]
+    data_tests:
+      - dq_rule_free:
+          name: bq3_no_xgd_in_quarantined_seasons
+          arguments:
+            violation: "not xg_usable and xgd is not null"
+  - name: bq4_season_results
+    columns:
+      - name: season_id
+        data_tests: [unique, not_null]
+    data_tests:
+      - dq_rule_free:
+          name: bq4_shares_add_up
+          arguments:
+            violation: "abs(home_win_pct + draw_pct + away_win_pct - 1) > 1e-9
+                      or p_home_given_decisive not between 0 and 1"

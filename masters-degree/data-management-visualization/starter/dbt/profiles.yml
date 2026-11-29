@@ -1,0 +1,21 @@
+# dbt-duckdb. Paths are relative to the folder dbt is started from (starter/ in every command we give).
+epl:
+  target: "{{ env_var('DBT_TARGET', 'ci') }}"
+  outputs:
+    # CI and tests: self-made rows from samples/, nothing kept after the run.
+    ci:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', ':memory:') }}"   # tests/infra sets a file to inspect
+      threads: 1
+    # up-lite: bronze Parquet written by `python -m pipelines.run_local` or the lite Dagster run.
+    lite:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', 'data/dbt_build.duckdb') }}"
+      threads: 4
+    # Full stack: bronze read from Iceberg through Polaris as svc_transform. The build goes to a scratch
+    # DuckDB file (not :memory:) because the Dagster asset that publishes to Iceberg runs after dbt exits.
+    dev:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', '/tmp/epl_dbt/build.duckdb') }}"
+      threads: 4
+      extensions: [httpfs, iceberg]

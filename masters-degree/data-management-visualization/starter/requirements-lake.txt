@@ -1,0 +1,6 @@
+# On top of requirements.txt: what the orchestrator and dbt need (the infra/dagster image installs both).
+# `make up-lite` without Docker: pip install -r requirements.txt -r requirements-lake.txt
+dagster==1.13.30
+dagster-webserver==1.13.30
+dbt-core==1.11.17
+dbt-duckdb==1.11.1

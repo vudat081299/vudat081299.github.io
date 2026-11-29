@@ -8,3 +8,8 @@ __pycache__/
 *.parquet
 *.part
 *.tmp
+# Stack: local secrets (copied from infra/.env.example) and dbt build output.
+infra/.env
+dbt/target/
+dbt/logs/
+dbt/.user.yml

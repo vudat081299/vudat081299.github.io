@@ -34,7 +34,11 @@ layer), `results/*.csv`, `results/fig/*.png`, `results/timings.csv`, `results/ru
     pipelines/analytics/   outliers.py, anom.py, cusum.py, sprt.py                   -> gold.bq*
     pipelines/reporting/   figures.py (PNG; Superset replaces it later)
     pipelines/run_local.py the whole batch in asset order
-    tests/                 ingestion/, transform/, analytics/ (hand-calculated, simulation, anti-leakage), test_real_data.py
+    orchestration/         definitions.py (Dagster assets, job, schedule), lakehouse.py (Iceberg / local store)
+    dbt/                   staging -> silver -> gold_staging models, DQ tests; targets ci (samples), lite, dev
+    infra/                 docker-compose.yml, Polaris bootstrap, smoke test, Superset; README.md (Vietnamese)
+    Makefile               up, smoke, run, test, down, clean, up-lite, run-lite
+    tests/                 ingestion/, transform/, analytics/ (hand-calculated, simulation, anti-leakage), infra/ (registry, dbt = silver.py, WAP store), test_real_data.py
     samples/               self-made fixtures only (make_samples.py writes zenodo_mini.csv); never real rows
     docs/                  data-card.md, dq-rules.md, limitations.md
 
@@ -45,20 +49,26 @@ no file IO, no plotting); bronze keeps every raw column plus `_source_id`, `_ing
 
 ## From local folders to the lakehouse
 
-| Here | Later in the stack |
-|---|---|
-| `data/bronze/zenodo_matches_raw.parquet` | Dagster asset `bronze_zenodo_matches` -> Iceberg `bronze.zenodo_matches_raw` |
-| `data/bronze/wiki_manager_changes.parquet` | asset `bronze_wiki_manager_changes`, partitioned by season |
-| `transform/silver.py` | dbt `stg_zenodo_matches` -> `silver.fact_match`, `silver.fact_team_match` (UNION ALL home/away) |
-| `transform/managers.py` | dbt `silver.manager_events` + singular test DQ-201 |
-| `transform/quality.py` | dbt tests on `gold_staging.*` (`severity: error` = DQ-0xx, `warn` = DQ-1xx/2xx; DQ-301 = a season-level check whose failing seasons the BQ models filter out); promote to `gold.*` only when all errors pass |
-| `analytics/*.py` | Python assets `gold_match_outliers`, `gold_referee_anom`, `gold_team_cusum`, `gold_home_advantage_sprt` reading `silver.*` through DuckDB `:memory:` |
-| `data/epl_local.duckdb` | read-only serving cache for Superset (`svc_bi`) |
-| `reporting/figures.py` | Superset product dashboard, one panel per BQ |
-| `results/timings.csv` | `ops.pipeline_runs` |
+The stack is in this folder: `make up && make smoke && make run` (Docker; steps, expected output, times and
+fallbacks in `infra/README.md`). `make up-lite` runs the same Dagster graph on local Parquet without
+Polaris or MinIO.
 
-Each module's `main()` is the CLI; a Dagster asset calls the same pure function with the table it gets
-from Iceberg, so the code is shared between the CLI and the orchestrator.
+| Here | In the stack (`orchestration/definitions.py`, `dbt/`) |
+|---|---|
+| `data/bronze/zenodo_matches_raw.parquet` | asset `bronze_zenodo_matches` (svc_ingest) -> Iceberg `bronze.zenodo_matches_raw`, append-only |
+| `data/bronze/wiki_manager_changes.parquet` | asset `bronze_wiki_managers` -> `bronze.wiki_manager_changes` |
+| `transform/silver.py` | dbt `stg_zenodo_matches` -> `silver.fact_match`, `silver.fact_team_match`, `dim_team`, `dim_season`, `dim_referee` (asset `silver_matches`) |
+| `transform/managers.py` | stays Python (a loop over each team's timeline): asset `silver_manager_events` -> `silver.manager_events` |
+| `transform/quality.py` | dbt tests on `silver.fact_match` (`error` = DQ-0xx stops dbt, `warn` = DQ-1xx, DQ-301 = warn + xG dropped from `gold_staging.bq1_match_totals`, `bq3_team_signal`) and asset `dq_gate` (all rules, `gold.dq_results`) |
+| `analytics/*.py` | one asset per `BQS` entry (`gold_bq1` ... `gold_bq4`) -> `gold_staging.*`; `gold_audit`, then `promote_gold` -> `gold.*` |
+| `data/epl_local.duckdb` | lite mode only; in the stack Superset reads `gold.*` through Polaris as `svc_bi`, read-only |
+| `reporting/figures.py` | lite mode: asset `serving`; in the stack: Superset chart "BQ-4 home wins among decisive matches" |
+| `results/timings.csv` | `ops.pipeline_runs` (one row per asset, Dagster `run_id`) |
+
+Each module's `main()` is the CLI; a Dagster asset calls the same pure function with the table it reads
+from Iceberg, so the code is shared between the CLI and the orchestrator. `pipelines/analytics/__init__.py`
+holds `BQS`, the registry `run_local.py`, `figures.py` and Dagster loop over: a new question is one module
+plus one line there.
 
 ## Locked analysis plan
 

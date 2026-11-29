@@ -1,0 +1,35 @@
+# dbt part of the lakehouse: bronze -> staging -> silver -> gold_staging (SQL half of each BQ) + DQ tests.
+# Run from starter/:  dbt build --project-dir dbt --profiles-dir dbt --target ci     (samples/, offline)
+# Targets (profiles.yml): ci = samples/ in :memory:, lite = data/bronze/*.parquet, dev = Iceberg bronze via Polaris.
+# dbt never writes Iceberg itself: the Dagster asset `silver_matches` copies the built tables into Polaris.
+name: epl
+version: "1.0.0"
+config-version: 2
+profile: epl
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+
+# Makes `bronze.*` visible inside the DuckDB session, from the right place for the target.
+on-run-start:
+  - "{{ attach_bronze() }}"
+
+models:
+  epl:
+    +materialized: table
+    staging:
+      +schema: staging
+    silver:
+      +schema: silver
+    gold_staging:
+      +schema: gold_staging
+
+seeds:
+  epl:
+    +schema: silver
+
+tests:
+  epl:
+    +severity: error

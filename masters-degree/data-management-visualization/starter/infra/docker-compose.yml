@@ -1,0 +1,204 @@
+# EPL lakehouse, dev stack on one laptop. Run from starter/: `make up`, `make smoke`, `make run`, `make down`.
+# Image tags are pinned; infra/README.md lists the versions this file was tested with.
+# Order: postgres + minio -> minio-init -> polaris-bootstrap -> polaris -> polaris-init -> dagster, superset
+#        -> superset-init. Only 127.0.0.1 ports are published.
+# Streaming (Kafka KRaft + Spark) is not in this file: optional Phase 2, see infra/README.md.
+
+x-tools: &tools
+  build:
+    context: ..
+    dockerfile: infra/dagster/Dockerfile
+  image: epl-tools:dev
+  # No env_file here: Dagster and the smoke test only get the service principals' credentials (volume),
+  # never the root secrets of .env.
+  environment:
+    EPL_MODE: lake
+    POLARIS_URI: http://polaris:8181/api/catalog
+    POLARIS_CATALOG: ${POLARIS_CATALOG}
+    POLARIS_CREDENTIALS_DIR: /run/epl
+    DAGSTER_HOME: /opt/dagster_home
+    EPL_ZENODO_FILE: ${EPL_ZENODO_FILE:-}
+  volumes:
+    - ..:/opt/starter
+    - polaris_credentials:/run/epl
+  working_dir: /opt/starter
+
+services:
+  postgres:
+    image: postgres:17.12-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: polaris
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d polaris"]
+      interval: 5s
+      retries: 20
+
+  minio:
+    # The official minio/minio image left Docker Hub in 2025; pgsty/minio is the community build of the same server.
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+    command: server /data --console-address :9001
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    volumes:
+      - minio_data:/data
+    ports:
+      - "127.0.0.1:9001:9001"
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      retries: 20
+
+  minio-init:
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z     # the image ships `mc` too
+    depends_on:
+      minio: {condition: service_healthy}
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      MINIO_POLARIS_USER: ${MINIO_POLARIS_USER}
+      MINIO_POLARIS_PASSWORD: ${MINIO_POLARIS_PASSWORD}
+      WAREHOUSE_BUCKET: ${WAREHOUSE_BUCKET}
+    entrypoint: ["/bin/sh", "/init.sh"]
+    volumes:
+      - ./minio/init.sh:/init.sh:ro
+
+  polaris-bootstrap:
+    # Creates the realm POLARIS and the root principal in Postgres. Safe to rerun.
+    image: apache/polaris-admin-tool:1.9.0
+    depends_on:
+      postgres: {condition: service_healthy}
+    environment: &polaris-db
+      POLARIS_PERSISTENCE_TYPE: relational-jdbc
+      QUARKUS_DATASOURCE_JDBC_URL: jdbc:postgresql://postgres:5432/polaris
+      QUARKUS_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      QUARKUS_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      # Default is POLARIS_SCHEMA, which the bootstrap script expects to exist already. The database
+      # `polaris` is ours alone, so its `public` schema is enough.
+      QUARKUS_DATASOURCE_JDBC_ADDITIONAL_JDBC_PROPERTIES_CURRENTSCHEMA: public
+    # Second run prints "Realm 'POLARIS' is already bootstrapped; skipping." and exits 0.
+    command: ["bootstrap", "-r", "POLARIS", "-c", "POLARIS,${POLARIS_ROOT_CLIENT_ID},${POLARIS_ROOT_CLIENT_SECRET}"]
+
+  polaris:
+    image: apache/polaris:1.9.0
+    depends_on:
+      polaris-bootstrap: {condition: service_completed_successfully}
+      minio-init: {condition: service_completed_successfully}
+    environment:
+      <<: *polaris-db
+      POLARIS_REALM_CONTEXT_REALMS: POLARIS
+      # Polaris itself talks to MinIO (metadata files, STS AssumeRole for credential vending) as this user.
+      AWS_ACCESS_KEY_ID: ${MINIO_POLARIS_USER}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_POLARIS_PASSWORD}
+      AWS_REGION: us-east-1
+    ports:
+      - "127.0.0.1:8181:8181"
+    healthcheck:
+      # The image has no curl: ask the Quarkus health endpoint with bash's /dev/tcp.
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/8182 && printf 'GET /q/health/ready HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q '\"UP\"' <&3"]
+      interval: 5s
+      retries: 30
+
+  polaris-init:
+    # Catalog + namespaces + principals/roles (infra/polaris/bootstrap.py). Idempotent.
+    <<: *tools
+    depends_on:
+      polaris: {condition: service_healthy}
+    environment:
+      POLARIS_CATALOG: ${POLARIS_CATALOG}
+      POLARIS_CREDENTIALS_DIR: /run/epl
+      POLARIS_ROOT_CLIENT_ID: ${POLARIS_ROOT_CLIENT_ID}
+      POLARIS_ROOT_CLIENT_SECRET: ${POLARIS_ROOT_CLIENT_SECRET}
+      WAREHOUSE_BUCKET: ${WAREHOUSE_BUCKET}
+    command: ["python", "infra/polaris/bootstrap.py"]
+
+  dagster:
+    # `dagster dev` = webserver + daemon (schedules) in one container, run history in DAGSTER_HOME.
+    <<: *tools
+    depends_on:
+      polaris-init: {condition: service_completed_successfully}
+    command: ["dagster", "dev", "-h", "0.0.0.0", "-p", "3000", "-m", "orchestration.definitions"]
+    ports:
+      - "127.0.0.1:3000:3000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:3000/server_info')"]
+      interval: 10s
+      retries: 30
+      start_period: 20s
+
+  superset:
+    build:
+      context: superset
+    image: epl-superset:dev
+    depends_on:
+      polaris-init: {condition: service_completed_successfully}
+    environment: &superset-env
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY}
+      SUPERSET_ADMIN_USER: ${SUPERSET_ADMIN_USER}
+      SUPERSET_ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD}
+      POLARIS_URI: http://polaris:8181/api/catalog
+      POLARIS_CATALOG: ${POLARIS_CATALOG}
+    volumes:
+      - superset_home:/app/superset_home
+      # svc_bi credentials only: Superset never sees the other principals.
+      - type: volume
+        source: polaris_credentials
+        target: /run/epl/svc_bi
+        read_only: true
+        volume: {subpath: svc_bi}
+    ports:
+      - "127.0.0.1:8088:8088"
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8088/health"]
+      interval: 10s
+      retries: 30
+      start_period: 30s
+
+  superset-init:
+    # Registers the read-only DuckDB/Polaris connection and the BQ-4 chart (infra/superset/register.py).
+    # Needs gold.bq4_home_table, so `make run` calls it after the first pipeline run.
+    image: epl-superset:dev
+    profiles: ["tools"]
+    depends_on:
+      superset: {condition: service_healthy}
+    environment:
+      <<: *superset-env
+      SUPERSET_URL: http://superset:8088
+    volumes:
+      - ./superset/register.py:/app/epl/register.py:ro
+    entrypoint: ["/app/.venv/bin/python", "/app/epl/register.py"]
+
+  # One-off commands (smoke test, pytest, dbt): `docker compose run --rm tools <command>`.
+  tools:
+    <<: *tools
+    profiles: ["tools"]
+    command: ["python", "infra/smoke.py"]
+
+  # Fallback without Polaris/MinIO (`make up-lite`): Parquet + data/epl_local.duckdb, same asset graph.
+  dagster-lite:
+    <<: *tools
+    profiles: ["lite"]
+    environment:
+      EPL_MODE: lite
+      DAGSTER_HOME: /opt/dagster_home
+      EPL_ZENODO_FILE: ${EPL_ZENODO_FILE:-}
+    volumes:
+      - ..:/opt/starter
+    command: ["dagster", "dev", "-h", "0.0.0.0", "-p", "3000", "-m", "orchestration.definitions"]
+    ports:
+      - "127.0.0.1:3000:3000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:3000/server_info')"]
+      interval: 10s
+      retries: 30
+      start_period: 20s
+
+volumes:
+  pg_data:
+  minio_data:
+  superset_home:
+  polaris_credentials:

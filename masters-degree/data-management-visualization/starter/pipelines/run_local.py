@@ -23,7 +23,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from pipelines.analytics import anom, cusum, outliers, sprt
+from pipelines.analytics import BQS
 from pipelines.common import io, paths
 from pipelines.ingestion import wiki_managers, zenodo_matches
 from pipelines.reporting import figures
@@ -76,10 +76,8 @@ def main(argv: list[str] | None = None) -> int:
     if len(quality.blocking(summary)):
         print(f"STOP: blocking rules failed {list(quality.blocking(summary).rule_id)}; gold not built")
         return 1
-    step("gold: BQ-1 outliers", lambda: outliers.main([]))
-    step("gold: BQ-2 ANOM", lambda: anom.main([]))
-    step("gold: BQ-3 CUSUM", lambda: cusum.main([]))
-    step("gold: BQ-4 SPRT", lambda: sprt.main([]))
+    for bq in BQS:                                     # registry: pipelines/analytics/__init__.py
+        step(f"gold: {bq.label}", lambda bq=bq: bq.load().main([]))
     step("figures", lambda: figures.main([]))
     step("duckdb export", lambda: io.export_duckdb())
     res = paths.results()
@@ -88,8 +86,7 @@ def main(argv: list[str] | None = None) -> int:
     meta = {"run_id": run_id, "python": platform.python_version(),
             "packages": {p: metadata.version(p) for p in PACKAGES},
             "zenodo": {k: manifest[k] for k in ("file", "bytes", "sha256", "pinned_match")},
-            "params": {"bq1": asdict(outliers.Params()), "bq2": asdict(anom.Params()),
-                       "bq3": asdict(cusum.Params()), "bq4": asdict(sprt.Params())},
+            "params": {bq.id: asdict(bq.load().Params()) for bq in BQS},
             "total_seconds": round(sum(t["seconds"] for t in timings), 2)}
     (res / "run_meta.json").write_text(json.dumps(meta, indent=2, default=str))
     print(f"done in {meta['total_seconds']} s, run_id {run_id}")

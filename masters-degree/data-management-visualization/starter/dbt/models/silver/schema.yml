@@ -1,0 +1,141 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: bronze
+    description: Created in the session by macros/attach_bronze.sql (samples, local Parquet or Iceberg).
+    tables:
+      - name: zenodo_matches_raw
+        description: Every raw column of the Zenodo CSV + _source_id, _ingested_at, _run_id, _schema_version, _row_in_file.
+
+models:
+  - name: fact_match
+    description: One row per match (pipelines/transform/silver.py:build_fact_match).
+    config:
+      meta: {grain: match, key: match_id}
+    data_tests:
+      # severity error = blocking (DQ-0xx): `dbt build` stops, nothing is published to Iceberg.
+      - dq_rule:
+          name: dq_001_match_id_unique
+          arguments:
+            violation: "n_match_id > 1 or n_pair > 1"
+          config: {meta: {rule_id: DQ-001}}
+      - dq_rule:
+          name: dq_002_matches_per_season
+          # samples/ holds 4 teams per season (12 matches), the league 20 (380)
+          arguments:
+            violation: "n_season <> {{ var('matches_per_season', 12 if target.name == 'ci' else 380) }}"
+          config: {meta: {rule_id: DQ-002}}
+      - dq_rule:
+          name: dq_003_home_away_per_team
+          arguments:
+            violation: "n_home <> {{ var('games_per_side', 3 if target.name == 'ci' else 19) }}
+                      or n_away <> {{ var('games_per_side', 3 if target.name == 'ci' else 19) }}"
+          config: {meta: {rule_id: DQ-003}}
+      - dq_rule:
+          name: dq_004_core_not_null
+          arguments:
+            violation: "match_date is null or kickoff_ts is null or home_team is null or away_team is null
+                      or home_goals is null or away_goals is null or result is null or referee is null"
+          config: {meta: {rule_id: DQ-004}}
+      - dq_rule:
+          name: dq_005_result_matches_score
+          arguments:
+            violation: "result is distinct from (case when home_goals > away_goals then 'H'
+                      when home_goals < away_goals then 'A' else 'D' end)"
+          config: {meta: {rule_id: DQ-005}}
+      - dq_rule:
+          name: dq_006_counts_not_negative
+          arguments:
+            violation: "least(home_goals, away_goals, ht_home_goals, ht_away_goals, home_shots, away_shots, home_sot,
+                      away_sot, home_fouls, away_fouls, home_corners, away_corners, home_yellow, away_yellow,
+                      home_red, away_red) < 0"
+          config: {meta: {rule_id: DQ-006}}
+      - dq_rule:
+          name: dq_007_date_in_season_window
+          arguments:
+            violation: "match_date < make_date(cast(substr(season_id, 1, 4) as integer), 7, 1)
+                      or match_date > make_date(cast(substr(season_id, 1, 4) as integer) + 1, 8, 31)"
+          config: {meta: {rule_id: DQ-007}}
+      - dq_rule:
+          name: dq_008_match_stats_not_null
+          arguments:
+            violation: "home_shots is null or away_shots is null or home_sot is null or away_sot is null
+                      or home_fouls is null or away_fouls is null or home_corners is null or away_corners is null
+                      or home_yellow is null or away_yellow is null or home_red is null or away_red is null"
+          config: {meta: {rule_id: DQ-008}}
+      - dq_rule:
+          name: dq_009_half_time_not_above_full_time
+          arguments:
+            violation: "ht_home_goals > home_goals or ht_away_goals > away_goals"
+          config: {meta: {rule_id: DQ-009}}
+      - dq_rule:
+          name: dq_010_xg_present_from_2019_20
+          arguments:
+            violation: "season_id >= '2019-20' and (xg_home is null or xg_away is null)"
+          config: {meta: {rule_id: DQ-010}}
+      # severity warn = flag (DQ-1xx): counted in the log, the run continues.
+      - dq_rule:
+          name: dq_101_sot_above_shots
+          arguments:
+            violation: "home_sot > home_shots or away_sot > away_shots"
+          config: {severity: warn, meta: {rule_id: DQ-101}}
+      - dq_rule:
+          name: dq_102_goals_above_sot
+          arguments:
+            violation: "home_goals > home_sot or away_goals > away_sot"
+          config: {severity: warn, meta: {rule_id: DQ-102}}
+      - dq_rule:
+          name: dq_103_xg_null_before_2019_20
+          arguments:
+            violation: "season_id < '2019-20' and (xg_home is null or xg_away is null)"
+          config: {severity: warn, meta: {rule_id: DQ-103}}
+      - dq_rule:
+          name: dq_104_crowd_behind_closed_doors
+          arguments:
+            violation: "crowd_regime = 'closed_doors' and attendance_reported > 0"
+          config: {severity: warn, meta: {rule_id: DQ-104}}
+      - dq_rule:
+          name: dq_105_zero_crowd_outside_covid
+          arguments:
+            violation: "crowd_regime = 'normal' and attendance_reported = 0"
+          config: {severity: warn, meta: {rule_id: DQ-105}}
+      - dq_rule:
+          name: dq_106_attendance_copied
+          arguments:
+            violation: "attendance_reported = prev_attendance and home_team <> prev_home_team and attendance_reported > 0"
+          config: {severity: warn, meta: {rule_id: DQ-106}}
+      - dq_rule:
+          name: dq_107_three_reds_one_team
+          arguments:
+            violation: "home_red >= 3 or away_red >= 3"
+          config: {severity: warn, meta: {rule_id: DQ-107}}
+      - dq_rule:
+          name: dq_108_kickoff_repaired
+          arguments:
+            violation: "kickoff_repaired"
+          config: {severity: warn, meta: {rule_id: DQ-108}}
+
+  - name: fact_team_match
+    description: One row per (match, team); UNION ALL of the home and the away view.
+    columns:
+      - name: team_match_no
+        data_tests: [not_null]
+    # tests/team_match_two_rows_per_match.sql: exactly one home row and one away row per match
+
+  - name: dim_team
+    columns:
+      - name: team_id
+        data_tests: [unique, not_null]
+      - name: wiki_names
+        description: NULL = no Wikipedia spelling maps to this club; DQ-201 would miss its manager changes.
+        data_tests:
+          - not_null: {config: {severity: warn}}
+  - name: dim_season
+    columns:
+      - name: season_id
+        data_tests: [unique, not_null]
+  - name: dim_referee
+    columns:
+      - name: referee
+        data_tests: [unique, not_null]
