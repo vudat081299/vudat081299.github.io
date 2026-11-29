@@ -7,6 +7,7 @@ Ghi đè `res` và trường `src` của mọi mục có `file` + `fn` trong dat
 `file` là đường dẫn trong starter/, `fn` là tên hàm, lớp hoặc biến cấp module.
 Ghi đè `template` (tên, số bước) và `tpl`, `tpl_titles` của `steps[]`, `extras[]`, đọc từ mẫu
 `template.id` trong step-planner/data/templates.json; mục khai bước mẫu bằng tên tiếng Anh (`tpl_en`).
+Công thức thêm BQ (`add_bq.steps`) phải có đúng số bước con của bước mẫu mà mục `them-bq` trỏ tới.
 Tên trọng tài không vào JSON: biểu đồ ANOM chỉ giữ số trận, E, O/E, giới hạn, kết luận.
 Chỉ dùng thư viện chuẩn.
 """
@@ -72,7 +73,11 @@ def build_res(results):
                                'flagged': int(r['flagged']), 'multi': int(r['multi_axis']), 'two': int(r['two_axis']),
                                'single': int(r['single_axis']), 'multi_high': int(r['multi_axis_all_high']),
                                'd2_min': num(r['d2_threshold'], 2), 'over_q99': num(r['share_d2_above_chi2_q99'], 4)}
-                              for r in rows(results, 'bq1_summary.csv')], 'flagged': []}
+                              for r in rows(results, 'bq1_summary.csv')], 'flagged': [],
+                 # DQ-301 theo mùa: mùa, số trận có xG, độ phủ, r(xG, bàn), r(xG, sút trúng), hợp lý, dùng được
+                 'xg': [[season(r['season_id']), int(r['with_xg']) // 2, num(r['coverage'], 3),
+                         num(r['r_xg_goals'], 3), num(r['r_xg_sot'], 3), r['plausible'] == 'True', r['usable'] == 'True']
+                        for r in rows(results, 'xg_season_check.csv') if int(r['with_xg'])]}
     for v in ('a', 'b'):
         for r in rows(results, f'bq1_flagged_{v}.csv'):
             dims = ['goals', 'sot', 'fouls', 'cards'] + (['xg'] if v == 'b' else [])
@@ -87,7 +92,9 @@ def build_res(results):
                                'phi': num(r['phi'], 3), 'h_pois': num(r['h_poisson_sim'], 3),
                                'h_adj': num(r['h_adjusted_sim'], 3), 'h_sidak': num(r['h_sidak'], 3),
                                'strict': int(r['strict_adjusted']), 'lenient': int(r['lenient_adjusted']),
-                               'strict_pois': int(r['strict_poisson']), 'lenient_pois': int(r['lenient_poisson'])}
+                               'strict_pois': int(r['strict_poisson']), 'lenient_pois': int(r['lenient_poisson']),
+                               'a_each': num(r['alpha_each'], 5), 'lenient_ok': int(r['lenient_detectable']),
+                               'normal_below_0': int(r['normal_ldl_below_0'])}
                               for r in rows(results, 'bq2_summary.csv')], 'charts': {}}
     for r in rows(results, 'bq2_referee_anom.csv'):
         key = r['era'] + '_' + r['metric']
@@ -104,6 +111,7 @@ def build_res(results):
                    'coincide': int(r['mgr_coincide']), 'coincide_share': num(r['mgr_coincide_share']),
                    'null_mean': num(r['mgr_null_mean_share']), 'null_p95': num(r['mgr_null_p95_share']),
                    'p': num(r['mgr_p_value'], 3), 'down_before': int(r['mgr_down_before']),
+                   'fa38': num(r['false_alarm_38']), 'fa28': num(r['false_alarm_28']),
                    'up_after': int(r['mgr_up_after'])} for r in rows(results, 'bq3_summary.csv')]
     info = rows(results, 'bq4_summary.csv')[0]
     res['bq4'] = {'info': {k: num(v) for k, v in info.items()}, 'runs': [], 'oc': []}
@@ -112,7 +120,8 @@ def build_res(results):
             (v for k, v in FANLESS.items() if r['run'].startswith(k)), r['run'])
         res['bq4']['runs'].append([lab, r['kind'], int(r['decisive']), int(r['home_wins']), num(r['p_hat']),
                                    r['decision'], num(r['stop_decisive_no'], 0), num(r['stop_match_no'], 0),
-                                   vn_date(r['stop_date']), num(r['llr_end'], 3)])
+                                   vn_date(r['stop_date']), num(r['llr_end'], 3),
+                                   float(f"{float(r['binom_p_full']):.3g}"), num(r['oc_wald_at_p_hat'], 3)])
     for r in rows(results, 'bq4_oc_asn.csv'):
         res['bq4']['oc'].append([num(r['p'], 3), num(r['oc_wald']), num(r['oc_sim']), num(r['asn_wald'], 1),
                                  num(r['asn_sim'], 1), num(r['p_no_decision_truncated'])])
@@ -180,6 +189,11 @@ def fill_template(data):
             raise SystemExit(f'sync: mục {s["id"]}: mẫu không có bước {miss}')
         hits = sorted({by_en[e] for e in s['tpl_en']})
         s['tpl'], s['tpl_titles'] = [h[0] for h in hits], [h[1] for h in hits]
+    add = next(x for x in data['extras'] if x['id'] == 'them-bq')
+    subs = [st['title'][:st['title'].rindex(' (')] if st['title'].endswith(')') else st['title']
+            for st in tpl['steps'][add['tpl'][0] - 1]['subs']]
+    if len(subs) != len(data['add_bq']['steps']):
+        raise SystemExit(f'sync: công thức thêm BQ có {len(data["add_bq"]["steps"])} bước, mẫu có {len(subs)}: {subs}')
 
 
 def main(argv):

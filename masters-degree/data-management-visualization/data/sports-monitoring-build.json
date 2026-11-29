@@ -1,7 +1,7 @@
 {
   "note": "Dữ liệu của sports-monitoring-build.html (trang học của đồ án). Khối lặp ở đây; văn xuôi độc nhất và sơ đồ ở HTML. res, mọi src của mục {file, fn}, template, tpl và tpl_titles sinh bằng tools/sync-build-data.py (từ results/ của starter, starter/ và step-planner/data/templates.json); đừng sửa tay. Chỉ trường tên kết thúc bằng _html được đưa vào innerHTML.",
   "checked": "29/11/2026",
-  "run": {"date": "29/11/2026", "tests": 58, "tests_seconds": 12.1},
+  "run": {"date": "29/11/2026", "tests": 65, "tests_seconds": 13.8},
   "layers": [
     {"id": "khung", "name": "Khung"},
     {"id": "nen", "name": "Tầng nền tảng"},
@@ -31,7 +31,7 @@
         },
         {
           "title": "Đáp án tham chiếu",
-          "core_html": "Một phân tích thống kê có nhiều chỗ lệch nhỏ: cách xếp các trận cùng giờ, cách tính MAD khi bằng 0, seed của mô phỏng. Starter đã chạy trên dữ liệu thật ngày 29/11/2026: 58 test xanh, cả lô 36,95 giây. Số của bạn lệch số starter thì một trong hai bên có lỗi: tìm ra, ghi lại.",
+          "core_html": "Một phân tích thống kê có nhiều chỗ lệch nhỏ: cách xếp các trận cùng giờ, cách tính MAD khi bằng 0, seed của mô phỏng. Starter đã chạy trên dữ liệu thật ngày 29/11/2026: 65 test xanh, cả lô 35,35 giây. Số của bạn lệch số starter thì một trong hai bên có lỗi: tìm ra, ghi lại.",
           "more_label": "Lệch bao nhiêu thì chấp nhận được?",
           "more_html": "<p>Số đếm (trận, vi phạm, báo động, quyết định H0/H1) phải trùng hẳn. Số từ mô phỏng (h, OC, ASN, tỉ lệ nền hoán vị) được lệch ở chữ số thứ ba nếu seed hoặc thứ tự rút khác; ghi seed của bạn vào kế hoạch đã khoá.</p>"
         }
@@ -39,11 +39,11 @@
       "do_html": [
         "Cài Docker (Desktop, hoặc Engine kèm Compose), Python 3.13, git. Theo bảng dung lượng của <code>architecture.md</code>, cả stack Phase 1 cần khoảng 3–3,5 GB RAM.",
         "Chép <code>starter/</code> ra một repo riêng, tạo <code>.venv</code>, chạy <code>pip install -r requirements.txt</code>.",
-        "Chạy <code>python -m pipelines.run_local</code>: lần đầu tải 4,5 MB từ Zenodo và 26 trang Wikipedia (khoảng một phút), các lần sau khoảng 37 giây. Rồi chạy <code>python -m pytest</code>.",
+        "Chạy <code>python -m pipelines.run_local</code>: lần đầu tải 4,5 MB từ Zenodo và 26 trang Wikipedia (khoảng một phút), các lần sau khoảng 35 giây. Rồi chạy <code>python -m pytest</code>.",
         "So số in ra với bảng “Số phải ra” ở cuối mục này.",
         "Trong Step Planner, tạo dự án từ mẫu <code>epl-performance-monitoring</code>; đi theo thứ tự các bước của mẫu."
       ],
-      "done_html": "<code>pytest</code> báo 58 passed khi đã có dữ liệu; <code>results/bq4_summary.csv</code> có p1 = 0,6219; dự án trong Step Planner đã tạo.",
+      "done_html": "<code>pytest</code> báo 65 passed khi đã có dữ liệu; <code>results/bq4_summary.csv</code> có p1 = 0,6219; dự án trong Step Planner đã tạo.",
       "traps": [
         {
           "trap_html": "Chạy starter bằng Python hay gói khác bản ghim.",
@@ -94,7 +94,7 @@
       "tpl": [1],
       "q": "Đồ án trả lời câu hỏi tổng nào, qua bốn câu hỏi nghiệp vụ nào, và không trả lời điều gì?",
       "in_html": "<code>EPL Part 1 Problem Statement.md</code> trong <a href=\"https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/project/premier-league-tracker\">bản chép tài liệu nhóm</a>.",
-      "out_html": "<code>docs/questions.md</code> (câu hỏi tổng, bốn BQ nguyên văn), <code>docs/storyline.md</code> (bốn hồi), <code>docs/scope.md</code> (mùa, sản phẩm nộp, việc không làm).",
+      "out_html": "<code>docs/questions.md</code> (câu hỏi tổng, bốn BQ nguyên văn), <code>docs/scope.md</code> (mùa, sản phẩm nộp, việc không làm).",
       "learn": [
         {
           "title": "Câu hỏi tổng và câu hỏi nghiệp vụ",
@@ -106,13 +106,13 @@
           "title": "Bốn hồi",
           "core_html": "Hồi 1: giải đấu như một hệ ổn định, có đường nền (EDA). Hồi 2: trận và trọng tài lệch khỏi đường nền (BQ-1, BQ-2). Hồi 3: điểm gãy theo thời gian của từng đội (BQ-3). Hồi 4: hai thí nghiệm giải tự làm, VAR và sân không khán giả (BQ-4).",
           "more_label": "Hồi kể chuyện dùng vào đâu?",
-          "more_html": "<p>Mỗi hình, mỗi bảng Gold, mỗi slide thuộc một hồi. Luật của tài liệu nhóm (mục 6): một bước pipeline chỉ tồn tại nếu nó tạo ra cột mà một BQ dùng.</p>"
+          "more_html": "<p>Mỗi hình, mỗi bảng Gold, mỗi slide thuộc một hồi. Luật của tài liệu nhóm (mục 6): một bước pipeline chỉ tồn tại nếu nó tạo ra cột mà một BQ dùng. Bốn hồi viết thành <code>docs/storyline.md</code> ở bước Sổ BQ, khi sổ đã có các BQ.</p>"
         },
         {
           "title": "Hai tầng: nền tảng và câu hỏi",
-          "core_html": "Tầng nền tảng (nguồn → Bronze → Silver → cổng chất lượng → Gold → Dagster → Superset) đứng yên khi câu hỏi đổi. Mỗi BQ là một phần cắm: kiểm nguồn → bảng Gold → phương pháp → test → hình → kết luận. Thêm hay thay một BQ chỉ chạm tầng câu hỏi, cộng một module Bronze mới nếu cần dữ liệu mới.",
+          "core_html": "Tầng nền tảng (nguồn → Bronze → Silver → cổng chất lượng → Gold → Dagster → Superset) đứng yên khi câu hỏi đổi. Mỗi BQ là một phần cắm: kiểm nguồn → bảng Gold → phương pháp → test → hình → kết luận. Thêm hay thay một BQ chỉ chạm tầng câu hỏi, cộng phần của nguồn mới (module Bronze, model Silver, luật DQ của nguồn ấy) nếu cần dữ liệu mới.",
           "more_label": "Vì sao phải tách như vậy?",
-          "more_html": "<p>Bốn BQ hiện tại là lô đầu, ở Part 1 của nhóm. Thành viên lo sản phẩm có thể thêm hay thay BQ sau. Nếu phương pháp trộn vào pipeline dữ liệu, mỗi lần đổi câu hỏi phải sửa cả hệ. Tách ra thì một BQ mới là một dòng trong <a href=\"#so-bq\">sổ BQ</a>, một model Gold, một module phân tích, một panel. BQ-3 là ví dụ cần thêm nguồn: <a href=\"#them-bq\">công thức thêm BQ</a>.</p>"
+          "more_html": "<p>Bốn BQ hiện tại là lô đầu: câu hỏi nghiệp vụ do thành viên product của nhóm đặt (Part 1). Người ấy có thể thêm hay thay BQ sau. Nếu phương pháp trộn vào pipeline dữ liệu, mỗi lần đổi câu hỏi phải sửa cả hệ. Tách ra thì một BQ mới là một dòng trong <a href=\"#so-bq\">sổ BQ</a>, một model Gold, một module phân tích, một panel. BQ-3 là ví dụ cần thêm nguồn: <a href=\"#them-bq\">công thức thêm BQ</a>.</p>"
         }
       ],
       "do_html": [
@@ -122,7 +122,7 @@
         "Hỏi giảng viên điều chỉ giảng viên trả lời (hạn nộp, thời lượng, sản phẩm nộp); ghi câu trả lời kèm ngày.",
         "Hỏi nhóm về phần cầu thủ FPL (khối “Hỏi nhóm” dưới đây)."
       ],
-      "done_html": "<code>docs/questions.md</code> có câu hỏi tổng và bốn BQ nguyên văn, mỗi BQ một phương pháp, grain, cột; <code>docs/storyline.md</code> có bốn hồi; <code>docs/scope.md</code> ghi mùa, sản phẩm nộp, việc không làm.",
+      "done_html": "<code>docs/questions.md</code> có câu hỏi tổng và bốn BQ nguyên văn, mỗi BQ một phương pháp, grain, cột; <code>docs/scope.md</code> ghi mùa, sản phẩm nộp, việc không làm.",
       "traps": [
         {
           "trap_html": "Chép tên cột từ tài liệu nhóm: <code>FTHG</code>, <code>HY</code>, <code>xGH</code>, <code>ManagerStartDate</code>, <code>HomeAdvantageIndex</code>.",
@@ -194,7 +194,7 @@
           "title": "Tên cột thật",
           "core_html": "File có 9.880 dòng × 85 cột: 26 mùa × 380 trận, từ 19/08/2000 tới 24/05/2026. Tên cột thật là <code>HomeGoal</code>, <code>HomeShot</code>, <code>HomeOnTargetShot</code>, <code>HomeYellow</code>, <code>XGHome</code>, <code>Referee</code>, <code>HomeManager</code>…; tài liệu nhóm dùng tên kiểu football-data (<code>FTHG</code>, <code>HY</code>, <code>xGH</code>) không có trong file.",
           "more_label": "Những cột nào phải cẩn thận?",
-          "more_html": "<ul><li><code>Season</code> là chuỗi <code>0001</code>…<code>2526</code>: đọc dạng chuỗi, kẻo mất số 0 đầu.</li><li>xG trống 71,1%: không có trước 2018/19, mùa 2018/19 trống 183/380, đủ từ 2019/20.</li><li><code>Attendance</code> không cho biết trận nào không khán giả (bước Làm sạch).</li><li><code>HomeManager</code>, <code>AwayManager</code> chỉ đổi ở trận đầu năm dương lịch (mục <a href=\"#them-bq\">thêm BQ</a>).</li><li>Các cột <code>Season*</code>, <code>Qualification*</code> là số cuối mùa: dùng trong phân tích theo thời gian là rò rỉ.</li><li><code>VAR</code> chỉ là cờ Yes/No. Không có cột ngày bổ nhiệm HLV, không có <code>HomeAdvantageIndex</code>.</li></ul>"
+          "more_html": "<ul><li><code>Season</code> là chuỗi <code>0001</code>…<code>2526</code>: đọc dạng chuỗi, kẻo mất số 0 đầu.</li><li>xG trống 71,1%: không có trước 2018/19, mùa 2018/19 có 197/380 trận. Từ 2019/20 trận nào cũng có xG, nhưng xG không thuộc về trận của nó: tương quan với bàn thắng gần 0 (bước Làm sạch, luật DQ-301).</li><li><code>Attendance</code> không cho biết trận nào không khán giả (bước Làm sạch).</li><li><code>HomeManager</code>, <code>AwayManager</code> chỉ đổi ở trận đầu năm dương lịch (mục <a href=\"#them-bq\">thêm BQ</a>).</li><li>Các cột <code>Season*</code>, <code>Qualification*</code> là số cuối mùa: dùng trong phân tích theo thời gian là rò rỉ.</li><li><code>VAR</code> chỉ là cờ Yes/No. Không có cột ngày bổ nhiệm HLV, không có <code>HomeAdvantageIndex</code>.</li></ul>"
         },
         {
           "title": "Nguồn thứ hai: mốc thay HLV",
@@ -309,7 +309,7 @@
           "title": "Catalog và phân quyền",
           "core_html": "Catalog giữ con trỏ “bảng <code>gold.bq4_sprt_runs</code> hiện ở metadata nào”. Ghi xong một snapshot, catalog đổi con trỏ trong một thao tác nguyên tử: người đọc thấy bản cũ hoặc bản mới, không thấy nửa vời. Apache Polaris là catalog REST của nhóm: lưu trạng thái trong PostgreSQL, phân quyền theo principal.",
           "more_label": "Ba principal là gì, vì sao phải tách?",
-          "more_html": "<table class=\"mini\"><tr><th>Principal</th><th>Được làm</th></tr><tr><td><code>svc_ingest</code></td><td>ghi <code>bronze</code>, <code>ops</code></td></tr><tr><td><code>svc_transform</code></td><td>đọc <code>bronze</code>; đọc ghi <code>silver</code>, <code>gold_staging</code>, <code>gold</code>, <code>ops</code></td></tr><tr><td><code>svc_bi</code></td><td>chỉ đọc <code>gold</code>, <code>ops</code></td></tr></table><p>Thử khói phải cho thấy <code>svc_bi</code> bị từ chối ghi. Phân quyền đúng là điều kiểm được, không phải điều tin.</p>"
+          "more_html": "<table class=\"mini\"><tr><th>Principal</th><th>Được làm</th></tr><tr><td><code>svc_ingest</code></td><td>ghi <code>bronze</code>, <code>ops</code></td></tr><tr><td><code>svc_transform</code></td><td>đọc <code>bronze</code>; đọc ghi <code>silver</code>, <code>gold_staging</code>, <code>gold</code>, <code>ops</code></td></tr><tr><td><code>svc_bi</code></td><td>chỉ đọc <code>gold</code>, <code>ops</code></td></tr></table><p>Thử khói phải cho thấy <code>svc_bi</code> bị từ chối ghi, và bị từ chối đọc <code>bronze</code>. Phân quyền đúng là điều kiểm được, không phải điều tin.</p>"
         },
         {
           "title": "Dagster, dbt, DuckDB, Superset",
@@ -328,11 +328,11 @@
         "Viết ADR chọn stack: thành phần, phiên bản ghim, lý do, phương án lùi.",
         "<code>docker-compose.yml</code>: <code>postgres</code>, <code>minio</code> (kèm bước tạo bucket <code>epl-warehouse</code>), <code>polaris</code> (kèm bước tạo catalog <code>epl_lakehouse</code>, năm namespace, ba principal), <code>dagster-webserver</code>, <code>dagster-daemon</code>, <code>superset</code>; mạng nội bộ; cổng chỉ mở ở 127.0.0.1.",
         "Secret ở <code>.env</code> (không commit); <code>.env.example</code> liệt kê tên biến.",
-        "<code>make up</code> dựng cả hệ. <code>make smoke</code> ghi một bảng Iceberg 10 dòng bằng <code>svc_ingest</code>, đọc lại bằng <code>svc_bi</code>, thử ghi bằng <code>svc_bi</code> và chờ bị từ chối.",
+        "<code>make up</code> dựng cả hệ. <code>make smoke</code> ghi một bảng Iceberg 10 dòng bằng <code>svc_ingest</code>, đọc lại bằng <code>svc_bi</code>, thử ghi bằng <code>svc_bi</code> và thử đọc <code>bronze</code> bằng <code>svc_bi</code>, chờ cả hai bị từ chối.",
         "Tắt rồi bật lại: catalog còn nguyên (Postgres có volume).",
         "Phase 2, nếu làm: <code>--profile streaming</code> thêm Kafka KRaft, một job Spark, một script phát lại."
       ],
-      "done_html": "<code>make up</code>: mọi dịch vụ healthy. <code>make smoke</code>: ghi 10 dòng, <code>svc_bi</code> đọc đủ 10, <code>svc_bi</code> ghi bị từ chối. Khởi động lại vẫn còn catalog.",
+      "done_html": "<code>make up</code>: mọi dịch vụ healthy. <code>make smoke</code>: ghi 10 dòng, <code>svc_bi</code> đọc đủ 10, <code>svc_bi</code> ghi bị từ chối, đọc <code>bronze</code> bị từ chối. Khởi động lại vẫn còn catalog.",
       "traps": [
         {
           "trap_html": "Dùng tag <code>latest</code> cho image.",
@@ -530,27 +530,31 @@
           "title": "dbt test và mức nghiêm trọng",
           "core_html": "Một dbt test là một câu SQL trả về các dòng vi phạm; 0 dòng là đạt. <code>severity: error</code> thì chặn, không công bố Gold; <code>warn</code> thì chạy tiếp, số vi phạm lên dashboard Data Health.",
           "more_label": "Một luật viết thành test ra sao? (DQ-002)",
-          "more_html": "<pre class=\"code\"><code>-- tests/dq_002_380_matches_per_season.sql\nselect season_id, count(*) as n\nfrom {{ ref('fact_match') }}\ngroup by season_id\nhaving count(*) &lt;&gt; 380</code></pre><p>Trả 0 dòng là đạt. Test chung có sẵn: <code>unique</code>, <code>not_null</code>, <code>accepted_values</code>, <code>relationships</code>. Starter có 10 luật chặn (DQ-001…010), 8 luật gắn cờ (DQ-101…108) và 2 luật đối chiếu (DQ-201, DQ-202); mã luật ghi vào <code>meta</code> của test.</p>"
+          "more_html": "<pre class=\"code\"><code>-- tests/dq_002_380_matches_per_season.sql\nselect season_id, count(*) as n\nfrom {{ ref('fact_match') }}\ngroup by season_id\nhaving count(*) &lt;&gt; 380</code></pre><p>Trả 0 dòng là đạt. Test chung có sẵn: <code>unique</code>, <code>not_null</code>, <code>accepted_values</code>, <code>relationships</code>. Starter có 10 luật chặn (DQ-001…010), 8 luật gắn cờ (DQ-101…108) , 2 luật đối chiếu (DQ-201, DQ-202) và 1 luật cách ly cột (DQ-301); mã luật ghi vào <code>meta</code> của test.</p>"
         },
         {
           "title": "Chặn, gắn cờ hay sửa",
-          "core_html": "Lỗi làm sai mọi phép tính (trùng trận, thiếu tỉ số) thì chặn. Lỗi có giải thích, hoặc chỉ ảnh hưởng một BQ, thì gắn cờ, giữ dòng, để phương pháp xử lý. Không sửa tay file gốc: sửa trong code Silver và đếm.",
-          "more_label": "Hai ví dụ thật",
-          "more_html": "<p>Lần chạy đầu, DQ-004 chặn vì giờ bóng lăn ghi <code>18:30:</code> (Southampton–QPR, 02/03/2013). Silver sửa thành 18:30, đặt cờ <code>kickoff_repaired</code>, DQ-108 đếm 1 dòng. Ví dụ gắn cờ: DQ-101, sút trúng đích nhiều hơn tổng cú sút ở 3 trận; giữ dòng vì không biết số nào sai.</p>"
+          "core_html": "Lỗi làm sai mọi phép tính (trùng trận, thiếu tỉ số) thì chặn. Lỗi có giải thích, hoặc chỉ ảnh hưởng một BQ, thì gắn cờ, giữ dòng, để phương pháp xử lý. Lỗi làm hỏng một cột ở vài mùa thì cách ly cột ấy ở các mùa đó: chạy tiếp, phân tích bỏ cột. Không sửa tay file gốc: sửa trong code Silver và đếm.",
+          "more_label": "Ba ví dụ thật",
+          "more_html": "<p>Lần chạy đầu, DQ-004 chặn vì giờ bóng lăn ghi <code>18:30:</code> (Southampton–QPR, 02/03/2013). Silver sửa thành 18:30, đặt cờ <code>kickoff_repaired</code>, DQ-108 đếm 1 dòng. Ví dụ gắn cờ: DQ-101, sút trúng đích nhiều hơn tổng cú sút ở 3 trận; giữ dòng vì không biết số nào sai.</p><p>Ví dụ cách ly: DQ-301 tính tương quan của xG với bàn thắng và với sút trúng đích trong từng mùa. 2018/19: 0,56 và 0,65; từ 2019/20: 0,01–0,09, dù mùa nào cũng đủ xG. Cặp xG bị lặp hay đảo giữa các trận cùng ngày. Bảy mùa ấy (2.660 trận) bị cách ly cột xG; lượt chạy vẫn đi tiếp tới Gold.</p>"
         }
       ],
       "do_html": [
         "Dự án dbt-duckdb đọc Iceberg qua Polaris bằng <code>svc_transform</code>.",
         "<code>stg_zenodo_matches</code>: đổi tên, ép kiểu; xG trống giữ NULL.",
         "<code>fact_match</code>, <code>fact_team_match</code>, <code>dim_team</code>, <code>dim_referee</code>, <code>dim_season</code>; lịch khán giả và <code>era</code> theo ngày.",
-        "<code>dim_manager_event</code> từ Wikipedia: trận đầu tiên không có HLV cũ của mỗi lần thay giữa mùa.",
-        "Mỗi luật ở bảng dưới thành một dbt test, mã luật trong <code>meta</code>; <code>docs/dq-issues.md</code> ghi triệu chứng, ảnh hưởng, nguyên nhân (giả thuyết hay đã xác nhận), cách xử lý."
+        "<code>silver.manager_events</code> từ Wikipedia: trận đầu tiên không có HLV cũ của mỗi lần thay giữa mùa.",
+        "Mỗi luật ở bảng dưới thành một dbt test, mã luật trong <code>meta</code>; <code>docs/dq-issues.md</code> ghi triệu chứng, ảnh hưởng, nguyên nhân (giả thuyết hay đã xác nhận), cách xử lý. Mục xG: triệu chứng r(xG, bàn) ≈ 0 từ 2019/20; ảnh hưởng BQ-1 bộ B, BQ-3 hiệu số xG; nguyên nhân (giả thuyết) cặp xG gắn nhầm trận cùng ngày; xử lý DQ-301 cách ly cột, báo nhóm (<a href=\"#hoi-nhom\">Hỏi nhóm</a>)."
       ],
-      "done_html": "<code>dbt build</code> xanh; 10 luật chặn có 0 vi phạm; số vi phạm các luật gắn cờ khớp bảng dưới; mỗi phát hiện có một test hoặc một cột cờ.",
+      "done_html": "<code>dbt build</code> xanh; 10 luật chặn có 0 vi phạm; DQ-301 cách ly xG ở 7 mùa (2.660 trận); số vi phạm các luật gắn cờ khớp bảng dưới; mỗi phát hiện có một test hoặc một cột cờ.",
       "traps": [
         {
           "trap_html": "Điền 0 cho xG trống.",
-          "fix_html": "Tạo ra hàng nghìn trận “xG thấp bất thường” giả. Giữ NULL; BQ-1 có hai bộ chiều."
+          "fix_html": "Tạo ra hàng nghìn trận “xG thấp bất thường” giả. Giữ NULL."
+        },
+        {
+          "trap_html": "Thấy xG đủ mọi trận từ 2019/20 là tin.",
+          "fix_html": "Đủ chưa phải đúng: r(xG, bàn) mỗi mùa từ 2019/20 gần 0. Luật DQ-301 kiểm tương quan theo mùa, không chỉ đếm ô trống."
         },
         {
           "trap_html": "Dùng <code>Round</code> làm thứ tự trận.",
@@ -582,13 +586,23 @@
           ]
         },
         {
-          "topic": "xG trống",
-          "pick_html": "NULL; hai bộ chiều cho BQ-1 (không xG 26 mùa, có xG từ 2019/20).",
+          "topic": "xG",
+          "pick_html": "NULL khi trống; chỉ dùng ở mùa qua DQ-301 (r với bàn thắng và với sút trúng đích ≥ 0,3, có xG ở ≥ 95% số trận). File này không mùa nào qua: BQ-1 bộ B và BQ-3 hiệu số xG bỏ.",
           "alts": [
             {
               "name_html": "Điền 0 hoặc trung bình",
               "why_html": "Tạo trận lạ giả và làm sai phương sai.",
               "when_html": "Không."
+            },
+            {
+              "name_html": "Dùng xG từ 2019/20 như file ghi",
+              "why_html": "xG không thuộc về trận: sáu trận bộ B từng bị cờ chỉ vì xG gắn nhầm.",
+              "when_html": "Không."
+            },
+            {
+              "name_html": "Luật chặn (error) cho xG sai",
+              "why_html": "xG chỉ là một cột; chặn cả Gold thì ba BQ không cần xG cũng dừng.",
+              "when_html": "Mọi BQ đều cần xG."
             }
           ]
         }
@@ -606,8 +620,8 @@
         },
         {
           "file": "pipelines/transform/quality.py",
-          "fn": "run_rules",
-          "src": "def run_rules(fact: pd.DataFrame, rules: list[Rule] = RULES) -> tuple[pd.DataFrame, pd.DataFrame]:\n    \"\"\"(summary: one row per rule, rows: every violating row with its rule id).\"\"\"\n    summary, hits = [], []\n    for r in rules:\n        mask = r.violations(fact).astype(bool)\n        summary.append({\"rule_id\": r.id, \"severity\": r.severity, \"dimension\": r.dimension,\n                        \"description\": r.description, \"violations\": int(mask.sum()),\n                        \"by_season\": \"; \".join(f\"{k}:{v}\" for k, v in\n                                               fact.loc[mask].groupby(\"season_id\").size().items())})\n        if r.id != \"DQ-103\":                     # 7,022 expected nulls: counted, not listed\n            hits.append(fact.loc[mask, DETAIL_COLS].assign(rule_id=r.id))\n    return pd.DataFrame(summary), pd.concat(hits, ignore_index=True)"
+          "fn": "_xg_check,run_rules",
+          "src": "def _xg_check(season: pd.Series, xg: pd.Series, goals: pd.Series, sot: pd.Series) -> pd.DataFrame:\n    d = pd.DataFrame({\"season_id\": season.to_numpy(), \"xg\": xg.astype(float).to_numpy(),\n                      \"goals\": goals.astype(float).to_numpy(), \"sot\": sot.astype(float).to_numpy()})\n    rows = []\n    for s, g in d.groupby(\"season_id\"):\n        ok = g.dropna()\n        enough = len(ok) >= 2 * XG_MIN_MATCHES\n        r_goals = float(ok.xg.corr(ok.goals)) if enough else float(\"nan\")\n        r_sot = float(ok.xg.corr(ok.sot)) if enough else float(\"nan\")\n        rows.append({\"season_id\": s, \"team_matches\": len(g), \"with_xg\": len(ok), \"coverage\": len(ok) / len(g),\n                     \"r_xg_goals\": r_goals, \"r_xg_sot\": r_sot,\n                     \"plausible\": bool(r_goals >= XG_MIN_R and r_sot >= XG_MIN_R)})\n    out = pd.DataFrame(rows)\n    out[\"usable\"] = out.plausible & (out.coverage >= XG_MIN_COVERAGE)\n    return out\n\n\ndef run_rules(fact: pd.DataFrame, rules: list[Rule] = RULES) -> tuple[pd.DataFrame, pd.DataFrame]:\n    \"\"\"(summary: one row per rule, rows: every violating row with its rule id).\"\"\"\n    summary, hits = [], []\n    for r in rules:\n        mask = r.violations(fact).astype(bool)\n        summary.append({\"rule_id\": r.id, \"severity\": r.severity, \"dimension\": r.dimension,\n                        \"description\": r.description, \"violations\": int(mask.sum()),\n                        \"by_season\": \"; \".join(f\"{k}:{v}\" for k, v in\n                                               fact.loc[mask].groupby(\"season_id\").size().items())})\n        if r.id not in (\"DQ-103\", \"DQ-301\"):    # whole seasons: counted, not listed\n            hits.append(fact.loc[mask, DETAIL_COLS].assign(rule_id=r.id))\n    return pd.DataFrame(summary), pd.concat(hits, ignore_index=True)"
         }
       ],
       "lessons": [
@@ -630,7 +644,7 @@
           "title": "Grain và mô hình sao",
           "core_html": "Grain là câu “một dòng là gì”. Bảng fact ghi sự kiện ở một grain (<code>fact_match</code>: một trận); bảng dimension mô tả thực thể (<code>dim_team</code>, <code>dim_referee</code>, <code>dim_season</code>, <code>dim_manager</code>). Mô hình sao: fact ở giữa, dimension quanh nó, nối bằng khoá.",
           "more_label": "Grain của từng bảng Gold",
-          "more_html": "<ul><li><code>bq1_match_anomaly</code>: một trận × một bộ chiều.</li><li><code>bq2_referee_anom</code>: trọng tài × thời kỳ × loại thẻ.</li><li><code>bq3_team_cusum</code>: đội × trận × tín hiệu; <code>bq3_manager_vs_change</code>: một lần thay HLV.</li><li><code>bq4_home_sprt</code>: một lượt chạy; <code>bq4_home_table</code>: một mùa.</li></ul><p>Lệch grain là lỗi hay gặp nhất: nối bảng trận với bảng đội × trận mà không lọc một phía thì mọi tổng nhân đôi.</p>"
+          "more_html": "<ul><li><code>bq1_outliers_a</code>, <code>bq1_outliers_b</code>: một trận, mỗi bộ chiều một bảng; <code>bq1_summary</code>: một bộ chiều.</li><li><code>bq2_referee_anom</code>: trọng tài × thời kỳ × loại thẻ.</li><li><code>bq3_cusum_path</code>: đội × trận giám sát × tín hiệu; <code>bq3_alarms</code>: một báo động; <code>bq3_manager_vs_change</code>: một lần thay HLV.</li><li><code>bq4_sprt_runs</code>: một lượt chạy; <code>bq4_home_table</code>: một mùa; <code>bq4_oc_asn</code>: một giá trị p.</li></ul><p>Tên bảng theo starter. Lệch grain là lỗi hay gặp nhất: nối bảng trận với bảng đội × trận mà không lọc một phía thì mọi tổng nhân đôi.</p>"
         },
         {
           "title": "WAP: ghi, kiểm, công bố",
@@ -746,8 +760,8 @@
         }
       ],
       "do_html": [
-        "Hình tỉ lệ chủ nhà thắng, hoà, khách thắng theo mùa (hình dưới).",
-        "Số thẻ, lỗi, cú sút mỗi trận theo mùa và theo thời kỳ; xG có từ mùa nào.",
+        "Hình tỉ lệ chủ nhà thắng, hoà, khách thắng theo mùa (hình dưới): một phép đếm nhóm theo mùa trên <code>fact_match</code>, chưa phải phương pháp của BQ nào.",
+        "Số thẻ, lỗi, cú sút mỗi trận theo mùa và theo thời kỳ; xG có từ mùa nào, và có khớp trận không (tương quan với bàn thắng theo mùa).",
         "Tỉ số phương sai / trung bình cho từng số đếm.",
         "Ghi <code>docs/eda-findings.md</code>. Không chạy bốn phương pháp trên dữ liệu thật ở bước này."
       ],
@@ -874,7 +888,7 @@
           "title": "Ba tầng kiểm",
           "core_html": "Tầng 1: ví dụ nhỏ tính tay, đáp án ghi trong test. Tầng 2: dữ liệu mô phỏng có đáp án cài sẵn (trận lạ, trọng tài nghiêm, điểm đổi, p thật biết trước). Tầng 3: dữ liệu thật, chỉ khi hai tầng dưới xanh.",
           "more_label": "Starter có bao nhiêu test?",
-          "more_html": "<p>58 test: anom 6, cusum 8, outliers 7, sprt 9, Wikipedia 5, tải Zenodo 5, quality 6, silver 7, dữ liệu thật 5. Có dữ liệu: 58 xanh trong 12,1 giây. Chưa có dữ liệu: 53 xanh, 5 bỏ qua.</p>"
+          "more_html": "<p>65 test: anom 7, cusum 8, outliers 8, sprt 10, Wikipedia 5, tải Zenodo 5, quality 9, silver 7, dữ liệu thật 6. Có dữ liệu: 65 xanh trong 13,8 giây. Chưa có dữ liệu: 59 xanh, 6 bỏ qua.</p>"
         },
         {
           "title": "Test bắt được lỗi thật",
@@ -886,7 +900,7 @@
       "do_html": [
         "Tầng 1 cho mỗi hàm thuần: <code>robust_z</code>, <code>benjamini_hochberg</code>, <code>standardise</code>, <code>cusum_path</code>, <code>bounds</code>…",
         "Tầng 2 cho mỗi phương pháp: tỉ lệ báo giả gần α, phát hiện được điều cài sẵn.",
-        "Test chống rò rỉ cho mức nền BQ-3 và p1 của BQ-4.",
+        "Test chống rò rỉ cho từng BQ, viết ở bước của BQ ấy: mức nền BQ-3 (đổi cả mùa đang giám sát bằng cộng, nhân, thêm nhiễu; μ0 và σ0 không đổi) và p1 của BQ-4 (đổi kết quả các mùa sau 2018/19; p1 không đổi).",
         "CI chạy mọi test trên <code>samples/</code>."
       ],
       "done_html": "<code>tests/analytics/</code> có test tính tay và test mô phỏng cho cả bốn phương pháp, xanh trong CI; chỉ sau đó asset phương pháp mới chạy trên <code>gold.*</code>.",
@@ -918,12 +932,12 @@
         {
           "file": "tests/analytics/test_cusum.py",
           "fn": "test_baseline_does_not_peek_at_the_monitored_season",
-          "src": "def test_baseline_does_not_peek_at_the_monitored_season():\n    rng = np.random.default_rng(8)\n    tm = _toy_league(rng)\n    base = cusum.baselines(tm, \"gd\").set_index([\"season_id\", \"team\"])\n    mutated = tm.copy()\n    m = mutated.season_id == \"2001-02\"\n    mutated.loc[m, \"gd\"] = mutated.loc[m, \"gd\"] + 5                     # change the whole monitored season\n    base2 = cusum.baselines(mutated, \"gd\").set_index([\"season_id\", \"team\"])\n    pd.testing.assert_series_equal(base.loc[\"2001-02\"].mu0, base2.loc[\"2001-02\"].mu0)\n    assert base.loc[(\"2001-02\", \"A\"), \"baseline_rule\"] == \"previous_season\"\n    assert base.loc[(\"2000-01\", \"A\"), \"baseline_rule\"] == \"first_n\""
+          "src": "def test_baseline_does_not_peek_at_the_monitored_season():\n    rng = np.random.default_rng(8)\n    tm = _toy_league(rng)\n    base = cusum.baselines(tm, \"gd\").set_index([\"season_id\", \"team\"])\n    m = tm.season_id == \"2001-02\"\n    for change in (lambda x: x + 5,                                          # level: would leak into mu0\n                   lambda x: 3 * x,                                          # scale: would leak into sigma0\n                   lambda x: x + rng.normal(0, 2, len(x))):                  # noise: both\n        mutated = tm.copy()\n        mutated.loc[m, \"gd\"] = change(mutated.loc[m, \"gd\"].to_numpy())      # change the whole monitored season\n        base2 = cusum.baselines(mutated, \"gd\").set_index([\"season_id\", \"team\"])\n        pd.testing.assert_series_equal(base.loc[\"2001-02\"].mu0, base2.loc[\"2001-02\"].mu0)\n        pd.testing.assert_series_equal(base.loc[\"2001-02\"].sigma0, base2.loc[\"2001-02\"].sigma0)\n    assert base.loc[(\"2001-02\", \"A\"), \"baseline_rule\"] == \"previous_season\"\n    assert base.loc[(\"2000-01\", \"A\"), \"baseline_rule\"] == \"first_n\""
         },
         {
           "file": "tests/analytics/test_sprt.py",
-          "fn": "test_result_does_not_depend_on_order_inside_a_kickoff_slot",
-          "src": "def test_result_does_not_depend_on_order_inside_a_kickoff_slot():\n    rng = np.random.default_rng(4)\n    n = 300\n    ts = pd.to_datetime(\"2020-09-12 14:00\", utc=True) + pd.to_timedelta(np.repeat(np.arange(n // 5), 5), unit=\"D\")\n    m = pd.DataFrame({\"match_id\": range(n), \"kickoff_ts\": ts, \"match_date\": ts.tz_localize(None).normalize(),\n                      \"result\": rng.choice([\"H\", \"D\", \"A\"], size=n, p=[0.40, 0.25, 0.35])})\n    a = sprt.run_sequence(m, 0.62)\n    b = sprt.run_sequence(m.sample(frac=1, random_state=5), 0.62)\n    assert repr(a) == repr(b)"
+          "fn": "test_result_does_not_depend_on_order_inside_a_kickoff_slot,test_p1_does_not_peek_at_the_tested_seasons",
+          "src": "def test_result_does_not_depend_on_order_inside_a_kickoff_slot():\n    rng = np.random.default_rng(4)\n    n = 300\n    ts = pd.to_datetime(\"2020-09-12 14:00\", utc=True) + pd.to_timedelta(np.repeat(np.arange(n // 5), 5), unit=\"D\")\n    m = pd.DataFrame({\"match_id\": range(n), \"kickoff_ts\": ts, \"match_date\": ts.tz_localize(None).normalize(),\n                      \"result\": rng.choice([\"H\", \"D\", \"A\"], size=n, p=[0.40, 0.25, 0.35])})\n    a = sprt.run_sequence(m, 0.62)\n    b = sprt.run_sequence(m.sample(frac=1, random_state=5), 0.62)\n    assert repr(a) == repr(b)\n\n\ndef test_p1_does_not_peek_at_the_tested_seasons(mini_fact):\n    # anti-leakage: p1 is fixed from p1_from..p1_to; results of later seasons (the ones tested) cannot move it\n    p = sprt.Params(p1_from=\"2019-20\", p1_to=\"2019-20\")\n    p1 = sprt.estimate_p1(mini_fact, p)\n    mutated = mini_fact.copy()\n    later = mutated.season_id > p.p1_to\n    mutated.loc[later, \"result\"] = \"H\"\n    assert sprt.estimate_p1(mutated, p) == p1\n    mutated.loc[~later, \"result\"] = \"A\"                  # the estimation window itself must move it\n    assert sprt.estimate_p1(mutated, p) != p1"
         }
       ],
       "lessons": [],
@@ -1000,7 +1014,7 @@
       "learn": [
         {
           "title": "Một panel, một câu hỏi",
-          "core_html": "Tiêu đề panel là câu trả lời, không phải tên biến: “Bốn mùa không thấy lợi thế sân nhà”, không phải “SPRT result”. Giới hạn, ngưỡng, h tính sẵn ở Gold; Superset chỉ vẽ.",
+          "core_html": "Tiêu đề panel là câu trả lời, không phải tên biến: “Chỉ 2020/21 có chủ nhà thắng ít hơn khách”, không phải “SPRT result”. Câu trả lời phải đúng với điều phép thử nói được: SPRT chấp nhận H0 không có nghĩa là “không có lợi thế”. Giới hạn, ngưỡng, h tính sẵn ở Gold; Superset chỉ vẽ.",
           "more_label": "Luật biểu đồ",
           "more_html": "<ul><li>Mỗi kết luận có nhãn chữ trên hình, không chỉ bằng màu.</li><li>Đường giữa, giới hạn, ngưỡng vẽ rõ và có nhãn.</li><li>Dưới hình: nguồn, giấy phép, lượt chạy.</li><li>Trục số bắt đầu ở giá trị có nghĩa; ghi đơn vị.</li><li>Dashboard công khai thì cân nhắc ẩn tên trọng tài: đây là thông tin về người thật.</li></ul>"
         },
@@ -1014,7 +1028,7 @@
           "title": "Data Health",
           "core_html": "Dashboard thứ hai cho người vận hành: độ mới (lượt chạy cuối), độ phủ (xG theo mùa), kết quả luật chất lượng theo mùa, thời gian từng asset. Nguồn: <code>ops.pipeline_runs</code>, <code>ops.dq_results</code>.",
           "more_label": "Starter có bản nhỏ nào?",
-          "more_html": "<p><code>results/dq_report.csv</code> (20 luật, số vi phạm theo mùa) và <code>results/timings.csv</code>.</p>"
+          "more_html": "<p><code>results/dq_report.csv</code> (các luật DQ, số vi phạm theo mùa) và <code>results/timings.csv</code>.</p>"
         }
       ],
       "do_html": [
@@ -1117,7 +1131,7 @@
           "title": "Kịch bản demo theo bốn hồi",
           "core_html": "Mở Dagster: đồ thị asset, một lượt chạy xanh. Cài một lỗi để cổng WAP chặn, cho thấy Gold giữ bản cũ. Mở dashboard sản phẩm: bốn panel theo bốn hồi. Mở Data Health. Mỗi bước có câu nói và thời lượng.",
           "more_label": "Khi máy hỏng giữa buổi",
-          "more_html": "<p>Video quay sẵn theo đúng kịch bản; ảnh chụp dashboard; starter chạy không mạng bằng <code>python -m pipelines.run_local --offline</code> trong khoảng 37 giây.</p>"
+          "more_html": "<p>Video quay sẵn theo đúng kịch bản; ảnh chụp dashboard; starter chạy không mạng bằng <code>python -m pipelines.run_local --offline</code> trong khoảng 35 giây.</p>"
         }
       ],
       "do_html": [
@@ -1164,7 +1178,7 @@
         },
         {
           "title": "Nói thật về big data",
-          "core_html": "Dữ liệu 4,5 MB, 9.880 dòng. Volume: không. Variety: CSV và HTML. Velocity: chỉ ở Phase 2 tuỳ chọn. Veracity: trọng tâm (xG trống, Attendance sai, cột HLV sai). Kiến trúc chọn vì quản trị dữ liệu, không vì dung lượng.",
+          "core_html": "Dữ liệu 4,5 MB, 9.880 dòng. Volume: không. Variety: CSV và HTML. Velocity: chỉ ở Phase 2 tuỳ chọn. Veracity: trọng tâm (xG sai từ 2019/20, Attendance sai, cột HLV sai). Kiến trúc chọn vì quản trị dữ liệu, không vì dung lượng.",
           "more_label": "Nói điều này ở đâu?",
           "more_html": "<p>Một đoạn ở chương kiến trúc và một slide. Người chấm hỏi “sao dữ liệu nhỏ mà dùng lakehouse” thì câu trả lời đã có sẵn.</p>"
         }
@@ -1208,7 +1222,7 @@
         },
         {
           "title": "Một lệnh",
-          "core_html": "Starter: <code>python -m pipelines.run_local</code> chạy cả lô theo thứ tự asset trong 36,95 giây khi không tải; luật chặn sai thì dừng trước Gold. Lakehouse: <code>make up</code> rồi một lệnh materialize mọi asset trong Dagster.",
+          "core_html": "Starter: <code>python -m pipelines.run_local</code> chạy cả lô theo thứ tự asset trong 35,35 giây khi không tải; luật chặn sai thì dừng trước Gold. Lakehouse: <code>make up</code> rồi một lệnh materialize mọi asset trong Dagster.",
           "more_label": "Bước nào tốn thời gian?",
           "more_html": "<p>Ba bước mô phỏng nặng nhất: BQ-4 (OC, ASN bằng 20.000 lần mô phỏng mỗi p), BQ-3 (chọn h, hoán vị), BQ-1 (200 điểm xuất phát MCD). Đọc Wikipedia từ cache mất khoảng 6 giây. Hình dưới.</p>"
         }
@@ -1269,8 +1283,8 @@
       "title": "Trận bất thường nhiều chiều",
       "q": "Trận đấu nào bất thường về mặt thống kê trên nhiều khía cạnh cùng lúc?",
       "q_detail": "Thay vì chỉ tìm trận có nhiều bàn thắng nhất (ví dụ 7-0) hay nhiều thẻ phạt nhất, câu hỏi này đi tìm những trận đấu \"lệch pha\" toàn tập, vừa bùng nổ bàn thắng/cú sút (xG cao), vừa phạm lỗi dày đặc, vừa mưa thẻ phạt.",
-      "sources": "DS-01: bàn thắng, sút trúng đích, lỗi, thẻ vàng + đỏ; xG từ 2019/20",
-      "gold": "gold.bq1_match_anomaly",
+      "sources": "DS-01: bàn thắng, sút trúng đích, lỗi, thẻ vàng + đỏ; xG không dùng được (DQ-301)",
+      "gold": "gold.bq1_outliers_a, gold.bq1_outliers_b, gold.bq1_summary",
       "chart": "Bảng trận bị cờ, điểm z từng chiều",
       "status": "Có đáp án tham chiếu (starter)",
       "learn": [
@@ -1284,7 +1298,7 @@
           "title": "Khoảng cách Mahalanobis và MCD",
           "core_html": "Các chiều không độc lập: trận nhiều sút trúng đích thường nhiều bàn. Khoảng cách Mahalanobis d² đo độ lạ có tính tương quan: lệch theo hướng hai chiều hay đi cùng nhau thì rẻ, lệch ngược hướng thì đắt. Với trận bình thường, d² theo phân phối χ² với p bậc tự do (p là số chiều).",
           "more_label": "Ví dụ hai chiều với tương quan ρ = 0,6",
-          "more_html": "<div class=\"fx\"><div>d² = (z₁² − 2ρ·z₁z₂ + z₂²) / (1 − ρ²)</div></div><p>Trận (2; 2): (4 − 4,8 + 4) / 0,64 = 5,0. Trận (2; −2): (4 + 4,8 + 4) / 0,64 = 20,0. Hai trận cách tâm bằng nhau theo thước thẳng, nhưng trận thứ hai lạ gấp bốn. Ngưỡng χ² hai bậc tự do ở 0,99 là 9,21.</p><p>Tâm và ma trận hiệp phương sai phải ước lượng sao cho trận lạ không làm phồng chúng. MCD (Minimum Covariance Determinant) chọn h = (n + p + 1)/2 trận có định thức hiệp phương sai nhỏ nhất, tức nửa dữ liệu “chặt” nhất. Starter: 200 điểm xuất phát ngẫu nhiên, bước C tới khi hội tụ, một bước tái trọng số ở phân vị 0,975.</p>"
+          "more_html": "<div class=\"fx\"><div>d² = (z₁² − 2ρ·z₁z₂ + z₂²) / (1 − ρ²)</div></div><p>Trận (2; 2): (4 − 4,8 + 4) / 0,64 = 5,0. Trận (2; −2): (4 + 4,8 + 4) / 0,64 = 20,0. Hai trận cách tâm bằng nhau theo thước thẳng, nhưng d² của trận thứ hai gấp bốn (khoảng cách d gấp đôi). Ngưỡng χ² hai bậc tự do ở 0,99 là 9,21.</p><p>Tâm và ma trận hiệp phương sai phải ước lượng sao cho trận lạ không làm phồng chúng. MCD (Minimum Covariance Determinant) chọn h = (n + p + 1)/2 trận có định thức hiệp phương sai nhỏ nhất, tức nửa dữ liệu “chặt” nhất. Starter: 200 điểm xuất phát ngẫu nhiên, bước C tới khi hội tụ, một bước tái trọng số ở phân vị 0,975.</p>"
         },
         {
           "title": "Kiểm soát số phép thử: FDR",
@@ -1299,19 +1313,19 @@
         "z thường gộp 26 mùa so trận 2003 với chuẩn của cả giai đoạn, và bị chính trận lạ che: dùng z bền trong từng mùa.",
         "Rào IQR từng chiều không trả lời “nhiều chiều cùng lúc” và bỏ qua tương quan: dùng Mahalanobis trên MCD.",
         "Không kiểm soát số phép thử trên 9.880 trận: Benjamini–Hochberg, q = 0,05.",
-        "xG trống trước 2019/20: hai bộ chiều, A không xG (26 mùa), B có xG (từ 2019/20; 2018/19 chỉ có xG cho một nửa số trận)."
+        "xG: tài liệu nhóm dùng xG cho “bùng nổ cú sút (xG cao)”. Trong file, xG từ 2019/20 không thuộc về trận của nó (tương quan với bàn thắng 0,01–0,09 mỗi mùa, 2018/19 là 0,56); 2018/19 hợp lý nhưng chỉ có 197/380 trận. Luật DQ-301 cách ly cột xG; bộ B (có xG) không chạy, “cú sút” đo bằng sút trúng đích."
       ],
       "method_html": [
-        "Tổng hai đội mỗi trận: bàn thắng, sút trúng đích, lỗi, thẻ (vàng + đỏ); bộ B thêm tổng xG.",
+        "Tổng hai đội mỗi trận: bàn thắng, sút trúng đích, lỗi, thẻ (vàng + đỏ); bộ B thêm tổng xG, chỉ trên mùa qua DQ-301 (file này: không mùa nào).",
         "z bền trong từng mùa: (x − trung vị) / (1,4826 × MAD); MAD bằng 0 thì lùi về IQR / 1,349, rồi độ lệch chuẩn.",
-        "MCD trên vectơ z, d² Mahalanobis, p = P(χ²ₚ &gt; d²).",
+        "MCD trên vectơ z, d² Mahalanobis, p = P(χ²ₚ &gt; d²), xấp xỉ: đuôi d² nặng hơn χ² (ghi chú dưới bảng).",
         "Benjamini–Hochberg q = 0,05 trên mọi trận của bộ chiều.",
         "Đếm số chiều có |z| ≥ 2; trận bị cờ và lệch ≥ 3 chiều là “nhiều chiều”, đúng thứ BQ-1 hỏi."
       ],
-      "result_html": "Bộ A (4 chiều, 26 mùa, 9.880 trận): 7 trận bị cờ, 2 trận lệch ≥ 3 chiều, nhưng chỉ một trận lệch lên ở cả ba: Wigan 5–3 Blackburn (15/12/2007), vừa nhiều bàn, vừa nhiều lỗi, vừa nhiều thẻ. Bộ B (5 chiều có xG, từ 2019/20, 2.660 trận): 6 trận bị cờ, 2 trận lệch lên ở ≥ 3 chiều.",
-      "res": ["bq1sum", "bq1flag"],
+      "result_html": "Bộ A (4 chiều, 26 mùa, 9.880 trận): 7 trận bị cờ, 2 trận lệch ≥ 3 chiều, nhưng chỉ một trận lệch lên ở cả ba: Wigan 5–3 Blackburn (15/12/2007), vừa nhiều bàn, vừa nhiều lỗi, vừa nhiều thẻ. Bộ B (có xG) bị bỏ, và đó là một phát hiện: xG của file từ 2019/20 không thuộc về trận của nó (bảng thứ hai), nên luật DQ-301 cách ly cột xG. Sáu trận bộ B bị cờ ở lần chạy trước, như Brighton 1–1 Man City (24/05/2023, tổng xG 6,1), là sản phẩm của xG gắn nhầm trận.",
+      "res": ["bq1sum", "bq1xg", "bq1flag"],
       "charts": [],
-      "note_html": "Hiệu chuẩn: 2,2% số trận có d² vượt phân vị 0,99 của χ² (lẽ ra 1%), vì số đếm rời rạc và lệch phải làm đuôi d² nặng hơn χ². Coi trận bị cờ là ứng viên phải đọc lại biên bản, không phải bất thường đã chứng minh.",
+      "note_html": "Hiệu chuẩn: 2,2% số trận có d² vượt phân vị 0,99 của χ² (lẽ ra 1%), vì số đếm rời rạc và lệch phải làm đuôi d² nặng hơn χ². Vì vậy p trên trang nhỏ hơn thật, và Benjamini–Hochberg không còn giữ tỉ lệ cờ sai đúng ở 5%. Starter không hiệu chuẩn lại p (giới hạn L-01): coi trận bị cờ là ứng viên xếp theo d², phải đọc lại biên bản, không phải bất thường đã chứng minh.",
       "traps": [
         {
           "trap_html": "Arsenal–Leeds (21/08/2001) bị cờ với 57 lỗi.",
@@ -1332,6 +1346,10 @@
         {
           "trap_html": "Thẻ đỏ có MAD = 0 (đa số trận 0 thẻ đỏ).",
           "fix_html": "Gộp thẻ đỏ vào tổng thẻ; <code>robust_z</code> có đường lùi khi MAD = 0."
+        },
+        {
+          "trap_html": "Kể chuyện về trận “xG cao bất thường” năm 2023.",
+          "fix_html": "Kiểm xG trước: từ 2019/20, xG của file thuộc về trận khác. Luật DQ-301 cách ly cột ấy trước khi nó vào phương pháp."
         }
       ],
       "codes": [
@@ -1341,7 +1359,7 @@
           "src": "def robust_z(x: pd.Series) -> pd.Series:\n    \"\"\"(x - median) / (1.4826 MAD); falls back to IQR/1.349, then SD, when MAD is 0.\"\"\"\n    med = x.median()\n    scale = 1.4826 * (x - med).abs().median()\n    if not scale > 0:\n        scale = (x.quantile(0.75) - x.quantile(0.25)) / 1.349\n    if not scale > 0:\n        scale = x.std(ddof=1)\n    return (x - med) / scale\n\n\ndef mcd(X: np.ndarray, starts: int = 200, reweight_q: float = 0.975, seed: int = 0) -> tuple[np.ndarray, np.ndarray]:\n    \"\"\"FAST-MCD (simplified): random (p+1) starts, C-steps to convergence, best determinant,\n    consistency factor, one reweighting step. Returns (location, scatter).\"\"\"\n    n, p = X.shape\n    h = (n + p + 1) // 2\n    rng = np.random.default_rng(seed)\n    best = (np.inf, None, None)\n    for _ in range(starts):\n        idx = rng.choice(n, p + 1, replace=False)\n        mu, S, det = _cov_det(X, idx)\n        if det <= 0:\n            continue\n        prev = np.inf\n        for _ in range(100):                                    # C-steps: det of the h-subset never increases\n            d2 = _mahal2(X, mu, S)\n            new = np.argsort(d2, kind=\"stable\")[:h]\n            mu, S, det = _cov_det(X, new)\n            if det >= prev * (1 - 1e-10):\n                break\n            prev = det\n        if 0 < det < best[0]:\n            best = (det, mu, S)\n    _, mu, S = best\n    d2 = _mahal2(X, mu, S)\n    S = S * np.median(d2) / stats.chi2.ppf(0.5, p)              # consistency at the normal model\n    keep = _mahal2(X, mu, S) <= stats.chi2.ppf(reweight_q, p)   # reweighting step\n    mu, S = X[keep].mean(axis=0), np.cov(X[keep], rowvar=False)\n    d2 = _mahal2(X, mu, S)\n    S = S * np.median(d2) / stats.chi2.ppf(0.5, p)\n    return mu, S\n\n\ndef benjamini_hochberg(p: np.ndarray, q: float) -> np.ndarray:\n    \"\"\"Boolean mask of rejected hypotheses (BH step-up).\"\"\"\n    p = np.asarray(p, dtype=float)\n    m = len(p)\n    order = np.argsort(p, kind=\"stable\")\n    ok = p[order] <= q * np.arange(1, m + 1) / m\n    k = np.max(np.nonzero(ok)[0]) + 1 if ok.any() else 0\n    out = np.zeros(m, dtype=bool)\n    out[order[:k]] = True\n    return out\n\n\ndef detect(tot: pd.DataFrame, dims: list[str], params: Params = Params()) -> pd.DataFrame:\n    \"\"\"tot: output of match_totals restricted to rows with all dims present.\"\"\"\n    z = season_robust_z(tot, dims)\n    X = z.to_numpy(float)\n    mu, S = mcd(X, params.mcd_starts, params.mcd_reweight_q, params.seed)\n    d2 = _mahal2(X, mu, S)\n    out = pd.concat([tot.reset_index(drop=True), z.reset_index(drop=True)], axis=1)\n    out[\"d2\"] = d2\n    out[\"p_value\"] = stats.chi2.sf(d2, len(dims))\n    out[\"flagged\"] = benjamini_hochberg(out.p_value.to_numpy(), params.fdr_q)\n    zc = out[[f\"z_{d}\" for d in dims]]\n    out[\"axes_extreme\"] = (zc.abs() >= params.axis_z).sum(axis=1)\n    out[\"axes_high\"] = (zc >= params.axis_z).sum(axis=1)\n    out[\"extreme_dims\"] = zc.apply(lambda r: \",\".join(d for d in dims if abs(r[f\"z_{d}\"]) >= params.axis_z), axis=1)\n    out[\"pattern\"] = np.select(\n        [~out.flagged, out.axes_extreme >= params.multi_axis_min, out.axes_extreme == 2, out.axes_extreme == 1],\n        [\"not_flagged\", \"multi_axis\", \"two_axis\", \"single_axis\"], \"joint_only\")\n    return out.sort_values(\"d2\", ascending=False).reset_index(drop=True)"
         }
       ],
-      "done_html": "<code>gold.bq1_match_anomaly</code> có z từng chiều, d², p, cờ, số chiều cực đoan cho hai bộ; 7 và 6 trận bị cờ như bảng; mỗi trận bị cờ có một dòng “đã đọc lại: lý do”."
+      "done_html": "<code>gold.bq1_outliers_a</code> có z từng chiều, d², p, cờ, số chiều cực đoan; 7 trận bị cờ như bảng; <code>gold.bq1_outliers_b</code> trống và lý do (DQ-301) ghi ở kết luận; mỗi trận bị cờ có một dòng “đã đọc lại: lý do”."
     },
     {
       "id": "bq-2",
@@ -1366,7 +1384,7 @@
           "title": "O/E và vùng hình phễu",
           "core_html": "Kỳ vọng E của một trọng tài = tổng, trên các trận người ấy bắt, của số thẻ trung bình mùa ấy; tỉ số O/E so với 1. Người bắt nhiều trận có vùng hẹp, người bắt ít có vùng rộng: biểu đồ thành hình phễu.",
           "more_label": "Tính một giới hạn bằng tay (số thật, trọng tài A)",
-          "more_html": "<div class=\"fx\"><div>giới hạn = 1 ± h · √(φ / E) · √(1 − E / E<sub>tổng</sub>)</div></div><p>Trọng tài A, trước VAR: 205 trận, O = 767 thẻ vàng, E = 624,4, O/E = 1,228. E<sub>tổng</sub> = 3,154 × 7.220 ≈ 22.774. Độ lệch chuẩn của O/E: √(1,10 / 624,4) × √(1 − 0,0274) = 0,0420 × 0,986 = 0,0414. Giới hạn trên = 1 + 3,23 × 0,0414 = 1,134. Vì 1,228 &gt; 1,134, A “nghiêm” so với mức chung của cùng các mùa.</p>"
+          "more_html": "<div class=\"fx\"><div>giới hạn = 1 ± h · √(φ / E) · √(1 − E / E<sub>tổng</sub>)</div></div><p>Trọng tài A, trước VAR: 205 trận, O = 767 thẻ vàng, E = 624,4, O/E = 1,228. E<sub>tổng</sub> = 3,154 × 7.220 ≈ 22.774. Độ lệch chuẩn của O/E − đường giữa: √(1,10 / 624,4) × √(1 − 0,0274) = 0,0420 × 0,986 = 0,0414. Giới hạn trên = 1 + 3,23 × 0,0414 = 1,134. Vì 1,228 &gt; 1,134, A “nghiêm” so với mức chung của cùng các mùa.</p><p>Công thức này là xấp xỉ chuẩn, đối xứng quanh 1. Với số đếm nhỏ nó sai: thẻ đỏ có E chỉ 5–75, giới hạn dưới đối xứng âm ở 6/40 trọng tài trước VAR và 13/25 thời VAR. Starter quyết bằng giới hạn bất đối xứng: phân vị mô phỏng của O/E dưới H0 (nhị thức âm với φ), một mức đuôi chung cho mọi trọng tài, chọn sao cho cả biểu đồ báo giả 5%. Với A: 0,875 và 1,133, gần như công thức.</p>"
         },
         {
           "title": "Quá phân tán trong ANOM",
@@ -1387,24 +1405,24 @@
         "Hai thời kỳ: trước VAR 2000/01–2018/19, VAR từ 2019/20; thẻ vàng và thẻ đỏ mỗi trận, tách riêng.",
         "E của mỗi trọng tài = tổng mức trung bình mùa trên các trận người ấy bắt; O/E so với 1.",
         "Chỉ trọng tài ≥ 30 trận trong thời kỳ lên biểu đồ.",
-        "Giới hạn 1 ± h·√(φ/E)·√(1 − E/E<sub>tổng</sub>); h mô phỏng cho α = 0,05 cả biểu đồ; báo kèm h Šidák.",
+        "Giới hạn quyết định: phân vị mô phỏng của O/E dưới H0 (nhị thức âm với φ), bất đối xứng, không âm; mức đuôi mỗi trọng tài chọn cho α = 0,05 cả biểu đồ. Báo kèm dạng đối xứng 1 ± h·√(φ/E)·√(1 − E/E<sub>tổng</sub>) và h Šidák.",
         "φ Pearson; kết luận dựa trên giới hạn đã chỉnh."
       ],
-      "result_html": "Trước VAR, thẻ vàng: 40/61 trọng tài lên biểu đồ, 3 nghiêm, 5 dễ dãi. Thời VAR, thẻ vàng: 25/41, 0 nghiêm, 1 dễ dãi. Thẻ đỏ: không ai ra ngoài vùng ở cả hai thời kỳ. O/E của nhóm nghiêm: 1,23; 1,15; 1,13; nhóm dễ dãi từ 0,71 tới 0,87. Trang này không ghi tên trọng tài; tên có trong <code>results/bq2_referee_anom.csv</code> khi bạn tự chạy.",
+      "result_html": "Trước VAR, thẻ vàng: 40/61 trọng tài lên biểu đồ, 3 nghiêm, 5 dễ dãi. Thời VAR, thẻ vàng: 25/41, 0 nghiêm, 1 dễ dãi. Thẻ đỏ: không ai ra ngoài vùng ở cả hai thời kỳ, nhưng đó là thiếu độ nhạy, không phải “trọng tài như nhau”: E chỉ khoảng 5–75 thẻ, vùng rất rộng (ở E = 10 phải dưới 0,16 hay trên 2,15 lần mức chung), và với 4/40 và 4/25 trọng tài có E nhỏ nhất, 0 thẻ đỏ vẫn nằm trong vùng. O/E của nhóm nghiêm: 1,23; 1,15; 1,13; nhóm dễ dãi từ 0,71 tới 0,87. Trang này không ghi tên trọng tài; tên có trong <code>results/bq2_referee_anom.csv</code> khi bạn tự chạy.",
       "res": ["bq2sum"],
       "charts": [
         {
           "res": "anom",
           "title": "Trước VAR, 8 trọng tài ngoài vùng; thời VAR, 1",
           "real": "Số thật · results/bq2_referee_anom.csv",
-          "caption_html": "Thẻ vàng. Mỗi chấm một trọng tài (≥ 30 trận trong thời kỳ), xếp theo kỳ vọng E tăng dần; trục đứng O/E. Hai đường đứt là giới hạn đã chỉnh φ, hẹp dần khi E tăng. Chấm đặc và nhãn: ngoài vùng. Tên trọng tài để trống có chủ đích. Nguồn: Zenodo 22055597 (Reza Asadi, CC BY-NC 4.0)."
+          "caption_html": "Thẻ vàng. Mỗi chấm một trọng tài (≥ 30 trận trong thời kỳ), xếp theo kỳ vọng E tăng dần; trục đứng O/E. Hai đường là giới hạn mô phỏng (chỉnh φ, bất đối xứng), hẹp dần khi E tăng. Chấm đặc và nhãn: ngoài vùng. Tên trọng tài để trống có chủ đích. Nguồn: Zenodo 22055597 (Reza Asadi, CC BY-NC 4.0)."
         }
       ],
-      "note_html": "",
+      "note_html": "Đa kiểm định ở mức họ: bốn biểu đồ (hai thời kỳ × hai loại thẻ), mỗi biểu đồ báo giả 5%; xác suất có ít nhất một báo giả trong cả bốn lên tới khoảng 1 − 0,95⁴ ≈ 19% (giới hạn L-11).",
       "traps": [
         {
           "trap_html": "Thẻ đỏ không ai ra ngoài vùng, tưởng code sai.",
-          "fix_html": "Thẻ đỏ chỉ 0,12–0,16 mỗi trận: E nhỏ nên vùng rộng. Đó là kết quả."
+          "fix_html": "Thẻ đỏ chỉ 0,12–0,16 mỗi trận: E nhỏ nên vùng rất rộng. Ghi “biểu đồ không đủ nhạy để phân biệt”, không ghi “trọng tài không khác nhau”."
         },
         {
           "trap_html": "Dùng h = 3 cố định.",
@@ -1417,13 +1435,17 @@
         {
           "trap_html": "Đặt tên trọng tài lên dashboard công khai kèm chữ “quá hiền”.",
           "fix_html": "Ghi “ít thẻ hơn mức chung của cùng các mùa”; cân nhắc ẩn tên."
+        },
+        {
+          "trap_html": "Dùng giới hạn đối xứng cho thẻ đỏ.",
+          "fix_html": "Giới hạn dưới thành số âm, phía “dễ dãi” mất nghĩa. Dùng phân vị mô phỏng hay Poisson chính xác cho từng trọng tài."
         }
       ],
       "codes": [
         {
           "file": "pipelines/analytics/anom.py",
-          "fn": "standardise,simulate_h,anom",
-          "src": "def standardise(t: pd.DataFrame, metric: str) -> pd.DataFrame:\n    \"\"\"Per referee: n, observed O, expected E from season means, ratio O/E.\"\"\"\n    t = t.assign(season_rate=t.groupby(\"season_id\")[metric].transform(\"mean\"))\n    g = t.groupby(\"referee\").agg(matches=(\"match_id\", \"size\"), observed=(metric, \"sum\"), expected=(\"season_rate\", \"sum\"))\n    g[\"ratio\"] = g.observed / g.expected\n    g[\"rate_per_match\"] = g.observed / g.matches\n    return g.reset_index()\n\n\ndef simulate_h(expected: np.ndarray, e_total: float, phi: float, alpha: float, n_sim: int, seed: int) -> float:\n    \"\"\"1 - alpha quantile of max_i |R_i - centre| / se_i under H0. The referees not on the chart are pooled\n    in one extra 'rest' group so the centre is re-estimated in every simulated league, as in the data.\"\"\"\n    rng = np.random.default_rng(seed)\n    rest = e_total - expected.sum()\n    e_all = np.append(expected, rest) if rest > 1e-9 else np.append(expected, 0.0)\n\n    def draw(mean):\n        out = np.zeros((n_sim, len(mean)))\n        pos = mean > 0\n        if phi <= 1.0:\n            out[:, pos] = rng.poisson(mean[pos], size=(n_sim, pos.sum()))\n        else:\n            r = mean[pos] / (phi - 1.0)              # NB with var = phi * mean\n            out[:, pos] = rng.negative_binomial(r, r / (r + mean[pos]), size=(n_sim, pos.sum()))\n        return out\n\n    o = draw(e_all)\n    centre = o.sum(axis=1, keepdims=True) / e_total\n    se = np.sqrt(phi / expected) * np.sqrt(1 - expected / e_total)\n    z = (o[:, :-1] / expected - centre) / se\n    return float(np.quantile(np.abs(z).max(axis=1), 1 - alpha))\n\n\ndef anom(t: pd.DataFrame, metric: str, params: Params = Params()) -> tuple[pd.DataFrame, dict]:\n    \"\"\"t: card_table rows of ONE era. Returns (chart rows for eligible referees, chart parameters).\"\"\"\n    ref = standardise(t, metric)\n    e_total = ref.expected.sum()\n    elig = ref[ref.matches >= params.min_matches].copy()\n    phi = dispersion(t, metric)\n    k = len(elig)\n    e = elig.expected.to_numpy()\n    h_pois = simulate_h(e, e_total, 1.0, params.alpha, params.n_sim, params.seed)\n    h_adj = simulate_h(e, e_total, max(phi, 1.0), params.alpha, params.n_sim, params.seed + 1)\n    shrink = np.sqrt(1 - e / e_total)\n    elig[\"ldl_poisson\"] = 1 - h_pois * np.sqrt(1 / e) * shrink\n    elig[\"udl_poisson\"] = 1 + h_pois * np.sqrt(1 / e) * shrink\n    elig[\"ldl_adjusted\"] = 1 - h_adj * np.sqrt(max(phi, 1.0) / e) * shrink\n    elig[\"udl_adjusted\"] = 1 + h_adj * np.sqrt(max(phi, 1.0) / e) * shrink\n    for kind in (\"poisson\", \"adjusted\"):\n        elig[f\"verdict_{kind}\"] = np.select([elig.ratio > elig[f\"udl_{kind}\"], elig.ratio < elig[f\"ldl_{kind}\"]],\n                                            [\"strict\", \"lenient\"], \"within\")\n    info = {\"metric\": metric, \"referees_total\": len(ref), \"referees_on_chart\": k,\n            \"matches_on_chart\": int(elig.matches.sum()), \"matches_total\": int(ref.matches.sum()),\n            \"league_rate_per_match\": float(t[metric].mean()), \"phi\": phi,\n            \"h_poisson_sim\": h_pois, \"h_adjusted_sim\": h_adj, \"h_sidak\": sidak_h(k, params.alpha),\n            **{f\"{v}_{kind}\": int((elig[f\"verdict_{kind}\"] == v).sum())\n               for kind in (\"poisson\", \"adjusted\") for v in (\"strict\", \"lenient\")}}\n    return elig.sort_values(\"ratio\", ascending=False).reset_index(drop=True), info"
+          "fn": "standardise,simulate_limits,anom",
+          "src": "def standardise(t: pd.DataFrame, metric: str) -> pd.DataFrame:\n    \"\"\"Per referee: n, observed O, expected E from season means, ratio O/E.\"\"\"\n    t = t.assign(season_rate=t.groupby(\"season_id\")[metric].transform(\"mean\"))\n    g = t.groupby(\"referee\").agg(matches=(\"match_id\", \"size\"), observed=(metric, \"sum\"), expected=(\"season_rate\", \"sum\"))\n    g[\"ratio\"] = g.observed / g.expected\n    g[\"rate_per_match\"] = g.observed / g.matches\n    return g.reset_index()\n\n\ndef simulate_limits(expected: np.ndarray, e_total: float, phi: float, alpha: float, n_sim: int, seed: int\n                    ) -> tuple[np.ndarray, np.ndarray, float]:\n    \"\"\"Asymmetric limits (ldl_i, udl_i, a): per-referee a/2 and 1 - a/2 quantiles of R_i - centre + 1 under H0,\n    with a found by bisection so that the share of simulated leagues with any referee outside is <= alpha.\n    A ratio is outside when it is strictly below ldl_i or strictly above udl_i.\"\"\"\n    R, centre = null_leagues(expected, e_total, phi, n_sim, seed)\n    S = np.sort(R - centre + 1, axis=0)\n    n = len(S)\n\n    def limits(a):\n        lo = S[int(np.floor(a / 2 * (n - 1)))]\n        hi = S[int(np.ceil((1 - a / 2) * (n - 1)))]\n        return lo, hi\n\n    def fwer(a):\n        lo, hi = limits(a)\n        X = R - centre + 1\n        return float(((X < lo) | (X > hi)).any(axis=1).mean())\n\n    a_lo, a_hi = 0.0, alpha\n    for _ in range(30):\n        mid = (a_lo + a_hi) / 2\n        a_lo, a_hi = (mid, a_hi) if fwer(mid) <= alpha else (a_lo, mid)\n    lo, hi = limits(a_lo)\n    return np.maximum(lo, 0.0), hi, a_lo           # O_i / E_i >= 0: a limit below 0 decides nothing\n\n\ndef anom(t: pd.DataFrame, metric: str, params: Params = Params()) -> tuple[pd.DataFrame, dict]:\n    \"\"\"t: card_table rows of ONE era. Returns (chart rows for eligible referees, chart parameters).\"\"\"\n    ref = standardise(t, metric)\n    e_total = ref.expected.sum()\n    elig = ref[ref.matches >= params.min_matches].copy()\n    phi = dispersion(t, metric)\n    k = len(elig)\n    e = elig.expected.to_numpy()\n    h_pois = simulate_h(e, e_total, 1.0, params.alpha, params.n_sim, params.seed)\n    h_adj = simulate_h(e, e_total, max(phi, 1.0), params.alpha, params.n_sim, params.seed + 1)\n    shrink = np.sqrt(1 - e / e_total)\n    elig[\"ldl_poisson\"] = 1 - h_pois * np.sqrt(1 / e) * shrink\n    elig[\"udl_poisson\"] = 1 + h_pois * np.sqrt(1 / e) * shrink\n    elig[\"ldl_normal\"] = 1 - h_adj * np.sqrt(max(phi, 1.0) / e) * shrink\n    elig[\"udl_normal\"] = 1 + h_adj * np.sqrt(max(phi, 1.0) / e) * shrink\n    lo, hi, a_each = simulate_limits(e, e_total, max(phi, 1.0), params.alpha, params.n_sim, params.seed + 2)\n    elig[\"ldl_adjusted\"], elig[\"udl_adjusted\"] = lo, hi\n    elig[\"lenient_detectable\"] = p_zero(e, max(phi, 1.0)) <= a_each / 2\n    kinds = (\"poisson\", \"normal\", \"adjusted\")\n    for kind in kinds:\n        elig[f\"verdict_{kind}\"] = np.select([elig.ratio > elig[f\"udl_{kind}\"], elig.ratio < elig[f\"ldl_{kind}\"]],\n                                            [\"strict\", \"lenient\"], \"within\")\n    info = {\"metric\": metric, \"referees_total\": len(ref), \"referees_on_chart\": k,\n            \"matches_on_chart\": int(elig.matches.sum()), \"matches_total\": int(ref.matches.sum()),\n            \"league_rate_per_match\": float(t[metric].mean()), \"phi\": phi,\n            \"h_poisson_sim\": h_pois, \"h_adjusted_sim\": h_adj, \"h_sidak\": sidak_h(k, params.alpha),\n            \"alpha_each\": a_each, \"lenient_detectable\": int(elig.lenient_detectable.sum()),\n            \"normal_ldl_below_0\": int((elig.ldl_normal < 0).sum()),\n            **{f\"{v}_{kind}\": int((elig[f\"verdict_{kind}\"] == v).sum())\n               for kind in kinds for v in (\"strict\", \"lenient\")}}\n    return elig.sort_values(\"ratio\", ascending=False).reset_index(drop=True), info"
         }
       ],
       "done_html": "<code>gold.bq2_referee_anom</code> có số trận, O, E, O/E, giới hạn Poisson và giới hạn chỉnh, kết luận cho mỗi thời kỳ × loại thẻ; người dưới 30 trận ghi riêng; số nghiêm, dễ dãi khớp bảng."
@@ -1436,8 +1458,8 @@
       "title": "Điểm gãy phong độ và thay HLV",
       "q": "Tại thời điểm chính xác nào trong mùa giải, phong độ của một đội bóng thay đổi mang tính cấu trúc và sự thay đổi đó có trùng với lúc thay HLV không?",
       "q_detail": "Nhiều đội bóng sa sút từ từ (thua sát nút, sút kém hiệu quả dần) mà nhìn từng trận không thấy rõ. CUSUM cộng dồn các sai lệch nhỏ này lại để chỉ ra đúng vòng đấu (change-point) mà đội bóng bắt đầu \"rơi tự do\" hoặc \"hồi sinh\". Sau đó đối chiếu mốc thời gian đó với ngày bổ nhiệm HLV mới để xem \"thay tướng có đổi vận\" thật không.",
-      "sources": "DS-01: hiệu số bàn, hiệu số xG; DS-02 (Wikipedia): ngày thay HLV",
-      "gold": "gold.bq3_team_cusum, gold.bq3_manager_vs_change",
+      "sources": "DS-01: hiệu số bàn (hiệu số xG bỏ: DQ-301); DS-02 (Wikipedia): ngày thay HLV",
+      "gold": "gold.bq3_cusum_path, gold.bq3_alarms, gold.bq3_manager_vs_change",
       "chart": "Tỉ lệ trùng thay HLV so với nền hoán vị",
       "status": "Có đáp án tham chiếu (starter)",
       "learn": [
@@ -1450,8 +1472,8 @@
         {
           "title": "ARL: báo giả bao lâu một lần",
           "core_html": "ARL (average run length) là số trận trung bình tới khi báo. ARL0 là ARL khi không có gì đổi, tức trung bình bao nhiêu trận thì có một báo giả. Starter chọn h = 4,171 để ARL0 = 200 trận; một đội đá 38 trận mỗi mùa, nên vẫn có báo giả ở một phần đội–mùa.",
-          "more_label": "Bao nhiêu đội–mùa có báo giả? (ước lượng)",
-          "more_html": "<p>Nếu thời gian chờ báo giả gần phân phối mũ, trung bình 200 trận, thì P(có ít nhất một báo trong 38 trận) ≈ 1 − e<sup>−38/200</sup> ≈ 17%. Số thật: 24,0% đội–mùa có báo động, và khi xáo thứ tự trận trong mỗi đội–mùa (giữ giá trị, bỏ cấu trúc thời gian) vẫn là 25,6%. Phần lớn báo động đến từ mức chênh so với mùa trước, không từ một điểm gãy giữa mùa. h tìm bằng chia đôi và mô phỏng; kiểm lại cho ARL0 = 198,8.</p>"
+          "more_label": "Bao nhiêu đội–mùa có báo giả? (xấp xỉ và mô phỏng)",
+          "more_html": "<p>Xấp xỉ mũ (thời gian chờ trung bình 200 trận): P(có ít nhất một báo trong 38 trận) ≈ 1 − e<sup>−38/200</sup> ≈ 17%. Mô phỏng chuỗi chuẩn độc lập cho số đúng hơn: 15,2% trong 38 trận, 11,2% trong 28 trận (đội–mùa lấy 10 trận đầu làm nền). Số thật: 24,0% đội–mùa có báo động, và khi xáo thứ tự trận trong mỗi đội–mùa (giữ giá trị, bỏ cấu trúc thời gian) vẫn là 25,6%. Phần lớn báo động đến từ mức chênh so với mùa trước, không từ một điểm gãy giữa mùa. h tìm bằng chia đôi và mô phỏng; kiểm lại cho ARL0 = 198,8.</p>"
         },
         {
           "title": "Tỉ lệ nền bằng hoán vị",
@@ -1470,13 +1492,13 @@
         "Thứ tự trận theo giờ bóng lăn, không theo <code>Round</code>."
       ],
       "method_html": [
-        "Tín hiệu mỗi trận của đội: hiệu số bàn (26 mùa); hiệu số xG (từ 2019/20).",
-        "μ₀ = trung bình của đội ở mùa trước (cần ≥ 30 giá trị); không có thì 10 trận đầu, giám sát từ trận 11. σ₀ = độ lệch chuẩn gộp trong đội của mùa trước.",
+        "Tín hiệu mỗi trận của đội: hiệu số bàn (26 mùa); hiệu số xG chỉ trên mùa qua DQ-301 (file này: không mùa nào, nên bỏ).",
+        "μ₀ = trung bình của đội ở mùa trước (cần ≥ 30 giá trị); không có thì 10 trận đầu, giám sát từ trận 11. σ₀ = độ lệch chuẩn gộp trong đội của mùa trước; mùa đầu của dữ liệu thì 10 vòng đầu, và mọi đội mùa ấy giám sát từ trận 11.",
         "CUSUM hai nhánh trên z, k = 0,5, h cho ARL0 = 200; về 0 sau báo động; điểm đổi là trận sau lần cuối nhánh bằng 0.",
         "Lần thay HLV: HLV chính thức rời ghế giữa mùa theo Wikipedia, lần đầu mỗi đội–mùa; trận sự kiện là trận đầu không có HLV cũ.",
         "“Trùng” khi có điểm đổi trong ±3 trận; nền bằng 5.000 hoán vị vị trí sự kiện."
       ],
-      "result_html": "Hiệu số bàn (520 đội–mùa; nền từ mùa trước cho 425, từ 10 trận đầu cho 95): 155 báo động (86 xuống, 69 lên) ở 24,0% đội–mùa. Trùng thay HLV 11/150 (7,3%); nền ngẫu nhiên 5,1%, p95 8,0%; p = 0,115. Hiệu số xG (từ 2019/20): 46 báo động; trùng 2/44 (4,5%); nền 6,6%, p95 11,4%; p = 0,826. Điểm đổi không trùng lúc thay HLV nhiều hơn mức ngẫu nhiên.",
+      "result_html": "Hiệu số bàn (520 đội–mùa; nền từ mùa trước cho 425, từ 10 trận đầu cho 95): 155 báo động (86 xuống, 69 lên) ở 24,0% đội–mùa. Trùng thay HLV 11/150 (7,3%); nền ngẫu nhiên 5,1%, p95 8,0%; p = 0,115. Hiệu số xG bị bỏ: xG của file từ 2019/20 không thuộc về trận của nó (DQ-301, xem <a href=\"#bq-1\">BQ-1</a>). Điểm đổi không trùng lúc thay HLV nhiều hơn mức ngẫu nhiên.",
       "res": ["bq3sum"],
       "charts": [
         {
@@ -1514,7 +1536,7 @@
         {
           "file": "pipelines/analytics/cusum.py",
           "fn": "cusum_path,baselines,choose_h",
-          "src": "def cusum_path(z: np.ndarray, k: float, h: float) -> pd.DataFrame:\n    \"\"\"Tabular two-sided CUSUM with reset after alarm. Row t: C+, C-, alarm side, change point (1-based).\"\"\"\n    cp = cm = 0.0\n    last0_p = last0_m = 0            # last index (1-based, 0 = before start) where C was 0\n    rows = []\n    for t, x in enumerate(z, start=1):\n        cp = max(0.0, cp + x - k)\n        cm = max(0.0, cm - x - k)\n        alarm, change = \"\", pd.NA\n        if cp > h or cm > h:\n            alarm = \"up\" if cp >= cm else \"down\"\n            change = (last0_p if alarm == \"up\" else last0_m) + 1\n        rows.append((t, cp, cm, alarm, change))\n        if alarm:\n            cp = cm = 0.0\n            last0_p = last0_m = t\n        else:\n            last0_p = t if cp == 0 else last0_p\n            last0_m = t if cm == 0 else last0_m\n    return pd.DataFrame(rows, columns=[\"step\", \"c_plus\", \"c_minus\", \"alarm\", \"change_step\"])\n\n\ndef baselines(tm: pd.DataFrame, signal: str, params: Params = Params()) -> pd.DataFrame:\n    \"\"\"One row per team-season: mu0, sigma0, rule, monitor_from. Uses only matches before monitoring starts.\"\"\"\n    rows = []\n    tm = tm.assign(**{signal: tm[signal].astype(float)})           # nullable Int64/Float64 -> float with NaN\n    by_ts = {k: g.sort_values(\"team_match_no\") for k, g in tm.groupby([\"season_id\", \"team\"])}\n    seasons = sorted(tm.season_id.unique())\n    first_season = SIGNALS[signal] or seasons[0]\n    sd_prev = {}\n    for s in (s for s in seasons if s >= first_season):\n        p = tm[tm.season_id == _prev_season(s)].dropna(subset=[signal])\n        if len(p) >= 200:\n            sd_prev[s] = float(np.sqrt(p.groupby(\"team\")[signal].var(ddof=1).mean()))\n        else:\n            early = tm[(tm.season_id == s) & (tm.team_match_no <= params.n_first)].dropna(subset=[signal])\n            sd_prev[s] = float(np.sqrt(early.groupby(\"team\")[signal].var(ddof=1).mean()))\n    for (s, team), g in by_ts.items():\n        if s < first_season:\n            continue\n        prev = by_ts.get((_prev_season(s), team))\n        prev_vals = prev[signal].dropna() if prev is not None else pd.Series(dtype=float)\n        if len(prev_vals) >= params.min_prev:\n            mu0, rule, start = float(prev_vals.mean()), \"previous_season\", 1\n        else:\n            mu0 = float(g[g.team_match_no <= params.n_first][signal].mean())\n            rule, start = \"first_n\", params.n_first + 1\n        rows.append({\"season_id\": s, \"team\": team, \"signal\": signal, \"mu0\": mu0, \"sigma0\": sd_prev[s],\n                     \"baseline_rule\": rule, \"monitor_from\": start})\n    return pd.DataFrame(rows)\n\n\ndef choose_h(params: Params = Params(), lo: float = 2.0, hi: float = 8.0, tol: float = 0.01) -> tuple[float, float]:\n    \"\"\"Bisection on h so that the simulated two-sided ARL0 equals params.arl0 (same seed every step).\"\"\"\n    while hi - lo > tol:\n        mid = (lo + hi) / 2\n        if arl_two_sided(mid, params.k, params.arl_runs, params.seed) < params.arl0:\n            lo = mid\n        else:\n            hi = mid\n    h = round((lo + hi) / 2, 3)\n    return h, arl_two_sided(h, params.k, params.arl_runs, params.seed + 1)"
+          "src": "def cusum_path(z: np.ndarray, k: float, h: float) -> pd.DataFrame:\n    \"\"\"Tabular two-sided CUSUM with reset after alarm. Row t: C+, C-, alarm side, change point (1-based).\"\"\"\n    cp = cm = 0.0\n    last0_p = last0_m = 0            # last index (1-based, 0 = before start) where C was 0\n    rows = []\n    for t, x in enumerate(z, start=1):\n        cp = max(0.0, cp + x - k)\n        cm = max(0.0, cm - x - k)\n        alarm, change = \"\", pd.NA\n        if cp > h or cm > h:\n            alarm = \"up\" if cp >= cm else \"down\"\n            change = (last0_p if alarm == \"up\" else last0_m) + 1\n        rows.append((t, cp, cm, alarm, change))\n        if alarm:\n            cp = cm = 0.0\n            last0_p = last0_m = t\n        else:\n            last0_p = t if cp == 0 else last0_p\n            last0_m = t if cm == 0 else last0_m\n    return pd.DataFrame(rows, columns=[\"step\", \"c_plus\", \"c_minus\", \"alarm\", \"change_step\"])\n\n\ndef baselines(tm: pd.DataFrame, signal: str, params: Params = Params()) -> pd.DataFrame:\n    \"\"\"One row per team-season: mu0, sigma0, rule, monitor_from. Uses only matches before monitoring starts.\"\"\"\n    rows = []\n    tm = tm.assign(**{signal: tm[signal].astype(float)})           # nullable Int64/Float64 -> float with NaN\n    by_ts = {k: g.sort_values(\"team_match_no\") for k, g in tm.groupby([\"season_id\", \"team\"])}\n    sd_prev = {}\n    for s in sorted(tm.season_id.unique()):\n        p = tm[tm.season_id == _prev_season(s)].dropna(subset=[signal])\n        if len(p) >= params.min_prev:\n            sd_prev[s] = float(np.sqrt(p.groupby(\"team\")[signal].var(ddof=1).mean()))\n        else:            # no previous season: every team of s is on first_n, so these rounds are not monitored\n            early = tm[(tm.season_id == s) & (tm.team_match_no <= params.n_first)].dropna(subset=[signal])\n            sd_prev[s] = float(np.sqrt(early.groupby(\"team\")[signal].var(ddof=1).mean()))\n    for (s, team), g in by_ts.items():\n        prev = by_ts.get((_prev_season(s), team))\n        prev_vals = prev[signal].dropna() if prev is not None else pd.Series(dtype=float)\n        if len(prev_vals) >= params.min_prev:\n            mu0, rule, start = float(prev_vals.mean()), \"previous_season\", 1\n        else:\n            mu0 = float(g[g.team_match_no <= params.n_first][signal].mean())\n            rule, start = \"first_n\", params.n_first + 1\n        rows.append({\"season_id\": s, \"team\": team, \"signal\": signal, \"mu0\": mu0, \"sigma0\": sd_prev[s],\n                     \"baseline_rule\": rule, \"monitor_from\": start})\n    return pd.DataFrame(rows)\n\n\ndef choose_h(params: Params = Params(), lo: float = 2.0, hi: float = 8.0, tol: float = 0.01) -> tuple[float, float]:\n    \"\"\"Bisection on h so that the simulated two-sided ARL0 equals params.arl0 (same seed every step).\"\"\"\n    while hi - lo > tol:\n        mid = (lo + hi) / 2\n        if arl_two_sided(mid, params.k, params.arl_runs, params.seed) < params.arl0:\n            lo = mid\n        else:\n            hi = mid\n    h = round((lo + hi) / 2, 3)\n    return h, arl_two_sided(h, params.k, params.arl_runs, params.seed + 1)"
         },
         {
           "file": "pipelines/analytics/cusum.py",
@@ -1522,7 +1544,7 @@
           "src": "def compare_with_managers(events: pd.DataFrame, alarms: pd.DataFrame, base: pd.DataFrame,\n                          params: Params = Params()) -> tuple[pd.DataFrame, dict]:\n    \"\"\"Each in-season permanent departure vs the change points of the same team-season.\"\"\"\n    ev = events[events.in_season & events.permanent_departure & events.event_match_no.notna()]\n    ev = ev.merge(base[[\"season_id\", \"team\", \"monitor_from\"]], on=[\"season_id\", \"team\"])\n    ev = ev[ev.event_match_no >= ev.monitor_from].copy()\n    # several departures of one team in the same window would be double counted: keep the first per team-season\n    ev = ev.sort_values(\"event_match_no\").drop_duplicates([\"season_id\", \"team\"]).reset_index(drop=True)\n    cps = {key: g.change_match_no.to_numpy() for key, g in alarms.groupby([\"season_id\", \"team\"])} if len(alarms) else {}\n    dirs = {key: g.alarm.to_numpy() for key, g in alarms.groupby([\"season_id\", \"team\"])} if len(alarms) else {}\n\n    def hit(key, e):\n        c = cps.get(key, np.array([]))\n        return bool((np.abs(c - e) <= params.window).any())\n\n    rows = []\n    for r in ev.itertuples(index=False):\n        key = (r.season_id, r.team)\n        c, d = cps.get(key, np.array([])), dirs.get(key, np.array([]))\n        near = np.abs(c - r.event_match_no) <= params.window\n        rows.append({\"season_id\": r.season_id, \"team\": r.team, \"vacancy_date\": r.vacancy_date,\n                     \"event_match_no\": int(r.event_match_no), \"monitor_from\": int(r.monitor_from),\n                     \"change_points\": \",\".join(map(str, c)), \"coincides\": bool(near.any()),\n                     \"down_before\": bool(((c <= r.event_match_no) & (c >= r.event_match_no - params.window)\n                                          & (d == \"down\")).any()),\n                     \"up_after\": bool(((c >= r.event_match_no) & (c <= r.event_match_no + params.window)\n                                       & (d == \"up\")).any()),\n                     \"nearest_distance\": int(np.min(np.abs(c - r.event_match_no))) if len(c) else pd.NA})\n    out = pd.DataFrame(rows)\n    rng = np.random.default_rng(params.seed)\n    null = np.zeros(params.n_perm)\n    for r in out.itertuples(index=False):\n        e_star = rng.integers(r.monitor_from, 39, size=params.n_perm)        # matches monitor_from..38\n        c = cps.get((r.season_id, r.team), np.array([]))\n        if len(c):\n            null += (np.abs(e_star[:, None] - c[None, :]) <= params.window).any(axis=1)\n    n = len(out)\n    obs = int(out.coincides.sum()) if n else 0\n    null_share = null / max(n, 1)\n    info = {\"events\": n, \"coincide\": obs, \"coincide_share\": obs / n if n else np.nan,\n            \"null_mean_share\": float(null_share.mean()), \"null_p95_share\": float(np.quantile(null_share, 0.95)),\n            \"p_value\": float((1 + (null >= obs).sum()) / (params.n_perm + 1)),\n            \"down_before\": int(out.down_before.sum()) if n else 0, \"up_after\": int(out.up_after.sum()) if n else 0}\n    return out, info"
         }
       ],
-      "done_html": "<code>gold.bq3_team_cusum</code> có C⁺, C⁻, h, báo động, điểm đổi cho mọi đội × mùa giám sát; bảng đối chiếu thay HLV có tỉ lệ trùng thật, tỉ lệ nền và p; số khớp bảng."
+      "done_html": "<code>gold.bq3_cusum_path</code> có C⁺, C⁻, báo động cho mọi đội × trận giám sát; <code>gold.bq3_alarms</code> có điểm đổi; <code>gold.bq3_manager_vs_change</code> có tỉ lệ trùng thật, tỉ lệ nền và p; số khớp bảng."
     },
     {
       "id": "bq-4",
@@ -1533,7 +1555,7 @@
       "q": "Lợi thế sân nhà có thực sự tồn tại về mặt thống kê không và nó có sụp đổ về mức may rủi (50-50) trong mùa giải COVID 2020/21 không có khán giả hay không?",
       "q_detail": "Thay vì đợi hết cả mùa giải 380 trận mới tổng kết, SPRT kiểm định tuần tự qua từng trận đấu: cộng dồn bằng chứng sau mỗi trận cho đến khi chạm ngưỡng kết luận (chấp nhận hay bác bỏ giả thuyết). Ta chạy thử nghiệm này tách biệt cho mùa COVID (Attendance = 0) và các mùa bình thường để xem mất khán giả thì đội chủ nhà mất lợi thế nhanh đến mức nào.",
       "sources": "DS-01: Result (H/D/A), ngày giờ bóng lăn; lịch khán giả theo ngày",
-      "gold": "gold.bq4_home_sprt, gold.bq4_home_table",
+      "gold": "gold.bq4_sprt_runs, gold.bq4_home_table, gold.bq4_oc_asn",
       "chart": "Trận tới quyết định theo mùa; đường OC",
       "status": "Có đáp án tham chiếu (starter)",
       "learn": [
@@ -1553,12 +1575,12 @@
           "title": "OC và ASN",
           "core_html": "OC(p) là xác suất chấp nhận H0 khi tỉ lệ thật là p; ASN(p) là số trận phân thắng bại trung bình tới khi kết luận. Đúng thiết kế thì OC(0,5) ≈ 1 − α = 0,95 và OC(p1) ≈ β = 0,10.",
           "more_label": "Vùng lưng chừng, và chuyện mùa 2015/16",
-          "more_html": "<p>Khi p thật nằm giữa 0,5 và 0,62, phép thử lưỡng lự. Tại p = 0,575: OC ≈ 0,42 (Wald và mô phỏng như nhau), ASN lớn nhất, 107 theo Wald và 116 theo mô phỏng. Mùa 2015/16 chấp nhận H0 sau 19 trận phân thắng bại dù cả mùa p̂ = 0,575: SPRT kết luận trên đầu mùa, và với p thật trong vùng này, gần một nửa số lần nó chấp nhận H0. Cắt ở 286 trận phân thắng bại (trung vị một mùa), xác suất không kết luận lớn nhất là 6,1%, cũng tại p = 0,575.</p>"
+          "more_html": "<p>Khi p thật nằm giữa 0,5 và 0,62, phép thử lưỡng lự. ASN lớn nhất ở p ≈ 0,562, nơi bước LLR trung bình bằng 0: 106,7 trận theo Wald; tại 0,575 gần như bằng (106,7 theo Wald, 116 theo mô phỏng), OC ≈ 0,42. Mùa 2015/16 chấp nhận H0 sau 19 trận phân thắng bại, dù cả mùa p̂ = 157/273 = 0,575 và kiểm định nhị thức so với 0,5 cho p = 0,015: SPRT kết luận trên đầu mùa, và với p thật trong vùng này, gần một nửa số lần nó chấp nhận H0. Cắt ở 286 trận phân thắng bại (trung vị một mùa), xác suất không kết luận lớn nhất là 6,1%, cũng tại p = 0,575.</p>"
         }
       ],
       "team_html": "Tài liệu nhóm: H0: p(chủ nhà thắng) = 0,5 so với H1: p = 0,46; tách mùa COVID bằng <code>Attendance = 0</code>; gọi SPRT là “kiểm định kiểu Bayes”; cột <code>FTR</code>, <code>HomeAdvantageIndex</code>.",
       "fix_html": [
-        "P(chủ nhà thắng) = 0,5 không phải 50-50 vì có hoà; 0,46 &lt; 0,5 thì H1 không còn là lợi thế: p tính trên trận phân thắng bại, H0 = 0,5, H1 = p1 lịch sử.",
+        "Tài liệu nhóm đặt H1: p = 0,46 trên mọi trận. Vì có hoà, P(chủ nhà thắng) lịch sử ≈ 0,46 &lt; 0,5: ngay mức có lợi thế cũng nằm dưới 0,5, nên 0,5 trên mọi trận không phải “50-50”. Sửa: p tính trên trận phân thắng bại, H0 = 0,5, H1 = p1 lịch sử.",
         "<code>Attendance = 0</code> chỉ có 363 trận, và 86 trận không khán giả lại ghi số khán giả &gt; 0: dùng lịch theo ngày (17/06/2020 → 16/05/2021, bỏ hai cửa sổ có giới hạn), chạy thêm cả cửa sổ làm kiểm độ nhạy.",
         "SPRT của Wald là kiểm định tần suất, không phải Bayes.",
         "Không có <code>HomeAdvantageIndex</code>, <code>FTR</code>: dùng <code>Result</code> (H/D/A).",
@@ -1571,14 +1593,14 @@
         "Lượt chạy: từng mùa từ trận đầu; đợt không khán giả 17/06/2020–16/05/2021 (bỏ cửa sổ có giới hạn); cả cửa sổ hạn chế làm kiểm độ nhạy.",
         "OC, ASN: công thức Wald và 20.000 lần mô phỏng mỗi p."
       ],
-      "result_html": "22/26 mùa chấp nhận H1 (có lợi thế): nhanh nhất 2006/07 sau 18 trận phân thắng bại, chậm nhất 2011/12 sau 235. Bốn mùa chấp nhận H0: 2015/16 (sau 19), 2020/21 (21), 2021/22 (69), 2024/25 (163). Đợt không khán giả: H0 sau 140 trận phân thắng bại (trận thứ 176, ngày 22/11/2020), p̂ cả đợt 0,497; tính cả hai cửa sổ có giới hạn cho kết quả y hệt. Riêng 92 trận đá lại của 2019/20: không kết luận (LLR 1,28).",
+      "result_html": "22/26 mùa chấp nhận H1 (có lợi thế): nhanh nhất 2006/07 sau 18 trận phân thắng bại, chậm nhất 2011/12 sau 235. Bốn mùa dừng ở H0: 2015/16 (sau 19), 2020/21 (21), 2021/22 (69), 2024/25 (163). Dừng ở H0 không có nghĩa là hết lợi thế: tính cả mùa, 2015/16 có p̂ = 0,575 (p nhị thức so với 0,5 là 0,015), 2021/22 có 0,558, 2024/25 có 0,540; chỉ 2020/21 có p̂ dưới 0,5 (0,485). Nếu p thật của mỗi mùa bằng p̂ cả mùa, số mùa có khán giả kỳ vọng dừng ở H0 chỉ do sai lầm loại II là 4,97 trên 25 (tổng OC); thực tế là 3. Đợt không khán giả: H0 sau 140 trận phân thắng bại (trận thứ 176, ngày 22/11/2020), p̂ cả đợt 0,497; tính cả hai cửa sổ có giới hạn cho kết quả y hệt. Riêng 92 trận đá lại của 2019/20: không kết luận (LLR 1,28).",
       "res": ["bq4fan"],
       "charts": [
         {
           "res": "sprtSeasons",
-          "title": "Bốn mùa không thấy lợi thế sân nhà, có 2020/21",
+          "title": "SPRT nghiêng về H0 ở 4 mùa; chỉ 2020/21 có p̂ dưới 0,5",
           "real": "Số thật · results/bq4_sprt_runs.csv",
-          "caption_html": "Mỗi thanh một lượt SPRT: dài bằng số trận phân thắng bại tới khi kết luận; nhãn ghi kết luận. H1: có lợi thế (p ≈ p1); H0: hết lợi thế (p ≈ 0,5). p1 = 0,6219, α = 0,05, β = 0,10."
+          "caption_html": "Mỗi thanh một lượt SPRT: dài bằng số trận phân thắng bại tới khi kết luận; nhãn ghi kết luận. H1: có lợi thế (p ≈ p1); H0: dữ liệu đầu lượt hợp với 0,5 hơn p1, chưa phải “hết lợi thế”; bảng trên ghi p̂ cả lượt của mỗi lượt dừng ở H0. p1 = 0,6219, α = 0,05, β = 0,10."
         },
         {
           "res": "oc",
@@ -1587,16 +1609,16 @@
           "caption_html": "Trái: OC(p), xác suất chấp nhận H0. Phải: ASN(p), số trận phân thắng bại trung bình tới khi kết luận. Đường liền: công thức Wald; chấm: 20.000 lần mô phỏng mỗi p. Vạch đứng: p = 0,5 và p1."
         }
       ],
-      "note_html": "",
+      "note_html": "30 lượt chạy, mỗi lượt α = 0,05, β = 0,10: vài kết luận sai trong cả họ là chuyện chờ sẵn (giới hạn L-10, L-11).",
       "traps": [
         {"trap_html": "Tính p1 gộp cả mùa COVID.", "fix_html": "p1 khoá từ 2000/01–2018/19, trước khi chạy."},
         {
           "trap_html": "Xếp các trận cùng giờ tuỳ ý.",
-          "fix_html": "Thứ tự khác cho điểm dừng khác (đợt không khán giả: trận phân thắng bại thứ 123 hay 140). Cộng cả khung giờ."
+          "fix_html": "Thứ tự khác cho điểm dừng khác: đợt không khán giả dừng ở trận phân thắng bại thứ 123, 124, 126 hay 140 tuỳ cách xếp. Cộng cả khung giờ rồi mới so ngưỡng: luôn là 140."
         },
         {
-          "trap_html": "Đọc H0 của 2024/25 là “mất lợi thế vì…”.",
-          "fix_html": "Chỉ là quan sát; nguyên nhân là giả thuyết."
+          "trap_html": "Đọc H0 của 2015/16, 2021/22, 2024/25 là “mất lợi thế”.",
+          "fix_html": "H0 là “đầu lượt hợp với 0,5 hơn p1”. Xem p̂ cả mùa và p nhị thức; khoảng 5 trên 25 mùa dừng ở H0 chỉ do sai lầm loại II."
         },
         {
           "trap_html": "Đọc 22/26 mùa H1 là bằng chứng mạnh.",
@@ -1610,40 +1632,50 @@
           "src": "def bounds(alpha: float, beta: float) -> tuple[float, float]:\n    \"\"\"(lower, upper) on the log-likelihood-ratio scale.\"\"\"\n    return float(np.log(beta / (1 - alpha))), float(np.log((1 - beta) / alpha))\n\n\ndef block_path(matches: pd.DataFrame, p1: float, p0: float = 0.5) -> pd.DataFrame:\n    \"\"\"LLR after each kickoff slot. Matches that kick off at the same time have no order between them,\n    so the boundary is checked only after the whole slot (a group-sequential look). This makes the stop\n    point independent of how ties are sorted in the file.\"\"\"\n    m = matches.assign(y=matches.result.map({\"H\": 1, \"A\": 0}))\n    m[\"step\"] = np.where(m.y == 1, np.log(p1 / p0), np.where(m.y == 0, np.log((1 - p1) / (1 - p0)), 0.0))\n    g = m.groupby(\"kickoff_ts\").agg(matches=(\"match_id\", \"size\"), decisive=(\"y\", \"count\"), step=(\"step\", \"sum\"),\n                                    match_date=(\"match_date\", \"first\")).sort_index()\n    g[\"matches_cum\"] = g.matches.cumsum()\n    g[\"decisive_cum\"] = g.decisive.cumsum()\n    g[\"llr\"] = g.step.cumsum()\n    return g.reset_index()\n\n\ndef wald_oc_asn(p: float, p0: float, p1: float, alpha: float, beta: float) -> tuple[float, float]:\n    \"\"\"Wald approximations: OC(p) = P(accept H0), ASN(p) = expected decisive matches to a decision.\"\"\"\n    a, b = np.log((1 - beta) / alpha), np.log(beta / (1 - alpha))\n    u, v = np.log(p1 / p0), np.log((1 - p1) / (1 - p0))\n    ez = p * u + (1 - p) * v\n    f = lambda hh: p * (p1 / p0) ** hh + (1 - p) * ((1 - p1) / (1 - p0)) ** hh - 1    # noqa: E731\n    if abs(ez) < 1e-12:\n        oc = a / (a - b)\n        asn = -a * b / (p * u * u + (1 - p) * v * v)\n        return oc, asn\n    hh = optimize.brentq(f, 1e-6, 50) if ez < 0 else optimize.brentq(f, -50, -1e-6)\n    A, B = np.exp(a), np.exp(b)\n    oc = (A ** hh - 1) / (A ** hh - B ** hh)\n    asn = (oc * b + (1 - oc) * a) / ez\n    return float(oc), float(asn)"
         }
       ],
-      "done_html": "<code>gold.bq4_home_sprt</code> có LLR theo khung giờ, hai ngưỡng, quyết định, số trận tới quyết định cho mỗi mùa và đợt không khán giả; OC, ASN theo Wald và mô phỏng; số khớp bảng."
+      "done_html": "<code>gold.bq4_sprt_runs</code> có một dòng mỗi lượt chạy: quyết định, điểm dừng, p̂ cả lượt, p nhị thức, OC(p̂); <code>gold.bq4_oc_asn</code> có OC, ASN theo Wald và mô phỏng; <code>gold.bq4_home_table</code> một dòng mỗi mùa; số khớp bảng."
     }
   ],
   "add_bq": {
     "steps": [
       {
-        "t": "Viết câu hỏi",
+        "t": "Viết câu hỏi vào sổ",
         "do_html": "Một câu hỏi, nguyên văn của người đặt; ai dùng kết quả để quyết định gì; thuộc hồi nào.",
         "done_html": "Có dòng mới trong <a href=\"#so-bq\">sổ BQ</a> với mã BQ-n, trạng thái “Đề xuất”."
       },
       {
         "t": "Kiểm nguồn",
-        "do_html": "Cột cần có trong file thật không, đủ mùa không, chất lượng ra sao (đếm, đừng tin mô tả). Thiếu hoặc sai thì tìm nguồn thứ hai và viết module Bronze mới.",
-        "done_html": "Mỗi cột cần dùng có tên thật, độ phủ theo mùa, luật DQ nếu có lỗi; nguồn mới (nếu có) có giấy phép, SHA hoặc revision, bảng Bronze."
+        "do_html": "Cột cần có trong file thật không, đủ mùa không, có khớp trận không (đếm và đo, đừng tin mô tả). Thiếu hay sai thì tìm nguồn thứ hai. Không có nguồn hợp lệ: không tự đổi câu hỏi; đề xuất đại lượng thay thế, gửi người đặt xác nhận ở <a href=\"#hoi-nhom\">Hỏi nhóm</a>, ghi Decision log, trạng thái “Chờ người đặt”. Không nhận và không có nguồn: “Không trả lời được với dữ liệu hiện có”.",
+        "done_html": "Mỗi cột cần dùng có tên thật, độ phủ theo mùa, luật DQ nếu có lỗi; nguồn mới (nếu có) có giấy phép, SHA hoặc revision; hoặc đại lượng thay thế đã được người đặt xác nhận; hoặc dòng sổ đã đóng với lý do."
       },
       {
-        "t": "Bảng Gold",
-        "do_html": "Grain, khoá, cột; model <code>gold_staging</code> đọc <code>silver.*</code>; test của riêng BQ (số dòng, khoá, chống rò rỉ).",
-        "done_html": "Model build xanh qua cổng WAP; grain ghi trong <code>docs/data-model.md</code>."
+        "t": "Model Silver và Gold",
+        "do_html": "Luật: nguồn mới → Bronze + model Silver + luật DQ của nguồn ấy; mọi thứ khác chỉ ở tầng câu hỏi. Nguồn mới thì một module Bronze và một model Silver; dữ liệu mức sự kiện (phút ghi bàn) là grain mới, ví dụ <code>fact_goal</code>. Bảng của BQ: một model <code>gold_staging.bqN_*</code> đọc <code>silver.*</code>, không đọc Gold của BQ khác.",
+        "done_html": "Grain, khoá ghi trong <code>docs/data-model.md</code>; build xanh."
       },
       {
-        "t": "Phương pháp và tham số",
-        "do_html": "Module <code>pipelines/analytics/&lt;tên&gt;.py</code>: <code>Params</code>, hàm thuần, <code>main()</code>; ghi tham số vào kế hoạch trước khi chạy dữ liệu thật.",
+        "t": "dbt test qua cổng WAP",
+        "do_html": "Test riêng của BQ: số dòng, khoá, chống rò rỉ. Luật DQ mới của nguồn mới có mã và mức (chặn, gắn cờ, cách ly cột).",
+        "done_html": "Cổng WAP promote bảng mới mà không sửa cổng."
+      },
+      {
+        "t": "Phương pháp và kiểm chứng",
+        "do_html": "Module <code>pipelines/analytics/&lt;tên&gt;.py</code>: <code>Params</code>, hàm thuần, <code>main()</code>; thêm một dòng đăng ký BQ trong <code>pipelines/analytics/__init__.py</code>; ghi tham số vào kế hoạch trước khi chạy dữ liệu thật.",
         "done_html": "Test tầng 1 (tính tay) và tầng 2 (mô phỏng có đáp án) xanh; tham số trong <code>analysis-plan.md</code>, có commit trước lượt chạy thật."
       },
       {
-        "t": "Hình và kết luận",
-        "do_html": "Một panel, tiêu đề là câu trả lời; một đoạn kết luận gắn nhãn Quan sát / Giả thuyết; giới hạn riêng của BQ.",
-        "done_html": "Panel trong dashboard sản phẩm; đoạn kết luận và giới hạn trong báo cáo."
+        "t": "Hình",
+        "do_html": "Một panel, tiêu đề là câu trả lời; dòng nguồn ghi cả nguồn mới.",
+        "done_html": "Panel trong dashboard sản phẩm; panel cũ không đổi."
       },
       {
-        "t": "Đóng dòng sổ",
-        "do_html": "Cập nhật sổ BQ: nguồn, phương pháp, bảng Gold, hình, trạng thái; ghi quyết định vào Decision log.",
-        "done_html": "Trạng thái “Có kết quả”; nền tảng không có file nào đổi ngoài module Bronze mới (nếu cần)."
+        "t": "Kết luận",
+        "do_html": "Một đoạn gắn nhãn Quan sát / Giả thuyết, nói cả kết quả âm; giới hạn riêng của BQ thành L-xx.",
+        "done_html": "Đoạn kết luận và giới hạn trong báo cáo; số lấy từ lượt chạy đóng băng."
+      },
+      {
+        "t": "Cập nhật sổ BQ",
+        "do_html": "Nguồn, phương pháp, bảng Gold, hình, trạng thái; ghi quyết định vào Decision log.",
+        "done_html": "Trạng thái “Có kết quả” (hay “Không trả lời được với dữ liệu hiện có”, kèm lý do)."
       }
     ],
     "example": [
@@ -1677,14 +1709,18 @@
         "Tách bảng Wikipedia từ HTML tự bịa; mức nền không nhìn mùa đang giám sát.",
         "<code>tests/ingestion/test_wiki_parse.py</code>, <code>tests/analytics/test_cusum.py</code>"
       ],
-      ["Không đổi", "Bronze Zenodo, <code>silver.fact_match</code>, cổng WAP, Dagster, Superset, ba BQ còn lại.", "—"]
+      [
+        "Không đổi",
+        "Bronze Zenodo, <code>silver.fact_match</code>, cổng WAP, Dagster, Superset, ba BQ còn lại; phần thêm ở nền tảng chỉ là của nguồn mới.",
+        "—"
+      ]
     ],
     "done_html": [
       "Câu hỏi nguyên văn nằm trong sổ BQ, có người dùng và quyết định.",
       "Mọi cột dùng tới có tên thật, độ phủ, luật chất lượng; nguồn mới có giấy phép và bản ghim.",
       "Bảng Gold có grain, qua cổng WAP; test tính tay, mô phỏng, chống rò rỉ xanh.",
       "Tham số khoá trước lượt chạy thật; panel và đoạn kết luận gắn nhãn Quan sát / Giả thuyết.",
-      "Diff của BQ mới không chạm file nền tảng nào ngoài module Bronze mới."
+      "Diff của BQ mới chỉ chạm tầng câu hỏi, một dòng đăng ký BQ, và phần của nguồn mới nếu có (Bronze, model Silver, luật DQ của nguồn ấy)."
     ],
     "codes": [
       {
@@ -1701,22 +1737,40 @@
     ["Bronze", "Bảng thay HLV Wikipedia", "278 dòng, 26/26 mùa; 195 lần thay giữa mùa"],
     ["Cổng DQ", "Luật chặn vi phạm", "0 / 10 luật"],
     ["Cổng DQ", "DQ-103 / DQ-104 / DQ-106 / DQ-201", "7.023 / 86 / 521 / 137"],
-    ["BQ-1", "Trận bị cờ, bộ A / bộ B", "7 / 6"],
+    ["Cổng DQ", "DQ-301 cách ly xG", "7 mùa, 2.660 trận (2019/20–2025/26)"],
+    ["BQ-1", "Trận bị cờ, bộ A / bộ B", "7 / 0 (bộ B không chạy: DQ-301)"],
     ["BQ-2", "Thẻ vàng trước VAR: nghiêm / dễ dãi", "3 / 5 (40 trọng tài trên biểu đồ)"],
+    ["BQ-2", "Thẻ đỏ: ngoài vùng; trọng tài có thể bị gọi “dễ dãi”", "0 ở cả hai thời kỳ; 36/40 và 21/25"],
     ["BQ-3", "h; báo động hiệu số bàn; trùng thay HLV", "4,171; 155; 11/150 (p = 0,115)"],
-    ["BQ-4", "p1; mùa 2020/21; đợt không khán giả", "0,6219; H0 sau 21; H0 sau 140"],
-    ["Test", "pytest khi có dữ liệu", "58 passed"],
-    ["Thời gian", "Cả lô, không tải", "36,95 giây"]
+    [
+      "BQ-4",
+      "p1; mùa 2020/21; đợt không khán giả; mùa có khán giả dừng ở H0 (thật / kỳ vọng)",
+      "0,6219; H0 sau 21; H0 sau 140; 3 / 4,97"
+    ],
+    ["Test", "pytest khi có dữ liệu", "65 passed"],
+    ["Thời gian", "Cả lô, không tải", "35,35 giây"]
   ],
   "plan": [
-    ["BQ-1", "Chiều", "Bàn, sút trúng đích, lỗi, thẻ (vàng + đỏ), tổng hai đội; bộ B thêm xG, từ 2019/20"],
+    [
+      "BQ-1",
+      "Chiều",
+      "Bàn, sút trúng đích, lỗi, thẻ (vàng + đỏ), tổng hai đội; bộ B thêm xG, chỉ trên mùa qua DQ-301 (không mùa nào)"
+    ],
     ["BQ-1", "Chuẩn hoá", "z bền trong mùa: trung vị, 1,4826 × MAD"],
     ["BQ-1", "MCD", "Hỗ trợ (n + p + 1)/2, 200 điểm xuất phát, tái trọng số ở χ² 0,975, seed 20260101"],
-    ["BQ-1", "Cờ", "Benjamini–Hochberg q = 0,05 trên mọi trận của bộ; chiều cực đoan |z| ≥ 2; nhiều chiều ≥ 3"],
+    [
+      "BQ-1",
+      "Cờ",
+      "Benjamini–Hochberg q = 0,05 trên mọi trận của bộ; chiều cực đoan |z| ≥ 2; nhiều chiều ≥ 3; p từ χ² là xấp xỉ (L-01)"
+    ],
     ["BQ-2", "Thời kỳ", "Trước VAR 2000/01–2018/19, VAR từ 2019/20; thẻ vàng, thẻ đỏ riêng"],
     ["BQ-2", "Ngưỡng trận", "≥ 30 trận trong thời kỳ"],
-    ["BQ-2", "Giới hạn", "1 ± h·√(φ/E)·√(1 − E/E tổng); α = 0,05 cả biểu đồ; h mô phỏng 20.000 lần, seed 20260102"],
-    ["BQ-3", "Tín hiệu", "Hiệu số bàn (26 mùa), hiệu số xG (từ 2019/20)"],
+    [
+      "BQ-2",
+      "Giới hạn",
+      "Phân vị mô phỏng của O/E dưới H0 (nhị thức âm với φ), bất đối xứng; α = 0,05 cả biểu đồ; 20.000 lần, seed 20260102; kèm dạng 1 ± h·√(φ/E)·√(1 − E/E tổng)"
+    ],
+    ["BQ-3", "Tín hiệu", "Hiệu số bàn (26 mùa); hiệu số xG chỉ trên mùa qua DQ-301 (không mùa nào)"],
     ["BQ-3", "Mức nền", "Mùa trước của đội (≥ 30 giá trị), không có thì 10 trận đầu"],
     ["BQ-3", "CUSUM", "k = 0,5; h cho ARL0 = 200 (10.000 chuỗi mỗi lần thử); về 0 sau báo động"],
     [
@@ -1729,7 +1783,7 @@
     [
       "BQ-4",
       "Lượt chạy",
-      "Từng mùa; không khán giả 17/06/2020–16/05/2021 bỏ cửa sổ giới hạn; cả cửa sổ làm kiểm độ nhạy"
+      "Từng mùa; không khán giả 17/06/2020–16/05/2021 bỏ cửa sổ giới hạn; cả cửa sổ làm kiểm độ nhạy; mỗi lượt ghi p̂ cả lượt, p nhị thức, OC(p̂)"
     ],
     ["BQ-4", "OC, ASN", "Wald và 20.000 lần mô phỏng mỗi p, p = 0,40…0,70 bước 0,025; seed 20260104"]
   ],
@@ -1737,7 +1791,7 @@
     [
       "L-01",
       "BQ-1",
-      "p từ χ² trên số đếm: đuôi d² nặng hơn χ² (2,2% trận vượt phân vị 0,99). Trận bị cờ là ứng viên, có thể là lỗi ghi số."
+      "p từ χ² trên số đếm: đuôi d² nặng hơn χ² (2,2% trận vượt phân vị 0,99, lẽ ra 1%), nên p nhỏ hơn thật và BH không giữ FDR đúng 5%. Trận bị cờ là ứng viên, có thể là lỗi ghi số."
     ],
     [
       "L-02",
@@ -1768,6 +1822,26 @@
       "L-07",
       "Dữ liệu",
       "Cột Attendance không đáng tin (DQ-104, DQ-106); không BQ nào dùng nó. Wikipedia ghi khoảng 35 trận 2020/21 có khán giả, file chỉ có 23."
+    ],
+    [
+      "L-08",
+      "BQ-1, BQ-3",
+      "xG của file từ 2019/20 không thuộc về trận của nó (DQ-301); 2018/19 hợp lý nhưng thiếu nửa mùa. Bộ B và hiệu số xG bỏ; “xG cao” đo bằng sút trúng đích. Có nguồn xG thứ hai thì thêm theo công thức thêm BQ."
+    ],
+    [
+      "L-09",
+      "BQ-2",
+      "Thẻ đỏ: E khoảng 5–75 mỗi trọng tài, vùng rất rộng; “không ai ngoài vùng” là thiếu độ nhạy, không phải trọng tài như nhau. Với vài trọng tài E nhỏ nhất, 0 thẻ đỏ vẫn trong vùng."
+    ],
+    [
+      "L-10",
+      "BQ-4",
+      "Dừng ở H0 là “đầu lượt hợp với 0,5 hơn p1”, không phải hết lợi thế; khoảng 5 trên 25 mùa có khán giả dừng ở H0 chỉ do sai lầm loại II."
+    ],
+    [
+      "L-11",
+      "Cả bốn",
+      "Đa kiểm định ở mức họ: BQ-2 bốn biểu đồ, BQ-1 một họ BH mỗi bộ chiều, BQ-4 30 lượt SPRT; mỗi mức sai lầm chỉ giữ trong biểu đồ, họ hay lượt của nó."
     ]
   ],
   "report": [
@@ -1775,11 +1849,15 @@
     ["2", "Nguồn và giấy phép", "DS-01, DS-02, phiên bản, SHA, revision, điều khoản, cách trích."],
     ["3", "Kiến trúc lakehouse", "Sơ đồ, vì sao chọn khi dữ liệu nhỏ, phân quyền, Phase 2 nếu làm."],
     ["4", "Mô hình dữ liệu", "Medallion, grain, mô hình sao, lineage."],
-    ["5", "Chất lượng dữ liệu", "20 luật, số vi phạm, cách xử lý; cổng WAP chặn lỗi cài thử."],
+    [
+      "5",
+      "Chất lượng dữ liệu",
+      "Các luật DQ (chặn, gắn cờ, cách ly cột), số vi phạm, cách xử lý; cổng WAP chặn lỗi cài thử; xG của nguồn sai từ 2019/20."
+    ],
     ["6", "Kế hoạch đã khoá và sai lệch", "Bảng tham số, tag plan-locked, mọi thay đổi sau tag."],
     ["7", "Kiểm chứng phương pháp", "Ba tầng test, lỗi đã bắt được."],
     ["8–11", "Bốn BQ", "Mỗi chương: câu hỏi, khái niệm, sửa so với tài liệu nhóm, kết quả, hình, giới hạn."],
-    ["12", "Giới hạn", "L-01…L-07 và giới hạn của hệ bạn dựng."],
+    ["12", "Giới hạn", "L-01…L-11 và giới hạn của hệ bạn dựng."],
     ["13", "Tái lập", "Môi trường, lệnh chạy, lượt chạy đóng băng."]
   ],
   "slides": [
@@ -1799,10 +1877,10 @@
     ["data/bronze/zenodo_matches_raw.parquet", "asset bronze_zenodo_matches → Iceberg bronze.zenodo_matches_raw"],
     ["data/bronze/wiki_manager_changes.parquet", "asset bronze_wiki_manager_changes, mỗi mùa một partition"],
     ["transform/silver.py", "dbt stg_zenodo_matches → silver.fact_match, silver.fact_team_match"],
-    ["transform/managers.py", "dbt silver.dim_manager_event + test DQ-201"],
+    ["transform/managers.py", "dbt silver.manager_events + test DQ-201"],
     [
       "transform/quality.py",
-      "dbt test trên gold_staging.* (error = DQ-0xx; warn = DQ-1xx, DQ-2xx); promote khi mọi error đạt"
+      "dbt test trên gold_staging.* (error = DQ-0xx; warn = DQ-1xx, DQ-2xx); promote khi mọi error đạt; DQ-301 (cách ly cột) thành bảng mùa × cột mà model Gold lọc theo"
     ],
     [
       "analytics/*.py",
@@ -1835,7 +1913,7 @@
     "DQ-007": "ngày trận nằm trong mùa (1/7 năm đầu tới 31/8 năm sau)",
     "DQ-008": "cú sút, sút trúng đích, lỗi, phạt góc, thẻ không trống",
     "DQ-009": "bàn hiệp một ≤ bàn cả trận",
-    "DQ-010": "đủ xG hai đội từ 2019/20",
+    "DQ-010": "đủ xG hai đội từ 2019/20 (chỉ kiểm có mặt; DQ-301 kiểm giá trị)",
     "DQ-101": "sút trúng đích nhiều hơn tổng cú sút",
     "DQ-102": "bàn thắng nhiều hơn sút trúng đích (phản lưới giải thích được một phần)",
     "DQ-103": "xG trống trước 2019/20 (thời kỳ chưa có nguồn xG)",
@@ -1845,7 +1923,8 @@
     "DQ-107": "một đội từ 3 thẻ đỏ trở lên trong một trận",
     "DQ-108": "giờ bóng lăn không đúng dạng HH:MM (Silver đã sửa)",
     "DQ-201": "thay HLV giữa mùa: cột HLV của Zenodo lệch Wikipedia (đội–mùa)",
-    "DQ-202": "tên trọng tài gần giống nhau (difflib ≥ 0,85)"
+    "DQ-202": "tên trọng tài gần giống nhau (difflib ≥ 0,85)",
+    "DQ-301": "xG hợp lý theo mùa: r(xG, bàn) và r(xG, sút trúng đích) ≥ 0,3; mùa trượt bị cách ly cột xG"
   },
   "res": {
     "meta": {
@@ -1861,7 +1940,7 @@
         "lxml": "6.2.0",
         "matplotlib": "3.11.2"
       },
-      "total_s": 36.95,
+      "total_s": 35.35,
       "params": {
         "bq1": {
           "fdr_q": 0.05,
@@ -1937,15 +2016,15 @@
         },
         {
           "variant": "B",
-          "matches": 2660,
-          "seasons": 7,
-          "flagged": 6,
-          "multi": 2,
-          "two": 1,
-          "single": 3,
-          "multi_high": 2,
-          "d2_min": 25.8,
-          "over_q99": 0.0222
+          "matches": 0,
+          "seasons": 0,
+          "flagged": 0,
+          "multi": 0,
+          "two": 0,
+          "single": 0,
+          "multi_high": 0,
+          "d2_min": null,
+          "over_q99": null
         }
       ],
       "flagged": [
@@ -2032,79 +2111,17 @@
           "pattern": "two_axis",
           "extreme": 2,
           "high": 2
-        },
-        {
-          "v": "B",
-          "date": "24/05/2023",
-          "match": "Brighton 1–1 Man City",
-          "raw": [2.0, 11.0, 27.0, 3.0, 6.1],
-          "z": [-0.67, 0.67, 1.35, 0.0, 6.41],
-          "d2": 41.75,
-          "p": 6.61e-08,
-          "pattern": "single_axis",
-          "extreme": 1,
-          "high": 1
-        },
-        {
-          "v": "B",
-          "date": "25/05/2023",
-          "match": "Man United 4–1 Chelsea",
-          "raw": [5.0, 14.0, 18.0, 2.0, 6.1],
-          "z": [1.35, 1.69, -0.67, -0.67, 6.41],
-          "d2": 41.0,
-          "p": 9.38e-08,
-          "pattern": "single_axis",
-          "extreme": 1,
-          "high": 1
-        },
-        {
-          "v": "B",
-          "date": "05/11/2022",
-          "match": "Leeds 4–3 Bournemouth",
-          "raw": [7.0, 10.0, 26.0, 4.0, 5.2],
-          "z": [2.7, 0.34, 1.12, 0.67, 4.89],
-          "d2": 32.92,
-          "p": 3.9e-06,
-          "pattern": "two_axis",
-          "extreme": 2,
-          "high": 2
-        },
-        {
-          "v": "B",
-          "date": "14/09/2024",
-          "match": "Bournemouth 0–1 Chelsea",
-          "raw": [1.0, 10.0, 25.0, 14.0, 2.9],
-          "z": [-1.35, 0.34, 0.51, 6.74, 0.38],
-          "d2": 28.01,
-          "p": 3.62e-05,
-          "pattern": "single_axis",
-          "extreme": 1,
-          "high": 1
-        },
-        {
-          "v": "B",
-          "date": "09/03/2024",
-          "match": "Bournemouth 2–2 Sheffield",
-          "raw": [4.0, 21.0, 23.0, 8.0, 4.6],
-          "z": [0.67, 4.05, 0.17, 2.7, 2.39],
-          "d2": 27.27,
-          "p": 5.06e-05,
-          "pattern": "multi_axis",
-          "extreme": 3,
-          "high": 3
-        },
-        {
-          "v": "B",
-          "date": "31/12/2022",
-          "match": "Newcastle 0–0 Leeds",
-          "raw": [0.0, 6.0, 32.0, 8.0, 4.7],
-          "z": [-2.02, -1.01, 2.47, 3.37, 4.05],
-          "d2": 25.8,
-          "p": 9.77e-05,
-          "pattern": "multi_axis",
-          "extreme": 4,
-          "high": 3
         }
+      ],
+      "xg": [
+        ["2018/19", 197, 0.52, 0.558, 0.647, true, false],
+        ["2019/20", 380, 1.0, 0.051, 0.068, false, false],
+        ["2020/21", 380, 1.0, 0.015, 0.049, false, false],
+        ["2021/22", 380, 1.0, 0.09, 0.068, false, false],
+        ["2022/23", 380, 1.0, 0.014, 0.044, false, false],
+        ["2023/24", 380, 1.0, 0.038, 0.002, false, false],
+        ["2024/25", 380, 1.0, 0.02, 0.019, false, false],
+        ["2025/26", 380, 1.0, 0.009, 0.034, false, false]
       ]
     },
     "bq2": {
@@ -2122,7 +2139,10 @@
           "strict": 3,
           "lenient": 5,
           "strict_pois": 3,
-          "lenient_pois": 5
+          "lenient_pois": 5,
+          "a_each": 0.0013,
+          "lenient_ok": 40,
+          "normal_below_0": 0
         },
         {
           "era": "pre_var",
@@ -2137,7 +2157,10 @@
           "strict": 0,
           "lenient": 0,
           "strict_pois": 0,
-          "lenient_pois": 0
+          "lenient_pois": 0,
+          "a_each": 0.0013,
+          "lenient_ok": 36,
+          "normal_below_0": 6
         },
         {
           "era": "var",
@@ -2152,7 +2175,10 @@
           "strict": 0,
           "lenient": 1,
           "strict_pois": 0,
-          "lenient_pois": 1
+          "lenient_pois": 1,
+          "a_each": 0.0021,
+          "lenient_ok": 25,
+          "normal_below_0": 0
         },
         {
           "era": "var",
@@ -2167,147 +2193,150 @@
           "strict": 0,
           "lenient": 0,
           "strict_pois": 0,
-          "lenient_pois": 0
+          "lenient_pois": 0,
+          "a_each": 0.0021,
+          "lenient_ok": 21,
+          "normal_below_0": 13
         }
       ],
       "charts": {
         "pre_var_yellow": [
-          [40, 126.4, 1.0368, 0.6995, 1.3005, "within"],
-          [45, 130.0, 1.1845, 0.7038, 1.2962, "within"],
-          [50, 160.5, 0.8036, 0.7336, 1.2664, "within"],
-          [55, 169.2, 0.8629, 0.7406, 1.2594, "within"],
-          [55, 178.1, 0.9153, 0.7472, 1.2528, "within"],
-          [63, 186.0, 1.0377, 0.7526, 1.2474, "within"],
-          [80, 240.8, 1.1294, 0.7829, 1.2171, "within"],
-          [84, 253.3, 0.7739, 0.7883, 1.2117, "lenient"],
-          [88, 264.9, 0.7324, 0.7931, 1.2069, "lenient"],
-          [95, 279.8, 0.9221, 0.7987, 1.2013, "within"],
-          [99, 291.6, 0.9395, 0.8029, 1.1971, "within"],
-          [99, 294.6, 1.0558, 0.8039, 1.1961, "within"],
-          [91, 297.0, 0.963, 0.8047, 1.1953, "within"],
-          [91, 303.0, 0.9671, 0.8067, 1.1933, "within"],
-          [94, 303.3, 1.0451, 0.8068, 1.1932, "within"],
-          [116, 349.5, 0.8783, 0.8202, 1.1798, "within"],
-          [127, 381.3, 0.8418, 0.828, 1.172, "within"],
-          [132, 432.7, 1.0169, 0.8387, 1.1613, "within"],
-          [134, 441.0, 1.0273, 0.8403, 1.1597, "within"],
-          [169, 530.4, 0.9069, 0.8546, 1.1454, "within"],
-          [186, 560.0, 1.0178, 0.8586, 1.1414, "within"],
-          [182, 582.7, 0.7861, 0.8615, 1.1385, "lenient"],
-          [205, 624.4, 1.2283, 0.8663, 1.1337, "strict"],
-          [211, 645.3, 1.0879, 0.8686, 1.1314, "within"],
-          [200, 654.9, 1.0322, 0.8696, 1.1304, "within"],
-          [202, 655.2, 0.9767, 0.8696, 1.1304, "within"],
-          [204, 663.0, 1.0738, 0.8704, 1.1296, "within"],
-          [226, 737.9, 1.0449, 0.8773, 1.1227, "within"],
-          [243, 748.2, 1.1027, 0.8782, 1.1218, "within"],
-          [234, 763.7, 0.9663, 0.8795, 1.1205, "within"],
-          [253, 781.4, 0.9829, 0.8809, 1.1191, "within"],
-          [265, 815.3, 0.7065, 0.8835, 1.1165, "lenient"],
-          [262, 827.4, 0.8654, 0.8844, 1.1156, "lenient"],
-          [261, 845.8, 0.9541, 0.8857, 1.1143, "within"],
-          [297, 929.5, 1.0565, 0.8912, 1.1088, "within"],
-          [293, 943.8, 1.0098, 0.892, 1.108, "within"],
-          [306, 962.8, 1.128, 0.8932, 1.1068, "strict"],
-          [311, 1003.7, 0.9973, 0.8955, 1.1045, "within"],
-          [378, 1220.5, 1.0496, 0.9057, 1.0943, "within"],
-          [483, 1537.5, 1.1473, 0.9166, 1.0834, "strict"]
+          [40, 126.4, 1.0368, 0.7211, 1.3055, "within"],
+          [45, 130.0, 1.1845, 0.7211, 1.3015, "within"],
+          [50, 160.5, 0.8036, 0.745, 1.2792, "within"],
+          [55, 169.2, 0.8629, 0.7523, 1.2652, "within"],
+          [55, 178.1, 0.9153, 0.7712, 1.2587, "within"],
+          [63, 186.0, 1.0377, 0.7694, 1.2599, "within"],
+          [80, 240.8, 1.1294, 0.7864, 1.2334, "within"],
+          [84, 253.3, 0.7739, 0.7947, 1.2186, "lenient"],
+          [88, 264.9, 0.7324, 0.7939, 1.2174, "lenient"],
+          [95, 279.8, 0.9221, 0.8005, 1.2089, "within"],
+          [99, 291.6, 0.9395, 0.8089, 1.2034, "within"],
+          [99, 294.6, 1.0558, 0.8131, 1.2055, "within"],
+          [91, 297.0, 0.963, 0.8109, 1.198, "within"],
+          [91, 303.0, 0.9671, 0.8091, 1.2005, "within"],
+          [94, 303.3, 1.0451, 0.8141, 1.197, "within"],
+          [116, 349.5, 0.8783, 0.8266, 1.1936, "within"],
+          [127, 381.3, 0.8418, 0.8402, 1.1801, "within"],
+          [132, 432.7, 1.0169, 0.8495, 1.1737, "within"],
+          [134, 441.0, 1.0273, 0.8466, 1.1656, "within"],
+          [169, 530.4, 0.9069, 0.8588, 1.1509, "within"],
+          [186, 560.0, 1.0178, 0.8593, 1.1427, "within"],
+          [182, 582.7, 0.7861, 0.8672, 1.1464, "lenient"],
+          [205, 624.4, 1.2283, 0.8755, 1.1331, "strict"],
+          [211, 645.3, 1.0879, 0.8743, 1.1401, "within"],
+          [200, 654.9, 1.0322, 0.872, 1.1347, "within"],
+          [202, 655.2, 0.9767, 0.8669, 1.1322, "within"],
+          [204, 663.0, 1.0738, 0.8774, 1.1366, "within"],
+          [226, 737.9, 1.0449, 0.878, 1.1223, "within"],
+          [243, 748.2, 1.1027, 0.8784, 1.1271, "within"],
+          [234, 763.7, 0.9663, 0.8799, 1.1209, "within"],
+          [253, 781.4, 0.9829, 0.8808, 1.1213, "within"],
+          [265, 815.3, 0.7065, 0.8883, 1.1179, "lenient"],
+          [262, 827.4, 0.8654, 0.8911, 1.1209, "lenient"],
+          [261, 845.8, 0.9541, 0.8936, 1.1202, "within"],
+          [297, 929.5, 1.0565, 0.8962, 1.108, "within"],
+          [293, 943.8, 1.0098, 0.8942, 1.1098, "within"],
+          [306, 962.8, 1.128, 0.8978, 1.1051, "strict"],
+          [311, 1003.7, 0.9973, 0.8967, 1.1091, "within"],
+          [378, 1220.5, 1.0496, 0.9059, 1.0977, "within"],
+          [483, 1537.5, 1.1473, 0.9168, 1.0816, "strict"]
         ],
         "pre_var_red": [
-          [40, 4.6, 0.8666, -0.6061, 2.6061, "within"],
-          [50, 5.8, 1.0298, -0.4288, 2.4288, "within"],
-          [55, 6.5, 0.4617, -0.3526, 2.3526, "within"],
-          [45, 7.5, 0.7975, -0.2564, 2.2564, "within"],
-          [55, 10.1, 0.9942, -0.0854, 2.0854, "within"],
-          [63, 10.6, 1.7849, -0.0548, 2.0548, "within"],
-          [91, 12.0, 1.0824, 0.0076, 1.9924, "within"],
-          [91, 12.7, 0.8654, 0.0356, 1.9644, "within"],
-          [94, 13.4, 0.8943, 0.0617, 1.9383, "within"],
-          [80, 14.1, 1.1341, 0.0852, 1.9148, "within"],
-          [84, 14.7, 0.4079, 0.1044, 1.8956, "within"],
-          [88, 15.4, 0.5831, 0.1259, 1.8741, "within"],
-          [95, 16.3, 0.7955, 0.1509, 1.8491, "within"],
-          [99, 17.0, 0.7072, 0.1669, 1.8331, "within"],
-          [99, 17.3, 1.4475, 0.1744, 1.8256, "within"],
-          [134, 18.1, 1.3281, 0.1931, 1.8069, "within"],
-          [132, 18.4, 0.5971, 0.201, 1.799, "within"],
-          [116, 20.3, 0.4935, 0.2388, 1.7612, "within"],
-          [127, 21.9, 1.1414, 0.2684, 1.7316, "within"],
-          [182, 27.4, 1.1307, 0.3477, 1.6523, "within"],
-          [200, 27.6, 1.0878, 0.3496, 1.6504, "within"],
-          [169, 28.0, 0.7132, 0.3552, 1.6448, "within"],
-          [204, 29.5, 0.7112, 0.372, 1.628, "within"],
-          [202, 31.1, 0.8694, 0.3881, 1.6119, "within"],
-          [186, 31.6, 0.9482, 0.3939, 1.6061, "within"],
-          [226, 31.9, 0.9729, 0.3961, 1.6039, "within"],
-          [234, 32.7, 1.0696, 0.4043, 1.5957, "within"],
-          [205, 34.6, 1.3291, 0.4213, 1.5787, "within"],
-          [211, 35.7, 1.5405, 0.4305, 1.5695, "within"],
-          [261, 39.2, 0.9946, 0.4575, 1.5425, "within"],
-          [243, 41.3, 1.2579, 0.4721, 1.5279, "within"],
-          [262, 43.0, 0.8837, 0.4828, 1.5172, "within"],
-          [253, 43.2, 0.7405, 0.4841, 1.5159, "within"],
-          [265, 44.1, 0.7028, 0.4896, 1.5104, "within"],
-          [311, 46.2, 1.1686, 0.5018, 1.4982, "within"],
-          [293, 46.2, 1.0173, 0.5018, 1.4982, "within"],
-          [297, 47.8, 0.6904, 0.5105, 1.4895, "within"],
-          [306, 50.6, 1.3249, 0.5247, 1.4753, "within"],
-          [378, 57.4, 1.0111, 0.5552, 1.4448, "within"],
-          [483, 75.3, 1.3141, 0.6151, 1.3849, "within"]
+          [40, 4.6, 0.8666, 0.0, 2.8375, "within"],
+          [50, 5.8, 1.0298, 0.0, 2.5842, "within"],
+          [55, 6.5, 0.4617, 0.0, 2.6147, "within"],
+          [45, 7.5, 0.7975, 0.0334, 2.4109, "within"],
+          [55, 10.1, 0.9942, 0.1637, 2.1504, "within"],
+          [63, 10.6, 1.7849, 0.1756, 2.1422, "within"],
+          [91, 12.0, 1.0824, 0.2084, 2.1384, "within"],
+          [91, 12.7, 0.8654, 0.2264, 2.0996, "within"],
+          [94, 13.4, 0.8943, 0.206, 2.0814, "within"],
+          [80, 14.1, 1.1341, 0.2527, 2.0442, "within"],
+          [84, 14.7, 0.4079, 0.2845, 1.991, "within"],
+          [88, 15.4, 0.5831, 0.2785, 1.9763, "within"],
+          [95, 16.3, 0.7955, 0.2778, 1.9441, "within"],
+          [99, 17.0, 0.7072, 0.3219, 1.9114, "within"],
+          [99, 17.3, 1.4475, 0.3201, 1.9308, "within"],
+          [134, 18.1, 1.3281, 0.3056, 1.8533, "within"],
+          [132, 18.4, 0.5971, 0.3353, 1.8692, "within"],
+          [116, 20.3, 0.4935, 0.3755, 1.8181, "within"],
+          [127, 21.9, 1.1414, 0.3942, 1.8439, "within"],
+          [182, 27.4, 1.1307, 0.4447, 1.6708, "within"],
+          [200, 27.6, 1.0878, 0.458, 1.6878, "within"],
+          [169, 28.0, 0.7132, 0.4288, 1.6761, "within"],
+          [204, 29.5, 0.7112, 0.4684, 1.6422, "within"],
+          [202, 31.1, 0.8694, 0.4605, 1.6435, "within"],
+          [186, 31.6, 0.9482, 0.4767, 1.6277, "within"],
+          [226, 31.9, 0.9729, 0.4957, 1.6508, "within"],
+          [234, 32.7, 1.0696, 0.4775, 1.6145, "within"],
+          [205, 34.6, 1.3291, 0.4928, 1.6005, "within"],
+          [211, 35.7, 1.5405, 0.5075, 1.5808, "within"],
+          [261, 39.2, 0.9946, 0.5144, 1.589, "within"],
+          [243, 41.3, 1.2579, 0.53, 1.5174, "within"],
+          [262, 43.0, 0.8837, 0.5542, 1.5489, "within"],
+          [253, 43.2, 0.7405, 0.5296, 1.5463, "within"],
+          [265, 44.1, 0.7028, 0.5542, 1.5217, "within"],
+          [311, 46.2, 1.1686, 0.5512, 1.5169, "within"],
+          [293, 46.2, 1.0173, 0.5701, 1.4952, "within"],
+          [297, 47.8, 0.6904, 0.5675, 1.4984, "within"],
+          [306, 50.6, 1.3249, 0.5677, 1.5209, "within"],
+          [378, 57.4, 1.0111, 0.6024, 1.472, "within"],
+          [483, 75.3, 1.3141, 0.6599, 1.3731, "within"]
         ],
         "var_yellow": [
-          [55, 185.0, 0.8216, 0.768, 1.232, "within"],
-          [48, 187.6, 0.917, 0.7696, 1.2304, "within"],
-          [49, 196.7, 1.0371, 0.7752, 1.2248, "within"],
-          [52, 201.6, 1.007, 0.778, 1.222, "within"],
-          [68, 216.7, 0.9597, 0.786, 1.214, "within"],
-          [61, 235.6, 0.9973, 0.795, 1.205, "within"],
-          [74, 237.7, 0.8836, 0.7959, 1.2041, "within"],
-          [62, 245.7, 0.985, 0.7994, 1.2006, "within"],
-          [78, 250.6, 1.1292, 0.8014, 1.1986, "within"],
-          [81, 263.4, 0.8542, 0.8064, 1.1936, "within"],
-          [84, 270.3, 0.8029, 0.8089, 1.1911, "lenient"],
-          [74, 287.4, 1.1135, 0.8149, 1.1851, "within"],
-          [85, 326.4, 0.968, 0.8267, 1.1733, "within"],
-          [100, 348.3, 1.1284, 0.8324, 1.1676, "within"],
-          [99, 363.7, 1.0861, 0.8361, 1.1639, "within"],
-          [110, 411.6, 1.0326, 0.8464, 1.1536, "within"],
-          [115, 416.2, 1.0883, 0.8473, 1.1527, "within"],
-          [131, 478.9, 0.9166, 0.8581, 1.1419, "within"],
-          [130, 480.0, 1.0125, 0.8583, 1.1417, "within"],
-          [140, 492.8, 1.0147, 0.8602, 1.1398, "within"],
-          [150, 535.6, 1.0959, 0.8662, 1.1338, "within"],
-          [155, 553.9, 1.0489, 0.8686, 1.1314, "within"],
-          [154, 555.3, 0.9923, 0.8688, 1.1312, "within"],
-          [195, 697.8, 0.9273, 0.8839, 1.1161, "within"],
-          [206, 740.8, 1.0084, 0.8876, 1.1124, "within"]
+          [55, 185.0, 0.8216, 0.7812, 1.2324, "within"],
+          [48, 187.6, 0.917, 0.7795, 1.2322, "within"],
+          [49, 196.7, 1.0371, 0.7792, 1.2349, "within"],
+          [52, 201.6, 1.007, 0.7884, 1.2289, "within"],
+          [68, 216.7, 0.9597, 0.7975, 1.2211, "within"],
+          [61, 235.6, 0.9973, 0.8022, 1.2077, "within"],
+          [74, 237.7, 0.8836, 0.8084, 1.2119, "within"],
+          [62, 245.7, 0.985, 0.8084, 1.2038, "within"],
+          [78, 250.6, 1.1292, 0.8098, 1.2046, "within"],
+          [81, 263.4, 0.8542, 0.8178, 1.1963, "within"],
+          [84, 270.3, 0.8029, 0.8196, 1.1982, "lenient"],
+          [74, 287.4, 1.1135, 0.8172, 1.1956, "within"],
+          [85, 326.4, 0.968, 0.83, 1.1821, "within"],
+          [100, 348.3, 1.1284, 0.8347, 1.1711, "within"],
+          [99, 363.7, 1.0861, 0.8374, 1.1615, "within"],
+          [110, 411.6, 1.0326, 0.8473, 1.156, "within"],
+          [115, 416.2, 1.0883, 0.8531, 1.1541, "within"],
+          [131, 478.9, 0.9166, 0.8608, 1.1533, "within"],
+          [130, 480.0, 1.0125, 0.8634, 1.1443, "within"],
+          [140, 492.8, 1.0147, 0.8647, 1.1448, "within"],
+          [150, 535.6, 1.0959, 0.8693, 1.1429, "within"],
+          [155, 553.9, 1.0489, 0.8662, 1.135, "within"],
+          [154, 555.3, 0.9923, 0.8715, 1.1322, "within"],
+          [195, 697.8, 0.9273, 0.8854, 1.1155, "within"],
+          [206, 740.8, 1.0084, 0.8899, 1.1171, "within"]
         ],
         "var_red": [
-          [48, 5.9, 0.8513, -0.3547, 2.3547, "within"],
-          [52, 6.0, 1.4993, -0.3398, 2.3398, "within"],
-          [55, 6.4, 1.8735, -0.2961, 2.2961, "within"],
-          [49, 6.5, 0.4595, -0.2835, 2.2835, "within"],
-          [61, 7.0, 1.1373, -0.2355, 2.2355, "within"],
-          [62, 7.9, 0.3817, -0.1672, 2.1672, "within"],
-          [68, 8.0, 1.2463, -0.155, 2.155, "within"],
-          [74, 8.7, 1.0332, -0.1072, 2.1072, "within"],
-          [74, 8.7, 0.9201, -0.1083, 2.1083, "within"],
-          [81, 9.0, 0.7798, -0.0902, 2.0902, "within"],
-          [78, 9.2, 1.3092, -0.0786, 2.0786, "within"],
-          [84, 9.9, 0.911, -0.0377, 2.0377, "within"],
-          [85, 9.9, 0.4053, -0.0382, 2.0382, "within"],
-          [99, 11.2, 0.9792, 0.0291, 1.9709, "within"],
-          [100, 11.5, 1.1335, 0.0395, 1.9605, "within"],
-          [110, 12.6, 0.8703, 0.0868, 1.9132, "within"],
-          [115, 13.1, 1.0728, 0.1019, 1.8981, "within"],
-          [130, 15.0, 0.6655, 0.1659, 1.8341, "within"],
-          [131, 15.2, 0.9235, 0.1698, 1.8302, "within"],
-          [140, 15.8, 1.1429, 0.1863, 1.8137, "within"],
-          [150, 17.1, 1.1701, 0.2206, 1.7794, "within"],
-          [155, 18.0, 0.8882, 0.242, 1.758, "within"],
-          [154, 18.2, 0.987, 0.247, 1.753, "within"],
-          [195, 22.5, 1.0238, 0.3265, 1.6735, "within"],
-          [206, 23.9, 1.1718, 0.3486, 1.6514, "within"]
+          [48, 5.9, 0.8513, 0.0, 2.486, "within"],
+          [52, 6.0, 1.4993, 0.0, 2.5376, "within"],
+          [55, 6.4, 1.8735, 0.0239, 2.4754, "within"],
+          [49, 6.5, 0.4595, 0.0403, 2.4474, "within"],
+          [61, 7.0, 1.1373, 0.0615, 2.4039, "within"],
+          [62, 7.9, 0.3817, 0.0917, 2.2996, "within"],
+          [68, 8.0, 1.2463, 0.1021, 2.2595, "within"],
+          [74, 8.7, 1.0332, 0.1374, 2.2232, "within"],
+          [74, 8.7, 0.9201, 0.115, 2.1788, "within"],
+          [81, 9.0, 0.7798, 0.1099, 2.178, "within"],
+          [78, 9.2, 1.3092, 0.1601, 2.1181, "within"],
+          [84, 9.9, 0.911, 0.1799, 2.1257, "within"],
+          [85, 9.9, 0.4053, 0.1691, 2.0944, "within"],
+          [99, 11.2, 0.9792, 0.2167, 2.0293, "within"],
+          [100, 11.5, 1.1335, 0.226, 2.0443, "within"],
+          [110, 12.6, 0.8703, 0.2745, 1.9521, "within"],
+          [115, 13.1, 1.0728, 0.271, 1.9762, "within"],
+          [130, 15.0, 0.6655, 0.3263, 1.9029, "within"],
+          [131, 15.2, 0.9235, 0.3137, 1.8404, "within"],
+          [140, 15.8, 1.1429, 0.3239, 1.8746, "within"],
+          [150, 17.1, 1.1701, 0.3455, 1.8298, "within"],
+          [155, 18.0, 0.8882, 0.3499, 1.7597, "within"],
+          [154, 18.2, 0.987, 0.3677, 1.7676, "within"],
+          [195, 22.5, 1.0238, 0.4238, 1.6786, "within"],
+          [206, 23.9, 1.1718, 0.4444, 1.6772, "within"]
         ]
       }
     },
@@ -2331,27 +2360,8 @@
         "null_p95": 0.08,
         "p": 0.115,
         "down_before": 6,
-        "up_after": 1
-      },
-      {
-        "signal": "xgd",
-        "h": 4.171,
-        "arl0": 198.8,
-        "team_seasons": 140,
-        "base_prev": 102,
-        "base_first": 38,
-        "alarms": 46,
-        "down": 23,
-        "up": 23,
-        "share": 0.2857,
-        "share_shuffled": 0.2571,
-        "events": 44,
-        "coincide": 2,
-        "coincide_share": 0.0455,
-        "null_mean": 0.0658,
-        "null_p95": 0.1136,
-        "p": 0.826,
-        "down_before": 1,
+        "fa38": 0.1515,
+        "fa28": 0.1124,
         "up_after": 1
       }
     ],
@@ -2365,39 +2375,83 @@
         "upper_bound": 2.8904,
         "step_home_win": 0.2182,
         "step_away_win": -0.2794,
-        "truncation_decisive_matches": 286.0
+        "truncation_decisive_matches": 286.0,
+        "seasons_with_crowds": 25.0,
+        "h0_seasons_with_crowds": 3.0,
+        "expected_h0_seasons_with_crowds": 4.9748,
+        "p_asn_max": 0.5616,
+        "asn_wald_max": 106.735
       },
       "runs": [
-        ["2000/01", "season", 279, 184, 0.6595, "H1", 39, 56, "16/09/2000", 3.035],
-        ["2001/02", "season", 279, 165, 0.5914, "H1", 208, 288, "06/03/2002", 3.082],
-        ["2002/03", "season", 290, 187, 0.6448, "H1", 51, 67, "22/09/2002", 3.165],
-        ["2003/04", "season", 272, 167, 0.614, "H1", 158, 215, "17/01/2004", 3.121],
-        ["2004/05", "season", 270, 173, 0.6407, "H1", 57, 86, "16/10/2004", 2.981],
-        ["2005/06", "season", 303, 192, 0.6337, "H1", 155, 194, "31/12/2005", 2.964],
-        ["2006/07", "season", 282, 182, 0.6454, "H1", 18, 24, "26/08/2006", 2.932],
-        ["2007/08", "season", 280, 176, 0.6286, "H1", 46, 63, "23/09/2007", 3.069],
-        ["2008/09", "season", 283, 173, 0.6113, "H1", 173, 235, "31/01/2009", 2.91],
-        ["2009/10", "season", 284, 193, 0.6796, "H1", 75, 86, "19/10/2009", 2.927],
-        ["2010/11", "season", 269, 179, 0.6654, "H1", 64, 96, "30/10/2010", 3.015],
-        ["2011/12", "season", 287, 171, 0.5958, "H1", 235, 308, "01/04/2012", 3.001],
-        ["2012/13", "season", 272, 166, 0.6103, "H1", 57, 85, "27/10/2012", 2.981],
-        ["2013/14", "season", 302, 179, 0.5927, "H1", 98, 128, "01/12/2013", 2.969],
-        ["2014/15", "season", 287, 172, 0.5993, "H1", 116, 161, "20/12/2014", 2.915],
-        ["2015/16", "season", 273, 157, 0.5751, "H0", 19, 29, "23/08/2015", -2.324],
-        ["2016/17", "season", 296, 187, 0.6318, "H1", 110, 147, "11/12/2016", 3.099],
-        ["2017/18", "season", 281, 173, 0.6157, "H1", 120, 157, "09/12/2017", 3.29],
-        ["2018/19", "season", 309, 181, 0.5858, "H1", 230, 285, "02/03/2019", 2.906],
-        ["2019/20", "season", 288, 172, 0.5972, "H1", 213, 285, "07/03/2020", 3.178],
-        ["2020/21", "season", 297, 144, 0.4848, "H0", 21, 22, "26/09/2020", -2.385],
-        ["2021/22", "season", 292, 163, 0.5582, "H0", 69, 94, "30/10/2021", -2.363],
-        ["2022/23", "season", 293, 184, 0.628, "H1", 42, 60, "04/09/2022", 3.192],
-        ["2023/24", "season", 298, 175, 0.5872, "H1", 173, 216, "31/01/2024", 2.91],
-        ["2024/25", "season", 287, 155, 0.5401, "H0", 163, 223, "25/01/2025", -2.257],
-        ["2025/26", "season", 276, 162, 0.587, "H1", 68, 87, "26/10/2025", 2.893],
-        ["Không khán giả 17/06/2020–16/05/2021", "fanless", 306, 152, 0.4967, "H0", 140, 176, "22/11/2020", -2.299],
-        ["Cả cửa sổ hạn chế (kiểm độ nhạy)", "fanless", 369, 187, 0.5068, "H0", 140, 176, "22/11/2020", -2.299],
-        ["Chỉ 92 trận đá lại 2019/20", "fanless", 72, 43, 0.5972, "none", null, null, "", 1.277],
-        ["Chỉ trận không khán giả của 2020/21", "fanless", 234, 109, 0.4658, "H0", 21, 22, "26/09/2020", -2.385]
+        ["2000/01", "season", 279, 184, 0.6595, "H1", 39, 56, "16/09/2000", 3.035, 1.08e-07, 0.024],
+        ["2001/02", "season", 279, 165, 0.5914, "H1", 208, 288, "06/03/2002", 3.082, 0.00269, 0.273],
+        ["2002/03", "season", 290, 187, 0.6448, "H1", 51, 67, "22/09/2002", 3.165, 9.26e-07, 0.043],
+        ["2003/04", "season", 272, 167, 0.614, "H1", 158, 215, "17/01/2004", 3.121, 0.000205, 0.132],
+        ["2004/05", "season", 270, 173, 0.6407, "H1", 57, 86, "16/10/2004", 2.981, 4.37e-06, 0.05],
+        ["2005/06", "season", 303, 192, 0.6337, "H1", 155, 194, "31/12/2005", 2.964, 3.8e-06, 0.065],
+        ["2006/07", "season", 282, 182, 0.6454, "H1", 18, 24, "26/08/2006", 2.932, 1.2e-06, 0.042],
+        ["2007/08", "season", 280, 176, 0.6286, "H1", 46, 63, "23/09/2007", 3.069, 2e-05, 0.079],
+        ["2008/09", "season", 283, 173, 0.6113, "H1", 173, 235, "31/01/2009", 2.91, 0.000216, 0.145],
+        ["2009/10", "season", 284, 193, 0.6796, "H1", 75, 86, "19/10/2009", 2.927, 1.38e-09, 0.011],
+        ["2010/11", "season", 269, 179, 0.6654, "H1", 64, 96, "30/10/2010", 3.015, 6.18e-08, 0.019],
+        ["2011/12", "season", 287, 171, 0.5958, "H1", 235, 308, "01/04/2012", 3.001, 0.00139, 0.239],
+        ["2012/13", "season", 272, 166, 0.6103, "H1", 57, 85, "27/10/2012", 2.981, 0.00033, 0.15],
+        ["2013/14", "season", 302, 179, 0.5927, "H1", 98, 128, "01/12/2013", 2.969, 0.00151, 0.263],
+        ["2014/15", "season", 287, 172, 0.5993, "H1", 116, 161, "20/12/2014", 2.915, 0.000916, 0.215],
+        ["2015/16", "season", 273, 157, 0.5751, "H0", 19, 29, "23/08/2015", -2.324, 0.0153, 0.423],
+        ["2016/17", "season", 296, 187, 0.6318, "H1", 110, 147, "11/12/2016", 3.099, 6.79e-06, 0.07],
+        ["2017/18", "season", 281, 173, 0.6157, "H1", 120, 157, "09/12/2017", 3.29, 0.000126, 0.125],
+        ["2018/19", "season", 309, 181, 0.5858, "H1", 230, 285, "02/03/2019", 2.906, 0.00303, 0.321],
+        ["2019/20", "season", 288, 172, 0.5972, "H1", 213, 285, "07/03/2020", 3.178, 0.00115, 0.229],
+        ["2020/21", "season", 297, 144, 0.4848, "H0", 21, 22, "26/09/2020", -2.385, 0.643, 0.974],
+        ["2021/22", "season", 292, 163, 0.5582, "H0", 69, 94, "30/10/2021", -2.363, 0.0533, 0.596],
+        ["2022/23", "season", 293, 184, 0.628, "H1", 42, 60, "04/09/2022", 3.192, 1.39e-05, 0.08],
+        ["2023/24", "season", 298, 175, 0.5872, "H1", 173, 216, "31/01/2024", 2.91, 0.00307, 0.308],
+        ["2024/25", "season", 287, 155, 0.5401, "H0", 163, 223, "25/01/2025", -2.257, 0.194, 0.762],
+        ["2025/26", "season", 276, 162, 0.587, "H1", 68, 87, "26/10/2025", 2.893, 0.00458, 0.311],
+        [
+          "Không khán giả 17/06/2020–16/05/2021",
+          "fanless",
+          306,
+          152,
+          0.4967,
+          "H0",
+          140,
+          176,
+          "22/11/2020",
+          -2.299,
+          0.954,
+          0.957
+        ],
+        [
+          "Cả cửa sổ hạn chế (kiểm độ nhạy)",
+          "fanless",
+          369,
+          187,
+          0.5068,
+          "H0",
+          140,
+          176,
+          "22/11/2020",
+          -2.299,
+          0.835,
+          0.933
+        ],
+        ["Chỉ 92 trận đá lại 2019/20", "fanless", 72, 43, 0.5972, "none", null, null, "", 1.277, 0.125, 0.229],
+        [
+          "Chỉ trận không khán giả của 2020/21",
+          "fanless",
+          234,
+          109,
+          0.4658,
+          "H0",
+          21,
+          22,
+          "26/09/2020",
+          -2.385,
+          0.327,
+          0.989
+        ]
       ],
       "oc": [
         [0.4, 0.9995, 0.9999, 28.0, 29.4, 0.0],
@@ -2425,7 +2479,14 @@
       ["DQ-007", "error", "validity", "match date between 1 July of the start year and 31 August of the next", 0, ""],
       ["DQ-008", "error", "completeness", "shots, shots on target, fouls, corners, cards not null", 0, ""],
       ["DQ-009", "error", "consistency", "half-time goals <= full-time goals", 0, ""],
-      ["DQ-010", "error", "completeness", "xG present for both teams from 2019-20 (BQ-1 xG variant, BQ-3 xGD)", 0, ""],
+      [
+        "DQ-010",
+        "error",
+        "completeness",
+        "xG present for both teams from 2019-20 (presence; DQ-301 checks values)",
+        0,
+        ""
+      ],
       ["DQ-101", "warn", "consistency", "shots on target > shots (home or away)", 3, "2000/01:2; 2021/22:1"],
       [
         "DQ-102",
@@ -2477,6 +2538,14 @@
         "2012/13:1"
       ],
       [
+        "DQ-301",
+        "quarantine",
+        "validity",
+        "xG plausible per season: corr(xG, goals) and corr(xG, shots on target) >= 0.3; failing seasons: xG unusable, BQ-1 variant B and BQ-3 xGD skip them",
+        2660,
+        "2019/20:380; 2020/21:380; 2021/22:380; 2022/23:380; 2023/24:380; 2024/25:380; 2025/26:380"
+      ],
+      [
         "DQ-201",
         "warn",
         "consistency",
@@ -2522,17 +2591,17 @@
       ["2025/26", 11, 0, 0, 0, 13, 20]
     ],
     "timings": [
-      ["Bronze: CSV Zenodo (kiểm SHA)", 0.129],
-      ["Bronze: bảng HLV Wikipedia", 6.119],
-      ["Silver: fact_match, fact_team_match", 0.275],
-      ["Silver: thay HLV, đối chiếu", 0.809],
-      ["Cổng chất lượng", 0.298],
-      ["Gold: BQ-1", 7.531],
-      ["Gold: BQ-2", 0.588],
-      ["Gold: BQ-3", 9.135],
-      ["Gold: BQ-4", 10.635],
-      ["Hình", 0.815],
-      ["Xuất DuckDB", 0.612]
+      ["Bronze: CSV Zenodo (kiểm SHA)", 0.141],
+      ["Bronze: bảng HLV Wikipedia", 5.358],
+      ["Silver: fact_match, fact_team_match", 0.396],
+      ["Silver: thay HLV, đối chiếu", 0.733],
+      ["Cổng chất lượng", 0.237],
+      ["Gold: BQ-1", 6.076],
+      ["Gold: BQ-2", 1.29],
+      ["Gold: BQ-3", 6.696],
+      ["Gold: BQ-4", 12.716],
+      ["Hình", 1.11],
+      ["Xuất DuckDB", 0.598]
     ]
   },
   "glossary": [
@@ -2998,6 +3067,29 @@
       "term": "Beautiful Soup",
       "def": "Thư viện Python đọc và tìm trong HTML.",
       "aliases": ["bs4"]
+    },
+    {
+      "id": "column-quarantine",
+      "term": "cách ly cột",
+      "def": "Luật chất lượng không dừng lượt chạy mà đánh dấu một cột là không dùng được ở một số mùa; phân tích bỏ cột ấy ở các mùa đó."
+    },
+    {
+      "id": "type-ii",
+      "term": "sai lầm loại II",
+      "aliases": ["sai lầm loại I"],
+      "def": "Chấp nhận H0 trong khi H1 đúng (loại I: bác H0 trong khi H0 đúng). Ở BQ-4, xác suất loại II tại p1 là β = 0,10, và lớn hơn nhiều khi p thật nằm giữa 0,5 và p1."
+    },
+    {
+      "id": "binom-test",
+      "term": "kiểm định nhị thức",
+      "aliases": ["p nhị thức"],
+      "def": "Kiểm một tỉ lệ quan sát (số lần chủ nhà thắng trên số trận phân thắng bại) có khác một giá trị cho trước (0,5) không, dùng cả lượt một lần thay vì tuần tự."
+    },
+    {
+      "id": "correlation",
+      "term": "tương quan",
+      "aliases": ["r"],
+      "def": "Hệ số Pearson r từ −1 tới 1: hai số đi cùng nhau tới đâu. xG thật đi cùng bàn thắng (r ≈ 0,5–0,6); r ≈ 0 nghĩa là xG không thuộc về trận."
     }
   ],
   "refs": [

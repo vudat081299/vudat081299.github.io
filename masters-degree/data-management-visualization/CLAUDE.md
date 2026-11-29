@@ -86,7 +86,7 @@
 - Trang học, một người làm. Mẫu “Giám sát Premier League 2000–2026” (`epl-performance-monitoring`) của
   `step-planner/` là sổ quản lý việc; `starter/` là đáp án tham chiếu.
 - Hai tầng: nền tảng (nguồn → Bronze → Silver → cổng DQ → Gold qua WAP → Dagster → Superset) và câu hỏi
-  (mỗi BQ một phần cắm). Thêm BQ chỉ chạm tầng câu hỏi, cộng module Bronze nếu cần nguồn mới.
+  (mỗi BQ một phần cắm). Thêm BQ chỉ chạm tầng câu hỏi; nguồn mới thì thêm Bronze, model Silver và luật DQ của nguồn ấy.
 - Thứ tự theo các bước của mẫu: `#khoi-dong` → `#bai-toan` (có `#hoi-nhom`) → `#tang-nen` → `#nguon-du-lieu`,
   `#kien-truc`, `#thu-nap`, `#lam-sach`, `#mo-hinh-du-lieu` → `#tang-cau-hoi` → `#so-bq`, `#eda`,
   `#ke-hoach-phan-tich`, `#kiem-chung`, `#phuong-phap` (`#bq-1`…`#bq-4`), `#truc-quan`, `#them-bq` → `#tang-ra`
@@ -96,8 +96,11 @@
 - Mỗi mục (`steps[]`): phần hiện (câu hỏi, vào → ra, khái niệm, “Làm gì”, “Chốt”, “Xong khi”); phần gập
   (ví dụ số của khái niệm, phương án khác của chốt, bẫy, code). `h2` trùng `steps[].title`.
 - Khái niệm (`learn[]`): `core_html` 1–3 câu luôn hiện; `more_html` là ví dụ số nhỏ trong khối gập.
-- Mỗi BQ (`bqs[]`): câu hỏi nguyên văn của chủ trang (`q`, `q_detail`, không sửa chữ), khái niệm, tài liệu nhóm
-  viết gì và vì sao sửa, cách làm, kết quả thật (bảng, hình), bẫy, code, “Xong khi”. Sổ BQ dựng từ `bqs[]`.
+- Mỗi BQ (`bqs[]`): câu hỏi nghiệp vụ do thành viên product của nhóm đặt (Part 1), nguyên văn (`q`, `q_detail`,
+  không sửa chữ), khái niệm, tài liệu nhóm viết gì và vì sao sửa, cách làm, kết quả thật (bảng, hình), bẫy, code,
+  “Xong khi”. Sổ BQ dựng từ `bqs[]`.
+- Trang không đánh số mục; mỗi mục ghi bước mẫu của nó (`tplNote`). Công thức thêm BQ (`add_bq.steps`) có đúng các
+  bước con của bước “Thêm một BQ” trong mẫu, cùng luật.
 - Mỗi chỗ phải chốt thì chốt một phương án và liệt kê phương án khác; không để “tuỳ”.
 - Số kết quả, code trích và số bước mẫu sinh bằng `tools/sync-build-data.py <results/>` từ một lần chạy `starter/`,
   từ `starter/` và từ mẫu trong `step-planner/data/templates.json`; đừng sửa tay `res`, `src`, `template`, `tpl`,
@@ -110,7 +113,7 @@
 - Phần cầu thủ FPL trong tài liệu nhóm là mở rộng tuỳ chọn, chỉ làm khi nhóm xác nhận (`#hoi-nhom`).
 - `starter/`: README (ánh xạ module → asset Dagster / model dbt, kế hoạch đã khoá), `pipelines/`, `tests/`,
   `samples/` (chỉ dữ liệu tự bịa), `docs/`. Không kèm `data/`, `results/`, `.venv`. Luật DQ: DQ-001…010 chặn,
-  DQ-101…108 và DQ-201, DQ-202 gắn cờ.
+  DQ-101…108 và DQ-201, DQ-202 gắn cờ, DQ-301 cách ly cột (chạy tiếp, phân tích bỏ cột ở mùa trượt).
 
 ## Thuật ngữ, link, nội dung của trang đồ án
 
