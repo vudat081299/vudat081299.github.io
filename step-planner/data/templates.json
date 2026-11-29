@@ -1473,7 +1473,7 @@
           "title": "Mô hình dữ liệu, cổng WAP, dòng dõi (Data Model)",
           "goal": "Bảng dùng chung có grain rõ; cơ chế WAP chạy cho mọi bảng gold_staging.* (cả bảng BQ cắm vào sau); truy được mỗi con số về lượt chạy và file nguồn.",
           "doneWhen": "docs/data-model.md có sơ đồ, grain, khoá và quy ước bảng gold.bqN_*; make run: gold_audit xanh, promote_gold ghi 21 bảng gold.*; cài lỗi (xoá gold_staging.bq4_oc_asn) thì gold_audit đỏ, promote_gold không chạy, snapshot của gold.bq4_home_table giữ nguyên; dbt docs và snapshot Iceberg chỉ ra đường từ file Zenodo tới bảng Gold; make test xanh.",
-          "notes": "Tầng nền tảng. Mô hình sao của nhóm: fact_match (một dòng mỗi trận) + dim_team, dim_referee, dim_season, dim_manager; thêm fact_team_match (đội × trận). Bảng riêng của mỗi BQ (gold_staging.bqN_*) do bước của BQ ấy viết, qua cùng cổng.\nWrite-Audit-Publish: ghi bản chờ, kiểm, rồi mới công bố. Iceberg làm bằng nhánh audit-branch rồi fast_forward (thủ tục của Spark): https://iceberg.apache.org/docs/latest/branching/\nĐồ án làm theo cách của nhóm, không cần Spark: asset BQ ghi gold_staging.*; gold_audit kiểm (thiếu bảng, BQ không ra dòng nào); đạt thì promote_gold đổi từng bảng gold.* bằng BEGIN; DELETE; INSERT; COMMIT, một commit Iceberg; bảng mới hay đổi cột thì DROP + CREATE. Trượt thì dừng, Gold cũ vẫn phục vụ. Trước đó test dbt mức error dừng silver_matches, luật chặn dừng dq_gate (ghi ops.dq_results).\nIceberg không giữ thứ tự dòng: mỗi bảng ghi từ pandas mang cột _row_order, LakeStore.read sắp theo nó; thiếu cột này BQ-3 trên Iceberg ra mgr_null_mean_share 0,05039 thay vì 0,05097.\nGiải thích mô hình dữ liệu: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#mo-hinh-du-lieu\nCông sức (ước lượng, một người): một ngày theo starter; tự viết phần đọc ghi Iceberg (LakeStore) thêm một ngày. Bảng đủ: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#cong-suc",
+          "notes": "Tầng nền tảng. Mô hình sao của nhóm: fact_match (một dòng mỗi trận) + dim_team, dim_referee, dim_season; thêm fact_team_match (đội × trận) và silver.manager_events (mỗi lần thay HLV giữa mùa một dòng; dim_manager của nhóm, tên như starter). Bảng riêng của mỗi BQ (gold_staging.bqN_*) do bước của BQ ấy viết, qua cùng cổng.\nWrite-Audit-Publish: ghi bản chờ, kiểm, rồi mới công bố. Iceberg làm bằng nhánh audit-branch rồi fast_forward (thủ tục của Spark): https://iceberg.apache.org/docs/latest/branching/\nĐồ án làm theo cách của nhóm, không cần Spark: asset BQ ghi gold_staging.*; gold_audit kiểm (thiếu bảng, BQ không ra dòng nào); đạt thì promote_gold đổi từng bảng gold.* bằng BEGIN; DELETE; INSERT; COMMIT, một commit Iceberg; bảng mới hay đổi cột thì DROP + CREATE. Trượt thì dừng, Gold cũ vẫn phục vụ. Trước đó test dbt mức error dừng silver_matches, luật chặn dừng dq_gate (ghi ops.dq_results).\nIceberg không giữ thứ tự dòng: mỗi bảng ghi từ pandas mang cột _row_order, LakeStore.read sắp theo nó; thiếu cột này BQ-3 trên Iceberg ra mgr_null_mean_share 0,05039 thay vì 0,05097.\nGiải thích mô hình dữ liệu: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#mo-hinh-du-lieu\nCông sức (ước lượng, một người): một ngày theo starter; tự viết phần đọc ghi Iceberg (LakeStore) thêm một ngày. Bảng đủ: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#cong-suc",
           "subs": [
             {
               "title": "Mô hình dữ liệu và grain (Data Model and Grain)",
@@ -1499,7 +1499,7 @@
                 {
                   "key": "gold-staging",
                   "name": "Bảng gold_staging dùng chung",
-                  "ref": "dbt/models/gold/",
+                  "ref": "dbt/models/gold_staging/",
                   "note": "Nửa SQL của BQ và DQ-301 trước cổng; nửa Python do asset gold_bqN ghi"
                 }
               ],
@@ -1813,14 +1813,14 @@
             },
             {
               "title": "Bảng Gold và dbt test (Gold Model)",
-              "doneWhen": "gold_staging.bq1_match_features: một dòng mỗi trận, tổng từng chiều, z bền theo mùa; test khoá, 9.880 dòng, z không NULL ở bộ A; qua cổng WAP.",
+              "doneWhen": "gold_staging.bq1_match_totals (dbt/models/gold_staging/bq1_match_totals.sql): một dòng mỗi trận, tổng từng chiều (bàn, sút trúng đích, lỗi, thẻ; xG chỉ ở mùa qua DQ-301); test khoá, 9.880 dòng; z bền theo mùa, MCD, BH tính ở Python (pipelines/analytics/outliers.py), không ở dbt; qua cổng WAP.",
               "notes": "MAD bằng 0 (thẻ đỏ) thì lùi về IQR / 1,349, rồi độ lệch chuẩn, như starter.",
               "outs": [
                 {
                   "key": "bq1-gold",
-                  "name": "Bảng đặc trưng BQ-1",
-                  "ref": "dbt/models/gold/bq1_match_features.sql",
-                  "note": "Một dòng mỗi trận: tổng từng chiều, z bền theo mùa, bộ chiều"
+                  "name": "Bảng tổng theo trận của BQ-1",
+                  "ref": "dbt/models/gold_staging/bq1_match_totals.sql",
+                  "note": "Một dòng mỗi trận: tổng từng chiều, xG chỉ ở mùa qua DQ-301; z bền và d² ở Python"
                 }
               ],
               "ins": [
@@ -1876,14 +1876,14 @@
             },
             {
               "title": "Bảng Gold và dbt test (Referee Card Rates)",
-              "doneWhen": "gold_staging.bq2_referee_cards: trọng tài × thời kỳ × loại thẻ: số trận, thẻ thật, thẻ kỳ vọng (tổng trung bình mùa trên các trận của trọng tài); ngưỡng ≥ 30 trận mỗi thời kỳ: 40/61 trước VAR, 25/41 thời VAR lên biểu đồ.",
+              "doneWhen": "gold_staging.bq2_referee_cards (dbt/models/gold_staging/bq2_referee_cards.sql): một dòng mỗi trận với trọng tài, thời kỳ, thẻ vàng, thẻ đỏ; pipelines/analytics/anom.py gộp thành trọng tài × thời kỳ × loại thẻ: số trận, thẻ thật, thẻ kỳ vọng (tổng trung bình mùa trên các trận của trọng tài); ngưỡng ≥ 30 trận mỗi thời kỳ: 40/61 trước VAR, 25/41 thời VAR lên biểu đồ.",
               "notes": "Thẻ vàng và thẻ đỏ báo riêng; đừng cộng thẳng.",
               "outs": [
                 {
                   "key": "bq2-rates",
                   "name": "Tỉ lệ thẻ trọng tài",
-                  "ref": "dbt/models/gold/bq2_referee_cards.sql",
-                  "note": "Trọng tài × thời kỳ × loại thẻ: n trận, O, E, đủ ngưỡng hay không"
+                  "ref": "dbt/models/gold_staging/bq2_referee_cards.sql",
+                  "note": "Một dòng mỗi trận: trọng tài, thời kỳ, thẻ vàng, thẻ đỏ; O, E, ngưỡng tính ở Python"
                 }
               ],
               "ins": [
@@ -1948,14 +1948,14 @@
             },
             {
               "title": "Bảng Gold và mức nền Pha I (Phase I Baseline)",
-              "doneWhen": "Tín hiệu từ silver.fact_team_match, đội × trận theo giờ bóng lăn: GD (xGD chỉ ở mùa qua DQ-301: không mùa nào, nên bỏ); μ0 = trung bình của đội ở mùa PL trước (425 đội–mùa), không có thì 10 trận đầu và giám sát từ trận 11 (95 đội–mùa); σ0 gộp trong đội của mùa trước (mùa đầu của dữ liệu: 10 vòng đầu, mọi đội giám sát từ trận 11); đóng băng trước khi giám sát.",
+              "doneWhen": "Tín hiệu gold_staging.bq3_team_signal (dbt) từ silver.fact_team_match, đội × trận theo giờ bóng lăn: GD (xGD chỉ ở mùa qua DQ-301: không mùa nào, nên bỏ); μ0 = trung bình của đội ở mùa PL trước (425 đội–mùa), không có thì 10 trận đầu và giám sát từ trận 11 (95 đội–mùa); σ0 gộp trong đội của mùa trước (mùa đầu của dữ liệu: 10 vòng đầu, mọi đội giám sát từ trận 11); đóng băng trước khi giám sát.",
               "notes": "Test chống rò rỉ của BQ này viết ở đây, theo khuôn test điểm thời gian của bước 6: đổi cả mùa đang giám sát (cộng, nhân, thêm nhiễu) thì μ0 và σ0 không đổi; starter: tests/analytics/test_cusum.py, test_baseline_does_not_peek_at_the_monitored_season.",
               "outs": [
                 {
                   "key": "bq3-baseline",
                   "name": "Mức nền Pha I",
-                  "ref": "dbt/models/gold/bq3_team_series.sql",
-                  "note": "Đội × trận: tín hiệu, μ0, σ0, nguồn của mức nền, trận bắt đầu giám sát"
+                  "ref": "dbt/models/gold_staging/bq3_team_signal.sql",
+                  "note": "Đội × trận: GD (xGD chỉ ở mùa qua DQ-301), thứ tự trận; μ0, σ0 tính ở pipelines/analytics/cusum.py"
                 }
               ],
               "ins": [
@@ -2045,13 +2045,13 @@
             },
             {
               "title": "Bảng Gold và giả thuyết (Hypotheses)",
-              "doneWhen": "gold_staging.bq4_home_table: mỗi mùa tỉ lệ H / D / A, P(nhà thắng | không hoà); p1 = 0,6219, biên −2,2513 / 2,8904, mỗi trận nhà thắng +0,2182, nhà thua −0,2794; danh sách lượt chạy: từng mùa, đợt không khán giả, chỉ đợt đá lại 2019/20.",
+              "doneWhen": "gold_staging.bq4_season_results (dbt) và gold_staging.bq4_home_table (pipelines/analytics/sprt.py): mỗi mùa tỉ lệ H / D / A, P(nhà thắng | không hoà); p1 = 0,6219, biên −2,2513 / 2,8904, mỗi trận nhà thắng +0,2182, nhà thua −0,2794; danh sách lượt chạy: từng mùa, đợt không khán giả, chỉ đợt đá lại 2019/20.",
               "notes": "p lịch sử ước lượng từ mùa không nằm trong giai đoạn đang kiểm, để không dùng chính dữ liệu kiểm làm giả thuyết. Test chống rò rỉ viết ở đây: đổi kết quả các mùa sau 2018/19 thì p1 không đổi (starter: tests/analytics/test_sprt.py, test_p1_does_not_peek_at_the_tested_seasons).",
               "outs": [
                 {
                   "key": "bq4-hyp",
                   "name": "Bảng nhà / khách và giả thuyết",
-                  "ref": "dbt/models/gold/bq4_home_table.sql",
+                  "ref": "dbt/models/gold_staging/bq4_season_results.sql",
                   "note": "Mỗi mùa H / D / A, p̂; p1, H0, H1, α, β, biên"
                 }
               ],

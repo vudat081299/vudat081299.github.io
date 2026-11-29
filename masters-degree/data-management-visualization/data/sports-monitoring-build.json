@@ -771,7 +771,7 @@
       "learn": [
         {
           "title": "Grain và mô hình sao",
-          "core_html": "Grain là câu “một dòng là gì”. Bảng fact ghi sự kiện ở một grain (<code>fact_match</code>: một trận); bảng dimension mô tả thực thể (<code>dim_team</code>, <code>dim_referee</code>, <code>dim_season</code>, <code>dim_manager</code>). Mô hình sao: fact ở giữa, dimension quanh nó, nối bằng khoá.",
+          "core_html": "Grain là câu “một dòng là gì”. Bảng fact ghi sự kiện ở một grain (<code>fact_match</code>: một trận); bảng dimension mô tả thực thể (<code>dim_team</code>, <code>dim_referee</code>, <code>dim_season</code>; lần thay HLV ở <code>silver.manager_events</code>). Mô hình sao: fact ở giữa, dimension quanh nó, nối bằng khoá.",
           "more_label": "Grain của từng bảng Gold",
           "more_html": "<ul><li><code>bq1_outliers_a</code>, <code>bq1_outliers_b</code>: một trận, mỗi bộ chiều một bảng; <code>bq1_summary</code>: một bộ chiều.</li><li><code>bq2_referee_anom</code>: trọng tài × thời kỳ × loại thẻ.</li><li><code>bq3_cusum_path</code>: đội × trận giám sát × tín hiệu; <code>bq3_alarms</code>: một báo động; <code>bq3_manager_vs_change</code>: một lần thay HLV.</li><li><code>bq4_sprt_runs</code>: một lượt chạy; <code>bq4_home_table</code>: một mùa; <code>bq4_oc_asn</code>: một giá trị p.</li></ul><p>Tên bảng theo starter. Lệch grain là lỗi hay gặp nhất: nối bảng trận với bảng đội × trận mà không lọc một phía thì mọi tổng nhân đôi.</p>"
         },
