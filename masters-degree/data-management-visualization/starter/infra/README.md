@@ -155,6 +155,7 @@ RAM đo khi đang chạy: dagster ~550 MB, polaris ~350 MB, superset ~220 MB, mi
 | `make run` đỏ ở asset bronze sau khi thêm cột | bảng bronze append-only đã có schema cũ | máy dev: `make clean` rồi `make up`; dữ liệu thật: `ALTER TABLE … ADD COLUMN` trước |
 | `make up-lite`: cổng 3000 bận | stack đầy đủ đang chạy | `make down` trước |
 | `make run` đỏ ở `bronze_wiki_managers` (hay lúc tải Zenodo): `CERTIFICATE_VERIFY_FAILED` | mạng có proxy ký lại TLS; container không biết CA của proxy (`--secret ca` chỉ giúp lúc build) | chép CA bundle của proxy vào `data/ca.crt`, bỏ dấu `#` dòng `EPL_CA_BUNDLE` trong `infra/.env` (compose chuyển nó thành `REQUESTS_CA_BUNDLE` trong container), `make up` lại; hoặc chạy `python -m pipelines.run_local` một lần trên máy (venv) để có sẵn `data/cache/wikipedia/` và `data/bronze/raw/`, container đọc cùng thư mục |
+| Lượt sau báo `raw file unchanged since the last load: bronze not appended` dù lượt trước đỏ | lượt trước đã ghi Bronze rồi mới đỏ ở bước sau | đúng như thiết kế: Bronze giữ lần nạp ấy; sửa lỗi rồi `make run` lại, các asset sau đọc lần nạp mới nhất |
 | Polaris healthcheck: `curl: not found` | image Polaris không có curl | hỏi `/q/health/ready` bằng `/dev/tcp` của bash |
 
 ## Đoạn nên trích lên trang

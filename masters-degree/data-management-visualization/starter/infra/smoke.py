@@ -9,7 +9,8 @@ Checks, each PASS or FAIL, exit 1 on any FAIL:
   4. svc_bi is denied WRITE everywhere (create in each namespace, insert into a gold table)
   5. svc_transform is denied WRITE on bronze (read-only S3 credentials)
   6. DuckDB reads an Iceberg table through Polaris as svc_bi (gold.smoke_canary)
-The canary tables bronze.smoke_canary and gold.smoke_canary get one row per smoke run.
+Cleanup: gold.smoke_canary is dropped at the end. bronze.smoke_canary stays and gets one row per run: no service
+principal may drop a bronze table (append-only), and the smoke test never holds the root credentials.
 """
 from __future__ import annotations
 
@@ -97,6 +98,11 @@ def main() -> int:
         check("DuckDB reads Iceberg gold.smoke_canary as svc_bi", n > 0, f"{n} rows")
     except Exception as e:                       # noqa: BLE001
         check("DuckDB reads Iceberg gold.smoke_canary as svc_bi", False, str(e)[:160])
+
+    try:                                         # cleanup, not a check: svc_transform owns gold
+        transform.execute("DROP TABLE IF EXISTS lake.gold.smoke_canary")
+    except Exception as e:                       # noqa: BLE001
+        print(f"note: could not drop gold.smoke_canary ({str(e)[:80]})")
 
     bad = [r for r in results if not r[1]]
     print(f"\nsmoke: {len(results) - len(bad)}/{len(results)} PASS")
