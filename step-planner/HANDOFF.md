@@ -29,9 +29,9 @@ Làm xong mục nào thì xoá mục ấy.
 - Sơ đồ System design: ở 1280px chỉ còn 3 cột (khoảng cách cột nới ra cho nhãn bàn giao).
 - Mẫu `data-pipeline`: chỉ kiểm tên khâu qua mục lục sách (Reis & Housley); bước con chưa đối chiếu với chữ trong sách.
   Ba yếu tố của DataOps trong sách chưa ghi vì chưa mở được nguồn.
-- Mẫu `epl-performance-monitoring`: số đếm 29/11/2026 ở ghi chú (Zenodo v1.1.0: xG trống, Attendance = 0, cột HLV sai, Round, p lịch sử ≈ 0,62)
-  sẽ cũ khi Zenodo ra bản mới. Chưa kiểm: các trận 2020/21 có khán giả giới hạn (12/2020, 05/2021); HomeForm / AwayForm / H2HForm tính trước hay sau trận;
-  "5 biến thể tên trọng tài" của tài liệu nhóm; link Kafka KRaft chưa mở được nên bước luồng chỉ dẫn trang Spark.
+- Mẫu `epl-performance-monitoring`: "số phải ra" ở ghi chú lấy từ lượt chạy starter 29/11/2026 (Zenodo v1.1.0, Wikipedia cùng ngày); sẽ cũ khi nguồn
+  đổi bản. Chưa kiểm: HomeForm / AwayForm / H2HForm tính trước hay sau trận; độ đủ của bảng thay HLV Wikipedia ở mùa cũ;
+  link Kafka KRaft chưa mở được nên bước luồng chỉ dẫn trang Spark.
 - Smoke "chạm" (390px) kéo thẻ 2 vào trước thẻ 1 của bước 1 mẫu `epl-performance-monitoring`: thẻ 2 nhận đầu vào từ thẻ 1 thì ô mũi tên
   đẩy thẻ 2 ra ngoài màn, kéo tự cuộn và kết quả chập chờn. Test nên lấy toạ độ sau khi cuộn thẻ vào tầm nhìn.
 - Mẫu `big-data-ds`: sách Lambda (Marz & Warren, 2015) chưa mở được; mô tả Lambda đối chiếu với bài giảng của môn.
