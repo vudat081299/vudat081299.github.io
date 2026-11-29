@@ -2,10 +2,10 @@
 
 - `data-management-visualization.html` (trang môn): tự chứa, dạy lại môn Data Management and Visualization theo
   đúng thứ tự mười ba file slide (1, 2.1, 2.2, 3 … 12). Mở thẳng là chạy.
-- Đồ án nhóm (ngoại lai, ANOM, CUSUM, SPRT trên dữ liệu thể thao) có hai trang con (DMV-005):
+- Đồ án (ngoại lai, ANOM, CUSUM, SPRT trên dữ liệu thể thao) có hai trang con (DMV-005):
   trang 1 `sports-monitoring-project.html` (từ đề tài tới phương án, chốt gì trước khi làm) và
-  trang 2 `sports-monitoring-build.html` (giám sát lợi thế sân nhà ở Premier League, từ đầu tới cuối).
-  Chữ lặp ở `data/<tên trang>.json`.
+  trang 2 `sports-monitoring-build.html` (trang học: bốn câu hỏi trên 26 mùa Premier League, DMV-006).
+  Chữ lặp ở `data/<tên trang>.json`. Tài liệu nhóm chép ở `project/premier-league-tracker/`.
 - Chỉ nạp font Google. Không build. Trang chủ có mục trang môn và mục đồ án (trỏ trang 1); hero trang môn có nút
   sang trang 1.
 - Không có cổng riêng. Cổng tĩnh của `pages/` chạy tay được, với đường dẫn tuyệt đối:
@@ -80,7 +80,7 @@
 
 ## Đồ án: hai trang con (DMV-005)
 
-- Hai trang có chung `nav.subpages` ngay dưới `header.top` ("1 · Chọn đề tài", "2 · Giám sát lợi thế sân nhà")
+- Hai trang có chung `nav.subpages` ngay dưới `header.top` ("1 · Chọn đề tài", "2 · Bốn câu hỏi Premier League")
   và khối CSS `/* ═══ TRANG CON ═══ */`; sửa ở trang này thì sửa y hệt trang kia.
 - Trang đọc JSON bằng `fetch`: chạy `python3 -m http.server` ở gốc repo. Mở bằng `file://` thì `#notice` hiện.
 - Chỉ trường tên kết thúc bằng `_html` vào `innerHTML`, kể cả mảng; JS ném lỗi nếu trường khác bị đưa vào.
@@ -107,32 +107,42 @@
   football-data.co.uk, không tên người, không tên trường), việc nhóm tự chốt.
 - "Ví dụ quen thuộc" (`methods[].familiar_html`) so với việc theo dõi một app di động; không nhắc tới chủ trang.
 
-### Trang 2 `sports-monitoring-build.html`
+### Trang 2 `sports-monitoring-build.html` (DMV-006)
 
-- 16 bước, id cố định: `#khoi-dong`, `#bai-toan`, `#nguon-du-lieu`, `#kien-truc`, `#mo-hinh-du-lieu`, `#thu-nap`,
-  `#lam-sach`, `#eda`, `#ke-hoach-phan-tich`, `#phuong-phap`, `#kiem-chung`, `#truc-quan`, `#demo`, `#gioi-han`,
-  `#bao-cao`, `#tai-lap`; thêm `#lich`, `#vai`, `#repo`, `#xong`. Trang 1 và trang khác link vào: không đổi id.
-- Mỗi bước: phần luôn hiện (câu hỏi, tên chung, vào → ra, sơ đồ, các dòng "Chốt", "Xong khi"); phần gập (phương án khác
-  của từng chốt: vì sao không, khi nào nên chọn; việc, file, vai, bài môn; code; bẫy; dùng lại). `h2` trùng `steps[].title`.
-- Mỗi chỗ phải chốt thì chốt một phương án và liệt kê phương án khác; không để "tuỳ nhóm".
-- Số kết quả lấy từ lần chạy thử đồ án (results/*.csv); chạy lại thì sinh lại JSON, đừng sửa tay. Hình kết quả ghi
-  nhãn "Số thật"; hình giả lập ghi "minh hoạ, số giả lập".
-- Sơ đồ mô tả bằng toạ độ trong `DG` của JS; chữ tràn hộp thì console báo "Chữ tràn hộp".
-- `phases`: `start`, `len` là phần trăm tổng thời gian; nút số tuần chỉ đổi nhãn tuần và số ngày. Pha của mỗi vai suy từ
-  `phases[].roles`; tổng trang (`report`) và tổng phút (`slides`) do JS tính.
-- Glossary trang 2 chỉ giữ thuật ngữ có trên trang. Mã luật chất lượng là QB1–QB8 (chặn), QF1–QF5 (gắn cờ), ở trang 2
-  và `starter/src/quality.py`; không dùng mã trùng mã thẻ nguồn.
-- `starter/`: repo khung nhóm chép về làm repo của mình (README, `src/`, `tests/`, `app/`, khuôn `docs/`). Không kèm
-  dữ liệu, `results/`, `.venv`. Code trên trang 2 trích từ đây; sửa `starter/` thì sửa đoạn code tương ứng trong
-  `sports-monitoring-build.json`. Số và thời gian chạy trên trang 2 lấy từ `starter/` chạy trên 29 file gốc.
+- Trang học, một người làm. Mẫu “Giám sát Premier League 2000–2026” (`epl-performance-monitoring`) của
+  `step-planner/` là sổ quản lý việc; `starter/` là đáp án tham chiếu.
+- Hai tầng: nền tảng (nguồn → Bronze → Silver → cổng DQ → Gold qua WAP → Dagster → Superset) và câu hỏi
+  (mỗi BQ một phần cắm). Thêm BQ chỉ chạm tầng câu hỏi, cộng module Bronze nếu cần nguồn mới.
+- Thứ tự theo 15 bước của mẫu: `#khoi-dong` → `#bai-toan` (có `#hoi-nhom`) → `#tang-nen` → `#nguon-du-lieu`,
+  `#kien-truc`, `#thu-nap`, `#lam-sach`, `#mo-hinh-du-lieu` → `#tang-cau-hoi` → `#so-bq`, `#eda`,
+  `#ke-hoach-phan-tich`, `#kiem-chung`, `#phuong-phap` (`#bq-1`…`#bq-4`), `#truc-quan`, `#them-bq` → `#tang-ra`
+  → `#gioi-han`, `#demo`, `#bao-cao`, `#tai-lap` (`#xong`) → `#repo`, `#quyet-dinh`, `#kiem-so`, `#phu-luc`.
+- Mẫu ở `step-planner/` link vào các id trên; id phải nằm tĩnh trong HTML (lint của step-planner tìm `id="…"`).
+  Không đổi, không bỏ id; còn giữ `#lich`, `#vai` cho link cũ của trang 1. Hash cũ chuyển qua `MOVED` trong JS.
+- Mỗi mục (`steps[]`): phần hiện (câu hỏi, vào → ra, khái niệm, “Làm gì”, “Chốt”, “Xong khi”); phần gập
+  (ví dụ số của khái niệm, phương án khác của chốt, bẫy, code). `h2` trùng `steps[].title`.
+- Khái niệm (`learn[]`): `core_html` 1–3 câu luôn hiện; `more_html` là ví dụ số nhỏ trong khối gập.
+- Mỗi BQ (`bqs[]`): câu hỏi nguyên văn của chủ trang (`q`, `q_detail`, không sửa chữ), khái niệm, tài liệu nhóm
+  viết gì và vì sao sửa, cách làm, kết quả thật (bảng, hình), bẫy, code, “Xong khi”. Sổ BQ dựng từ `bqs[]`.
+- Mỗi chỗ phải chốt thì chốt một phương án và liệt kê phương án khác; không để “tuỳ”.
+- Số kết quả và code trích sinh bằng `tools/sync-build-data.py <results/>` từ một lần chạy `starter/`;
+  đừng sửa tay `res` hay `src`. Sửa `starter/` thì chạy lại tool. Hình kết quả ghi “Số thật”; hình giả lập
+  ghi “minh hoạ, số giả lập”.
+- Không tên trọng tài, HLV: biểu đồ ANOM chỉ giữ số trận, E, O/E, giới hạn; trọng tài gọi bằng chữ cái.
+- Hình vẽ bằng SVG từ số tổng hợp trong JSON, không nhúng PNG. Sơ đồ mô tả bằng toạ độ trong `DG` của JS
+  (`b` là nền vẽ trước nét); chữ tràn hộp thì console báo “Chữ tràn hộp”.
+- Phần cầu thủ FPL trong tài liệu nhóm là mở rộng tuỳ chọn, chỉ làm khi nhóm xác nhận (`#hoi-nhom`).
+- `starter/`: README (ánh xạ module → asset Dagster / model dbt, kế hoạch đã khoá), `pipelines/`, `tests/`,
+  `samples/` (chỉ dữ liệu tự bịa), `docs/`. Không kèm `data/`, `results/`, `.venv`. Luật DQ: DQ-001…010 chặn,
+  DQ-101…108 và DQ-201, DQ-202 gắn cờ.
 
 ### Thuật ngữ, link, nội dung
 
 - Mọi thuật ngữ, viết tắt, tên công cụ hay tổ chức lạ với người mới phải có mục trong `glossary` (DMV-003).
 - JS (`autoTerms`) tự bọc lần đầu mỗi mục glossary trong mỗi đoạn (`p`, `li`, `td`…). Khoá có chữ hoa khớp đúng hoa
   thường; khoá chữ thường thì không phân biệt.
-- Không tự bọc: tiêu đề, link, nút, `summary`, `code`, SVG, `.msg`, `#thuat-ngu`, `#nguon`; bốn phương pháp chính,
-  lợi thế sân nhà, α, β. Chỗ ấy cần chú giải thì bọc tay.
+- Không tự bọc: tiêu đề, link, nút, `summary`, `code`, SVG, `.msg`, `blockquote`, `#thuat-ngu`, `#nguon`; bốn
+  phương pháp chính, lợi thế sân nhà, α, β (trang 2 thêm BQ, starter). Chỗ ấy cần chú giải thì bọc tay.
 - Bọc thuật ngữ bằng `<span class="term">…</span>`, trong HTML hay trong trường `_html`. Khoá tra là `data-t` hoặc chính
   chữ, khớp `id`, `term` hoặc `aliases` của `glossary`; thiếu thì console báo "Thiếu thuật ngữ".
 - Chú giải hiện khi rê chuột, khi focus bàn phím và khi chạm; Esc đóng; luôn nằm trong khung nhìn.

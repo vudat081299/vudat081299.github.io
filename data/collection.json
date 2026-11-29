@@ -122,8 +122,8 @@
                   "icon": "query_stats",
                   "href": "masters-degree/data-management-visualization/sports-monitoring-project.html",
                   "title": "Sports Monitoring — Project",
-                  "sub": "Đồ án nhóm: chọn đề tài, rồi giám sát lợi thế sân nhà ở Premier League từ đầu tới cuối (ngoại lai, ANOM, CUSUM, SPRT)",
-                  "tags": "Group project · outlier detection · Grubbs · analysis of means · ANOM · CUSUM · SPRT · Wald · sports analytics · football-data · Formula 1 · data lineage · provenance · source review · data pipeline · DuckDB · Streamlit · project skeleton"
+                  "sub": "Đồ án: chọn đề tài, rồi trang học cho bốn câu hỏi trên 26 mùa Premier League (ngoại lai, ANOM, CUSUM, SPRT) trên lakehouse",
+                  "tags": "Group project · outlier detection · Mahalanobis · MCD · Benjamini-Hochberg · analysis of means · ANOM · CUSUM · SPRT · Wald · sports analytics · Premier League · Zenodo · Wikipedia · lakehouse · Iceberg · Polaris · Dagster · dbt · DuckDB · Superset · write-audit-publish · data lineage · data quality"
                 }
               ]
             },

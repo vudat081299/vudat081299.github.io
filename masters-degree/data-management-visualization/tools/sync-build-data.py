@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""Làm mới số kết quả và code trích của trang 2 (sports-monitoring-build) từ một lần chạy starter.
+
+    python3 masters-degree/data-management-visualization/tools/sync-build-data.py <thư mục results/ của starter>
+
+Ghi đè `res` và trường `src` của mọi mục có `file` + `fn` trong data/sports-monitoring-build.json.
+`file` là đường dẫn trong starter/, `fn` là tên hàm, lớp hoặc biến cấp module.
+Tên trọng tài không vào JSON: biểu đồ ANOM chỉ giữ số trận, E, O/E, giới hạn, kết luận.
+Chỉ dùng thư viện chuẩn.
+"""
+import ast
+import csv
+import json
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent.parent
+JSON_PATH = HERE / 'data' / 'sports-monitoring-build.json'
+STARTER = HERE / 'starter'
+FANLESS = {  # tên lượt chạy đặc biệt của sprt.run() → nhãn trên trang
+    'closed doors': 'Không khán giả 17/06/2020–16/05/2021',
+    'restricted window': 'Cả cửa sổ hạn chế (kiểm độ nhạy)',
+    '2019-20 restart': 'Chỉ 92 trận đá lại 2019/20',
+    '2020-21 closed-doors': 'Chỉ trận không khán giả của 2020/21',
+}
+STEP_VI = {  # tên bước trong run_local.py → nhãn trên trang
+    'bronze: zenodo csv': 'Bronze: CSV Zenodo (kiểm SHA)',
+    'bronze: wikipedia manager changes': 'Bronze: bảng HLV Wikipedia',
+    'silver: fact_match + fact_team_match': 'Silver: fact_match, fact_team_match',
+    'silver: manager events + cross-check': 'Silver: thay HLV, đối chiếu',
+    'dq gate': 'Cổng chất lượng',
+    'gold: BQ-1 outliers': 'Gold: BQ-1',
+    'gold: BQ-2 ANOM': 'Gold: BQ-2',
+    'gold: BQ-3 CUSUM': 'Gold: BQ-3',
+    'gold: BQ-4 SPRT': 'Gold: BQ-4',
+    'figures': 'Hình',
+    'duckdb export': 'Xuất DuckDB',
+}
+
+
+def rows(results, name):
+    with open(results / name, newline='', encoding='utf-8') as f:
+        return list(csv.DictReader(f))
+
+
+def num(v, d=4):
+    if v in ('', None):
+        return None
+    x = float(v)
+    return int(x) if x.is_integer() and d == 0 else round(x, d)
+
+
+def season(sid):
+    return sid.replace('-', '/')
+
+
+def vn_date(iso):
+    return '/'.join(reversed(iso[:10].split('-'))) if iso else ''
+
+
+def build_res(results):
+    meta = json.loads((results / 'run_meta.json').read_text(encoding='utf-8'))
+    res = {'meta': {'python': meta['python'], 'packages': meta['packages'], 'total_s': meta['total_seconds'],
+                    'params': meta['params']}}
+    res['home'] = [[season(r['season_id']), num(r['home_win_pct']), num(r['draw_pct']), num(r['away_win_pct']),
+                    num(r['p_home_given_decisive']), int(r['home_wins']), int(r['draws']), int(r['away_wins'])]
+                   for r in rows(results, 'bq4_home_table.csv')]
+    res['bq1'] = {'summary': [{'variant': r['variant'][0], 'matches': int(r['matches']), 'seasons': int(r['seasons']),
+                               'flagged': int(r['flagged']), 'multi': int(r['multi_axis']), 'two': int(r['two_axis']),
+                               'single': int(r['single_axis']), 'multi_high': int(r['multi_axis_all_high']),
+                               'd2_min': num(r['d2_threshold'], 2), 'over_q99': num(r['share_d2_above_chi2_q99'], 4)}
+                              for r in rows(results, 'bq1_summary.csv')], 'flagged': []}
+    for v in ('a', 'b'):
+        for r in rows(results, f'bq1_flagged_{v}.csv'):
+            dims = ['goals', 'sot', 'fouls', 'cards'] + (['xg'] if v == 'b' else [])
+            res['bq1']['flagged'].append({
+                'v': v.upper(), 'date': vn_date(r['match_date']),
+                'match': f"{r['home_team']} {r['home_goals']}–{r['away_goals']} {r['away_team']}",
+                'raw': [num(r[d], 1) for d in dims], 'z': [num(r['z_' + d], 2) for d in dims],
+                'd2': num(r['d2'], 2), 'p': float(f"{float(r['p_value']):.3g}"), 'pattern': r['pattern'],
+                'extreme': int(r['axes_extreme']), 'high': int(r['axes_high'])})
+    res['bq2'] = {'summary': [{'era': r['era'], 'metric': r['metric'], 'total': int(r['referees_total']),
+                               'on_chart': int(r['referees_on_chart']), 'rate': num(r['league_rate_per_match'], 3),
+                               'phi': num(r['phi'], 3), 'h_pois': num(r['h_poisson_sim'], 3),
+                               'h_adj': num(r['h_adjusted_sim'], 3), 'h_sidak': num(r['h_sidak'], 3),
+                               'strict': int(r['strict_adjusted']), 'lenient': int(r['lenient_adjusted']),
+                               'strict_pois': int(r['strict_poisson']), 'lenient_pois': int(r['lenient_poisson'])}
+                              for r in rows(results, 'bq2_summary.csv')], 'charts': {}}
+    for r in rows(results, 'bq2_referee_anom.csv'):
+        key = r['era'] + '_' + r['metric']
+        res['bq2']['charts'].setdefault(key, []).append(
+            [int(r['matches']), num(r['expected'], 1), num(r['ratio']), num(r['ldl_adjusted']), num(r['udl_adjusted']),
+             r['verdict_adjusted']])
+    for k in res['bq2']['charts']:
+        res['bq2']['charts'][k].sort(key=lambda x: x[1])
+    res['bq3'] = [{'signal': r['signal'], 'h': num(r['h'], 3), 'arl0': num(r['arl0_check'], 1),
+                   'team_seasons': int(r['team_seasons']), 'base_prev': int(r['baseline_previous_season']),
+                   'base_first': int(r['baseline_first_n']), 'alarms': int(r['alarms']), 'down': int(r['alarms_down']),
+                   'up': int(r['alarms_up']), 'share': num(r['share_with_alarm']),
+                   'share_shuffled': num(r['share_with_alarm_shuffled']), 'events': int(r['mgr_events']),
+                   'coincide': int(r['mgr_coincide']), 'coincide_share': num(r['mgr_coincide_share']),
+                   'null_mean': num(r['mgr_null_mean_share']), 'null_p95': num(r['mgr_null_p95_share']),
+                   'p': num(r['mgr_p_value'], 3), 'down_before': int(r['mgr_down_before']),
+                   'up_after': int(r['mgr_up_after'])} for r in rows(results, 'bq3_summary.csv')]
+    info = rows(results, 'bq4_summary.csv')[0]
+    res['bq4'] = {'info': {k: num(v) for k, v in info.items()}, 'runs': [], 'oc': []}
+    for r in rows(results, 'bq4_sprt_runs.csv'):
+        lab = season(r['run'][7:]) if r['kind'] == 'season' else next(
+            (v for k, v in FANLESS.items() if r['run'].startswith(k)), r['run'])
+        res['bq4']['runs'].append([lab, r['kind'], int(r['decisive']), int(r['home_wins']), num(r['p_hat']),
+                                   r['decision'], num(r['stop_decisive_no'], 0), num(r['stop_match_no'], 0),
+                                   vn_date(r['stop_date']), num(r['llr_end'], 3)])
+    for r in rows(results, 'bq4_oc_asn.csv'):
+        res['bq4']['oc'].append([num(r['p'], 3), num(r['oc_wald']), num(r['oc_sim']), num(r['asn_wald'], 1),
+                                 num(r['asn_sim'], 1), num(r['p_no_decision_truncated'])])
+    res['dq'] = [[r['rule_id'], r['severity'], r['dimension'], r['description'], int(r['violations']),
+                  r['by_season'].replace('-', '/')] for r in rows(results, 'dq_report.csv')]
+    res['mgr'] = [[season(r['season_id']), int(r['wiki_events_in_season']), int(r['zenodo_changes']),
+                   int(r['zenodo_changes_at_new_year']), int(r['wiki_events_found_in_zenodo']),
+                   int(r['teams_agree']), int(r['teams'])] for r in rows(results, 'manager_crosscheck_by_season.csv')]
+    res['timings'] = [[STEP_VI.get(r['step'], r['step']), num(r['seconds'], 3)] for r in rows(results, 'timings.csv')]
+    return res
+
+
+def source_of(file, name):
+    path = STARTER / file
+    text = path.read_text(encoding='utf-8')
+    lines = text.splitlines()
+    for node in ast.parse(text).body:
+        names = [node.name] if hasattr(node, 'name') else [
+            t.id for t in getattr(node, 'targets', [getattr(node, 'target', None)]) if isinstance(t, ast.Name)]
+        if name in names:
+            start = min([d.lineno for d in getattr(node, 'decorator_list', [])] + [node.lineno])
+            return '\n'.join(lines[start - 1:node.end_lineno])
+    raise SystemExit(f'sync: không thấy {name} trong starter/{file}')
+
+
+def fill_code(o):
+    if isinstance(o, dict):
+        if 'file' in o and 'fn' in o:
+            o['src'] = '\n\n\n'.join(source_of(o['file'], f) for f in o['fn'].split(','))
+        for v in o.values():
+            fill_code(v)
+    elif isinstance(o, list):
+        for v in o:
+            fill_code(v)
+
+
+def dump(o, ind=0, width=118):
+    """JSON dễ đọc: khối ngắn nằm một dòng, khối dài xuống dòng."""
+    flat = json.dumps(o, ensure_ascii=False)
+    if not isinstance(o, (dict, list)) or len(flat) + ind <= width:
+        return flat
+    pad = ' ' * (ind + 2)
+    if isinstance(o, dict):
+        body = [f'{pad}{json.dumps(k, ensure_ascii=False)}: {dump(v, ind + 2, width)}' for k, v in o.items()]
+        return '{\n' + ',\n'.join(body) + '\n' + ' ' * ind + '}'
+    return '[\n' + ',\n'.join(pad + dump(v, ind + 2, width) for v in o) + '\n' + ' ' * ind + ']'
+
+
+def main(argv):
+    if len(argv) != 1:
+        raise SystemExit(__doc__)
+    data = json.loads(JSON_PATH.read_text(encoding='utf-8'))
+    data['res'] = build_res(pathlib.Path(argv[0]))
+    fill_code(data)
+    JSON_PATH.write_text(dump(data) + '\n', encoding='utf-8')
+    print(f'sync: ghi {JSON_PATH.relative_to(HERE.parent.parent)}')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])
