@@ -548,6 +548,10 @@
         {
           "trap_html": "<code>make run</code> đỏ ở asset Bronze sau khi thêm cột.",
           "fix_html": "Bảng Bronze chỉ thêm đã có schema cũ. Máy dev: <code>make clean</code> rồi <code>make up</code>; dữ liệu thật: <code>ALTER TABLE … ADD COLUMN</code> trước."
+        },
+        {
+          "trap_html": "<code>bronze_wiki_managers</code> đỏ với <code>CERTIFICATE_VERIFY_FAILED</code> lúc chạy, sau mạng có proxy ký lại TLS.",
+          "fix_html": "Container không biết CA của proxy. Chép CA bundle vào <code>data/ca.crt</code>, bỏ dấu <code>#</code> dòng <code>EPL_CA_BUNDLE=/opt/starter/data/ca.crt</code> trong <code>infra/.env</code> (compose chuyển nó thành <code>REQUESTS_CA_BUNDLE</code> trong container), <code>make up</code> lại. Hoặc làm ấm cache: chạy <code>python -m pipelines.run_local</code> một lần trên máy, container đọc cùng <code>data/cache/wikipedia/</code>."
         }
       ],
       "decisions": [

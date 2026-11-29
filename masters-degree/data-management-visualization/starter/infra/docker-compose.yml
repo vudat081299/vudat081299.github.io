@@ -18,6 +18,10 @@ x-tools: &tools
     POLARIS_CREDENTIALS_DIR: /run/epl
     DAGSTER_HOME: /opt/dagster_home
     EPL_ZENODO_FILE: ${EPL_ZENODO_FILE:-}
+    # Behind a proxy that re-signs TLS: put its CA bundle in starter/data/ (gitignored, mounted below) and set
+    # EPL_CA_BUNDLE=/opt/starter/data/<file> in infra/.env. Empty = the default trust store. Not named
+    # REQUESTS_CA_BUNDLE on purpose: compose would take that one from the host shell, a path the container lacks.
+    REQUESTS_CA_BUNDLE: ${EPL_CA_BUNDLE:-}
   volumes:
     - ..:/opt/starter
     - polaris_credentials:/run/epl
@@ -186,6 +190,7 @@ services:
       EPL_MODE: lite
       DAGSTER_HOME: /opt/dagster_home
       EPL_ZENODO_FILE: ${EPL_ZENODO_FILE:-}
+      REQUESTS_CA_BUNDLE: ${EPL_CA_BUNDLE:-}
     volumes:
       - ..:/opt/starter
     command: ["dagster", "dev", "-h", "0.0.0.0", "-p", "3000", "-m", "orchestration.definitions"]
