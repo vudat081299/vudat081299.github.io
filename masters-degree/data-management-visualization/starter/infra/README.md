@@ -18,14 +18,16 @@ và khoảng 8 GB đĩa. Không cần cài Python, dbt hay Dagster trên máy: t
 
 - `make up` tự chép `infra/.env.example` thành `infra/.env`; mật khẩu trong đó chỉ dùng cho máy mình.
 - Bỏ `ZENODO=` thì asset `bronze_zenodo_matches` tự tải CSV từ Zenodo (4,5 MB, kiểm SHA-256).
-- Đầu ra mẫu của bước 2, rút gọn:
+- Đầu ra mẫu của bước 2, 6 trên 16 dòng. `smoke.py` cắt chi tiết lỗi ở 140 ký tự; `…` là chỗ lược bớt ở đây:
 
       PASS  svc_ingest can write bronze  -- bronze.smoke_canary 0 -> 1 rows
-      PASS  svc_bi denied READ on bronze  -- ... Forbidden_403 ... not authorized for op LOAD_TABLE_WITH_READ_DELEGATION
-      PASS  svc_bi denied CREATE in gold  -- ... Forbidden_403
-      PASS  svc_bi denied INSERT into gold  -- HTTP PUT error uploading to 's3://epl-warehouse/...' (403)
-      PASS  svc_transform denied WRITE on bronze  -- HTTP PUT error uploading ... (403)
+      PASS  svc_bi denied READ on bronze  -- HTTP Error: GetTableInformation endpoint returned response code Forbidden_403 with message "Principal 'svc_bi' with activated PrincipalRoles
+      PASS  svc_bi denied CREATE in gold  -- HTTP Error: Request to 'http://polaris:8181/api/catalog/v1/epl_lakehouse/namespaces/gold/tables' returned a non-200 status code (Forbidden_4
+      PASS  svc_bi denied INSERT into gold  -- HTTP Error: HTTP PUT error uploading to 's3://epl-warehouse/warehouse/gold/smoke_canary/data/….parquet' (
+      PASS  svc_transform denied WRITE on bronze  -- HTTP Error: HTTP PUT error uploading to 's3://epl-warehouse/warehouse/bronze/smoke_canary/data/….parquet'
       PASS  DuckDB reads Iceberg gold.smoke_canary as svc_bi  -- 1 rows
+
+- Hai dòng đầu bị từ chối ở Polaris (403 của catalog); hai dòng `HTTP PUT error` bị từ chối ở MinIO (403 của S3, nằm sau chỗ cắt).
 
 - Đầu ra mẫu của bước 3 (bảng `ops.pipeline_runs`, một dòng mỗi asset, cùng `run_id` của Dagster):
 
