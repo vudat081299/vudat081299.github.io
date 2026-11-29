@@ -15,7 +15,7 @@ Hai phần trích của file không phải Python cách nhau bằng một dòng 
 Ghi đè `template` (tên, số bước) và `tpl`, `tpl_titles` của `steps[]`, `extras[]`, đọc từ mẫu
 `template.id` trong step-planner/data/templates.json; mục khai bước mẫu bằng tên tiếng Anh (`tpl_en`).
 Công thức thêm BQ (`add_bq.steps`) chi tiết hơn bước mẫu mà mục `them-bq` trỏ tới: mỗi thẻ mẫu gom vài bước liền nhau,
-nên công thức có ít nhất số thẻ của bước ấy.
+nên công thức có ít nhất số thẻ của bước ấy, và trường `card` của mỗi bước ghi tên thẻ gom nó (tên thẻ bỏ phần tiếng Anh).
 Tên trọng tài không vào JSON: biểu đồ ANOM chỉ giữ số trận, E, O/E, giới hạn, kết luận.
 Chỉ dùng thư viện chuẩn.
 """
@@ -266,6 +266,9 @@ def fill_template(data):
             for st in tpl['steps'][add['tpl'][0] - 1]['subs']]
     if not subs or len(subs) > len(data['add_bq']['steps']):
         raise SystemExit(f'sync: công thức thêm BQ có {len(data["add_bq"]["steps"])} bước, ít hơn {len(subs)} thẻ của mẫu: {subs}')
+    cards = [c['card'] for c in data['add_bq']['steps']]
+    if [c for i, c in enumerate(cards) if not i or c != cards[i - 1]] != subs:
+        raise SystemExit(f'sync: `card` của add_bq.steps phải là tên các thẻ của mẫu, theo thứ tự, liền nhau: {subs}')
 
 
 def main(argv):

@@ -1022,7 +1022,7 @@
           "title": "Khởi động (Setup)",
           "goal": "Đáp án tham chiếu chạy trên máy bạn; repo đồ án sẵn sàng.",
           "doneWhen": "Starter chạy xong, số khớp Số phải ra; repo riêng có commit đầu.",
-          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#khoi-dong · Số phải ra: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#khoi-dong",
+          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#khoi-dong · Số phải ra: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#so-phai-ra",
           "subs": [
             {
               "title": "Chạy đáp án tham chiếu (Reference Run)",
@@ -1093,7 +1093,7 @@
           "title": "Bronze: thu nạp (Bronze Ingestion)",
           "goal": "Dữ liệu gốc vào Bronze nguyên dạng; nạp lại không nhân đôi.",
           "doneWhen": "Hai asset bronze xanh; số dòng khớp Số phải ra.",
-          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#thu-nap · Số phải ra: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#khoi-dong",
+          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#thu-nap · Số phải ra: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#so-phai-ra",
           "subs": [
             {
               "title": "Nạp hai nguồn (Bronze Assets)",
@@ -1110,7 +1110,7 @@
           "title": "Silver: làm sạch (Silver Layer)",
           "goal": "Khoá chuẩn, kiểu đúng; mỗi lỗi dữ liệu có test hoặc cờ.",
           "doneWhen": "dbt build không ERROR; sổ lỗi dữ liệu đã viết.",
-          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#lam-sach · Số phải ra: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#khoi-dong",
+          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#lam-sach · Số phải ra: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#so-phai-ra",
           "subs": [
             {
               "title": "Chạy dbt build (dbt Build)",
@@ -1144,7 +1144,7 @@
           "title": "Luồng, tuỳ chọn (Phase 2 Streaming)",
           "goal": "Thấy dữ liệu chảy theo luồng; thiếu thời gian thì bỏ.",
           "doneWhen": "Spark ghi luồng vào Bronze; hoặc Skipped kèm một dòng Decision log.",
-          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#kien-truc",
+          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#luong",
           "subs": [
             {
               "title": "Phát lại trận vào Kafka (Match Replayer)",
@@ -1196,7 +1196,7 @@
           "title": "Kiểm chứng (Method Verification)",
           "goal": "Tin phương pháp trước khi chạy trên dữ liệu thật.",
           "doneWhen": "Test tính tay và test mô phỏng xanh cho cả bốn phương pháp.",
-          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#kiem-chung · Số phải ra: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#khoi-dong",
+          "notes": "Trang học: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#kiem-chung · Số phải ra: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#so-phai-ra",
           "subs": [
             {
               "title": "Test tính tay (Hand-calculated Cases)",

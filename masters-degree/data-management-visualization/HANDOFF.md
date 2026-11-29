@@ -6,10 +6,6 @@ Chỉ việc còn dở. Xong việc nào thì xoá nó khỏi đây.
 
 - Trang đồ án: các trích dẫn sách và bài báo ở `#nguon` chưa đối chiếu với bản in; độ đủ của bảng thay HLV Wikipedia ở các
   mùa cũ (2005/06 chỉ 3 dòng) chưa kiểm với nguồn thứ hai.
-- Trang đồ án: thêm `id="so-phai-ra"` cho bảng “Số phải ra” và mục `#luong` cho bước Luồng (Phase 2) của mẫu; rồi đổi link
-  tạm trong `step-planner/data/templates.json` (`#khoi-dong` → `#so-phai-ra`, `#kien-truc` của bước Luồng → `#luong`).
-- Trang đồ án: “Các bước con, như bước ‘Thêm một BQ’ của mẫu” và vòng làm việc ở `#khoi-dong` viết theo mẫu cũ; mẫu giờ
-  có ba thẻ cho công thức thêm BQ, bốn BQ là bốn thẻ của một bước.
 
 ## NỢ
 
@@ -22,6 +18,8 @@ Giới hạn của hạ tầng trong `starter/infra/`. Trang đồ án đã ghi 
 
 ## CHỜ CHỦ TRANG
 
+- Trang đồ án: phần hiện mặc định khoảng 13.600 chữ, đích của review là 7.500. Ý lõi các khái niệm, “Làm gì”, “Xong khi”
+  và bốn BQ đã chừng ấy; muốn gần đích phải gập cả “Làm gì” hay phần kết quả của BQ. Chủ trang chọn giữ hay gập.
 - Hỏi nhóm (trang đồ án, `#hoi-nhom`): tài liệu nhóm (README, `architecture.md`, `contracts/`) còn mô tả phần cầu thủ FPL
   (UC-01, UC-02). Phần ấy có còn trong phạm vi nộp không? Có thì thêm theo `#them-bq` (nguồn mới + BQ mới); không thì bỏ câu
   hỏi ở trang đồ án và ở đây.

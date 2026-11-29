@@ -29,7 +29,7 @@
   --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
   --r:12px; --r-sm:8px; --r-xs:4px; --r-pill:999px;
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:96px;
-  --tap:44px; --top-h:56px; --read:880px; --gutter:16px; --tip-w:340px; --dot:10px; --meter:8px;
+  --tap:44px; --top-h:56px; --bar-h:44px; --rail:248px; --read:880px; --gutter:16px; --tip-w:340px; --dot:10px; --meter:8px;
   --fs:17px; --fs-lg:19px; --fs-sm:15px; --fs-xs:13.5px; --fs-lab:12px;
   --fs-h1:clamp(30px,5vw,44px); --fs-h2:26px; --fs-h3:19px; --fs-big:34px;
   --fs-g:13px; --fs-g-mono:12.5px; --fs-g-l:11.5px; --fs-g-tick:11px; --fs-g-k:10.5px;
@@ -46,7 +46,7 @@
 /* ═══ NỀN ═══ */
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top-h) + var(--s4));-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.7 var(--font);overflow-wrap:break-word}
 a{color:var(--ink);text-decoration-color:var(--green-hi);text-decoration-thickness:1.5px;text-underline-offset:2px}
 a:hover{color:var(--green)}
@@ -85,11 +85,43 @@ main{max-width:calc(var(--read) + 2 * var(--gutter));margin:0 auto;padding:0 var
 .hero-line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s3);font-size:var(--fs-sm);color:var(--ink-2);margin:var(--s3) 0 var(--s4)}
 .hero-line span{display:inline-flex;align-items:center;gap:var(--s2)}
 
-/* ═══ MỤC LỤC NHANH ═══ */
-.jump{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s2);padding:0;list-style:none}
-.jump li{margin:0}
-.jump a{display:inline-flex;align-items:center;min-height:var(--tap);padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface);font-size:var(--fs-xs);text-decoration:none}
-.jump a:hover{border-color:var(--stroke)}
+/* ═══ KHUNG BƯỚC: cột dính cạnh nội dung (màn rộng), thanh mỏng dính dưới thanh trên (màn hẹp).
+   JS dựng danh sách từ các mục trong DOM và số bước trong JSON; mục đang đọc tô bằng IntersectionObserver. ═══ */
+:root{--stick:calc(var(--top-h) + var(--bar-h) + var(--s3))}
+main [id]{scroll-margin-top:var(--stick)}
+.rail{display:none}
+.frame-bar{position:sticky;top:var(--top-h);z-index:19;height:var(--bar-h);padding:0 var(--gutter);border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px)}
+.frame-btn{display:flex;align-items:center;gap:var(--s2);width:100%;max-width:var(--read);height:100%;margin:0 auto;padding:0;border:0;background:none;color:var(--ink);font:600 var(--fs-xs)/1.3 var(--font);text-align:left;cursor:pointer}
+.frame-btn .fb-n{flex:none;font:500 var(--fs-lab) var(--mono);letter-spacing:.04em;color:var(--green)}
+.frame-btn .fb-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frame-btn svg{flex:none;color:var(--ink-3);transition:transform .15s}
+.frame-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.frame-pop{position:absolute;left:var(--gutter);right:var(--gutter);top:100%;max-height:calc(100vh - var(--top-h) - var(--bar-h) - var(--s5));overflow:auto;
+  padding:var(--s2) 0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow)}
+.fl{list-style:none;margin:0;padding:0;font-size:var(--fs-xs);line-height:1.35}
+.fl li{margin:0}
+.fl .fl-g{margin:var(--s3) 0 var(--s1);padding:0 var(--s3);font:500 var(--fs-lab)/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.fl .fl-g:first-child{margin-top:0}
+.fl a{display:grid;grid-template-columns:var(--s5) minmax(0,1fr);gap:var(--s1);align-items:baseline;padding:var(--s1) var(--s3);border-left:2px solid transparent;color:var(--ink-2);text-decoration:none}
+.fl a:hover{color:var(--ink);background:var(--sunk)}
+.fl a b{font:500 var(--fs-lab) var(--mono);color:var(--ink-3)}
+.fl .fl-sub a{padding-left:var(--s6);font-size:var(--fs-lab)}
+.fl a.on{border-left-color:var(--green-hi);background:var(--a-soft);color:var(--ink);font-weight:600}
+.fl a.on b{color:var(--green)}
+.fl .fl-ref{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s2);margin-top:var(--s3);padding:var(--s2) var(--s3) 0;border-top:1px solid var(--line);color:var(--ink-3)}
+.fl .fl-ref a{display:inline;padding:0;border:0;color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--line-2)}
+.frame-pop .fl a{min-height:var(--tap);align-items:center}
+.next-step{margin:var(--s5) 0 0;font-size:var(--fs-sm)}
+.next-step a{font-weight:600}
+@media (min-width:1200px){
+  :root{--stick:calc(var(--top-h) + var(--s4))}
+  .frame-bar{display:none}
+  .page{display:grid;grid-template-columns:var(--rail) minmax(0,calc(var(--read) + 2 * var(--gutter)));justify-content:center;gap:var(--s5)}
+  .page>main{margin:0;min-width:0}
+  .rail{display:block;position:sticky;top:var(--stick);align-self:start;max-height:calc(100vh - var(--stick) - var(--s4));overflow:auto;margin-top:var(--s7);padding:0 0 var(--s4)}
+}
+
 
 /* ═══ KHỐI NỘI DUNG ═══ */
 .block{margin:var(--s7) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}
@@ -146,7 +178,6 @@ table.stack tbody th{font-weight:600;width:18%}
 /* ═══ MỘT BƯỚC: đầu bước, vào → ra, các chốt, xong khi, khối gập ═══ */
 .step-eyebrow{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin-bottom:var(--s1)}
 .step-eyebrow a{color:inherit}
-.step-generic{margin:var(--s1) 0 0;color:var(--ink-2);font-size:var(--fs-sm)}
 .step-q{margin:var(--s3) 0 0;font-size:var(--fs-lg);max-width:44em}
 .io{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:var(--s2) var(--s3);align-items:start;margin:var(--s4) 0 0;padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:var(--fs-sm);line-height:1.55}
 .io>span.io-arr{align-self:center;color:var(--ink-3);font:500 var(--fs-lg) var(--mono)}
@@ -266,6 +297,7 @@ pre.code code{background:none;padding:0;font:inherit;white-space:pre;overflow-wr
 .slides li{margin:var(--s1) 0}
 .checklist{padding-left:1.25em;margin:var(--s1) 0 0}
 .checklist li{margin:var(--s1) 0}
+.add-steps .add-card{display:block;margin:var(--s4) 0 var(--s1)}
 
 /* ═══ BẢNG TÓM TẮT QUYẾT ĐỊNH ═══ */
 .dec-sum td ul{margin:0;padding-left:1.1em}
@@ -315,7 +347,7 @@ kbd{font:500 .84em var(--mono);padding:.05em .4em;border:1px solid var(--line-2)
     --green:#0a7a3c; --green-hi:#16a34a;
     --c1:#2f7a52; --c2:#3b4a63; --c3:#8f6516; --c4:#8c4a6b; --c5:#6b756f; --c6:#376f7b; --shadow:none;
   }
-  .top,.tip,.jump,.foot,.notice,.scroll-hint{display:none!important}
+  .top,.tip,.foot,.notice,.scroll-hint,.rail,.frame-bar{display:none!important}
   .src,.box,.qcol,.opt,.dg-fig{break-inside:avoid}
   .term{text-decoration:none}
 }
@@ -385,6 +417,15 @@ table.mini th{font-weight:600;background:var(--sunk)}
   </button>
 </header>
 
+<!-- Khung bước ở màn hẹp: JS điền tên mục đang đọc và danh sách -->
+<div class="frame-bar" id="frameBar">
+  <button class="frame-btn" id="frameBtn" type="button" aria-expanded="false" aria-controls="framePop">
+    <span class="fb-n" id="frameNo"></span><span class="fb-t" id="frameTitle">Các mục theo thứ tự làm</span>
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="frame-pop" id="framePop" hidden><ul class="fl" aria-label="Các mục theo thứ tự làm"></ul></div>
+</div>
+
 <!-- Mũi tên dùng chung cho SVG: marker-end="url(#arr)" -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -392,6 +433,9 @@ table.mini th{font-weight:600;background:var(--sunk)}
   </defs>
 </svg>
 
+<div class="page">
+<!-- Khung bước ở màn rộng: JS dựng từ các mục trong DOM -->
+<nav class="rail" id="rail" aria-label="Các mục theo thứ tự làm"><ul class="fl"></ul></nav>
 <main id="top">
 
 <div class="notice" id="notice" role="status" hidden>
@@ -407,8 +451,8 @@ table.mini th{font-weight:600;background:var(--sunk)}
   <h1>Bốn câu hỏi trên 26 mùa Premier League</h1>
   <p class="lede">Trang học của đồ án: giải thích từng khái niệm từ trực giác và hướng dẫn làm từ đầu tới cuối, trên 9.880 trận Premier League 2000/01–2025/26. Một người làm cả đồ án; không chia vai.</p>
   <ul class="lede-list">
-    <li>Đi cùng mẫu “Giám sát Premier League 2000–2026” (<code>epl-performance-monitoring</code>) trong <a href="../../step-planner/">Step Planner</a>: mẫu là sổ quản lý việc, trang này là chỗ hiểu vì sao. Các mục đi theo thứ tự <span data-tpl-n>các</span> bước của mẫu; trang không đánh số mục riêng, mỗi mục ghi bước mẫu của nó. Riêng bước luồng (Phase 2, tuỳ chọn) nằm trong mục Kiến trúc vì dùng chung stack; làm nó sau Mô hình dữ liệu, như thứ tự của mẫu.</li>
-    <li>Đáp án tham chiếu là <a href="https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/starter"><code>starter/</code></a>: hệ thống bạn dựng phải ra đúng các số của nó. Mọi số trên trang là số thật từ lần chạy starter ngày 29/11/2026; code trên trang chép từ starter.</li>
+    <li>Đi cùng mẫu “Giám sát Premier League 2000–2026” (<code>epl-performance-monitoring</code>) trong <a href="../../step-planner/">Step Planner</a>: mẫu là checklist và chỗ bạn ghi, trang này là nơi có giải thích, lệnh, số đích và bẫy. Các mục đi theo thứ tự <span data-tpl-n>các</span> bước của mẫu; mỗi mục ghi bước mẫu của nó, và khung các bước luôn hiện để bạn biết mình đang ở đâu.</li>
+    <li>Đáp án tham chiếu là <a href="https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/starter"><code>starter/</code></a>: hệ thống bạn dựng phải ra đúng các số của nó. Mọi số trên trang là số thật từ lần chạy starter ngày 29/11/2026; code mà trang giải thích được trích từ starter, phần còn lại là link.</li>
     <li>Dữ liệu: bộ trận của Reza Asadi trên Zenodo (CC BY-NC 4.0) và bảng thay HLV trên Wikipedia (CC BY-SA 4.0). Không commit dữ liệu thô.</li>
   </ul>
   <figure class="dg2">
@@ -416,19 +460,6 @@ table.mini th{font-weight:600;background:var(--sunk)}
     <figcaption>Nền tảng và phần cắm. Hàng dưới là tầng nền tảng: đứng yên khi câu hỏi đổi. Hàng trên là tầng câu hỏi: mỗi BQ đọc <code>silver.*</code>, ghi bảng <code>gold.bq*</code> qua cổng chất lượng và có một panel. Thêm BQ là thêm một ô ở hàng trên. Bấm một ô để tới mục ấy.</figcaption>
   </figure>
   <p class="hero-line" id="heroStats"></p>
-  <nav aria-label="Các phần của trang">
-    <ul class="jump">
-      <li><a href="#khoi-dong">Khởi động</a></li>
-      <li><a href="#bai-toan">Bài toán</a></li>
-      <li><a href="#tang-nen">Tầng nền tảng</a></li>
-      <li><a href="#so-bq">Sổ BQ</a></li>
-      <li><a href="#phuong-phap">Bốn BQ</a></li>
-      <li><a href="#them-bq">Thêm BQ</a></li>
-      <li><a href="#tai-lap">Tái lập</a></li>
-      <li><a href="#quyet-dinh">Mọi điều đã chốt</a></li>
-      <li><a href="#thuat-ngu">Thuật ngữ</a></li>
-    </ul>
-  </nav>
   <ol class="steplist" id="stepList" aria-label="Các mục theo thứ tự làm"></ol>
 </section>
 
@@ -438,22 +469,32 @@ table.mini th{font-weight:600;background:var(--sunk)}
   <figure class="dg2"><div class="dg-host" data-dg="K1"></div>
     <figcaption>Ba thứ, ba việc. Trang này để hiểu, mẫu trong Step Planner để quản lý việc, starter để đối chiếu. Cả ba trỏ về một chỗ: hệ thống của bạn, ra đúng số của starter.</figcaption></figure>
   <div class="s-learn"></div>
-  <h3 id="lich">Nhịp làm một mình</h3>
-  <p>Không có lịch cố định theo tuần: mỗi bước xong khi đủ dòng “Xong khi”, rồi mới sang bước sau. Thứ tự là hạ tầng trước, dữ liệu sau, phương pháp sau cùng; đừng viết phương pháp trên dữ liệu chưa qua cổng chất lượng. Thiếu thời gian thì bỏ bước luồng (Phase 2) trước, rồi lùi về <code>make up-lite</code> theo <a href="#khi-nao-lui">bảng mốc giờ</a>; mỗi lần lùi ghi vào Decision log.</p>
+  <h3 id="lich">Một buổi làm việc</h3>
+  <ol class="checklist">
+    <li>Đầu buổi: mở thẻ Next của dự án trong Step Planner, bấm link trên thẻ để sang mục ở trang này.</li>
+    <li>Đọc mục, làm trên hệ thống của bạn; bí thì đọc code starter. So số với bảng <a href="#so-phai-ra">Số phải ra</a>.</li>
+    <li>Cuối buổi: đánh Done thẻ đã xong, ghi chú thẻ một link commit và một dòng số bạn ra.</li>
+    <li>Thẻ chờ giảng viên hay nhóm trả lời: để Pending.</li>
+    <li>Mỗi quyết định (tham số, ngưỡng, bỏ công cụ, lùi): một dòng trong Decision log, có lý do và ngày.</li>
+    <li>Cuối đồ án: xuất dự án ra Markdown; các dòng số và Decision log là nguyên liệu cho chương sai lệch của báo cáo.</li>
+  </ol>
   <h3 id="vai">Không chia vai</h3>
-  <p>Một người làm cả đồ án. Thay cho họp nhóm là Decision log của dự án: mỗi quyết định một dòng, có lý do và ngày. Điều chỉ giảng viên hay nhóm trả lời được thì ghi thành câu hỏi ở bước Bài toán.</p>
+  <p>Một người làm cả đồ án; Decision log thay cho họp nhóm.</p>
   <div class="s-core"></div>
-  <h3 id="cong-suc">Công sức từng mục</h3>
-  <p class="sub">Ước lượng cho một người, đọc starter khi bí. Thời gian của từng lệnh là số đo thật, từ <code>starter/infra/README.md</code>.</p>
-  <div class="tbl-wrap" data-tbl="effort"></div>
-  <h3 id="duong-toi-thieu">Đường tối thiểu để nộp</h3>
-  <p>Khi stack đầy đủ không lên kịp, nộp bằng đường này; nó cho cùng số liệu Gold. Mỗi lần lùi ghi vào Decision log.</p>
-  <ol class="checklist" data-list="min_path_html"></ol>
-  <h3 id="khi-nao-lui">Khi nào lùi</h3>
-  <p class="sub">Mốc giờ đếm từ lúc bắt đầu sửa lỗi ấy. Lùi không phải thất bại: số Gold giống nhau, chỉ phần lakehouse chưa chạy.</p>
-  <div class="tbl-wrap" data-tbl="fallback"></div>
-  <h3>Số phải ra</h3>
-  <p class="sub">Từ lần chạy starter trên dữ liệu thật, 29/11/2026. Hệ thống của bạn ra số khác thì dừng lại tìm vì sao.</p>
+  <details class="fold" id="cong-suc"><summary>Công sức từng mục: bảng ước lượng cho một người</summary><div class="fold-body">
+    <p class="sub">Thời gian của từng lệnh là số đo thật, từ <code>starter/infra/README.md</code>.</p>
+    <div class="tbl-wrap" data-tbl="effort"></div>
+  </div></details>
+  <details class="fold" id="duong-toi-thieu"><summary>Đường tối thiểu để nộp, khi stack đầy đủ không lên kịp</summary><div class="fold-body">
+    <p>Đường này cho cùng số liệu Gold. Mỗi lần lùi ghi vào Decision log.</p>
+    <ol class="checklist" data-list="min_path_html"></ol>
+  </div></details>
+  <details class="fold" id="khi-nao-lui"><summary>Khi nào lùi: dấu hiệu và mốc giờ</summary><div class="fold-body">
+    <p class="sub">Mốc giờ đếm từ lúc bắt đầu sửa lỗi ấy. Lùi không phải thất bại: số Gold giống nhau, chỉ phần lakehouse chưa chạy. Thiếu thời gian thì bỏ mục <a href="#luong">Luồng</a> trước.</p>
+    <div class="tbl-wrap" data-tbl="fallback"></div>
+  </div></details>
+  <h3 id="so-phai-ra">Số phải ra</h3>
+  <p class="sub">Từ lần chạy starter trên dữ liệu thật, 29/11/2026. Đây là chỗ duy nhất trên trang ghi số test và số lệnh phải in; nơi khác trỏ về đây. Hệ thống của bạn ra số khác thì dừng lại tìm vì sao.</p>
   <div class="tbl-wrap" data-tbl="targets"></div>
 </section>
 
@@ -465,11 +506,11 @@ table.mini th{font-weight:600;background:var(--sunk)}
   <div class="s-learn"></div>
   <div class="box ask" id="hoi-nhom">
     <h3>Hỏi nhóm: phần cầu thủ FPL</h3>
-    <p>README, <code>architecture.md</code> và <code>contracts/</code> trong tài liệu nhóm còn mô tả “EPL Player Performance Monitor”: dữ liệu cầu thủ FPL và hai use case UC-01 (phong độ cầu thủ), UC-02 (bất thường của cầu thủ). Trang này lấy kiến trúc nền tảng từ các tài liệu ấy và áp vào dữ liệu trận của Part 1. Phần cầu thủ là phần mở rộng tuỳ chọn: chỉ làm khi nhóm xác nhận, và khi ấy nó cắm vào như một nguồn mới cùng các BQ mới, theo <a href="#them-bq">công thức thêm BQ</a>.</p>
+    <p>Tài liệu nhóm (README, <code>architecture.md</code>, <code>contracts/</code>) còn mô tả phần cầu thủ FPL: UC-01 (phong độ cầu thủ), UC-02 (bất thường của cầu thủ). Đó là mở rộng tuỳ chọn, chỉ làm khi nhóm xác nhận, như một nguồn mới cùng các BQ mới theo <a href="#them-bq">công thức thêm BQ</a>.</p>
     <p class="msg">Câu hỏi gửi nhóm: lô BQ hiện tại là bốn BQ mức trận của Part 1. Phần cầu thủ (UC-01, UC-02, nguồn FPL) có còn trong phạm vi nộp không? Nếu có, BQ cụ thể là gì và cần xong lúc nào?</p>
-    <h3>Báo nhóm: xG của Zenodo sai từ 2019/20</h3>
-    <p>Nhóm đã thống nhất chọn bộ Zenodo làm nguồn chính, và tài liệu nhóm dùng xG cho BQ-1 (“xG cao”) và BQ-3. Kiểm trên file: từ 2019/20 mọi trận đều có xG, nhưng xG không thuộc về trận của nó (tương quan với bàn thắng gần 0, mùa 2018/19 là 0,56; cặp xG lặp hay đảo giữa các trận cùng ngày). Luật <a href="#lam-sach">DQ-301</a> cách ly cột xG; BQ-1 bộ B và BQ-3 hiệu số xG bị bỏ. Đây là quyết định của cả nhóm, nên phải báo trước khi nộp.</p>
-    <p class="msg">Báo nhóm: xG trong bộ Zenodo từ 2019/20 không dùng được (số đo ở <a href="#bq-1">BQ-1</a>). Nhóm chọn: bỏ xG khỏi BQ-1 và BQ-3 (phương án đang làm), hay thêm một nguồn xG thứ hai có giấy phép phù hợp theo <a href="#them-bq">công thức thêm BQ</a>? Có báo lỗi cho tác giả bộ dữ liệu trên Zenodo không?</p>
+    <h3>Báo nhóm: xG của Zenodo không khớp trận từ 2019/20</h3>
+    <p>Tài liệu nhóm dùng xG cho BQ-1 (“xG cao”) và BQ-3; xG của file từ 2019/20 không khớp trận (bằng chứng ở <a href="#lam-sach">DQ-301</a>), nên hai phần ấy bị bỏ. Đây là quyết định của cả nhóm, nên phải báo trước khi nộp.</p>
+    <p class="msg">Báo nhóm: xG trong bộ Zenodo từ 2019/20 không dùng được (số đo ở <a href="#lam-sach">Làm sạch</a>, <a href="#bq-1">BQ-1</a>). Nhóm chọn: bỏ xG khỏi BQ-1 và BQ-3 (phương án đang làm), hay thêm một nguồn xG thứ hai có giấy phép phù hợp theo <a href="#them-bq">công thức thêm BQ</a>? Có báo lỗi cho tác giả bộ dữ liệu trên Zenodo không?</p>
   </div>
   <div class="s-core"></div>
 </section>
@@ -510,6 +551,8 @@ table.mini th{font-weight:600;background:var(--sunk)}
   <details class="fold"><summary>Các luật chất lượng và số vi phạm thật</summary><div class="fold-body">
     <p class="sub">DQ-0xx chặn (không công bố Gold), DQ-1xx và DQ-2xx gắn cờ, DQ-301 cách ly cột xG ở mùa trượt (chạy tiếp, phân tích bỏ cột ấy). Số từ <code>results/dq_report.csv</code> của lần chạy thử.</p>
     <div class="tbl-wrap" data-tbl="dq"></div>
+    <h3>DQ-301 theo mùa: xG có khớp trận không</h3>
+    <div class="tbl-wrap" data-tbl="bq1xg"></div>
   </div></details>
 </section>
 
@@ -517,6 +560,12 @@ table.mini th{font-weight:600;background:var(--sunk)}
   <h2>Mô hình dữ liệu</h2>
   <figure class="dg2"><div class="dg-host" data-dg="M1"></div>
     <figcaption>Mỗi BQ đọc bảng Silver và ghi bảng chờ trong <code>gold_staging</code>. <code>gold_audit</code> kiểm mọi bảng chờ; đạt thì <code>promote_gold</code> chép sang <code>gold.*</code>, mỗi bảng một commit Iceberg; trượt thì dừng và Gold cũ vẫn phục vụ.</figcaption></figure>
+  <div class="s-learn"></div>
+  <div class="s-core"></div>
+</section>
+
+<section id="luong" class="block step">
+  <h2>Luồng (tuỳ chọn)</h2>
   <div class="s-learn"></div>
   <div class="s-core"></div>
 </section>
@@ -535,7 +584,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
   <p>Cùng bước của mẫu: viết <code>docs/storyline.md</code>, bốn hồi của lô Part 1, mỗi hồi một câu kết luận dự kiến, BQ và biểu đồ của nó (khái niệm “bốn hồi” ở mục <a href="#bai-toan">Bài toán</a>).</p>
   <h3>Thêm một dòng</h3>
   <p>Thêm BQ-5 thì thêm một dòng ở đây trước tiên, trạng thái “Đề xuất”, rồi đi theo <a href="#them-bq">công thức thêm BQ</a>. Chỉ đổi trạng thái thành “Có kết quả” khi đủ các điều kiện “Xong khi” của công thức. Thay một BQ cũ thì giữ dòng cũ, ghi trạng thái “Thay bằng BQ-n” và lý do.</p>
-  <h3>Trạng thái</h3>
+  <details class="fold"><summary>Các trạng thái của một dòng sổ</summary><div class="fold-body">
   <ul class="checklist">
     <li>Đề xuất: câu hỏi đã vào sổ, chưa kiểm nguồn.</li>
     <li>Chờ người đặt: dữ liệu không trả lời đúng câu hỏi, đã gửi đại lượng thay thế ở <a href="#hoi-nhom">Hỏi nhóm</a>, chờ xác nhận.</li>
@@ -544,6 +593,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
     <li>Thay bằng BQ-n: giữ dòng cũ, ghi lý do.</li>
     <li>Không trả lời được với dữ liệu hiện có: không có nguồn hợp lệ và người đặt không nhận đại lượng thay thế; giữ dòng, ghi lý do và ngày.</li>
   </ul>
+  </div></details>
 </section>
 
 <section id="eda" class="block step">
@@ -559,6 +609,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
   <h2>Kế hoạch phân tích</h2>
   <div class="s-learn"></div>
   <h3>Tham số đã khoá</h3>
+  <p>Bảng dùng khái niệm của bốn BQ. Trước khi khoá, đọc phần khái niệm của <a href="#bq-1">BQ-1</a>…<a href="#bq-4">BQ-4</a> và chạy chúng trên dữ liệu giả lập; chỉ phần “Kết quả” của mỗi BQ phải đợi sau khi khoá.</p>
   <p class="sub">Giống README của starter, mục “Locked analysis plan”; mọi giá trị cũng nằm trong <code>Params</code> của từng module và trong <code>results/run_meta.json</code>.</p>
   <div class="tbl-wrap" data-tbl="plan"></div>
   <div class="s-core"></div>
@@ -590,27 +641,31 @@ table.mini th{font-weight:600;background:var(--sunk)}
     <figcaption>Hai dashboard, chỉ đọc. Dashboard sản phẩm có một panel cho mỗi BQ, xếp theo bốn hồi; Data Health đọc kết quả luật DQ, DQ-301 và <code>ops.*</code>.</figcaption></figure>
   <div class="s-learn"></div>
   <div class="s-core"></div>
-  <h3>Tám panel do <code>register.py</code> dựng</h3>
-  <p class="sub">Tên panel giữ tiếng Anh như trong starter. Lệnh: <code>make run</code> dựng; <code>make export-bi</code>, <code>make import-bi</code> xuất và nạp lại.</p>
-  <div class="tbl-wrap" data-tbl="panels"></div>
+  <details class="fold"><summary>Các panel do <code>register.py</code> dựng: dataset và cột</summary><div class="fold-body">
+    <p class="sub">Tên panel giữ tiếng Anh như trong starter. Mỗi dòng là một mục của <code>CHARTS</code>.</p>
+    <div class="tbl-wrap" data-tbl="panels"></div>
+  </div></details>
 </section>
 
 <section id="them-bq" class="block">
   <h2>Thêm một BQ</h2>
-  <p>Công thức lặp lại được cho BQ-5, BQ-6… và cho phần cầu thủ nếu nhóm xác nhận. Luật: nguồn mới thì thêm Bronze, model Silver và luật DQ của nguồn ấy; mọi thứ khác chỉ ở tầng câu hỏi. Trong starter, BQ mới là một module <code>pipelines/analytics/&lt;tên&gt;.py</code> (tính toán và hình) cộng một dòng <code>BQ(...)</code> trong <code>BQS</code> (<code>pipelines/analytics/__init__.py</code>), thêm model dbt <code>dbt/models/gold_staging/bqN_*.sql</code> nếu có nửa SQL. Dagster tự sinh asset <code>gold_bqN</code>, dbt tìm model theo tên, cổng WAP và hình tự nhận BQ mới; không sửa file nền tảng nào khác.</p>
+  <p>Công thức lặp lại được cho BQ-5, BQ-6… và cho phần cầu thủ nếu nhóm xác nhận. Trong starter, BQ đọc bảng Silver có sẵn (<code>SILVER_INPUTS</code>) là một module <code>pipelines/analytics/&lt;tên&gt;.py</code>, một dòng <code>BQ(...)</code> trong <code>BQS</code> (<code>pipelines/analytics/__init__.py</code>), một dòng <code>CHARTS</code> trong <code>infra/superset/register.py</code> cho panel, thêm model dbt <code>dbt/models/gold_staging/bqN_*.sql</code> nếu có nửa SQL. Dagster tự sinh asset <code>gold_bqN</code>; cổng WAP và hình tự nhận BQ mới. BQ cần nguồn mới thì chạm thêm vài chỗ của nền tảng, liệt kê ở bước “Model Silver và Gold”.</p>
   <p class="sub" id="addEffort"></p>
   <figure class="dg2"><div class="dg-host" data-dg="Q1"></div>
     <figcaption>Ô viền đậm là phần thêm; ô xám là nền tảng, giữ nguyên. Nguồn mới (trên cùng) chỉ có khi kiểm nguồn thấy thiếu dữ liệu, và mang theo Bronze, model Silver, luật DQ của nó.</figcaption></figure>
-  <h3>Các bước con, như bước “Thêm một BQ” của mẫu</h3>
+  <h3>Các bước của công thức</h3>
+  <p class="sub">Mẫu Step Planner gom các bước liền nhau thành thẻ của bước “Thêm một BQ”; nhãn xám trước mỗi nhóm là tên thẻ. Mỗi BQ mới thì nhân bản bước ấy trong dự án.</p>
   <ol class="add-steps" id="addSteps"></ol>
-  <h3>Ví dụ không có dữ liệu: “Đội nào phụ thuộc vào bàn thắng phút cuối?”</h3>
+  <details class="fold"><summary>Ví dụ không có dữ liệu: “Đội nào phụ thuộc vào bàn thắng phút cuối?”</summary><div class="fold-body">
   <p>Kiểm nguồn: file Zenodo không có phút ghi bàn, chỉ có tỉ số hiệp 1 (<code>HomeGoal-HalfTime</code>, <code>AwayGoal-HalfTime</code>). Phút ghi bàn là dữ liệu mức sự kiện: một grain mới (<code>fact_goal</code>, một dòng mỗi bàn), tức một nguồn mới và một model Silver mới; FBref, Transfermarkt cấm cào tự động. Không có nguồn hợp lệ thì không tự đổi câu hỏi: đề xuất đại lượng thay thế (điểm giành hay mất sau hiệp 1, tính từ tỉ số hiệp 1 và cả trận), gửi người đặt xác nhận ở <a href="#hoi-nhom">Hỏi nhóm</a>, ghi Decision log, trạng thái “Chờ người đặt”. Người đặt nhận thì BQ chỉ chạm tầng câu hỏi (model Gold đọc <code>fact_match</code>). Không nhận và không có nguồn: trạng thái “Không trả lời được với dữ liệu hiện có”, giữ dòng sổ.</p>
-  <h3>Ví dụ đã làm: BQ-3 cần thêm nguồn</h3>
+  </div></details>
+  <details class="fold"><summary>Ví dụ đã làm: BQ-3 cần thêm nguồn</summary><div class="fold-body">
   <p>Kiểm nguồn cho BQ-3 thấy cột HLV của Zenodo không định được ngày thay HLV. Hình dưới là lý do; bảng sau đó là những file BQ-3 đã thêm.</p>
   <figure class="res-fig"><p class="res-title">Cột HLV của Zenodo chỉ đổi đúng dịp năm mới</p><span class="res-real">Số thật · results/manager_crosscheck_by_season.csv</span>
     <div class="res-host" data-res="mgr"></div>
     <figcaption>Mỗi mùa: số lần thay HLV giữa mùa theo Wikipedia (thanh lam than) và số lần tên HLV đổi trong file Zenodo (thanh vàng đất). Cả 168 lần đổi của Zenodo rơi vào trận đầu năm dương lịch mới; chỉ 18 trên 195 lần thay theo Wikipedia khớp được, đều quanh dịp năm mới.</figcaption></figure>
   <div class="tbl-wrap" data-tbl="add_example"></div>
+  </div></details>
   <h3>Xong khi</h3>
   <ul class="checklist" data-list="add_bq.done_html"></ul>
   <div id="addCode"></div>
@@ -626,8 +681,9 @@ table.mini th{font-weight:600;background:var(--sunk)}
 <section id="gioi-han" class="block step">
   <h2>Giới hạn</h2>
   <div class="s-learn"></div>
-  <h3>Giới hạn đã biết</h3>
-  <div class="tbl-wrap" data-tbl="limits"></div>
+  <details class="fold"><summary>Giới hạn đã biết của starter (L-xx)</summary><div class="fold-body">
+    <div class="tbl-wrap" data-tbl="limits"></div>
+  </div></details>
   <div class="s-core"></div>
 </section>
 
@@ -659,7 +715,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
   <div class="s-core"></div>
   <h3 id="xong">Xong khi nào cả đồ án</h3>
   <ul class="checklist">
-    <li>Máy sạch: clone, <code>make up</code>, <code>make smoke</code> (16/16 PASS), <code>make run</code>, mở hai dashboard; hoặc <a href="#duong-toi-thieu">đường tối thiểu</a>, ghi rõ trong báo cáo.</li>
+    <li>Máy sạch: clone, <code>make up</code>, <code>make smoke</code>, <code>make run</code>, mở hai dashboard; hoặc <a href="#duong-toi-thieu">đường tối thiểu</a>, ghi rõ trong báo cáo.</li>
     <li>Số trên dashboard, trong báo cáo và slide khớp nhau và khớp bảng “Số phải ra”.</li>
     <li>Sổ BQ có bốn dòng “Có kết quả”; mỗi BQ có câu hỏi nguyên văn, bảng Gold, panel, kết luận gắn nhãn.</li>
     <li>Cổng WAP chặn được lỗi cài thử; lineage lần được từ file nguồn tới từng panel.</li>
@@ -670,20 +726,24 @@ table.mini th{font-weight:600;background:var(--sunk)}
 </section>
 
 <!-- ═══════════════ CÂY REPO ═══════════════ -->
-<section id="repo" class="block">
-  <h2>Cây repo</h2>
+<details class="fold appendix" id="repo">
+  <summary>Cây repo của starter</summary>
+  <div class="fold-body">
   <p class="sub">Cây của <a href="https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/starter"><code>starter/</code></a>, và chỗ mỗi phần sẽ nằm khi lên lakehouse. Repo nhóm (bản chép <a href="https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/project/premier-league-tracker"><code>project/premier-league-tracker/</code></a>) đã có khung thư mục <code>dbt/</code>, <code>infra/</code>, <code>pipelines/</code>, <code>bi/superset/</code>.</p>
   <div class="box"><ul class="tree" id="tree" aria-label="Cây thư mục của starter"></ul></div>
   <h3>Từ thư mục trên máy tới lakehouse</h3>
   <div class="tbl-wrap" data-tbl="repo_map"></div>
-</section>
+  </div>
+</details>
 
 <!-- ═══════════════ MỌI ĐIỀU ĐÃ CHỐT ═══════════════ -->
-<section id="quyet-dinh" class="block">
-  <h2>Mọi điều đã chốt</h2>
+<details class="fold appendix" id="quyet-dinh">
+  <summary>Mọi điều đã chốt</summary>
+  <div class="fold-body">
   <p class="sub" id="decCount"></p>
   <div class="tbl-wrap"><table class="stack dec-sum" id="decSum"></table></div>
-</section>
+  </div>
+</details>
 
 <!-- ═══════════════ TRANG NÀY LẤY SỐ THẾ NÀO ═══════════════ -->
 <details class="fold" id="kiem-so">
@@ -691,8 +751,8 @@ table.mini th{font-weight:600;background:var(--sunk)}
   <div class="fold-body">
     <p>Phần này nói về trang web, không phải việc của đồ án.</p>
     <ul>
-      <li>Mọi số kết quả lấy từ <code>results/*.csv</code> của một lần chạy <code>starter/</code> trên dữ liệu thật ngày 29/11/2026 (<span data-run-tests></span> test xanh). Hình trên trang vẽ lại bằng SVG từ số tổng hợp trong JSON; không nhúng ảnh PNG.</li>
-      <li><code>tools/sync-build-data.py</code> sinh lại phần số và phần code trong JSON từ một thư mục <code>results/</code> và từ <code>starter/</code>.</li>
+      <li>Mọi số kết quả lấy từ <code>results/*.csv</code> của một lần chạy <code>starter/</code> trên dữ liệu thật ngày 29/11/2026. Hình trên trang vẽ lại bằng SVG từ số tổng hợp trong JSON; không nhúng ảnh PNG.</li>
+      <li><code>tools/sync-build-data.py</code> sinh lại phần số và phần code trích trong JSON từ một thư mục <code>results/</code> và từ <code>starter/</code>; mục code chỉ có tên file thì trang vẽ link sang GitHub.</li>
       <li>Tên trọng tài và HLV không lên trang: biểu đồ ANOM chỉ giữ số trận, kỳ vọng, tỉ số và giới hạn.</li>
       <li>Vài phép tính tay trên trang (giới hạn của trọng tài A, số trận chủ nhà thắng ở điểm dừng 2020/21, ngưỡng BH của trận thứ bảy) tính lại từ các số ấy và khớp tới chữ số cuối đã in.</li>
       <li>Các trích dẫn sách và bài báo chưa đối chiếu với bản in của nhà xuất bản; giá trị ARL0 ≈ 168 tại h = 4 đã tái lập bằng mô phỏng.</li>
@@ -724,6 +784,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
   <a href="#top">Lên đầu trang</a>
 </footer>
 </main>
+</div>
 
 <div class="tip" id="tip" role="tooltip" hidden></div>
 
@@ -814,7 +875,6 @@ table.mini th{font-weight:600;background:var(--sunk)}
   function tplNote(s) { return s.tpl.length ? 'Bước ' + s.tpl.join(', ') + ' của mẫu Step Planner' : 'Trước bước 1 của mẫu Step Planner'; }
   function renderTemplate() {
     $$('[data-tpl-n]').forEach(function (n) { n.textContent = String(D.template.steps); });
-    $$('[data-run-tests]').forEach(function (n) { n.textContent = String(D.run.tests); });
     $$('[data-band]').forEach(function (n) {
       var id = n.getAttribute('data-band'), nums = [];
       D.steps.concat(D.extras).forEach(function (s) { if (s.layer === id) nums = nums.concat(s.tpl); });
@@ -827,15 +887,19 @@ table.mini th{font-weight:600;background:var(--sunk)}
   function nDecisions() { return D.steps.reduce(function (a, s) { return a + s.decisions.length; }, 0); }
   function renderHero() {
     var t = D.res.timings.reduce(function (a, x) { return a + x[1]; }, 0);
-    $('#heroStats').textContent = D.steps.length + ' mục · ' + D.bqs.length + ' BQ · ' + nDecisions() + ' điều đã chốt · '
-      + D.run.tests + ' test · chạy lại cả lô ' + fmt(t, 1) + ' giây';
+    $('#heroStats').textContent = D.template.steps + ' bước của mẫu · ' + D.bqs.length + ' BQ · ' + nDecisions() + ' điều đã chốt · '
+      + 'chạy lại cả lô ' + fmt(t, 1) + ' giây';
     $('#decCount').textContent = nDecisions() + ' điều đã chốt trong ' + D.steps.length + ' mục. Bấm tên mục để xem phương án khác và lý do không chọn.';
+  }
+  /* Danh sách mục ở hero: cùng mô hình với khung bước (navModel), chia theo tầng. */
+  function renderStepList(M) {
     var box = $('#stepList');
     box.textContent = '';
     D.layers.forEach(function (ly) {
-      var li = el('li');
+      var mine = M.items.filter(function (it) { return it.layer === ly.id; });
+      if (!mine.length) return;
+      var li = el('li'), ul = el('ul');
       li.appendChild(el('span', 'lab', ly.name));
-      var ul = el('ul');
       var add = function (href, no, title, small) {
         var it = el('li'), a = el('a');
         a.href = href;
@@ -844,12 +908,9 @@ table.mini th{font-weight:600;background:var(--sunk)}
         if (small) sp.appendChild(el('small', null, small));
         a.appendChild(sp); it.appendChild(a); ul.appendChild(it);
       };
-      D.steps.forEach(function (s) {
-        if (s.layer !== ly.id) return;
-        if (s.id === 'eda') add('#so-bq', '·', 'Sổ BQ', tplNote(extra('so-bq')));
-        add('#' + s.id, '·', s.title, tplNote(s));
-        if (s.id === 'phuong-phap') D.bqs.forEach(function (b) { add('#' + b.id, '·', b.code + ' · ' + b.title, b.method); });
-        if (s.id === 'truc-quan') add('#them-bq', '·', 'Thêm một BQ', tplNote(extra('them-bq')));
+      mine.forEach(function (it) {
+        add('#' + it.id, it.no, it.title, it.small);
+        it.subs.forEach(function (b) { add('#' + b.id, '·', b.title); });
       });
       li.appendChild(ul);
       box.appendChild(li);
@@ -1040,14 +1101,14 @@ table.mini th{font-weight:600;background:var(--sunk)}
         e: [{ p: [[450, 226], [450, 10]] }],
         n: [{ x: 0, y: 168, w: 300, h: 64, k: 'BẬC 1', t: 'Ví dụ tính tay', s: 'robust_z, BH, cusum_path, bounds' },
           { x: 60, y: 88, w: 300, h: 64, k: 'BẬC 2', t: 'Mô phỏng có đáp án', s: ['cài sẵn trận lạ, điểm đổi, p thật', 'ARL0 ≈ 168 ở h = 4, như sách'] },
-          { x: 120, y: 8, w: 300, h: 64, c: 'pick', k: 'BẬC 3', t: 'Dữ liệu thật', s: D.run.tests + ' test xanh, ' + fmtF(D.run.tests_seconds, 1) + ' giây' }],
+          { x: 120, y: 8, w: 300, h: 64, c: 'pick', k: 'BẬC 3', t: 'Dữ liệu thật', s: 'so với bảng Số phải ra' }],
         t: [{ x: 462, y: 110, t: 'chỉ lên bậc' }, { x: 462, y: 124, t: 'khi bậc dưới' }, { x: 462, y: 138, t: 'xanh' }] };
     },
     TQ1: function () {
       var G = ['gold.bq1_*', 'gold.bq2_*', 'gold.bq3_*', 'gold.bq4_*'], n = [], e = [];
       G.forEach(function (g, i) { var y = i * 48; n.push({ x: 0, y: y, w: 200, h: 40, t: g, mono: 1 }); e.push({ p: [[200, y + 20], [250, y + 20]], a: false }); });
       e.push({ p: [[250, 20], [250, 164]], a: false }, { p: [[250, 44], [300, 44]] }, { p: [[200, 220], [270, 220], [270, 147], [300, 147]] });
-      n.push({ x: 300, y: 0, w: 260, h: 88, k: 'SUPERSET', t: 'Dashboard sản phẩm', s: 'bốn panel, theo bốn hồi' },
+      n.push({ x: 300, y: 0, w: 260, h: 88, k: 'SUPERSET', t: 'Dashboard sản phẩm', s: 'mỗi BQ một hàng panel' },
         { x: 300, y: 110, w: 260, h: 74, k: 'SUPERSET', t: 'Data Health', s: 'độ mới, độ phủ, luật DQ' },
         { x: 0, y: 200, w: 200, h: 40, t: 'ops.*', mono: 1 });
       return { w: 560, h: 244, label: 'Bốn bảng Gold vào dashboard sản phẩm; ops vào Data Health', n: n, e: e };
@@ -1261,12 +1322,28 @@ table.mini th{font-weight:600;background:var(--sunk)}
     });
     return box;
   }
+  /* Code trích (có src, do tools/sync-build-data.py điền từ file + fn) vào khối gập; mục chỉ có file thì thành link GitHub. */
+  var STARTER_URL = 'https://github.com/vudat081299/vudat081299.github.io/blob/main/masters-degree/data-management-visualization/starter/';
   function codeFold(c) {
     var f = frag(), pre = el('pre', 'code');
     pre.appendChild(el('code', null, c.src));
     f.appendChild(pre);
     f.appendChild(el('p', 'code-src', 'Chép nguyên từ starter/' + c.file + '.'));
     return fold('Code: ' + c.file.split('/').pop() + (c.fn === '*' ? '' : ' · ' + c.fn.split(',').join(', ')), f);
+  }
+  function codeBlock(list) {
+    var f = frag(), links = list.filter(function (c) { return !c.src; });
+    list.forEach(function (c) { if (c.src) f.appendChild(codeFold(c)); });
+    if (links.length) {
+      var p = el('p', 'sub code-links');
+      p.appendChild(el('b', null, 'Code ở starter: '));
+      links.forEach(function (c, i) {
+        if (i) p.appendChild(document.createTextNode(' · '));
+        p.appendChild(link(STARTER_URL + c.file, c.file + (c.at ? ' (' + c.at + ')' : '')));
+      });
+      f.appendChild(p);
+    }
+    return f;
   }
   function trapsFold(list) {
     var w = el('div', 'tbl-wrap');
@@ -1281,6 +1358,8 @@ table.mini th{font-weight:600;background:var(--sunk)}
       p.appendChild(el('span', 'pt', d.topic + ':'));
       var body = el('span'); html(body, d, 'pick_html'); p.appendChild(body);
       li.appendChild(p);
+      ul.appendChild(li);
+      if (!d.alts.length) return;
       var det = el('details', 'alts');
       det.appendChild(el('summary', null, 'Vì sao không chọn cách khác · ' + d.alts.length + ' phương án'));
       var al = el('ul', 'alt-list');
@@ -1291,7 +1370,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
         var p2 = el('p'); p2.appendChild(el('b', null, 'Khi nào nên chọn: ')); p2.appendChild(html(el('span'), a, 'when_html'));
         ali.appendChild(p1); ali.appendChild(p2); al.appendChild(ali);
       });
-      det.appendChild(al); li.appendChild(det); ul.appendChild(li);
+      det.appendChild(al); li.appendChild(det);
     });
     return ul;
   }
@@ -1305,30 +1384,38 @@ table.mini th{font-weight:600;background:var(--sunk)}
     eb.appendChild(el('span', null, layerName(s.layer)));
     eb.appendChild(el('span', null, tplNote(s)));
     sec.insertBefore(eb, h2);
-    var gen = el('p', 'step-generic', s.tpl_titles.length ? 'Trong mẫu: ' + s.tpl_titles.join(' · ') : 'Không có bước riêng trong mẫu: đọc trước khi mở bước 1.');
     var q = el('p', 'step-q', s.q);
     var io = el('div', 'io');
     var i1 = el('div'); i1.appendChild(el('span', 'lab', 'Đầu vào')); i1.appendChild(html(el('p'), s, 'in_html'));
     var i2 = el('div'); i2.appendChild(el('span', 'lab', 'Đầu ra')); i2.appendChild(html(el('p'), s, 'out_html'));
     var ar = el('span', 'io-arr', '→'); ar.setAttribute('aria-hidden', 'true');
     io.appendChild(i1); io.appendChild(ar); io.appendChild(i2);
-    h2.after(gen); gen.after(q); q.after(io);
+    h2.after(q); q.after(io);
 
     if (s.learn.length) slot(sec, 's-learn').appendChild(learnBlock(s.learn));
     var core = slot(sec, 's-core');
     var dl = el('div', 'do-list'); dl.appendChild(el('span', 'lab', 'Làm gì'));
     var tl = htmlList('ol', s, 'do_html'); tl.className = 'checklist'; dl.appendChild(tl);
     core.appendChild(dl);
-    if (s.decisions.length) core.appendChild(picks(s.decisions));
     var done = el('div', 'done');
     done.appendChild(el('span', 'lab', 'Xong khi'));
     done.appendChild(html(el('p'), s, 'done_html'));
     core.appendChild(done);
+    /* Các chốt và công sức gập chung: chữ hiện mặc định là việc phải làm và điều kiện xong. */
+    var cf = frag();
+    if (s.decisions.length) cf.appendChild(picks(s.decisions));
     var ef = el('p', 'sub'); ef.appendChild(el('b', null, 'Công sức (ước lượng): ')); ef.appendChild(html(el('span'), s, 'effort_html'));
-    core.appendChild(ef);
+    cf.appendChild(ef);
+    core.appendChild(fold((s.decisions.length ? 'Đã chốt ' + s.decisions.length + ' điều, và công sức ước lượng' : 'Công sức ước lượng'), cf));
     if (s.traps.length) core.appendChild(trapsFold(s.traps));
-    s.codes.forEach(function (c) { core.appendChild(codeFold(c)); });
+    core.appendChild(codeBlock(s.codes));
     if (s.lessons.length) { var lp = el('p', 'sub'); lp.appendChild(el('b', null, 'Bài môn: ')); lp.appendChild(lessonLinks(s.lessons)); core.appendChild(lp); }
+    /* Mục tuỳ chọn (fold): sau câu hỏi và vào → ra, mọi thứ nằm trong một khối gập. */
+    if (s.fold) {
+      var det = fold('Làm mục tuỳ chọn này: khái niệm, việc, chốt', frag()), body = $('.fold-body', det);
+      [$('.s-learn', sec), core].forEach(function (n) { if (n) body.appendChild(n); });
+      sec.appendChild(det);
+    }
   }
 
   /* ═══ BỐN BQ: mỗi BQ một phần cắm, cùng một khuôn. */
@@ -1344,16 +1431,15 @@ table.mini th{font-weight:600;background:var(--sunk)}
     [b.act, b.method, b.gold].forEach(function (x) { meta.appendChild(el('span', 'tag', x)); });
     host.appendChild(meta);
     host.appendChild(learnBlock(b.learn));
+    var ml = htmlList('ol', b, 'method_html'); ml.className = 'checklist';
+    host.appendChild(part('Cách làm', ml));
     var fx = el('div', 'bq-fix');
     fx.appendChild(html(el('p'), b, 'team_html'));
     var fl = htmlList('ul', b, 'fix_html'); fx.appendChild(fl);
-    host.appendChild(part('Tài liệu nhóm viết gì, và vì sao sửa', fx));
-    var ml = htmlList('ol', b, 'method_html'); ml.className = 'checklist';
-    host.appendChild(part('Cách làm đã sửa', ml));
+    host.appendChild(fold('Sửa gì so với tài liệu nhóm (nguyên liệu cho chương sai lệch)', fx));
     var rs = el('div', 'bq-res');
     var rp = el('p', 'm-res'); rp.appendChild(el('span', 'lab', 'Kết quả thật')); var sp = el('span'); html(sp, b, 'result_html'); rp.appendChild(sp);
     rs.appendChild(rp);
-    b.res.forEach(function (k) { var w = el('div', 'tbl-wrap'); w.setAttribute('data-tbl', k); rs.appendChild(w); });
     b.charts.forEach(function (ch) {
       var f = el('figure', ch.dg ? 'dg2' : 'res-fig');
       if (ch.dg) { var dh = el('div', 'dg-host'); dh.setAttribute('data-dg', ch.dg); f.appendChild(dh); }
@@ -1362,16 +1448,21 @@ table.mini th{font-weight:600;background:var(--sunk)}
       rs.appendChild(f);
     });
     if (b.note_html) rs.appendChild(html(el('p', 'sub'), b, 'note_html'));
+    /* Bảng số để đối chiếu với hệ của bạn: gập, hình và câu kết luận đã hiện. */
+    var tf = frag();
+    b.res.forEach(function (k) { var w = el('div', 'tbl-wrap'); w.setAttribute('data-tbl', k); tf.appendChild(w); });
+    if (b.res.length) rs.appendChild(fold('Bảng số để so với hệ của bạn', tf));
     host.appendChild(part('Kết quả', rs));
     host.appendChild(trapsFold(b.traps));
-    b.codes.forEach(function (c) { host.appendChild(codeFold(c)); });
+    host.appendChild(codeBlock(b.codes));
     var done = el('div', 'done'); done.appendChild(el('span', 'lab', 'Xong khi')); done.appendChild(html(el('p'), b, 'done_html'));
     host.appendChild(done);
   }
   function renderAddBQ() {
     var ol = $('#addSteps');
     ol.textContent = '';
-    D.add_bq.steps.forEach(function (st) {
+    D.add_bq.steps.forEach(function (st, i) {
+      if (!i || st.card !== D.add_bq.steps[i - 1].card) ol.appendChild(el('li', 'lab add-card', 'Thẻ mẫu: ' + st.card));
       var li = el('li');
       li.appendChild(el('b', null, st.t + '. '));
       li.appendChild(html(el('span'), st, 'do_html'));
@@ -1381,7 +1472,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
     });
     html($('#addEffort'), D.add_bq, 'effort_html');
     var c = $('#addCode'); c.textContent = '';
-    D.add_bq.codes.forEach(function (x) { c.appendChild(codeFold(x)); });
+    c.appendChild(codeBlock(D.add_bq.codes));
   }
 
   /* ═══ BẢNG: ô là chuỗi (textContent), nút DOM, hoặc {h: …} lấy từ trường _html. */
@@ -1422,7 +1513,8 @@ table.mini th{font-weight:600;background:var(--sunk)}
     dq: function () { var SEV = { error: 'chặn', warn: 'gắn cờ', quarantine: 'cách ly cột' };
       return mkTable(['Luật', 'Mức', 'Nội dung', 'Vi phạm', 'Theo mùa'],
         D.res.dq.map(function (r) { return [r[0], SEV[r[1]] || r[1], D.dq_vi[r[0]] || r[3], fmt(r[4], 0), r[5] || '—']; })); },
-    plan: function () { return mkTable(['BQ', 'Tham số', 'Giá trị'], D.plan); },
+    plan: function () { return mkTable(['BQ', 'Tham số', 'Nghĩa', 'Giá trị'], D.plan.map(function (r) {
+      return [link('#bq-' + r[0].slice(3), r[0]), r[1], r[2], r[3]]; })); },
     bq1sum: function () { return mkTable(['Bộ chiều', 'Trận', 'Bị cờ', '≥ 3 chiều', '2 chiều', '1 chiều', '≥ 3 chiều đều lệch lên', 'd² vượt χ² 0,99'],
       D.res.bq1.summary.map(function (r) {
         if (!r.matches) return [r.variant + ' · có xG: không chạy, không mùa nào qua DQ-301', '0', '—', '—', '—', '—', '—', '—'];
@@ -1435,7 +1527,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
       return mkTable(cols, F.map(function (r) {
         return [r.match].concat(hasB ? [r.v] : [], [r.date, zc(r.z[0]), zc(r.z[1]), zc(r.z[2]), zc(r.z[3])], hasB ? [zc(r.z[4])] : [],
           [fmtF(r.d2, 1), PATTERN[r.pattern] + (r.extreme >= 3 ? ' (' + r.high + ' lệch lên)' : '')]); })); },
-    bq2sum: function () { return mkTable(['Thời kỳ · thẻ', 'Trên biểu đồ / tổng', 'Thẻ mỗi trận', 'φ', 'h chỉnh φ', 'h Šidák', 'Nghiêm', 'Dễ dãi', 'Có thể bị gọi “dễ dãi”'],
+    bq2sum: function () { return mkTable(['Thời kỳ · thẻ', 'Trên biểu đồ / tổng', 'Thẻ mỗi trận', 'φ', 'c chỉnh φ', 'c Šidák', 'Nghiêm', 'Dễ dãi', 'Có thể bị gọi “dễ dãi”'],
       D.res.bq2.summary.map(function (r) { return [ERA[r.era] + ' · ' + (r.metric === 'yellow' ? 'vàng' : 'đỏ'), r.on_chart + ' / ' + r.total, fmtF(r.rate, 3), fmtF(r.phi, 2), fmtF(r.h_adj, 2), fmtF(r.h_sidak, 2), r.strict, r.lenient, r.lenient_ok + ' / ' + r.on_chart]; })); },
     bq3sum: function () { return mkTable(['Tín hiệu', 'Đội–mùa', 'Báo động (xuống / lên)', 'Đội–mùa có báo động', 'Khi xáo thứ tự trận', 'Trùng thay HLV', 'Nền TB / p95', 'p'],
       D.res.bq3.map(function (r) { return [r.signal === 'gd' ? 'Hiệu số bàn' : 'Hiệu số xG', r.team_seasons, r.alarms + ' (' + r.down + ' / ' + r.up + ')', pct(r.share), pct(r.share_shuffled), r.coincide + '/' + r.events + ' (' + pct(r.coincide / r.events) + ')', pct(r.null_mean) + ' / ' + pct(r.null_p95), fmtF(r.p, 3)]; })); },
@@ -1480,6 +1572,109 @@ table.mini th{font-weight:600;background:var(--sunk)}
     var t = mkTable(['Mục', 'Đã chốt'], rows, 'dec-sum');
     $('#decSum').replaceWith(t);
     t.id = 'decSum';
+  }
+
+  /* ═══ KHUNG BƯỚC: mô hình dựng từ DOM (mỗi main > section.block là một mục, theo thứ tự trang; BQ là mục con),
+     số bước lấy từ JSON. Một mô hình cho cột dính, thanh hẹp, danh sách ở hero và link “Tiếp”. */
+  function navModel() {
+    var items = $$('main > section.block').map(function (sec) {
+      var info = stepById(sec.id) || extra(sec.id);
+      if (!info) throw new Error('Mục không có trong JSON: ' + sec.id);
+      return {
+        id: sec.id, el: sec, layer: info.layer, no: info.tpl.join(', '), title: $('h2', sec).textContent,
+        small: info.tpl_titles.join(' · '),
+        subs: $$('.method[id]', sec).map(function (a) { return { id: a.id, el: a, title: $('h3', a).textContent }; })
+      };
+    });
+    var refs = $$('main > details[id]').map(function (d) { return { id: d.id, title: $('summary', d).textContent }; });
+    return { items: items, refs: refs, total: D.template.steps };
+  }
+  var NAV_LINKS = {};
+  function fillNav(ul, M) {
+    ul.textContent = '';
+    var layer = null;
+    var add = function (it, cls, no) {
+      var li = el('li', cls), a = el('a');
+      a.href = '#' + it.id;
+      a.appendChild(el('b', null, no));
+      a.appendChild(el('span', null, it.title));
+      li.appendChild(a); ul.appendChild(li);
+      (NAV_LINKS[it.id] = NAV_LINKS[it.id] || []).push(a);
+    };
+    M.items.forEach(function (it) {
+      if (it.layer !== layer) { layer = it.layer; ul.appendChild(el('li', 'fl-g', layerName(layer))); }
+      add(it, null, it.no);
+      it.subs.forEach(function (b) { add(b, 'fl-sub', ''); });
+    });
+    var ref = el('li', 'fl-ref');
+    ref.appendChild(el('span', null, 'Tham chiếu:'));
+    M.refs.forEach(function (r) { ref.appendChild(link('#' + r.id, r.title)); });
+    ul.appendChild(ref);
+  }
+  function addNext(M) {
+    var put = function (host, it, no) {
+      var p = el('p', 'next-step');
+      p.appendChild(document.createTextNode('Tiếp: '));
+      p.appendChild(link('#' + it.id, (no ? 'Bước ' + no + ' · ' : '') + it.title));
+      host.appendChild(p);
+    };
+    M.items.forEach(function (it, i) {
+      it.subs.forEach(function (b, j) { if (it.subs[j + 1]) put(b.el, it.subs[j + 1]); });
+      if (M.items[i + 1]) put(it.el, M.items[i + 1], M.items[i + 1].no);
+    });
+  }
+  function buildFrame(M) {
+    var rail = $('#rail .fl'), pop = $('#framePop'), btn = $('#frameBtn');
+    fillNav(rail, M);
+    fillNav($('.fl', pop), M);
+    var close = function () { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+    btn.addEventListener('click', function () {
+      var open = pop.hidden;
+      pop.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      var on = open && $('a.on', pop);
+      if (on) pop.scrollTop = on.offsetTop - pop.clientHeight / 3;
+    });
+    pop.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
+    document.addEventListener('click', function (e) { if (!pop.hidden && !e.target.closest('#frameBar')) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { close(); btn.focus(); } });
+
+    var cur = null;
+    var show = function (it, sub) {
+      var key = it ? it.id + '/' + (sub ? sub.id : '') : '';
+      if (key === cur) return;
+      cur = key;
+      Object.keys(NAV_LINKS).forEach(function (id) {
+        var on = it && (id === it.id || (sub && id === sub.id));
+        NAV_LINKS[id].forEach(function (a) { a.classList.toggle('on', !!on); if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+      });
+      $('#frameNo').textContent = it ? 'Bước ' + it.no + '/' + M.total : M.total + ' bước';
+      $('#frameTitle').textContent = it ? it.title + (sub ? ' · ' + sub.title.split(' · ')[0] : '') : 'Tổng quan: các mục theo thứ tự làm';
+      /* Giữ mục đang đọc trong tầm nhìn của cột dính (cuộn riêng cột, không cuộn trang). */
+      var a = it && (NAV_LINKS[sub ? sub.id : it.id] || [])[0], box = $('#rail');
+      if (a && box.scrollHeight > box.clientHeight) {
+        if (a.offsetTop < box.scrollTop || a.offsetTop + a.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = a.offsetTop - box.clientHeight / 3;
+      }
+    };
+    /* Mục đang đọc: mục cắt qua một vạch mỏng ở 35% chiều cao khung nhìn. Ở khe giữa hai mục thì giữ mục trước. */
+    var seen = {}, hero = $('#tong-quan');
+    var pick = function () {
+      if (seen['tong-quan']) return show(null);
+      for (var i = 0; i < M.items.length; i++) {
+        var it = M.items[i];
+        if (!seen[it.id]) continue;
+        return show(it, it.subs.filter(function (b) { return seen[b.id]; })[0] || null);
+      }
+    };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) seen[e.target.id] = 1; else delete seen[e.target.id]; });
+        pick();
+      }, { rootMargin: '-35% 0px -64% 0px' });
+      io.observe(hero);
+      M.items.forEach(function (it) { io.observe(it.el); it.subs.forEach(function (b) { io.observe(b.el); }); });
+    }
+    show(null);
   }
 
   /* ═══ THUẬT NGỮ VÀ NGUỒN ═══ */
@@ -1720,6 +1915,10 @@ table.mini th{font-weight:600;background:var(--sunk)}
       D.steps.forEach(renderStep);
       D.bqs.forEach(renderBQ);
       renderAddBQ();
+      var M = navModel();
+      renderStepList(M);
+      buildFrame(M);
+      addNext(M);
       renderTables();
       renderTree();
       renderDecSum();

@@ -88,17 +88,22 @@
   tới neo. `starter/` là đáp án tham chiếu.
 - Hai tầng: nền tảng (nguồn → Bronze → Silver → cổng DQ → Gold qua WAP → Dagster → Superset) và câu hỏi
   (mỗi BQ một phần cắm). Thêm BQ chỉ chạm tầng câu hỏi; nguồn mới thì thêm Bronze, model Silver và luật DQ của nguồn ấy.
-- Thứ tự theo các bước của mẫu: `#khoi-dong` → `#bai-toan` (có `#hoi-nhom`) → `#tang-nen` → `#nguon-du-lieu`,
-  `#kien-truc`, `#thu-nap`, `#lam-sach`, `#mo-hinh-du-lieu` → `#tang-cau-hoi` → `#so-bq`, `#eda`,
-  `#ke-hoach-phan-tich`, `#kiem-chung`, `#phuong-phap` (`#bq-1`…`#bq-4`), `#truc-quan`, `#them-bq` → `#tang-ra`
-  → `#gioi-han`, `#demo`, `#bao-cao`, `#tai-lap` (`#xong`) → `#repo`, `#quyet-dinh`, `#kiem-so`, `#phu-luc`.
+- Thứ tự theo các bước của mẫu, số bước tăng dần: `#khoi-dong` (có `#so-phai-ra`) → `#bai-toan` (có `#hoi-nhom`) →
+  `#tang-nen` → `#nguon-du-lieu`, `#kien-truc`, `#thu-nap`, `#lam-sach`, `#mo-hinh-du-lieu`, `#luong` → `#tang-cau-hoi`
+  → `#so-bq`, `#eda`, `#ke-hoach-phan-tich`, `#kiem-chung`, `#phuong-phap` (`#bq-1`…`#bq-4`), `#truc-quan`, `#them-bq`
+  → `#tang-ra` → `#gioi-han`, `#demo`, `#bao-cao`, `#tai-lap` (`#xong`) → tham chiếu, đều gập: `#repo`, `#quyet-dinh`,
+  `#kiem-so`, `#phu-luc`.
 - Mẫu ở `step-planner/` link vào các id trên; id phải nằm tĩnh trong HTML (lint của step-planner tìm `id="…"`).
   Không đổi, không bỏ id; còn giữ `#lich`, `#vai` cho link cũ. Hash cũ chuyển qua `MOVED` trong JS.
-- Mỗi mục (`steps[]`): phần hiện (câu hỏi, vào → ra, khái niệm, “Làm gì”, “Chốt”, “Xong khi”, công sức
-  `effort_html`); phần gập (ví dụ số của khái niệm, phương án khác của chốt, bẫy, code). `h2` trùng `steps[].title`.
+- Mỗi mục (`steps[]`): phần hiện (câu hỏi, vào → ra, ý lõi của khái niệm, “Làm gì”, “Xong khi”, link “Tiếp”); phần gập
+  (ví dụ số của khái niệm, các chốt kèm phương án khác và công sức, bẫy, code). `fold: true` (mục Luồng, tuỳ chọn) gập
+  mọi thứ sau vào → ra.
+- Phương án khác chỉ ghi khi có lúc nên chọn nó; “Khi nào nên chọn: Không” thì bỏ, đừng lặp bẫy. `h2` trùng `steps[].title`.
 - “Làm gì” ghi lệnh thật của starter (`make …`, `dbt …`, `dagster …`) và điều phải thấy khi xanh, theo `starter/infra/README.md`.
-- `#khoi-dong` có `#cong-suc` (bảng dựng từ `effort_html`), `#duong-toi-thieu` (`min_path_html`), `#khi-nao-lui` (`fallback`).
-  Ba chỗ ấy theo các mục cùng tên của `starter/infra/README.md`; README đổi thì sửa theo.
+- `#khoi-dong` có `#cong-suc` (bảng dựng từ `effort_html`), `#duong-toi-thieu` (`min_path_html`), `#khi-nao-lui` (`fallback`),
+  ba khối gập theo các mục cùng tên của `starter/infra/README.md`; README đổi thì sửa theo.
+- `#so-phai-ra` (bảng `targets`, luôn mở) là chỗ duy nhất ghi số test, số dòng `PASS` và số dbt phải in; chỗ khác trỏ tới.
+- Mỗi dữ kiện có một chỗ chính, chỗ khác một mệnh đề và link. Chuyện xG không khớp trận: `#lam-sach` (DQ-301).
 - Hạ tầng trên trang dạy đúng quyết định của `starter/infra/`: dbt build vào file DuckDB tạm rồi asset Python chép sang
   Iceberg; thay bảng bằng `BEGIN; DELETE; INSERT; COMMIT`; cột `_row_order`; WAP `gold_staging` → `gold_audit` →
   `promote_gold`; RBAC ba principal và credential vending. Đổi thì đổi ở starter trước, rồi trang và mẫu.
@@ -106,15 +111,18 @@
   "một module + một dòng `BQ(...)` (+ model dbt `gold_staging/<id>_*.sql`)", `tests/infra/test_registry.py` giữ luật ấy.
 - Khái niệm (`learn[]`): `core_html` 1–3 câu luôn hiện; `more_html` là ví dụ số nhỏ trong khối gập.
 - Mỗi BQ (`bqs[]`): câu hỏi nghiệp vụ do thành viên product của nhóm đặt (Part 1), nguyên văn (`q`, `q_detail`,
-  không sửa chữ), khái niệm, tài liệu nhóm viết gì và vì sao sửa, cách làm, kết quả thật (bảng, hình), bẫy, code,
-  “Xong khi”. Sổ BQ dựng từ `bqs[]`.
+  không sửa chữ), khái niệm, cách làm, kết quả (câu kết luận, hình; bảng số gập), “Xong khi”; gập: sửa so với tài liệu
+  nhóm, bẫy, code (gồm test riêng của phương pháp). Sổ BQ dựng từ `bqs[]`.
+- Ký hiệu: `h`, `k` chỉ cho CUSUM; số chiều BQ-1 là `D`; giá trị tới hạn ANOM là `c`, số trọng tài `K`.
 - Trang không đánh số mục; mỗi mục ghi bước mẫu của nó (`tplNote`). Công thức thêm BQ (`add_bq.steps`) chi tiết hơn
-  các thẻ của bước “Thêm một BQ” trong mẫu: mỗi thẻ gom vài bước liền nhau, cùng thứ tự.
+  các thẻ của bước “Thêm một BQ” trong mẫu: mỗi thẻ gom vài bước liền nhau, cùng thứ tự; trường `card` ghi tên thẻ,
+  tool kiểm khớp mẫu.
 - Mỗi chỗ phải chốt thì chốt một phương án và liệt kê phương án khác; không để “tuỳ”.
 - Số kết quả, code trích và số bước mẫu sinh bằng `tools/sync-build-data.py <results/>` từ một lần chạy `starter/`,
   từ `starter/` và từ mẫu trong `step-planner/data/templates.json`; `--keep-res` thay `<results/>` khi chỉ đổi code hay mẫu.
   Đừng sửa tay `res`, `src`, `template`, `tpl`, `tpl_titles`. Code trên trang chỉ qua `file` + `fn` (Python, YAML, Makefile,
-  SQL; cú pháp `fn` ở đầu tool), không chép tay vào `_html`. Mục khai bước mẫu bằng tên tiếng Anh trong ngoặc của tiêu đề bước (`tpl_en`). Sửa `starter/` hay
+  SQL; cú pháp `fn` ở đầu tool), không chép tay vào `_html`. Chỉ trích code mà chữ trang giải thích; còn lại ghi `file`
+  (và `at`, tên hàm để tìm), không `fn`: trang vẽ link GitHub. Mục khai bước mẫu bằng tên tiếng Anh trong ngoặc của tiêu đề bước (`tpl_en`). Sửa `starter/` hay
   mẫu đổi bước thì chạy lại tool. Không ghi tay số bước hay khoảng bước của mẫu vào HTML, JSON.
 - Hình kết quả ghi “Số thật”; hình giả lập ghi “minh hoạ, số giả lập”.
 - Không tên trọng tài, HLV: biểu đồ ANOM chỉ giữ số trận, E, O/E, giới hạn; trọng tài gọi bằng chữ cái.
@@ -125,6 +133,16 @@
   `samples/` (chỉ dữ liệu tự bịa), `docs/`, `Makefile`, `infra/` (compose, Polaris, smoke, Superset; README tiếng Việt),
   `orchestration/` (asset Dagster, đọc ghi Iceberg), `dbt/`. Không kèm `data/`, `results/`, `.venv`, `infra/.env`. Luật DQ: DQ-001…010 chặn,
   DQ-101…108 và DQ-201, DQ-202 gắn cờ, DQ-301 cách ly cột (chạy tiếp, phân tích bỏ cột ở mùa trượt).
+
+## Khung bước của trang đồ án
+
+- Khung các bước luôn thấy khi cuộn: ≥ 1200px là cột dính `#rail` cạnh nội dung; hẹp hơn là thanh `#frameBar` dính dưới
+  thanh trên (“Bước N/tổng · tên mục”, bấm mở danh sách).
+- JS (`navModel`) dựng danh sách từ DOM: mỗi `main > section.block` là một mục theo thứ tự trang, `.method[id]` là mục
+  con, `main > details[id]` gom thành một dòng tham chiếu; số bước từ JSON. Cùng mô hình dựng danh sách ở hero và link
+  “Tiếp: …” cuối mỗi mục. Thêm, bớt mục thì chỉ sửa HTML và JSON.
+- Mục đang đọc: mục cắt vạch 35% chiều cao khung nhìn (IntersectionObserver). Neo nhảy không bị che: `scroll-margin-top`
+  theo `--stick`.
 
 ## Thuật ngữ, link, nội dung của trang đồ án
 
