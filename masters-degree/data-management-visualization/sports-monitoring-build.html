@@ -11,7 +11,7 @@
   document.documentElement.setAttribute('data-theme',v);})();
 </script>
 <title>Sports Monitoring — Premier League 2000–2026</title>
-<meta name="description" content="Đồ án IT5425, trang 2: trang học cho bốn câu hỏi nghiệp vụ trên 26 mùa Premier League. Tầng nền tảng lakehouse đứng yên, mỗi câu hỏi là một phần cắm; khái niệm, việc phải làm, bẫy và số thật từ starter.">
+<meta name="description" content="Đồ án IT5425, trang học cho bốn câu hỏi nghiệp vụ trên 26 mùa Premier League. Tầng nền tảng lakehouse đứng yên, mỗi câu hỏi là một phần cắm; khái niệm, việc phải làm, bẫy và số thật từ starter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Be+Vietnam+Pro:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
@@ -69,12 +69,6 @@ main{max-width:calc(var(--read) + 2 * var(--gutter));margin:0 auto;padding:0 var
 .top-back:hover{background:var(--sunk);color:var(--ink)}
 .top-name{flex:1;min-width:0;font:600 var(--fs-sm) var(--display);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:420px){.top-back span{display:none}.top-back{padding:0;width:var(--tap);justify-content:center}}
-
-/* ═══ TRANG CON ═══ */
-.subpages{display:flex;gap:var(--s2);max-width:calc(var(--read) + 2 * var(--gutter));margin:0 auto;padding:var(--s3) var(--gutter) 0}
-.subpages a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:var(--tap);padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface);color:var(--ink-2);font-size:var(--fs-xs);font-weight:600;text-align:center;text-decoration:none}
-.subpages a:hover{border-color:var(--stroke);color:var(--ink)}
-.subpages a[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 
 /* ═══ THÔNG BÁO DỮ LIỆU ═══ */
 .notice{margin:var(--s5) 0 0;padding:var(--s3) var(--s4);border:1px solid var(--stroke);border-radius:var(--r);background:var(--surface);font-size:var(--fs-sm)}
@@ -322,7 +316,6 @@ kbd{font:500 .84em var(--mono);padding:.05em .4em;border:1px solid var(--line-2)
   }
   .top,.tip,.jump,.foot,.notice,.scroll-hint{display:none!important}
   .src,.box,.qcol,.opt,.dg-fig{break-inside:avoid}
-  .subpages,.next-wrap{display:none!important}
   .term{text-decoration:none}
 }
 @media print{details:not([open])::details-content{content-visibility:visible;display:block}}
@@ -390,10 +383,6 @@ table.mini th{font-weight:600;background:var(--sunk)}
     <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 2.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
   </button>
 </header>
-<nav class="subpages" aria-label="Hai trang của đồ án">
-  <a href="sports-monitoring-project.html">1 · Chọn đề tài</a>
-  <a href="sports-monitoring-build.html" aria-current="page">2 · Bốn câu hỏi Premier League</a>
-</nav>
 
 <!-- Mũi tên dùng chung cho SVG: marker-end="url(#arr)" -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -413,11 +402,11 @@ table.mini th{font-weight:600;background:var(--sunk)}
 
 <!-- ═══════════════ HERO ═══════════════ -->
 <section id="tong-quan" class="hero">
-  <div class="eyebrow">Đồ án IT5425 Data Management and Visualization · Trang 2 / 2 · trang học</div>
+  <div class="eyebrow">Đồ án IT5425 Data Management and Visualization · trang học</div>
   <h1>Bốn câu hỏi trên 26 mùa Premier League</h1>
   <p class="lede">Trang học của đồ án: giải thích từng khái niệm từ trực giác và hướng dẫn làm từ đầu tới cuối, trên 9.880 trận Premier League 2000/01–2025/26. Một người làm cả đồ án; không chia vai.</p>
   <ul class="lede-list">
-    <li>Đi cùng mẫu “Giám sát Premier League 2000–2026” (<code>epl-performance-monitoring</code>) trong <a href="../../step-planner/">Step Planner</a>: mẫu là sổ quản lý việc, trang này là chỗ hiểu vì sao. Các mục đi đúng thứ tự 15 bước của mẫu.</li>
+    <li>Đi cùng mẫu “Giám sát Premier League 2000–2026” (<code>epl-performance-monitoring</code>) trong <a href="../../step-planner/">Step Planner</a>: mẫu là sổ quản lý việc, trang này là chỗ hiểu vì sao. Các mục đi đúng thứ tự <span data-tpl-n>các</span> bước của mẫu.</li>
     <li>Đáp án tham chiếu là <a href="https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/starter"><code>starter/</code></a>: hệ thống bạn dựng phải ra đúng các số của nó. Mọi số trên trang là số thật từ lần chạy starter ngày 29/11/2026; code trên trang chép từ starter.</li>
     <li>Dữ liệu: bộ trận của Reza Asadi trên Zenodo (CC BY-NC 4.0) và bảng thay HLV trên Wikipedia (CC BY-SA 4.0). Không commit dữ liệu thô.</li>
   </ul>
@@ -474,7 +463,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
 
 <!-- ═══════════════ TẦNG NỀN TẢNG ═══════════════ -->
 <div class="layer-band" id="tang-nen">
-  <div class="eyebrow">Tầng nền tảng · bước 2–6 của mẫu</div>
+  <div class="eyebrow" data-band="nen">Tầng nền tảng</div>
   <h2>Nền tảng: đứng yên khi câu hỏi đổi</h2>
   <p>Nguồn → Bronze → Silver → cổng chất lượng → Gold qua WAP → Dagster → Superset. Dựng một lần; một BQ mới chỉ thêm module Bronze nếu cần dữ liệu mới.</p>
 </div>
@@ -521,7 +510,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
 
 <!-- ═══════════════ TẦNG CÂU HỎI ═══════════════ -->
 <div class="layer-band" id="tang-cau-hoi">
-  <div class="eyebrow">Tầng câu hỏi · bước 7–13 của mẫu</div>
+  <div class="eyebrow" data-band="cau-hoi">Tầng câu hỏi</div>
   <h2>Câu hỏi: mỗi BQ là một phần cắm</h2>
   <p>Mỗi BQ đi qua cùng một chuỗi: kiểm nguồn → bảng Gold → phương pháp → test → hình → kết luận. Lô đầu là BQ-1…BQ-4 của Part 1; thêm hay thay BQ chỉ chạm tầng này.</p>
 </div>
@@ -600,7 +589,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
 
 <!-- ═══════════════ RA SẢN PHẨM ═══════════════ -->
 <div class="layer-band" id="tang-ra">
-  <div class="eyebrow">Ra sản phẩm · bước 15 của mẫu</div>
+  <div class="eyebrow" data-band="ra">Ra sản phẩm</div>
   <h2>Giới hạn, demo, báo cáo, tái lập</h2>
   <p>Người chấm thấy hệ chạy thật trên máy sạch, hiểu bốn BQ trả lời gì theo bốn hồi, biết phương pháp đã được kiểm chứng và dữ liệu có giới hạn nào.</p>
 </div>
@@ -703,7 +692,6 @@ table.mini th{font-weight:600;background:var(--sunk)}
 <footer class="foot">
   <a href="../../index.html">Trang chủ</a>
   <a href="data-management-visualization.html">Trang môn Data Management and Visualization</a>
-  <a href="sports-monitoring-project.html">Trang 1 của đồ án</a>
   <a href="#top">Lên đầu trang</a>
 </footer>
 </main>
@@ -792,6 +780,19 @@ table.mini th{font-weight:600;background:var(--sunk)}
     if (mq.addEventListener) mq.addEventListener('change', onOs); else if (mq.addListener) mq.addListener(onOs);
   }
 
+  /* ═══ MẪU STEP PLANNER: số bước và tiêu đề do tools/sync-build-data.py đọc từ step-planner/data/templates.json. */
+  function extra(id) { return D.extras.filter(function (x) { return x.id === id; })[0]; }
+  function tplNote(s) { return s.tpl.length ? 'Mẫu: bước ' + s.tpl.join(', ') : 'Trước bước 1 của mẫu'; }
+  function renderTemplate() {
+    $$('[data-tpl-n]').forEach(function (n) { n.textContent = String(D.template.steps); });
+    $$('[data-band]').forEach(function (n) {
+      var id = n.getAttribute('data-band'), nums = [];
+      D.steps.concat(D.extras).forEach(function (s) { if (s.layer === id) nums = nums.concat(s.tpl); });
+      var lo = Math.min.apply(0, nums), hi = Math.max.apply(0, nums);
+      n.textContent = layerName(id) + ' · ' + (lo === hi ? 'bước ' + lo : 'bước ' + lo + '–' + hi) + ' của mẫu';
+    });
+  }
+
   /* ═══ HERO: số đếm tính từ JSON; danh sách mục theo tầng. */
   function nDecisions() { return D.steps.reduce(function (a, s) { return a + s.decisions.length; }, 0); }
   function renderHero() {
@@ -815,10 +816,10 @@ table.mini th{font-weight:600;background:var(--sunk)}
       };
       D.steps.forEach(function (s, i) {
         if (s.layer !== ly.id) return;
-        if (s.id === 'eda') add('#so-bq', '—', 'Sổ BQ', 'mỗi dòng một phần cắm');
-        add('#' + s.id, String(i + 1), s.title, s.tpl.length ? 'Mẫu: bước ' + s.tpl.join(', ') : 'Trước bước 1 của mẫu');
+        if (s.id === 'eda') add('#so-bq', '—', 'Sổ BQ', tplNote(extra('so-bq')));
+        add('#' + s.id, String(i + 1), s.title, tplNote(s));
         if (s.id === 'phuong-phap') D.bqs.forEach(function (b) { add('#' + b.id, '·', b.code + ' · ' + b.title, b.method); });
-        if (s.id === 'truc-quan') add('#them-bq', '—', 'Thêm một BQ', 'công thức, ví dụ BQ-3');
+        if (s.id === 'truc-quan') add('#them-bq', '—', 'Thêm một BQ', tplNote(extra('them-bq')));
       });
       li.appendChild(ul);
       box.appendChild(li);
@@ -1273,9 +1274,9 @@ table.mini th{font-weight:600;background:var(--sunk)}
     var eb = el('p', 'step-eyebrow lab');
     eb.appendChild(el('span', null, 'Mục ' + (i + 1) + ' / ' + D.steps.length));
     eb.appendChild(el('span', null, layerName(s.layer)));
-    eb.appendChild(el('span', null, s.tpl.length ? 'Mẫu: bước ' + s.tpl.join(', ') : 'Trước bước 1 của mẫu'));
+    eb.appendChild(el('span', null, tplNote(s)));
     sec.insertBefore(eb, h2);
-    var gen = el('p', 'step-generic', 'Tên trong mẫu: ' + s.generic);
+    var gen = el('p', 'step-generic', s.tpl_titles.length ? 'Trong mẫu: ' + s.tpl_titles.join(' · ') : 'Không có bước riêng trong mẫu: đọc trước khi mở bước 1.');
     var q = el('p', 'step-q', s.q);
     var io = el('div', 'io');
     var i1 = el('div'); i1.appendChild(el('span', 'lab', 'Đầu vào')); i1.appendChild(html(el('p'), s, 'in_html'));
@@ -1668,6 +1669,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
       D.glossary.forEach(function (g) {
         [g.id, g.term].concat(g.aliases || []).forEach(function (k) { GLOSS[norm(k)] = g; });
       });
+      renderTemplate();
       renderHero();
       D.steps.forEach(renderStep);
       D.bqs.forEach(renderBQ);

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Làm mới số kết quả và code trích của trang 2 (sports-monitoring-build) từ một lần chạy starter.
+"""Làm mới số kết quả, code trích và số bước mẫu của trang đồ án (sports-monitoring-build).
 
     python3 masters-degree/data-management-visualization/tools/sync-build-data.py <thư mục results/ của starter>
 
 Ghi đè `res` và trường `src` của mọi mục có `file` + `fn` trong data/sports-monitoring-build.json.
 `file` là đường dẫn trong starter/, `fn` là tên hàm, lớp hoặc biến cấp module.
+Ghi đè `template` (tên, số bước) và `tpl`, `tpl_titles` của `steps[]`, `extras[]`, đọc từ mẫu
+`template.id` trong step-planner/data/templates.json; mục khai bước mẫu bằng tên tiếng Anh (`tpl_en`).
 Tên trọng tài không vào JSON: biểu đồ ANOM chỉ giữ số trận, E, O/E, giới hạn, kết luận.
 Chỉ dùng thư viện chuẩn.
 """
@@ -17,6 +19,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent.parent
 JSON_PATH = HERE / 'data' / 'sports-monitoring-build.json'
 STARTER = HERE / 'starter'
+TEMPLATES = HERE.parent.parent / 'step-planner' / 'data' / 'templates.json'
 FANLESS = {  # tên lượt chạy đặc biệt của sprt.run() → nhãn trên trang
     'closed doors': 'Không khán giả 17/06/2020–16/05/2021',
     'restricted window': 'Cả cửa sổ hạn chế (kiểm độ nhạy)',
@@ -158,12 +161,34 @@ def dump(o, ind=0, width=118):
     return '[\n' + ',\n'.join(pad + dump(v, ind + 2, width) for v in o) + '\n' + ' ' * ind + ']'
 
 
+def fill_template(data):
+    """Số bước và tiêu đề bước của mẫu Step Planner, theo tên tiếng Anh trong ngoặc ở cuối tiêu đề (`tpl_en`)."""
+    tid = data['template']['id']
+    tpls = json.loads(TEMPLATES.read_text(encoding='utf-8'))
+    tpls = tpls if isinstance(tpls, list) else tpls.get('templates', tpls)
+    tpl = next((t for t in (tpls if isinstance(tpls, list) else tpls.values()) if t.get('id') == tid), None)
+    if tpl is None:
+        raise SystemExit(f'sync: không thấy mẫu {tid} trong {TEMPLATES.relative_to(HERE.parent.parent)}')
+    by_en = {}
+    for i, st in enumerate(tpl['steps'], 1):
+        if st['title'].endswith(')'):
+            by_en[st['title'][st['title'].rindex('(') + 1:-1]] = (i, st['title'])
+    data['template'].update(name=tpl['name'], steps=len(tpl['steps']))
+    for s in data['steps'] + data['extras']:
+        miss = [e for e in s['tpl_en'] if e not in by_en]
+        if miss:
+            raise SystemExit(f'sync: mục {s["id"]}: mẫu không có bước {miss}')
+        hits = sorted({by_en[e] for e in s['tpl_en']})
+        s['tpl'], s['tpl_titles'] = [h[0] for h in hits], [h[1] for h in hits]
+
+
 def main(argv):
     if len(argv) != 1:
         raise SystemExit(__doc__)
     data = json.loads(JSON_PATH.read_text(encoding='utf-8'))
     data['res'] = build_res(pathlib.Path(argv[0]))
     fill_code(data)
+    fill_template(data)
     JSON_PATH.write_text(dump(data) + '\n', encoding='utf-8')
     print(f'sync: ghi {JSON_PATH.relative_to(HERE.parent.parent)}')
 

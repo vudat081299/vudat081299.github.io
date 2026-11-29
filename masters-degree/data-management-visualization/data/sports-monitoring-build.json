@@ -1,5 +1,5 @@
 {
-  "note": "Dữ liệu của sports-monitoring-build.html (trang 2: trang học của đồ án). Khối lặp ở đây; văn xuôi độc nhất và sơ đồ ở HTML. res và mọi src của mục {file, fn} sinh bằng tools/sync-build-data.py từ results/ của starter; đừng sửa tay. Chỉ trường tên kết thúc bằng _html được đưa vào innerHTML.",
+  "note": "Dữ liệu của sports-monitoring-build.html (trang học của đồ án). Khối lặp ở đây; văn xuôi độc nhất và sơ đồ ở HTML. res, mọi src của mục {file, fn}, template, tpl và tpl_titles sinh bằng tools/sync-build-data.py (từ results/ của starter, starter/ và step-planner/data/templates.json); đừng sửa tay. Chỉ trường tên kết thúc bằng _html được đưa vào innerHTML.",
   "checked": "29/11/2026",
   "run": {"date": "29/11/2026", "tests": 58, "tests_seconds": 12.1},
   "layers": [
@@ -8,11 +8,15 @@
     {"id": "cau-hoi", "name": "Tầng câu hỏi"},
     {"id": "ra", "name": "Ra sản phẩm"}
   ],
+  "template": {
+    "id": "epl-performance-monitoring",
+    "name": "Giám sát Premier League 2000–2026 (EPL Performance Monitoring)",
+    "steps": 17
+  },
   "steps": [
     {
       "id": "khoi-dong",
       "title": "Khởi động",
-      "generic": "Set-up: trang học, sổ quản lý, đáp án",
       "layer": "khung",
       "tpl": [],
       "q": "Trang này, mẫu trong Step Planner và starter dùng thế nào khi làm một mình?",
@@ -21,7 +25,7 @@
       "learn": [
         {
           "title": "Ba thứ, ba việc",
-          "core_html": "Trang này dạy: khái niệm, vì sao chọn cách này, bẫy. Mẫu <code>epl-performance-monitoring</code> trong Step Planner là sổ quản lý: 15 bước, mỗi bước có “xong khi”, ghi chú và chỗ ghi quyết định. Starter là đáp án tham chiếu: hệ thống bạn dựng phải ra đúng các số starter đã ra.",
+          "core_html": "Trang này dạy: khái niệm, vì sao chọn cách này, bẫy. Mẫu <code>epl-performance-monitoring</code> trong Step Planner là sổ quản lý: mỗi bước có “xong khi”, ghi chú và chỗ ghi quyết định. Starter là đáp án tham chiếu: hệ thống bạn dựng phải ra đúng các số starter đã ra.",
           "more_label": "Một vòng làm việc trông thế nào?",
           "more_html": "<ol><li>Mở bước k trong Step Planner, đọc “xong khi”.</li><li>Đọc mục cùng tên ở trang này: khái niệm, việc, bẫy.</li><li>Làm trên lakehouse của bạn; đọc code starter khi bí.</li><li>So số với bảng “Số phải ra”; lệch thì tìm ra vì sao trước khi đi tiếp.</li><li>Ghi quyết định và lý do vào Decision log của dự án, đánh dấu bước xong.</li></ol>"
         },
@@ -37,7 +41,7 @@
         "Chép <code>starter/</code> ra một repo riêng, tạo <code>.venv</code>, chạy <code>pip install -r requirements.txt</code>.",
         "Chạy <code>python -m pipelines.run_local</code>: lần đầu tải 4,5 MB từ Zenodo và 26 trang Wikipedia (khoảng một phút), các lần sau khoảng 37 giây. Rồi chạy <code>python -m pytest</code>.",
         "So số in ra với bảng “Số phải ra” ở cuối mục này.",
-        "Trong Step Planner, tạo dự án từ mẫu <code>epl-performance-monitoring</code>; đi theo thứ tự 15 bước."
+        "Trong Step Planner, tạo dự án từ mẫu <code>epl-performance-monitoring</code>; đi theo thứ tự các bước của mẫu."
       ],
       "done_html": "<code>pytest</code> báo 58 passed khi đã có dữ liệu; <code>results/bq4_summary.csv</code> có p1 = 0,6219; dự án trong Step Planner đã tạo.",
       "traps": [
@@ -57,7 +61,7 @@
       "decisions": [
         {
           "topic": "Thứ tự làm",
-          "pick_html": "Theo 15 bước của mẫu: bài toán → nguồn → hạ tầng → Bronze → Silver → Gold → EDA và khoá kế hoạch → kiểm chứng → bốn BQ → trực quan → luồng (tuỳ chọn) → giới hạn, demo, báo cáo.",
+          "pick_html": "Theo thứ tự các bước của mẫu: bài toán → nguồn → hạ tầng → Bronze → Silver → mô hình và cổng WAP → luồng (tuỳ chọn) → sổ BQ → EDA và khoá kế hoạch → kiểm chứng → bốn BQ → trực quan → thêm BQ → giới hạn, demo, báo cáo, tái lập.",
           "alts": [
             {
               "name_html": "Làm bốn BQ trước, hạ tầng sau",
@@ -79,12 +83,13 @@
         }
       ],
       "codes": [],
-      "lessons": []
+      "lessons": [],
+      "tpl_en": [],
+      "tpl_titles": []
     },
     {
       "id": "bai-toan",
       "title": "Bài toán",
-      "generic": "Problem Framing",
       "layer": "khung",
       "tpl": [1],
       "q": "Đồ án trả lời câu hỏi tổng nào, qua bốn câu hỏi nghiệp vụ nào, và không trả lời điều gì?",
@@ -160,12 +165,13 @@
       "lessons": [
         {"href": "data-management-visualization.html#b1", "name": "Bài 1 · Data governance"},
         {"href": "data-management-visualization.html#b12", "name": "Bài 12 · Kể chuyện với dữ liệu"}
-      ]
+      ],
+      "tpl_en": ["Problem Framing"],
+      "tpl_titles": ["Bài toán, câu hỏi tổng và phạm vi (Problem Framing)"]
     },
     {
       "id": "nguon-du-lieu",
       "title": "Nguồn dữ liệu",
-      "generic": "Data Sources and Licensing",
       "layer": "nen",
       "tpl": [2],
       "q": "Lấy dữ liệu ở đâu, bản nào, được dùng tới đâu, và cột nào thật sự có?",
@@ -274,14 +280,15 @@
       "lessons": [
         {"href": "data-management-visualization.html#b1", "name": "Bài 1 · Data governance"},
         {"href": "data-management-visualization.html#b3-tich-hop", "name": "Bài 3 · Tích hợp dữ liệu"}
-      ]
+      ],
+      "tpl_en": ["Data Sources and Licensing"],
+      "tpl_titles": ["Nguồn dữ liệu và giấy phép (Data Sources and Licensing)"]
     },
     {
       "id": "kien-truc",
       "title": "Kiến trúc",
-      "generic": "Infrastructure as Code (và Phase 2 Streaming)",
       "layer": "nen",
-      "tpl": [3, 14],
+      "tpl": [3, 7],
       "q": "Dữ liệu nằm ở đâu, ai được đọc ghi, cái gì chạy cái gì, và dựng cả hệ bằng một lệnh thế nào?",
       "in_html": "<code>docs/03-architecture/architecture.md</code> trong <a href=\"https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/project/premier-league-tracker\">bản chép tài liệu nhóm</a>.",
       "out_html": "<code>docker-compose.yml</code>, <code>.env.example</code>, <code>Makefile</code> (<code>make up</code>, <code>make smoke</code>), ADR chọn stack, phiên bản ghim.",
@@ -395,12 +402,13 @@
           "href": "../big-data-storage-processing/big-data-storage-processing.html#b8",
           "name": "Dữ liệu lớn · Spark Streaming"
         }
-      ]
+      ],
+      "tpl_en": ["Infrastructure as Code", "Phase 2 Streaming"],
+      "tpl_titles": ["Hạ tầng trước: dựng và thử khói (Infrastructure as Code)", "Luồng dữ liệu, tuỳ chọn (Phase 2 Streaming)"]
     },
     {
       "id": "thu-nap",
       "title": "Thu nạp",
-      "generic": "Bronze Ingestion",
       "layer": "nen",
       "tpl": [4],
       "q": "Đưa file nguồn vào Bronze nguyên dạng thế nào, để nạp lại không nhân đôi và dòng hỏng không lặng lẽ mất?",
@@ -493,12 +501,13 @@
       "lessons": [
         {"href": "data-management-visualization.html#b3-etl", "name": "Bài 3 · ETL"},
         {"href": "data-management-visualization.html#b1-vong-doi", "name": "Bài 1 · Vòng đời dữ liệu"}
-      ]
+      ],
+      "tpl_en": ["Bronze Ingestion"],
+      "tpl_titles": ["Bronze: nạp nguyên dạng (Bronze Ingestion)"]
     },
     {
       "id": "lam-sach",
       "title": "Làm sạch",
-      "generic": "Silver Layer",
       "layer": "nen",
       "tpl": [5],
       "q": "Một trận, một đội, một trọng tài, một mùa đã có đúng một khoá chưa; lỗi dữ liệu nào chặn, lỗi nào chỉ gắn cờ?",
@@ -604,12 +613,13 @@
       "lessons": [
         {"href": "data-management-visualization.html#b3-chat-luong", "name": "Bài 3 · Chất lượng dữ liệu"},
         {"href": "data-management-visualization.html#b3-lam-sach", "name": "Bài 3 · Làm sạch"}
-      ]
+      ],
+      "tpl_en": ["Silver Layer"],
+      "tpl_titles": ["Silver: khoá chuẩn, kiểu, chất lượng (Silver Layer)"]
     },
     {
       "id": "mo-hinh-du-lieu",
       "title": "Mô hình dữ liệu",
-      "generic": "Gold Data Model",
       "layer": "nen",
       "tpl": [6],
       "q": "Bảng Gold nào trả lời BQ nào, một dòng là gì, và làm sao chỉ công bố khi đã kiểm đạt?",
@@ -703,14 +713,15 @@
       "lessons": [
         {"href": "data-management-visualization.html#b3-kho", "name": "Bài 3 · Kho dữ liệu"},
         {"href": "data-management-visualization.html#b3-mo-hinh", "name": "Bài 3 · Mô hình dữ liệu"}
-      ]
+      ],
+      "tpl_en": ["Data Model"],
+      "tpl_titles": ["Mô hình dữ liệu, cổng WAP, dòng dõi (Data Model)"]
     },
     {
       "id": "eda",
       "title": "EDA",
-      "generic": "EDA and Analysis Plan · Baseline Profiling",
       "layer": "cau-hoi",
-      "tpl": [7],
+      "tpl": [9],
       "q": "Mức “bình thường” của giải là bao nhiêu, dao động trong dải nào, và đổi gì quanh 2019/20 và 2020/21?",
       "in_html": "<code>silver.fact_match</code>, <code>silver.fact_team_match</code>.",
       "out_html": "<code>docs/eda-findings.md</code>, hình đường nền của hồi 1.",
@@ -775,14 +786,15 @@
         {"href": "data-management-visualization.html#b4-eda", "name": "Bài 4 · EDA"},
         {"href": "data-management-visualization.html#b4-phan-tan", "name": "Bài 4 · Độ phân tán"},
         {"href": "data-management-visualization.html#b8-mot-phan-phoi", "name": "Bài 8 · Một phân phối"}
-      ]
+      ],
+      "tpl_en": ["EDA and Analysis Plan"],
+      "tpl_titles": ["Khám phá dữ liệu và khoá kế hoạch (EDA and Analysis Plan)"]
     },
     {
       "id": "ke-hoach-phan-tich",
       "title": "Kế hoạch phân tích",
-      "generic": "EDA and Analysis Plan · Analysis Plan Lock",
       "layer": "cau-hoi",
-      "tpl": [7],
+      "tpl": [9],
       "q": "Tham số nào chốt trước khi nhìn kết quả, và đổi thì ghi ở đâu?",
       "in_html": "<code>docs/eda-findings.md</code>.",
       "out_html": "<code>docs/analysis-plan.md</code>, tag git <code>plan-locked</code>, ngày đóng băng dữ liệu.",
@@ -845,14 +857,15 @@
           "src": "@dataclass(frozen=True)\nclass Params:\n    p0: float = 0.5\n    alpha: float = 0.05\n    beta: float = 0.10\n    p1_from: str = \"2000-01\"\n    p1_to: str = \"2018-19\"       # last full season before VAR and COVID\n    n_sim: int = 20000\n    seed: int = 20260104"
         }
       ],
-      "lessons": []
+      "lessons": [],
+      "tpl_en": ["EDA and Analysis Plan"],
+      "tpl_titles": ["Khám phá dữ liệu và khoá kế hoạch (EDA and Analysis Plan)"]
     },
     {
       "id": "kiem-chung",
       "title": "Kiểm chứng",
-      "generic": "Method Verification",
       "layer": "cau-hoi",
-      "tpl": [8],
+      "tpl": [10],
       "q": "Làm sao biết code phương pháp đúng trước khi tin con số trên dữ liệu thật?",
       "in_html": "<code>pipelines/analytics/*.py</code>, <code>samples/</code>.",
       "out_html": "<code>tests/analytics/</code> (tính tay, mô phỏng, chống rò rỉ), CI xanh.",
@@ -913,14 +926,15 @@
           "src": "def test_result_does_not_depend_on_order_inside_a_kickoff_slot():\n    rng = np.random.default_rng(4)\n    n = 300\n    ts = pd.to_datetime(\"2020-09-12 14:00\", utc=True) + pd.to_timedelta(np.repeat(np.arange(n // 5), 5), unit=\"D\")\n    m = pd.DataFrame({\"match_id\": range(n), \"kickoff_ts\": ts, \"match_date\": ts.tz_localize(None).normalize(),\n                      \"result\": rng.choice([\"H\", \"D\", \"A\"], size=n, p=[0.40, 0.25, 0.35])})\n    a = sprt.run_sequence(m, 0.62)\n    b = sprt.run_sequence(m.sample(frac=1, random_state=5), 0.62)\n    assert repr(a) == repr(b)"
         }
       ],
-      "lessons": []
+      "lessons": [],
+      "tpl_en": ["Method Verification"],
+      "tpl_titles": ["Kiểm chứng phương pháp trước dữ liệu thật (Method Verification)"]
     },
     {
       "id": "phuong-phap",
       "title": "Phương pháp",
-      "generic": "BQ-1…BQ-4: Outlier Detection, ANOM, CUSUM, SPRT",
       "layer": "cau-hoi",
-      "tpl": [9, 10, 11, 12],
+      "tpl": [11, 12, 13, 14],
       "q": "Mỗi BQ dùng phương pháp nào, sửa gì so với tài liệu nhóm, và kết quả thật là gì?",
       "in_html": "<code>silver.fact_match</code>, <code>silver.fact_team_match</code>, <code>silver.manager_events</code>; tham số đã khoá.",
       "out_html": "<code>gold.bq1_*</code> … <code>gold.bq4_*</code>; bản CSV trong <code>results/</code>.",
@@ -966,14 +980,20 @@
         }
       ],
       "codes": [],
-      "lessons": []
+      "lessons": [],
+      "tpl_en": ["Outlier Detection", "Analysis of Means", "Change-point Detection", "Sequential Probability Ratio Test"],
+      "tpl_titles": [
+        "BQ-1: trận bất thường nhiều chiều (Outlier Detection)",
+        "BQ-2: ANOM thẻ phạt theo trọng tài (Analysis of Means)",
+        "BQ-3: CUSUM phong độ và thay HLV (Change-point Detection)",
+        "BQ-4: SPRT lợi thế sân nhà (Sequential Probability Ratio Test)"
+      ]
     },
     {
       "id": "truc-quan",
       "title": "Trực quan",
-      "generic": "Data Visualization",
       "layer": "cau-hoi",
-      "tpl": [13],
+      "tpl": [15],
       "q": "Mỗi BQ hiện thành một panel thế nào, và ai xem sức khoẻ dữ liệu?",
       "in_html": "<code>gold.*</code>, <code>ops.*</code>.",
       "out_html": "Dashboard sản phẩm bốn panel, dashboard Data Health, bản xuất trong <code>bi/superset/</code>.",
@@ -1039,14 +1059,15 @@
         {"href": "data-management-visualization.html#b8-chon-bieu-do", "name": "Bài 8 · Chọn biểu đồ"},
         {"href": "data-management-visualization.html#b9-tieu-de-bang", "name": "Bài 9 · Tiêu đề và bảng"},
         {"href": "data-management-visualization.html#b12", "name": "Bài 12 · Kể chuyện với dữ liệu"}
-      ]
+      ],
+      "tpl_en": ["Data Visualization"],
+      "tpl_titles": ["Trực quan hoá: dashboard Superset (Data Visualization)"]
     },
     {
       "id": "gioi-han",
       "title": "Giới hạn",
-      "generic": "Demo, Report, Slides · Limitations",
       "layer": "ra",
-      "tpl": [15],
+      "tpl": [17],
       "q": "Kết quả nói được gì, và không nói được gì?",
       "in_html": "Kết quả bốn BQ, <code>docs/dq-issues.md</code>, <code>starter/docs/limitations.md</code>.",
       "out_html": "<code>report/limitations.md</code> theo khuôn L-xx.",
@@ -1079,14 +1100,15 @@
       ],
       "decisions": [],
       "codes": [],
-      "lessons": [{"href": "data-management-visualization.html#b1", "name": "Bài 1 · Data governance"}]
+      "lessons": [{"href": "data-management-visualization.html#b1", "name": "Bài 1 · Data governance"}],
+      "tpl_en": ["Limitations, Demo, Report, Reproducibility"],
+      "tpl_titles": ["Giới hạn, demo, báo cáo, tái lập (Limitations, Demo, Report, Reproducibility)"]
     },
     {
       "id": "demo",
       "title": "Demo",
-      "generic": "Demo, Report, Slides · Demo Runbook",
       "layer": "ra",
-      "tpl": [15],
+      "tpl": [17],
       "q": "Người chấm thấy hệ chạy thật thế nào trong vài phút?",
       "in_html": "Hệ đã dựng, hai dashboard, lượt chạy đóng băng.",
       "out_html": "<code>docs/demo.md</code> (kịch bản theo phút), video dự phòng.",
@@ -1121,14 +1143,15 @@
         }
       ],
       "codes": [],
-      "lessons": []
+      "lessons": [],
+      "tpl_en": ["Limitations, Demo, Report, Reproducibility"],
+      "tpl_titles": ["Giới hạn, demo, báo cáo, tái lập (Limitations, Demo, Report, Reproducibility)"]
     },
     {
       "id": "bao-cao",
       "title": "Báo cáo",
-      "generic": "Demo, Report, Slides · Report and Slides",
       "layer": "ra",
-      "tpl": [15],
+      "tpl": [17],
       "q": "Báo cáo và slide kể bốn hồi thế nào, từ cùng một lượt chạy?",
       "in_html": "Lượt chạy đóng băng, <code>docs/*</code>, hai dashboard.",
       "out_html": "<code>report/</code>, <code>slides/</code>.",
@@ -1164,14 +1187,15 @@
       ],
       "decisions": [],
       "codes": [],
-      "lessons": [{"href": "data-management-visualization.html#b12", "name": "Bài 12 · Kể chuyện với dữ liệu"}]
+      "lessons": [{"href": "data-management-visualization.html#b12", "name": "Bài 12 · Kể chuyện với dữ liệu"}],
+      "tpl_en": ["Limitations, Demo, Report, Reproducibility"],
+      "tpl_titles": ["Giới hạn, demo, báo cáo, tái lập (Limitations, Demo, Report, Reproducibility)"]
     },
     {
       "id": "tai-lap",
       "title": "Tái lập",
-      "generic": "Demo, Report, Slides · Reproducibility",
       "layer": "ra",
-      "tpl": [15],
+      "tpl": [17],
       "q": "Người khác chạy lại từ đầu trên máy sạch có ra cùng số không?",
       "in_html": "Repo, <code>requirements.txt</code>, <code>docker-compose.yml</code>, kế hoạch đã khoá.",
       "out_html": "<code>README.md</code> (cách dựng, cách tải dữ liệu, lệnh chạy), một lệnh chạy cả lô.",
@@ -1221,7 +1245,19 @@
           "src": "def main(argv: list[str] | None = None) -> int:\n    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])\n    ap.add_argument(\"--from-file\", type=Path)\n    ap.add_argument(\"--offline\", action=\"store_true\")\n    ap.add_argument(\"--force\", action=\"store_true\", help=\"download the CSV and the Wikipedia pages again\")\n    a = ap.parse_args(argv)\n    run_id = uuid.uuid4().hex[:12]\n    timings = []\n\n    def step(name, fn):\n        t0 = time.perf_counter()\n        out = fn()\n        timings.append({\"step\": name, \"seconds\": round(time.perf_counter() - t0, 3)})\n        print(f\"[{timings[-1]['seconds']:7.2f} s] {name}\")\n        return out\n\n    zargs = [\"--run-id\", run_id] + ([\"--from-file\", str(a.from_file)] if a.from_file else []) \\\n        + ([\"--force\"] if a.force else [])\n    step(\"bronze: zenodo csv\", lambda: zenodo_matches.main(zargs))\n    step(\"bronze: wikipedia manager changes\",\n         lambda: wiki_managers.main([\"--offline\"] if a.offline else ([\"--force\"] if a.force else [])))\n    fact, tm = step(\"silver: fact_match + fact_team_match\", lambda: silver.main([]))\n    events, zch, per_event, per_season = step(\"silver: manager events + cross-check\", lambda: managers.main([]))\n\n    def dq():\n        summary, rows = quality.run_rules(fact)\n        summary = pd.concat([summary, pd.DataFrame([quality.manager_rule(per_season),\n                                                    quality.referee_rule(fact)])], ignore_index=True)\n        io.write(summary, \"gold\", \"dq_results\")\n        io.write(rows, \"gold\", \"dq_rows\")\n        res = paths.results()\n        summary.to_csv(res / \"dq_report.csv\", index=False)\n        rows.to_csv(res / \"dq_rows.csv\", index=False)\n        quality.referee_name_variants(fact).to_csv(res / \"dq_referee_variants.csv\", index=False)\n        per_season.to_csv(res / \"manager_crosscheck_by_season.csv\", index=False)\n        per_event.to_csv(res / \"manager_crosscheck_events.csv\", index=False)\n        zch.to_csv(res / \"zenodo_manager_changes.csv\", index=False)\n        return summary\n\n    summary = step(\"dq gate\", dq)\n    print(summary[[\"rule_id\", \"severity\", \"violations\"]].to_string(index=False))\n    if len(quality.blocking(summary)):\n        print(f\"STOP: blocking rules failed {list(quality.blocking(summary).rule_id)}; gold not built\")\n        return 1\n    step(\"gold: BQ-1 outliers\", lambda: outliers.main([]))\n    step(\"gold: BQ-2 ANOM\", lambda: anom.main([]))\n    step(\"gold: BQ-3 CUSUM\", lambda: cusum.main([]))\n    step(\"gold: BQ-4 SPRT\", lambda: sprt.main([]))\n    step(\"figures\", lambda: figures.main([]))\n    step(\"duckdb export\", lambda: io.export_duckdb())\n    res = paths.results()\n    pd.DataFrame(timings).to_csv(res / \"timings.csv\", index=False)\n    manifest = pd.read_csv(paths.layer(\"bronze\") / \"manifest.csv\").iloc[-1].to_dict()\n    meta = {\"run_id\": run_id, \"python\": platform.python_version(),\n            \"packages\": {p: metadata.version(p) for p in PACKAGES},\n            \"zenodo\": {k: manifest[k] for k in (\"file\", \"bytes\", \"sha256\", \"pinned_match\")},\n            \"params\": {\"bq1\": asdict(outliers.Params()), \"bq2\": asdict(anom.Params()),\n                       \"bq3\": asdict(cusum.Params()), \"bq4\": asdict(sprt.Params())},\n            \"total_seconds\": round(sum(t[\"seconds\"] for t in timings), 2)}\n    (res / \"run_meta.json\").write_text(json.dumps(meta, indent=2, default=str))\n    print(f\"done in {meta['total_seconds']} s, run_id {run_id}\")\n    return 0"
         }
       ],
-      "lessons": []
+      "lessons": [],
+      "tpl_en": ["Limitations, Demo, Report, Reproducibility"],
+      "tpl_titles": ["Giới hạn, demo, báo cáo, tái lập (Limitations, Demo, Report, Reproducibility)"]
+    }
+  ],
+  "extras": [
+    {"id": "so-bq", "layer": "cau-hoi", "tpl_en": ["BQ Register"], "tpl": [8], "tpl_titles": ["Sổ BQ (BQ Register)"]},
+    {
+      "id": "them-bq",
+      "layer": "cau-hoi",
+      "tpl_en": ["Add a Business Question"],
+      "tpl": [16],
+      "tpl_titles": ["Thêm một BQ (Add a Business Question)"]
     }
   ],
   "bqs": [
