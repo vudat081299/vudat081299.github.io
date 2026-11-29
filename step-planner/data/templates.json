@@ -1263,7 +1263,7 @@
             {
               "title": "Lệnh dựng một lần và thử khói (Bootstrap and Smoke Test)",
               "doneWhen": "make up tạo infra/.env nếu thiếu, chạy docker compose up -d --wait, in 5 dịch vụ (healthy) và URL (lần đầu 10–30 phút, sau đó khoảng một phút); make smoke (infra/smoke.py) in 16 dòng PASS, dòng cuối smoke: 16/16 PASS, khoảng 5 giây; chạy make up hai lần không lỗi.",
-              "notes": "docker compose up --wait chờ dịch vụ running hoặc healthy rồi mới trả về: https://docs.docker.com/reference/cli/docker/compose/up/\nĐầu ra mẫu của make smoke: PASS svc_bi denied READ on bronze -- Forbidden_403 … not authorized for op LOAD_TABLE_WITH_READ_DELEGATION (lớp catalog); PASS svc_transform denied WRITE on bronze -- HTTP PUT error uploading … (403) (lớp MinIO).\nLệnh, đầu ra, lỗi đã gặp: starter/infra/README.md; giải thích: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#kien-truc",
+              "notes": "docker compose up --wait chờ dịch vụ running hoặc healthy rồi mới trả về: https://docs.docker.com/reference/cli/docker/compose/up/\nĐầu ra mẫu của make smoke: PASS svc_bi denied READ on bronze -- GetTableInformation endpoint returned response code Forbidden_403 … Principal 'svc_bi' … (lớp catalog); PASS svc_transform denied WRITE on bronze -- HTTP PUT error uploading … (403) (lớp MinIO).\nLệnh, đầu ra, lỗi đã gặp: starter/infra/README.md; giải thích: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#kien-truc",
               "outs": [
                 {
                   "key": "bootstrap",

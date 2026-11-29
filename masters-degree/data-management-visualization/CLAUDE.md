@@ -93,8 +93,14 @@
   → `#gioi-han`, `#demo`, `#bao-cao`, `#tai-lap` (`#xong`) → `#repo`, `#quyet-dinh`, `#kiem-so`, `#phu-luc`.
 - Mẫu ở `step-planner/` link vào các id trên; id phải nằm tĩnh trong HTML (lint của step-planner tìm `id="…"`).
   Không đổi, không bỏ id; còn giữ `#lich`, `#vai` cho link cũ. Hash cũ chuyển qua `MOVED` trong JS.
-- Mỗi mục (`steps[]`): phần hiện (câu hỏi, vào → ra, khái niệm, “Làm gì”, “Chốt”, “Xong khi”); phần gập
-  (ví dụ số của khái niệm, phương án khác của chốt, bẫy, code). `h2` trùng `steps[].title`.
+- Mỗi mục (`steps[]`): phần hiện (câu hỏi, vào → ra, khái niệm, “Làm gì”, “Chốt”, “Xong khi”, công sức
+  `effort_html`); phần gập (ví dụ số của khái niệm, phương án khác của chốt, bẫy, code). `h2` trùng `steps[].title`.
+- “Làm gì” ghi lệnh thật của starter (`make …`, `dbt …`, `dagster …`) và điều phải thấy khi xanh, theo `starter/infra/README.md`.
+- `#khoi-dong` có `#cong-suc` (bảng dựng từ `effort_html`), `#duong-toi-thieu` (`min_path_html`), `#khi-nao-lui` (`fallback`).
+  Ba chỗ ấy theo các mục cùng tên của `starter/infra/README.md`; README đổi thì sửa theo.
+- Hạ tầng trên trang dạy đúng quyết định của `starter/infra/`: dbt build vào file DuckDB tạm rồi asset Python chép sang
+  Iceberg; thay bảng bằng `BEGIN; DELETE; INSERT; COMMIT`; cột `_row_order`; WAP `gold_staging` → `gold_audit` →
+  `promote_gold`; RBAC ba principal và credential vending. Đổi thì đổi ở starter trước, rồi trang và mẫu.
 - Khái niệm (`learn[]`): `core_html` 1–3 câu luôn hiện; `more_html` là ví dụ số nhỏ trong khối gập.
 - Mỗi BQ (`bqs[]`): câu hỏi nghiệp vụ do thành viên product của nhóm đặt (Part 1), nguyên văn (`q`, `q_detail`,
   không sửa chữ), khái niệm, tài liệu nhóm viết gì và vì sao sửa, cách làm, kết quả thật (bảng, hình), bẫy, code,
@@ -103,8 +109,9 @@
   bước con của bước “Thêm một BQ” trong mẫu, cùng luật.
 - Mỗi chỗ phải chốt thì chốt một phương án và liệt kê phương án khác; không để “tuỳ”.
 - Số kết quả, code trích và số bước mẫu sinh bằng `tools/sync-build-data.py <results/>` từ một lần chạy `starter/`,
-  từ `starter/` và từ mẫu trong `step-planner/data/templates.json`; đừng sửa tay `res`, `src`, `template`, `tpl`,
-  `tpl_titles`. Mục khai bước mẫu bằng tên tiếng Anh trong ngoặc của tiêu đề bước (`tpl_en`). Sửa `starter/` hay
+  từ `starter/` và từ mẫu trong `step-planner/data/templates.json`; `--keep-res` thay `<results/>` khi chỉ đổi code hay mẫu.
+  Đừng sửa tay `res`, `src`, `template`, `tpl`, `tpl_titles`. Code trên trang chỉ qua `file` + `fn` (Python, YAML, Makefile,
+  SQL; cú pháp `fn` ở đầu tool), không chép tay vào `_html`. Mục khai bước mẫu bằng tên tiếng Anh trong ngoặc của tiêu đề bước (`tpl_en`). Sửa `starter/` hay
   mẫu đổi bước thì chạy lại tool. Không ghi tay số bước hay khoảng bước của mẫu vào HTML, JSON.
 - Hình kết quả ghi “Số thật”; hình giả lập ghi “minh hoạ, số giả lập”.
 - Không tên trọng tài, HLV: biểu đồ ANOM chỉ giữ số trận, E, O/E, giới hạn; trọng tài gọi bằng chữ cái.
@@ -112,7 +119,8 @@
   (`b` là nền vẽ trước nét); chữ tràn hộp thì console báo “Chữ tràn hộp”.
 - Phần cầu thủ FPL trong tài liệu nhóm là mở rộng tuỳ chọn, chỉ làm khi nhóm xác nhận (`#hoi-nhom`).
 - `starter/`: README (ánh xạ module → asset Dagster / model dbt, kế hoạch đã khoá), `pipelines/`, `tests/`,
-  `samples/` (chỉ dữ liệu tự bịa), `docs/`. Không kèm `data/`, `results/`, `.venv`. Luật DQ: DQ-001…010 chặn,
+  `samples/` (chỉ dữ liệu tự bịa), `docs/`, `Makefile`, `infra/` (compose, Polaris, smoke, Superset; README tiếng Việt),
+  `orchestration/` (asset Dagster, đọc ghi Iceberg), `dbt/`. Không kèm `data/`, `results/`, `.venv`, `infra/.env`. Luật DQ: DQ-001…010 chặn,
   DQ-101…108 và DQ-201, DQ-202 gắn cờ, DQ-301 cách ly cột (chạy tiếp, phân tích bỏ cột ở mùa trượt).
 
 ## Thuật ngữ, link, nội dung của trang đồ án
