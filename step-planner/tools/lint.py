@@ -11,6 +11,7 @@
      con đứng trước trong cùng bước (dữ liệu chỉ chảy xuôi). Bước con của mẫu không có `par`: mỗi bước con một ô, nên luật này
      cũng chặn bên nhận cùng ô với bên giao (treo); test-core kiểm lại trên dự án mở từ mẫu. `ref`: đường dẫn hay link https, một dòng.
      Link tới trang của repo (https://vudat081299.github.io/…): file có trong repo, neo `#id` có trên trang.
+     Mẫu có đáp án tham chiếu (STARTER_OF): đường dẫn code trong chữ của mẫu có trong thư mục đáp án (check_starter_paths).
      `design` (tuỳ chọn, PLAN-033): {profile, path?, arch?} đặt sẵn cho System design khi tạo dự án; câu và câu trả lời có trong
      hồ sơ của system-design.json, `path` là lối có thật, hồ sơ không rỗng. `arch` (PLAN-042): nhóm kiến trúc → kiến trúc
      chọn sẵn, đều có thật; kiến trúc mang lối (nhóm app) không ở đây, ghi `path`. `archWhy`: nhóm → lý do một dòng (≤ 120),
@@ -172,6 +173,42 @@ def check_site_links(where, s):
             err(f'{where}: {path} không có neo #{anchor}')
 
 
+# Mẫu có đáp án tham chiếu trong repo: đường dẫn code nó nhắc (dbt/, orchestration/, infra/, pipelines/, tests/, contracts/)
+# phải có trong thư mục ấy. Không kiểm: chỗ có `{`, `N_`, `*`, `…` (mẫu tên cho người học điền); file do lệnh tạo từ
+# `<file>.example`; bước có câu NO_REFERENCE (việc tuỳ chọn mà starter không làm).
+NO_REFERENCE = 'Không có đáp án tham chiếu trong starter'
+STARTER_OF = {'epl-performance-monitoring': 'masters-degree/data-management-visualization/starter'}
+STARTER_PATH_RE = re.compile(r'(?<![\w/.:-])((?:dbt|orchestration|infra|pipelines|tests|contracts)/[\w./{}*…-]*)')
+
+
+def _strings(o):
+    if isinstance(o, str):
+        yield o
+    elif isinstance(o, dict):
+        for v in o.values():
+            yield from _strings(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _strings(v)
+
+
+def check_starter_paths(where, tid, steps):
+    root = STARTER_OF.get(tid)
+    if not root:
+        return
+    for j, step in enumerate(steps):
+        s = '\n'.join(_strings(step))
+        if NO_REFERENCE in s:
+            continue
+        for p in sorted(set(STARTER_PATH_RE.findall(s))):
+            p = p.rstrip('.')
+            if any(c in p for c in '{*…') or 'N_' in p or p.endswith('N'):
+                continue
+            f = os.path.join(REPO, root, p.split('::')[0])
+            if not os.path.exists(f) and not os.path.exists(f + '.example'):
+                err(f'{where} steps[{j}]: nhắc {p} nhưng {root}/ không có')
+
+
 def check_templates(data):
     if set(data) != {'note', 'templates'}:
         err(f'templates.json: khoá gốc phải là note, templates (đang có {sorted(data)})')
@@ -229,6 +266,7 @@ def check_templates(data):
                     need_str(wss, sub, key, required=False)
         check_flow(f'{w} ({tid})', steps)
         check_site_links(f'{w} ({tid})', json.dumps(t, ensure_ascii=False))
+        check_starter_paths(f'{w} ({tid})', tid, steps)
     if blanks != 1:
         err(f'templates.json: cần đúng một mẫu trống (steps rỗng), đang có {blanks}')
 
@@ -1030,6 +1068,7 @@ def self_test():
         ('mẫu: design — khoá lạ', preset('lakehouse-oss', lambda t: t['design'].update(edges={})), 'phải là {profile, path?, arch?, archWhy?, stages?}'),
         ('mẫu: design — hồ sơ rỗng', preset('lakehouse-oss', lambda t: t['design'].update(profile={})), 'phải là {profile, path?, arch?, archWhy?, stages?}'),
         ('mẫu: design — stages rỗng', preset('lakehouse-oss', lambda t: t['design'].update(stages={})), '`stages` là object'),
+        ('mẫu: đường dẫn starter không có', preset('epl-performance-monitoring', lambda t: t['steps'][4]['subs'][0]['outs'][0].update(ref='dbt/models/silver/nope.sql')), 'nhắc dbt/models/silver/nope.sql'),
         ('mẫu: design — khâu không có', preset('epl-performance-monitoring', lambda t: t['design']['stages'].update(warehouse={'pick': ['minio']})), 'stages.warehouse: khâu không có'),
         ('mẫu: design — phương án không có', preset('epl-performance-monitoring', lambda t: t['design']['stages']['raw']['pick'].append('ceph')), 'phương án "ceph" không thuộc'),
         ('mẫu: design — phương án của khâu khác', preset('epl-performance-monitoring', lambda t: t['design']['stages']['ingest']['pick'].append('superset')), 'phương án "superset" không thuộc'),

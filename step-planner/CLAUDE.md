@@ -146,7 +146,7 @@
   điều phối sau; bước cuối kiểm tuân thủ medallion. Ghi chú về giấy phép, tình trạng bảo trì công cụ ghi kèm link nguồn.
 - `app-feature` không theo chuẩn; việc phát hành theo tài liệu App Store Connect, Google Play, Flutter (link ở ghi chú bước).
 - `epl-performance-monitoring` (PLAN-040, PLAN-045, PLAN-046): sổ quản lý việc, viết tay; thứ tự bước theo trang `sports-monitoring-build.html` (nền tảng, câu hỏi, ra sản phẩm; link theo neo). Không tên người, không link repo của nhóm.
-  BQ nguyên văn ở bước Sổ BQ và ở bước của BQ ấy; bước "Thêm một BQ" không có đầu ra. Số liệu, link chỉ từ nguồn đã mở; mọi khâu đặt sẵn stack của nhóm, không luật báo (`test-core`).
+  BQ nguyên văn ở bước Sổ BQ và ở bước của BQ ấy; bước "Thêm một BQ" không có đầu ra. Số liệu, link chỉ từ nguồn đã mở; mọi khâu đặt sẵn stack của nhóm, không luật báo (`test-core`). Đường dẫn code phải có trong `starter/` (`lint.py`).
 
 ## System design (`data/system-design.json`, PLAN-016)
 
