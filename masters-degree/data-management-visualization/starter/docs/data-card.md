@@ -21,7 +21,8 @@
 ## DS-02 · Wikipedia season articles, section "Managerial changes"
 
 - One article per season: "YYYY–YY FA Premier League" up to 2006-07, "YYYY–YY Premier League" after.
-- Licence: CC BY-SA 4.0. Cite the article and the revision id kept in `data/bronze/manifest_wiki.csv`.
+- Licence: CC BY-SA 4.0. Cite the article and the revision id kept in `data/bronze/manifest_wiki.csv` and in the
+  `revision_id` column of `bronze.wiki_manager_coverage` (the page text each run parsed).
   Raw HTML stays in `data/cache/` (not committed).
 - Fetched with `/wiki/` pages, one request every 2 s, User-Agent naming the project type.
 

@@ -9,7 +9,7 @@ Uses Superset's REST API as the admin user from infra/.env. Safe to rerun: finds
   database   "EPL lakehouse (svc_bi)"   URI duckdb:///:memory:, allow_dml false (superset_config.py attaches
              Polaris as svc_bi, READ_ONLY)
   datasets   one per table in CHARTS (gold.* and ops.*, written by the Dagster assets)
-  charts     CHARTS below: four product panels (one per BQ) and four Data Health panels
+  charts     CHARTS below: seven product panels (one or two per BQ) and four Data Health panels
   dashboards "EPL product: four questions" (/superset/dashboard/epl-product/),
              "EPL data health" (/superset/dashboard/epl-data-health/)
 Checks: SELECT on gold returns rows; INSERT is refused; SELECT on bronze is refused (403 from Polaris);
@@ -35,10 +35,11 @@ def sql_filter(where: str) -> dict:
     return {"expressionType": "SQL", "sqlExpression": where, "clause": "WHERE"}
 
 
-def raw_table(columns: list[str], where: str = "", order: tuple[str, bool] | None = None, limit: int = 100):
-    """Table chart in raw mode: the rows themselves, no aggregation."""
+def raw_table(columns: list[str], where: str = "", order: tuple[str, bool] | None = None, limit: int = 100,
+              search: bool = False):
+    """Table chart in raw mode: the rows themselves, no aggregation; `search` adds a search box (e.g. a team)."""
     form = {"viz_type": "table", "query_mode": "raw", "all_columns": columns, "row_limit": limit,
-            "adhoc_filters": [sql_filter(where)] if where else [],
+            "adhoc_filters": [sql_filter(where)] if where else [], "include_search": search,
             "order_by_cols": [json.dumps(list(order))] if order else [], "server_pagination": False}
     query = {"columns": columns, "metrics": [], "orderby": [list(order)] if order else [], "row_limit": limit,
              "filters": [], "extras": {"where": where, "having": ""}}
@@ -58,6 +59,8 @@ def series(viz: str, x: str, metrics: list[tuple[str, str]], where: str = "", fm
 
 # (dashboard, chart name, schema, table, (form data, query)). Titles state what the panel shows; the answer
 # sentence and the caveat go in the dashboard text (docs/chart-rules.md of the project).
+# A BQ's panels are lines here; a panel added in the Superset UI is dropped from the layout by the next `make run`.
+# No referee or manager names on a panel (public repo): BQ-2 panels show counts per era and card type only.
 CHARTS = [
     ("product", "BQ-1 flagged matches, variant A (robust z per axis, d²)", "gold", "bq1_outliers_a",
      raw_table(["season_id", "match_date", "home_team", "away_team", "home_goals", "away_goals",
@@ -66,12 +69,25 @@ CHARTS = [
      series("echarts_timeseries_line", "expected",
             [("MAX(ratio)", "O/E"), ("MAX(ldl_adjusted)", "lower limit"), ("MAX(udl_adjusted)", "upper limit")],
             "era = 'pre_var' AND metric = 'yellow'")),
+    ("product", "BQ-2 referees outside the limits per era and card type (strict = above, lenient = below)", "gold",
+     "bq2_summary",
+     raw_table(["era", "metric", "referees_on_chart", "matches_on_chart", "phi", "strict_adjusted", "lenient_adjusted",
+                "lenient_detectable"], order=("era", True))),
     ("product", "BQ-3 manager changes within a CUSUM alarm window vs permutation null", "gold", "bq3_summary",
      series("echarts_timeseries_bar", "signal",
             [("MAX(mgr_coincide_share)", "observed share"), ("MAX(mgr_null_mean_share)", "null mean"),
              ("MAX(mgr_null_p95_share)", "null 95th percentile")])),
+    ("product", "BQ-3 CUSUM alarms: team, season, alarm date, change point, near a manager change", "gold",
+     "bq3_alarms",
+     raw_table(["season_id", "team", "signal", "alarm", "alarm_date", "alarm_match_no", "change_match_no",
+                "change_date", "near_manager_change", "manager_event_match_no"], order=("alarm_date", False),
+               limit=1000, search=True)),
     ("product", "BQ-4 home wins among decisive matches", "gold", "bq4_home_table",
      series("echarts_timeseries_line", "season_id", [("MAX(p_home_given_decisive)", "P(home win | not a draw)")])),
+    ("product", "BQ-4 SPRT per season and fanless window: decisive matches to the stopping point, decision", "gold",
+     "bq4_sprt_runs",
+     raw_table(["run", "kind", "decision", "stop_decisive_no", "stop_match_no", "stop_date", "decisive", "p_hat",
+                "binom_p_full"], order=("run", True))),
     ("health", "DQ rule violations (DQ-0xx block, DQ-1xx/2xx flag, DQ-301 quarantine)", "gold", "dq_results",
      series("echarts_timeseries_bar", "rule_id", [("MAX(violations)", "violations")], fmt=",d")),
     ("health", "xG per season (DQ-301): coverage, r with goals and shots on target, usable", "gold", "dq_xg_seasons",
@@ -144,22 +160,37 @@ def chart(s, ds: int, name: str, form: dict, query: dict) -> int:
     return post(s, "/api/v1/chart/", body)["id"]
 
 
+def rows_of(names: list[str]) -> list[list[int]]:
+    """Indexes of the charts on each dashboard row: at most two per row, and a row never mixes two BQs
+    (a chart named "BQ-n ..." starts a new row when the previous one belongs to another BQ)."""
+    def bq(name: str) -> str | None:
+        return name.split(" ", 1)[0] if name.startswith("BQ-") else None
+    rows: list[list[int]] = []
+    for i, name in enumerate(names):
+        if rows and len(rows[-1]) < 2 and bq(names[rows[-1][-1]]) == bq(name):
+            rows[-1].append(i)
+        else:
+            rows.append([i])
+    return rows
+
+
 def layout(title: str, charts: list[tuple[int, str, str]]) -> dict:
-    """Dashboard grid: two charts per row, each half the width. `uuid` in each chart's meta lets an export map the
-    layout to its charts; without it an import appends every chart a second time."""
+    """Dashboard grid from rows_of(): a row of one chart is full width, of two half each. `uuid` in each chart's
+    meta lets an export map the layout to its charts; without it an import appends every chart a second time."""
     pos = {"DASHBOARD_VERSION_KEY": "v2", "ROOT_ID": {"type": "ROOT", "id": "ROOT_ID", "children": ["GRID_ID"]},
            "GRID_ID": {"type": "GRID", "id": "GRID_ID", "children": [], "parents": ["ROOT_ID"]},
            "HEADER_ID": {"type": "HEADER", "id": "HEADER_ID", "meta": {"text": title}}}
-    for r in range(0, len(charts), 2):
-        row = f"ROW-{r // 2}"
+    for r, idx in enumerate(rows_of([name for _, name, _ in charts])):
+        row = f"ROW-{r}"
         pos["GRID_ID"]["children"].append(row)
         pos[row] = {"type": "ROW", "id": row, "children": [], "parents": ["ROOT_ID", "GRID_ID"],
                     "meta": {"background": "BACKGROUND_TRANSPARENT"}}
-        for cid, name, uuid in charts[r:r + 2]:
+        for cid, name, uuid in (charts[i] for i in idx):
             key = f"CHART-{cid}"
             pos[row]["children"].append(key)
             pos[key] = {"type": "CHART", "id": key, "children": [], "parents": ["ROOT_ID", "GRID_ID", row],
-                        "meta": {"chartId": cid, "uuid": uuid, "sliceName": name, "width": 6, "height": 60}}
+                        "meta": {"chartId": cid, "uuid": uuid, "sliceName": name, "width": 12 // len(idx),
+                                 "height": 60}}
     return pos
 
 

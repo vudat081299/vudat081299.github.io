@@ -11,8 +11,12 @@
 Every asset wraps the starter's pure functions and appends one row to ops.pipeline_runs (Dagster run_id).
 Write-audit-publish: analytics write gold_staging.*; gold_audit checks them; only promote_gold touches gold.*.
 If any step fails, promote_gold does not run and gold keeps serving the previous snapshot.
-Adding a BQ: a module in pipelines/analytics + a line in BQS (+ its dbt model in gold_staging/, found by name).
-This file does not change.
+Adding a BQ that reads existing silver tables (SILVER_INPUTS in pipelines/analytics/__init__.py): a module in
+pipelines/analytics + a line in BQS (+ its dbt model in gold_staging/, found by name); this file does not change.
+Its dashboard panel is one line in CHARTS of infra/superset/register.py.
+Adding a BQ that needs a new source changes this file too: a bronze asset and a silver asset (both in Definitions
+below), the silver asset in the deps of dq_gate; a dbt silver model also goes into DBT_SILVER and DBT_SELECT; the
+same steps in pipelines/run_local.py; the new silver table in SILVER_INPUTS (tests/infra/test_registry.py checks it).
 """
 import os
 import subprocess
@@ -79,13 +83,15 @@ def bronze_zenodo_matches(context: AssetExecutionContext) -> None:
                      f"{len(rejected)} rows rejected, {n} rows in table")
 
 
-@asset(group_name="bronze", description="DS-02 Wikipedia managerial changes (cached pages, 1 request / 2 s)")
+@asset(group_name="bronze", description="DS-02 Wikipedia managerial changes (cached pages, 1 request / 2 s); "
+                                         "revision id of every page in coverage and data/bronze/manifest_wiki.csv")
 def bronze_wiki_managers(context: AssetExecutionContext) -> None:
     t0 = time.time()
     cache = paths.layer("cache") / "wikipedia"
     years = range(wiki_managers.FIRST, wiki_managers.LAST + 1)
-    wiki_managers.fetch_pages(cache, years)                 # only missing pages hit the network
-    changes, cov = wiki_managers.parse_cache(cache, years)
+    fetched = wiki_managers.fetch_pages(cache, years)       # only missing pages hit the network
+    wiki_managers.write_manifest(fetched, paths.layer("bronze") / "manifest_wiki.csv")   # url + revision per page
+    changes, cov = wiki_managers.parse_cache(cache, years)  # cov.revision_id: the text this run parsed
     stamp = {"_ingested_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "_run_id": context.run_id}
     s = store("svc_ingest")
     how = "append" if mode() == "lake" else "replace"

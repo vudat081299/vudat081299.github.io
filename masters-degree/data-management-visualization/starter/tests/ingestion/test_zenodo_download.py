@@ -34,6 +34,16 @@ def test_second_run_does_not_download_again(tmp_path):
     assert len(calls) == 1 and row["action"] == "verified"
 
 
+def test_offline_never_downloads(tmp_path):
+    calls = []
+    with pytest.raises(SystemExit, match="--offline"):
+        zm.download(tmp_path / "raw", "r1", get=fake_get(calls), pinned=PINNED, offline=True)
+    assert calls == []
+    zm.download(tmp_path / "raw", "r1", get=fake_get(calls), pinned=PINNED)
+    row = zm.download(tmp_path / "raw", "r2", get=fake_get(calls), pinned=PINNED, offline=True)
+    assert len(calls) == 1 and row["action"] == "verified"
+
+
 def test_new_version_stops_and_keeps_old_file(tmp_path):
     zm.download(tmp_path / "raw", "r1", get=fake_get([]), pinned=PINNED)
     with pytest.raises(SystemExit):

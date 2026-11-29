@@ -220,6 +220,22 @@ def compare_with_managers(events: pd.DataFrame, alarms: pd.DataFrame, base: pd.D
     return out, info
 
 
+def mark_manager_changes(alarms: pd.DataFrame, cmp: pd.DataFrame, window: int) -> pd.DataFrame:
+    """alarms + manager_event_match_no: the departure (a row of cmp) whose match is within +/- window of the
+    alarm's change point, else NA; near_manager_change says which alarms make a departure count as "coincides"."""
+    if alarms.empty:
+        return alarms.assign(manager_event_match_no=pd.Series(dtype="Int64"), near_manager_change=pd.Series(dtype=bool))
+    ev = cmp[["season_id", "team", "event_match_no"]] if len(cmp) else pd.DataFrame(
+        columns=["season_id", "team", "event_match_no"])
+    m = alarms.reset_index().merge(ev, on=["season_id", "team"], how="left")
+    m = m[(m.change_match_no - m.event_match_no).abs() <= window]
+    near = m.groupby("index").event_match_no.min()
+    out = alarms.copy()
+    out["manager_event_match_no"] = near.reindex(out.index).astype("Int64")
+    out["near_manager_change"] = out.manager_event_match_no.notna()
+    return out
+
+
 def shuffle_alarm_rate(tm: pd.DataFrame, base: pd.DataFrame, h: float, k: float, seed: int) -> float:
     """Share of team-seasons with >= 1 alarm after shuffling match order within each team-season
     (same values, no time structure): the alarm rate expected without structural change."""
@@ -244,6 +260,7 @@ def run(tm: pd.DataFrame, events: pd.DataFrame, params: Params = Params()):
         base = baselines(data, signal, params)
         path, alarms = run_cusum(data, base, h, params.k)
         cmp, info = compare_with_managers(events, alarms, base, params)
+        alarms = mark_manager_changes(alarms, cmp, params.window)
         ts_alarm = alarms[["season_id", "team"]].drop_duplicates() if len(alarms) else alarms
         infos.append({"signal": signal, "h": h, "arl0_check": arl_check, "team_seasons": len(base),
                       "baseline_previous_season": int((base.baseline_rule == "previous_season").sum()),

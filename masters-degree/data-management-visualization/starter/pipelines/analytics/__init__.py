@@ -2,7 +2,8 @@
 
 BQS is the registry. run_local.py, reporting/figures.py and orchestration/definitions.py loop over it, so
 adding a question = one new module here (Params, run(), main(), figures()) + one line in BQS, plus its dbt model
-dbt/models/gold_staging/<id>_*.sql if it has an SQL half (found by name). Nothing else changes.
+dbt/models/gold_staging/<id>_*.sql if it has an SQL half (found by name). Nothing else changes, as long as the
+question reads silver tables listed in SILVER_INPUTS; a new source is listed in orchestration/definitions.py.
 
 A module listed here must have:
     Params        dataclass of the locked analysis plan (written to results/run_meta.json)
@@ -30,6 +31,10 @@ class BQ:
     def load(self) -> ModuleType:
         return importlib.import_module(self.module)
 
+
+# Silver tables a BQ may take as input. A new source adds its silver table here once its assets exist
+# (orchestration/definitions.py docstring lists the places); tests/infra/test_registry.py checks both.
+SILVER_INPUTS: tuple[str, ...] = ("fact_match", "fact_team_match", "manager_events")
 
 BQS: list[BQ] = [
     BQ("bq1", "BQ-1 outliers", "pipelines.analytics.outliers", ("fact_match",),

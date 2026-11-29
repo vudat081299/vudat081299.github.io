@@ -49,7 +49,7 @@ def main(argv: list[str] | None = None) -> int:
         return out
 
     zargs = ["--run-id", run_id] + (["--from-file", str(a.from_file)] if a.from_file else []) \
-        + (["--force"] if a.force else [])
+        + (["--force"] if a.force else []) + (["--offline"] if a.offline else [])
     step("bronze: zenodo csv", lambda: zenodo_matches.main(zargs))
     step("bronze: wikipedia manager changes",
          lambda: wiki_managers.main(["--offline"] if a.offline else (["--force"] if a.force else [])))

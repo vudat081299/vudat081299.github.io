@@ -39,5 +39,11 @@ def test_parse_cache_reports_coverage(tmp_path, wiki_html):
     (tmp_path / "2020-21.html").write_text(wiki_html, encoding="utf-8")
     changes, cov = wm.parse_cache(tmp_path, range(2019, 2021))
     assert list(cov.page_cached) == [False, True]
+    assert cov.revision_id.tolist() == ["", wm.revision_id(wiki_html)]
     assert cov.rows.tolist() == [0, 4] and cov.team_unmapped.tolist() == [0, 0]
     assert len(changes) == 4
+
+
+def test_revision_id_from_cached_page():
+    assert wm.revision_id('<script>RLCONF={"wgRevisionId":1234567890,"wgArticleId":1}</script>') == "1234567890"
+    assert wm.revision_id("<html>no config</html>") == ""

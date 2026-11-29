@@ -101,3 +101,13 @@ def test_manager_comparison_counts_a_coinciding_change():
     out, info = cusum.compare_with_managers(events, alarms, base, cusum.Params(n_perm=2000))
     assert out.coincides.tolist() == [True] and out.down_before.tolist() == [True]
     assert info["null_mean_share"] == pytest.approx(7 / 38, abs=0.03)     # 7 of 38 positions within +/-3 of 18
+
+
+def test_alarms_marked_when_they_coincide_with_a_departure():
+    alarms = pd.DataFrame({"season_id": ["2001-02"] * 2 + ["2002-03"], "team": ["A", "A", "A"],
+                           "alarm": ["down", "up", "down"], "change_match_no": [18, 30, 18]})
+    cmp = pd.DataFrame({"season_id": ["2001-02"], "team": ["A"], "event_match_no": [20]})
+    out = cusum.mark_manager_changes(alarms, cmp, window=3)
+    assert out.near_manager_change.tolist() == [True, False, False]       # 30 is 10 away; 2002-03 has no departure
+    assert out.manager_event_match_no.tolist()[0] == 20 and out.manager_event_match_no.isna().tolist()[1:] == [True, True]
+    assert cusum.mark_manager_changes(alarms.iloc[:0], cmp, 3).columns[-1] == "near_manager_change"

@@ -20,8 +20,9 @@ How each step is built and why: the project's build page
     python -m pytest                                    # offline; real-data checks run once data/ exists
 
 The first run downloads the Zenodo CSV (4.5 MB, SHA-256 checked) and 26 Wikipedia pages (one every 2 s,
-cached in `data/cache/`). `--from-file EPL.csv` uses a CSV you downloaded by hand; `--offline` uses only
-what is already on disk. Every module also runs alone, e.g. `python -m pipelines.analytics.sprt`.
+cached in `data/cache/`; URL and revision id of each page in `data/bronze/manifest_wiki.csv` and the
+`revision_id` column of `bronze.wiki_manager_coverage`). `--from-file EPL.csv` uses a CSV you downloaded by hand;
+`--offline` uses only what is already on disk and stops at once if the CSV is missing. Every module also runs alone, e.g. `python -m pipelines.analytics.sprt`.
 
 Outputs (all gitignored): `data/bronze|silver|gold/*.parquet`, `data/epl_local.duckdb` (one schema per
 layer), `results/*.csv`, `results/fig/*.png`, `results/timings.csv`, `results/run_meta.json`.
@@ -65,14 +66,16 @@ Polaris or MinIO.
 | `transform/quality.py` | dbt tests on `silver.fact_match` (`error` = DQ-0xx stops dbt, `warn` = DQ-1xx, DQ-301 = warn + xG dropped from `gold_staging.bq1_match_totals`, `bq3_team_signal`) and asset `dq_gate` (all rules, `gold.dq_results`) |
 | `analytics/*.py` | one asset per `BQS` entry (`gold_bq1` ... `gold_bq4`) -> `gold_staging.*`; `gold_audit`, then `promote_gold` -> `gold.*` |
 | `data/epl_local.duckdb` | lite mode only; in the stack Superset reads `gold.*` through Polaris as `svc_bi`, read-only |
-| `reporting/figures.py` | lite mode: asset `serving`; in the stack: Superset dashboards `epl-product` (one panel per BQ) and `epl-data-health` (`infra/superset/register.py`, export in `bi/superset/`) |
+| `reporting/figures.py` | lite mode: asset `serving`; in the stack: Superset dashboards `epl-product` (one row of panels per BQ) and `epl-data-health` (`infra/superset/register.py`, export in `bi/superset/`) |
 | `results/timings.csv` | `ops.pipeline_runs` (one row per asset, Dagster `run_id`) |
 
 Each module's `main()` is the CLI; a Dagster asset calls the same pure function with the table it reads
 from Iceberg, so the code is shared between the CLI and the orchestrator. `pipelines/analytics/__init__.py`
 holds `BQS`, the registry `run_local.py`, `figures.py` and Dagster loop over: a new question is one module
 (compute + figures) plus one line there, and `dbt/models/gold_staging/<id>_*.sql` if it has an SQL half
-(`orchestration/definitions.py` finds it by name).
+(`orchestration/definitions.py` finds it by name); its dashboard panels are lines in `CHARTS` of
+`infra/superset/register.py`. That holds while the question reads silver tables listed in `SILVER_INPUTS`; a new
+source also needs assets in `orchestration/definitions.py` (its docstring lists the places).
 
 ## Locked analysis plan
 

@@ -11,7 +11,8 @@ Text is CC BY-SA 4.0: cite the article and its revision id (kept in data/bronze/
 
 Politeness: one request at a time, 2 s apart, a User-Agent naming the project type, raw HTML cached in
 data/cache/wikipedia/ so a page is fetched once. The /wiki/ page is used, not the action API.
-Dagster later: asset `bronze_wiki_manager_changes`, one partition per season.
+Dagster: asset `bronze_wiki_managers` does the same (manifest rows, bronze.wiki_manager_coverage with the
+revision id of every page).
 """
 from __future__ import annotations
 
@@ -44,6 +45,12 @@ def article_url(start_year: int) -> str:
     return "https://en.wikipedia.org/wiki/" + quote(article_title(start_year).replace(" ", "_"))
 
 
+def revision_id(html: str) -> str:
+    """The Wikipedia revision the cached page shows ("" when the page carries none, e.g. a test fixture)."""
+    rev = re.search(r'"wgRevisionId":(\d+)', html)
+    return rev.group(1) if rev else ""
+
+
 def fetch_pages(cache: Path, years: range, force: bool = False, session: PoliteSession | None = None) -> list[dict]:
     cache.mkdir(parents=True, exist_ok=True)
     rows, s = [], None
@@ -55,10 +62,8 @@ def fetch_pages(cache: Path, years: range, force: bool = False, session: PoliteS
             s = s or session or PoliteSession(delay_s=2.0)
             dest.write_bytes(s.get(article_url(y)).content)
             action = "fetched"
-        html = dest.read_text(encoding="utf-8")
-        rev = re.search(r'"wgRevisionId":(\d+)', html)
         rows.append({"source_id": SOURCE_ID, "season_id": sid, "url": article_url(y), "action": action,
-                     "revision_id": rev.group(1) if rev else "", "bytes": dest.stat().st_size,
+                     "revision_id": revision_id(dest.read_text(encoding="utf-8")), "bytes": dest.stat().st_size,
                      "at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")})
         if action == "fetched":
             print(f"{sid}: fetched {rows[-1]['bytes']} bytes rev {rows[-1]['revision_id']}")
@@ -142,18 +147,20 @@ def parse_managerial_changes(html: str, season_id: str) -> pd.DataFrame:
 
 
 def parse_cache(cache: Path, years: range) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """(changes, coverage). coverage has one row per season: page found, rows, unparsed dates, unmapped teams."""
+    """(changes, coverage). coverage has one row per season: page found, its revision id, rows, unparsed dates,
+    unmapped teams. The revision id lets a later run compare the text it parsed with this one."""
     frames, cov = [], []
     for y in years:
         sid = f"{y}-{(y + 1) % 100:02d}"
         f = cache / f"{sid}.html"
         if not f.exists():
-            cov.append({"season_id": sid, "page_cached": False, "rows": 0, "vacancy_date_missing": 0,
-                        "appointment_date_missing": 0, "team_unmapped": 0})
+            cov.append({"season_id": sid, "page_cached": False, "revision_id": "", "rows": 0,
+                        "vacancy_date_missing": 0, "appointment_date_missing": 0, "team_unmapped": 0})
             continue
-        df = parse_managerial_changes(f.read_text(encoding="utf-8"), sid)
+        html = f.read_text(encoding="utf-8")
+        df = parse_managerial_changes(html, sid)
         frames.append(df)
-        cov.append({"season_id": sid, "page_cached": True, "rows": len(df),
+        cov.append({"season_id": sid, "page_cached": True, "revision_id": revision_id(html), "rows": len(df),
                     "vacancy_date_missing": int(df.vacancy_date.isna().sum()),
                     "appointment_date_missing": int(df.appointment_date.isna().sum()),
                     "team_unmapped": int(df.team.isna().sum())})

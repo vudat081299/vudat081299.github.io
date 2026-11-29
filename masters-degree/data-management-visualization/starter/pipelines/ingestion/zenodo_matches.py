@@ -3,6 +3,7 @@
     python -m pipelines.ingestion.zenodo_matches                 # download once, then only verify
     python -m pipelines.ingestion.zenodo_matches --force         # download again
     python -m pipelines.ingestion.zenodo_matches --from-file X   # use a file downloaded by hand
+    python -m pipelines.ingestion.zenodo_matches --offline       # never download: the raw file must exist
 
 Never overwrites an existing raw file unless --force. Every download or verification appends one row to
 data/bronze/manifest.csv (url, bytes, sha256, time, run id). A file whose SHA-256 differs from the pinned
@@ -62,11 +63,13 @@ def append_manifest(row: dict, manifest: Path) -> None:
 
 def download(raw_dir: Path, run_id: str, force: bool = False, from_file: Path | None = None,
              get: Callable[[str], bytes] | None = None, accept_new_version: bool = False,
-             pinned: str = PINNED_SHA256) -> dict:
+             pinned: str = PINNED_SHA256, offline: bool = False) -> dict:
     """Make sure raw_dir/FILE_NAME exists and is the pinned version; return the manifest row."""
     raw_dir.mkdir(parents=True, exist_ok=True)
     dest = raw_dir / FILE_NAME
     action = "verified"
+    if offline and from_file is None and (force or not dest.exists()):
+        raise SystemExit(f"--offline: {dest} is missing and no download is allowed; pass --from-file <EPL.csv>.")
     if from_file is not None and (force or not dest.exists()):
         tmp = dest.with_suffix(".part")
         shutil.copyfile(from_file, tmp)
@@ -110,11 +113,13 @@ def main(argv: list[str] | None = None) -> pd.DataFrame:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--from-file", type=Path)
+    ap.add_argument("--offline", action="store_true")
     ap.add_argument("--accept-new-version", action="store_true")
     ap.add_argument("--run-id", default=uuid.uuid4().hex[:12])
     a = ap.parse_args(argv)
     raw = paths.layer("bronze") / "raw"
-    row = download(raw, a.run_id, force=a.force, from_file=a.from_file, accept_new_version=a.accept_new_version)
+    row = download(raw, a.run_id, force=a.force, from_file=a.from_file, accept_new_version=a.accept_new_version,
+                   offline=a.offline)
     print(f"{row['action']}: {row['file']} {row['bytes']} bytes sha256={row['sha256']}")
     landed = landing.land(raw / FILE_NAME, SOURCE_ID, a.run_id, row["sha256"])
     print(f"landing: {landed['action']} {landed['path']}")
