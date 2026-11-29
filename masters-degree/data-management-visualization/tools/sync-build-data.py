@@ -3,8 +3,15 @@
 
     python3 masters-degree/data-management-visualization/tools/sync-build-data.py <thư mục results/ của starter>
 
+    python3 …/sync-build-data.py --keep-res     # chỉ làm mới code trích và bước mẫu, giữ `res`
+
 Ghi đè `res` và trường `src` của mọi mục có `file` + `fn` trong data/sports-monitoring-build.json.
-`file` là đường dẫn trong starter/, `fn` là tên hàm, lớp hoặc biến cấp module.
+`file` là đường dẫn trong starter/. `fn` là các phần cần trích, cách nhau bằng dấu phẩy, theo loại file:
+  .py            tên hàm, lớp, biến cấp module; `Lớp.phương_thức` cho một phương thức
+  .yml, .yaml    đường khoá chấm, ví dụ `services.polaris`; khớp khoá `x:` hoặc mục danh sách có `name: x`
+  Makefile       tên target: dòng `target:` và các dòng lệnh thụt tab ngay sau
+  .sql, khác     `*` = cả file
+Hai phần trích của file không phải Python cách nhau bằng một dòng chú thích `…`.
 Ghi đè `template` (tên, số bước) và `tpl`, `tpl_titles` của `steps[]`, `extras[]`, đọc từ mẫu
 `template.id` trong step-planner/data/templates.json; mục khai bước mẫu bằng tên tiếng Anh (`tpl_en`).
 Công thức thêm BQ (`add_bq.steps`) phải có đúng số bước con của bước mẫu mà mục `them-bq` trỏ tới.
@@ -15,6 +22,7 @@ import ast
 import csv
 import json
 import pathlib
+import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
@@ -134,23 +142,86 @@ def build_res(results):
     return res
 
 
-def source_of(file, name):
-    path = STARTER / file
-    text = path.read_text(encoding='utf-8')
-    lines = text.splitlines()
-    for node in ast.parse(text).body:
+def py_part(file, lines, text, name):
+    body = ast.parse(text).body
+    *outer, last = name.split('.')
+    for cls in outer:
+        body = next((n.body for n in body if isinstance(n, ast.ClassDef) and n.name == cls), [])
+    for node in body:
         names = [node.name] if hasattr(node, 'name') else [
             t.id for t in getattr(node, 'targets', [getattr(node, 'target', None)]) if isinstance(t, ast.Name)]
-        if name in names:
+        if last in names:
             start = min([d.lineno for d in getattr(node, 'decorator_list', [])] + [node.lineno])
             return '\n'.join(lines[start - 1:node.end_lineno])
     raise SystemExit(f'sync: không thấy {name} trong starter/{file}')
 
 
+def indent(line):
+    return len(line) - len(line.lstrip(' '))
+
+
+def yaml_part(file, lines, path):
+    """Đoạn YAML theo đường khoá chấm. Mục danh sách khớp theo `name: x`: lấy cả mục, từ dòng `- `."""
+    lo, hi, base = 0, len(lines), -1
+    for seg in path.split('.'):
+        for i in range(lo, hi):
+            st = lines[i].strip()
+            if not st or st.startswith('#') or indent(lines[i]) <= base:
+                continue
+            key = st[2:].lstrip() if st.startswith('- ') else st
+            named = re.fullmatch(r'name:\s*' + re.escape(seg), key)
+            if key.split(':')[0].strip().strip('"\'') != seg and not named:
+                continue
+            start = i
+            if named and not st.startswith('- '):
+                while start > lo and not lines[start].lstrip().startswith('- '):
+                    start -= 1
+            base = indent(lines[start])
+            end = start + 1
+            while end < hi and (not lines[end].strip() or indent(lines[end]) > base):
+                end += 1
+            while not lines[end - 1].strip():
+                end -= 1
+            lo, hi = start, end
+            break
+        else:
+            raise SystemExit(f'sync: không thấy khoá {path} trong starter/{file}')
+    return '\n'.join(lines[lo:hi])
+
+
+def make_part(file, lines, target):
+    for i, ln in enumerate(lines):
+        if re.match(re.escape(target) + r'\s*:(?!=)', ln):
+            end = i + 1
+            while end < len(lines) and lines[end].startswith('\t'):
+                end += 1
+            return '\n'.join(lines[i:end])
+    raise SystemExit(f'sync: không thấy target {target} trong starter/{file}')
+
+
+def source_of(file, name):
+    path = STARTER / file
+    text = path.read_text(encoding='utf-8')
+    lines = text.splitlines()
+    if path.suffix == '.py':
+        return py_part(file, lines, text, name)
+    if name == '*':
+        return text.rstrip('\n')
+    if path.suffix in ('.yml', '.yaml'):
+        return yaml_part(file, lines, name)
+    if path.name == 'Makefile':
+        return make_part(file, lines, name)
+    raise SystemExit(f'sync: không biết trích {name} từ starter/{file}; cả file thì ghi `*`')
+
+
+GAP = {'.py': '\n\n\n', '.sql': '\n-- …\n'}
+
+
 def fill_code(o):
     if isinstance(o, dict):
         if 'file' in o and 'fn' in o:
-            o['src'] = '\n\n\n'.join(source_of(o['file'], f) for f in o['fn'].split(','))
+            gap = GAP.get(pathlib.Path(o['file']).suffix, '\n# …\n')
+            o['src'] = gap.join(source_of(o['file'], f) for f in o['fn'].split(','))
         for v in o.values():
             fill_code(v)
     elif isinstance(o, list):
@@ -200,7 +271,8 @@ def main(argv):
     if len(argv) != 1:
         raise SystemExit(__doc__)
     data = json.loads(JSON_PATH.read_text(encoding='utf-8'))
-    data['res'] = build_res(pathlib.Path(argv[0]))
+    if argv[0] != '--keep-res':
+        data['res'] = build_res(pathlib.Path(argv[0]))
     fill_code(data)
     fill_template(data)
     JSON_PATH.write_text(dump(data) + '\n', encoding='utf-8')

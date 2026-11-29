@@ -1253,7 +1253,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
     pre.appendChild(el('code', null, c.src));
     f.appendChild(pre);
     f.appendChild(el('p', 'code-src', 'Chép nguyên từ starter/' + c.file + '.'));
-    return fold('Code: ' + c.file.split('/').pop() + ' · ' + c.fn.split(',').join(', '), f);
+    return fold('Code: ' + c.file.split('/').pop() + (c.fn === '*' ? '' : ' · ' + c.fn.split(',').join(', ')), f);
   }
   function trapsFold(list) {
     var w = el('div', 'tbl-wrap');
