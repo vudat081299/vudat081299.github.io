@@ -4,6 +4,8 @@
 
 severity 'error' = blocking: gold is not built (in the lakehouse: dbt test fails -> no promote).
 severity 'warn'  = flag: rows are counted and listed, the run continues, the analysis handles them.
+severity 'quarantine' = column level: the run continues, but the column is unusable in the failing seasons;
+    analytics read only the seasons that xg_usable_seasons() returns (DQ-301, xG).
 Rule ids match docs/dq-rules.md; dbt later: one generic or singular test per rule, same id in meta.
 """
 from __future__ import annotations
@@ -46,6 +48,54 @@ def _copied_attendance(df: pd.DataFrame) -> pd.Series:
     return same.reindex(df.index).fillna(False)
 
 
+XG_MIN_R = 0.3              # corr(xG, goals) and corr(xG, shots on target) per season, team-match level
+XG_MIN_MATCHES = 10         # fewer matches with xG in a season: no verdict, the season is not plausible
+XG_MIN_COVERAGE = 0.95      # share of a season's matches with xG needed to analyse that season
+
+
+def _xg_check(season: pd.Series, xg: pd.Series, goals: pd.Series, sot: pd.Series) -> pd.DataFrame:
+    d = pd.DataFrame({"season_id": season.to_numpy(), "xg": xg.astype(float).to_numpy(),
+                      "goals": goals.astype(float).to_numpy(), "sot": sot.astype(float).to_numpy()})
+    rows = []
+    for s, g in d.groupby("season_id"):
+        ok = g.dropna()
+        enough = len(ok) >= 2 * XG_MIN_MATCHES
+        r_goals = float(ok.xg.corr(ok.goals)) if enough else float("nan")
+        r_sot = float(ok.xg.corr(ok.sot)) if enough else float("nan")
+        rows.append({"season_id": s, "team_matches": len(g), "with_xg": len(ok), "coverage": len(ok) / len(g),
+                     "r_xg_goals": r_goals, "r_xg_sot": r_sot,
+                     "plausible": bool(r_goals >= XG_MIN_R and r_sot >= XG_MIN_R)})
+    out = pd.DataFrame(rows)
+    out["usable"] = out.plausible & (out.coverage >= XG_MIN_COVERAGE)
+    return out
+
+
+def xg_season_check(fact: pd.DataFrame) -> pd.DataFrame:
+    """DQ-301 per season: team-matches with xG, coverage, corr of xG with goals and with shots on target
+    (one value per team-match), plausible (both corr >= XG_MIN_R), usable (plausible and complete).
+    On the Zenodo file xG is present for every match from 2019-20 but corr ~ 0: the pairs belong to other
+    matches (swapped or repeated between matches of the same day)."""
+    return _xg_check(pd.concat([fact.season_id, fact.season_id]), pd.concat([fact.xg_home, fact.xg_away]),
+                     pd.concat([fact.home_goals, fact.away_goals]), pd.concat([fact.home_sot, fact.away_sot]))
+
+
+def xg_season_check_tm(tm: pd.DataFrame) -> pd.DataFrame:
+    """The same check on silver.fact_team_match (already one row per team-match)."""
+    return _xg_check(tm.season_id, tm.xg_for, tm.goals_for, tm.sot_for)
+
+
+def xg_usable_seasons(check: pd.DataFrame) -> list[str]:
+    """Seasons whose xG may be analysed: plausible and present for >= XG_MIN_COVERAGE of the matches."""
+    return sorted(check.loc[check.usable, "season_id"])
+
+
+def _xg_quarantined(df: pd.DataFrame) -> pd.Series:
+    """DQ-301 rows: xG present in a season whose xG is not plausible."""
+    chk = xg_season_check(df)
+    bad = set(chk.loc[(chk.with_xg > 0) & ~chk.plausible, "season_id"])
+    return df.season_id.isin(bad) & df.xg_home.notna() & df.xg_away.notna()
+
+
 RULES: list[Rule] = [
     Rule("DQ-001", "error", "uniqueness", "match_id unique (season, round, home, away)",
          lambda d: d.match_id.duplicated(keep=False) | d.duplicated(["season_id", "home_team", "away_team"], keep=False)),
@@ -67,7 +117,7 @@ RULES: list[Rule] = [
          lambda d: d[[c for c in COUNTS if not c.startswith("ht_") and "goals" not in c]].isna().any(axis=1)),
     Rule("DQ-009", "error", "consistency", "half-time goals <= full-time goals",
          lambda d: ((d.ht_home_goals > d.home_goals) | (d.ht_away_goals > d.away_goals)).fillna(False)),
-    Rule("DQ-010", "error", "completeness", "xG present for both teams from 2019-20 (BQ-1 xG variant, BQ-3 xGD)",
+    Rule("DQ-010", "error", "completeness", "xG present for both teams from 2019-20 (presence; DQ-301 checks values)",
          lambda d: (d.season_id >= calendar.VAR_FIRST_SEASON) & (d.xg_home.isna() | d.xg_away.isna())),
     Rule("DQ-101", "warn", "consistency", "shots on target > shots (home or away)",
          lambda d: ((d.home_sot > d.home_shots) | (d.away_sot > d.away_shots)).fillna(False)),
@@ -85,6 +135,9 @@ RULES: list[Rule] = [
          lambda d: ((d.home_red >= 3) | (d.away_red >= 3)).fillna(False)),
     Rule("DQ-108", "warn", "validity", "kickoff time not in HH:MM form in the file (repaired in silver)",
          lambda d: d.kickoff_repaired),
+    Rule("DQ-301", "quarantine", "validity",
+         "xG plausible per season: corr(xG, goals) and corr(xG, shots on target) >= 0.3; failing seasons: "
+         "xG unusable, BQ-1 variant B and BQ-3 xGD skip them", _xg_quarantined),
 ]
 DETAIL_COLS = ["match_id", "match_date", "home_team", "away_team", "home_goals", "away_goals", "home_shots",
                "away_shots", "home_sot", "away_sot", "attendance_reported", "crowd_regime"]
@@ -99,7 +152,7 @@ def run_rules(fact: pd.DataFrame, rules: list[Rule] = RULES) -> tuple[pd.DataFra
                         "description": r.description, "violations": int(mask.sum()),
                         "by_season": "; ".join(f"{k}:{v}" for k, v in
                                                fact.loc[mask].groupby("season_id").size().items())})
-        if r.id != "DQ-103":                     # 7,022 expected nulls: counted, not listed
+        if r.id not in ("DQ-103", "DQ-301"):    # whole seasons: counted, not listed
             hits.append(fact.loc[mask, DETAIL_COLS].assign(rule_id=r.id))
     return pd.DataFrame(summary), pd.concat(hits, ignore_index=True)
 

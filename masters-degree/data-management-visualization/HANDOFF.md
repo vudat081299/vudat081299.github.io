@@ -9,7 +9,8 @@ Chỉ việc còn dở. Xong việc nào thì xoá nó khỏi đây.
 
 ## CHỜ CHỦ TRANG
 
-### Hỏi nhóm (trang đồ án, `#hoi-nhom`)
-
-- Tài liệu nhóm (README, `architecture.md`, `contracts/`) còn mô tả phần cầu thủ FPL (UC-01, UC-02). Phần ấy có còn trong phạm vi
-  nộp không? Có thì thêm theo `#them-bq` (nguồn mới + BQ mới); không thì bỏ câu hỏi ở trang đồ án và ở đây.
+- Hỏi nhóm (trang đồ án, `#hoi-nhom`): tài liệu nhóm (README, `architecture.md`, `contracts/`) còn mô tả phần cầu thủ FPL
+  (UC-01, UC-02). Phần ấy có còn trong phạm vi nộp không? Có thì thêm theo `#them-bq` (nguồn mới + BQ mới); không thì bỏ câu
+  hỏi ở trang đồ án và ở đây.
+- Báo nhóm (trang đồ án, `#hoi-nhom`): xG của bộ Zenodo từ 2019/20 không thuộc về trận của nó (luật DQ-301); BQ-1 bộ B và
+  BQ-3 hiệu số xG đã bỏ. Nhóm chọn bỏ xG hay thêm một nguồn xG thứ hai, và có báo lỗi cho tác giả bộ dữ liệu không.

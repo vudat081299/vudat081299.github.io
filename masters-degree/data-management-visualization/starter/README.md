@@ -50,8 +50,8 @@ no file IO, no plotting); bronze keeps every raw column plus `_source_id`, `_ing
 | `data/bronze/zenodo_matches_raw.parquet` | Dagster asset `bronze_zenodo_matches` -> Iceberg `bronze.zenodo_matches_raw` |
 | `data/bronze/wiki_manager_changes.parquet` | asset `bronze_wiki_manager_changes`, partitioned by season |
 | `transform/silver.py` | dbt `stg_zenodo_matches` -> `silver.fact_match`, `silver.fact_team_match` (UNION ALL home/away) |
-| `transform/managers.py` | dbt `silver.dim_manager_event` + singular test DQ-201 |
-| `transform/quality.py` | dbt tests on `gold_staging.*` (`severity: error` = DQ-0xx, `warn` = DQ-1xx/2xx); promote to `gold.*` only when all errors pass |
+| `transform/managers.py` | dbt `silver.manager_events` + singular test DQ-201 |
+| `transform/quality.py` | dbt tests on `gold_staging.*` (`severity: error` = DQ-0xx, `warn` = DQ-1xx/2xx; DQ-301 = a season-level check whose failing seasons the BQ models filter out); promote to `gold.*` only when all errors pass |
 | `analytics/*.py` | Python assets `gold_match_outliers`, `gold_referee_anom`, `gold_team_cusum`, `gold_home_advantage_sprt` reading `silver.*` through DuckDB `:memory:` |
 | `data/epl_local.duckdb` | read-only serving cache for Superset (`svc_bi`) |
 | `reporting/figures.py` | Superset product dashboard, one panel per BQ |
@@ -66,20 +66,24 @@ All defaults sit in the `Params` dataclass of each analytics module and are writ
 `results/run_meta.json`. Change one only with a written reason, before rerunning.
 
 BQ-1 · per-match totals of both teams: goals, shots on target, fouls, cards (yellow + red); variant B adds
-total xG and uses 2019-20 onwards (2018-19 has xG for half the matches). Robust z within each season
+total xG on the seasons whose xG passes DQ-301 (plausible and >= 95 % present): none in the Zenodo file, so
+variant B is empty (docs/limitations.md L-08). Robust z within each season
 (median, 1.4826 MAD). MCD location and scatter (support (n+p+1)/2, 200 starts, one reweighting step at the
 chi2 0.975 quantile), squared Mahalanobis d2, p from chi2(p), Benjamini-Hochberg q = 0.05 over all matches
-of the variant. An axis is extreme at abs(z) >= 2; "multi-axis" = flagged and extreme on >= 3 axes.
+of the variant (approximate: d2 has a heavier tail than chi2, see L-01). An axis is extreme at abs(z) >= 2;
+"multi-axis" = flagged and extreme on >= 3 axes.
 
 BQ-2 · eras pre-VAR 2000-01..2018-19 and VAR 2019-20..2025-26; yellows and reds per match, separately.
 Expected count = sum of season league means over the referee's matches; ratio O/E against centre 1.
-Referees with >= 30 matches in the era. Limits 1 +/- h sqrt(phi/E) sqrt(1 - E/E_total), h simulated for an
-overall alpha of 0.05 (Sidak value reported), phi = Pearson chi2/df of a season x referee fit; verdict on
-the phi-adjusted limits.
+Referees with >= 30 matches in the era. phi = Pearson chi2/df of a season x referee fit. Verdict on
+asymmetric limits: simulated quantiles of O/E under H0 (negative binomial, var = phi * mean), one tail
+probability per referee chosen for an overall alpha of 0.05. The symmetric form 1 +/- h sqrt(phi/E)
+sqrt(1 - E/E_total) (h simulated, Sidak value reported) is kept for comparison; for red cards it goes below 0.
 
-BQ-3 · signal = goal difference (all seasons) and xG difference (2019-20 onwards). mu0 = the team's mean in
-the previous PL season (>= 30 values), otherwise the first 10 matches and monitoring from match 11; sigma0 =
-pooled within-team SD of the previous season. Two-sided tabular CUSUM, k = 0.5, h for ARL0 = 200 matches,
+BQ-3 · signal = goal difference (all seasons) and xG difference (seasons passing DQ-301: none, so skipped).
+mu0 = the team's mean in the previous PL season (>= 30 values), otherwise the first 10 matches and monitoring
+from match 11; sigma0 = pooled within-team SD of the previous season (first 10 rounds only in the first
+season of the data, where every team starts monitoring at match 11). Two-sided tabular CUSUM, k = 0.5, h for ARL0 = 200 matches,
 reset after an alarm, change point = match after the last zero. Manager events = Wikipedia in-season
 departures of a permanent manager, first per team-season; event match = first match after the vacancy.
 "Coincides" = change point within +/- 3 matches; base rate by 5,000 permutations of the event position.
@@ -87,7 +91,8 @@ departures of a permanent manager, first per team-season; event match = first ma
 BQ-4 · decisive matches only; H0 p = 0.5, H1 p = share of home wins among decisive matches 2000-01..2018-19;
 alpha 0.05, beta 0.10; boundaries checked after each kickoff slot. Runs: each season; the closed-doors period
 2020-06-17..2021-05-16 without the capped windows; the whole restricted window as a sensitivity. OC/ASN by
-20,000 simulations next to Wald's formulas.
+20,000 simulations next to Wald's formulas. Each run also reports its full-run p_hat, a binomial test against
+0.5 and OC(p_hat): an H0 stop is "fits 0.5 better than p1 so far", not "no home advantage".
 
 ## Data and licences
 

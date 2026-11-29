@@ -37,6 +37,15 @@ def test_xg_epochs(fact):
     assert xg[fact.season_id >= "2019-20"].all()
 
 
+def test_xg_present_but_not_plausible_from_2019_20(fact):
+    chk = quality.xg_season_check(fact).set_index("season_id")
+    assert chk.loc["2018-19", "plausible"] and chk.loc["2018-19", "coverage"] < 0.6     # 197 of 380 matches
+    modern = chk.loc[chk.index >= "2019-20"]
+    assert (modern.coverage == 1).all() and not modern.plausible.any()
+    assert (modern.r_xg_goals.abs() < 0.15).all()
+    assert quality.xg_usable_seasons(chk.reset_index()) == []
+
+
 def test_closed_door_calendar(fact):
     cd = fact[fact.crowd_regime == "closed_doors"]
     assert cd.match_date.min() == pd.Timestamp("2020-06-17")

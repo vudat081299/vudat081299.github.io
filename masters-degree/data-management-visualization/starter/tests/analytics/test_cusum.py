@@ -54,11 +54,15 @@ def test_baseline_does_not_peek_at_the_monitored_season():
     rng = np.random.default_rng(8)
     tm = _toy_league(rng)
     base = cusum.baselines(tm, "gd").set_index(["season_id", "team"])
-    mutated = tm.copy()
-    m = mutated.season_id == "2001-02"
-    mutated.loc[m, "gd"] = mutated.loc[m, "gd"] + 5                     # change the whole monitored season
-    base2 = cusum.baselines(mutated, "gd").set_index(["season_id", "team"])
-    pd.testing.assert_series_equal(base.loc["2001-02"].mu0, base2.loc["2001-02"].mu0)
+    m = tm.season_id == "2001-02"
+    for change in (lambda x: x + 5,                                          # level: would leak into mu0
+                   lambda x: 3 * x,                                          # scale: would leak into sigma0
+                   lambda x: x + rng.normal(0, 2, len(x))):                  # noise: both
+        mutated = tm.copy()
+        mutated.loc[m, "gd"] = change(mutated.loc[m, "gd"].to_numpy())      # change the whole monitored season
+        base2 = cusum.baselines(mutated, "gd").set_index(["season_id", "team"])
+        pd.testing.assert_series_equal(base.loc["2001-02"].mu0, base2.loc["2001-02"].mu0)
+        pd.testing.assert_series_equal(base.loc["2001-02"].sigma0, base2.loc["2001-02"].sigma0)
     assert base.loc[("2001-02", "A"), "baseline_rule"] == "previous_season"
     assert base.loc[("2000-01", "A"), "baseline_rule"] == "first_n"
 

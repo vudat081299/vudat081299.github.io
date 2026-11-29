@@ -15,6 +15,9 @@ result does not depend on how simultaneous matches happen to be ordered in the f
 Runs, each in kickoff order: every season from its first match; the closed-doors period
 (2020-06-17 .. 2021-05-16 without the capped windows); the whole restricted window as a sensitivity.
 Operating characteristic (OC) and average sample number (ASN) by simulation, next to Wald's formulas.
+Accepting H0 means "the data so far fit 0.5 better than p1", not "no home advantage": every run also
+reports the full-run p_hat, a binomial test of it against 0.5, and OC(p_hat); summed over the seasons with
+crowds, OC(p_hat) is the number of H0 verdicts expected from type II errors alone.
 Dagster later: asset `gold_home_advantage_sprt`; the per-season W/D/L table is a plain dbt model.
 """
 from __future__ import annotations
@@ -24,7 +27,7 @@ from dataclasses import asdict, dataclass
 
 import numpy as np
 import pandas as pd
-from scipy import optimize
+from scipy import optimize, stats
 
 from pipelines.common import io, paths
 
@@ -157,6 +160,16 @@ def run(fact: pd.DataFrame, params: Params = Params()) -> tuple[pd.DataFrame, pd
     for name, mask in special.items():
         runs.append({"run": name, "kind": "fanless", **run_sequence(fact[mask], p1, params)})
     runs = pd.DataFrame(runs)
+    # what the whole run says, next to where SPRT stopped: accepting H0 early is not "no advantage"
+    runs["binom_p_full"] = [stats.binomtest(int(h), int(n), params.p0).pvalue if n else np.nan
+                            for h, n in zip(runs.home_wins, runs.decisive)]
+    runs["oc_wald_at_p_hat"] = [np.nan if not n else 1.0 if p <= 0 else 0.0 if p >= 1
+                                else wald_oc_asn(p, params.p0, p1, params.alpha, params.beta)[0]
+                                for p, n in zip(runs.p_hat, runs.decisive)]
+    fanless_share = fact.groupby("season_id").fanless_window.mean()
+    normal = runs.kind.eq("season") & runs.run.str[7:].map(fanless_share).lt(0.5)
+    u, v = np.log(p1 / params.p0), np.log((1 - p1) / (1 - params.p0))
+    p_flat = float(-v / (u - v))                    # E[step] = 0: the slowest p, ASN is largest here
     oc = []
     trunc = int(round(table.home_wins.add(table.away_wins).median()))
     for p in np.round(np.arange(0.40, 0.701, 0.025), 3):
@@ -169,7 +182,13 @@ def run(fact: pd.DataFrame, params: Params = Params()) -> tuple[pd.DataFrame, pd
     info = {"p1": p1, "p0": params.p0, "alpha": params.alpha, "beta": params.beta,
             "lower_bound": bounds(params.alpha, params.beta)[0], "upper_bound": bounds(params.alpha, params.beta)[1],
             "step_home_win": float(np.log(p1 / params.p0)), "step_away_win": float(np.log((1 - p1) / (1 - params.p0))),
-            "truncation_decisive_matches": trunc}
+            "truncation_decisive_matches": trunc,
+            "seasons_with_crowds": int(normal.sum()),
+            "h0_seasons_with_crowds": int((runs.decision[normal] == "H0").sum()),
+            # if each season's true p were its full-season p_hat: expected H0 count = sum of OC (type II errors)
+            "expected_h0_seasons_with_crowds": float(runs.oc_wald_at_p_hat[normal].sum()),
+            "p_asn_max": p_flat,
+            "asn_wald_max": float(wald_oc_asn(p_flat, params.p0, p1, params.alpha, params.beta)[1])}
     return table, runs, pd.DataFrame(oc), info
 
 

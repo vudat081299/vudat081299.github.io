@@ -1,3 +1,4 @@
+import numpy as np
 import pandas as pd
 
 from pipelines.transform import managers, quality
@@ -35,10 +36,48 @@ def test_copied_attendance_rule():
     assert quality._copied_attendance(f).tolist() == [False, True, False, False]
 
 
+def _xg_league(rng, seasons=("2019-20", "2020-21"), n=200):
+    rows = []
+    for s in seasons:
+        sot = rng.poisson(4.5, size=(n, 2))
+        goals = rng.binomial(sot, 0.3)
+        xg = np.round(0.3 * sot + rng.normal(0, 0.3, size=(n, 2)).clip(-0.5, 0.5) + 0.2, 2)
+        rows.append(pd.DataFrame({"season_id": s, "home_goals": goals[:, 0], "away_goals": goals[:, 1],
+                                  "home_sot": sot[:, 0], "away_sot": sot[:, 1],
+                                  "xg_home": xg[:, 0], "xg_away": xg[:, 1]}))
+    return pd.concat(rows, ignore_index=True)
+
+
+def test_xg_plausibility_quarantines_a_shuffled_season():
+    rng = np.random.default_rng(11)
+    f = _xg_league(rng)
+    m = f.season_id == "2020-21"                                   # pair xG with other matches of the season
+    f.loc[m, ["xg_home", "xg_away"]] = f.loc[m, ["xg_home", "xg_away"]].sample(frac=1, random_state=1).to_numpy()
+    chk = quality.xg_season_check(f).set_index("season_id")
+    assert chk.loc["2019-20", "r_xg_goals"] >= 0.3 and chk.loc["2019-20", "r_xg_sot"] >= 0.3
+    assert chk.loc["2019-20", "usable"] and not chk.loc["2020-21", "plausible"]
+    assert quality.xg_usable_seasons(quality.xg_season_check(f)) == ["2019-20"]
+    rule = next(r for r in quality.RULES if r.id == "DQ-301")
+    assert rule.severity == "quarantine" and rule.violations(f).sum() == m.sum()
+
+
+def test_xg_needs_coverage_to_be_usable():
+    rng = np.random.default_rng(12)
+    f = _xg_league(rng, seasons=("2018-19",))
+    f.loc[f.index[:120], ["xg_home", "xg_away"]] = np.nan          # 40 % of the season has xG
+    chk = quality.xg_season_check(f).iloc[0]
+    assert chk.plausible and not chk.usable
+
+
+def test_quarantine_does_not_block(mini_fact):
+    summary, _ = quality.run_rules(mini_fact)
+    assert "DQ-301" not in set(quality.blocking(summary).rule_id)
+
+
 def test_referee_variants():
-    f = pd.DataFrame({"referee": ["Sam Smith", "Sam Smyth", "Kim Lee", "Kim Lee"]})
+    f = pd.DataFrame({"referee": ["Ref Alpha", "Ref Alphe", "Ref Bravo", "Ref Bravo"]})
     v = quality.referee_name_variants(f)
-    assert len(v) == 1 and set(v.iloc[0, :2]) == {"Sam Smith", "Sam Smyth"}
+    assert len(v) == 1 and set(v.iloc[0, :2]) == {"Ref Alpha", "Ref Alphe"}
 
 
 def test_zenodo_manager_changes_fall_on_new_year(mini_team_match):

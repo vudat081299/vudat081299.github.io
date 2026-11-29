@@ -3,12 +3,15 @@
     python -m pipelines.analytics.cusum
 
 Method (Params locked in README.md, "Locked analysis plan"):
-- Signal per team match: goal difference (all 26 seasons); xG difference (2019-20 onwards).
+- Signal per team match: goal difference (all 26 seasons); xG difference only on the seasons whose xG
+  passes DQ-301 (plausible and complete). On the Zenodo file no season passes, so xGD is skipped.
 - Phase I baseline, no peeking at the season being monitored:
   mu0 = the team's mean signal in the PREVIOUS Premier League season (needs >= min_prev values);
   otherwise (promoted team, first season of the data) mu0 = mean of its first n_first matches and
   monitoring starts at match n_first + 1.
-  sigma0 = pooled within-team SD of the signal in the previous season (first n_first rounds if none).
+  sigma0 = pooled within-team SD of the signal in the previous season (>= min_prev values); only when the
+  previous season is missing (first season of the data): the first n_first rounds, and then every team
+  of that season is on the first_n rule, so monitoring starts after those rounds.
 - Two-sided tabular CUSUM on z = (x - mu0) / sigma0 with reference k = 0.5 (tuned to a 1-sigma shift):
   C+ = max(0, C+ + z - k), C- = max(0, C- - z - k); alarm when C > h; both sides reset to 0 after an alarm.
 - h chosen so the in-control ARL0 (i.i.d. N(0,1)) is 200 matches, by simulation + bisection.
@@ -28,6 +31,7 @@ import numpy as np
 import pandas as pd
 
 from pipelines.common import io, paths
+from pipelines.transform import quality
 
 
 @dataclass(frozen=True)
@@ -42,7 +46,8 @@ class Params:
     seed: int = 20260103
 
 
-SIGNALS = {"gd": None, "xgd": "2019-20"}     # signal -> first season it is analysed
+SIGNALS = ("gd", "xgd")
+XG_SIGNALS = {"xgd"}                          # analysed only on seasons from quality.xg_usable_seasons (DQ-301)
 
 
 def cusum_path(z: np.ndarray, k: float, h: float) -> pd.DataFrame:
@@ -85,6 +90,20 @@ def arl_two_sided(h: float, k: float, runs: int, seed: int, cap: int = 20000) ->
     return float(rl.mean())
 
 
+def false_alarm_share(h: float, k: float, n: int, runs: int, seed: int) -> float:
+    """P(at least one alarm in n i.i.d. N(0, 1) matches): the in-control alarm rate of one team-season."""
+    rng = np.random.default_rng(seed)
+    z = rng.standard_normal((runs, n))
+    cp = np.zeros(runs)
+    cm = np.zeros(runs)
+    hit = np.zeros(runs, dtype=bool)
+    for t in range(n):
+        cp = np.maximum(0, cp + z[:, t] - k)
+        cm = np.maximum(0, cm - z[:, t] - k)
+        hit |= (cp > h) | (cm > h)
+    return float(hit.mean())
+
+
 def choose_h(params: Params = Params(), lo: float = 2.0, hi: float = 8.0, tol: float = 0.01) -> tuple[float, float]:
     """Bisection on h so that the simulated two-sided ARL0 equals params.arl0 (same seed every step)."""
     while hi - lo > tol:
@@ -107,19 +126,15 @@ def baselines(tm: pd.DataFrame, signal: str, params: Params = Params()) -> pd.Da
     rows = []
     tm = tm.assign(**{signal: tm[signal].astype(float)})           # nullable Int64/Float64 -> float with NaN
     by_ts = {k: g.sort_values("team_match_no") for k, g in tm.groupby(["season_id", "team"])}
-    seasons = sorted(tm.season_id.unique())
-    first_season = SIGNALS[signal] or seasons[0]
     sd_prev = {}
-    for s in (s for s in seasons if s >= first_season):
+    for s in sorted(tm.season_id.unique()):
         p = tm[tm.season_id == _prev_season(s)].dropna(subset=[signal])
-        if len(p) >= 200:
+        if len(p) >= params.min_prev:
             sd_prev[s] = float(np.sqrt(p.groupby("team")[signal].var(ddof=1).mean()))
-        else:
+        else:            # no previous season: every team of s is on first_n, so these rounds are not monitored
             early = tm[(tm.season_id == s) & (tm.team_match_no <= params.n_first)].dropna(subset=[signal])
             sd_prev[s] = float(np.sqrt(early.groupby("team")[signal].var(ddof=1).mean()))
     for (s, team), g in by_ts.items():
-        if s < first_season:
-            continue
         prev = by_ts.get((_prev_season(s), team))
         prev_vals = prev[signal].dropna() if prev is not None else pd.Series(dtype=float)
         if len(prev_vals) >= params.min_prev:
@@ -219,10 +234,14 @@ def shuffle_alarm_rate(tm: pd.DataFrame, base: pd.DataFrame, h: float, k: float,
 
 def run(tm: pd.DataFrame, events: pd.DataFrame, params: Params = Params()):
     h, arl_check = choose_h(params)
+    usable = quality.xg_usable_seasons(quality.xg_season_check_tm(tm))    # DQ-301: column-level quarantine
     paths_, alarms_, cmp_, infos = [], [], [], []
     for signal in SIGNALS:
-        base = baselines(tm, signal, params)
-        path, alarms = run_cusum(tm, base, h, params.k)
+        data = tm[tm.season_id.isin(usable)] if signal in XG_SIGNALS else tm
+        if data.empty:                          # no season with valid xG: the xG signal is skipped
+            continue
+        base = baselines(data, signal, params)
+        path, alarms = run_cusum(data, base, h, params.k)
         cmp, info = compare_with_managers(events, alarms, base, params)
         ts_alarm = alarms[["season_id", "team"]].drop_duplicates() if len(alarms) else alarms
         infos.append({"signal": signal, "h": h, "arl0_check": arl_check, "team_seasons": len(base),
@@ -232,7 +251,10 @@ def run(tm: pd.DataFrame, events: pd.DataFrame, params: Params = Params()):
                       "alarms_up": int((alarms.alarm == "up").sum()) if len(alarms) else 0,
                       "team_seasons_with_alarm": len(ts_alarm),
                       "share_with_alarm": len(ts_alarm) / len(base),
-                      "share_with_alarm_shuffled": shuffle_alarm_rate(tm, base, h, params.k, params.seed),
+                      "share_with_alarm_shuffled": shuffle_alarm_rate(data, base, h, params.k, params.seed),
+                      "false_alarm_38": false_alarm_share(h, params.k, 38, params.arl_runs, params.seed + 2),
+                      "false_alarm_28": false_alarm_share(h, params.k, 38 - params.n_first, params.arl_runs,
+                                                          params.seed + 3),
                       **{f"mgr_{k_}": v for k_, v in info.items()}})
         paths_.append(path)
         alarms_.append(alarms)
