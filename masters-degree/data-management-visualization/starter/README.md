@@ -38,7 +38,8 @@ layer), `results/*.csv`, `results/fig/*.png`, `results/timings.csv`, `results/ru
     orchestration/         definitions.py (Dagster assets, job, schedule), lakehouse.py (Iceberg / local store)
     dbt/                   staging -> silver -> gold_staging models, DQ tests; targets ci (samples), lite, dev
     infra/                 docker-compose.yml, Polaris bootstrap, smoke test, Superset; README.md (Vietnamese)
-    Makefile               up, smoke, run, test, down, clean, up-lite, run-lite
+    Makefile               up, smoke, run, test, down, clean, up-lite, run-lite, export-bi, import-bi
+    bi/superset/           epl_dashboards.zip: the two Superset dashboards (make export-bi / make import-bi)
     tests/                 ingestion/, transform/, analytics/ (hand-calculated, simulation, anti-leakage), infra/ (registry, dbt = silver.py, WAP store), test_real_data.py
     samples/               self-made fixtures only (make_samples.py writes zenodo_mini.csv); never real rows
     contracts/schemas/     zenodo_matches.schema.json (one CSV row; broken rows go to quarantine)
@@ -64,7 +65,7 @@ Polaris or MinIO.
 | `transform/quality.py` | dbt tests on `silver.fact_match` (`error` = DQ-0xx stops dbt, `warn` = DQ-1xx, DQ-301 = warn + xG dropped from `gold_staging.bq1_match_totals`, `bq3_team_signal`) and asset `dq_gate` (all rules, `gold.dq_results`) |
 | `analytics/*.py` | one asset per `BQS` entry (`gold_bq1` ... `gold_bq4`) -> `gold_staging.*`; `gold_audit`, then `promote_gold` -> `gold.*` |
 | `data/epl_local.duckdb` | lite mode only; in the stack Superset reads `gold.*` through Polaris as `svc_bi`, read-only |
-| `reporting/figures.py` | lite mode: asset `serving`; in the stack: Superset chart "BQ-4 home wins among decisive matches" |
+| `reporting/figures.py` | lite mode: asset `serving`; in the stack: Superset dashboards `epl-product` (one panel per BQ) and `epl-data-health` (`infra/superset/register.py`, export in `bi/superset/`) |
 | `results/timings.csv` | `ops.pipeline_runs` (one row per asset, Dagster `run_id`) |
 
 Each module's `main()` is the CLI; a Dagster asset calls the same pure function with the table it reads

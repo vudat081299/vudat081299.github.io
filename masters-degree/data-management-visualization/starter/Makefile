@@ -5,13 +5,14 @@
 #   make test      pytest + dbt build on samples/ (offline, no stack needed)
 #   make down      stop (data kept); make clean = stop and delete all volumes
 #   make up-lite   fallback without Polaris/MinIO: Dagster on Parquet + data/epl_local.duckdb; make run-lite
+#   make export-bi Superset dashboards -> bi/superset/epl_dashboards.zip; make import-bi loads that file back
 # ZENODO=/path/EPL.csv on run / run-lite uses a CSV you already have (SHA-256 still checked).
 
 DC := docker compose -f infra/docker-compose.yml
 JOB := dagster job execute -m orchestration.definitions -j epl_batch
 ZENODO ?=
 
-.PHONY: env build up smoke run test down clean up-lite run-lite logs zenodo
+.PHONY: env build up smoke run test down clean up-lite run-lite logs zenodo export-bi import-bi
 
 infra/.env:
 	cp infra/.env.example infra/.env
@@ -57,6 +58,13 @@ up-lite: env
 
 run-lite: env zenodo
 	$(DC) --profile lite exec $(if $(ZENODO),-e EPL_ZENODO_FILE=data/import/EPL.csv) dagster-lite $(JOB)
+
+export-bi: env
+	mkdir -p bi/superset
+	$(DC) run --rm -T superset-init --export > bi/superset/epl_dashboards.zip
+
+import-bi: env
+	$(DC) run --rm -T superset-init --import < bi/superset/epl_dashboards.zip
 
 logs: env
 	$(DC) logs --tail 50

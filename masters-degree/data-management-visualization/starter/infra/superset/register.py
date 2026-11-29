@@ -1,14 +1,19 @@
-"""Register the read-only lakehouse connection + one BQ-4 chart in Superset, then prove it is read-only.
+"""Register the read-only lakehouse connection, one panel per BQ and a Data Health dashboard, then prove it is read-only.
 
-    docker compose -f infra/docker-compose.yml run --rm superset-init           # `make up` runs it
-    docker compose -f infra/docker-compose.yml run --rm superset-init --check   # checks only (`make smoke`)
+    docker compose -f infra/docker-compose.yml run --rm superset-init               # `make run` runs it
+    docker compose -f infra/docker-compose.yml run --rm superset-init --check       # checks only
+    docker compose -f infra/docker-compose.yml run --rm -T superset-init --export > bi/superset/epl_dashboards.zip
+    docker compose -f infra/docker-compose.yml run --rm -T superset-init --import < bi/superset/epl_dashboards.zip
 
 Uses Superset's REST API as the admin user from infra/.env. Safe to rerun: finds existing objects by name.
-  database  "EPL lakehouse (svc_bi)"   URI duckdb:///:memory:, allow_dml false (superset_config.py attaches
-            Polaris as svc_bi, READ_ONLY)
-  dataset   gold.bq4_home_table        (written by asset gold_bq4, published by promote_gold)
-  chart     "BQ-4 home wins among decisive matches"
-Checks: SELECT on gold returns rows; INSERT is refused; SELECT on bronze is refused (403 from Polaris).
+  database   "EPL lakehouse (svc_bi)"   URI duckdb:///:memory:, allow_dml false (superset_config.py attaches
+             Polaris as svc_bi, READ_ONLY)
+  datasets   one per table in CHARTS (gold.* and ops.*, written by the Dagster assets)
+  charts     CHARTS below: four product panels (one per BQ) and four Data Health panels
+  dashboards "EPL product: four questions" (/superset/dashboard/epl-product/),
+             "EPL data health" (/superset/dashboard/epl-data-health/)
+Checks: SELECT on gold returns rows; INSERT is refused; SELECT on bronze is refused (403 from Polaris);
+every chart returns data.
 """
 from __future__ import annotations
 
@@ -22,7 +27,66 @@ import requests
 BASE = os.environ.get("SUPERSET_URL", "http://superset:8088")
 DB_NAME = "EPL lakehouse (svc_bi)"
 DB_URI = "duckdb:///:memory:"
-CHART = "BQ-4 home wins among decisive matches"
+DASHBOARDS = {"product": ("epl-product", "EPL product: four questions"),
+              "health": ("epl-data-health", "EPL data health")}
+
+
+def sql_filter(where: str) -> dict:
+    return {"expressionType": "SQL", "sqlExpression": where, "clause": "WHERE"}
+
+
+def raw_table(columns: list[str], where: str = "", order: tuple[str, bool] | None = None, limit: int = 100):
+    """Table chart in raw mode: the rows themselves, no aggregation."""
+    form = {"viz_type": "table", "query_mode": "raw", "all_columns": columns, "row_limit": limit,
+            "adhoc_filters": [sql_filter(where)] if where else [],
+            "order_by_cols": [json.dumps(list(order))] if order else [], "server_pagination": False}
+    query = {"columns": columns, "metrics": [], "orderby": [list(order)] if order else [], "row_limit": limit,
+             "filters": [], "extras": {"where": where, "having": ""}}
+    return form, query
+
+
+def series(viz: str, x: str, metrics: list[tuple[str, str]], where: str = "", fmt: str = ".3f", limit: int = 100):
+    """Line or bar chart: one point per value of x, one series per (SQL expression, label)."""
+    m = [{"expressionType": "SQL", "sqlExpression": e, "label": lab} for e, lab in metrics]
+    form = {"viz_type": viz, "x_axis": x, "x_axis_sort_asc": True, "metrics": m, "groupby": [], "row_limit": limit,
+            "adhoc_filters": [sql_filter(where)] if where else [], "y_axis_format": fmt, "show_legend": len(m) > 1,
+            "markerEnabled": True, "show_value": viz.endswith("bar")}
+    query = {"columns": [x], "metrics": m, "orderby": [[x, True]], "row_limit": limit, "filters": [],
+             "extras": {"where": where, "having": ""}}
+    return form, query
+
+
+# (dashboard, chart name, schema, table, (form data, query)). Titles state what the panel shows; the answer
+# sentence and the caveat go in the dashboard text (docs/chart-rules.md of the project).
+CHARTS = [
+    ("product", "BQ-1 flagged matches, variant A (robust z per axis, d²)", "gold", "bq1_outliers_a",
+     raw_table(["season_id", "match_date", "home_team", "away_team", "home_goals", "away_goals",
+                "z_goals", "z_sot", "z_fouls", "z_cards", "d2", "p_value", "pattern"], "flagged", ("d2", False))),
+    ("product", "BQ-2 yellow cards before VAR: observed / expected per referee (ANOM)", "gold", "bq2_referee_anom",
+     series("echarts_timeseries_line", "expected",
+            [("MAX(ratio)", "O/E"), ("MAX(ldl_adjusted)", "lower limit"), ("MAX(udl_adjusted)", "upper limit")],
+            "era = 'pre_var' AND metric = 'yellow'")),
+    ("product", "BQ-3 manager changes within a CUSUM alarm window vs permutation null", "gold", "bq3_summary",
+     series("echarts_timeseries_bar", "signal",
+            [("MAX(mgr_coincide_share)", "observed share"), ("MAX(mgr_null_mean_share)", "null mean"),
+             ("MAX(mgr_null_p95_share)", "null 95th percentile")])),
+    ("product", "BQ-4 home wins among decisive matches", "gold", "bq4_home_table",
+     series("echarts_timeseries_line", "season_id", [("MAX(p_home_given_decisive)", "P(home win | not a draw)")])),
+    ("health", "DQ rule violations (DQ-0xx block, DQ-1xx/2xx flag, DQ-301 quarantine)", "gold", "dq_results",
+     series("echarts_timeseries_bar", "rule_id", [("MAX(violations)", "violations")], fmt=",d")),
+    ("health", "xG per season (DQ-301): coverage, r with goals and shots on target, usable", "gold", "dq_xg_seasons",
+     raw_table(["season_id", "with_xg", "coverage", "r_xg_goals", "r_xg_sot", "plausible", "usable"], "with_xg > 0",
+               ("season_id", True))),
+    ("health", "Ingest checks: rows in, to bronze, to quarantine", "ops", "ingest_checks",
+     raw_table(["checked_at", "source_id", "landing", "rows_in", "rows_bronze", "rows_rejected", "sha256", "run_id"],
+               order=("checked_at", False))),
+    ("health", "Pipeline runs: one row per asset, latest first", "ops", "pipeline_runs",
+     raw_table(["finished_at", "asset", "seconds", "rows_out", "mode", "run_id"], order=("finished_at", False), limit=60)),
+]
+
+
+def say(*a) -> None:
+    print(*a, file=sys.stderr if "--export" in sys.argv else sys.stdout, flush=True)
 
 
 def session() -> requests.Session:
@@ -56,42 +120,77 @@ def post(s, path: str, body: dict) -> dict:
     return r.json()
 
 
-def register(s) -> tuple[int, int]:
+def put(s, path: str, body: dict) -> None:
+    r = s.put(f"{BASE}{path}", json=body)
+    if not r.ok:
+        sys.exit(f"PUT {path} -> {r.status_code}: {r.text[:400]}")
+
+
+def dataset(s, db: int, schema: str, table: str) -> int:
+    return find(s, "dataset", "table_name", table) or post(s, "/api/v1/dataset/", {
+        "database": db, "schema": schema, "table_name": table})["id"]
+
+
+def chart(s, ds: int, name: str, form: dict, query: dict) -> int:
+    params = {**form, "datasource": f"{ds}__table"}
+    qc = {"datasource": {"id": ds, "type": "table"}, "force": False, "form_data": params, "result_format": "json",
+          "result_type": "full", "queries": [query]}
+    body = {"slice_name": name, "viz_type": form["viz_type"], "datasource_id": ds, "datasource_type": "table",
+            "params": json.dumps(params), "query_context": json.dumps(qc)}
+    cid = find(s, "chart", "slice_name", name)
+    if cid:
+        put(s, f"/api/v1/chart/{cid}", body)
+        return cid
+    return post(s, "/api/v1/chart/", body)["id"]
+
+
+def layout(title: str, charts: list[tuple[int, str, str]]) -> dict:
+    """Dashboard grid: two charts per row, each half the width. `uuid` in each chart's meta lets an export map the
+    layout to its charts; without it an import appends every chart a second time."""
+    pos = {"DASHBOARD_VERSION_KEY": "v2", "ROOT_ID": {"type": "ROOT", "id": "ROOT_ID", "children": ["GRID_ID"]},
+           "GRID_ID": {"type": "GRID", "id": "GRID_ID", "children": [], "parents": ["ROOT_ID"]},
+           "HEADER_ID": {"type": "HEADER", "id": "HEADER_ID", "meta": {"text": title}}}
+    for r in range(0, len(charts), 2):
+        row = f"ROW-{r // 2}"
+        pos["GRID_ID"]["children"].append(row)
+        pos[row] = {"type": "ROW", "id": row, "children": [], "parents": ["ROOT_ID", "GRID_ID"],
+                    "meta": {"background": "BACKGROUND_TRANSPARENT"}}
+        for cid, name, uuid in charts[r:r + 2]:
+            key = f"CHART-{cid}"
+            pos[row]["children"].append(key)
+            pos[key] = {"type": "CHART", "id": key, "children": [], "parents": ["ROOT_ID", "GRID_ID", row],
+                        "meta": {"chartId": cid, "uuid": uuid, "sliceName": name, "width": 6, "height": 60}}
+    return pos
+
+
+def dashboard(s, key: str, charts: list[tuple[int, str, str]]) -> int:
+    slug, title = DASHBOARDS[key]
+    body = {"dashboard_title": title, "slug": slug, "published": True,
+            "position_json": json.dumps(layout(title, charts)), "json_metadata": json.dumps({"color_scheme": ""})}
+    did = find(s, "dashboard", "slug", slug)
+    if did:
+        put(s, f"/api/v1/dashboard/{did}", body)
+    else:
+        did = post(s, "/api/v1/dashboard/", body)["id"]
+    for cid, *_ in charts:
+        put(s, f"/api/v1/chart/{cid}", {"dashboards": [did]})
+    return did
+
+
+def register(s) -> tuple[int, dict[str, int]]:
     db = find(s, "database", "database_name", DB_NAME) or post(s, "/api/v1/database/", {
         "database_name": DB_NAME, "sqlalchemy_uri": DB_URI, "expose_in_sqllab": True,
         "allow_dml": False, "allow_file_upload": False, "allow_run_async": False})["id"]
-    ds = find(s, "dataset", "table_name", "bq4_home_table") or post(s, "/api/v1/dataset/", {
-        "database": db, "schema": "gold", "table_name": "bq4_home_table"})["id"]
-    params = chart_params(ds)
-    body = {"slice_name": CHART, "viz_type": params["viz_type"], "datasource_id": ds, "datasource_type": "table",
-            "params": json.dumps(params), "query_context": json.dumps(query_context(ds, params)),
-            "description": "Share of home wins among decisive matches per season (gold.bq4_home_table). "
-                           "The 2020-21 dip is the closed-doors season."}
-    chart = find(s, "chart", "slice_name", CHART)
-    if chart:
-        s.put(f"{BASE}/api/v1/chart/{chart}", json=body).raise_for_status()
-    else:
-        chart = post(s, "/api/v1/chart/", body)["id"]
-    print(f"superset: database id {db} ({DB_URI}, allow_dml false), dataset gold.bq4_home_table id {ds}, "
-          f"chart '{CHART}' id {chart}")
-    return db, chart
-
-
-METRIC = {"expressionType": "SQL", "sqlExpression": "MAX(p_home_given_decisive)", "label": "P(home win | not a draw)"}
-
-
-def chart_params(ds: int) -> dict:
-    return {"datasource": f"{ds}__table", "viz_type": "echarts_timeseries_line", "x_axis": "season_id",
-            "x_axis_sort_asc": True, "metrics": [METRIC], "groupby": [], "adhoc_filters": [], "row_limit": 100,
-            "y_axis_format": ".3f", "show_legend": False, "markerEnabled": True}
-
-
-def query_context(ds: int, params: dict) -> dict:
-    """What the chart asks the database: one point per season, in season order."""
-    return {"datasource": {"id": ds, "type": "table"}, "force": False, "form_data": params,
-            "result_format": "json", "result_type": "full",
-            "queries": [{"columns": ["season_id"], "metrics": [METRIC], "orderby": [["season_id", True]],
-                         "row_limit": 100, "filters": []}]}
+    ids = {}
+    for _, name, schema, table, (form, query) in CHARTS:
+        ids[name] = chart(s, dataset(s, db, schema, table), name, form, query)
+    listed = s.get(f"{BASE}/api/v1/chart/", params={"q": "(page_size:100,columns:!(id,uuid))"}).json()["result"]
+    uuids = {c["id"]: c["uuid"] for c in listed}
+    for key in DASHBOARDS:
+        did = dashboard(s, key, [(ids[n], n, uuids[ids[n]]) for k, n, *_ in CHARTS if k == key])
+        say(f"superset: dashboard '{DASHBOARDS[key][1]}' id {did}, {BASE}/superset/dashboard/{DASHBOARDS[key][0]}/")
+    say(f"superset: database id {db} ({DB_URI}, allow_dml false), {len(ids)} charts")
+    return db, ids
 
 
 def sql(s, db: int, query: str) -> tuple[bool, str]:
@@ -103,7 +202,7 @@ def sql(s, db: int, query: str) -> tuple[bool, str]:
     return False, (body.get("errors") or [{}])[0].get("message", r.text)[:160]
 
 
-def check(s, db: int, chart: int) -> int:
+def check(s, db: int, charts: dict[str, int]) -> int:
     fails = 0
     tests = [
         ("SELECT on gold returns rows", "SELECT season_id, p_home_given_decisive FROM gold.bq4_home_table "
@@ -115,25 +214,51 @@ def check(s, db: int, chart: int) -> int:
         ok, detail = sql(s, db, query)
         good = ok == want
         fails += not good
-        print(f"{'PASS' if good else 'FAIL'}  superset: {name}  -- {detail}")
-    r = s.get(f"{BASE}/api/v1/chart/{chart}/data/")
-    data = r.json()["result"][0]["data"] if r.ok else []
-    fails += not data
-    detail = f"{len(data)} points, first {data[0]}" if data else f"HTTP {r.status_code} {r.text[:200]}"
-    print(f"{'PASS' if data else 'FAIL'}  superset: chart '{CHART}' has data  -- {detail}")
+        say(f"{'PASS' if good else 'FAIL'}  superset: {name}  -- {detail}")
+    for name, cid in charts.items():
+        r = s.get(f"{BASE}/api/v1/chart/{cid}/data/")
+        data = r.json()["result"][0]["data"] if r.ok else []
+        fails += not data
+        detail = f"{len(data)} rows" if data else f"HTTP {r.status_code} {r.text[:200]}"
+        say(f"{'PASS' if data else 'FAIL'}  superset: chart '{name}' has data  -- {detail}")
     return fails
+
+
+def export(s) -> int:
+    ids = [find(s, "dashboard", "slug", slug) for slug, _ in DASHBOARDS.values()]
+    if not all(ids):
+        say("FAIL  superset: dashboards not registered yet (run `make run` first)")
+        return 1
+    r = s.get(f"{BASE}/api/v1/dashboard/export/", params={"q": f"!({','.join(map(str, ids))})"})
+    r.raise_for_status()
+    sys.stdout.buffer.write(r.content)
+    say(f"superset: exported {len(ids)} dashboards, {len(r.content)} bytes (ZIP)")
+    return 0
+
+
+def import_zip(s) -> int:
+    data = sys.stdin.buffer.read()
+    r = s.post(f"{BASE}/api/v1/dashboard/import/", files={"formData": ("epl_dashboards.zip", data, "application/zip")},
+               data={"overwrite": "true", "passwords": "{}"})
+    say(f"{'PASS' if r.ok else 'FAIL'}  superset: import {len(data)} bytes  -- HTTP {r.status_code} {r.text[:200]}")
+    return 0 if r.ok else 1
 
 
 def main() -> int:
     s = session()
+    if "--export" in sys.argv:
+        return export(s)
+    if "--import" in sys.argv:
+        return import_zip(s)
     if "--check" in sys.argv:
-        db, chart = find(s, "database", "database_name", DB_NAME), find(s, "chart", "slice_name", CHART)
-        if not (db and chart):
-            print("FAIL  superset: not registered yet (run `make up` again)")
+        db = find(s, "database", "database_name", DB_NAME)
+        charts = {name: find(s, "chart", "slice_name", name) for _, name, *_ in CHARTS}
+        if not (db and all(charts.values())):
+            say("FAIL  superset: not registered yet (run `make run` first)")
             return 1
     else:
-        db, chart = register(s)
-    return 1 if check(s, db, chart) else 0
+        db, charts = register(s)
+    return 1 if check(s, db, charts) else 0
 
 
 if __name__ == "__main__":

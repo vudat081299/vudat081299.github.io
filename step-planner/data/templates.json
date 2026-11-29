@@ -2114,7 +2114,7 @@
         {
           "title": "Trực quan hoá: dashboard Superset (Data Visualization)",
           "goal": "Dashboard sản phẩm có một panel cho mỗi BQ trong sổ, xếp theo bốn hồi; dashboard Data Health cho thấy độ mới, độ phủ, kết quả kiểm; Superset chỉ đọc gold.* và ops.*.",
-          "doneWhen": "make run in 4 dòng PASS superset (SELECT gold ra 26 dòng, INSERT bị chặn, SELECT bronze bị Polaris trả 403, biểu đồ BQ-4 có 26 điểm); hai dashboard mở được trên máy sạch sau make up, make run; mọi biểu đồ theo luật biểu đồ; dashboard xuất ra bi/superset/ và import lại được.",
+          "doneWhen": "make run in 11 dòng PASS superset (SELECT gold ra 26 dòng, INSERT bị chặn, SELECT bronze bị Polaris trả 403, mỗi biểu đồ trong tám biểu đồ có dữ liệu); hai dashboard epl-product và epl-data-health mở được trên máy sạch sau make up, make run; mọi biểu đồ theo luật biểu đồ; make export-bi ghi bi/superset/epl_dashboards.zip, make import-bi nạp lại được.",
           "notes": "Kết nối theo architecture.md của nhóm: duckdb:///:memory: (duckdb-engine) ATTACH Polaris chỉ đọc bằng svc_bi; metadata của Superset nằm trong SQLite (volume superset_home). Lùi: make up-lite rồi nối URI duckdb:////ĐƯỜNG_DẪN_TUYỆT_ĐỐI/data/epl_local.duckdb?access_mode=read_only (DuckDB trong Superset phải đúng 2.0.1); starter chưa có service Superset cho đường này. Superset không lên sau 1 giờ: giữ stack, nộp hình results/fig/ từ make run-lite: https://superset.apache.org/user-docs/databases/supported/duckdb\nGiới hạn, biên, h tính sẵn ở Gold; Superset chỉ vẽ.\nSuperset không vẽ nổi biểu đồ bậc thang (ANOM, SPRT) hay tốn quá nhiều thời gian: dùng hình tĩnh của pipelines/reporting/figures.py (starter có 6 hình) trên trang HTML đọc cùng gold.*, ghi lý do vào Decision log; giữ Data Health trên Superset.\nGiải thích trực quan hoá: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#truc-quan\nCông sức (ước lượng, một người): kết nối chỉ đọc và biểu đồ BQ-4 có sẵn sau make run; bốn panel, Data Health, luật biểu đồ, bản xuất hai tới ba ngày. Bảng đủ: https://vudat081299.github.io/masters-degree/data-management-visualization/sports-monitoring-build.html#cong-suc",
           "subs": [
             {
@@ -2152,14 +2152,14 @@
             },
             {
               "title": "Dashboard sản phẩm theo sổ BQ (Product Dashboard)",
-              "doneWhen": "Một panel mỗi BQ của sổ, theo bốn hồi: hồi 1 đường nền; BQ-1 bảng trận bị cờ + điểm z từng chiều; BQ-2 phễu ANOM O/E theo trọng tài, mỗi thời kỳ; BQ-3 tỉ lệ trùng thay HLV so với nền hoán vị và CUSUM một đội; BQ-4 trận tới quyết định theo mùa và đường OC.",
+              "doneWhen": "Dashboard epl-product, một panel mỗi BQ của sổ, theo bốn hồi. Starter (infra/superset/register.py, CHARTS) dựng: BQ-1 bảng từng dòng gold.bq1_outliers_a (trận bị cờ: z_goals, z_sot, z_fouls, z_cards, d2, p_value, pattern; xếp d2 giảm); BQ-2 đường gold.bq2_referee_anom (trục expected; ratio, ldl_adjusted, udl_adjusted; trước VAR, thẻ vàng); BQ-3 cột gold.bq3_summary (mgr_coincide_share so với mgr_null_mean_share, mgr_null_p95_share); BQ-4 đường gold.bq4_home_table (p_home_given_decisive theo season_id). Thêm: CUSUM một đội cho BQ-3, đường OC cho BQ-4; tiêu đề là câu trả lời.",
               "notes": "Bộ lọc chung: mùa, thời kỳ, đội. BQ mới thêm panel mới, không sửa panel cũ.",
               "outs": [
                 {
                   "key": "product-dash",
                   "name": "Dashboard sản phẩm",
-                  "ref": "bi/superset/product/",
-                  "note": "Một panel mỗi BQ; file xuất, superset-init import lúc dựng"
+                  "ref": "bi/superset/epl_dashboards.zip",
+                  "note": "Một panel mỗi BQ; make export-bi ghi, make import-bi nạp lại"
                 }
               ],
               "ins": [
@@ -2173,14 +2173,14 @@
             },
             {
               "title": "Dashboard sức khoẻ dữ liệu (Data Health Dashboard)",
-              "doneWhen": "Độ mới (ngày nạp, snapshot đang dùng), độ phủ (mùa, xG, HLV đã khớp), kết quả dbt test theo DQ-xxx, dòng quarantine, lượt chạy gần nhất, đường lineage của một ô.",
+              "doneWhen": "Dashboard epl-data-health, starter dựng bốn panel: cột gold.dq_results (violations theo rule_id); bảng gold.dq_xg_seasons (coverage, r_xg_goals, r_xg_sot, usable: DQ-301); bảng ops.ingest_checks (rows_in, rows_bronze, rows_rejected, landing); bảng ops.pipeline_runs (asset, seconds, rows_out, run_id, mới nhất trước). Thêm: snapshot đang dùng, đường lineage của một ô.",
               "notes": "Trang này là bằng chứng của phần quản trị dữ liệu; đừng bỏ khi thiếu thời gian.",
               "outs": [
                 {
                   "key": "health-dash",
                   "name": "Dashboard sức khoẻ dữ liệu",
-                  "ref": "bi/superset/ops/",
-                  "note": "Độ mới, độ phủ, DQ, quarantine, lượt chạy; file xuất import lại được"
+                  "ref": "bi/superset/epl_dashboards.zip",
+                  "note": "Độ mới, độ phủ, DQ, quarantine, lượt chạy; cùng file xuất với dashboard sản phẩm"
                 }
               ],
               "ins": [

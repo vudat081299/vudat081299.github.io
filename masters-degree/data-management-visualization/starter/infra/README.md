@@ -10,8 +10,8 @@ và khoảng 8 GB đĩa. Không cần cài Python, dbt hay Dagster trên máy: t
 | 0 | Cài Docker, cấp cho nó ≥ 4 GB RAM | `docker info` không báo lỗi | 30–60 phút | một lần |
 | 1 | `make up` | bảng 5 dịch vụ đều `(healthy)` | lần đầu 10–30 phút (tải ~4 GB, build 2 image); sau đó ~1 phút | chờ |
 | 2 | `make smoke` | 16 dòng `PASS`, dòng cuối `smoke: 16/16 PASS` | ~5 giây | đọc kết quả |
-| 3 | `make run ZENODO=/đường/dẫn/EPL.csv` | `RUN_SUCCESS`, rồi 4 dòng `PASS  superset: …` | ~75 giây (thêm ~60 giây lần đầu để lấy 26 trang Wikipedia) | đọc log |
-| 4 | Mở http://127.0.0.1:8088, đăng nhập `admin` / mật khẩu trong `infra/.env` | Charts → "BQ-4 home wins among decisive matches": đường 26 mùa, đáy ở 2020-21 | 2 phút | |
+| 3 | `make run ZENODO=/đường/dẫn/EPL.csv` | `RUN_SUCCESS`, rồi 11 dòng `PASS  superset: …` | ~75 giây (thêm ~60 giây lần đầu để lấy 26 trang Wikipedia) | đọc log |
+| 4 | Mở http://127.0.0.1:8088, đăng nhập `admin` / mật khẩu trong `infra/.env` | Dashboards → "EPL product: four questions" (bốn panel BQ) và "EPL data health" (bốn panel); biểu đồ BQ-4: đường 26 mùa, đáy ở 2020-21 | 2 phút | |
 | 5 | Mở http://127.0.0.1:3000 | Dagster: job `epl_batch`, 12 asset, lịch `04:00 UTC` | | |
 | 6 | `make test` | `78 passed` (84 khi có dữ liệu thật) và `Done. PASS=49 WARN=6 ERROR=0` của dbt | ~40 giây | |
 | 7 | `make down` (giữ dữ liệu) hoặc `make clean` (xoá hết volume) | | ~10 giây | |
@@ -132,9 +132,24 @@ RAM đo khi đang chạy: dagster ~550 MB, polaris ~350 MB, superset ~220 MB, mi
 - Mỗi kết nối DuckDB mới chạy `attach_polaris` (`superset/superset_config.py`): đăng nhập Polaris bằng `svc_bi`,
   `ATTACH … (TYPE iceberg, READ_ONLY)` thành `lake`, tạo view `gold.<bảng>`, `ops.<bảng>` để ô chọn bảng thấy.
 - Ba lớp chỉ-đọc: Polaris không cấp quyền ghi cho `svc_bi`; ATTACH `READ_ONLY`; Superset chặn DML.
-- `superset/register.py` (chạy cuối `make run`): tạo kết nối, dataset `gold.bq4_home_table`, biểu đồ đường
-  "BQ-4 home wins among decisive matches", rồi tự kiểm: SELECT gold ra 26 dòng; INSERT bị chặn; SELECT bronze
-  bị Polaris trả 403; biểu đồ có 26 điểm.
+- `superset/register.py` (chạy cuối `make run`, danh sách `CHARTS`): tạo kết nối, một dataset mỗi bảng, tám biểu đồ
+  và hai dashboard, rồi tự kiểm 11 dòng: SELECT gold ra 26 dòng; INSERT bị chặn; SELECT bronze bị Polaris trả 403;
+  mỗi biểu đồ có dữ liệu.
+
+  | Dashboard | Biểu đồ | Dataset | Cột |
+  |---|---|---|---|
+  | `epl-product` | BQ-1 bảng trận bị cờ | `gold.bq1_outliers_a` | z từng chiều, `d2`, `p_value`, `pattern`; lọc `flagged` |
+  | `epl-product` | BQ-2 đường O/E và giới hạn | `gold.bq2_referee_anom` | trục `expected`; `ratio`, `ldl_adjusted`, `udl_adjusted`; trước VAR, thẻ vàng |
+  | `epl-product` | BQ-3 cột trùng thay HLV so với nền | `gold.bq3_summary` | `mgr_coincide_share`, `mgr_null_mean_share`, `mgr_null_p95_share` |
+  | `epl-product` | BQ-4 đường theo mùa | `gold.bq4_home_table` | `p_home_given_decisive` theo `season_id` |
+  | `epl-data-health` | cột vi phạm DQ | `gold.dq_results` | `violations` theo `rule_id` |
+  | `epl-data-health` | bảng xG theo mùa (DQ-301) | `gold.dq_xg_seasons` | `coverage`, `r_xg_goals`, `r_xg_sot`, `usable` |
+  | `epl-data-health` | bảng nạp và quarantine | `ops.ingest_checks` | `rows_in`, `rows_bronze`, `rows_rejected`, `landing` |
+  | `epl-data-health` | bảng lượt chạy | `ops.pipeline_runs` | `asset`, `seconds`, `rows_out`, `run_id` |
+
+- `make export-bi` ghi hai dashboard (kèm biểu đồ, dataset, kết nối, không mật khẩu) vào `bi/superset/epl_dashboards.zip`;
+  `make import-bi` nạp lại file ấy. Bố cục ghi `uuid` của từng biểu đồ: thiếu nó thì lần nạp lại thêm mỗi biểu đồ lần nữa.
+- Metadata của Superset (kết nối, biểu đồ, dashboard) nằm trong SQLite trên volume `superset_home`.
 
 ## Lỗi đã gặp khi dựng
 
@@ -151,6 +166,7 @@ RAM đo khi đang chạy: dagster ~550 MB, polaris ~350 MB, superset ~220 MB, mi
 | `superset:6.1.0` không cài được `duckdb==2.0.1` | tag mặc định chạy Python 3.10, DuckDB 2.0 cần ≥ 3.11 | `apache/superset:6.1.0-py312` |
 | Thêm kết nối Superset: `'NoneType' object has no attribute 'fetchall'` | cursor của `duckdb-engine` trả `None` từ `execute` | `cur.execute(...)` rồi `cur.fetchall()` |
 | `GET /api/v1/chart/<id>/data/` trả 400 | biểu đồ tạo qua API chưa có `query_context` | `register.py` lưu kèm `query_context` |
+| `make import-bi` xong, mỗi dashboard có mỗi biểu đồ hai lần | bố cục thiếu `uuid` của biểu đồ, bản xuất không nối được ô với biểu đồ | `register.py` ghi `uuid` vào `meta` của từng ô |
 | BQ-3 trên Iceberg ra `mgr_null_mean_share` 0,05039 thay vì 0,05097 | sau `DELETE` + `INSERT` và khi bronze có nhiều lần nạp, Iceberg trả dòng theo thứ tự khác | cột `_row_order`, `read()` sắp theo nó |
 | `make run` đỏ ở asset bronze sau khi thêm cột | bảng bronze append-only đã có schema cũ | máy dev: `make clean` rồi `make up`; dữ liệu thật: `ALTER TABLE … ADD COLUMN` trước |
 | `make up-lite`: cổng 3000 bận | stack đầy đủ đang chạy | `make down` trước |
@@ -177,5 +193,5 @@ RAM đo khi đang chạy: dagster ~550 MB, polaris ~350 MB, superset ~220 MB, mi
 | `#kiem-chung` | `orchestration/definitions.py`: `dq_gate`, `gold_audit` | cổng DQ, DQ-301 cách ly, audit của WAP |
 | `#kiem-chung` | `orchestration/lakehouse.py`: `LakeStore.promote`; `definitions.py`: `promote_gold` | publish: gold cũ phục vụ tới khi commit mới xong |
 | `#them-bq` | `pipelines/analytics/__init__.py`: `BQ`, `BQS`; `orchestration/definitions.py`: `bq_asset` | thêm BQ = một module + một dòng; Dagster tự sinh asset |
-| `#truc-quan` | `infra/superset/superset_config.py`: `attach_polaris`; `infra/superset/register.py`: `register` | Superset đọc gold qua Polaris bằng svc_bi, chỉ đọc; biểu đồ BQ-4 |
+| `#truc-quan` | `infra/superset/superset_config.py`: `attach_polaris`; `infra/superset/register.py`: `register` | Superset đọc gold qua Polaris bằng svc_bi, chỉ đọc; tám panel, hai dashboard |
 | `#tai-lap` | `orchestration/lakehouse.py`: `_reference_dtypes`, `conform`, cột `_row_order` | vì sao số trên Iceberg bằng số của `run_local` |

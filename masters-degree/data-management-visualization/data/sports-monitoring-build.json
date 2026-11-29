@@ -1203,7 +1203,7 @@
       "tpl": [15],
       "q": "Mỗi BQ hiện thành một panel thế nào, và ai xem sức khoẻ dữ liệu?",
       "in_html": "<code>gold.*</code>, <code>ops.*</code>.",
-      "out_html": "Dashboard sản phẩm bốn panel, dashboard Data Health, bản xuất trong <code>bi/superset/</code>.",
+      "out_html": "Dashboard “EPL product: four questions” (bốn panel), dashboard “EPL data health” (bốn panel), bản xuất <code>bi/superset/epl_dashboards.zip</code>.",
       "learn": [
         {
           "title": "Một panel, một câu hỏi",
@@ -1215,7 +1215,7 @@
           "title": "Superset chỉ đọc",
           "core_html": "Superset nối <code>duckdb:///:memory:</code> (gói duckdb-engine). Mỗi kết nối mới chạy <code>attach_polaris</code>: đăng nhập Polaris bằng <code>svc_bi</code>, gắn catalog <code>READ_ONLY</code>, tạo view <code>gold.&lt;bảng&gt;</code>, <code>ops.&lt;bảng&gt;</code>. Ba lớp chỉ đọc: Polaris không cấp quyền ghi cho <code>svc_bi</code>, ATTACH <code>READ_ONLY</code>, Superset tắt DML.",
           "more_label": "Superset lưu gì, dựng lại trên máy sạch thế nào?",
-          "more_html": "<p>Metadata của Superset (kết nối, dataset, biểu đồ) nằm trong SQLite trên volume <code>superset_home</code>, không phải Postgres như tài liệu nhóm; một người dùng thì đủ. <code>infra/superset/register.py</code> tạo lại kết nối, dataset và biểu đồ BQ-4 mỗi lần <code>make run</code>. Dashboard tự làm thì xuất (YAML hoặc ZIP) vào <code>bi/superset/product/</code> và <code>bi/superset/ops/</code>, commit; máy sạch import lại sau <code>make up</code>.</p>"
+          "more_html": "<p>Metadata của Superset (kết nối, dataset, biểu đồ) nằm trong SQLite trên volume <code>superset_home</code>, không phải Postgres như tài liệu nhóm; một người dùng thì đủ. <code>infra/superset/register.py</code> tạo lại kết nối, dataset, tám biểu đồ và hai dashboard mỗi lần <code>make run</code>. Sửa dashboard trên giao diện thì <code>make export-bi</code> rồi commit <code>bi/superset/epl_dashboards.zip</code>; máy sạch chạy <code>make import-bi</code> sau <code>make run</code>.</p>"
         },
         {
           "title": "Data Health",
@@ -1225,14 +1225,14 @@
         }
       ],
       "do_html": [
-        "<code>make run</code> chạy <code>superset-init</code> (<code>infra/superset/register.py</code>) cuối lượt: kết nối “EPL lakehouse (svc_bi)”, dataset <code>gold.bq4_home_table</code>, biểu đồ “BQ-4 home wins among decisive matches”, rồi tự kiểm: 4 dòng <code>PASS  superset: …</code> (SELECT gold ra 26 dòng, INSERT bị chặn, SELECT bronze bị Polaris trả 403, biểu đồ có 26 điểm).",
-        "Mở http://127.0.0.1:8088, đăng nhập <code>admin</code> / mật khẩu trong <code>infra/.env</code>; Charts → “BQ-4 home wins among decisive matches”: đường 26 mùa, đáy ở 2020-21.",
+        "<code>make run</code> chạy <code>superset-init</code> (<code>infra/superset/register.py</code>) cuối lượt: kết nối “EPL lakehouse (svc_bi)”, một dataset mỗi bảng, tám biểu đồ ở bảng dưới, hai dashboard, rồi tự kiểm 11 dòng <code>PASS  superset: …</code>: SELECT gold ra 26 dòng, INSERT bị chặn, SELECT bronze bị Polaris trả 403, và mỗi biểu đồ có dữ liệu.",
+        "Mở http://127.0.0.1:8088, đăng nhập <code>admin</code> / mật khẩu trong <code>infra/.env</code>; Dashboards → <code>/superset/dashboard/epl-product/</code> và <code>/superset/dashboard/epl-data-health/</code>. Biểu đồ BQ-4: đường 26 mùa, đáy ở 2020-21.",
         "Viết luật biểu đồ vào <code>docs/</code> và theo đúng nó.",
-        "Bốn panel: BQ-1 bảng trận bị cờ và điểm z; BQ-2 phễu ANOM; BQ-3 đường C⁺, C⁻ của một đội và bảng trùng thay HLV; BQ-4 bảng mùa và đường LLR.",
-        "Dashboard Data Health trên <code>ops.pipeline_runs</code>, <code>ops.dq_results</code>; xuất cả hai vào <code>bi/superset/</code>.",
+        "Starter dựng sẵn bốn panel và bốn panel Data Health (bảng dưới). Việc của bạn: tiêu đề là câu trả lời, dòng nguồn, dòng bất định theo luật biểu đồ; thêm panel bạn cần (đường C⁺, C⁻ của một đội cho BQ-3, đường LLR cho BQ-4).",
+        "Xuất cả hai dashboard: <code>make export-bi</code> ghi <code>bi/superset/epl_dashboards.zip</code>; máy sạch nạp lại bằng <code>make import-bi</code> (hay Dashboards → Import trên giao diện).",
         "Superset không lên sau 1 giờ: giữ stack, nộp hình <code>results/fig/</code> từ <code>make run-lite</code> (<a href=\"#khi-nao-lui\">khi nào lùi</a>)."
       ],
-      "done_html": "<code>make run</code> in 4 dòng <code>PASS  superset: …</code>; hai dashboard mở được trên máy sạch sau <code>make up</code>, <code>make run</code>; mọi biểu đồ theo luật biểu đồ; bản xuất import lại được.",
+      "done_html": "<code>make run</code> in 11 dòng <code>PASS  superset: …</code>; hai dashboard mở được trên máy sạch sau <code>make up</code>, <code>make run</code>; mọi biểu đồ theo luật biểu đồ; <code>make import-bi</code> nạp lại bản xuất không lỗi.",
       "traps": [
         {
           "trap_html": "Superset không vẽ được phễu ANOM hay đường bậc thang SPRT.",
@@ -1279,7 +1279,7 @@
         {
           "file": "infra/superset/register.py",
           "fn": "register,check",
-          "src": "def register(s) -> tuple[int, dict[str, int]]:\n    db = find(s, \"database\", \"database_name\", DB_NAME) or post(s, \"/api/v1/database/\", {\n        \"database_name\": DB_NAME, \"sqlalchemy_uri\": DB_URI, \"expose_in_sqllab\": True,\n        \"allow_dml\": False, \"allow_file_upload\": False, \"allow_run_async\": False})[\"id\"]\n    ids = {}\n    for _, name, schema, table, (form, query) in CHARTS:\n        ids[name] = chart(s, dataset(s, db, schema, table), name, form, query)\n    for key in DASHBOARDS:\n        did = dashboard(s, key, [(ids[n], n) for k, n, *_ in CHARTS if k == key])\n        say(f\"superset: dashboard '{DASHBOARDS[key][1]}' id {did}, {BASE}/superset/dashboard/{DASHBOARDS[key][0]}/\")\n    say(f\"superset: database id {db} ({DB_URI}, allow_dml false), {len(ids)} charts\")\n    return db, ids\n\n\ndef check(s, db: int, charts: dict[str, int]) -> int:\n    fails = 0\n    tests = [\n        (\"SELECT on gold returns rows\", \"SELECT season_id, p_home_given_decisive FROM gold.bq4_home_table \"\n                                        \"ORDER BY season_id\", True),\n        (\"INSERT is refused (read-only database)\", \"INSERT INTO gold.bq4_home_table (season_id) VALUES ('x')\", False),\n        (\"bronze is refused (svc_bi has no grant)\", \"SELECT count(*) FROM lake.bronze.zenodo_matches_raw\", False),\n    ]\n    for name, query, want in tests:\n        ok, detail = sql(s, db, query)\n        good = ok == want\n        fails += not good\n        say(f\"{'PASS' if good else 'FAIL'}  superset: {name}  -- {detail}\")\n    for name, cid in charts.items():\n        r = s.get(f\"{BASE}/api/v1/chart/{cid}/data/\")\n        data = r.json()[\"result\"][0][\"data\"] if r.ok else []\n        fails += not data\n        detail = f\"{len(data)} rows\" if data else f\"HTTP {r.status_code} {r.text[:200]}\"\n        say(f\"{'PASS' if data else 'FAIL'}  superset: chart '{name}' has data  -- {detail}\")\n    return fails"
+          "src": "def register(s) -> tuple[int, dict[str, int]]:\n    db = find(s, \"database\", \"database_name\", DB_NAME) or post(s, \"/api/v1/database/\", {\n        \"database_name\": DB_NAME, \"sqlalchemy_uri\": DB_URI, \"expose_in_sqllab\": True,\n        \"allow_dml\": False, \"allow_file_upload\": False, \"allow_run_async\": False})[\"id\"]\n    ids = {}\n    for _, name, schema, table, (form, query) in CHARTS:\n        ids[name] = chart(s, dataset(s, db, schema, table), name, form, query)\n    listed = s.get(f\"{BASE}/api/v1/chart/\", params={\"q\": \"(page_size:100,columns:!(id,uuid))\"}).json()[\"result\"]\n    uuids = {c[\"id\"]: c[\"uuid\"] for c in listed}\n    for key in DASHBOARDS:\n        did = dashboard(s, key, [(ids[n], n, uuids[ids[n]]) for k, n, *_ in CHARTS if k == key])\n        say(f\"superset: dashboard '{DASHBOARDS[key][1]}' id {did}, {BASE}/superset/dashboard/{DASHBOARDS[key][0]}/\")\n    say(f\"superset: database id {db} ({DB_URI}, allow_dml false), {len(ids)} charts\")\n    return db, ids\n\n\ndef check(s, db: int, charts: dict[str, int]) -> int:\n    fails = 0\n    tests = [\n        (\"SELECT on gold returns rows\", \"SELECT season_id, p_home_given_decisive FROM gold.bq4_home_table \"\n                                        \"ORDER BY season_id\", True),\n        (\"INSERT is refused (read-only database)\", \"INSERT INTO gold.bq4_home_table (season_id) VALUES ('x')\", False),\n        (\"bronze is refused (svc_bi has no grant)\", \"SELECT count(*) FROM lake.bronze.zenodo_matches_raw\", False),\n    ]\n    for name, query, want in tests:\n        ok, detail = sql(s, db, query)\n        good = ok == want\n        fails += not good\n        say(f\"{'PASS' if good else 'FAIL'}  superset: {name}  -- {detail}\")\n    for name, cid in charts.items():\n        r = s.get(f\"{BASE}/api/v1/chart/{cid}/data/\")\n        data = r.json()[\"result\"][0][\"data\"] if r.ok else []\n        fails += not data\n        detail = f\"{len(data)} rows\" if data else f\"HTTP {r.status_code} {r.text[:200]}\"\n        say(f\"{'PASS' if data else 'FAIL'}  superset: chart '{name}' has data  -- {detail}\")\n    return fails"
         }
       ],
       "lessons": [
@@ -2148,12 +2148,13 @@
     ["README.md", 0, "cách chạy, bảng module → asset, kế hoạch đã khoá"],
     ["requirements.txt", 0, "gói ghim =="],
     ["requirements-lake.txt", 0, "dagster, dbt-duckdb ghim =="],
-    ["Makefile", 0, "up, smoke, run, test, down, clean, up-lite, run-lite"],
+    ["Makefile", 0, "up, smoke, run, test, down, clean, up-lite, run-lite, export-bi, import-bi"],
     [
       "infra/",
       0,
       "docker-compose.yml, .env.example, minio/init.sh, polaris/bootstrap.py, smoke.py, dagster/, superset/"
     ],
+    ["bi/superset/", 0, "epl_dashboards.zip: bản xuất hai dashboard Superset (make export-bi, make import-bi)"],
     [
       "orchestration/",
       0,
@@ -3502,5 +3503,57 @@
       "sign_html": "Superset không lên sau 1 giờ",
       "to_html": "giữ stack, nộp hình <code>results/fig/</code> từ <code>make run-lite</code>"
     }
+  ],
+  "panels": [
+    [
+      "Sản phẩm",
+      "BQ-1 flagged matches, variant A",
+      "bảng, từng dòng",
+      "gold.bq1_outliers_a",
+      "season_id, match_date, home_team, away_team, home_goals, away_goals, z_goals, z_sot, z_fouls, z_cards, d2, p_value, pattern; lọc flagged; xếp d2 giảm dần"
+    ],
+    [
+      "Sản phẩm",
+      "BQ-2 yellow cards before VAR: observed / expected",
+      "đường",
+      "gold.bq2_referee_anom",
+      "trục x expected; MAX(ratio), MAX(ldl_adjusted), MAX(udl_adjusted); lọc era = pre_var, metric = yellow"
+    ],
+    [
+      "Sản phẩm",
+      "BQ-3 manager changes vs permutation null",
+      "cột",
+      "gold.bq3_summary",
+      "trục x signal; mgr_coincide_share, mgr_null_mean_share, mgr_null_p95_share"
+    ],
+    [
+      "Sản phẩm",
+      "BQ-4 home wins among decisive matches",
+      "đường",
+      "gold.bq4_home_table",
+      "trục x season_id; MAX(p_home_given_decisive)"
+    ],
+    ["Data Health", "DQ rule violations", "cột", "gold.dq_results", "trục x rule_id; MAX(violations)"],
+    [
+      "Data Health",
+      "xG per season (DQ-301)",
+      "bảng, từng dòng",
+      "gold.dq_xg_seasons",
+      "season_id, with_xg, coverage, r_xg_goals, r_xg_sot, plausible, usable; lọc with_xg > 0"
+    ],
+    [
+      "Data Health",
+      "Ingest checks",
+      "bảng, từng dòng",
+      "ops.ingest_checks",
+      "checked_at, source_id, landing, rows_in, rows_bronze, rows_rejected, sha256, run_id; mới nhất trước"
+    ],
+    [
+      "Data Health",
+      "Pipeline runs",
+      "bảng, từng dòng",
+      "ops.pipeline_runs",
+      "finished_at, asset, seconds, rows_out, mode, run_id; mới nhất trước, 60 dòng"
+    ]
   ]
 }

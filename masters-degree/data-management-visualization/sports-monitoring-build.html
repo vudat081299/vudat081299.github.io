@@ -587,9 +587,12 @@ table.mini th{font-weight:600;background:var(--sunk)}
 <section id="truc-quan" class="block step">
   <h2>Trực quan</h2>
   <figure class="dg2"><div class="dg-host" data-dg="TQ1"></div>
-    <figcaption>Hai dashboard, chỉ đọc. Dashboard sản phẩm có một panel cho mỗi bảng <code>gold.bq*</code>, xếp theo bốn hồi; Data Health đọc <code>ops.*</code>.</figcaption></figure>
+    <figcaption>Hai dashboard, chỉ đọc. Dashboard sản phẩm có một panel cho mỗi BQ, xếp theo bốn hồi; Data Health đọc kết quả luật DQ, DQ-301 và <code>ops.*</code>.</figcaption></figure>
   <div class="s-learn"></div>
   <div class="s-core"></div>
+  <h3>Tám panel do <code>register.py</code> dựng</h3>
+  <p class="sub">Tên panel giữ tiếng Anh như trong starter. Lệnh: <code>make run</code> dựng; <code>make export-bi</code>, <code>make import-bi</code> xuất và nạp lại.</p>
+  <div class="tbl-wrap" data-tbl="panels"></div>
 </section>
 
 <section id="them-bq" class="block">
@@ -1441,6 +1444,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
         return [r[1] === 'season' ? 'Mùa ' + r[0] : r[0], r[5] === 'none' ? 'không kết luận' : r[5], r[6] == null ? '—' : r[6] + ' / ' + r[7], r[8] || '—',
           r[2] + ', ' + fmtF(r[4], 3), r[10] < 0.001 ? '< 0,001' : fmtF(r[10], 3), fmtF(r[11], 2)]; })); },
     limits: function () { return mkTable(['Mã', 'BQ', 'Giới hạn'], D.limits); },
+    panels: function () { return mkTable(['Dashboard', 'Panel', 'Loại', 'Dataset', 'Cột, lọc'], D.panels); },
     report: function () { return mkTable(['Chương', 'Tên', 'Nội dung'], D.report); },
     repo_map: function () { return mkTable(['Ở starter', 'Trong lakehouse'], D.repo_map); },
     add_example: function () { return mkTable(['Việc', 'Ở BQ-3', 'File'], D.add_bq.example.map(function (r) { return [r[0], { h: r[1] }, { h: r[2] }]; })); }
