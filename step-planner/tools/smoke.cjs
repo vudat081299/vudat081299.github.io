@@ -94,9 +94,9 @@ const check = (name, ok, detail = '') => {
   const groups = await page.$$eval('#start-templates > section', (ss) => ss.map((sc) => ({
     h: sc.querySelector(':scope > h3')?.textContent, labelled: document.getElementById(sc.getAttribute('aria-labelledby'))?.parentElement === sc,
     ids: [...sc.querySelectorAll(':scope > ul > li > button.tpl')].map((b) => b.dataset.tpl), loose: sc.querySelectorAll('.tpl').length })));
-  check('màn đầu: hai phần có đầu mục (General templates, Specific projects), mỗi thẻ một mục danh sách; it5425-sports ở phần hai',
+  check('màn đầu: hai phần có đầu mục (General templates, Specific projects), mỗi thẻ một mục danh sách; epl-performance-monitoring ở phần hai',
     groups.length === 2 && groups[0].h === 'General templates' && groups[1].h === 'Specific projects' && groups.every((g) => g.labelled && g.ids.length === g.loose)
-    && groups[0].ids.join() === genIds.join() && groups[1].ids.join() === specIds.join() && groups[1].ids.includes('it5425-sports')
+    && groups[0].ids.join() === genIds.join() && groups[1].ids.join() === specIds.join() && groups[1].ids.includes('epl-performance-monitoring')
     && groups[0].ids.includes('blank'), JSON.stringify(groups));
   // Bàn phím: Tab đi qua mọi thẻ mẫu theo thứ tự nhóm, từ phần một sang phần hai.
   await page.focus('#start .tpl');
@@ -1358,7 +1358,7 @@ const check = (name, ok, detail = '') => {
   }));
   check('390px màn đầu: hai phần mẫu, mỗi phần một cột trong lề 16px, không tràn ngang', startM.length === 2 && startM.every((x) => x.h && x.one && x.inside)
     && (await hOverflow(m.page)) === 0, JSON.stringify(startM));
-  await m.page.click('#start .tpl[data-tpl="it5425-sports"]');
+  await m.page.click('#start .tpl[data-tpl="epl-performance-monitoring"]');
   await m.page.waitForSelector('.step');
   const mob = await m.page.evaluate(() => {
     const row = document.querySelector('.step');
@@ -1478,10 +1478,10 @@ const check = (name, ok, detail = '') => {
   check('390px: tên dự án một dòng, cắt bớt', topH[1] < 40 && topH[0] < 70, topH.join(','));
   const chevs = await m.page.$$eval('.ws-notes summary, .step-notes summary', (ss) => ss.map((x) => `${getComputedStyle(x).display}:${x.querySelectorAll('svg.i use[href="#i-chev"]').length}`));
   check('ghi chú dự án và ghi chú bước: cùng biểu tượng chevron, không dấu tam giác của trình duyệt', chevs.every((x) => /^(inline-)?flex:1$/.test(x)), [...new Set(chevs)].join(','));
-  { // Mẫu it5425-sports: mỗi bước có ghi chú gập, mỗi ghi chú có ít nhất một link nguồn (https).
+  { // Mẫu epl-performance-monitoring: mỗi bước có ghi chú gập, mỗi ghi chú có ít nhất một link nguồn (https).
     const nSteps = (await cur(m.page)).steps.length;
     const notes = await m.page.$$eval('.step-notes', (ns) => ns.map((n) => [n.tagName, [...n.querySelectorAll('a')].filter((x) => x.href.startsWith('https://')).length]));
-    check('mẫu it5425-sports: ghi chú bước gập, mỗi bước có link nguồn', nSteps > 0 && notes.length === nSteps
+    check('mẫu epl-performance-monitoring: ghi chú bước gập, mỗi bước có link nguồn', nSteps > 0 && notes.length === nSteps
       && notes.every(([tag, n]) => tag === 'DETAILS' && n > 0), JSON.stringify(notes));
   }
   for (const d of ['#dlg-sub', '#dlg-export']) {
@@ -2313,7 +2313,7 @@ const check = (name, ok, detail = '') => {
   });
 
   /* ── System design, chọn kiến trúc (PLAN-042): chọn / bỏ bằng chuột và phím, focus ở lại, vòng focus chỉ cho phím; lưu qua tải
-   * lại; Apply path theo kiến trúc chọn; mẫu it5425-sports ra stack lakehouse; 390px không tràn ngang. ── */
+   * lại; Apply path theo kiến trúc chọn; mẫu epl-performance-monitoring ra stack lakehouse; 390px không tràn ngang. ── */
   await section('System design, chọn kiến trúc', async () => {
     const { ctx: cx, page: cp } = await open(1280, 900);
     await cp.click('#start .tpl[data-tpl="crisp-dm"]');
@@ -2378,11 +2378,11 @@ const check = (name, ok, detail = '') => {
     JSON.stringify({ notes, hard, sub }));
     await cx.close();
 
-    /* Mẫu it5425-sports: mọi khâu đã quyết sẵn (stack của nhóm: Zenodo + Wikipedia, Dagster, lakehouse), sơ đồ đủ nút, không cảnh báo, không chấm đỏ; kiến trúc chọn
+    /* Mẫu epl-performance-monitoring: mọi khâu đã quyết sẵn (stack của nhóm: Zenodo + Wikipedia, Dagster, lakehouse), sơ đồ đủ nút, không cảnh báo, không chấm đỏ; kiến trúc chọn
      * sẵn; Apply path không đổi khâu nào. */
     for (const [w, hh] of [[1280, 900], [390, 844]]) {
       const { ctx: ix, page: ip } = await open(w, hh);
-      await ip.click('#start .tpl[data-tpl="it5425-sports"]');
+      await ip.click('#start .tpl[data-tpl="epl-performance-monitoring"]');
       await ip.waitForSelector('#sd-fig svg');
       const fresh = await ip.evaluate(() => ({
         nodes: [...document.querySelectorAll('#sd-fig .sd-node[data-stage]')].map((g) => g.dataset.stage),
@@ -2390,7 +2390,7 @@ const check = (name, ok, detail = '') => {
         warns: document.getElementById('sd-warns').hidden,
         red: document.querySelectorAll('.io-dot.bad').length }));
       const d0 = (await cur(ip)).design;
-      check(`mẫu it5425-sports ${w}px: dự án mới có stack đã quyết ở mọi khâu, sơ đồ đủ nút, không nút / đường trống, không cảnh báo, không chấm đỏ`,
+      check(`mẫu epl-performance-monitoring ${w}px: dự án mới có stack đã quyết ở mọi khâu, sơ đồ đủ nút, không nút / đường trống, không cảnh báo, không chấm đỏ`,
         ['source', 'ingest', 'raw', 'process', 'validate', 'store', 'app', 'package', 'host', 'monitor'].every((id) => fresh.nodes.includes(id))
         && !['label', 'train', 'track', 'search', 'serve'].some((id) => fresh.nodes.includes(id)) && fresh.open === 0 && fresh.warns && fresh.red === 0
         && d0.stages.ingest.pick.join() === 'dagster' && d0.stages.source.pick.join('+') === 'open-data+web-scraping'
@@ -2401,11 +2401,11 @@ const check = (name, ok, detail = '') => {
       const st = await ip.evaluate(() => ({
         checked: Object.fromEntries([...document.querySelectorAll('#sd-pane input[data-arch-pick]:checked')].map((i) => [i.dataset.archPick, i.value])),
         info: [...document.querySelectorAll('#sd-pane [data-arch-info]')].map((x) => x.dataset.archInfo),
-        preset: !!document.querySelector('#sd-pane [data-preset="it5425-sports"]'),
+        preset: !!document.querySelector('#sd-pane [data-preset="epl-performance-monitoring"]'),
         why: document.querySelector('#sd-pane input[data-arch-why="storage"]')?.value || '',
         over: document.getElementById('dlg-sd').scrollWidth - document.getElementById('dlg-sd').clientWidth
           + document.getElementById('sd-pane').scrollWidth - document.getElementById('sd-pane').clientWidth }));
-      check(`mẫu it5425-sports ${w}px: kiến trúc chọn sẵn (lakehouse, medallion, batch ELT) trùng gợi ý từ các khâu đã quyết (không dòng nhắc), không tràn ngang`,
+      check(`mẫu epl-performance-monitoring ${w}px: kiến trúc chọn sẵn (lakehouse, medallion, batch ELT) trùng gợi ý từ các khâu đã quyết (không dòng nhắc), không tràn ngang`,
         st.checked.storage === 'lakehouse' && st.checked.layers === 'medallion' && st.checked.processing === 'batch-elt' && st.checked.ml === ''
         && !st.info.length && st.preset && /lakehouse có chủ đích/.test(st.why) && st.over <= 2, JSON.stringify(st));
       if (w === 1280) {
@@ -2415,7 +2415,7 @@ const check = (name, ok, detail = '') => {
           why: x.querySelector('.log-why')?.textContent || '', tag: x.querySelector('.log-auto')?.textContent || '' })));
         const arch = (rows) => rows.filter((r) => r.d.startsWith('Architecture · '));
         const l0 = arch(await logRows());
-        check('mẫu it5425-sports: nhật ký có sẵn một dòng mỗi kiến trúc chọn (Lakehouse kèm lý do, Medallion, Batch ELT), ghi "From System design"',
+        check('mẫu epl-performance-monitoring: nhật ký có sẵn một dòng mỗi kiến trúc chọn (Lakehouse kèm lý do, Medallion, Batch ELT), ghi "From System design"',
           l0.length === 3 && l0.every((r) => r.tag === 'From System design')
           && /lakehouse có chủ đích/.test(l0.find((r) => r.d === 'Architecture · Where the data lives: Lakehouse')?.why || '')
           && l0.some((r) => r.d === 'Architecture · How data is processed: Batch ELT'), JSON.stringify(l0));
@@ -2432,13 +2432,13 @@ const check = (name, ok, detail = '') => {
         await ip.click('#sd-nav [data-at="0"]');
         await ip.click('#sd-pane [data-apply]');
         const d = (await cur(ip)).design;
-        check('mẫu it5425-sports: Apply path không đổi khâu nào (khâu đã quyết đứng trên kiến trúc, hồ sơ)',
+        check('mẫu epl-performance-monitoring: Apply path không đổi khâu nào (khâu đã quyết đứng trên kiến trúc, hồ sơ)',
           JSON.stringify(d.stages) === JSON.stringify(d0.stages) && /every stage is already decided/.test(await ip.textContent('#sd-pane .sd-applied')));
-        check('mẫu it5425-sports: sau Apply path không có cảnh báo trên trang', await ip.$eval('#sd-warns', (u) => u.hidden));
+        check('mẫu epl-performance-monitoring: sau Apply path không có cảnh báo trên trang', await ip.$eval('#sd-warns', (u) => u.hidden));
         await ip.click('#sd-nav [data-at="4"]'); // trang khâu Ingestion (khâu thứ hai)
         const presetTip = await ip.$('#sd-pane [data-preset-stage="ingest"]');
         await ip.$eval('#sd-pane [data-opt="prefect"] input', (i) => i.click()); // phương án khác nằm trong phần gập
-        check('mẫu it5425-sports: khâu còn như mẫu ghi "Preset from template"; đổi phương án thì thôi ghi',
+        check('mẫu epl-performance-monitoring: khâu còn như mẫu ghi "Preset from template"; đổi phương án thì thôi ghi',
           !!presetTip && !(await ip.$('#sd-pane [data-preset-stage="ingest"]')));
         await ip.keyboard.press('Escape');
       }

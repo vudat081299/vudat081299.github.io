@@ -919,16 +919,16 @@ check('Markdown: __ dính chữ phía sau không đóng in đậm', under('a = x
   const PRESET_ARCH = {
     'crisp-dm': { storage: null, layers: null, processing: null, app: null, ml: null },
     'big-data-ds': { storage: 'lakehouse', layers: 'medallion', processing: 'streaming' },
-    'it5425-sports': { storage: 'lakehouse', layers: 'medallion', processing: 'batch-elt', app: 'static-report', ml: '' },
+    'epl-performance-monitoring': { storage: 'lakehouse', layers: 'medallion', processing: 'batch-elt', app: 'static-report', ml: '' },
     'stats-report': { storage: 'files-db', layers: 'two-layers', processing: 'batch-etl', app: 'static-report' },
     'app-feature': { app: 'client-server' },
     'data-pipeline': { layers: 'medallion', processing: 'batch-etl', app: 'static-report' },
     'lakehouse-oss': { storage: 'lakehouse', layers: 'medallion', processing: 'batch-elt', app: 'static-report' },
   };
-  /* Kiến trúc mẫu chọn sẵn (PLAN-042): chỉ khi đúng ý mẫu — lakehouse-oss là lakehouse có medallion; it5425-sports cố ý dựng
+  /* Kiến trúc mẫu chọn sẵn (PLAN-042): chỉ khi đúng ý mẫu — lakehouse-oss là lakehouse có medallion; epl-performance-monitoring cố ý dựng
    * lakehouse cho dữ liệu nhỏ để học quản trị dữ liệu. Mẫu khác để trống. */
   const PRESET_CHOSEN = {
-    'it5425-sports': { storage: 'lakehouse', layers: 'medallion', processing: 'batch-elt' },
+    'epl-performance-monitoring': { storage: 'lakehouse', layers: 'medallion', processing: 'batch-elt' },
     'lakehouse-oss': { storage: 'lakehouse', layers: 'medallion' },
   };
   const stageOf = (id) => cat.stages.find((x) => x.id === id);
@@ -983,33 +983,33 @@ check('Markdown: __ dính chữ phía sau không đóng in đậm', under('a = x
   check('mẫu đặt sẵn stats-report: Apply path ra thư mục dự án, notebook + báo cáo, không phục vụ model; nhóm model thành không cần',
     pick('stats-report', 'raw') === 'project-folder' && pick('stats-report', 'app') === 'notebook-report' && pick('stats-report', 'serve') === 'skip'
     && archAdvice(cat, plans['stats-report']).find((a) => a.family === 'ml').id === '');
-  /* it5425-sports (PLAN-045, PLAN-042, PLAN-033): mẫu mang stack nhóm đã quyết ở mọi khâu (Zenodo + Wikipedia, Dagster, MinIO + Iceberg
+  /* epl-performance-monitoring (PLAN-045, PLAN-042, PLAN-033): mẫu mang stack nhóm đã quyết ở mọi khâu (Zenodo + Wikipedia, Dagster, MinIO + Iceberg
    * + Polaris, dbt + DuckDB, dbt tests, Superset): dự án mới không còn khâu nào chưa quyết, không luật báo, sơ đồ đủ nút; Apply path không đổi gì. */
-  const t54 = templates.find((x) => x.id === 'it5425-sports');
-  const w54 = fromTemplate(t54).design;
-  const got54 = Object.fromEntries(cat.stages.map((s) => [s.id, w54.stages[s.id]?.skip ? 'skip'
-    : [...(w54.stages[s.id]?.pick || []), ...(w54.stages[s.id]?.own ? ['own'] : [])].join('+')]));
-  const nodes54 = diagramNodes(cat, w54);
-  const all54 = [...nodes54.flow, ...nodes54.ops];
-  check('mẫu it5425-sports: dự án mới có mọi khâu đã quyết (chọn hay Not needed), không luật báo kể cả lời nhắc, sơ đồ đủ nút, không nút trống',
-    cat.stages.every((s) => stageState(w54, s.id) !== 'open') && !warnings(cat, w54).length
-    && ['source', 'ingest', 'raw', 'process', 'validate', 'store', 'app', 'package', 'host', 'monitor'].every((id) => all54.some((n) => n.id === id))
-    && !all54.some((n) => n.open) && flowEdges(cat, w54).length === nodes54.flow.length - 2
-    && eq(got54, { source: 'open-data+web-scraping', ingest: 'dagster', raw: 'minio+iceberg+polaris', process: 'dbt+duckdb', validate: 'dbt-tests',
+  const tEpl = templates.find((x) => x.id === 'epl-performance-monitoring');
+  const wEpl = fromTemplate(tEpl).design;
+  const gotEpl = Object.fromEntries(cat.stages.map((s) => [s.id, wEpl.stages[s.id]?.skip ? 'skip'
+    : [...(wEpl.stages[s.id]?.pick || []), ...(wEpl.stages[s.id]?.own ? ['own'] : [])].join('+')]));
+  const nodesEpl = diagramNodes(cat, wEpl);
+  const allEpl = [...nodesEpl.flow, ...nodesEpl.ops];
+  check('mẫu epl-performance-monitoring: dự án mới có mọi khâu đã quyết (chọn hay Not needed), không luật báo kể cả lời nhắc, sơ đồ đủ nút, không nút trống',
+    cat.stages.every((s) => stageState(wEpl, s.id) !== 'open') && !warnings(cat, wEpl).length
+    && ['source', 'ingest', 'raw', 'process', 'validate', 'store', 'app', 'package', 'host', 'monitor'].every((id) => allEpl.some((n) => n.id === id))
+    && !allEpl.some((n) => n.open) && flowEdges(cat, wEpl).length === nodesEpl.flow.length - 2
+    && eq(gotEpl, { source: 'open-data+web-scraping', ingest: 'dagster', raw: 'minio+iceberg+polaris', process: 'dbt+duckdb', validate: 'dbt-tests',
       store: 'duckdb-iceberg', label: 'skip', train: 'skip', track: 'skip', search: 'skip', serve: 'skip', app: 'superset',
-      package: 'docker-compose', host: 'own-server', monitor: 'logs-weekly' }), JSON.stringify(got54));
-  const ap54 = applyPath(cat, w54, 'pipeline');
-  check('mẫu it5425-sports: Apply path không đổi khâu nào (khâu đã quyết > kiến trúc chọn > hồ sơ); khâu còn như mẫu thì là đặt sẵn, đổi phương án thì thôi',
-    !ap54.filled.length && !ap54.skipped.length && eq(ap54.next.stages, w54.stages)
-    && cat.stages.every((s) => isPresetStage(w54, presetDesign(t54), s.id))
-    && !isPresetStage({ ...w54, stages: { ...w54.stages, ingest: { ...w54.stages.ingest, pick: ['prefect'] } } }, presetDesign(t54), 'ingest')
-    && isPresetStage({ ...w54, stages: { ...w54.stages, ingest: { ...w54.stages.ingest, note: 'khác' } } }, presetDesign(t54), 'ingest')
-    && !isPresetStage(w54, presetDesign(templates.find((x) => x.id === 'lakehouse-oss')), 'raw'));
+      package: 'docker-compose', host: 'own-server', monitor: 'logs-weekly' }), JSON.stringify(gotEpl));
+  const apEpl = applyPath(cat, wEpl, 'pipeline');
+  check('mẫu epl-performance-monitoring: Apply path không đổi khâu nào (khâu đã quyết > kiến trúc chọn > hồ sơ); khâu còn như mẫu thì là đặt sẵn, đổi phương án thì thôi',
+    !apEpl.filled.length && !apEpl.skipped.length && eq(apEpl.next.stages, wEpl.stages)
+    && cat.stages.every((s) => isPresetStage(wEpl, presetDesign(tEpl), s.id))
+    && !isPresetStage({ ...wEpl, stages: { ...wEpl.stages, ingest: { ...wEpl.stages.ingest, pick: ['prefect'] } } }, presetDesign(tEpl), 'ingest')
+    && isPresetStage({ ...wEpl, stages: { ...wEpl.stages, ingest: { ...wEpl.stages.ingest, note: 'khác' } } }, presetDesign(tEpl), 'ingest')
+    && !isPresetStage(wEpl, presetDesign(templates.find((x) => x.id === 'lakehouse-oss')), 'raw'));
   /* Thiếu khâu đã quyết: Apply path theo kiến trúc chọn vẫn ra stack lakehouse (khâu đã quyết > kiến trúc chọn > hồ sơ). */
-  const bare54 = applyPath(cat, normDesign({ ...w54, stages: {} }), 'pipeline').next.stages;
-  check('mẫu it5425-sports không khâu đặt sẵn: Apply path theo kiến trúc chọn ra MinIO + Iceberg + Polaris, dbt, DuckDB trên Iceberg, Superset',
-    eq(bare54.raw.pick, ['minio', 'iceberg', 'polaris']) && eq(bare54.process.pick, ['dbt']) && eq(bare54.store.pick, ['duckdb-iceberg'])
-    && eq(bare54.app.pick, ['superset']), JSON.stringify(bare54));
+  const bareEpl = applyPath(cat, normDesign({ ...wEpl, stages: {} }), 'pipeline').next.stages;
+  check('mẫu epl-performance-monitoring không khâu đặt sẵn: Apply path theo kiến trúc chọn ra MinIO + Iceberg + Polaris, dbt, DuckDB trên Iceberg, Superset',
+    eq(bareEpl.raw.pick, ['minio', 'iceberg', 'polaris']) && eq(bareEpl.process.pick, ['dbt']) && eq(bareEpl.store.pick, ['duckdb-iceberg'])
+    && eq(bareEpl.app.pick, ['superset']), JSON.stringify(bareEpl));
   check('mẫu đặt sẵn data-pipeline: Apply path có lịch chạy và cổng chất lượng', !!pick('data-pipeline', 'ingest') && !!pick('data-pipeline', 'validate'));
   const bd = effProfile(cat, fromTemplate(templates.find((t) => t.id === 'big-data-ds')).design);
   check('mẫu đặt sẵn big-data-ds: khâu xử lý gợi ý công cụ stream của cụm, Spark MLlib hợp hồ sơ, pandas thì không',
@@ -1026,8 +1026,8 @@ check('Markdown: __ dính chữ phía sau không đóng in đậm', under('a = x
       .filter((d) => isOpen(d, 'train') && isOpen(d, 'serve') && effProfile(cat, d).ai !== 'llm' && mlOf(d) !== null)
       .map((d) => `${t.id}${d.path ? '/' + d.path : ''}: ${mlOf(d)}`);
   });
-  check('mẫu đặt sẵn: chưa quyết Training, Serving thì không gợi ý kiến trúc model (it5425-sports, app-feature, stats-report, data-pipeline, lakehouse-oss)',
-    !mlBad.length && mlOf(plans['it5425-sports']) === '' && mlOf(plans['data-pipeline']) === null && mlOf(plans['lakehouse-oss']) === null, mlBad.join(' | '));
+  check('mẫu đặt sẵn: chưa quyết Training, Serving thì không gợi ý kiến trúc model (epl-performance-monitoring, app-feature, stats-report, data-pipeline, lakehouse-oss)',
+    !mlBad.length && mlOf(plans['epl-performance-monitoring']) === '' && mlOf(plans['data-pipeline']) === null && mlOf(plans['lakehouse-oss']) === null, mlBad.join(' | '));
   /* big-data-ds với lối pipeline: kho phân tích không phải BigQuery đọc R2; giám sát lag Kafka; xử lý bằng công cụ stream của cụm. */
   const bdTpl = templates.find((t) => t.id === 'big-data-ds');
   const bdPipe = applyPath(cat, fromTemplate(bdTpl).design, 'pipeline').next;
@@ -1903,12 +1903,22 @@ function designSnapshot(cat) {
     return a.chosen === 'monolith' && a.viaPath && !stageLists(cat, normDesign({ path: 'demo' }), 'serve', false).length;
   })());
   /* Mẫu đặt sẵn kiến trúc: dự án mới mang kiến trúc của mẫu; đổi một kiến trúc thì không còn là bộ đặt sẵn. */
-  const t = templates.find((x) => x.id === 'it5425-sports');
+  const t = templates.find((x) => x.id === 'epl-performance-monitoring');
   const tw = fromTemplate(t), pre = presetDesign(t);
-  check('kiến trúc chọn: mẫu it5425-sports đặt sẵn lakehouse, medallion, batch ELT; đổi kiến trúc thì thôi là bộ đặt sẵn',
+  check('kiến trúc chọn: mẫu epl-performance-monitoring đặt sẵn lakehouse, medallion, batch ELT; đổi kiến trúc thì thôi là bộ đặt sẵn',
     eq(tw.design.arch, { storage: 'lakehouse', layers: 'medallion', processing: 'batch-elt' }) && isPreset(tw.design, pre) && /lakehouse có chủ đích/.test(tw.design.archWhy.storage)
     && !isPreset({ ...tw.design, archWhy: {} }, pre)
     && !isPreset({ ...tw.design, arch: { ...tw.design.arch, processing: 'batch-etl' } }, pre) && !isPreset({ ...tw.design, arch: {} }, pre));
+}
+
+{ /* Id mẫu đã đổi (TPL_ALIAS): dự án lưu trong trình duyệt, file JSON, file Markdown mang id cũ mở ra với id mới, vẫn là bộ đặt sẵn. */
+  const t = templates.find((x) => x.id === 'epl-performance-monitoring');
+  const old = { ...fromTemplate(t), templateId: 'it5425-sports' };
+  const md = toMarkdown(old), viaJson = parseImport(JSON.stringify(old)).workspaces[0];
+  check('id mẫu cũ it5425-sports: lưu, nhập JSON, nhập Markdown đều đọc thành epl-performance-monitoring; id khác giữ nguyên',
+    md.includes('> Template: it5425-sports') && normWorkspace(old).templateId === t.id && viaJson.templateId === t.id
+    && isPreset(viaJson.design, presetDesign(t)) && parseImport(md).workspaces[0].templateId === t.id
+    && normWorkspace({ templateId: 'crisp-dm' }).templateId === 'crisp-dm' && normWorkspace({}).templateId === '', md.slice(0, 200));
 }
 
 { /* Kiến trúc chọn vào nhật ký quyết định (PLAN-005, PLAN-042): một dòng mỗi nhóm `Architecture · nhóm: kiến trúc`, lý do là
@@ -1935,9 +1945,9 @@ function designSnapshot(cat) {
   check('nhật ký kiến trúc: nhóm app chọn qua lối cũng ghi', viaPath.length === 1 && viaPath[0].decision === 'Architecture · How people use the results: Single app (monolith)'
     && viaPath[0].why === 'Một app là đủ', JSON.stringify(viaPath));
   /* Tạo từ mẫu có danh mục: kiến trúc mẫu chọn sẵn có sẵn trong nhật ký; không danh mục (test cũ, danh mục chưa nạp): nhật ký trống. */
-  const t = templates.find((x) => x.id === 'it5425-sports');
+  const t = templates.find((x) => x.id === 'epl-performance-monitoring');
   const ws = fromTemplate(t, '', cat);
-  check('nhật ký kiến trúc: dự án mới từ it5425-sports có ba dòng (Lakehouse kèm lý do, Medallion, Batch ELT), có id, không gắn bước',
+  check('nhật ký kiến trúc: dự án mới từ epl-performance-monitoring có ba dòng (Lakehouse kèm lý do, Medallion, Batch ELT), có id, không gắn bước',
     eq(ws.log.map((l) => l.decision), ['Architecture · Where the data lives: Lakehouse', 'Architecture · How tables are layered: Medallion (bronze / silver / gold)',
       'Architecture · How data is processed: Batch ELT'])
     && /lakehouse có chủ đích/.test(ws.log[0].why) && ws.log.every((l) => l.id && !l.stepId && !syncArchLog(cat, ws.design, ws.log, '2099-01-01').changed)

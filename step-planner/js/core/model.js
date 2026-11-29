@@ -4,8 +4,8 @@
    tên không trùng, tạo dự án từ mẫu (fromTemplate), nhóm mẫu (tplGroups).
    Xuất: STATUSES, STATUS_LABEL, MARK, FROM_MARK, STATUS_HINT, REASON_LABEL, hasReason, outOfScope, nextStatus, setStatus,
      needsEvidence, FORMAT, VERSION, MD_VERSION, APP_NAME, LOG_HEADING, LOOSE_STEP, uid, today, parseDate, isObj, oneLine,
-     multiLine, safeUrl, normDoc, normOut, subOutsOf, SD_KEPT, normSub, normStep, normLog, normWorkspace, EDIT_FIELDS, pick,
-     mergeEdit, freshCopy, uniqueName, fromTemplate, TPL_GROUPS, tplGroups.
+     multiLine, safeUrl, normDoc, normOut, subOutsOf, SD_KEPT, normSub, normStep, normLog, TPL_ALIAS, normWorkspace, EDIT_FIELDS,
+     pick, mergeEdit, freshCopy, uniqueName, fromTemplate, TPL_GROUPS, tplGroups.
    Dùng: core/design.js, core/handoffs.js. */
 import { normDesign, presetDesign, syncArchLog } from './design.js';
 import { holders } from './handoffs.js';
@@ -201,6 +201,11 @@ export function normLog(o) {
   };
 }
 
+/* Id mẫu đã đổi: dự án lưu trong trình duyệt, file JSON hay Markdown mang id cũ vẫn trỏ tới mẫu (tên mẫu ở danh sách dự án, "Preset"). */
+export const TPL_ALIAS = { 'it5425-sports': 'epl-performance-monitoring' };
+/** @param {any} v */
+const tplId = (v) => { const s = oneLine(v); return Object.hasOwn(TPL_ALIAS, s) ? TPL_ALIAS[s] : s; };
+
 /** @param {any} o */
 export function normWorkspace(o) {
   const x = isObj(o) ? o : {};
@@ -223,7 +228,7 @@ export function normWorkspace(o) {
   return {
     id: idOr(x.id, 'w'),
     name: oneLine(x.name) || 'Project',
-    templateId: oneLine(x.templateId),
+    templateId: tplId(x.templateId),
     createdAt: isoOr(x.createdAt),
     updatedAt: isoOr(x.updatedAt),
     notes: multiLine(x.notes),
