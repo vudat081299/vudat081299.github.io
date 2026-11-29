@@ -983,8 +983,8 @@ check('Markdown: __ dính chữ phía sau không đóng in đậm', under('a = x
   check('mẫu đặt sẵn stats-report: Apply path ra thư mục dự án, notebook + báo cáo, không phục vụ model; nhóm model thành không cần',
     pick('stats-report', 'raw') === 'project-folder' && pick('stats-report', 'app') === 'notebook-report' && pick('stats-report', 'serve') === 'skip'
     && archAdvice(cat, plans['stats-report']).find((a) => a.family === 'ml').id === '');
-  /* it5425-sports (PLAN-041, PLAN-042, PLAN-033): mẫu mang stack nhóm đã quyết ở mọi khâu: dự án mới không còn khâu nào chưa quyết,
-   * không luật báo, sơ đồ đủ nút; Apply path không đổi gì. */
+  /* it5425-sports (PLAN-045, PLAN-042, PLAN-033): mẫu mang stack nhóm đã quyết ở mọi khâu (Zenodo + Wikipedia, Dagster, MinIO + Iceberg
+   * + Polaris, dbt + DuckDB, dbt tests, Superset): dự án mới không còn khâu nào chưa quyết, không luật báo, sơ đồ đủ nút; Apply path không đổi gì. */
   const t54 = templates.find((x) => x.id === 'it5425-sports');
   const w54 = fromTemplate(t54).design;
   const got54 = Object.fromEntries(cat.stages.map((s) => [s.id, w54.stages[s.id]?.skip ? 'skip'
@@ -995,7 +995,7 @@ check('Markdown: __ dính chữ phía sau không đóng in đậm', under('a = x
     cat.stages.every((s) => stageState(w54, s.id) !== 'open') && !warnings(cat, w54).length
     && ['source', 'ingest', 'raw', 'process', 'validate', 'store', 'app', 'package', 'host', 'monitor'].every((id) => all54.some((n) => n.id === id))
     && !all54.some((n) => n.open) && flowEdges(cat, w54).length === nodes54.flow.length - 2
-    && eq(got54, { source: 'web-scraping+own', ingest: 'cron', raw: 'minio+iceberg+polaris', process: 'dbt+duckdb', validate: 'dbt-tests',
+    && eq(got54, { source: 'open-data+web-scraping', ingest: 'dagster', raw: 'minio+iceberg+polaris', process: 'dbt+duckdb', validate: 'dbt-tests',
       store: 'duckdb-iceberg', label: 'skip', train: 'skip', track: 'skip', search: 'skip', serve: 'skip', app: 'superset',
       package: 'docker-compose', host: 'own-server', monitor: 'logs-weekly' }), JSON.stringify(got54));
   const ap54 = applyPath(cat, w54, 'pipeline');

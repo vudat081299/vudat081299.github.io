@@ -2378,7 +2378,7 @@ const check = (name, ok, detail = '') => {
     JSON.stringify({ notes, hard, sub }));
     await cx.close();
 
-    /* Mẫu it5425-sports: mọi khâu đã quyết sẵn (stack của nhóm), sơ đồ đủ nút, không cảnh báo, không chấm đỏ; kiến trúc chọn
+    /* Mẫu it5425-sports: mọi khâu đã quyết sẵn (stack của nhóm: Zenodo + Wikipedia, Dagster, lakehouse), sơ đồ đủ nút, không cảnh báo, không chấm đỏ; kiến trúc chọn
      * sẵn; Apply path không đổi khâu nào. */
     for (const [w, hh] of [[1280, 900], [390, 844]]) {
       const { ctx: ix, page: ip } = await open(w, hh);
@@ -2393,7 +2393,8 @@ const check = (name, ok, detail = '') => {
       check(`mẫu it5425-sports ${w}px: dự án mới có stack đã quyết ở mọi khâu, sơ đồ đủ nút, không nút / đường trống, không cảnh báo, không chấm đỏ`,
         ['source', 'ingest', 'raw', 'process', 'validate', 'store', 'app', 'package', 'host', 'monitor'].every((id) => fresh.nodes.includes(id))
         && !['label', 'train', 'track', 'search', 'serve'].some((id) => fresh.nodes.includes(id)) && fresh.open === 0 && fresh.warns && fresh.red === 0
-        && d0.stages.ingest.pick.join() === 'cron' && d0.stages.raw.pick.join('+') === 'minio+iceberg+polaris' && d0.stages.train.skip,
+        && d0.stages.ingest.pick.join() === 'dagster' && d0.stages.source.pick.join('+') === 'open-data+web-scraping'
+        && d0.stages.raw.pick.join('+') === 'minio+iceberg+polaris' && d0.stages.train.skip,
       JSON.stringify(fresh));
       await ip.click('#sd-arch [data-arch-open]');
       await ip.waitForSelector('#dlg-sd[open] .sd-fam');
