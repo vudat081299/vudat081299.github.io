@@ -910,7 +910,7 @@
       "group": "specific",
       "name": "Giám sát Premier League 2000–2026 (EPL Performance Monitoring)",
       "output": "Đồ án môn IT5425 · demo",
-      "description": "Chọn khi làm đồ án môn IT5425 Data Management and Visualization một mình. Mẫu là checklist: mỗi bước một link sang trang học (giải thích, lệnh, số đích); ô ghi chú để bạn ghi số mình ra, quyết định vào Decision log, link commit vào Evidence. Nền tảng lakehouse dựng một lần, rồi bốn BQ của Part 1 và công thức thêm BQ. Thiếu thời gian: Skip bước luồng (Kafka + Spark).",
+      "description": "Chọn khi làm đồ án môn IT5425 Data Management and Visualization. Mẫu là checklist: mỗi bước một link sang trang học (giải thích, lệnh, số đích); ô ghi chú để bạn ghi số mình ra, quyết định vào Decision log, link commit vào Evidence. Nền tảng lakehouse dựng một lần, rồi bốn BQ của Part 1 và công thức thêm BQ. Thiếu thời gian: Skip bước luồng (Kafka + Spark).",
       "design": {
         "path": "pipeline",
         "profile": {

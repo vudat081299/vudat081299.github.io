@@ -19,7 +19,7 @@
       "title": "Khởi động",
       "layer": "khung",
       "tpl": [1],
-      "q": "Trang này, mẫu trong Step Planner và starter dùng thế nào khi làm một mình?",
+      "q": "Trang này, mẫu trong Step Planner và starter dùng thế nào?",
       "in_html": "Tài liệu nhóm (bản chép <a href=\"https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/project/premier-league-tracker\"><code>project/premier-league-tracker/</code></a>), mẫu “Giám sát Premier League 2000–2026” (<code>epl-performance-monitoring</code>) của Step Planner, thư mục <a href=\"https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/starter\"><code>starter/</code></a>.",
       "out_html": "Máy có Docker, Python 3.13, git; starter chạy xong trên máy bạn và ra đúng bảng <a href=\"#so-phai-ra\">Số phải ra</a>; một dự án trong Step Planner tạo từ mẫu <code>epl-performance-monitoring</code>.",
       "learn": [
@@ -29,7 +29,7 @@
         },
         {
           "title": "Đáp án tham chiếu",
-          "core_html": "Một phân tích thống kê có nhiều chỗ lệch nhỏ: cách xếp các trận cùng giờ, cách tính MAD khi bằng 0, seed của mô phỏng. Starter đã chạy trên dữ liệu thật ngày 29/11/2026; số của nó ở bảng <a href=\"#so-phai-ra\">Số phải ra</a>. Số của bạn lệch thì một trong hai bên có lỗi: tìm ra, ghi lại. Số đếm phải trùng hẳn; số từ mô phỏng được lệch ở chữ số thứ ba nếu seed hay thứ tự rút khác.",
+          "core_html": "Một phân tích thống kê có nhiều chỗ lệch nhỏ: cách xếp các trận cùng giờ, cách tính MAD khi bằng 0, seed của mô phỏng. Số của starter trên dữ liệu thật ở bảng <a href=\"#so-phai-ra\">Số phải ra</a>. Số của bạn lệch thì một trong hai bên có lỗi: tìm ra, ghi lại. Số đếm phải trùng hẳn; số từ mô phỏng được lệch ở chữ số thứ ba nếu seed hay thứ tự rút khác.",
           "more_label": "Chạy starter ngay bây giờ có làm hỏng việc khoá kế hoạch không?",
           "more_html": "<p>Không. Lượt chạy ở mục này là để xem đáp án chạy và để có số mà so. Kế hoạch của bạn vẫn khoá ở mục <a href=\"#ke-hoach-phan-tich\">Kế hoạch phân tích</a>, trước khi bạn chạy phương pháp của mình trên dữ liệu thật; báo cáo ghi rõ tham số lấy từ starter.</p>"
         }
@@ -54,29 +54,18 @@
         },
         {
           "trap_html": "Đọc hết trang này rồi mới bắt đầu làm.",
-          "fix_html": "Đọc một mục, làm mục ấy, so số, rồi sang mục sau; khung bên cạnh cho biết bạn đang ở đâu."
+          "fix_html": "Đọc một mục, làm mục ấy, so số, rồi sang mục sau."
         }
       ],
       "decisions": [
         {
           "topic": "Thứ tự làm",
-          "pick_html": "Theo thứ tự mục của trang, cũng là thứ tự bước của mẫu: hạ tầng trước, dữ liệu sau, phương pháp sau cùng; luồng (Phase 2) tuỳ chọn.",
+          "pick_html": "Theo thứ tự bước của mẫu: hạ tầng trước, dữ liệu sau, phương pháp sau cùng; luồng (Phase 2) tuỳ chọn.",
           "alts": [
             {
               "name_html": "Làm bốn BQ trước, hạ tầng sau",
               "why_html": "Code phương pháp viết trên CSV tự đọc phải viết lại khi vào lakehouse; số không truy được về lượt chạy.",
               "when_html": "Hạn nộp rất gần: lấy kết quả từ starter, dựng lakehouse sau và ghi rõ trong báo cáo."
-            }
-          ]
-        },
-        {
-          "topic": "Một mình hay chia vai",
-          "pick_html": "Một người làm cả. Mọi quyết định (tham số, ngưỡng, bỏ công cụ, đổi kế hoạch) ghi vào Decision log của dự án kèm lý do.",
-          "alts": [
-            {
-              "name_html": "Chia vai theo tầng: dữ liệu, phương pháp, BI",
-              "why_html": "Không có người để chia; chia vai chỉ thêm việc chờ nhau.",
-              "when_html": "Cả nhóm cùng làm một repo: tầng nền tảng một người, mỗi BQ một người."
             }
           ]
         }
@@ -523,7 +512,7 @@
           "title": "Chặn, gắn cờ hay sửa",
           "core_html": "Lỗi làm sai mọi phép tính (trùng trận, thiếu tỉ số) thì chặn. Lỗi có giải thích, hoặc chỉ ảnh hưởng một BQ, thì gắn cờ, giữ dòng, để phương pháp xử lý. Lỗi làm hỏng một cột ở vài mùa thì cách ly cột ấy ở các mùa đó: chạy tiếp, phân tích bỏ cột. Không sửa tay file gốc: sửa trong code Silver và đếm.",
           "more_label": "Ba ví dụ thật",
-          "more_html": "<p>Lần chạy đầu, DQ-004 chặn vì giờ bóng lăn ghi <code>18:30:</code> (Southampton–QPR, 02/03/2013). Silver sửa thành 18:30, đặt cờ <code>kickoff_repaired</code>, DQ-108 đếm 1 dòng. Ví dụ gắn cờ: DQ-101, sút trúng đích nhiều hơn tổng cú sút ở 3 trận; giữ dòng vì không biết số nào sai.</p><p>Ví dụ cách ly, và là chỗ chính của chuyện xG trên trang: DQ-301 tính tương quan của xG với bàn thắng và với sút trúng đích trong từng mùa. 2018/19: 0,56 và 0,65; từ 2019/20: 0,01–0,09, dù mùa nào cũng đủ xG. 2.660 trận ấy chỉ có 777 cặp (xG nhà, xG khách) khác nhau: cặp xG lặp hay đảo giữa các trận. Điều chắc chắn là xG không khớp trận; vì sao thì chưa biết (dời thứ tự trận vài vị trí không làm tương quan quay lại). Bảy mùa ấy bị cách ly cột xG; lượt chạy vẫn đi tiếp tới Gold. Ảnh hưởng: BQ-1 bộ B và BQ-3 hiệu số xG bỏ; nhóm cần được báo (<a href=\"#hoi-nhom\">Hỏi nhóm</a>).</p>"
+          "more_html": "<p>Ví dụ sửa: giờ bóng lăn ghi <code>18:30:</code> (Southampton–QPR, 02/03/2013) làm DQ-004 chặn; Silver sửa thành 18:30, đặt cờ <code>kickoff_repaired</code>, DQ-108 đếm 1 dòng. Ví dụ gắn cờ: DQ-101, sút trúng đích nhiều hơn tổng cú sút ở 3 trận; giữ dòng vì không biết số nào sai.</p><p>Ví dụ cách ly: DQ-301 tính tương quan của xG với bàn thắng và với sút trúng đích trong từng mùa. 2018/19: 0,56 và 0,65; từ 2019/20: 0,01–0,09, dù mùa nào cũng đủ xG. 2.660 trận ấy chỉ có 777 cặp (xG nhà, xG khách) khác nhau: cặp xG lặp hay đảo giữa các trận. Điều chắc chắn là xG không khớp trận; vì sao thì chưa biết (dời thứ tự trận vài vị trí không làm tương quan quay lại). Bảy mùa ấy bị cách ly cột xG; lượt chạy vẫn đi tiếp tới Gold. Ảnh hưởng: BQ-1 bộ B và BQ-3 hiệu số xG bỏ; nhóm cần được báo (<a href=\"#hoi-nhom\">Hỏi nhóm</a>).</p>"
         }
       ],
       "do_html": [
@@ -715,21 +704,16 @@
           "title": "Phase 2: luồng (tuỳ chọn)",
           "core_html": "Kafka KRaft nhận sự kiện trận vào topic <code>epl.match.events.v1</code>; Spark Structured Streaming đọc topic, ghi <code>bronze.match_events</code> và <code>gold.match_live</code> vào cùng catalog. Starter không có phần này; làm thì cần khoảng 1,5 GB RAM nữa. Bốn BQ không cần nó.",
           "more_label": "Dữ liệu lịch sử thì luồng ở đâu ra?",
-          "more_html": "<p>Không có luồng thật: một script phát lại các trận của một mùa theo ngày. Đây là bài tập kiến trúc Lambda (lô và luồng chung một catalog); báo cáo nói rõ. Thiếu thời gian thì bỏ cả bước; batch Phase 1 phải chạy như cũ khi bật hay tắt profile.</p>"
+          "more_html": "<p>Không có luồng thật: một script phát lại các trận của một mùa theo ngày. Đây là bài tập kiến trúc Lambda (lô và luồng chung một catalog); báo cáo nói rõ.</p>"
         }
       ],
       "do_html": [
-        "Tự thêm vào compose, dưới profile <code>streaming</code>: Kafka KRaft, một job Spark Structured Streaming, một script phát lại các trận của một mùa theo ngày. Starter không có phần này.",
+        "Tự thêm vào compose, dưới profile <code>streaming</code>: Kafka KRaft, một job Spark Structured Streaming, một script phát lại các trận của một mùa theo ngày.",
         "Spark ghi <code>bronze.match_events</code> và <code>gold.match_live</code> qua Polaris, bằng một principal riêng chỉ có quyền trên hai bảng ấy.",
         "Tắt profile rồi <code>make run</code>: batch Phase 1 ra cùng số như trước."
       ],
       "done_html": "Bật profile <code>streaming</code>: các trận phát lại vào <code>bronze.match_events</code>; tắt profile: <code>make run</code> xanh, số khớp <a href=\"#so-phai-ra\">Số phải ra</a>.",
-      "traps": [
-        {
-          "trap_html": "Để batch Phase 1 đọc bảng của luồng.",
-          "fix_html": "Bốn BQ không cần luồng; batch phải chạy y như cũ khi tắt profile."
-        }
-      ],
+      "traps": [{"trap_html": "Để batch Phase 1 đọc bảng của luồng.", "fix_html": "Batch phải chạy y như cũ khi tắt profile."}],
       "decisions": [
         {
           "topic": "Phase 2",
@@ -778,7 +762,7 @@
         }
       ],
       "do_html": [
-        "Hình tỉ lệ chủ nhà thắng, hoà, khách thắng theo mùa (hình đầu mục): một phép đếm nhóm theo mùa trên <code>fact_match</code>, chưa phải phương pháp của BQ nào.",
+        "Hình tỉ lệ chủ nhà thắng, hoà, khách thắng theo mùa (hình đầu mục): đếm nhóm theo mùa trên <code>fact_match</code>.",
         "Số thẻ, lỗi, cú sút mỗi trận theo mùa và theo thời kỳ; xG có từ mùa nào, và có khớp trận không (tương quan với bàn thắng theo mùa).",
         "Tỉ số phương sai / trung bình cho từng số đếm.",
         "Ghi <code>docs/eda-findings.md</code>. Không chạy bốn phương pháp trên dữ liệu thật ở bước này."
@@ -842,7 +826,7 @@
         }
       ],
       "do_html": [
-        "Viết <code>docs/analysis-plan.md</code> theo bảng Tham số đã khoá ở trên (giống README của starter, mục “Locked analysis plan”).",
+        "Viết <code>docs/analysis-plan.md</code> theo bảng Tham số đã khoá ở trên.",
         "Ghi ngày đóng băng, SHA, revision Wikipedia, snapshot Bronze vào <code>docs/data-freeze.md</code>.",
         "Commit, gắn tag <code>plan-locked</code>.",
         "Mở mục “Sai lệch so với kế hoạch”: mỗi thay đổi sau tag một dòng, kèm lý do và ngày."
@@ -955,7 +939,7 @@
           "title": "Hàm thuần",
           "core_html": "Mỗi phương pháp là hàm thuần: nhận DataFrame và <code>Params</code>, trả DataFrame; không đọc file, không vẽ. Asset Dagster và lệnh CLI gọi cùng một hàm, nên test một lần là đủ cho cả hai.",
           "more_label": "Một module phương pháp gồm những gì?",
-          "more_html": "<p>Docstring ghi câu hỏi và cách làm; <code>Params</code> (dataclass đóng băng) ghi tham số đã khoá; các hàm tính; <code>run()</code> ghép lại; <code>main()</code> đọc Silver, ghi Gold và CSV. Xem bốn mục BQ dưới đây.</p>"
+          "more_html": "<p>Docstring ghi câu hỏi và cách làm; <code>Params</code> (dataclass đóng băng) ghi tham số đã khoá; các hàm tính; <code>run()</code> ghép lại; <code>main()</code> đọc Silver, ghi Gold và CSV.</p>"
         }
       ],
       "do_html": [
@@ -1306,7 +1290,7 @@
           "title": "Khoảng cách Mahalanobis và MCD",
           "core_html": "Các chiều không độc lập: trận nhiều sút trúng đích thường nhiều bàn. Khoảng cách Mahalanobis d² đo độ lạ có tính tương quan: lệch theo hướng hai chiều hay đi cùng nhau thì rẻ, lệch ngược hướng thì đắt. Nếu dữ liệu chuẩn nhiều chiều và biết đúng tâm, hiệp phương sai, d² của trận bình thường theo χ² với D bậc tự do (D là số chiều); số đếm trận không chuẩn, nên ở đây đó chỉ là xấp xỉ.",
           "more_label": "Ví dụ hai chiều với tương quan ρ = 0,6",
-          "more_html": "<div class=\"fx\"><div>d² = (z₁² − 2ρ·z₁z₂ + z₂²) / (1 − ρ²)</div></div><p>Trận (2; 2): (4 − 4,8 + 4) / 0,64 = 5,0. Trận (2; −2): (4 + 4,8 + 4) / 0,64 = 20,0. Hai trận cách tâm bằng nhau theo thước thẳng, nhưng d² của trận thứ hai gấp bốn (khoảng cách d gấp đôi). Ngưỡng χ² hai bậc tự do ở 0,99 là 9,21.</p><p>Tâm và ma trận hiệp phương sai phải ước lượng sao cho trận lạ không làm phồng chúng. MCD (Minimum Covariance Determinant) chọn nửa dữ liệu, (n + D + 1)/2 trận, có định thức hiệp phương sai nhỏ nhất, tức nửa dữ liệu “chặt” nhất. Starter: 200 điểm xuất phát ngẫu nhiên, bước C tới khi hội tụ, một bước tái trọng số ở phân vị 0,975. Test mô phỏng của starter từng bắt một lỗi ở đây: bước C dừng sau một vòng, nên hiệp phương sai vẫn bị điểm lạ kéo; số trên trang là số sau khi sửa.</p>"
+          "more_html": "<div class=\"fx\"><div>d² = (z₁² − 2ρ·z₁z₂ + z₂²) / (1 − ρ²)</div></div><p>Trận (2; 2): (4 − 4,8 + 4) / 0,64 = 5,0. Trận (2; −2): (4 + 4,8 + 4) / 0,64 = 20,0. Hai trận cách tâm bằng nhau theo thước thẳng, nhưng d² của trận thứ hai gấp bốn (khoảng cách d gấp đôi). Ngưỡng χ² hai bậc tự do ở 0,99 là 9,21.</p><p>Tâm và ma trận hiệp phương sai phải ước lượng sao cho trận lạ không làm phồng chúng. MCD (Minimum Covariance Determinant) chọn nửa dữ liệu, (n + D + 1)/2 trận, có định thức hiệp phương sai nhỏ nhất, tức nửa dữ liệu “chặt” nhất. Starter: 200 điểm xuất phát ngẫu nhiên, bước C tới khi hội tụ, một bước tái trọng số ở phân vị 0,975. Bước C phải lặp tới khi hội tụ: dừng sau một vòng thì hiệp phương sai vẫn bị điểm lạ kéo, và test mô phỏng bắt được lỗi ấy.</p>"
         },
         {
           "title": "Kiểm soát số phép thử: FDR",
@@ -1330,7 +1314,7 @@
         "Benjamini–Hochberg q = 0,05 (danh nghĩa) trên mọi trận của bộ chiều.",
         "Đếm số chiều có |z| ≥ 2; trận bị cờ và lệch ≥ 3 chiều là “nhiều chiều”, đúng thứ BQ-1 hỏi."
       ],
-      "result_html": "Bộ A (4 chiều, 26 mùa, 9.880 trận): 7 trận bị cờ, 2 trận lệch ≥ 3 chiều, nhưng chỉ một trận lệch lên ở cả ba: Wigan 5–3 Blackburn (15/12/2007), vừa nhiều bàn, vừa nhiều lỗi, vừa nhiều thẻ. Bộ B (có xG) bị bỏ vì xG không khớp trận từ 2019/20 (bảng DQ-301 theo mùa ở <a href=\"#lam-sach\">Làm sạch</a>); sáu trận bộ B bị cờ ở lần chạy trước, như Brighton 1–1 Man City (24/05/2023, tổng xG 6,1), đến từ chính xG ấy.",
+      "result_html": "Bộ A (4 chiều, 26 mùa, 9.880 trận): 7 trận bị cờ, 2 trận lệch ≥ 3 chiều, nhưng chỉ một trận lệch lên ở cả ba: Wigan 5–3 Blackburn (15/12/2007), vừa nhiều bàn, vừa nhiều lỗi, vừa nhiều thẻ. Bộ B (có xG) bị bỏ vì xG không khớp trận từ 2019/20 (<a href=\"#lam-sach\">DQ-301</a>): giữ xG thì sáu trận bộ B bị cờ, như Brighton 1–1 Man City (24/05/2023, tổng xG 6,1), đều do chính xG ấy.",
       "res": ["bq1sum", "bq1flag"],
       "charts": [],
       "note_html": "Hiệu chuẩn: 2,2% số trận có d² vượt phân vị 0,99 của χ² (lẽ ra 1%): p nhỏ hơn thật, nên FDR thật có thể trên 5% (giới hạn L-01). Trận bị cờ là ứng viên phải đọc lại biên bản.",
@@ -1412,14 +1396,14 @@
         "Giới hạn quyết định: phân vị mô phỏng của O/E dưới H0 (nhị thức âm với φ), bất đối xứng, không âm; mức đuôi mỗi trọng tài chọn cho α = 0,05 cả biểu đồ. Báo kèm dạng đối xứng 1 ± c·√(φ/E)·√(1 − E/E<sub>tổng</sub>) và c Šidák.",
         "φ Pearson; kết luận dựa trên giới hạn đã chỉnh."
       ],
-      "result_html": "Trước VAR, thẻ vàng: 40/61 trọng tài lên biểu đồ, 3 nghiêm, 5 dễ dãi. Thời VAR, thẻ vàng: 25/41, 0 nghiêm, 1 dễ dãi. Thẻ đỏ: không ai ra ngoài vùng ở cả hai thời kỳ, nhưng đó là thiếu độ nhạy, không phải “trọng tài như nhau”: E chỉ khoảng 5–75 thẻ, vùng rất rộng (ở E = 10 phải dưới 0,16 hay trên 2,15 lần mức chung), và với 4/40 và 4/25 trọng tài có E nhỏ nhất, 0 thẻ đỏ vẫn nằm trong vùng. O/E của nhóm nghiêm: 1,23; 1,15; 1,13; nhóm dễ dãi từ 0,71 tới 0,87. Trang này không ghi tên trọng tài; tên có trong <code>results/bq2_referee_anom.csv</code> khi bạn tự chạy.",
+      "result_html": "Trước VAR, thẻ vàng: 40/61 trọng tài lên biểu đồ, 3 nghiêm, 5 dễ dãi. Thời VAR, thẻ vàng: 25/41, 0 nghiêm, 1 dễ dãi. Thẻ đỏ: không ai ra ngoài vùng ở cả hai thời kỳ, nhưng đó là thiếu độ nhạy, không phải “trọng tài như nhau”: E chỉ khoảng 5–75 thẻ, vùng rất rộng (ở E = 10 phải dưới 0,16 hay trên 2,15 lần mức chung), và với 4/40 và 4/25 trọng tài có E nhỏ nhất, 0 thẻ đỏ vẫn nằm trong vùng. O/E của nhóm nghiêm: 1,23; 1,15; 1,13; nhóm dễ dãi từ 0,71 tới 0,87. Tên trọng tài có trong <code>results/bq2_referee_anom.csv</code> khi bạn tự chạy.",
       "res": ["bq2sum"],
       "charts": [
         {
           "res": "anom",
           "title": "Trước VAR, 8 trọng tài ngoài vùng; thời VAR, 1",
           "real": "Số thật · results/bq2_referee_anom.csv",
-          "caption_html": "Thẻ vàng. Mỗi chấm một trọng tài (≥ 30 trận trong thời kỳ), xếp theo kỳ vọng E tăng dần; trục đứng O/E. Hai đường là giới hạn mô phỏng (chỉnh φ, bất đối xứng), hẹp dần khi E tăng. Chấm đặc và nhãn: ngoài vùng. Tên trọng tài để trống có chủ đích. Nguồn: Zenodo 22055597 (Reza Asadi, CC BY-NC 4.0)."
+          "caption_html": "Thẻ vàng. Mỗi chấm một trọng tài (≥ 30 trận trong thời kỳ), xếp theo kỳ vọng E tăng dần; trục đứng O/E. Hai đường là giới hạn mô phỏng (chỉnh φ, bất đối xứng), hẹp dần khi E tăng. Chấm đặc và nhãn: ngoài vùng. Nguồn: Zenodo 22055597 (Reza Asadi, CC BY-NC 4.0)."
         }
       ],
       "note_html": "Đa kiểm định ở mức họ: bốn biểu đồ (hai thời kỳ × hai loại thẻ), mỗi biểu đồ báo giả 5%; xác suất có ít nhất một báo giả trong cả bốn lên tới khoảng 1 − 0,95⁴ ≈ 19% (giới hạn L-11).",

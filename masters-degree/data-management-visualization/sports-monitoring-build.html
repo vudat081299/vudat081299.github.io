@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Be+Vietnam+Pro:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 /* ═══ TOKEN ═══ Màu và kích thước chỉ khai ở đây; màu chép từ trang môn. Bản sáng chép lại trong @media print. */
-:root{
+:root{color-scheme:light;
   --bg:#f5f6f3; --surface:#ffffff; --inset:#ffffff; --sunk:#eef1ec; --line:#d6dad4; --line-2:#c6ccc5; --stroke:#848e87;
   --ink:#0b0f0c; --ink-2:#464e48; --ink-3:#5b645e; --on-acc:#ffffff;
   --a:#173d29; --a-soft:#eaf3ed;
@@ -29,12 +29,13 @@
   --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
   --r:12px; --r-sm:8px; --r-xs:4px; --r-pill:999px;
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:96px;
-  --tap:44px; --top-h:56px; --bar-h:44px; --rail:248px; --read:880px; --gutter:16px; --tip-w:340px; --dot:10px; --meter:8px;
+  --tap:44px; --top-h:56px; --bar-h:44px; --rail:248px; --read:880px; --prose:44em; --gutter:16px; --tip-w:340px;
+  --stick:calc(var(--top-h) + var(--bar-h) + var(--s3));
   --fs:17px; --fs-lg:19px; --fs-sm:15px; --fs-xs:13.5px; --fs-lab:12px;
   --fs-h1:clamp(30px,5vw,44px); --fs-h2:26px; --fs-h3:19px; --fs-big:34px;
   --fs-g:13px; --fs-g-mono:12.5px; --fs-g-l:11.5px; --fs-g-tick:11px; --fs-g-k:10.5px;
 }
-[data-theme="dark"]{
+[data-theme="dark"]{color-scheme:dark;
   --bg:#090b0a; --surface:#101412; --inset:#090b0a; --sunk:#151b17; --line:#262d29; --line-2:#333b36; --stroke:#5f6a63;
   --ink:#eef2ed; --ink-2:#a9b3ac; --ink-3:#8d9891; --on-acc:#06140c;
   --a:#cfe8d7; --a-soft:#13241a;
@@ -57,6 +58,7 @@ li{margin:.25em 0}
 code{font:500 .84em var(--mono);background:var(--sunk);padding:.1em .35em;border-radius:var(--r-xs);overflow-wrap:anywhere}
 strong,b{font-weight:600}
 :focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:var(--r-xs)}
+::selection{background:var(--green);color:var(--on-acc)}
 main{max-width:calc(var(--read) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter) var(--s8)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 
@@ -79,15 +81,13 @@ main{max-width:calc(var(--read) + 2 * var(--gutter));margin:0 auto;padding:0 var
 .hero{padding:var(--s7) 0 var(--s2)}
 .eyebrow{font:500 var(--fs-lab)/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 .hero h1{font-size:var(--fs-h1);margin:var(--s2) 0 var(--s4);letter-spacing:-.02em}
-.lede{font-size:var(--fs-lg);max-width:44em}
-.brief{color:var(--ink-2);font-size:var(--fs-sm)}
-.brief q{font-style:italic}
+.lede{font-size:var(--fs-lg);max-width:var(--prose)}
+.lede-list{max-width:var(--prose);padding-left:1.2em;color:var(--ink-2)}
 .hero-line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s3);font-size:var(--fs-sm);color:var(--ink-2);margin:var(--s3) 0 var(--s4)}
 .hero-line span{display:inline-flex;align-items:center;gap:var(--s2)}
 
 /* ═══ KHUNG BƯỚC: cột dính cạnh nội dung (màn rộng), thanh mỏng dính dưới thanh trên (màn hẹp).
    JS dựng danh sách từ các mục trong DOM và số bước trong JSON; mục đang đọc tô bằng IntersectionObserver. ═══ */
-:root{--stick:calc(var(--top-h) + var(--bar-h) + var(--s3))}
 main [id]{scroll-margin-top:var(--stick)}
 .rail{display:none}
 .frame-bar{position:sticky;top:var(--top-h);z-index:19;height:var(--bar-h);padding:0 var(--gutter);border-bottom:1px solid var(--line);
@@ -105,6 +105,7 @@ main [id]{scroll-margin-top:var(--stick)}
 .fl .fl-g:first-child{margin-top:0}
 .fl a{display:grid;grid-template-columns:var(--s5) minmax(0,1fr);gap:var(--s1);align-items:baseline;padding:var(--s1) var(--s3);border-left:2px solid transparent;color:var(--ink-2);text-decoration:none}
 .fl a:hover{color:var(--ink);background:var(--sunk)}
+.fl a:focus-visible{outline-offset:-2px;border-radius:0}
 .fl a b{font:500 var(--fs-lab) var(--mono);color:var(--ink-3)}
 .fl .fl-sub a{padding-left:var(--s6);font-size:var(--fs-lab)}
 .fl a.on{border-left-color:var(--green-hi);background:var(--a-soft);color:var(--ink);font-weight:600}
@@ -122,7 +123,6 @@ main [id]{scroll-margin-top:var(--stick)}
   .rail{display:block;position:sticky;top:var(--stick);align-self:start;max-height:calc(100vh - var(--stick) - var(--s4));overflow:auto;margin-top:var(--s7);padding:0 0 var(--s4)}
 }
 
-
 /* ═══ KHỐI NỘI DUNG ═══ */
 .block{margin:var(--s7) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}
 .block>h2{font-size:var(--fs-h2);margin-bottom:var(--s2)}
@@ -133,13 +133,7 @@ main [id]{scroll-margin-top:var(--stick)}
 .box{padding:var(--s4);border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
 .box>h3,.box>h4{margin-top:0}
 .box>:last-child{margin-bottom:0}
-.pill{display:inline-flex;align-items:center;gap:var(--s2);padding:var(--s1) var(--s3);border:1px solid var(--stroke);border-radius:var(--r-pill);font:500 var(--fs-lab) var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink);background:var(--surface)}
-.sw{display:inline-block;flex:none;width:var(--dot);height:var(--dot);border-radius:50%}
-.sw.c1{background:var(--c1)} .sw.c2{background:var(--c2)} .sw.c3{background:var(--c3)} .sw.c4{background:var(--c4)} .sw.c5{background:var(--c5)} .sw.c6{background:var(--c6)}
-.kw-line{font-size:var(--fs-sm);line-height:1.8}
-.stage-why{font-size:var(--fs-lg);max-width:44em}
 .block>.eyebrow{margin-bottom:var(--s1)}
-.kw-line .lab{display:inline;margin-right:var(--s2)}
 @media (max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}}
 
 /* ═══ KHỐI GẬP ═══ */
@@ -152,13 +146,13 @@ details.fold>.fold-body{padding:0 var(--s4) var(--s4)}
 details.appendix{margin-top:var(--s7)}
 details.appendix>summary{font-size:var(--fs-h3);padding-top:var(--s3);padding-bottom:var(--s3)}
 details.appendix .block:first-child{margin-top:0;border-top:0}
+#kiem-so{margin-top:var(--s7)}
 
 /* ═══ BẢNG XẾP CHỒNG: ba vòng kiểm; ≤ 720px mỗi dòng thành một khối có nhãn ═══ */
 table.stack{width:100%;border-collapse:collapse;font-size:var(--fs-xs);line-height:1.45}
 table.stack th,table.stack td{padding:var(--s2);border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 table.stack thead th{font:500 var(--fs-lab) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);background:var(--sunk)}
 table.stack tbody th{font-weight:600;width:18%}
-.rd-score{display:block;margin-top:var(--s1);font:500 var(--fs-lab) var(--mono);color:var(--ink-2)}
 @media (max-width:720px){
   table.stack thead{display:none}
   table.stack,table.stack tbody,table.stack tr,table.stack th,table.stack td{display:block;width:auto}
@@ -173,12 +167,12 @@ table.stack tbody th{font-weight:600;width:18%}
 .tag{display:inline-block;padding:0 var(--s2);border:1px solid var(--line);border-radius:var(--r-pill);font-size:var(--fs-lab);line-height:1.8;color:var(--ink-2)}
 .muted{color:var(--ink-3)}
 .tbl-wrap{overflow-x:auto;margin:var(--s3) 0 0}
-.lede-list{max-width:44em;padding-left:1.2em;color:var(--ink-2)}
 
 /* ═══ MỘT BƯỚC: đầu bước, vào → ra, các chốt, xong khi, khối gập ═══ */
 .step-eyebrow{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin-bottom:var(--s1)}
 .step-eyebrow a{color:inherit}
-.step-q{margin:var(--s3) 0 0;font-size:var(--fs-lg);max-width:44em}
+.step-eyebrow span+span::before{content:"·";margin-right:var(--s3)}
+.step-q{margin:var(--s3) 0 0;font-size:var(--fs-lg);max-width:var(--prose)}
 .io{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:var(--s2) var(--s3);align-items:start;margin:var(--s4) 0 0;padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:var(--fs-sm);line-height:1.55}
 .io>span.io-arr{align-self:center;color:var(--ink-3);font:500 var(--fs-lg) var(--mono)}
 .io p{margin:var(--s1) 0 0}
@@ -202,7 +196,6 @@ details.alts[open]>summary::before{transform:rotate(90deg)}
 .alt-list p b{color:var(--ink);font-weight:600}
 .done{margin:var(--s4) 0 0;padding:var(--s3) var(--s4);border:1px solid var(--ink);border-radius:var(--r);background:var(--surface);font-size:var(--fs-sm);line-height:1.55}
 .done p{margin:var(--s1) 0 0}
-.ext{margin:var(--s4) 0 0}
 
 /* ═══ CODE THẬT ═══ */
 pre.code{margin:var(--s2) 0 0;padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--r-sm);background:var(--inset);overflow-x:auto;font:500 var(--fs-xs)/1.6 var(--mono);tab-size:4}
@@ -211,8 +204,8 @@ pre.code code{background:none;padding:0;font:inherit;white-space:pre;overflow-wr
 
 /* ═══ SƠ ĐỒ: SVG dựng từ mô tả trong JS; hẹp hơn 70% viewBox thì cuộn ngang trong khung ═══ */
 .dg2{margin:var(--s4) 0 0}
-.dg2 figcaption{font-size:var(--fs-xs);color:var(--ink-3);margin-top:var(--s2);max-width:44em}
-.dg2 .dg-scroll{overflow-x:auto}
+.dg2 figcaption{font-size:var(--fs-xs);color:var(--ink-3);margin-top:var(--s2);max-width:var(--prose)}
+.dg-host{overflow-x:auto}
 .dg2 svg{display:block;width:100%;height:auto;overflow:visible}
 .dg2 .scroll-hint{display:none;font-size:var(--fs-xs);color:var(--ink-3);margin:0 0 var(--s1)}
 .dg2.scrolls .scroll-hint{display:block}
@@ -247,15 +240,18 @@ pre.code code{background:none;padding:0;font:inherit;white-space:pre;overflow-wr
 
 /* ═══ HÌNH KẾT QUẢ: vẽ theo bề rộng thật từ số trong JSON ═══ */
 .res-fig{margin:var(--s4) 0 0}
-.res-fig figcaption{font-size:var(--fs-xs);color:var(--ink-3);margin-top:var(--s2);max-width:44em}
+.res-fig figcaption{font-size:var(--fs-xs);color:var(--ink-3);margin-top:var(--s2);max-width:var(--prose)}
 .res-fig .res-title{margin:0 0 var(--s1);font:600 var(--fs-sm)/1.4 var(--display)}
 .res-fig .res-real{display:inline-block;margin:0 0 var(--s2);font:500 var(--fs-lab) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.res-host{overflow-x:auto}
 .res-host svg{display:block}
 .c-l1{fill:none;stroke:var(--c1);stroke-width:1.6}
 .c-l2{fill:none;stroke:var(--c2);stroke-width:1.6}
 .c-l2.fade{stroke-dasharray:3 3;opacity:.7}
+.c-l3{fill:none;stroke:var(--c3);stroke-width:1.6}
 .c-f1{fill:var(--c1)}
 .c-f2{fill:var(--c2)}
+.c-f3{fill:var(--c3)}
 .c-bar{fill:var(--c5)}
 .c-ref{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:5 4}
 .c-mid{fill:none;stroke:var(--ink-2);stroke-width:1}
@@ -269,8 +265,8 @@ pre.code code{background:none;padding:0;font:inherit;white-space:pre;overflow-wr
 .t-strong{font:600 var(--fs-lab) var(--font);fill:var(--ink)}
 
 /* ═══ BỐN PHƯƠNG PHÁP ═══ */
-.methods{display:grid;gap:var(--s4);margin:var(--s4) 0 0}
-.method{padding:var(--s4);border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.methods{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s4);margin:var(--s4) 0 0}
+.method{min-width:0;padding:var(--s4);border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
 .method>h3{margin:0;font-size:var(--fs-h3)}
 .method .m-meta{margin:var(--s1) 0 var(--s2);font:500 var(--fs-lab) var(--mono);color:var(--ink-3)}
 .method .m-idea{margin:0;font-size:var(--fs-sm)}
@@ -304,16 +300,8 @@ pre.code code{background:none;padding:0;font:inherit;white-space:pre;overflow-wr
 .dec-sum td li{margin:0 0 var(--s1)}
 .dec-sum td li b{font-weight:600}
 
-/* ═══ SƠ ĐỒ, BƯỚC: chỉnh nhỏ ═══ */
-.dg-host{overflow-x:auto}
-.methods{grid-template-columns:minmax(0,1fr)}
-.method{min-width:0}
-.dg-box.solid{fill:var(--ink);stroke:var(--ink)}
-.step-eyebrow span+span::before{content:"·";margin-right:var(--s3)}
-
 /* ═══ PHÍM ═══ */
 kbd{font:500 .84em var(--mono);padding:.05em .4em;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:var(--r-xs);background:var(--surface)}
-#kiem-so{margin-top:var(--s7)}
 
 /* ═══ THUẬT NGỮ: chữ có chú giải, bong bóng, danh sách ═══ */
 .term{text-decoration:underline dotted var(--green-hi);text-decoration-thickness:2px;text-underline-offset:3px;cursor:help;border-radius:var(--r-xs)}
@@ -339,24 +327,10 @@ kbd{font:500 .84em var(--mono);padding:.05em .4em;border:1px solid var(--line-2)
 .foot{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--line);font-size:var(--fs-sm)}
 .foot a{display:inline-flex;align-items:center;min-height:var(--tap);padding:0 var(--s3)}
 
-/* ═══ IN ═══ */
-@media print{
-  :root,[data-theme="dark"]{
-    --bg:#ffffff; --surface:#ffffff; --inset:#ffffff; --sunk:#eef1ec; --line:#d6dad4; --line-2:#c6ccc5; --stroke:#848e87;
-    --ink:#0b0f0c; --ink-2:#464e48; --ink-3:#5b645e; --on-acc:#ffffff; --a:#173d29; --a-soft:#eaf3ed;
-    --green:#0a7a3c; --green-hi:#16a34a;
-    --c1:#2f7a52; --c2:#3b4a63; --c3:#8f6516; --c4:#8c4a6b; --c5:#6b756f; --c6:#376f7b; --shadow:none;
-  }
-  .top,.tip,.foot,.notice,.scroll-hint,.rail,.frame-bar{display:none!important}
-  .src,.box,.qcol,.opt,.dg-fig{break-inside:avoid}
-  .term{text-decoration:none}
-}
-@media print{details:not([open])::details-content{content-visibility:visible;display:block}}
-
 /* ═══ HAI TẦNG: dải mở đầu mỗi tầng, danh sách mục ở hero ═══ */
 .layer-band{margin:var(--s7) 0 0;padding:var(--s4) var(--s4) var(--s3);border:1px solid var(--ink);border-radius:var(--r);background:var(--surface)}
 .layer-band h2{font-size:var(--fs-h3);margin:var(--s1) 0 var(--s2)}
-.layer-band p{margin:0;font-size:var(--fs-sm);color:var(--ink-2);max-width:44em}
+.layer-band p{margin:0;font-size:var(--fs-sm);color:var(--ink-2);max-width:var(--prose)}
 .layer-band+.block{margin-top:var(--s5)}
 .steplist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s5);margin:var(--s4) 0 0;padding:0;list-style:none}
 .steplist>li{margin:0}
@@ -396,10 +370,22 @@ table.mini th{font-weight:600;background:var(--sunk)}
 /* ═══ HỎI NHÓM ═══ */
 .ask{margin:var(--s4) 0 0;border-color:var(--stroke)}
 .ask .msg{margin:var(--s2) 0 0;padding:var(--s2) var(--s3);border-radius:var(--r-sm);background:var(--sunk);font-size:var(--fs-sm)}
-.res-host{overflow-x:auto}
-.c-l3{fill:none;stroke:var(--c3);stroke-width:1.6}
-.c-f3{fill:var(--c3)}
-.c-dash{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:3 3}
+
+/* ═══ IN: bản sáng, bỏ khung dính và thanh trên; JS mở mọi khối gập ở beforeprint, CSS giữ phòng khi in không qua sự kiện ═══ */
+@media print{
+  :root,[data-theme="dark"]{color-scheme:light;
+    --bg:#ffffff; --surface:#ffffff; --inset:#ffffff; --sunk:#eef1ec; --line:#d6dad4; --line-2:#c6ccc5; --stroke:#848e87;
+    --ink:#0b0f0c; --ink-2:#464e48; --ink-3:#5b645e; --on-acc:#ffffff; --a:#173d29; --a-soft:#eaf3ed;
+    --green:#0a7a3c; --green-hi:#16a34a;
+    --c1:#2f7a52; --c2:#3b4a63; --c3:#8f6516; --c4:#8c4a6b; --c5:#6b756f; --c6:#376f7b; --shadow:none;
+  }
+  .top,.tip,.foot,.notice,.scroll-hint,.rail,.frame-bar{display:none!important}
+  .page{display:block}
+  .box,.io,.done,.res-fig,.dg2{break-inside:avoid}
+  pre.code,pre.code code{white-space:pre-wrap;overflow-wrap:anywhere}
+  .term{text-decoration:none}
+  details:not([open])::details-content{content-visibility:visible;display:block}
+}
 </style>
 </head>
 <body>
@@ -449,11 +435,11 @@ table.mini th{font-weight:600;background:var(--sunk)}
 <section id="tong-quan" class="hero">
   <div class="eyebrow">Đồ án IT5425 Data Management and Visualization · trang học</div>
   <h1>Bốn câu hỏi trên 26 mùa Premier League</h1>
-  <p class="lede">Trang học của đồ án: giải thích từng khái niệm từ trực giác và hướng dẫn làm từ đầu tới cuối, trên 9.880 trận Premier League 2000/01–2025/26. Một người làm cả đồ án; không chia vai.</p>
+  <p class="lede">Trang học của đồ án: giải thích từng khái niệm từ trực giác và hướng dẫn làm từ đầu tới cuối, trên 9.880 trận Premier League 2000/01–2025/26.</p>
   <ul class="lede-list">
-    <li>Đi cùng mẫu “Giám sát Premier League 2000–2026” (<code>epl-performance-monitoring</code>) trong <a href="../../step-planner/">Step Planner</a>: mẫu là checklist và chỗ bạn ghi, trang này là nơi có giải thích, lệnh, số đích và bẫy. Các mục đi theo thứ tự <span data-tpl-n>các</span> bước của mẫu; mỗi mục ghi bước mẫu của nó, và khung các bước luôn hiện để bạn biết mình đang ở đâu.</li>
-    <li>Đáp án tham chiếu là <a href="https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/starter"><code>starter/</code></a>: hệ thống bạn dựng phải ra đúng các số của nó. Mọi số trên trang là số thật từ lần chạy starter ngày 29/11/2026; code mà trang giải thích được trích từ starter, phần còn lại là link.</li>
-    <li>Dữ liệu: bộ trận của Reza Asadi trên Zenodo (CC BY-NC 4.0) và bảng thay HLV trên Wikipedia (CC BY-SA 4.0). Không commit dữ liệu thô.</li>
+    <li>Đi cùng mẫu “Giám sát Premier League 2000–2026” (<code>epl-performance-monitoring</code>) trong <a href="../../step-planner/">Step Planner</a>: mẫu là checklist và chỗ bạn ghi, trang này là nơi có giải thích, lệnh, số đích và bẫy. Các mục đi theo thứ tự <span data-tpl-n>các</span> bước của mẫu.</li>
+    <li>Đáp án tham chiếu là <a href="https://github.com/vudat081299/vudat081299.github.io/tree/main/masters-degree/data-management-visualization/starter"><code>starter/</code></a>: hệ thống bạn dựng phải ra đúng các số của nó. Mọi số trên trang là số thật từ một lần chạy starter.</li>
+    <li>Dữ liệu: bộ trận của Reza Asadi trên Zenodo (CC BY-NC 4.0) và bảng thay HLV trên Wikipedia (CC BY-SA 4.0).</li>
   </ul>
   <figure class="dg2">
     <div class="dg-host" data-dg="L0"></div>
@@ -467,7 +453,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
 <section id="khoi-dong" class="block step">
   <h2>Khởi động</h2>
   <figure class="dg2"><div class="dg-host" data-dg="K1"></div>
-    <figcaption>Ba thứ, ba việc. Trang này để hiểu, mẫu trong Step Planner để quản lý việc, starter để đối chiếu. Cả ba trỏ về một chỗ: hệ thống của bạn, ra đúng số của starter.</figcaption></figure>
+    <figcaption>Ba thứ, ba việc, cùng trỏ về một chỗ: hệ thống của bạn, ra đúng số của starter.</figcaption></figure>
   <div class="s-learn"></div>
   <h3 id="lich">Một buổi làm việc</h3>
   <ol class="checklist">
@@ -475,13 +461,11 @@ table.mini th{font-weight:600;background:var(--sunk)}
     <li>Đọc mục, làm trên hệ thống của bạn; bí thì đọc code starter. So số với bảng <a href="#so-phai-ra">Số phải ra</a>.</li>
     <li>Cuối buổi: đánh Done thẻ đã xong; ghi chú thẻ một dòng số bạn ra, ô Evidence một link commit.</li>
     <li>Thẻ chờ giảng viên hay nhóm trả lời: để Pending.</li>
-    <li>Mỗi quyết định (tham số, ngưỡng, bỏ công cụ, lùi): một dòng trong Decision log, có lý do và ngày.</li>
+    <li id="vai">Mỗi quyết định (tham số, ngưỡng, bỏ công cụ, lùi): một dòng trong Decision log, có lý do và ngày.</li>
     <li>Cuối đồ án: xuất dự án ra Markdown; các dòng số và Decision log là nguyên liệu cho chương sai lệch của báo cáo.</li>
   </ol>
-  <h3 id="vai">Không chia vai</h3>
-  <p>Một người làm cả đồ án; Decision log thay cho họp nhóm.</p>
   <div class="s-core"></div>
-  <details class="fold" id="cong-suc"><summary>Công sức từng mục: bảng ước lượng cho một người</summary><div class="fold-body">
+  <details class="fold" id="cong-suc"><summary>Công sức từng mục: bảng ước lượng</summary><div class="fold-body">
     <p class="sub">Thời gian của từng lệnh là số đo thật, từ <code>starter/infra/README.md</code>.</p>
     <div class="tbl-wrap" data-tbl="effort"></div>
   </div></details>
@@ -490,11 +474,11 @@ table.mini th{font-weight:600;background:var(--sunk)}
     <ol class="checklist" data-list="min_path_html"></ol>
   </div></details>
   <details class="fold" id="khi-nao-lui"><summary>Khi nào lùi: dấu hiệu và mốc giờ</summary><div class="fold-body">
-    <p class="sub">Mốc giờ đếm từ lúc bắt đầu sửa lỗi ấy. Lùi không phải thất bại: số Gold giống nhau, chỉ phần lakehouse chưa chạy. Thiếu thời gian thì bỏ mục <a href="#luong">Luồng</a> trước.</p>
+    <p class="sub">Mốc giờ đếm từ lúc bắt đầu sửa lỗi ấy. Thiếu thời gian thì bỏ mục <a href="#luong">Luồng</a> trước.</p>
     <div class="tbl-wrap" data-tbl="fallback"></div>
   </div></details>
   <h3 id="so-phai-ra">Số phải ra</h3>
-  <p class="sub">Từ lần chạy starter trên dữ liệu thật, 29/11/2026. Đây là chỗ duy nhất trên trang ghi số test và số lệnh phải in; nơi khác trỏ về đây. Hệ thống của bạn ra số khác thì dừng lại tìm vì sao.</p>
+  <p class="sub">Từ lần chạy starter trên dữ liệu thật. Hệ thống của bạn ra số khác thì dừng lại tìm vì sao.</p>
   <div class="tbl-wrap" data-tbl="targets"></div>
 </section>
 
@@ -549,7 +533,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
   <div class="s-learn"></div>
   <div class="s-core"></div>
   <details class="fold"><summary>Các luật chất lượng và số vi phạm thật</summary><div class="fold-body">
-    <p class="sub">DQ-0xx chặn (không công bố Gold), DQ-1xx và DQ-2xx gắn cờ, DQ-301 cách ly cột xG ở mùa trượt (chạy tiếp, phân tích bỏ cột ấy). Số từ <code>results/dq_report.csv</code> của lần chạy thử.</p>
+    <p class="sub">DQ-0xx chặn (không công bố Gold), DQ-1xx và DQ-2xx gắn cờ, DQ-301 cách ly cột xG ở mùa trượt (chạy tiếp, phân tích bỏ cột ấy). Số từ <code>results/dq_report.csv</code>.</p>
     <div class="tbl-wrap" data-tbl="dq"></div>
     <h3>DQ-301 theo mùa: xG có khớp trận không</h3>
     <div class="tbl-wrap" data-tbl="bq1xg"></div>
@@ -579,7 +563,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
 
 <section id="so-bq" class="block">
   <h2>Sổ BQ</h2>
-  <p>Mỗi dòng là một phần cắm. Câu hỏi nghiệp vụ do thành viên product của nhóm đặt (Part 1), ghi nguyên văn; các cột còn lại điền dần khi làm. Sổ của bạn là <code>docs/bq-register.md</code>: chép bốn dòng dưới, trạng thái “Đang làm”. Bấm mã BQ để tới mục của nó.</p>
+  <p>Mỗi dòng là một phần cắm. Câu hỏi nghiệp vụ do thành viên product của nhóm đặt (Part 1), ghi nguyên văn; các cột còn lại điền dần khi làm. Sổ của bạn là <code>docs/bq-register.md</code>: chép bốn dòng dưới, trạng thái “Đang làm”.</p>
   <div class="tbl-wrap" data-tbl="register"></div>
   <p>Cùng bước của mẫu: viết <code>docs/storyline.md</code>, bốn hồi của lô Part 1, mỗi hồi một câu kết luận dự kiến, BQ và biểu đồ của nó (khái niệm “bốn hồi” ở mục <a href="#bai-toan">Bài toán</a>).</p>
   <h3>Thêm một dòng</h3>
@@ -600,7 +584,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
   <h2>EDA</h2>
   <figure class="res-fig"><p class="res-title">2020/21 là mùa duy nhất khách thắng nhiều hơn chủ nhà</p><span class="res-real">Số thật · đếm H/D/A theo mùa từ fact_match</span>
     <div class="res-host" data-res="home"></div>
-    <figcaption>Tỉ lệ chủ nhà thắng, hoà, khách thắng của từng mùa, mỗi mùa 380 trận. Hai vạch đứng: mùa đầu có VAR (2019/20) và mùa không khán giả (2020/21). Đây là một phép đếm nhóm theo mùa, không phải kết quả SPRT; starter tình cờ ghi nó cạnh BQ-4 (<code>results/bq4_home_table.csv</code>). Nguồn: Zenodo 22055597 (Reza Asadi, CC BY-NC 4.0).</figcaption></figure>
+    <figcaption>Tỉ lệ chủ nhà thắng, hoà, khách thắng của từng mùa, mỗi mùa 380 trận. Hai vạch đứng: mùa đầu có VAR (2019/20) và mùa không khán giả (2020/21). Đây là phép đếm nhóm theo mùa, không phải kết quả SPRT, dù starter ghi nó cạnh BQ-4 (<code>results/bq4_home_table.csv</code>). Nguồn: Zenodo 22055597 (Reza Asadi, CC BY-NC 4.0).</figcaption></figure>
   <div class="s-learn"></div>
   <div class="s-core"></div>
 </section>
@@ -654,13 +638,13 @@ table.mini th{font-weight:600;background:var(--sunk)}
   <figure class="dg2"><div class="dg-host" data-dg="Q1"></div>
     <figcaption>Ô viền đậm là phần thêm; ô xám là nền tảng, giữ nguyên. Nguồn mới (trên cùng) chỉ có khi kiểm nguồn thấy thiếu dữ liệu, và mang theo Bronze, model Silver, luật DQ của nó.</figcaption></figure>
   <h3>Các bước của công thức</h3>
-  <p class="sub">Mẫu Step Planner gom các bước liền nhau thành thẻ của bước “Thêm một BQ”; nhãn xám trước mỗi nhóm là tên thẻ. Mỗi BQ mới thì nhân bản bước ấy trong dự án.</p>
+  <p class="sub">Mẫu Step Planner gom các bước liền nhau thành thẻ của bước “Thêm một BQ”; nhãn trước mỗi nhóm là tên thẻ. Mỗi BQ mới thì nhân bản bước ấy trong dự án.</p>
   <ol class="add-steps" id="addSteps"></ol>
   <details class="fold"><summary>Ví dụ không có dữ liệu: “Đội nào phụ thuộc vào bàn thắng phút cuối?”</summary><div class="fold-body">
   <p>Kiểm nguồn: file Zenodo không có phút ghi bàn, chỉ có tỉ số hiệp 1 (<code>HomeGoal-HalfTime</code>, <code>AwayGoal-HalfTime</code>). Phút ghi bàn là dữ liệu mức sự kiện: một grain mới (<code>fact_goal</code>, một dòng mỗi bàn), tức một nguồn mới và một model Silver mới; FBref, Transfermarkt cấm cào tự động. Không có nguồn hợp lệ thì không tự đổi câu hỏi: đề xuất đại lượng thay thế (điểm giành hay mất sau hiệp 1, tính từ tỉ số hiệp 1 và cả trận), gửi người đặt xác nhận ở <a href="#hoi-nhom">Hỏi nhóm</a>, ghi Decision log, trạng thái “Chờ người đặt”. Người đặt nhận thì BQ chỉ chạm tầng câu hỏi (model Gold đọc <code>fact_match</code>). Không nhận và không có nguồn: trạng thái “Không trả lời được với dữ liệu hiện có”, giữ dòng sổ.</p>
   </div></details>
   <details class="fold"><summary>Ví dụ đã làm: BQ-3 cần thêm nguồn</summary><div class="fold-body">
-  <p>Kiểm nguồn cho BQ-3 thấy cột HLV của Zenodo không định được ngày thay HLV. Hình dưới là lý do; bảng sau đó là những file BQ-3 đã thêm.</p>
+  <p>Kiểm nguồn cho BQ-3 thấy cột HLV của Zenodo không định được ngày thay HLV, nên BQ-3 thêm nguồn Wikipedia.</p>
   <figure class="res-fig"><p class="res-title">Cột HLV của Zenodo chỉ đổi đúng dịp năm mới</p><span class="res-real">Số thật · results/manager_crosscheck_by_season.csv</span>
     <div class="res-host" data-res="mgr"></div>
     <figcaption>Mỗi mùa: số lần thay HLV giữa mùa theo Wikipedia (thanh lam than) và số lần tên HLV đổi trong file Zenodo (thanh vàng đất). Cả 168 lần đổi của Zenodo rơi vào trận đầu năm dương lịch mới; chỉ 18 trên 195 lần thay theo Wikipedia khớp được, đều quanh dịp năm mới.</figcaption></figure>
@@ -710,7 +694,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
   <h2>Tái lập</h2>
   <figure class="res-fig"><p class="res-title">Cả lô chạy dưới một phút; ba BQ có mô phỏng chiếm phần lớn</p><span class="res-real">Số thật · results/timings.csv</span>
     <div class="res-host" data-res="timings"></div>
-    <figcaption>Thời gian từng bước của <code>python -m pipelines.run_local --offline</code>, lần chạy 29/11/2026, Python 3.13.18.</figcaption></figure>
+    <figcaption>Thời gian từng bước của <code>python -m pipelines.run_local --offline</code>, Python 3.13.18.</figcaption></figure>
   <div class="s-learn"></div>
   <div class="s-core"></div>
   <h3 id="xong">Xong khi nào cả đồ án</h3>
@@ -749,7 +733,6 @@ table.mini th{font-weight:600;background:var(--sunk)}
 <details class="fold" id="kiem-so">
   <summary>Trang này lấy số thế nào</summary>
   <div class="fold-body">
-    <p>Phần này nói về trang web, không phải việc của đồ án.</p>
     <ul>
       <li>Mọi số kết quả lấy từ <code>results/*.csv</code> của một lần chạy <code>starter/</code> trên dữ liệu thật ngày 29/11/2026. Hình trên trang vẽ lại bằng SVG từ số tổng hợp trong JSON; không nhúng ảnh PNG.</li>
       <li><code>tools/sync-build-data.py</code> sinh lại phần số và phần code trích trong JSON từ một thư mục <code>results/</code> và từ <code>starter/</code>; mục code chỉ có tên file thì trang vẽ link sang GitHub.</li>
@@ -766,7 +749,7 @@ table.mini th{font-weight:600;background:var(--sunk)}
   <div class="fold-body">
 <section id="thuat-ngu" class="block">
   <h2>Thuật ngữ</h2>
-  <p class="sub">Chữ có gạch chấm xanh là thuật ngữ: rê chuột, bấm Tab tới hoặc chạm vào để xem nghĩa. Bản đầy đủ ở đây, cho khi in hay đọc trên điện thoại.</p>
+  <p class="sub">Chữ có gạch chấm xanh là thuật ngữ: rê chuột, bấm Tab tới hoặc chạm vào để xem nghĩa.</p>
   <dl class="gloss" id="gloss"></dl>
 </section>
 
