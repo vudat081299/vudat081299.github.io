@@ -2692,6 +2692,12 @@ const cornerClash = (page) => page.evaluate(() => {
         sh.bodyX === 0 && sh.card <= 0.5 && sh.vbar && sh.endGap >= 12 && sh.cut && sh.xs === 1 && sh.ws === 1 && sh.dy <= 0.5 && sh.idle === '0'
         && (w === 248 ? !sh.tight && sh.selMore === '1' : sh.tight), JSON.stringify(sh));
     }
+    const hov = await tp.evaluate(() => { const r = [...document.querySelectorAll('#tree-list .ma-trow')].find((l) => l.dataset.id === 's1'); r.scrollIntoView({ block: 'center' }); const q = r.getBoundingClientRect(); return { x: q.left + 30, y: q.top + q.height / 2 }; });
+    await tp.mouse.move(hov.x, hov.y); await tp.waitForTimeout(250);
+    const hv = await tp.evaluate(() => { const r = [...document.querySelectorAll('#tree-list .ma-trow')].find((l) => l.dataset.id === 's1');
+      const c = r.querySelector('.ma-trow__c'), m = r.querySelector('.ma-trow__more'); return { badge: getComputedStyle(c).visibility, cR: c.getBoundingClientRect().right, mL: m.getBoundingClientRect().left, more: getComputedStyle(m).opacity }; });
+    check('cây nông: rê hàng có huy hiệu — ⋯ hiện, huy hiệu vẫn hiện, đứng trước ⋯', hv.more === '1' && hv.badge === 'visible' && hv.cR <= hv.mL, JSON.stringify(hv));
+    await tp.mouse.move(600, 600);
     /* Cây 5 cấp, tên dài, ở 180px (MDAN-094): hàng không rộng hơn thân (không cuộn ngang, thẻ bo đủ góc trong thân), hàng chật
        ẩn ⋯, không gì phủ lên tên. */
     {
@@ -2704,18 +2710,13 @@ const cornerClash = (page) => page.evaluate(() => {
         await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
         const b = document.getElementById('tree-body'), right = b.getBoundingClientRect().left + b.clientLeft + b.clientWidth - parseFloat(getComputedStyle(b).paddingRight);
         const rows = [...document.querySelectorAll('#tree-list .ma-trow')];
-        return { bodyX: b.scrollWidth - b.clientWidth, over: Math.max(...rows.map((r) => r.getBoundingClientRect().right - right)),
+        return { bodyX: b.scrollWidth - b.clientWidth, over: Math.max(...rows.map((r) => r.getBoundingClientRect().right - right)), tree: document.getElementById('tree').offsetWidth,
+          cw: b.clientWidth, ow: b.offsetWidth, rowsW: document.getElementById('tree-rows').getBoundingClientRect().width, minW: getComputedStyle(document.getElementById('tree-rows')).minWidth,
           tight: rows.filter((r) => r.classList.contains('is-tight')).length, shown: rows.filter((r) => r.querySelector('.ma-trow__more').getClientRects().length && r.classList.contains('is-tight')).length };
       });
       await tp.evaluate(() => document.documentElement.style.setProperty('--tree', '248px'));
       check('cây 5 cấp 180px: hàng không rộng hơn thân (không cuộn ngang), hàng chật ẩn ⋯', m5.bodyX === 0 && m5.over <= 0.5 && m5.tight > 0 && m5.shown === 0, JSON.stringify(m5));
     }
-    const hov = await tp.evaluate(() => { const r = [...document.querySelectorAll('#tree-list .ma-trow')].find((l) => l.dataset.id === 's1'); r.scrollIntoView({ block: 'center' }); const q = r.getBoundingClientRect(); return { x: q.left + 30, y: q.top + q.height / 2 }; });
-    await tp.mouse.move(hov.x, hov.y); await tp.waitForTimeout(250);
-    const hv = await tp.evaluate(() => { const r = [...document.querySelectorAll('#tree-list .ma-trow')].find((l) => l.dataset.id === 's1');
-      const c = r.querySelector('.ma-trow__c'), m = r.querySelector('.ma-trow__more'); return { badge: getComputedStyle(c).visibility, cR: c.getBoundingClientRect().right, mL: m.getBoundingClientRect().left, more: getComputedStyle(m).opacity }; });
-    check('cây nông: rê hàng có huy hiệu — ⋯ hiện, huy hiệu vẫn hiện, đứng trước ⋯', hv.more === '1' && hv.badge === 'visible' && hv.cR <= hv.mL, JSON.stringify(hv));
-    await tp.mouse.move(600, 600);
     await tp.evaluate(() => document.documentElement.style.setProperty('--tree', '248px'));
     /* Đuôi cuộn: danh sách cao hơn thân thì cuộn hết, tâm hàng cuối ở tâm thân; thấp hơn (3 file, 12 file) thì không cuộn dọc. */
     {
