@@ -17,7 +17,7 @@
    Download .zip, Collapse all, theo mẫu menu button), dưới là ô lọc file (ui/tree-find.js: đang lọc thì chỉ hiện file khớp và
    folder tổ tiên, folder nào cũng mở, bấm folder không gập); phiên ≤ 1 mục thì #tree.is-sparse hiện gợi ý thả / nạp folder. Thụt
    đều mọi cấp: vạch thụt là phần tử riêng (#tree-guides), cây sâu thì thân cuộn ngang (--dmax), tự cuộn tới tên hàng hiện tại; hàng
-   chật thì ẩn huy hiệu (.is-cramp); đổi tên là ô nhập trong suốt đúng chỗ tên (Enter, F2, bấm đúp).
+   chật thì ẩn huy hiệu (.is-cramp) rồi ⋯ (.is-tight); đổi tên là ô nhập trong suốt đúng chỗ tên (Enter, F2, bấm đúp).
    Chọn nhiều (MDAN-091): ⌘ + bấm (Mac) / Ctrl + bấm (máy khác) thêm / bỏ một hàng, không mở file; lần đầu thì file đang mở vào
    nhóm cùng hàng ấy. Delete, kéo, menu ⋯ (Move to…, Delete) trên một hàng trong nhóm làm cho cả nhóm. Bấm thường, Esc bỏ nhóm.
    Xuất: editName, focusRow, initTree, renderTree, revealTree.
@@ -27,7 +27,7 @@ import { fileCount } from '../core/session.js';
 import { nameReveal } from '../core/place.js';
 import { plural } from '../core/text.js';
 import { prefs, savePrefs } from './store.js';
-import { $, dragBar, droppedItems, h, icon, isMac, mqHandset, toast, typing } from './dom.js';
+import { $, dragBar, droppedItems, h, icon, isMac, mqHandset, mqTouch, toast, typing } from './dom.js';
 import { longText, refreshSplit } from './views.js';
 import { findInTree, focusFind, initTreeFind } from './tree-find.js';
 
@@ -216,8 +216,9 @@ function reveal(li) {
   else if (r.bottom > q.top + b.clientHeight) b.scrollTop += r.bottom - (q.top + b.clientHeight) + 4;
   var x0 = q.left + b.clientLeft + parseFloat(getComputedStyle(b).paddingLeft);   // mép trái chỗ thấy được
   var x = function (sel) { return li.querySelector(sel).getBoundingClientRect().left - x0; };
-  var nm = li.querySelector('.ma-trow__name, .ma-trow__ren');
-  b.scrollLeft += nameReveal(x('.ma-trow__chev'), x('.ma-trow__name, .ma-trow__ren'), x('.ma-trow__end'), nm.scrollWidth, X_EDGE, X_SEEN);
+  var nm = li.querySelector('.ma-trow__name, .ma-trow__ren'), cs = getComputedStyle(b);
+  var seen = b.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);   // đuôi ⋯ có thể ở ngoài chỗ thấy được
+  b.scrollLeft += nameReveal(x('.ma-trow__chev'), x('.ma-trow__name, .ma-trow__ren'), Math.min(x('.ma-trow__end'), seen), nm.scrollWidth, X_EDGE, X_SEEN);
 }
 function revealCur() { if (cur != null && els[cur]) reveal(els[cur]); }
 /* VẠCH THỤT: một vạch cho mỗi folder đang hiện con, dài đúng các hàng con cháu (vị trí, độ dài: css/tree.css theo --d, --i,
@@ -244,15 +245,20 @@ function syncTall() {
   var b = $('tree-body'), last = $('tree-list').lastElementChild;
   b.classList.toggle('is-tall', !!last && last.offsetTop + last.offsetHeight > b.clientHeight - parseFloat(getComputedStyle(b).paddingTop));
 }
-/* Hàng chật (css/tree.css .is-cramp): huy hiệu đẩy tên xuống dưới --name-min và tên bị cắt thì ẩn huy hiệu của hàng ấy.
-   Đo khi huy hiệu đang hiện: gỡ lớp ở mọi hàng, đọc bề rộng tên một lượt, gắn lại. Gọi cùng syncTall (vẽ cây, thân đổi cỡ). */
+/* Hàng chật (css/tree.css): tên bị cắt và hẹp hơn --name-min thì ẩn huy hiệu (.is-cramp); ẩn rồi mà tên vẫn bị cắt và hẹp
+   hơn --name-least thì ẩn ⋯ (.is-tight; chỉ khi có chuột: cảm ứng không có chuột phải để mở menu). Gỡ lớp ở mọi hàng, đọc bề
+   rộng tên một lượt cho mỗi bước, gắn lại. Gọi cùng syncTall (vẽ cây, thân đổi cỡ). */
 function syncCramp() {
   if (!$('tree-body').clientWidth) return;   // cây đang ẩn: không đo được
-  var min = parseFloat(getComputedStyle($('tree')).getPropertyValue('--name-min'));
-  var lis = Array.prototype.map.call($('tree-list').querySelectorAll('.ma-trow__meta'), function (m) { return m.closest('.ma-trow'); });
-  lis.forEach(function (li) { li.classList.remove('is-cramp'); });
-  var cut = lis.map(function (li) { var nm = li.querySelector('.ma-trow__name'); return !!nm && nm.clientWidth < min && nm.scrollWidth > nm.clientWidth; });
-  lis.forEach(function (li, i) { if (cut[i]) li.classList.add('is-cramp'); });
+  var cs = getComputedStyle($('tree')), lis = Array.prototype.slice.call($('tree-list').children);
+  lis.forEach(function (li) { li.classList.remove('is-cramp', 'is-tight'); });
+  var under = function (v) {
+    var px = parseFloat(cs.getPropertyValue(v));
+    return lis.map(function (li) { var nm = li.querySelector('.ma-trow__name'); return !!nm && nm.clientWidth < px && nm.scrollWidth > nm.clientWidth; });
+  };
+  under('--name-min').forEach(function (c, i) { if (c && lis[i].querySelector('.ma-trow__meta')) lis[i].classList.add('is-cramp'); });
+  if (mqTouch.matches) return;
+  under('--name-least').forEach(function (c, i) { if (c) lis[i].classList.add('is-tight'); });
 }
 /* Vạch đậm: folder đang mở là hàng hiện tại thì vạch của nó, không thì vạch của folder chứa hàng hiện tại (như VS Code). */
 function markGuide() {
@@ -457,7 +463,7 @@ function openMenu(id, x, y) {
   menu.classList.add('is-open');
   if (menu.showPopover) { try { menu.showPopover(); } catch (e) {} }
   if (x == null) {
-    var b = li.querySelector('.ma-trow__more'), r = (b || li).getBoundingClientRect();
+    var b = li.querySelector('.ma-trow__more'), r = (b && b.getClientRects().length ? b : li).getBoundingClientRect();   // ⋯ ẩn (.is-tight): neo theo hàng
     menuAt = [r.right, r.bottom + 2, true, r.top - 2];
   } else menuAt = [x, y, false, y];
   place.apply(null, menuAt);

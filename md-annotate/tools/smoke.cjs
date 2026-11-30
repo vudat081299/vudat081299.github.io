@@ -2552,8 +2552,9 @@ const cornerClash = (page) => page.evaluate(() => {
     dp = await deep();
     check('cây: 248px, hàng cấp 9 thụt vào mà vẫn thấy ≥ 8 ký tự tên', dp.w >= dp.need && dp.indent >= 60, JSON.stringify(dp));
 
-    /* Hàng chật (.is-cramp): 180px, hàng sâu có huy hiệu mà tên bị cắt dưới --name-min thì ẩn huy hiệu, tên thấy ≥ 8 ký tự khi
-       cuộn hết sang phải; rê hiện lại, cột ⋯ không xê dịch; hàng nông giữ huy hiệu; file mở luôn hiện (cả màn cảm ứng). */
+    /* Hàng chật: 180px, hàng sâu có huy hiệu mà tên bị cắt dưới --name-min thì ẩn huy hiệu (.is-cramp); vẫn dưới --name-least
+       thì ẩn cả ⋯ (.is-tight), rê hay file mở cũng không hiện lại; tên thấy ≥ 8 ký tự khi cuộn hết sang phải; hàng nông giữ huy
+       hiệu và ⋯. Màn cảm ứng: ⋯ không bao giờ ẩn, file mở vẫn hiện huy hiệu. */
     {
       const crampModel = () => {
         const nodes = []; let parent = null;
@@ -2567,8 +2568,8 @@ const cornerClash = (page) => page.evaluate(() => {
         const b = document.getElementById('tree-body'); b.scrollLeft = b.scrollWidth;
         const li = document.querySelector(`#tree-list .ma-trow[data-id="${id}"]`), nm = li.querySelector('.ma-trow__name'), meta = li.querySelector('.ma-trow__meta');
         const c = document.createElement('canvas').getContext('2d'); c.font = getComputedStyle(nm).font;
-        return { cramp: li.classList.contains('is-cramp'), badges: !!meta && meta.getClientRects().length > 0, w: Math.round(nm.getBoundingClientRect().width),
-          need: Math.round(c.measureText('deep-fil').width), more: Math.round(li.querySelector('.ma-trow__more').getBoundingClientRect().right) };
+        return { cramp: li.classList.contains('is-cramp'), tight: li.classList.contains('is-tight'), badges: !!meta && meta.getClientRects().length > 0, w: Math.round(nm.getBoundingClientRect().width),
+          need: Math.round(c.measureText('deep-fil').width), more: li.querySelector('.ma-trow__more').getClientRects().length > 0 };
       }, id);
       await tp.evaluate(() => document.documentElement.style.setProperty('--tree', '180px'));
       await renderModel(tp, crampModel());
@@ -2576,8 +2577,14 @@ const cornerClash = (page) => page.evaluate(() => {
       await tp.hover('#tree-list .ma-trow[data-id="kf"] .ma-trow__name');
       const kfh = await cramp(tp, 'kf');
       await tp.mouse.move(0, 0);
-      check('cây 180px: hàng sâu chật ẩn huy hiệu, tên thấy ≥ 8 ký tự; rê thì hiện, ⋯ không xê dịch; hàng nông giữ huy hiệu; file mở hiện',
-        kf.cramp && !kf.badges && kf.w >= kf.need && kfh.badges && kfh.more === kf.more && !kt.cramp && kt.badges && ko.badges, JSON.stringify({ kf, kfh, kt, ko }));
+      check('cây 180px: hàng sâu chật ẩn huy hiệu và ⋯, tên thấy ≥ 8 ký tự; rê, file mở không hiện lại; hàng nông giữ huy hiệu và ⋯',
+        kf.cramp && kf.tight && !kf.badges && !kf.more && kf.w >= kf.need && !kfh.badges && !kfh.more && ko.tight && !ko.badges && !ko.more
+        && !kt.cramp && !kt.tight && kt.badges && kt.more, JSON.stringify({ kf, kfh, kt, ko }));
+      /* Hàng đã ẩn ⋯: chuột phải vẫn mở menu của hàng. */
+      await tp.click('#tree-list .ma-trow[data-id="kf"] .ma-trow__name', { button: 'right' }); await tp.waitForTimeout(80);
+      const rmenu = await tp.evaluate(() => ({ open: document.getElementById('tree-menu').classList.contains('is-open'), n: document.querySelectorAll('#tree-menu [role="menuitem"]').length }));
+      await tp.keyboard.press('Escape'); await tp.waitForTimeout(50);
+      check('cây 180px: hàng đã ẩn ⋯ — chuột phải mở menu của hàng', rmenu.open && rmenu.n > 0, JSON.stringify(rmenu));
       await tp.evaluate(() => document.documentElement.style.setProperty('--tree', '248px'));
       const cc = await treeContext({ viewport: { width: 1000, height: 800 }, colorScheme: 'light', hasTouch: true });
       const cp = await openPage(cc);
@@ -2585,13 +2592,13 @@ const cornerClash = (page) => page.evaluate(() => {
       await cp.evaluate(() => document.documentElement.style.setProperty('--tree', '180px'));
       await renderModel(cp, crampModel());
       const tf = await cramp(cp, 'kf'), to = await cramp(cp, 'ko');
-      check('cây 180px, màn cảm ứng: hàng chật ẩn huy hiệu, file mở vẫn hiện', tf.cramp && !tf.badges && to.badges, JSON.stringify({ tf, to }));
+      check('cây 180px, màn cảm ứng: hàng chật ẩn huy hiệu, ⋯ không ẩn, file mở vẫn hiện huy hiệu', tf.cramp && !tf.tight && !tf.badges && tf.more && to.badges && to.more, JSON.stringify({ tf, to }));
       await cc.close();
     }
 
     /* Cây 25 cấp (MDAN-060): thụt mỗi cấp bằng nhau (--tree-step), mỗi folder đang mở có đúng một vạch dưới tâm chevron (±0,5px,
-       trùng điểm ảnh), dài đúng các hàng con cháu; tên hàng sâu nhất vẫn ≥ 96px; thân cây cuộn ngang, trang không; file mở ở
-       cấp sâu nhất được cuộn ngang tới tên (đầu tên trong thân, trước đuôi ⋯); không lớp mờ nào ở mép phải (MDAN-080). */
+       trùng điểm ảnh), dài đúng các hàng con cháu; tên hàng sâu nhất vẫn ≥ --name-least (64px); thân cây cuộn ngang, trang không;
+       file mở ở cấp sâu nhất được cuộn ngang tới tên (đầu tên trong thân); không lớp mờ nào ở mép phải (MDAN-080). */
     {
       const nodes = [];
       let parent = null;
@@ -2616,26 +2623,28 @@ const cornerClash = (page) => page.evaluate(() => {
       const top = by.zr.getBoundingClientRect(), sel = getComputedStyle(by.zf, '::before');
       return { steps: [...steps], step: parseFloat(getComputedStyle(by.z0).getPropertyValue('--tree-step')), guides: n, delta, px, span, nameW: Math.round(nm.width),
         bodyX: b.scrollWidth - b.clientWidth, sl: b.scrollLeft, page: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        seen: nm.left >= q.left + b.clientLeft - 0.5 && nm.left + 64 <= endL + 0.5, topW: Math.round(top.width), bodyW: b.clientWidth, cardR: sel.right, ends: ends(),
+        seen: nm.left >= q.left + b.clientLeft - 0.5 && nm.left + 64 <= endL + 0.5, topW: Math.round(top.width), bodyW: b.clientWidth, cardR: sel.right, tail: tail(),
         fade: rows.filter((r) => [r.querySelector('.ma-trow__end'), r].some((e) => ['::before', '::after'].some((p) => getComputedStyle(e, p).maskImage !== 'none'))).length + document.querySelectorAll('.is-x').length };
-      /* Đuôi ⋯ của mọi hàng: một cột, trong tầm nhìn của thân, ở cả hai đầu cuộn ngang (sticky). */
-      function ends() {
-        const edge = (sl) => { b.scrollLeft = sl; const xs = rows.map((r) => Math.round(r.querySelector('.ma-trow__end').getBoundingClientRect().right));
-          return { one: new Set(xs).size === 1, inView: Math.max(...xs) <= q.left + b.clientWidth - parseFloat(getComputedStyle(b).paddingRight) + 0.5 }; };
-        const keep = b.scrollLeft, out = [edge(0), edge(b.scrollWidth)]; b.scrollLeft = keep; return out;
+      /* Đuôi không phủ lên tên (MDAN-094): không dính, không nền, không lớp giả; hàng sâu đã ẩn ⋯. */
+      function tail() {
+        const e = by.zf.querySelector('.ma-trow__end'), cs = getComputedStyle(e);
+        return { pos: cs.position, bg: cs.backgroundColor, pseudo: ['::before', '::after'].filter((p) => getComputedStyle(e, p).content !== 'none').length,
+          tight: by.zf.classList.contains('is-tight'), more: by.zf.querySelector('.ma-trow__more').getClientRects().length };
       }
     });
     check('cây 25 cấp: thụt đều 12px mọi cấp, 25 vạch dưới tâm chevron (±0,5px, 1px trùng điểm ảnh), dài đúng các hàng con cháu',
       deep25.steps.length === 1 && deep25.steps[0] === deep25.step && deep25.step === 12 && deep25.guides === 25 && deep25.delta <= 0.5 && deep25.px === 0 && deep25.span <= 0.5, JSON.stringify(deep25));
-    check('cây 25 cấp: tên sâu nhất ≥ 96px; thân cuộn ngang, trang không; file mở được cuộn ngang tới tên; không lớp mờ ở mép phải', deep25.nameW >= 96 && deep25.bodyX > 0 && deep25.sl > 0 && deep25.page === 0 && deep25.seen && deep25.fade === 0, JSON.stringify(deep25));
-    check('cây 25 cấp: ⋯ mọi hàng một cột, dính mép phải thân khi cuộn ngang (không trôi giữa tấm, không bị cắt)', deep25.ends.every((e) => e.one && e.inView), JSON.stringify(deep25.ends));
+    check('cây 25 cấp: tên sâu nhất ≥ 64px; thân cuộn ngang, trang không; file mở được cuộn ngang tới tên; không lớp mờ ở mép phải', deep25.nameW >= 64 && deep25.bodyX > 0 && deep25.sl > 0 && deep25.page === 0 && deep25.seen && deep25.fade === 0, JSON.stringify(deep25));
+    check('cây 25 cấp: đuôi không dính, không nền, không phủ lên tên; hàng sâu nhất đã ẩn ⋯', deep25.tail.pos === 'static' && deep25.tail.bg === 'rgba(0, 0, 0, 0)' && deep25.tail.pseudo === 0
+      && deep25.tail.tight && deep25.tail.more === 0, JSON.stringify(deep25.tail));
     /* Cuộn ngang tự động (MDAN-080): ↓ từ hàng đầu (cuộn về 0) xuống tận file sâu nhất — đầu tên hàng đang focus luôn trong thân,
        trước đuôi ⋯; tự cuộn ngang rồi vẽ lại (số đếm đổi) thì không bị kéo về. */
     {
       const nameSeen = () => tp.evaluate(() => {
         const b = document.getElementById('tree-body'), li = document.activeElement, q = b.getBoundingClientRect();
         const nm = li.querySelector('.ma-trow__name').getBoundingClientRect().left, endL = li.querySelector('.ma-trow__end').getBoundingClientRect().left;
-        return nm >= q.left + b.clientLeft - 0.5 && nm + 40 <= endL + 0.5 ? '' : li.dataset.id + ':' + Math.round(nm - q.left) + '/' + Math.round(endL - q.left);
+        const right = Math.min(endL, q.left + b.clientLeft + b.clientWidth - parseFloat(getComputedStyle(b).paddingRight));
+        return nm >= q.left + b.clientLeft - 0.5 && nm + 40 <= right + 0.5 ? '' : li.dataset.id + ':' + Math.round(nm - q.left) + '/' + Math.round(right - q.left);
       });
       await tp.evaluate(() => { document.getElementById('tree-body').scrollLeft = 0; });
       await tp.focus('#tree-list .ma-trow[data-id="z0"]');
@@ -2666,19 +2675,40 @@ const cornerClash = (page) => page.evaluate(() => {
       return tp.evaluate(async () => {
         await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
         const b = document.getElementById('tree-body'), rows = [...document.querySelectorAll('#tree-list .ma-trow')];
-        const mores = rows.map((r) => { const m = r.querySelector('.ma-trow__more').getBoundingClientRect(), q = r.getBoundingClientRect();
+        const mores = rows.filter((r) => !r.classList.contains('is-tight')).map((r) => { const m = r.querySelector('.ma-trow__more').getBoundingClientRect(), q = r.getBoundingClientRect();
           return [+m.left.toFixed(1), m.width, +((m.top + m.height / 2) - (q.top + q.height / 2)).toFixed(1)]; });
         const sf = rows.find((r) => r.dataset.id === 'sf'), nm = sf.querySelector('.ma-trow__name');
         b.scrollTop = b.scrollHeight; const endGap = b.getBoundingClientRect().top + b.clientTop + b.clientHeight - rows[rows.length - 1].getBoundingClientRect().bottom; b.scrollTop = 0;
         return { bodyX: b.scrollWidth - b.clientWidth, vbar: b.scrollHeight > b.clientHeight, xs: new Set(mores.map((m) => m[0])).size, ws: new Set(mores.map((m) => m[1])).size,
           dy: Math.max(...mores.map((m) => Math.abs(m[2]))), cut: nm.scrollWidth > nm.clientWidth && getComputedStyle(nm).textOverflow === 'ellipsis',
-          endGap, selMore: getComputedStyle(sf.querySelector('.ma-trow__more')).opacity, idle: getComputedStyle(rows.find((r) => r.dataset.id === 's2').querySelector('.ma-trow__more')).opacity };
+          endGap, tight: sf.classList.contains('is-tight'), selMore: getComputedStyle(sf.querySelector('.ma-trow__more')).opacity, idle: getComputedStyle(rows.find((r) => r.dataset.id === 's2').querySelector('.ma-trow__more')).opacity,
+          card: Math.max(...rows.map((r) => r.getBoundingClientRect().right)) - (b.getBoundingClientRect().left + b.clientLeft + b.clientWidth - parseFloat(getComputedStyle(b).paddingRight)) };
       });
     };
+    /* 248px: file mở ở cấp 3 còn đủ chỗ cho ⋯; 180px: tên của nó dưới --name-least nên ⋯ ẩn (MDAN-094), hàng khác giữ cột ⋯. */
     for (const w of [248, 180]) {
       const sh = await shallow(w);
-      check(`cây nông ${w}px: thân không tràn ngang, tên dài cắt …, ⋯ một cột cùng cỡ giữa hàng, hiện ở file mở, ẩn ở hàng thường; cuộn tới cuối, hàng cuối cách mép ≥ 12px`,
-        sh.bodyX === 0 && sh.vbar && sh.endGap >= 12 && sh.cut && sh.xs === 1 && sh.ws === 1 && sh.dy <= 0.5 && sh.selMore === '1' && sh.idle === '0', JSON.stringify(sh));
+      check(`cây nông ${w}px: thân không tràn ngang, thẻ mọi hàng trong thân, tên dài cắt …, ⋯ một cột cùng cỡ giữa hàng, ${w === 248 ? 'hiện ở file mở' : 'file mở hẹp thì ẩn'}, ẩn ở hàng thường; cuộn tới cuối, hàng cuối cách mép ≥ 12px`,
+        sh.bodyX === 0 && sh.card <= 0.5 && sh.vbar && sh.endGap >= 12 && sh.cut && sh.xs === 1 && sh.ws === 1 && sh.dy <= 0.5 && sh.idle === '0'
+        && (w === 248 ? !sh.tight && sh.selMore === '1' : sh.tight), JSON.stringify(sh));
+    }
+    /* Cây 5 cấp, tên dài, ở 180px (MDAN-094): hàng không rộng hơn thân (không cuộn ngang, thẻ bo đủ góc trong thân), hàng chật
+       ẩn ⋯, không gì phủ lên tên. */
+    {
+      await tp.evaluate(() => document.documentElement.style.setProperty('--tree', '180px'));
+      const nodes = []; let parent = null;
+      for (let d = 0; d < 4; d++) { nodes.push({ id: 'm' + d, parent, kind: 'dir', name: 'folder-with-a-long-name-' + d }); parent = 'm' + d; }
+      nodes.push({ id: 'mf', parent, kind: 'file', name: 'a-really-long-file-name-at-level-five.md' });
+      await renderModel(tp, { sid: 'mid5', nodes, open: 'mf', collapsed: [], counts: { mf: { c: 4, rv: 30 } }, title: 'Mid' });
+      const m5 = await tp.evaluate(async () => {
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const b = document.getElementById('tree-body'), right = b.getBoundingClientRect().left + b.clientLeft + b.clientWidth - parseFloat(getComputedStyle(b).paddingRight);
+        const rows = [...document.querySelectorAll('#tree-list .ma-trow')];
+        return { bodyX: b.scrollWidth - b.clientWidth, over: Math.max(...rows.map((r) => r.getBoundingClientRect().right - right)),
+          tight: rows.filter((r) => r.classList.contains('is-tight')).length, shown: rows.filter((r) => r.querySelector('.ma-trow__more').getClientRects().length && r.classList.contains('is-tight')).length };
+      });
+      await tp.evaluate(() => document.documentElement.style.setProperty('--tree', '248px'));
+      check('cây 5 cấp 180px: hàng không rộng hơn thân (không cuộn ngang), hàng chật ẩn ⋯', m5.bodyX === 0 && m5.over <= 0.5 && m5.tight > 0 && m5.shown === 0, JSON.stringify(m5));
     }
     const hov = await tp.evaluate(() => { const r = [...document.querySelectorAll('#tree-list .ma-trow')].find((l) => l.dataset.id === 's1'); r.scrollIntoView({ block: 'center' }); const q = r.getBoundingClientRect(); return { x: q.left + 30, y: q.top + q.height / 2 }; });
     await tp.mouse.move(hov.x, hov.y); await tp.waitForTimeout(250);

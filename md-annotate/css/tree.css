@@ -10,9 +10,10 @@
   --row-end: 2px;                      /* đệm phải của hàng sau cột ⋯; cảm ứng 0 */
   --more-w: calc(var(--row-h) - 2 * var(--row-end));   /* cột ⋯ ở mép phải hàng */
   --more-b: calc(var(--ic-w) + var(--s2));            /* nút ⋯ (vòng tròn): biểu tượng + --s1 mỗi bên; vùng bấm trọn cột ⋯ */
-  --row-fixed: calc(var(--s1) + var(--chev-w) + var(--chev-gap) + var(--ic-w) + var(--ic-gap) + var(--s1) + var(--more-w) + var(--row-end));
-  --name-min: 96px;                    /* tên ngắn nhất trước khi thụt đẩy thân cuộn ngang */
-  --fit-d: 2;                          /* thụt tới chừng này cấp thì không bao giờ cuộn ngang, ở mọi bề rộng */
+  --more-keep: 0px;                    /* cột ⋯ không bao giờ ẩn (cảm ứng: không có chuột phải): --more-w */
+  --row-core: calc(var(--s1) + var(--chev-w) + var(--chev-gap) + var(--ic-w) + var(--ic-gap) + var(--s1) + var(--more-keep) + var(--row-end));
+  --name-min: 96px;                    /* tên hẹp hơn chừng này (và bị cắt) thì ẩn huy hiệu */
+  --name-least: 64px;                  /* ẩn huy hiệu rồi mà tên vẫn hẹp hơn (và bị cắt) thì ẩn ⋯; ẩn cả hai vẫn không đủ thì thân cuộn ngang */
   --guide: var(--line-2);              /* vạch thụt; của folder chứa hàng hiện tại: --guide-on */
   --guide-on: color-mix(in srgb, var(--ink-4) 45%, var(--line-2));
   --open-a: 18%;                       /* nền thẻ file mở: --accent pha bấy nhiêu (thẻ trong suốt, đuôi đặc) */
@@ -92,12 +93,12 @@ html.ma-tree-on body > .ma-tree {
    tâm thân (nửa cao vùng thấy được — nội dung + đệm trên — trừ nửa hàng). Thấp hơn thì không có: không cuộn vô ích. */
 .ma-tree__body.is-tall .ma-tree__rows::after { content: ''; display: block; height: calc((100cqh + var(--s2) - var(--row-h)) / 2); }
 .ma-tree__body.is-drop { background: var(--accent-soft); outline: 1px dashed var(--edge-on); outline-offset: -4px; }
-/* Khối hàng: rộng bằng thân; chỉ rộng hơn khi phần thụt (--dmax: cấp sâu nhất đang hiện, ui/tree.js) đẩy tên hàng sâu nhất
-   xuống dưới --name-min. Thân hẹp thì ngưỡng tên hạ xuống chỗ còn lại sau --fit-d cấp thụt: cây tới --fit-d + 1 cấp không bao
-   giờ cuộn ngang, kể cả ở 180px, tên dài cắt …. Mọi hàng rộng bằng khối: cùng mép phải, ⋯ cùng một cột. */
+/* Khối hàng: rộng bằng thân, thẻ mọi hàng bo đủ góc trong thanh bên; tên dài cắt …, hàng chật ẩn huy hiệu rồi ⋯ (ui/tree.js
+   syncCramp). Chỉ rộng hơn khi phần thụt (--dmax: cấp sâu nhất đang hiện, ui/tree.js) đẩy tên hàng sâu nhất xuống dưới
+   --name-least dù đã ẩn cả hai: cây rất sâu ở thanh bên hẹp thì thân cuộn ngang. */
 .ma-tree__rows {
   position: relative; min-height: 100%;
-  min-width: calc(var(--dmax, 0) * var(--tree-step) + var(--row-fixed) + min(var(--name-min), 100% - var(--row-fixed) - var(--fit-d) * var(--tree-step)));
+  min-width: calc(var(--dmax, 0) * var(--tree-step) + var(--row-core) + var(--name-least));
 }
 .ma-tree__list { position: relative; list-style: none; margin: 0; padding: 0; min-height: 100%; }
 
@@ -120,9 +121,8 @@ html.ma-tree-on body > .ma-tree {
 }
 /* THẺ của hàng (::before, dưới chữ nhờ isolation): bo --r-sm, lùi --card-y trên / dưới, tới mép phải hàng; mép trái ngay trước
    nội dung (file: trước biểu tượng, ô chevron trống bỏ ngoài; folder: trước chevron). Mọi trạng thái vẽ lên cùng một thẻ:
-   rê --chip, file đang mở nền xanh 18% (không viền, tên 600), thả vào nền nhạt + viền, focus bàn phím vòng 1px --ring.
-   --row-solid: màu đặc của thẻ trên --surface, làm nền cho đuôi (đè lên tên khi cây cuộn ngang). */
-.ma-trow { isolation: isolate; --card-l: calc(var(--chev-w) + var(--chev-gap) - var(--ic-gap)); --card-y: 2px; --row-solid: var(--surface); }
+   rê --chip, file đang mở nền xanh 18% (không viền, tên 600), thả vào nền nhạt + viền, focus bàn phím vòng 1px --ring. */
+.ma-trow { isolation: isolate; --card-l: calc(var(--chev-w) + var(--chev-gap) - var(--ic-gap)); --card-y: 2px; }
 .ma-trow[aria-expanded] { --card-l: -2px; }
 .ma-trow::before {
   content: ''; position: absolute; z-index: -1; top: var(--card-y); bottom: var(--card-y); right: 0;
@@ -132,21 +132,20 @@ html.ma-tree-on body > .ma-tree {
 .ma-trow:focus { outline: none; }
 .ma-tabbing .ma-trow:focus-visible::before { outline: 1px solid var(--ring); outline-offset: -1px; }
 @media (hover: hover) {
-  .ma-trow:hover { color: var(--ink); --row-solid: var(--chip-solid); }
+  .ma-trow:hover { color: var(--ink); }
   .ma-trow:hover::before { background: var(--chip); }
 }
-.ma-trow[aria-selected="true"] { color: var(--ink); --name-w: 600; --row-solid: color-mix(in srgb, var(--accent) var(--open-a), var(--surface)); }
+.ma-trow[aria-selected="true"] { color: var(--ink); --name-w: 600; }
 .ma-trow[aria-selected="true"]::before { background: color-mix(in srgb, var(--accent) var(--open-a), transparent); }
 /* Nền thẻ đậm hơn: % review dùng --ink-2 để giữ ≥ 4,5:1 ở theme tối. */
 .ma-trow[aria-selected="true"] .ma-trow__ic, .ma-trow[aria-selected="true"] .ma-trow__rv { color: var(--ink-2); }
 .ma-trow[aria-selected="true"] .ma-trow__c { background: var(--surface); }
 /* Chọn nhiều (MDAN-091): hàng trong nhóm cùng thẻ với file đang mở, tên không đậm; đang có nhóm thì file đang mở ngoài nhóm
    chỉ còn tên đậm (rê vẫn tô). */
-.ma-trow.is-picked { color: var(--ink); --row-solid: color-mix(in srgb, var(--accent) var(--open-a), var(--surface)); }
+.ma-trow.is-picked { color: var(--ink); }
 .ma-trow.is-picked::before { background: color-mix(in srgb, var(--accent) var(--open-a), transparent); }
 .ma-trow.is-picked .ma-trow__ic, .ma-trow.is-picked .ma-trow__rv { color: var(--ink-2); }
 .ma-trow.is-picked .ma-trow__c { background: var(--surface); }
-.ma-tree__list.is-picking .ma-trow[aria-selected="true"]:not(.is-picked, :hover) { --row-solid: var(--surface); }
 .ma-tree__list.is-picking .ma-trow[aria-selected="true"]:not(.is-picked, :hover)::before { background: none; }
 .ma-trow.is-drop::before { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--edge-on); }
 .ma-trow.is-dragging { opacity: .5; }
@@ -161,32 +160,18 @@ html.ma-tree-on body > .ma-tree {
 .ma-trow__name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--name-fs); font-weight: var(--name-w, 400); line-height: var(--lh-tight); }
 /* ĐUÔI: huy hiệu (số nhận xét: viên thuốc; % đã đọc: mờ) rồi cột ⋯ rộng --more-w, sát mép phải hàng: ⋯ mọi hàng cùng một cột,
    cùng cỡ, giữa hàng theo chiều dọc, thẳng tâm ⋯ của đầu cây. Chuột: cột luôn giữ chỗ (rê không xê dịch gì, huy hiệu vẫn
-   hiện); ⋯ hiện khi rê, focus, file đang mở, menu mở. Cảm ứng: ⋯ luôn hiện, vùng chạm --h-touch.
-   Đuôi dính mép phải thân (sticky, cùng chỗ khi dính hay không): cây cuộn ngang thì ⋯ vẫn ở mép phải, không trôi, không bị cắt. */
-.ma-trow__end {
-  flex: none; align-self: stretch; display: flex; align-items: center; gap: var(--s1); margin-left: var(--s1);
-  position: sticky; right: var(--row-end); z-index: 1;
-}
-/* Nền đuôi: đúng phần phải của thẻ (cùng cao, góc phải bo, tới mép phải hàng), màu thẻ đặc, mép trái cắt thẳng sau khe --s1
-   trước huy hiệu; đổi màu cùng nhịp với thẻ. Cây cuộn ngang thì đuôi dính mép phải đè lên tên đang cuộn dưới nó, tên dừng
-   gọn trước đuôi; không cuộn thì trùng màu thẻ, không thấy. Vòng focus của thẻ vẽ lại trên nó. ::after phủ khe đệm phải của
-   thân bằng bóng (bóng không tính vào vùng cuộn). Thả vào hàng: đuôi trong suốt, viền thả của thẻ còn nguyên. */
-.ma-trow__end::before, .ma-trow__end::after { content: ''; position: absolute; z-index: -1; }
-.ma-trow__end::before {
-  left: calc(-1 * var(--s1)); right: calc(-1 * var(--row-end)); top: var(--card-y); bottom: var(--card-y);
-  border-radius: 0 var(--r-sm) var(--r-sm) 0; background-color: var(--row-solid);
-}
-@media (prefers-reduced-motion: no-preference) { .ma-trow__end::before { transition: background-color var(--dur) var(--ease); } }
-.ma-tabbing .ma-trow:focus-visible .ma-trow__end::before { box-shadow: inset 0 1px var(--ring), inset -1px 0 var(--ring), inset 0 -1px var(--ring); }
-.ma-trow__end::after { top: 0; bottom: 0; right: calc(-1 * var(--row-end)); width: var(--s2); box-shadow: var(--s2) 0 0 var(--surface); }
-.ma-trow.is-drop .ma-trow__end::before { background-color: transparent; }
-.ma-tree__body.is-drop .ma-trow__end::after { box-shadow: none; }
+   hiện); ⋯ hiện khi rê, focus, file đang mở, menu mở. Cảm ứng: ⋯ luôn hiện, vùng chạm --h-touch. Đuôi nằm trong dòng chảy
+   của hàng, không nền riêng: không gì phủ lên tên. */
+.ma-trow__end { flex: none; align-self: stretch; display: flex; align-items: center; gap: var(--s1); margin-left: var(--s1); }
 .ma-trow__meta { display: flex; align-items: center; gap: var(--s1); }
 /* Hàng chật (.is-cramp, ui/tree.js): huy hiệu đẩy tên xuống dưới --name-min và tên bị cắt thì ẩn huy hiệu. Rê, focus bàn
    phím, file đang mở, menu của hàng mở thì hiện lại: tên cắt ngắn đi, cột ⋯ không xê dịch. Cảm ứng (không rê): chỉ file đang mở. */
 .ma-trow.is-cramp .ma-trow__meta { display: none; }
-.ma-trow.is-cramp:is([aria-selected="true"], .is-menu) .ma-trow__meta, .ma-tabbing .ma-trow.is-cramp:focus-visible .ma-trow__meta { display: flex; }
-@media (hover: hover) { .ma-trow.is-cramp:hover .ma-trow__meta { display: flex; } }
+.ma-trow.is-cramp:not(.is-tight):is([aria-selected="true"], .is-menu) .ma-trow__meta, .ma-tabbing .ma-trow.is-cramp:not(.is-tight):focus-visible .ma-trow__meta { display: flex; }
+@media (hover: hover) { .ma-trow.is-cramp:not(.is-tight):hover .ma-trow__meta { display: flex; } }
+/* Hàng hẹp (.is-tight, ui/tree.js, chỉ khi có chuột): ẩn huy hiệu rồi tên vẫn dưới --name-least và bị cắt thì bỏ hẳn ⋯ và
+   huy hiệu, kể cả khi rê, focus, file đang mở; menu của hàng mở bằng chuột phải. */
+.ma-trow.is-tight .ma-trow__more { display: none; }
 .ma-trow__more.ma-icbtn {
   position: relative; flex: none; width: var(--more-b); height: var(--more-b); margin: 0 calc((var(--more-w) - var(--more-b)) / 2);
   border-radius: var(--r-pill); color: var(--ink-3);
@@ -244,6 +229,7 @@ html.ma-tree-on body > .ma-tree {
 /* Màn cảm ứng và điện thoại: hàng, nút cao --h-touch; thụt 14px; chữ tên --fs-lg. */
 @media (max-width: 720px), (pointer: coarse) {
   .ma-tree { --row-h: var(--h-touch); --tree-step: 14px; --name-fs: var(--fs-lg); --row-end: 0px; }
+  @media (pointer: coarse) { .ma-tree { --more-keep: var(--more-w); } }
   .ma-tree__head { min-height: calc(var(--h-touch) + var(--s2)); }
   .ma-trow { --card-y: 4px; }
   .ma-tree__hint-b.ma-btn { min-height: var(--h-touch); }

@@ -63,6 +63,7 @@
 - MDAN-091 · Cây file: chọn nhiều bằng ⌘ / Ctrl + bấm · `md-annotate/js/ui/tree.js`, `md-annotate/css/tree.css`, `md-annotate/js/core/tree.js`, `md-annotate/js/core/session.js`, `md-annotate/js/ui/files.js`
 - MDAN-092 · Cây file: phím di chuyển tới file nào thì mở file ấy · `md-annotate/js/ui/tree.js`
 - MDAN-093 · Dàn ý Review theo nhãn khi không có (hay dưới) tiêu đề · `md-annotate/js/core/review.js`
+- MDAN-094 · Hàng cây vừa thanh bên; thiếu chỗ thì ẩn ⋯, không phủ lên tên · `md-annotate/css/tree.css`, `md-annotate/js/ui/tree.js`
 <!-- index:end -->
 
 ## MDAN-001 · Tab Source tô màu cú pháp markdown kiểu VS Code
@@ -527,3 +528,11 @@ Section của đánh dấu đã đọc (dàn ý ở tab Review, Shift + X, ô vu
 cấp dưới h6: đoạn một dòng chỉ gồm chữ đậm (`**Phương án A: …**`) là cấp 7; dòng ngắn không đậm kết thúc bằng ":" ngay
 trước một danh sách (`Ưu điểm:`) là cấp 8. Dàn ý thụt theo cấp như tiêu đề, cấp cao nhất có mặt đứng sát lề, nên văn bản
 không có tiêu đề nào vẫn có dàn ý. Tên mục bỏ dấu đậm và ":" cuối. Focus mode vẫn chỉ chia section theo tiêu đề.
+
+## MDAN-094 · Hàng cây vừa thanh bên; thiếu chỗ thì ẩn ⋯, không phủ lên tên
+30/11/2026 · `md-annotate/css/tree.css`, `md-annotate/js/ui/tree.js`
+
+Sửa MDAN-063, MDAN-080: hàng của cây không rộng hơn thanh bên; tên dài cắt …. Thiếu chỗ thì ẩn huy
+hiệu trước, rồi ẩn nút ⋯ (cả khi rê, khi là file đang mở); menu của hàng mở bằng chuột phải. Màn cảm ứng không có chuột
+phải nên ⋯ không ẩn. Không có mảng nền nào phủ lên tên. Chỉ cây rất sâu ở thanh bên hẹp, ẩn cả hai mà tên vẫn không đủ
+chỗ, mới cuộn ngang như MDAN-080.
