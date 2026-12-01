@@ -8,7 +8,8 @@
    Mod + 1 lưu gợi ý ẩn "bỏ đoạn này" (removeHint của ui/hints.js; không chip, không đếm). Giữ Mod thì #pop có lớp
    is-keys (chữ phím trên 10 chip đầu, hintBadge); hộp mở thì Ctrl/⌘ + B không ẩn / hiện cây. Vùng chip gọn: 5 gợi ý đầu
    và chip "+N"; giữ Mod (thả ra thì gọn lại) hay bấm "+N" (tới khi hộp đóng) thì mọi gợi ý (lọc theo chữ đang gõ), hộp
-   nổi cuộn dọc khi quá trần (css/popup.css), tấm đáy cuộn ngang một hàng.
+   nổi cuộn dọc khi quá trần (css/popup.css), tấm đáy cuộn ngang một hàng. Mod + C khi ô nhận xét trống chép đoạn đã chọn
+   (copyQuote, MDAN-095).
    Xuất: closePop, initPopup, openEdit, openNew, paintPending, pending, pop, popDirty, renderPopHints, updateNew.
    Dùng: core/text.js, core/anchor.js, core/hints.js, core/hint-keys.js, core/comments.js, core/place.js, core/picks.js, ui/dom.js,
      ui/anchor-dom.js, ui/state.js, ui/hints.js, ui/marks.js, ui/render.js, ui/list.js, ui/views.js,
@@ -337,6 +338,18 @@ function hintKey(e) {
   savePop(x.t);
 }
 
+/* Chép (Mod + C) khi hộp đoạn mới mở, ô nhận xét còn trống và không chữ nào đang chọn: chép đoạn đã bôi đen (chữ trong
+   #pop-q; các dòng đã chọn thì mỗi phần một dòng). Lần bấm thứ hai của Mod + C vẫn chọn gợi ý 3 (MDAN-084). */
+function copyQuote(e) {
+  if (pop.mode !== 'new' || !pending || $('pop').hidden || $('pop-text').value.trim() || !e.clipboardData) return;
+  var a = document.activeElement, sel = window.getSelection();
+  if (a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.selectionStart !== a.selectionEnd) return;
+  if (sel && !sel.isCollapsed && String(sel)) return;
+  e.clipboardData.setData('text/plain', $('pop-q').textContent);
+  e.preventDefault();
+  toast('Copied the selected passage.');
+}
+
 export function initPopup() {
   $('pop-save').addEventListener('click', function () { savePop(); });
   $('pop-cancel').addEventListener('click', function () {
@@ -357,6 +370,7 @@ export function initPopup() {
     e.preventDefault(); savePop();
   });
   window.addEventListener('scroll', dropSpace, { passive: true });
+  document.addEventListener('copy', copyQuote);
   window.addEventListener('keydown', hintKey, true);
   window.addEventListener('keyup', function (e) { if (e.key === modKey()) endHold(); }, true);
   window.addEventListener('blur', function () { endHold(); tap = null; });

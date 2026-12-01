@@ -671,6 +671,13 @@ const cornerClash = (page) => page.evaluate(() => {
     await openAt(kp, 4);
     await kp.keyboard.press('Control+KeyC'); await kp.waitForTimeout(550); await kp.keyboard.press('Control+KeyC'); await kp.waitForTimeout(100);
     check('phím gợi ý: Ctrl+C hai lần cách nhau 550 ms không chọn gợi ý', await popOpen(kp) && (await items(kp)).length === n0 && (await said(kp, 4)) === null);
+    // Ô nhận xét trống: Ctrl+C chép đoạn đã bôi đen (MDAN-095); ô có chữ thì không.
+    const clip4 = await kp.evaluate(() => navigator.clipboard.readText());
+    check('ô nhận xét trống: Ctrl+C chép đoạn đã bôi đen', clip4 === 'Câu thứ 4 để thử phím', JSON.stringify(clip4));
+    await kp.evaluate(() => navigator.clipboard.writeText('trống'));
+    await kp.keyboard.type('đã gõ'); await kp.keyboard.press('Control+KeyC'); await kp.waitForTimeout(100);
+    check('ô nhận xét có chữ: Ctrl+C không chép đoạn', (await kp.evaluate(() => navigator.clipboard.readText())) === 'trống');
+    await kp.fill('#pop-text', '');
     await kp.keyboard.press('Escape');
 
     // Mod+X khi ô chữ có vùng chọn: cắt như thường; không chọn thì gợi ý 2.

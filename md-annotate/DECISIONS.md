@@ -64,6 +64,7 @@
 - MDAN-092 · Cây file: phím di chuyển tới file nào thì mở file ấy · `md-annotate/js/ui/tree.js`
 - MDAN-093 · Dàn ý Review theo nhãn khi không có (hay dưới) tiêu đề · `md-annotate/js/core/review.js`
 - MDAN-094 · Hàng cây vừa thanh bên; thiếu chỗ thì ẩn ⋯, không phủ lên tên · `md-annotate/css/tree.css`, `md-annotate/js/ui/tree.js`
+- MDAN-095 · Ô nhận xét trống: Mod + C chép đoạn đã bôi đen · `md-annotate/js/ui/popup.js`
 <!-- index:end -->
 
 ## MDAN-001 · Tab Source tô màu cú pháp markdown kiểu VS Code
@@ -536,3 +537,10 @@ Sửa MDAN-063, MDAN-080: hàng của cây không rộng hơn thanh bên; tên d
 hiệu trước, rồi ẩn nút ⋯ (cả khi rê, khi là file đang mở); menu của hàng mở bằng chuột phải. Màn cảm ứng không có chuột
 phải nên ⋯ không ẩn. Không có mảng nền nào phủ lên tên. Chỉ cây rất sâu ở thanh bên hẹp, ẩn cả hai mà tên vẫn không đủ
 chỗ, mới cuộn ngang như MDAN-080.
+
+## MDAN-095 · Ô nhận xét trống: Mod + C chép đoạn đã bôi đen
+01/12/2026 · `md-annotate/js/ui/popup.js`
+
+Hộp nhận xét cho đoạn mới đang mở, ô nhận xét còn trống (chỉ khoảng trắng cũng tính là trống) và không chữ nào đang chọn
+thì Mod + C (lệnh chép của trình duyệt) chép đoạn đã bôi đen; các dòng chọn ở lề số thì chép mỗi phần một dòng. Ô đã có
+chữ, hay đang chọn chữ ở đâu đó, thì chép như thường. Lần bấm thứ hai của Mod + C vẫn chọn gợi ý 3 như MDAN-084.
