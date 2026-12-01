@@ -176,7 +176,7 @@ plus the limits of the system as built). Each BQ chapter above cites its own.
 ## 13. Reproducibility
 
 - Machine: Docker with ≥ 4 GB RAM and 8 GB disk; Python 3.13 only for the path without Docker.
-- Clean machine: `make clean && make up && make smoke && make run ZENODO=<csv> && make test`; compare with the
+- Clean machine: `make clean && make up && make smoke && make run ZENODO=<csv> && make parity && make test`; compare with the
   expected numbers in the project page's table "Số phải ra" and with `docs/data-freeze.md`.
 - Frozen run: data SHA-256, Wikipedia revisions, bronze snapshot, gold snapshot ids and the Dagster `run_id`
   in `docs/data-freeze.md`; package versions in `results/run_meta.json`; image tags in `infra/README.md`.
