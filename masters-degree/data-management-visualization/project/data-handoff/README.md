@@ -9,7 +9,7 @@ là đúng. Data không viết pipeline; BE viết. Mọi thứ dưới đây l�
 | Mã | Giao cho BE | File trong team repo | Lấy từ đâu | BE dùng để |
 |---|---|---|---|---|
 | DL-01 | Sổ nguồn | `contracts/sources.yaml` | chép `contracts/sources.yaml` của gói này (đã điền từ `starter/docs/sources.md`, `zenodo_matches.py`) | tải, kiểm SHA-256, tốc độ gọi Wikipedia |
-| DL-02 | Contract dòng thô | `contracts/schemas/*.schema.json` | `starter/contracts/schemas/zenodo_matches.schema.json` (chép nguyên) + `contracts/schemas/wiki_manager_changes.schema.json` của gói | kiểm từng dòng lúc nạp; dòng sai vào `quarantine.*` |
+| DL-02 | Contract dòng thô | `contracts/schemas/*.schema.json` | `starter/contracts/schemas/zenodo_matches.schema.json` (chép nguyên) + `contracts/schemas/wiki_manager_changes.schema.json` của gói; Phase 2: `starter/contracts/schemas/match_event.schema.json` | kiểm từng dòng lúc nạp; dòng sai vào `quarantine.*` |
 | DL-03 | Mô hình dữ liệu | `docs/02-data-layer/data-model.md` | chép `starter/docs/data-model.md` | dựng bảng silver, gold: grain, khoá, cột |
 | DL-04 | Nguồn gốc, lineage | `docs/02-data-layer/provenance.md` | file cùng tên của gói | thêm cột `_source_id`, `_run_id`… vào mọi bảng bronze |
 | DL-05 | Luật chất lượng | `contracts/dq-rules.yaml` | file cùng tên của gói (từ `quality.py`, `dbt/models/silver/schema.yml`) | viết `dbt test`, cổng WAP chặn trước gold |
