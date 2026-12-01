@@ -3,7 +3,8 @@
 # Order: postgres + minio -> postgres-init, minio-init -> polaris-bootstrap -> polaris -> polaris-init -> dagster,
 #        superset -> superset-init. Only 127.0.0.1 ports are published.
 # Postgres holds three databases, one owner each: polaris (catalog), dagster (runs, events, schedules), superset.
-# Streaming (Kafka KRaft + Spark) is not in this file: optional Phase 2, see infra/README.md.
+# Phase 2 (optional, profile `streaming`, infra/README.md "Luồng"): kafka -> kafka-init (topics), stream-init (svc_stream
+# and its two tables) -> stream (Spark); replay sends one season. Off by default: `make up`, `make run` never start them.
 
 x-tools: &tools
   build:
@@ -276,9 +277,125 @@ services:
       - ./superset/register.py:/app/epl/register.py:ro
     entrypoint: ["/app/.venv/bin/python", "/app/epl/register.py"]
 
+  # ---------------------------------------------------------------- Phase 2: streaming (profile `streaming`)
+  # `make up-stream`, `make replay SEASON=2020-21`, `make smoke-stream`. Nothing of the batch depends on these.
+  kafka:
+    image: apache/kafka:4.1.1
+    profiles: ["streaming"]
+    environment:
+      # one node, KRaft (broker + controller in one process, no ZooKeeper); only reachable inside the compose network
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      CLUSTER_ID: epl-kraft-dev-cluster1
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"       # topics only from kafka-init: a typo in a topic name fails loudly
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx256m
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z localhost 9092"]
+      interval: 5s
+      retries: 30
+      start_period: 10s
+
+  kafka-init:
+    # Topics, idempotent. Key = match_id, so 3 partitions keep each match in order; retention as contracts/datasets.yaml.
+    image: apache/kafka:4.1.1
+    profiles: ["streaming"]
+    depends_on:
+      kafka: {condition: service_healthy}
+    environment:
+      KAFKA_HEAP_OPTS: -Xmx128m
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        t=/opt/kafka/bin/kafka-topics.sh
+        $$t --bootstrap-server kafka:9092 --create --if-not-exists --topic epl.match.events.v1 --partitions 3 --replication-factor 1 --config retention.ms=604800000
+        $$t --bootstrap-server kafka:9092 --create --if-not-exists --topic epl.dlq.v1 --partitions 1 --replication-factor 1 --config retention.ms=2592000000
+        $$t --bootstrap-server kafka:9092 --describe --topic 'epl[.].*' | grep PartitionCount
+
+  stream-init:
+    # svc_stream + bronze.match_events + gold.match_live (infra/polaris/bootstrap.py --stream). Idempotent.
+    <<: *tools
+    profiles: ["streaming"]
+    depends_on:
+      polaris-init: {condition: service_completed_successfully}
+    environment:
+      POLARIS_CATALOG: ${POLARIS_CATALOG}
+      POLARIS_CREDENTIALS_DIR: /run/epl
+      POLARIS_ROOT_CLIENT_ID: ${POLARIS_ROOT_CLIENT_ID}
+      POLARIS_ROOT_CLIENT_SECRET: ${POLARIS_ROOT_CLIENT_SECRET}
+    command: ["python", "infra/polaris/bootstrap.py", "--stream"]
+
+  stream:
+    # Spark Structured Streaming, local[2], one job (pipelines/streaming/job.py). Spark UI http://127.0.0.1:4040
+    build:
+      context: spark
+    image: epl-stream:dev
+    profiles: ["streaming"]
+    depends_on:
+      kafka-init: {condition: service_completed_successfully}
+      stream-init: {condition: service_completed_successfully}
+    environment: &stream-env
+      POLARIS_URI: http://polaris:8181/api/catalog
+      POLARIS_CATALOG: ${POLARIS_CATALOG}
+      POLARIS_CREDENTIALS_DIR: /run/epl
+      KAFKA_BOOTSTRAP: kafka:9092
+      EPL_DATA_DIR: /opt/starter/data
+      EPL_STREAM_CHECKPOINT: /opt/epl/checkpoints/match_events
+      EPL_STREAM_TRIGGER: ${EPL_STREAM_TRIGGER:-5 seconds}
+      AWS_REGION: us-east-1
+      MALLOC_ARENA_MAX: "2"
+    # RAM: heap 512 MB; the other flags cap what the JVM holds outside the heap (measured in infra/README.md)
+    command: ["/opt/spark/bin/spark-submit", "--master", "local[2]", "--driver-memory", "512m",
+              "--conf", "spark.driver.extraJavaOptions=-XX:+UseSerialGC -XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=30 -XX:MaxMetaspaceSize=256m -XX:ReservedCodeCacheSize=96m -XX:MaxDirectMemorySize=128m -Xss512k",
+              "--conf", "spark.sql.warehouse.dir=/tmp/spark-warehouse", "pipelines/streaming/job.py"]
+    # a crash resumes from the checkpoint; bronze skips a batch it already committed
+    restart: on-failure:5
+    volumes:
+      - ..:/opt/starter:ro
+      - stream_checkpoint:/opt/epl/checkpoints
+      # svc_stream credentials only
+      - type: volume
+        source: polaris_credentials
+        target: /run/epl/svc_stream
+        read_only: true
+        volume: {subpath: svc_stream}
+    ports:
+      - "127.0.0.1:4040:4040"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:4040/api/v1/applications')"]
+      interval: 10s
+      retries: 30
+      start_period: 30s
+
+  replay:
+    # `make replay SEASON=…` sends one season; default command = status (topics, DLQ, lag), used by `make smoke-stream`.
+    image: epl-stream:dev
+    profiles: ["streaming"]
+    depends_on:
+      kafka-init: {condition: service_completed_successfully}
+    environment: *stream-env
+    volumes:
+      - ..:/opt/starter:ro
+      - stream_checkpoint:/opt/epl/checkpoints:ro
+    command: ["python3", "-m", "pipelines.streaming.status"]
+
 volumes:
   pg_data:
   minio_data:
   superset_home:
   superset_lite_home:
   polaris_credentials:
+  kafka_data:
+  stream_checkpoint:

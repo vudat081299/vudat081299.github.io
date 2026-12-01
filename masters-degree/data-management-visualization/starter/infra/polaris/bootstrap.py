@@ -1,6 +1,7 @@
 """Polaris bootstrap: catalog on MinIO, six namespaces, three service principals with least privilege.
 
     docker compose run --rm polaris-init          # `make up` runs it; safe to rerun
+    python infra/polaris/bootstrap.py --stream    # service stream-init (`make up-stream`): only the Phase 2 part below
 
 Runs as the root principal (created by polaris-bootstrap). Writes each service principal's client id and
 secret to $POLARIS_CREDENTIALS_DIR/<principal>/credentials.json (a docker volume; Superset mounts only
@@ -10,6 +11,11 @@ Who may do what (privileges granted on a namespace apply to every table in it):
     svc_ingest     write bronze, quarantine, ops                     (append raw data, rejected rows, run logs)
     svc_transform  read bronze; write silver, gold_staging, gold, quarantine, ops
     svc_bi         read gold, ops                                     (nothing else, never write)
+
+--stream (Phase 2, profile streaming) adds, after the above exists:
+    tables bronze.match_events and gold.match_live (schemas in pipelines/streaming/events.py), created here as root;
+    svc_stream     read + write data of those two tables only: table grants, no namespace grant, so it cannot list,
+                   create or drop any table, nor read anything else (`make smoke-stream` checks it)
 """
 from __future__ import annotations
 
@@ -31,7 +37,10 @@ READ = ["NAMESPACE_READ_PROPERTIES", "TABLE_LIST", "TABLE_READ_PROPERTIES", "TAB
 WRITE = READ + ["TABLE_CREATE", "TABLE_WRITE_PROPERTIES", "TABLE_WRITE_DATA", "TABLE_DROP"]
 APPEND = READ + ["TABLE_CREATE", "TABLE_WRITE_DATA"]          # bronze is append-only: no TABLE_DROP
 
-# principal -> {catalog role: (namespaces, privileges)}
+# Phase 2: table grants, not namespace grants. TABLE_WRITE_PROPERTIES lets the job expire old snapshots of the table.
+STREAM = ["TABLE_READ_PROPERTIES", "TABLE_READ_DATA", "TABLE_WRITE_DATA", "TABLE_WRITE_PROPERTIES"]
+
+# principal -> {catalog role: (namespaces, privileges)}; a (namespace, table) pair instead of a namespace = table grant
 ACCESS = {
     "svc_ingest": {"ingest_writer": (["bronze", "quarantine", "ops"], APPEND)},
     "svc_transform": {"transform_reader": (["bronze"], READ),
@@ -103,13 +112,41 @@ def create_principal(p: Polaris, name: str, roles: dict) -> None:
         p.call("POST", f"{mgmt}/catalogs/{CATALOG}/catalog-roles", {"catalogRole": {"name": crole}})
         for ns in namespaces:
             for priv in privileges:
+                grant = ({"type": "table", "namespace": [ns[0]], "tableName": ns[1]} if isinstance(ns, tuple)
+                         else {"type": "namespace", "namespace": [ns]})
                 p.call("PUT", f"{mgmt}/catalogs/{CATALOG}/catalog-roles/{crole}/grants",
-                       {"grant": {"type": "namespace", "namespace": [ns], "privilege": priv}})
+                       {"grant": {**grant, "privilege": priv}})
         p.call("PUT", f"{mgmt}/principal-roles/{prole}/catalog-roles/{CATALOG}", {"catalogRole": {"name": crole}})
 
 
-def main() -> int:
+def create_stream_tables(p: Polaris) -> list[tuple[str, str]]:
+    """bronze.match_events (identity partition on season_id) and gold.match_live, empty, Iceberg v2. An existing table
+    is left as it is (409): after a schema change in events.py, drop it as root or `make clean`."""
+    from pipelines.streaming import events as ev
+    out = []
+    for (ns, name), cols, part in ((ev.BRONZE_TABLE, ev.BRONZE_COLUMNS, ev.BRONZE_PARTITION),
+                                   (ev.GOLD_TABLE, ev.GOLD_COLUMNS, None)):
+        fields = [{"id": i, "name": c, "required": False, "type": t} for i, (c, t) in enumerate(cols, 1)]
+        body = {"name": name, "schema": {"type": "struct", "schema-id": 0, "fields": fields},
+                # each micro-batch commits: keep only the last 20 metadata files
+                "properties": {"format-version": "2", "write.metadata.delete-after-commit.enabled": "true",
+                               "write.metadata.previous-versions-max": "20"}}
+        if part:
+            body["partition-spec"] = {"spec-id": 0, "fields": [{"source-id": [c for c, _ in cols].index(part) + 1,
+                                                                 "field-id": 1000, "name": part,
+                                                                 "transform": "identity"}]}
+        p.call("POST", f"/api/catalog/v1/{CATALOG}/namespaces/{ns}/tables", body)
+        out.append((ns, name))
+    return out
+
+
+def main(argv: list[str] | None = None) -> int:
     root = Polaris(os.environ["POLARIS_ROOT_CLIENT_ID"], os.environ["POLARIS_ROOT_CLIENT_SECRET"])
+    if "--stream" in (sys.argv[1:] if argv is None else argv):
+        tables = create_stream_tables(root)
+        create_principal(root, "svc_stream", {"stream_writer": (tables, STREAM)})
+        print(f"stream-init: tables {['.'.join(t) for t in tables]}, principal svc_stream: {STREAM} on those only")
+        return 0
     create_catalog(root)
     for name, roles in ACCESS.items():
         create_principal(root, name, roles)

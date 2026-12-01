@@ -14,7 +14,7 @@ và khoảng 8 GB đĩa. Không cần cài Python, dbt hay Dagster trên máy: t
 | 4 | Mở http://127.0.0.1:8088, đăng nhập `admin` / mật khẩu trong `infra/.env` | Dashboards → "EPL product: four questions" (bảy panel, mỗi BQ một hàng) và "EPL data health" (bốn panel); biểu đồ BQ-4: đường 26 mùa, đáy ở 2020-21 | 2 phút | |
 | 5 | Mở http://127.0.0.1:3000 | Dagster: job `epl_batch`, 13 asset, lịch `04:00 UTC`; mọi lượt chạy (cả `make run`) trong Runs | | |
 | 5b | `make parity` | 21 dòng `PASS  gold.…`, dòng cuối `parity: 21/21 gold tables match run_local` | ~40 giây | đọc kết quả |
-| 6 | `make test` | `101 passed, 6 skipped` sau `make run` (6 test dữ liệu thật đọc Parquet, stack để dữ liệu trong Iceberg; `107 passed` sau `make parity`, `make run-lite` hay `run_local`) và `Done. PASS=49 WARN=6 ERROR=0` của dbt | ~35 giây | |
+| 6 | `make test` | `117 passed, 6 skipped` sau `make run` (6 test dữ liệu thật đọc Parquet, stack để dữ liệu trong Iceberg; `123 passed` sau `make parity`, `make run-lite` hay `run_local`) và `Done. PASS=49 WARN=6 ERROR=0` của dbt | ~35 giây | |
 | 7 | `make down` (giữ dữ liệu) hoặc `make clean` (xoá hết volume) | | ~10 giây | |
 
 - `make up` tự chép `infra/.env.example` thành `infra/.env`; mật khẩu trong đó chỉ dùng cho máy mình. `infra/.env` làm từ bản
@@ -84,6 +84,7 @@ Khi stack đầy đủ không lên kịp, nộp bằng đường này; nó cho c
 | Máy có dưới 4 GB RAM trống cho Docker | `make up-lite` (hai container, ~800 MB) |
 | `make run` đỏ ở `silver_matches` (dbt) mà `make test` xanh | sửa model; gấp thì `make up-lite` (silver bằng `silver.py`) |
 | Superset không lên sau 1 giờ | giữ stack, nộp hình `results/fig/` từ `make run-lite` |
+| `make up-stream` hay `make smoke-stream` chưa xanh sau 2 giờ, hoặc Docker không còn ~1,5 GB RAM trống | bỏ luồng (`make down-stream`): Phase 2 tuỳ chọn, ghi vào giới hạn S-02 |
 
 ## Phiên bản đã chạy thật
 
@@ -97,8 +98,11 @@ Khi stack đầy đủ không lên kịp, nộp bằng đường này; nó cho c
 | DuckDB | 2.0.1 với extension `iceberg`, `httpfs`, `avro` cài sẵn trong image |
 | Superset | `apache/superset:6.1.0-py312` + `duckdb` 2.0.1 + `duckdb-engine` 0.17.0 + `psycopg2-binary` 2.9.13 |
 | Docker | Engine 29.9.3, Compose v5.7.1 |
+| Kafka (Phase 2) | `apache/kafka:4.1.1`, KRaft một node |
+| Spark (Phase 2) | `spark:4.1.4-scala2.13-java21-python3-ubuntu` + jar cài sẵn trong `infra/spark/Dockerfile` (kiểm SHA-1): `iceberg-spark-runtime-4.1_2.13` 1.12.0, `iceberg-aws-bundle` 1.12.0, `spark-sql-kafka-0-10_2.13` 4.1.4, `spark-token-provider-kafka-0-10_2.13` 4.1.4, `kafka-clients` 3.9.1, `commons-pool2` 2.12.1; Python 3.10 của image + `confluent-kafka` 2.16.1 |
 
 RAM đo khi đang chạy: dagster ~560 MB, polaris ~480 MB, minio ~420 MB, superset ~260 MB, postgres ~95 MB (ba database); lite: dagster-lite ~555 MB, superset-lite ~250 MB.
+Profile `streaming` thêm: stream ~950 MB khi đang nhận một mùa (700 MB lúc rảnh), kafka ~340 MB; container `replay` ~16 MB.
 
 ## Stack có gì
 
@@ -127,8 +131,8 @@ RAM đo khi đang chạy: dagster ~560 MB, polaris ~480 MB, minio ~420 MB, super
   `svc_transform` đọc bronze được nhưng ghi thì MinIO trả 403.
 - Credential của ba principal nằm trong volume `polaris_credentials`; Superset chỉ gắn thư mục `svc_bi/`.
   Dagster và smoke không nhận biến root nào của `.env`.
-- Streaming (Kafka KRaft + Spark, profile `streaming` trong kiến trúc nhóm) không có ở đây: tuỳ chọn Phase 2,
-  thêm ~1,5 GB RAM. Chỉ làm khi phần lô đã xanh và còn thời gian.
+- Luồng (Kafka KRaft + Spark, profile `streaming`): tuỳ chọn Phase 2, thêm ~1,3 GB RAM; mục "Luồng (Phase 2, tuỳ chọn)"
+  dưới đây. Tắt profile thì không service nào của nó chạy; `make up`, `make run` không đụng tới.
 
 ## dbt ghi vào Iceberg thế nào (quyết định)
 
@@ -231,6 +235,108 @@ RAM đo khi đang chạy: dagster ~560 MB, polaris ~480 MB, minio ~420 MB, super
   (`SQLALCHEMY_DATABASE_URI` trong `superset/superset_config.py`, dựng từ `SUPERSET_DB_*`); thiếu `SUPERSET_DB_HOST` (lite)
   thì SQLite trên volume.
 
+## Luồng (Phase 2, tuỳ chọn)
+
+Chỉ làm khi phần lô đã xanh (bước 1–6) và còn thời gian. Bốn BQ không cần phần này. Không có trận đang đá: script phát
+lại các trận của một mùa theo ngày, đọc file Zenodo mà `make run` đã đưa vào `data/landing/`.
+
+| # | Lệnh | Thấy gì khi xanh | Thời gian |
+|---|---|---|---|
+| L1 | `make up-stream` (sau ít nhất một `make run`) | bảng dịch vụ có thêm `kafka`, `stream` đều `(healthy)`; dòng `Spark UI http://127.0.0.1:4040` | lần đầu thêm ~5–15 phút (tải `spark` ~1 GB nén và `apache/kafka`, build `epl-stream:dev` tải 6 jar ~128 MB); sau đó ~30 giây |
+| L2 | `make replay SEASON=2020-21` | `season 2020-21, 380 matches on 135 dates`, dòng cuối `sent 380 matches + 0 bad messages in 28.7 s` | ~35 giây |
+| L3 | `make smoke-stream` | `smoke-stream (kafka): 3/3 PASS`, rồi `smoke-stream (lakehouse): 22/22 PASS` và ba dòng đầu bảng: Man City 86 điểm, Man United 74, Liverpool 69 | ~10 giây |
+| L4 | `make replay SEASON=2020-21` lần nữa, rồi `make smoke-stream` | `2020-21: bronze 760 rows, 380 matches, played 760 = 2 x 380`: bronze giữ cả hai lần gửi, gold không đếm đôi | ~45 giây |
+| L5 | `make replay SEASON=2020-21 BAD=3` | `make smoke-stream` in `epl.dlq.v1 -- 1 partitions, 3 messages` và ba dòng `dlq:` kèm lý do | ~45 giây |
+| L6 | `make down-stream` (hoặc `make down`), rồi `make run ZENODO=…` | đúng như bước 3 của lô; `make parity` vẫn 21/21 | như bước 3 |
+
+- `PACE=0` gửi một mùa trong dưới một giây; mặc định 0,2 giây mỗi ngày đấu để thấy bảng chạy dần (mở Spark UI, tab
+  Structured Streaming).
+- Đầu ra mẫu của `make smoke-stream` (lược):
+
+      PASS  kafka topic epl.match.events.v1  -- 3 partitions, 383 messages
+      PASS  kafka topic epl.dlq.v1  -- 1 partitions, 3 messages
+            dlq: offset 117 of partition 2: home_goals: -1 < 0
+      PASS  stream has read every message (lag 0)  -- newest committed micro-batch 6, lag 0
+      PASS  svc_stream reads bronze.match_events  -- 380 rows
+      PASS  svc_stream denied READ on silver.fact_match  -- HTTP Error: GetTableInformation endpoint returned response code Forbidden_403 …
+      PASS  svc_stream denied LIST of gold  -- HTTP Error: GET request to endpoint '…/namespaces/gold/tables' returned an error response (HT…
+      PASS  svc_stream denied CREATE in ops  -- HTTP Error: HEAD request to endpoint '…/namespaces/ops' returned an error response (HTTP 403)
+      PASS  svc_stream denied DROP of bronze.match_events  -- TransactionContext Error: Failed to commit: …
+      PASS  gold.match_live counts each match once  -- 2020-21: bronze 380 rows, 380 matches, played 760 = 2 x 380
+      PASS  gold.match_live = match_live_sql on bronze (Spark vs DuckDB)  -- 20 rows, 13 columns
+      PASS  every streamed match is in silver.fact_match, same score  -- 0 not found
+      PASS  2020-21 final table = the file's end-of-season points and goal difference  -- 20/20 teams
+            2020-21 #1 Man City: 38 played, 86 pts, GD +51, last match 2021-05-23
+
+- Dòng "denied" của các bảng lô cần một `make run` trước (bảng phải có thật).
+
+### Có gì
+
+    kafka ── kafka-init (topic) ──┐
+    polaris-init ── stream-init ──┴── stream (Spark, 127.0.0.1:4040)        replay (chạy rồi thoát)
+
+- `kafka`: `apache/kafka` một node KRaft (broker và controller chung một tiến trình, không ZooKeeper), chỉ trong mạng
+  compose, heap 256 MB, không tự tạo topic.
+- `kafka-init`: topic `epl.match.events.v1` (3 partition, giữ 7 ngày) và `epl.dlq.v1` (1 partition, giữ 30 ngày), như
+  `contracts/datasets.yaml` của nhóm. Chạy lại được.
+- `stream-init` (`polaris/bootstrap.py --stream`, bằng root): tạo `bronze.match_events` (phân vùng `season_id`) và
+  `gold.match_live`, schema lấy từ `pipelines/streaming/events.py`; tạo `svc_stream` và cấp quyền trên đúng hai bảng ấy.
+- `stream`: `spark-submit --master local[2]`, một job `pipelines/streaming/job.py`, checkpoint trên volume
+  `stream_checkpoint`; chết thì compose khởi động lại (`restart: on-failure:5`) và job chạy tiếp từ checkpoint.
+- `replay`: cùng image `epl-stream:dev`; `make replay` gửi một mùa (`pipelines/streaming/replay.py`); lệnh mặc định là
+  `pipelines/streaming/status.py` (phần Kafka của `make smoke-stream`).
+- `make down-stream` dừng `stream`, `kafka`, giữ topic và checkpoint; `make down` dừng mọi thứ; `make clean` xoá cả hai volume.
+- Đổi `infra/spark/Dockerfile`: `docker compose -f infra/docker-compose.yml --profile streaming build stream` (`make build`
+  không build image của profile).
+
+## Luồng: quyết định
+
+- Spark ghi Iceberg qua Polaris bằng REST catalog và credential vending: header
+  `X-Iceberg-Access-Delegation: vended-credentials`, `S3FileIO` của `iceberg-aws-bundle`. Container `stream` không có
+  khoá S3 nào; MinIO nhận credential STS mà Polaris cấp cho đúng bảng. Đã chạy thật với Iceberg 1.12.0 + Polaris 1.9.0.
+- Container không có internet lúc chạy: mọi jar nằm sẵn trong image, ghim bản và kiểm SHA-1; không `--packages`, không Ivy.
+- Quyền của `svc_stream`: `TABLE_READ_PROPERTIES`, `TABLE_READ_DATA`, `TABLE_WRITE_DATA`, `TABLE_WRITE_PROPERTIES` trên
+  `bronze.match_events` và `gold.match_live`, cấp theo bảng, không theo namespace. Không `TABLE_CREATE`, `TABLE_LIST`,
+  `TABLE_DROP`: hai bảng do `stream-init` tạo bằng root. `make smoke-stream` kiểm 403 khi đọc bảng khác, liệt kê, tạo, xoá.
+- Giới hạn: quyền namespace của lô vẫn phủ hai bảng này (`svc_ingest` ghi được `bronze.*`, `svc_transform` ghi được
+  `gold.*`). Code của lô không đọc, không ghi chúng; quyền không chặn.
+- Tin nhắn: mỗi trận một tin `full_time`, key `match_id` (cùng trận cùng partition), value là JSON theo
+  `contracts/schemas/match_event.schema.json`. Chỉ tỉ số và hai đội; không trọng tài, HLV, khán giả.
+  Nguồn gốc trong tin: `_source_id`, `_event_ts` (giờ bóng lăn theo file, file không có giờ hết trận), `_produced_at`,
+  `_run_id` (một lần replay). Spark thêm `_kafka_topic`, `_kafka_partition`, `_kafka_offset`, `_kafka_ts`,
+  `_stream_query_id`, `_stream_batch_id`, `_ingested_at`.
+- Tin sai hợp đồng (không phải JSON, thiếu trường, sai kiểu, trường lạ) sang `epl.dlq.v1` kèm lý do, topic, partition, offset;
+  micro-batch vẫn chạy tiếp. Ghi DLQ là ít nhất một lần.
+- Đúng một lần vào bronze: Spark giữ offset trong checkpoint; commit bronze mang thuộc tính snapshot
+  `epl.stream.batch = <query id>:<batch id>`; micro-batch chạy lại sau sự cố thấy thuộc tính ấy thì không ghi nữa (cách
+  sink Iceberg của Flink giữ checkpoint id). Đã thử: xoá `commits/7` trong checkpoint, khởi động lại → log
+  `"bronze": "skipped (batch already committed)"`, bronze vẫn 760 dòng, không offset nào hai lần.
+- Phát lại không đếm đôi: mỗi micro-batch tính lại cả mùa có trong batch từ bronze (`events.match_live_sql`: tin mới nhất của
+  mỗi `match_id`), rồi `MERGE INTO gold.match_live` theo `(season_id, team)`. Gửi lại một mùa: bronze có hai bản, gold như cũ.
+  Sửa tỉ số một trận: gửi lại tin của `match_id` ấy, tin mới nhất thắng.
+- Cùng câu SQL chạy trong Spark (job) và DuckDB (test, smoke); `make smoke-stream` so hai kết quả.
+- Thứ hạng: điểm, hiệu số, bàn thắng, rồi tên đội. Giải dùng đối đầu sau bàn thắng; không làm ở đây.
+- Số đo vận hành không vào `ops`: `svc_stream` chỉ có quyền trên hai bảng. Mỗi micro-batch in một dòng JSON
+  (`docker compose -f infra/docker-compose.yml logs stream`: `records_in`, `records_valid`, `records_dlq`, `bronze`, `lag`,
+  `duration_ms`) và ghi cùng các số ấy vào thuộc tính snapshot `epl.stream.*` của commit bronze
+  (`iceberg_load_table_response` hay bảng `match_events.snapshots` của Spark đọc được).
+- Lag = số tin trong topic sau offset của micro-batch; `status.py` tính từ checkpoint, không dùng consumer group.
+- Bảo trì: `bronze.match_events` không bảo trì (append-only như bronze của lô; mỗi micro-batch một file, ba mùa ~41 file).
+  `gold.match_live`: job expire snapshot mỗi 20 micro-batch, giữ 10 (`EPL_STREAM_EXPIRE_EVERY`, `EPL_STREAM_KEEP_SNAPSHOTS`).
+  Hai bảng tạo với `write.metadata.delete-after-commit.enabled`: giữ 20 file metadata cũ (đo: 21 file `metadata.json`).
+- Asset `iceberg_maintenance` của lô bỏ qua hai bảng (`STREAM_TABLES` trong `orchestration/lakehouse.py`): nó xoá file mồ
+  côi ở tuổi 0 phút, có thể xoá file Spark đang ghi dở. `make parity` cũng bỏ qua `gold.match_live` (lô không có bản tương ứng).
+- Tắt profile: không service nào của luồng chạy, lô không đọc bảng luồng; `make run` ra cùng số (đo lại sau khi có
+  `match_live` trong gold: `RUN_SUCCESS`, dbt `PASS=47 WARN=8 ERROR=0`, `make parity` 21/21).
+- RAM: driver 512 MB heap, `-XX:+UseSerialGC`, giới hạn metaspace, code cache, direct memory; `MALLOC_ARENA_MAX=2`.
+
+| Phương án khác | Vì sao chưa | Khi nào chọn |
+|---|---|---|
+| Consumer Python ghi qua DuckDB bằng `svc_stream` | không cần JVM (~950 MB), nhưng tự lo offset, đúng-một-lần và MERGE | máy dưới 2 GB RAM trống cho Docker |
+| Bảng `ops.stream_metrics` | `svc_stream` phải có quyền trên bảng thứ ba | khi cần panel Superset về luồng: cấp thêm một bảng append |
+| Đọc `silver.fact_match` để phát lại | `svc_stream` phải đọc silver | khi phát lại dữ liệu đã làm sạch thay vì file thô |
+| Flink | thêm một hệ thống; sink Iceberg của Flink có sẵn đúng-một-lần | luồng thật, độ trễ dưới giây |
+
 ## Lỗi đã gặp khi dựng
 
 | Lỗi | Vì sao | Sửa |
@@ -260,6 +366,13 @@ RAM đo khi đang chạy: dagster ~560 MB, polaris ~480 MB, minio ~420 MB, super
 | Expire xong, file cũ vẫn trên MinIO | `iceberg_expire_snapshots` chỉ sửa metadata | `LakeStore.maintain` tự xoá file mồ côi |
 | `make smoke`: `svc_bi denied Iceberg maintenance on gold  -- statement succeeded` | hàm bảng của DuckDB chỉ commit khi kết quả được đọc hết; `con.execute(sql)` chưa đọc | `con.execute(sql).fetchall()` |
 | `make parity`: `gold.bq4_summary -- no run_local counterpart`; `gold.bq1_match_totals -- columns differ: only lake ['xg_usable']` | `sprt.main` chỉ ghi `results/bq4_summary.csv`; vế Python thiếu cột cờ của model dbt | `sprt.main` ghi thêm `gold/bq4_summary.parquet`; `parity.py` thêm `xg_usable` |
+| `make up-stream`: `kafka-init` thoát mã 1, `MultipleArgumentsForOptionException: Found multiple arguments for option topic` | `kafka-topics.sh --describe` chỉ nhận một `--topic` | một biểu thức: `--topic 'epl[.].*'` |
+| `docker pull spark:…`: `429 Too Many Requests` | Docker Hub giới hạn số lần tải | thử lại sau; hoặc `docker pull public.ecr.aws/docker/library/spark:<tag>` rồi `docker tag` về tên gốc |
+| Container `stream` ~1,5 GB RAM | heap G1 640 MB giữ nguyên, cộng metaspace, code cache, vùng malloc | `--driver-memory 512m`, `-XX:+UseSerialGC`, giới hạn ngoài heap, `MALLOC_ARENA_MAX=2`: ~950 MB |
+| Log `stream`: `WARN Spark3Util: Failed to load catalog: gold` khi expire snapshot | `table => 'gold.match_live'` bị đọc `gold` là tên catalog | tên đủ: `table => 'lake.gold.match_live'` |
+| Log `stream`: `Inferring rest.auth.type=oauth2` | Iceberg 1.12 muốn khai rõ kiểu xác thực | `spark.sql.catalog.lake.rest.auth.type=oauth2` |
+| Thử sự cố bằng tay (xoá `commits/N` của checkpoint): `SparkConcurrentModificationException … .N.crc already exists` | còn file `.N.crc` đi kèm | xoá cả `commits/N` lẫn `commits/.N.crc` |
+| `make replay` lần đầu in `Failed to acquire idempotence PID … Coordinator load in progress: retrying` | Kafka vừa lên, coordinator chưa sẵn | không cần làm gì: producer tự thử lại |
 
 ## Đoạn nên trích lên trang
 
@@ -286,3 +399,7 @@ RAM đo khi đang chạy: dagster ~560 MB, polaris ~480 MB, minio ~420 MB, super
 | `#kien-truc` | `infra/postgres/init.sh`; `infra/dagster/dagster.yaml` | một database, một user mỗi service; Dagster trên Postgres |
 | `#mo-hinh-du-lieu` | `orchestration/lakehouse.py`: `LakeStore.maintain`, `_orphans`; `definitions.py`: `iceberg_maintenance` | gộp file, hết hạn snapshot, xoá file mồ côi; bronze giữ nguyên |
 | `#duong-toi-thieu` | `infra/docker-compose.yml`: `superset-lite`; `infra/superset/register.py`: `LITE` | Superset đọc `epl_local.duckdb` chỉ-đọc |
+| `#luong` | `infra/docker-compose.yml`: `kafka`, `stream-init`, `stream`; `Makefile`: `up-stream`, `replay`, `smoke-stream` | profile `streaming`, tắt thì lô y như cũ |
+| `#luong` | `infra/polaris/bootstrap.py`: `STREAM`, `create_stream_tables` | `svc_stream` chỉ có quyền trên hai bảng |
+| `#luong` | `pipelines/streaming/job.py`: `make_process` | DLQ, đúng một lần vào bronze, MERGE gold |
+| `#luong` | `pipelines/streaming/events.py`: `match_event`, `match_live_sql` | tin nhắn của một trận; bảng xếp hạng chạy dần, không đếm đôi |

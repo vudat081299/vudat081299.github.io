@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "match_event.schema.json",
+  "title": "epl.match.events.v1 message value (one finished match)",
+  "description": "JSON value of one Kafka message on epl.match.events.v1, key = match_id. Written by pipelines/streaming/replay.py, checked by pipelines/streaming/job.py (pipelines/streaming/events.py: validate; keywords: type, required, additionalProperties, const, enum, minimum, maximum, minLength, pattern). A message that breaks it goes to epl.dlq.v1 with the reason. A new or changed field is a new topic version (v2), not an edit here. No referee, manager or attendance: the running table needs only the score.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "event_id", "event_type", "match_id", "season_id", "round", "match_date", "kickoff_ts",
+               "home_team", "away_team", "home_team_id", "away_team_id", "home_goals", "away_goals",
+               "_source_id", "_event_ts", "_produced_at", "_run_id"],
+  "properties": {
+    "schema_version": {"const": "match_event.v1"},
+    "event_id": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}_[0-9]{2}_[a-z0-9-]+_[a-z0-9-]+:full_time$"},
+    "event_type": {"enum": ["full_time"]},
+    "match_id": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}_[0-9]{2}_[a-z0-9-]+_[a-z0-9-]+$"},
+    "season_id": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$"},
+    "round": {"type": "integer", "minimum": 1, "maximum": 38},
+    "match_date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "kickoff_ts": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+    "home_team": {"type": "string", "minLength": 1},
+    "away_team": {"type": "string", "minLength": 1},
+    "home_team_id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "away_team_id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "home_goals": {"type": "integer", "minimum": 0, "maximum": 20},
+    "away_goals": {"type": "integer", "minimum": 0, "maximum": 20},
+    "_source_id": {"const": "DS-01"},
+    "_event_ts": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+    "_produced_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"},
+    "_run_id": {"type": "string", "minLength": 1}
+  }
+}

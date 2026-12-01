@@ -82,7 +82,8 @@ Numbers come from the run in `results/run_meta.json` (`results/bq*_summary.csv`,
 ## Limits of the system as built
 
 - S-01 · Resolved: Dagster run storage and Superset metadata live in PostgreSQL (`infra/postgres/init.sh`, one database and login each); only `make up-lite` keeps SQLite.
-- S-02 · Streaming (Phase 2) is optional and runs only under the compose profile `streaming` (`infra/README.md`); the graded numbers come from the batch run.
+- S-02 · Streaming (Phase 2) is optional, under the compose profile `streaming` (`infra/README.md`, "Luồng"): Kafka (KRaft, one node) and one Spark Structured Streaming job write `bronze.match_events` and a running league table `gold.match_live` through Polaris as `svc_stream`; `make smoke-stream` checks its least privilege, no double count after a second replay, and the 2020-21 final table against the file. The graded numbers come from the batch run.
+  Limits: no live source, a script replays one season of the landed file date by date; one Kafka node, no replication; DLQ writes are at least once; `position` has no head-to-head tie-break; `bronze.match_events` grows one small file per micro-batch and is never compacted; batch principals' namespace grants (`svc_ingest` on `bronze`, `svc_transform` on `gold`) still cover the two stream tables; ~1.3 GB more RAM.
 - S-03 · Partly resolved: asset `iceberg_maintenance` compacts, expires (keep the newest 4) and deletes orphan files for silver, gold_staging, gold and ops (`ops.iceberg_maintenance`).
   Residual: compaction is whole-table, no sort; bronze and quarantine are never trimmed (append-only lineage, grows by one snapshot per load).
 - S-04 · Resolved: `make up-lite` starts a read-only Superset on `data/epl_local.duckdb` with the same two dashboards.

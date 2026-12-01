@@ -1,7 +1,7 @@
 # ADR 0001 · Phase 1 stack
 
 - Status: accepted.
-- Scope: the batch pipeline of Phase 1 on one machine. Phase 2 streaming is out of this record.
+- Scope: the batch pipeline of Phase 1 on one machine; Phase 2 (optional streaming) in its own section at the end.
 - Inputs: the team's `docs/03-architecture/architecture.md`; what was built and run in `infra/`
   (`infra/README.md`, sections "Phiên bản đã chạy thật" and "dbt ghi vào Iceberg thế nào").
 
@@ -84,3 +84,34 @@ Lakehouse on Docker Compose, as in the team architecture:
 - Single machine: no high availability, no multi-user Superset, secrets in a local `infra/.env`.
 - Upgrading any pinned version means rerunning `make smoke`, `make run`, `make test` and comparing with the
   expected numbers before changing the pin.
+
+## Phase 2: streaming (optional)
+
+- Status: accepted, optional. Built and run in `infra/` (`infra/README.md`, "Luồng (Phase 2, tuỳ chọn)", "Luồng: quyết định").
+- Compose profile `streaming`; off by default. With it off nothing of Phase 2 runs and `make run` gives the same numbers.
+
+| Layer | Component | Pinned version | Role |
+|---|---|---|---|
+| Log | Apache Kafka, KRaft, one node | `apache/kafka:4.1.1` | topics `epl.match.events.v1` (key `match_id`) and `epl.dlq.v1` |
+| Stream engine | Spark Structured Streaming, `local[2]` | `spark:4.1.4-scala2.13-java21-python3-ubuntu` | one job: contract check, bronze append, gold MERGE |
+| Table format + catalog client | Iceberg Spark runtime + AWS bundle | 1.12.0 (jars baked into `epl-stream:dev`, SHA-1 checked) | REST catalog = the same Polaris, vended credentials |
+| Kafka source | `spark-sql-kafka-0-10_2.13` | 4.1.4 (+ `kafka-clients` 3.9.1, `commons-pool2` 2.12.1) | offsets in the Spark checkpoint |
+| Producer | Python `confluent-kafka` | 2.16.1 | `replay.py`: one season, date by date, idempotent producer |
+
+- Same catalog, own principal: `svc_stream` has table grants on `bronze.match_events` and `gold.match_live` only; the
+  tables are created by the bootstrap as root, so it cannot create, list or drop anything.
+- Exactly once into bronze: checkpoint offsets + an Iceberg snapshot property per micro-batch, checked before each append.
+- Gold idempotent: recomputed per season from bronze (newest event per match), then `MERGE` on (`season_id`, `team`).
+- Lambda seam: batch and stream share the catalog and the `match_id` convention; they never read each other's tables.
+- No live source exists: a replay of the landed Zenodo file stands in for it (the report says so).
+
+| Option | Why not now | When to choose it |
+|---|---|---|
+| Python consumer writing through DuckDB | no JVM (~950 MB less), but offsets, exactly-once and MERGE by hand | a laptop without ~1.5 GB free for Docker |
+| Flink | one more system to run | a real feed and sub-second latency |
+| `ops.stream_metrics` table | a third grant for `svc_stream` | a Superset panel on the stream |
+
+- Cost: ~1.3 GB RAM more (stream ~950 MB while a season streams, kafka ~340 MB), ~3 GB disk for two images.
+- Consequences: two more tables in the catalog that Dagster's `iceberg_maintenance` and `make parity` skip; the Spark
+  job expires `gold.match_live` snapshots itself; `bronze.match_events` grows one file per micro-batch and is never
+  compacted (append-only lineage, as the batch bronze).

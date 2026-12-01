@@ -135,7 +135,7 @@ SQL half of each BQ (dbt, lake only; found by name `dbt/models/gold_staging/bq*.
 ## Gold (`gold.*`, read by `svc_bi`)
 
 21 tables in the lake: 4 DQ + 13 from `BQS` (`pipelines/analytics/__init__.py`) + the 4 SQL inputs above.
-Lite mode promotes 17 (no dbt tables).
+Lite mode promotes 17 (no dbt tables). `gold.match_live` belongs to the stream (below), not to the batch.
 
 | Table | Written by | Grain | Key | Rows |
 |---|---|---|---|---|
@@ -212,3 +212,44 @@ Columns:
 - On the real file no row is rejected, so `quarantine.zenodo_matches_rejected` is not created.
 - `svc_bi` has grants on `gold` and `ops` only (`infra/polaris/bootstrap.py`, `ACCESS`); `make smoke` checks it is
   denied `bronze`.
+
+## Phase 2: stream (profile `streaming`, optional)
+
+Written only by the Spark job `pipelines/streaming/job.py` as `svc_stream`; the batch never reads them. Schemas:
+`BRONZE_COLUMNS`, `GOLD_COLUMNS` in `pipelines/streaming/events.py`; tables created by `infra/polaris/bootstrap.py --stream`.
+
+```mermaid
+flowchart LR
+  LAND["data/landing/DS-01<br/>(landed by make run)"] --> RP["replay.py<br/>one season, date by date"]
+  RP --> T["kafka: epl.match.events.v1<br/>key match_id, 3 partitions"]
+  T --> SP["Spark job<br/>contract check"]
+  SP -. breaks the contract .-> DLQ["kafka: epl.dlq.v1"]
+  SP --> BME["bronze.match_events<br/>append, exactly once per offset"]
+  BME --> ML["gold.match_live<br/>MERGE on (season_id, team)"]
+  ML --> BI["svc_bi (gold namespace grant)"]
+```
+
+| Topic | Key | Value | Partitions | Retention |
+|---|---|---|---|---|
+| `epl.match.events.v1` | `match_id` | JSON, `contracts/schemas/match_event.schema.json` (one finished match) | 3 | 7 days |
+| `epl.dlq.v1` | key of the refused message | JSON: `error`, `value` (as sent), `topic`, `partition`, `offset`, `kafka_ts`, `stream_query_id`, `stream_batch_id`, `failed_at` | 1 | 30 days |
+
+| Table | Grain | Key | Partition | Rows (one replay of 2020-21) |
+|---|---|---|---|---|
+| `bronze.match_events` | one Kafka message that keeps the contract | (`_kafka_topic`, `_kafka_partition`, `_kafka_offset`) | `season_id` (identity) | 380; each replay of the season adds 380 |
+| `gold.match_live` | one team in one season, as of the newest event | (`season_id`, `team`) | none | 20 per replayed season, however many replays |
+
+Columns:
+
+- `bronze.match_events`: the message (`event_id`, `event_type`, `match_id`, `season_id`, `round`, `match_date`,
+  `kickoff_ts`, `home_team`, `away_team`, `home_team_id`, `away_team_id`, `home_goals`, `away_goals`, `_source_id`,
+  `_event_ts`, `_produced_at`, `_run_id`, `_schema_version`) + what Spark adds (`_kafka_topic`, `_kafka_partition`,
+  `_kafka_offset`, `_kafka_ts`, `_stream_query_id`, `_stream_batch_id`, `_ingested_at`).
+- `gold.match_live`: `season_id`, `position`, `team`, `team_id`, `played`, `won`, `drawn`, `lost`, `goals_for`,
+  `goals_against`, `goal_diff`, `points`, `last_match_date`, `updated_at`, `_stream_query_id`, `_stream_batch_id`.
+- `match_id` and `team_id` follow the conventions above, so a streamed match joins `silver.fact_match`.
+- `gold.match_live` counts the newest event of each `match_id` once (`events.match_live_sql`); `position` orders by
+  points, goal difference, goals for, then team name (no head-to-head).
+- Each bronze commit carries snapshot properties `epl.stream.batch` (`<query id>:<batch id>`, the exactly-once marker),
+  `epl.stream.records-in`, `-valid`, `-dlq`, `epl.stream.lag`, `epl.stream.offsets`. No `ops` table: `svc_stream` has
+  rights on its two tables only.

@@ -35,6 +35,7 @@ import pandas as pd
 import pyarrow as pa
 
 from pipelines.common import io, paths
+from pipelines.streaming.events import STREAM_TABLES
 
 LAYERS = ("bronze", "silver", "gold_staging", "gold", "quarantine", "ops")
 # Layers maintain() compacts and trims. bronze and quarantine are append-only lineage (every load, every rejected
@@ -226,6 +227,8 @@ class LakeStore:
         for layer in layers:
             for name in self.tables(layer):
                 if name == "smoke_canary":               # `make smoke` creates and drops it
+                    continue
+                if f"{layer}.{name}" in STREAM_TABLES:   # Phase 2: the Spark job writes and expires it, any time
                     continue
                 rows.append(self._compact_expire(layer, name, keep))
         con = connect(self.principal)                    # a fresh session sees the metadata after expiry

@@ -10,13 +10,23 @@
 #   make up-lite   fallback without Polaris/MinIO: Dagster on Parquet + data/epl_local.duckdb, and Superset
 #                  reading that file read-only; make run-lite
 #   make export-bi Superset dashboards -> bi/superset/epl_dashboards.zip; make import-bi loads that file back
+# Phase 2, optional (profile streaming; the batch never needs it):
+#   make up-stream     the stack + Kafka (KRaft) + the Spark streaming job (first time: builds epl-stream:dev)
+#   make replay SEASON=2020-21 [PACE=0.2] [BAD=3]   one season, date by date, into epl.match.events.v1
+#   make smoke-stream  topics, DLQ, lag 0; svc_stream least privilege; bronze/gold counts, no double count
+#   make down-stream   stop Kafka and Spark only (topics and checkpoint kept); make down stops everything
 # ZENODO=/path/EPL.csv on run / run-lite uses a CSV you already have (SHA-256 still checked).
 
 DC := docker compose -f infra/docker-compose.yml
+STREAM := $(DC) --profile streaming
+SEASON ?= 2020-21
+PACE ?= 0.2
+BAD ?= 0
 JOB := dagster job execute -m orchestration.definitions -j epl_batch
 ZENODO ?=
 
-.PHONY: env build up smoke run parity test down clean up-lite run-lite logs zenodo export-bi import-bi
+.PHONY: env build up smoke run parity test down clean up-lite run-lite logs zenodo export-bi import-bi \
+        up-stream replay smoke-stream down-stream
 
 infra/.env:
 	cp infra/.env.example infra/.env
@@ -55,10 +65,10 @@ test: env
 	  sh -c "python -m pytest && dbt build --project-dir dbt --profiles-dir dbt --target ci"
 
 down: env
-	$(DC) --profile lite --profile tools down
+	$(DC) --profile lite --profile tools --profile streaming down
 
 clean: env
-	$(DC) --profile lite --profile tools down -v
+	$(DC) --profile lite --profile tools --profile streaming down -v
 
 up-lite: env
 	$(DC) --profile lite up -d --wait dagster-lite superset-lite
@@ -79,6 +89,22 @@ export-bi: env
 
 import-bi: env
 	$(DC) run --rm -T superset-init --import < bi/superset/epl_dashboards.zip
+
+# ---------------------------------------------------------------- Phase 2: streaming (infra/README.md, "Luồng")
+up-stream: up
+	$(STREAM) up -d --wait kafka stream
+	$(STREAM) ps --format 'table {{.Service}}\t{{.Status}}'
+	@echo "Spark UI http://127.0.0.1:4040 · next: make replay SEASON=2020-21"
+
+replay: env
+	$(STREAM) run --rm replay python3 -m pipelines.streaming.replay --season $(SEASON) --pace $(PACE) --bad $(BAD)
+
+smoke-stream: env
+	$(STREAM) run --rm replay python3 -m pipelines.streaming.status
+	$(DC) run --rm tools python infra/smoke_stream.py
+
+down-stream: env
+	$(STREAM) stop stream kafka
 
 logs: env
 	$(DC) logs --tail 50

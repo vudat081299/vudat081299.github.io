@@ -22,6 +22,7 @@ import pandas as pd
 sys.path.insert(0, "/opt/starter")
 from orchestration.lakehouse import ROW_COL, connect  # noqa: E402
 from pipelines.common import paths  # noqa: E402
+from pipelines.streaming.events import STREAM_TABLES  # noqa: E402
 
 RTOL, ATOL = 1e-9, 1e-12
 
@@ -105,7 +106,9 @@ def main() -> int:
         print(f"FAIL  no run_local output in {paths.data_dir()}: run `make parity` (it runs run_local first)")
         return 1
     con = connect("svc_bi")
-    lake_tables = sorted(r[0] for r in con.execute("SHOW TABLES FROM lake.gold").fetchall() if r[0] != "smoke_canary")
+    # gold.match_live belongs to the stream (Phase 2): no batch counterpart, not compared
+    lake_tables = sorted(r[0] for r in con.execute("SHOW TABLES FROM lake.gold").fetchall()
+                         if r[0] != "smoke_canary" and f"gold.{r[0]}" not in STREAM_TABLES)
     local = {p.stem: p for p in gold.glob("*.parquet")}
     halves = sql_halves(silver)
     bad = 0

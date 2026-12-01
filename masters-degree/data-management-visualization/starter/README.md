@@ -36,15 +36,19 @@ layer), `results/*.csv`, `results/fig/*.png`, `results/timings.csv`, `results/ru
     pipelines/analytics/   outliers.py, anom.py, cusum.py, sprt.py                   -> gold.bq*
     pipelines/reporting/   figures.py (PNG: loops over BQS; each BQ module draws its own), style.py
     pipelines/run_local.py the whole batch in asset order
+    pipelines/streaming/   Phase 2, optional: events.py (message, contract check, running-table SQL), replay.py
+                           (one season -> Kafka), job.py (Spark: Kafka -> bronze.match_events, gold.match_live), status.py
     orchestration/         definitions.py (Dagster assets, job, schedule), lakehouse.py (Iceberg / local store)
     dbt/                   staging -> silver -> gold_staging models, DQ tests; targets ci (samples), lite, dev
     infra/                 docker-compose.yml, Postgres and Polaris bootstrap, smoke test, gold parity check, Superset;
-                           README.md (Vietnamese)
-    Makefile               up, build, smoke, run, parity, test, down, clean, up-lite, run-lite, export-bi, import-bi
+                           spark/Dockerfile and smoke_stream.py (Phase 2); README.md (Vietnamese)
+    Makefile               up, build, smoke, run, parity, test, down, clean, up-lite, run-lite, export-bi, import-bi;
+                           Phase 2: up-stream, replay, smoke-stream, down-stream
     bi/superset/           epl_dashboards.zip: the two Superset dashboards (make export-bi / make import-bi)
-    tests/                 ingestion/, transform/, analytics/ (hand-calculated, simulation, anti-leakage), infra/ (registry, dbt = silver.py, WAP store), test_real_data.py
+    tests/                 ingestion/, transform/, analytics/ (hand-calculated, simulation, anti-leakage), infra/ (registry, dbt = silver.py, WAP store), streaming/ (messages, contract, running table, checkpoint), test_real_data.py
     samples/               self-made fixtures only (make_samples.py writes zenodo_mini.csv); never real rows
-    contracts/schemas/     zenodo_matches.schema.json (one CSV row; broken rows go to quarantine)
+    contracts/schemas/     zenodo_matches.schema.json (one CSV row; broken rows go to quarantine),
+                           match_event.schema.json (one Kafka message; broken ones go to epl.dlq.v1)
     docs/                  data-card.md, dq-rules.md, limitations.md
 
 Rules kept from the team architecture: compute functions are pure (DataFrame + params in, DataFrame out,
@@ -58,7 +62,8 @@ The stack is in this folder: `make up && make smoke && make run` (Docker; steps,
 fallbacks in `infra/README.md`). Postgres holds the Polaris catalog and the metadata of Dagster and Superset, one
 database and login each. `make parity` checks that every `gold.*` table equals `run_local` on the same raw files.
 `make up-lite` runs the same Dagster graph on local Parquet without Polaris, MinIO or Postgres, plus a Superset that
-reads `data/epl_local.duckdb` read-only.
+reads `data/epl_local.duckdb` read-only. Phase 2 (optional): `make up-stream` adds Kafka and a Spark streaming job
+writing to the same catalog (`infra/README.md`, "Luồng").
 
 | Here | In the stack (`orchestration/definitions.py`, `dbt/`) |
 |---|---|
@@ -72,6 +77,7 @@ reads `data/epl_local.duckdb` read-only.
 | `reporting/figures.py` | lite mode: asset `serving`; in the stack: Superset dashboards `epl-product` (one row of panels per BQ) and `epl-data-health` (`infra/superset/register.py`, export in `bi/superset/`) |
 | `results/timings.csv` | `ops.pipeline_runs` (one row per asset, Dagster `run_id`) |
 | (nothing: Parquet files are replaced in place) | asset `iceberg_maintenance`: compaction, snapshot expiry (keep 4), orphan files in silver, gold_staging, gold, ops; bronze and quarantine kept whole; one row per table in `ops.iceberg_maintenance` |
+| (no local counterpart: Phase 2, optional) | profile `streaming` (`make up-stream`, `make replay SEASON=2020-21`, `make smoke-stream`): `pipelines/streaming/replay.py` -> Kafka `epl.match.events.v1` -> Spark job `pipelines/streaming/job.py` as `svc_stream` -> `bronze.match_events` (append) + `gold.match_live` (running table, MERGE); broken messages -> `epl.dlq.v1`. The batch never reads these tables; `iceberg_maintenance` and `make parity` skip them |
 
 Each module's `main()` is the CLI; a Dagster asset calls the same pure function with the table it reads
 from Iceberg, so the code is shared between the CLI and the orchestrator. `pipelines/analytics/__init__.py`

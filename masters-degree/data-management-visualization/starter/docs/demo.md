@@ -22,7 +22,7 @@ length is in `docs/scope.md` (TBD until confirmed): cut steps marked "optional" 
 | 6–7 | WAP gate (optional) | terminal: the planted fault of step `mo-hinh-du-lieu` | Drop one staged table: `gold_audit` fails, `promote_gold` does not run, the gold snapshot id is unchanged. |
 | 7–11 | Answers | Superset: "EPL product: four questions" | One row per BQ; read each title as the answer, then the uncertainty line (slides 6–9 have the same figures). |
 | 11–12 | Data health | Superset: "EPL data health" | DQ violations, xG check per season, ingest counts, pipeline runs. |
-| — | Streaming (optional) | `make up-stream`, `make replay` | Only if Phase 2 is part of the submission and time allows. |
+| — | Streaming (optional) | `make up-stream`, `make replay SEASON=2020-21`, Spark UI http://127.0.0.1:4040, `make smoke-stream` | Only if Phase 2 is part of the submission and time allows. A replay of one season stands in for a live feed; the running table ends on the real final standings (Man City 86); sending the season twice does not count a match twice. |
 
 After the WAP step, `make run` rebuilds the dropped table; do it after the demo, not during it.
 
