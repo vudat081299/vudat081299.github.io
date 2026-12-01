@@ -6,11 +6,13 @@
     bronze_zenodo_matches ─┐
                            ├─ silver_matches ─ silver_manager_events ─ dq_gate ─┬─ gold_bq1 ─┐
     bronze_wiki_managers ──┘                                                     ├─ gold_bq2 ─┤
-                                                     one asset per BQS entry  ──>├─ gold_bq3 ─┼─ gold_audit ─ promote_gold ─ serving
+                                                     one asset per BQS entry  ──>├─ gold_bq3 ─┼─ gold_audit ─ promote_gold ─ serving ─ iceberg_maintenance
                                                                                  └─ gold_bq4 ─┘
 Every asset wraps the starter's pure functions and appends one row to ops.pipeline_runs (Dagster run_id).
 Write-audit-publish: analytics write gold_staging.*; gold_audit checks them; only promote_gold touches gold.*.
 If any step fails, promote_gold does not run and gold keeps serving the previous snapshot.
+iceberg_maintenance (lake only) compacts, expires snapshots and deletes orphan files in silver, gold_staging, gold,
+ops; one row per table in ops.iceberg_maintenance. Bronze and quarantine are append-only lineage, kept whole.
 Adding a BQ that reads existing silver tables (SILVER_INPUTS in pipelines/analytics/__init__.py): a module in
 pipelines/analytics + a line in BQS (+ its dbt model in gold_staging/, found by name); this file does not change.
 Its dashboard panel is one line in CHARTS of infra/superset/register.py.
@@ -26,9 +28,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
-from dagster import (AssetExecutionContext, Definitions, Failure, MetadataValue, ScheduleDefinition, asset,
-                     in_process_executor,
-                     define_asset_job)
+from dagster import (AssetExecutionContext, DagsterRunStatus, Definitions, Failure, MetadataValue, RunsFilter,
+                     ScheduleDefinition, asset, define_asset_job, in_process_executor)
 
 from orchestration.lakehouse import mode, store
 from pipelines.analytics import BQS
@@ -247,13 +248,39 @@ def serving(context: AssetExecutionContext) -> None:
     record(context, t0, {})
 
 
+@asset(group_name="publish", deps=[serving],
+       description="lake: per table of silver, gold_staging, gold, ops: compaction (iceberg_rewrite_data_files), "
+                   "expire snapshots (keep EPL_KEEP_SNAPSHOTS), delete orphan files; one row per table in "
+                   "ops.iceberg_maintenance. bronze, quarantine: append-only lineage, kept whole. lite: nothing to do")
+def iceberg_maintenance(context: AssetExecutionContext) -> None:
+    t0 = time.time()
+    if mode() != "lake":
+        return record(context, t0, {})
+    keep = int(os.environ.get("EPL_KEEP_SNAPSHOTS", "4"))
+    min_age = float(os.environ.get("EPL_ORPHAN_MIN_AGE_MINUTES", "0"))
+    # A file another run has written but not committed yet looks like an orphan: delete none while one is running.
+    busy = [r.run_id for r in context.instance.get_runs(filters=RunsFilter(statuses=[
+        DagsterRunStatus.STARTING, DagsterRunStatus.STARTED, DagsterRunStatus.CANCELING])) if r.run_id != context.run_id]
+    if busy:
+        context.log.warning(f"runs in progress {busy}: orphan files counted, not deleted")
+    rows = store().maintain(keep=keep, min_age_minutes=min_age, delete_orphans=not busy)
+    df = pd.DataFrame(rows).assign(run_id=context.run_id,
+                                   finished_at=datetime.now(timezone.utc).replace(tzinfo=None))
+    store().write("ops", "iceberg_maintenance", df, mode="append")
+    totals = {k: int(df[k].sum()) for k in ("snapshots_before", "snapshots_after", "files_before", "files_after",
+                                            "orphan_files", "orphan_bytes")}
+    context.log.info(f"{len(df)} tables, keep {keep}: " + ", ".join(f"{k} {v}" for k, v in totals.items()))
+    context.add_output_metadata({"totals": MetadataValue.json(totals)})
+    record(context, t0, {"ops.iceberg_maintenance": len(df)})
+
+
 # One process, assets one after another: Iceberg commits never race, and a laptop has RAM for one BQ at a time.
 epl_batch = define_asset_job("epl_batch", selection="*", executor_def=in_process_executor)
 daily = ScheduleDefinition(job=epl_batch, cron_schedule="0 4 * * *", execution_timezone="UTC")
 
 defs = Definitions(
     assets=[bronze_zenodo_matches, bronze_wiki_managers, silver_matches, silver_manager_events, dq_gate,
-            *BQ_ASSETS, gold_audit, promote_gold, serving],
+            *BQ_ASSETS, gold_audit, promote_gold, serving, iceberg_maintenance],
     jobs=[epl_batch],
     schedules=[daily],
 )

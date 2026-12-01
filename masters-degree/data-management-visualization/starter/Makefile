@@ -1,10 +1,14 @@
 # EPL starter: one entry point for the stack. Run from starter/. Details and expected output: infra/README.md.
 #   make up        full stack: MinIO + Postgres + Polaris + Dagster + Superset (first time: builds two images)
+#   make build     rebuild both images (after a change to requirements*.txt or a Dockerfile)
 #   make smoke     every service healthy + Polaris least privilege + DuckDB reads Iceberg
-#   make run       one pipeline run (bronze -> silver -> DQ gate -> gold_staging -> audit -> gold), then Superset
+#   make run       one pipeline run (bronze -> silver -> DQ gate -> gold_staging -> audit -> gold -> Iceberg
+#                  maintenance), then Superset
+#   make parity    run_local on the same raw files, then every gold.* table (read as svc_bi) = the local result
 #   make test      pytest + dbt build on samples/ (offline, no stack needed)
 #   make down      stop (data kept); make clean = stop and delete all volumes
-#   make up-lite   fallback without Polaris/MinIO: Dagster on Parquet + data/epl_local.duckdb; make run-lite
+#   make up-lite   fallback without Polaris/MinIO: Dagster on Parquet + data/epl_local.duckdb, and Superset
+#                  reading that file read-only; make run-lite
 #   make export-bi Superset dashboards -> bi/superset/epl_dashboards.zip; make import-bi loads that file back
 # ZENODO=/path/EPL.csv on run / run-lite uses a CSV you already have (SHA-256 still checked).
 
@@ -12,13 +16,17 @@ DC := docker compose -f infra/docker-compose.yml
 JOB := dagster job execute -m orchestration.definitions -j epl_batch
 ZENODO ?=
 
-.PHONY: env build up smoke run test down clean up-lite run-lite logs zenodo export-bi import-bi
+.PHONY: env build up smoke run parity test down clean up-lite run-lite logs zenodo export-bi import-bi
 
 infra/.env:
 	cp infra/.env.example infra/.env
 	@echo "infra/.env created from .env.example (dev-only placeholders)"
 
+# An infra/.env made from an older .env.example gets the keys it lacks (values from .env.example).
 env: infra/.env
+	@for k in $$(sed -n 's/^\([A-Z_][A-Z0-9_]*\)=.*/\1/p' infra/.env.example); do \
+	  grep -q "^$$k=" infra/.env || { grep "^$$k=" infra/.env.example >> infra/.env; echo "infra/.env: added $$k"; }; \
+	done
 
 build: env
 	$(DC) build
@@ -53,11 +61,17 @@ clean: env
 	$(DC) --profile lite --profile tools down -v
 
 up-lite: env
-	$(DC) --profile lite up -d --wait dagster-lite
-	@echo "Dagster (lite: Parquet + data/epl_local.duckdb) http://127.0.0.1:3000"
+	$(DC) --profile lite up -d --wait dagster-lite superset-lite
+	@echo "Dagster (lite: Parquet + data/epl_local.duckdb) http://127.0.0.1:3000 · Superset (lite) http://127.0.0.1:8088"
 
 run-lite: env zenodo
 	$(DC) --profile lite exec $(if $(ZENODO),-e EPL_ZENODO_FILE=data/import/EPL.csv) dagster-lite $(JOB)
+	$(DC) --profile lite run --rm superset-lite-init
+
+# run_local --offline reads the raw CSV and the Wikipedia cache that `make run` left in data/, so both sides
+# start from the same bytes; then infra/parity.py compares every gold.* table with data/gold/*.parquet.
+parity: env
+	$(DC) run --rm tools sh -c "python -m pipelines.run_local --offline > /tmp/run_local.log && python infra/parity.py"
 
 export-bi: env
 	mkdir -p bi/superset

@@ -38,8 +38,9 @@ layer), `results/*.csv`, `results/fig/*.png`, `results/timings.csv`, `results/ru
     pipelines/run_local.py the whole batch in asset order
     orchestration/         definitions.py (Dagster assets, job, schedule), lakehouse.py (Iceberg / local store)
     dbt/                   staging -> silver -> gold_staging models, DQ tests; targets ci (samples), lite, dev
-    infra/                 docker-compose.yml, Polaris bootstrap, smoke test, Superset; README.md (Vietnamese)
-    Makefile               up, smoke, run, test, down, clean, up-lite, run-lite, export-bi, import-bi
+    infra/                 docker-compose.yml, Postgres and Polaris bootstrap, smoke test, gold parity check, Superset;
+                           README.md (Vietnamese)
+    Makefile               up, build, smoke, run, parity, test, down, clean, up-lite, run-lite, export-bi, import-bi
     bi/superset/           epl_dashboards.zip: the two Superset dashboards (make export-bi / make import-bi)
     tests/                 ingestion/, transform/, analytics/ (hand-calculated, simulation, anti-leakage), infra/ (registry, dbt = silver.py, WAP store), test_real_data.py
     samples/               self-made fixtures only (make_samples.py writes zenodo_mini.csv); never real rows
@@ -54,8 +55,10 @@ no file IO, no plotting); bronze keeps every raw column plus `_source_id`, `_ing
 ## From local folders to the lakehouse
 
 The stack is in this folder: `make up && make smoke && make run` (Docker; steps, expected output, times and
-fallbacks in `infra/README.md`). `make up-lite` runs the same Dagster graph on local Parquet without
-Polaris or MinIO.
+fallbacks in `infra/README.md`). Postgres holds the Polaris catalog and the metadata of Dagster and Superset, one
+database and login each. `make parity` checks that every `gold.*` table equals `run_local` on the same raw files.
+`make up-lite` runs the same Dagster graph on local Parquet without Polaris, MinIO or Postgres, plus a Superset that
+reads `data/epl_local.duckdb` read-only.
 
 | Here | In the stack (`orchestration/definitions.py`, `dbt/`) |
 |---|---|
@@ -65,9 +68,10 @@ Polaris or MinIO.
 | `transform/managers.py` | stays Python (a loop over each team's timeline): asset `silver_manager_events` -> `silver.manager_events` |
 | `transform/quality.py` | dbt tests on `silver.fact_match` (`error` = DQ-0xx stops dbt, `warn` = DQ-1xx, DQ-301 = warn + xG dropped from `gold_staging.bq1_match_totals`, `bq3_team_signal`) and asset `dq_gate` (all rules, `gold.dq_results`) |
 | `analytics/*.py` | one asset per `BQS` entry (`gold_bq1` ... `gold_bq4`) -> `gold_staging.*`; `gold_audit`, then `promote_gold` -> `gold.*` |
-| `data/epl_local.duckdb` | lite mode only; in the stack Superset reads `gold.*` through Polaris as `svc_bi`, read-only |
+| `data/epl_local.duckdb` | lite mode only (the lite Superset opens it read-only); in the stack Superset reads `gold.*` through Polaris as `svc_bi`, read-only |
 | `reporting/figures.py` | lite mode: asset `serving`; in the stack: Superset dashboards `epl-product` (one row of panels per BQ) and `epl-data-health` (`infra/superset/register.py`, export in `bi/superset/`) |
 | `results/timings.csv` | `ops.pipeline_runs` (one row per asset, Dagster `run_id`) |
+| (nothing: Parquet files are replaced in place) | asset `iceberg_maintenance`: compaction, snapshot expiry (keep 4), orphan files in silver, gold_staging, gold, ops; bronze and quarantine kept whole; one row per table in `ops.iceberg_maintenance` |
 
 Each module's `main()` is the CLI; a Dagster asset calls the same pure function with the table it reads
 from Iceberg, so the code is shared between the CLI and the orchestrator. `pipelines/analytics/__init__.py`

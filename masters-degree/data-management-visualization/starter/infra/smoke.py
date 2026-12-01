@@ -9,6 +9,8 @@ Checks, each PASS or FAIL, exit 1 on any FAIL:
   4. svc_bi is denied WRITE everywhere (create in each namespace, insert into a gold table)
   5. svc_transform is denied WRITE on bronze (read-only S3 credentials)
   6. DuckDB reads an Iceberg table through Polaris as svc_bi (gold.smoke_canary)
+  7. svc_bi is denied Iceberg maintenance (expire snapshots of gold.smoke_canary); svc_transform runs it after
+     every `make run` (asset iceberg_maintenance)
 Cleanup: gold.smoke_canary is dropped at the end. bronze.smoke_canary stays and gets one row per run: no service
 principal may drop a bronze table (append-only), and the smoke test never holds the root credentials.
 """
@@ -42,7 +44,7 @@ def http_ok(url: str) -> tuple[bool, str]:
 def denied(con, sql: str) -> tuple[bool, str]:
     """True when the statement fails with an authorization error (Polaris 403 or S3 AccessDenied)."""
     try:
-        con.execute(sql)
+        con.execute(sql).fetchall()              # fetch: a table function commits only once its result is read
         return False, "statement succeeded"
     except Exception as e:                       # noqa: BLE001
         msg = str(e)
@@ -82,6 +84,7 @@ def main() -> int:
     # 6 (setup). svc_transform publishes a gold canary for svc_bi to read
     transform.execute("CREATE TABLE IF NOT EXISTS lake.gold.smoke_canary (checked_at TIMESTAMP, note VARCHAR)")
     transform.execute("INSERT INTO lake.gold.smoke_canary VALUES (?, 'svc_transform')", [now])
+    transform.execute("INSERT INTO lake.gold.smoke_canary VALUES (?, 'svc_transform')", [now])   # 2 snapshots for 7.
 
     # 4. svc_bi cannot write anywhere
     for ns in NAMESPACES:
@@ -98,6 +101,11 @@ def main() -> int:
         check("DuckDB reads Iceberg gold.smoke_canary as svc_bi", n > 0, f"{n} rows")
     except Exception as e:                       # noqa: BLE001
         check("DuckDB reads Iceberg gold.smoke_canary as svc_bi", False, str(e)[:160])
+
+    # 7. maintenance (it rewrites table metadata) is a write: svc_bi gets 403 from Polaris
+    check("svc_bi denied Iceberg maintenance on gold",
+          *denied(bi, "SELECT * FROM iceberg_expire_snapshots('lake.gold.smoke_canary', "
+                      "older_than := now()::TIMESTAMP, retain_last := 1)"))
 
     try:                                         # cleanup, not a check: svc_transform owns gold
         transform.execute("DROP TABLE IF EXISTS lake.gold.smoke_canary")

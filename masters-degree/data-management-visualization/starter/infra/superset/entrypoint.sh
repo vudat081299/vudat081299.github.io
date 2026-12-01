@@ -1,5 +1,6 @@
 #!/bin/sh
-# Metadata DB (SQLite on the superset_home volume), admin user, roles, then the web server.
+# Metadata DB (Postgres `superset` on the full stack, SQLite on the superset_home volume in lite), admin user,
+# roles, then the web server.
 set -e
 superset db upgrade
 superset fab create-admin --username "$SUPERSET_ADMIN_USER" --password "$SUPERSET_ADMIN_PASSWORD" \

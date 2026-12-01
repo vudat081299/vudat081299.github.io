@@ -81,11 +81,10 @@ Numbers come from the run in `results/run_meta.json` (`results/bq*_summary.csv`,
 
 ## Limits of the system as built
 
-Status: to update when the infra work lands. These rows describe the starter stack today; another change is in progress.
-
-- S-01 · Dagster and Superset metadata are stored in SQLite (Superset on volume `superset_home`): one writer, no backup, lost with `make clean`.
-- S-02 · No streaming: the Kafka + Spark profile (Phase 2) is not in the compose file; the system is batch only.
-- S-03 · No Iceberg maintenance: snapshots are never expired and data files never compacted; storage and metadata grow with every run.
-- S-04 · `make up-lite` runs Dagster on local Parquet without Superset: the fallback has no dashboards, only `results/fig/`.
-- S-05 · Gold parity between the lakehouse (`make run`) and `run_local` has not been re-measured on the current code; `tests/infra/test_dbt_parity.py` covers silver and BQ inputs on `samples/` only.
-- Residual for the report: until S-01..S-05 are closed, cite the run_id and the mode (stack or run_local) next to every number.
+- S-01 · Resolved: Dagster run storage and Superset metadata live in PostgreSQL (`infra/postgres/init.sh`, one database and login each); only `make up-lite` keeps SQLite.
+- S-02 · Streaming (Phase 2) is optional and runs only under the compose profile `streaming` (`infra/README.md`); the graded numbers come from the batch run.
+- S-03 · Partly resolved: asset `iceberg_maintenance` compacts, expires (keep the newest 4) and deletes orphan files for silver, gold_staging, gold and ops (`ops.iceberg_maintenance`).
+  Residual: compaction is whole-table, no sort; bronze and quarantine are never trimmed (append-only lineage, grows by one snapshot per load).
+- S-04 · Resolved: `make up-lite` starts a read-only Superset on `data/epl_local.duckdb` with the same two dashboards.
+- S-05 · Resolved: `make parity` compares every `gold.*` table of the lakehouse with `run_local` (21/21 match, floats at rtol 1e-9).
+- S-06 · Polaris `TABLE_WRITE_DATA` does not separate append from modify: bronze being append-only rests on the ingestion code and on withholding `TABLE_DROP`, not on the grant.

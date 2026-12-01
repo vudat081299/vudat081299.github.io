@@ -26,13 +26,14 @@ def read(layer: str, name: str) -> pd.DataFrame:
 
 
 def export_duckdb(db_path: Path | None = None) -> Path:
-    """One DuckDB file with a view per Parquet table, schema = layer (bronze/silver/gold).
-    Stand-in for the read-only serving cache described in the architecture (svc_bi)."""
+    """One DuckDB file with a table per Parquet file, schema = layer (bronze/silver/gold, and ops when a Dagster
+    lite run wrote data/ops/). Stand-in for the read-only serving cache described in the architecture (svc_bi);
+    the lite Superset (`make up-lite`) opens it read-only."""
     db_path = db_path or paths.data_dir() / "epl_local.duckdb"
     tmp = db_path.with_suffix(".tmp")
     tmp.unlink(missing_ok=True)
     con = duckdb.connect(str(tmp))
-    for layer in ("bronze", "silver", "gold"):
+    for layer in ("bronze", "silver", "gold", "ops"):
         d = paths.data_dir() / layer
         if not d.exists():
             continue

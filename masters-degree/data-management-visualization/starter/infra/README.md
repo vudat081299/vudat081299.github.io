@@ -9,46 +9,71 @@ và khoảng 8 GB đĩa. Không cần cài Python, dbt hay Dagster trên máy: t
 |---|---|---|---|---|
 | 0 | Cài Docker, cấp cho nó ≥ 4 GB RAM | `docker info` không báo lỗi | 30–60 phút | một lần |
 | 1 | `make up` | bảng 5 dịch vụ đều `(healthy)` | lần đầu 10–30 phút (tải ~4 GB, build 2 image); sau đó ~1 phút | chờ |
-| 2 | `make smoke` | 16 dòng `PASS`, dòng cuối `smoke: 16/16 PASS` | ~5 giây | đọc kết quả |
-| 3 | `make run ZENODO=/đường/dẫn/EPL.csv` | `RUN_SUCCESS`, rồi 14 dòng `PASS  superset: …` | ~75 giây (thêm ~60 giây lần đầu để lấy 26 trang Wikipedia) | đọc log |
+| 2 | `make smoke` | 17 dòng `PASS`, dòng cuối `smoke: 17/17 PASS` | ~5 giây | đọc kết quả |
+| 3 | `make run ZENODO=/đường/dẫn/EPL.csv` | `RUN_SUCCESS`, rồi 14 dòng `PASS  superset: …` | ~90 giây (thêm ~60 giây lần đầu để lấy 26 trang Wikipedia) | đọc log |
 | 4 | Mở http://127.0.0.1:8088, đăng nhập `admin` / mật khẩu trong `infra/.env` | Dashboards → "EPL product: four questions" (bảy panel, mỗi BQ một hàng) và "EPL data health" (bốn panel); biểu đồ BQ-4: đường 26 mùa, đáy ở 2020-21 | 2 phút | |
-| 5 | Mở http://127.0.0.1:3000 | Dagster: job `epl_batch`, 12 asset, lịch `04:00 UTC` | | |
-| 6 | `make test` | `91 passed, 6 skipped` sau `make run` (6 test dữ liệu thật đọc Parquet, stack để dữ liệu trong Iceberg; `97 passed` sau `make run-lite` hay `run_local`) và `Done. PASS=49 WARN=6 ERROR=0` của dbt | ~40 giây | |
+| 5 | Mở http://127.0.0.1:3000 | Dagster: job `epl_batch`, 13 asset, lịch `04:00 UTC`; mọi lượt chạy (cả `make run`) trong Runs | | |
+| 5b | `make parity` | 21 dòng `PASS  gold.…`, dòng cuối `parity: 21/21 gold tables match run_local` | ~40 giây | đọc kết quả |
+| 6 | `make test` | `101 passed, 6 skipped` sau `make run` (6 test dữ liệu thật đọc Parquet, stack để dữ liệu trong Iceberg; `107 passed` sau `make parity`, `make run-lite` hay `run_local`) và `Done. PASS=49 WARN=6 ERROR=0` của dbt | ~35 giây | |
 | 7 | `make down` (giữ dữ liệu) hoặc `make clean` (xoá hết volume) | | ~10 giây | |
 
-- `make up` tự chép `infra/.env.example` thành `infra/.env`; mật khẩu trong đó chỉ dùng cho máy mình.
+- `make up` tự chép `infra/.env.example` thành `infra/.env`; mật khẩu trong đó chỉ dùng cho máy mình. `infra/.env` làm từ bản
+  `.env.example` cũ thì mọi lệnh `make` thêm khoá còn thiếu (in `infra/.env: added …`).
+- Đã build image từ trước mà `requirements*.txt` hay một `Dockerfile` đổi: `make build` rồi `make up`. `make up` không tự
+  build lại khi tag `epl-tools:dev`, `epl-superset:dev` đã có.
 - Bỏ `ZENODO=` thì asset `bronze_zenodo_matches` tự tải CSV từ Zenodo (4,5 MB, kiểm SHA-256).
-- Đầu ra mẫu của bước 2, 6 trên 16 dòng. `smoke.py` cắt chi tiết lỗi ở 140 ký tự; `…` là chỗ lược bớt ở đây:
+- Đầu ra mẫu của bước 2, 7 trên 17 dòng. `smoke.py` cắt chi tiết lỗi ở 140 ký tự; `…` là chỗ lược bớt ở đây:
 
       PASS  svc_ingest can write bronze  -- bronze.smoke_canary 0 -> 1 rows
       PASS  svc_bi denied READ on bronze  -- HTTP Error: GetTableInformation endpoint returned response code Forbidden_403 with message "Principal 'svc_bi' with activated PrincipalRoles
       PASS  svc_bi denied CREATE in gold  -- HTTP Error: Request to 'http://polaris:8181/api/catalog/v1/epl_lakehouse/namespaces/gold/tables' returned a non-200 status code (Forbidden_4
       PASS  svc_bi denied INSERT into gold  -- HTTP Error: HTTP PUT error uploading to 's3://epl-warehouse/warehouse/gold/smoke_canary/data/….parquet' (
       PASS  svc_transform denied WRITE on bronze  -- HTTP Error: HTTP PUT error uploading to 's3://epl-warehouse/warehouse/bronze/smoke_canary/data/….parquet'
-      PASS  DuckDB reads Iceberg gold.smoke_canary as svc_bi  -- 1 rows
+      PASS  DuckDB reads Iceberg gold.smoke_canary as svc_bi  -- 2 rows
+      PASS  svc_bi denied Iceberg maintenance on gold  -- TransactionContext Error: Failed to commit: Failed to commit Iceberg transaction: Request to 'http://polaris:8181/api/catalog/v1' returned a
 
-- Hai dòng đầu bị từ chối ở Polaris (403 của catalog); hai dòng `HTTP PUT error` bị từ chối ở MinIO (403 của S3, nằm sau chỗ cắt).
+- Dòng 2, 3 và dòng cuối bị từ chối ở Polaris (403 của catalog); hai dòng `HTTP PUT error` bị từ chối ở MinIO (403 của S3,
+  nằm sau chỗ cắt).
 
 - Đầu ra mẫu của bước 3 (bảng `ops.pipeline_runs`, một dòng mỗi asset, cùng `run_id` của Dagster):
 
       bronze_zenodo_matches  0.5 s   9880      silver_matches   9.2 s  69391 (dbt: PASS=47 WARN=8 ERROR=0)
       dq_gate                1.1 s   47        gold_bq1 7.5 s · gold_bq2 1.7 s · gold_bq3 7.3 s · gold_bq4 10.3 s
       gold_audit             1.5 s             promote_gold     4.0 s  (gold.* = 21 bảng)
+      serving                0.0 s             iceberg_maintenance  13 s  (54 bảng của silver, gold_staging, gold, ops)
 
-- Số trong gold khớp `python -m pipelines.run_local` trên cùng dữ liệu: các bảng có ở cả hai đường bằng nhau từng dòng (DQ-301 cách ly
-  xG cả 7 mùa 2019-20..2025-26, BQ-1 biến thể B rỗng, BQ-3 chỉ còn tín hiệu gd).
+- `make parity` (bước 5b) chạy `python -m pipelines.run_local --offline` trong container `tools` trên đúng file CSV và cache
+  Wikipedia mà `make run` để lại trong `data/`, rồi `infra/parity.py` đọc từng bảng `gold.*` bằng `svc_bi` và so với
+  `data/gold/<bảng>.parquet`: tên cột, số dòng, rồi các dòng sau khi sắp theo mọi cột (số thực sai lệch tương đối ≤ 1e-9,
+  thời gian theo UTC). Bốn bảng là nửa SQL của BQ (`bq1_match_totals`, `bq2_referee_cards`, `bq3_team_signal`,
+  `bq4_season_results`) không có file Parquet trong `run_local`: vế local là hàm Python mà model dbt thay thế, chạy trên
+  `data/silver`. Đầu ra mẫu:
+
+      PASS  gold.bq1_outliers_a  -- 9880 rows, 24 columns
+      PASS  gold.bq2_referee_cards  -- 9880 rows, 6 columns  (dbt model vs Python on silver)
+      PASS  gold.bq3_cusum_path  -- 18810 rows, 12 columns
+      parity: 21/21 gold tables match run_local
+
+- Đo trên dữ liệu thật: 21/21 bảng bằng nhau (DQ-301 cách ly xG cả 7 mùa 2019-20..2025-26, BQ-1 biến thể B rỗng, BQ-3 chỉ
+  còn tín hiệu gd). Hai chỗ lệch lần đo đầu đã sửa: `run_local` không ghi `gold.bq4_summary` (chỉ ghi CSV), và vế Python của
+  `bq1_match_totals` thiếu cột `xg_usable` mà model dbt có. Sau `make parity`, `data/` có Parquet của `run_local`, nên
+  `make test` chạy cả 6 test dữ liệu thật.
 
 ## Đường tối thiểu để nộp
 
 Khi stack đầy đủ không lên kịp, nộp bằng đường này; nó cho cùng số liệu gold.
 
 1. `make up-lite` rồi `make run-lite ZENODO=/đường/dẫn/EPL.csv`: Dagster, cùng đồ thị asset, ghi Parquet vào
-   `data/` và `data/epl_local.duckdb`, vẽ 6 hình vào `results/fig/`. Không cần Polaris, MinIO, Superset.
+   `data/` và `data/epl_local.duckdb`, vẽ 6 hình vào `results/fig/`; rồi `superset-lite-init` đăng ký hai dashboard trên
+   Superset lite (http://127.0.0.1:8088). Không cần Polaris, MinIO, Postgres. Thấy gì khi xanh: `RUN_SUCCESS`, 13 dòng
+   `PASS  superset: …` và một dòng `SKIP  superset: bronze is refused …` (lite không có principal nào để từ chối).
 2. Không có cả Docker: `pip install -r requirements.txt -r requirements-lake.txt`, rồi
    `EPL_MODE=lite dagster dev -m orchestration.definitions`; hoặc chỉ `python -m pipelines.run_local`.
 3. Báo cáo dùng `results/*.csv` và `results/fig/*.png`; ghi trong phần giới hạn là phần lakehouse chưa chạy.
-4. Superset trên đường này (tuỳ chọn): kết nối URI `duckdb:////<đường dẫn tuyệt đối>/data/epl_local.duckdb?access_mode=read_only`
-   (image phải có DuckDB 2.0.1, như `infra/superset/Dockerfile`).
+4. Superset lite: kết nối "EPL local (read-only DuckDB)", URI `duckdb:////opt/starter/data/epl_local.duckdb?access_mode=read_only`
+   (thư mục `data/` gắn chỉ-đọc vào container), `allow_dml = false`, cùng `CHARTS` của `register.py`. File có cả schema
+   `bronze`, `silver`: lite không phân quyền như Polaris. `serving` ghi file mới rồi đổi tên, nên Superset đang mở file cũ
+   không chặn lượt chạy sau. Metadata của Superset lite nằm trong SQLite trên volume `superset_lite_home`.
 
 ## Khi nào lùi
 
@@ -56,7 +81,7 @@ Khi stack đầy đủ không lên kịp, nộp bằng đường này; nó cho c
 |---|---|
 | `make up` chưa có 5 dịch vụ `healthy` sau 2 giờ sửa | `make up-lite` |
 | `make smoke` còn `FAIL` sau 1 giờ sửa | `make up-lite`; ghi dòng `FAIL` vào báo cáo |
-| Máy có dưới 4 GB RAM trống cho Docker | `make up-lite` (một container, ~600 MB) |
+| Máy có dưới 4 GB RAM trống cho Docker | `make up-lite` (hai container, ~800 MB) |
 | `make run` đỏ ở `silver_matches` (dbt) mà `make test` xanh | sửa model; gấp thì `make up-lite` (silver bằng `silver.py`) |
 | Superset không lên sau 1 giờ | giữ stack, nộp hình `results/fig/` từ `make run-lite` |
 
@@ -67,19 +92,27 @@ Khi stack đầy đủ không lên kịp, nộp bằng đường này; nó cho c
 | Postgres | `postgres:17.12-alpine` |
 | MinIO | `pgsty/minio:RELEASE.2026-08-04T00-00-00Z` (cả `mc` cho minio-init) |
 | Apache Polaris | `apache/polaris:1.9.0`, `apache/polaris-admin-tool:1.9.0`, lưu trên Postgres (`relational-jdbc`) |
-| Python / Dagster | `python:3.13.18-slim`; `dagster` + `dagster-webserver` 1.13.30 |
+| Python / Dagster | `python:3.13.18-slim`; `dagster` + `dagster-webserver` 1.13.30, `dagster-postgres` 0.29.30, `psycopg2-binary` 2.9.13 |
 | dbt | `dbt-core` 1.11.17, `dbt-duckdb` 1.11.1 |
 | DuckDB | 2.0.1 với extension `iceberg`, `httpfs`, `avro` cài sẵn trong image |
-| Superset | `apache/superset:6.1.0-py312` + `duckdb` 2.0.1 + `duckdb-engine` 0.17.0 |
+| Superset | `apache/superset:6.1.0-py312` + `duckdb` 2.0.1 + `duckdb-engine` 0.17.0 + `psycopg2-binary` 2.9.13 |
 | Docker | Engine 29.9.3, Compose v5.7.1 |
 
-RAM đo khi đang chạy: dagster ~550 MB, polaris ~350 MB, superset ~220 MB, minio ~200 MB, postgres ~40 MB.
+RAM đo khi đang chạy: dagster ~560 MB, polaris ~480 MB, minio ~420 MB, superset ~260 MB, postgres ~95 MB (ba database); lite: dagster-lite ~555 MB, superset-lite ~250 MB.
 
 ## Stack có gì
 
     postgres ── polaris-bootstrap ── polaris ── polaris-init ──┬── dagster   (127.0.0.1:3000)
     minio ───── minio-init ──────────┘                          └── superset  (127.0.0.1:8088) ── superset-init
+    postgres ── postgres-init ── (dagster, superset chờ nó xong)
 
+- `postgres/init.sh` (service `postgres-init`, chạy mỗi lần `make up`, chạy lại được): Postgres giữ ba database, mỗi cái
+  một chủ: `polaris` (catalog, user `POSTGRES_USER`), `dagster`, `superset`. Mật khẩu của `dagster`, `superset` lấy từ
+  `DAGSTER_PG_PASSWORD`, `SUPERSET_PG_PASSWORD` trong `infra/.env` và được đặt lại mỗi lần chạy. Không database nào mở cho
+  `PUBLIC`: user `dagster` không kết nối được vào `polaris`.
+- Dagster (`dagster/dagster.yaml`, chỉ service `dagster` gắn file này): run, event log, lịch trong database `dagster`
+  (`dagster-postgres`). Lịch sử chạy còn sau `make down` / `make up`; `make run` (`dagster job execute`) và giao diện dùng
+  chung một kho, nên lượt chạy bằng lệnh hiện trong Runs. `dagster-lite` và container `tools` giữ SQLite mặc định.
 - `minio/init.sh`: bucket `epl-warehouse` và user `polaris-sts`; chỉ Polaris có mật khẩu MinIO.
 - `polaris/bootstrap.py`: catalog `epl_lakehouse` trên `s3://epl-warehouse/warehouse`, sáu namespace
   `bronze`, `silver`, `gold_staging`, `gold`, `quarantine`, `ops`, ba principal (bảng `ACCESS`):
@@ -126,6 +159,46 @@ RAM đo khi đang chạy: dagster ~550 MB, polaris ~350 MB, superset ~220 MB, mi
   bằng đúng `silver.py`, `quality.py`. Trên dữ liệu thật `fact_match` (9 880 dòng) và `fact_team_match`
   (19 760 dòng) cũng bằng, và DQ-301 của dbt chỉ ra đúng 7 mùa như `quality.py`.
 
+## Bảo trì Iceberg (quyết định)
+
+- Vì sao cần: `DELETE` của DuckDB ghi file position-delete và giữ file dữ liệu cũ là file sống, nên mỗi lần thay bảng
+  thêm hai snapshot và hai file vào snapshot hiện tại. Không bảo trì thì sau ba lượt `make run` một bảng gold có 5 snapshot,
+  3 file dữ liệu và 2 file delete, và `ops.pipeline_runs` thêm ~14 snapshot mỗi lượt; đọc bảng chậm dần.
+- Đã thử DuckDB 2.0.1 + Polaris 1.9.0: extension `iceberg` có `iceberg_rewrite_data_files` (gộp file, có gộp luôn file
+  delete) và `iceberg_expire_snapshots`. Không có hàm xoá file mồ côi, và expire chỉ sửa metadata: file của snapshot đã
+  hết hạn vẫn nằm trên MinIO. Không cần PyIceberg.
+- Asset `iceberg_maintenance` (cuối đồ thị, sau `serving`; `LakeStore.maintain` trong `orchestration/lakehouse.py`), mỗi bảng
+  của `silver`, `gold_staging`, `gold`, `ops`:
+  1. hơn một file sống → `iceberg_rewrite_data_files(…, rewrite_all := true)`: một file dữ liệu, không còn file delete;
+  2. `iceberg_expire_snapshots(…, older_than := now(), retain_last := N)`: giữ N snapshot mới nhất (`EPL_KEEP_SNAPSHOTS`,
+     mặc định 4: đủ quay lui về bản của lượt trước bằng snapshot id);
+  3. xoá file mồ côi: liệt kê thư mục của bảng trên MinIO bằng credential Polaris cấp cho đúng bảng ấy, xoá mọi file không
+     snapshot, manifest hay file metadata nào còn giữ trỏ tới và cũ hơn `EPL_ORPHAN_MIN_AGE_MINUTES` (mặc định 0).
+- Ghi lại: một dòng mỗi bảng mỗi lượt trong `ops.iceberg_maintenance` (snapshot và file trước / sau, số file gộp, snapshot
+  hết hạn, file mồ côi đã xoá, số byte, `run_id`).
+- Ai làm: `svc_transform` (có quyền ghi các namespace ấy). `svc_bi` bị Polaris trả 403 (dòng cuối của `make smoke`).
+- `bronze`, `quarantine` không bảo trì: append-only, mỗi lần nạp và mỗi dòng bị loại là dấu vết từ file Zenodo tới bảng
+  gold; giữ nguyên mọi snapshot. Giới hạn: quyền `TABLE_WRITE_DATA` của Polaris không tách "chỉ thêm" khỏi "sửa": đã thử,
+  `svc_ingest` expire được snapshot (trên `ops.pipeline_runs`). Bronze append-only nhờ code (asset chỉ `INSERT`) và việc
+  không cấp `TABLE_DROP`, không nhờ quyền.
+- Mốc 0 phút an toàn vì chỉ job Dagster ghi các bảng này và job chạy từng asset một: file mồ côi không thể là file của một
+  lượt ghi chưa commit. Có lượt Dagster khác đang chạy thì asset chỉ đếm file mồ côi, không xoá (`orphans_deleted` = false).
+  Có tiến trình khác ghi catalog thì đặt `EPL_ORPHAN_MIN_AGE_MINUTES` lớn hơn thời gian một lượt ghi.
+- Gộp file ở đây là gộp hết file của bảng thành một, không sắp lại dòng, không phân vùng; bảng lớn nhất (`silver.fact_team_match`,
+  `gold.bq1_outliers_a`) dưới 1 MB nên một file là đủ.
+- Đo trên stack (ZENODO như bước 3; lượt 1, 2 sau `make clean`, lượt 3 ở một lần dựng trước, cùng code):
+
+  | Lượt | Bảng thay mỗi lượt (vd. `gold.bq4_home_table`): snapshot, file sống | `ops.pipeline_runs`: snapshot, file sống, file mồ côi đã xoá |
+  |---|---|---|
+  | 1 | 1 → 1, 1 → 1 (chưa có gì để làm) | 12 → 4, 12 → 1, 9 |
+  | 2 | 3 → 4, 3 → 1 (2 file dữ liệu + 1 file delete gộp thành 1; snapshot gộp là cái thứ 4 nên chưa có gì hết hạn) | 17 → 4, 14 → 1, 50 |
+  | 3 | 6 → 4, 3 → 1, xoá 9 file mồ côi mỗi bảng | 17 → 4, 14 → 1, 86 |
+
+  Cả lượt 2: 54 bảng, file sống 162 → 52, 50 file mồ côi. Từ lượt 3 mỗi bảng thay đứng ở 4 snapshot và 1 file; không bảo
+  trì thì sau lượt 3 là 5 snapshot, 5 file (3 dữ liệu, 2 delete) và tăng mãi. Asset chạy ~5 giây ở lượt 1, ~13 giây từ lượt 2.
+
+- `make parity` sau lượt thứ hai (bảng gold đã qua một lần gộp file) vẫn 21/21: gộp file không đổi số nào.
+
 ## Superset
 
 - Kết nối "EPL lakehouse (svc_bi)": URI `duckdb:///:memory:`, `allow_dml = false`.
@@ -154,7 +227,9 @@ RAM đo khi đang chạy: dagster ~550 MB, polaris ~350 MB, superset ~220 MB, mi
 
 - `make export-bi` ghi hai dashboard (kèm biểu đồ, dataset, kết nối, không mật khẩu) vào `bi/superset/epl_dashboards.zip`;
   `make import-bi` nạp lại file ấy. Bố cục ghi `uuid` của từng biểu đồ: thiếu nó thì lần nạp lại thêm mỗi biểu đồ lần nữa.
-- Metadata của Superset (kết nối, biểu đồ, dashboard) nằm trong SQLite trên volume `superset_home`.
+- Metadata của Superset (user, kết nối, biểu đồ, dashboard) nằm trong database Postgres `superset`
+  (`SQLALCHEMY_DATABASE_URI` trong `superset/superset_config.py`, dựng từ `SUPERSET_DB_*`); thiếu `SUPERSET_DB_HOST` (lite)
+  thì SQLite trên volume.
 
 ## Lỗi đã gặp khi dựng
 
@@ -174,10 +249,17 @@ RAM đo khi đang chạy: dagster ~550 MB, polaris ~350 MB, superset ~220 MB, mi
 | `make import-bi` xong, mỗi dashboard có mỗi biểu đồ hai lần | bố cục thiếu `uuid` của biểu đồ, bản xuất không nối được ô với biểu đồ | `register.py` ghi `uuid` vào `meta` của từng ô |
 | BQ-3 trên Iceberg ra `mgr_null_mean_share` 0,05039 thay vì 0,05097 | sau `DELETE` + `INSERT` và khi bronze có nhiều lần nạp, Iceberg trả dòng theo thứ tự khác | cột `_row_order`, `read()` sắp theo nó |
 | `make run` đỏ ở asset bronze sau khi thêm cột | bảng bronze append-only đã có schema cũ | máy dev: `make clean` rồi `make up`; dữ liệu thật: `ALTER TABLE … ADD COLUMN` trước |
-| `make up-lite`: cổng 3000 bận | stack đầy đủ đang chạy | `make down` trước |
+| `make up-lite`: cổng 3000 hay 8088 bận | stack đầy đủ đang chạy | `make down` trước |
 | `make run` đỏ ở `bronze_wiki_managers` (hay lúc tải Zenodo): `CERTIFICATE_VERIFY_FAILED` | mạng có proxy ký lại TLS; container không biết CA của proxy (`--secret ca` chỉ giúp lúc build) | chép CA bundle của proxy vào `data/ca.crt`, bỏ dấu `#` dòng `EPL_CA_BUNDLE` trong `infra/.env` (compose chuyển nó thành `REQUESTS_CA_BUNDLE` trong container), `make up` lại; hoặc chạy `python -m pipelines.run_local` một lần trên máy (venv) để có sẵn `data/cache/wikipedia/` và `data/bronze/raw/`, container đọc cùng thư mục |
 | Lượt sau báo `raw file unchanged since the last load: bronze not appended` dù lượt trước đỏ | lượt trước đã ghi Bronze rồi mới đỏ ở bước sau | đúng như thiết kế: Bronze giữ lần nạp ấy; sửa lỗi rồi `make run` lại, các asset sau đọc lần nạp mới nhất |
 | Polaris healthcheck: `curl: not found` | image Polaris không có curl | hỏi `/q/health/ready` bằng `/dev/tcp` của bash |
+| Superset với metadata Postgres: `ModuleNotFoundError: No module named 'psycopg2'` | image `apache/superset` không kèm driver Postgres | `psycopg2-binary==2.9.13` trong `superset/Dockerfile`, `make build` |
+| `infra/.env` cũ: `The "DAGSTER_PG_PASSWORD" variable is not set. Defaulting to a blank string.` | `infra/.env` chép từ `.env.example` trước khi có khoá mới | mọi lệnh `make` thêm khoá còn thiếu từ `.env.example` |
+| `iceberg_expire_snapshots(…, retain_last := 2)` trả `deleted_snapshots` 0 | không truyền `older_than` thì chỉ snapshot đủ cũ mới được xét | thêm `older_than := now()::TIMESTAMP` |
+| `iceberg_rewrite_data_files(…)` trả 0 file được gộp dù bảng có 4 file dữ liệu và 3 file delete | ngưỡng mặc định (số file tối thiểu, cỡ file) | `rewrite_all := true`, chỉ gọi khi bảng có hơn một file sống |
+| Expire xong, file cũ vẫn trên MinIO | `iceberg_expire_snapshots` chỉ sửa metadata | `LakeStore.maintain` tự xoá file mồ côi |
+| `make smoke`: `svc_bi denied Iceberg maintenance on gold  -- statement succeeded` | hàm bảng của DuckDB chỉ commit khi kết quả được đọc hết; `con.execute(sql)` chưa đọc | `con.execute(sql).fetchall()` |
+| `make parity`: `gold.bq4_summary -- no run_local counterpart`; `gold.bq1_match_totals -- columns differ: only lake ['xg_usable']` | `sprt.main` chỉ ghi `results/bq4_summary.csv`; vế Python thiếu cột cờ của model dbt | `sprt.main` ghi thêm `gold/bq4_summary.parquet`; `parity.py` thêm `xg_usable` |
 
 ## Đoạn nên trích lên trang
 
@@ -186,7 +268,7 @@ RAM đo khi đang chạy: dagster ~550 MB, polaris ~350 MB, superset ~220 MB, mi
 | `#kien-truc` | `infra/docker-compose.yml`: service `polaris-bootstrap`, `polaris` | Polaris lưu trên Postgres, bootstrap một lần, healthcheck không cần curl |
 | `#kien-truc` | `infra/polaris/bootstrap.py`: `ACCESS`, `create_catalog` | ba principal và quyền tối thiểu; storage config cho MinIO (`kmsUnavailable`, `pathStyleAccess`) |
 | `#kien-truc` | `infra/smoke.py`: `denied`, `main` | thử khói: ghi bronze được, svc_bi bị chặn đọc bronze và ghi mọi nơi |
-| `#kien-truc` | `Makefile`: `up`, `smoke`, `run`, `up-lite` | bốn lệnh của người học |
+| `#kien-truc` | `Makefile`: `up`, `smoke`, `run`, `parity`, `up-lite` | năm lệnh của người học |
 | `#thu-nap` | `orchestration/definitions.py`: `bronze_zenodo_matches` | bronze append-only, bỏ qua khi file không đổi, `_run_id` = run của Dagster |
 | `#lam-sach` | `dbt/models/staging/stg_zenodo_matches.sql` | sửa giờ `18:30:`, ép kiểu, lấy lần nạp mới nhất |
 | `#lam-sach` | `dbt/models/silver/fact_match.sql` | `timezone('Europe/London', …)` ra UTC, lịch khán giả theo ngày, `match_id` |
@@ -200,3 +282,7 @@ RAM đo khi đang chạy: dagster ~550 MB, polaris ~350 MB, superset ~220 MB, mi
 | `#them-bq` | `pipelines/analytics/__init__.py`: `BQ`, `BQS`; `orchestration/definitions.py`: `bq_asset` | thêm BQ = một module + một dòng; Dagster tự sinh asset |
 | `#truc-quan` | `infra/superset/superset_config.py`: `attach_polaris`; `infra/superset/register.py`: `register` | Superset đọc gold qua Polaris bằng svc_bi, chỉ đọc; mười một panel, hai dashboard |
 | `#tai-lap` | `orchestration/lakehouse.py`: `_reference_dtypes`, `conform`, cột `_row_order` | vì sao số trên Iceberg bằng số của `run_local` |
+| `#tai-lap` | `infra/parity.py`: `compare`, `sql_halves`; `Makefile`: `parity` | so từng bảng gold với `run_local` |
+| `#kien-truc` | `infra/postgres/init.sh`; `infra/dagster/dagster.yaml` | một database, một user mỗi service; Dagster trên Postgres |
+| `#mo-hinh-du-lieu` | `orchestration/lakehouse.py`: `LakeStore.maintain`, `_orphans`; `definitions.py`: `iceberg_maintenance` | gộp file, hết hạn snapshot, xoá file mồ côi; bronze giữ nguyên |
+| `#duong-toi-thieu` | `infra/docker-compose.yml`: `superset-lite`; `infra/superset/register.py`: `LITE` | Superset đọc `epl_local.duckdb` chỉ-đọc |

@@ -238,6 +238,7 @@ def main(argv: list[str] | None = None):
     io.write(table, "gold", "bq4_home_table")
     io.write(runs, "gold", "bq4_sprt_runs")
     io.write(oc, "gold", "bq4_oc_asn")
+    io.write(pd.DataFrame([info]), "gold", "bq4_summary")      # BQS lists it: the Dagster graph writes it too
     out = paths.results()
     table.to_csv(out / "bq4_home_table.csv", index=False)
     runs.to_csv(out / "bq4_sprt_runs.csv", index=False)

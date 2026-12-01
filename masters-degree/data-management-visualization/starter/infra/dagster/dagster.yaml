@@ -1,0 +1,14 @@
+# Dagster instance of the full stack (mounted at $DAGSTER_HOME/dagster.yaml of the `dagster` service only).
+# Runs, event log and schedules go to the Postgres database `dagster` (infra/postgres/init.sh), so run history
+# survives `make down` / `make up` and two processes (dagster dev and `make run`) share one consistent store.
+# Lite and the one-off `tools` container keep the image's default: SQLite in $DAGSTER_HOME.
+storage:
+  postgres:
+    postgres_db:
+      hostname: {env: DAGSTER_PG_HOST}
+      port: 5432
+      db_name: {env: DAGSTER_PG_DB}
+      username: {env: DAGSTER_PG_USER}
+      password: {env: DAGSTER_PG_PASSWORD}
+telemetry:
+  enabled: false

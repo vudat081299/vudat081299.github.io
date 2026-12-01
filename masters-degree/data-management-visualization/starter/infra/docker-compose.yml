@@ -1,7 +1,8 @@
 # EPL lakehouse, dev stack on one laptop. Run from starter/: `make up`, `make smoke`, `make run`, `make down`.
 # Image tags are pinned; infra/README.md lists the versions this file was tested with.
-# Order: postgres + minio -> minio-init -> polaris-bootstrap -> polaris -> polaris-init -> dagster, superset
-#        -> superset-init. Only 127.0.0.1 ports are published.
+# Order: postgres + minio -> postgres-init, minio-init -> polaris-bootstrap -> polaris -> polaris-init -> dagster,
+#        superset -> superset-init. Only 127.0.0.1 ports are published.
+# Postgres holds three databases, one owner each: polaris (catalog), dagster (runs, events, schedules), superset.
 # Streaming (Kafka KRaft + Spark) is not in this file: optional Phase 2, see infra/README.md.
 
 x-tools: &tools
@@ -11,7 +12,7 @@ x-tools: &tools
   image: epl-tools:dev
   # No env_file here: Dagster and the smoke test only get the service principals' credentials (volume),
   # never the root secrets of .env.
-  environment:
+  environment: &tools-env
     EPL_MODE: lake
     POLARIS_URI: http://polaris:8181/api/catalog
     POLARIS_CATALOG: ${POLARIS_CATALOG}
@@ -22,6 +23,10 @@ x-tools: &tools
     # EPL_CA_BUNDLE=/opt/starter/data/<file> in infra/.env. Empty = the default trust store. Not named
     # REQUESTS_CA_BUNDLE on purpose: compose would take that one from the host shell, a path the container lacks.
     REQUESTS_CA_BUNDLE: ${EPL_CA_BUNDLE:-}
+    # Iceberg maintenance after promote_gold (asset iceberg_maintenance): snapshots kept per table, and the age a file
+    # must reach before it may be deleted as an orphan (raise it if anything outside the Dagster job writes the catalog).
+    EPL_KEEP_SNAPSHOTS: ${EPL_KEEP_SNAPSHOTS:-4}
+    EPL_ORPHAN_MIN_AGE_MINUTES: ${EPL_ORPHAN_MIN_AGE_MINUTES:-0}
   volumes:
     - ..:/opt/starter
     - polaris_credentials:/run/epl
@@ -40,6 +45,22 @@ services:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d polaris"]
       interval: 5s
       retries: 20
+
+  postgres-init:
+    # Databases and logins for Dagster and Superset (infra/postgres/init.sh). Idempotent, runs on every `make up`.
+    image: postgres:17.12-alpine
+    depends_on:
+      postgres: {condition: service_healthy}
+    environment:
+      PGHOST: postgres
+      PGDATABASE: polaris
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      DAGSTER_PG_PASSWORD: ${DAGSTER_PG_PASSWORD}
+      SUPERSET_PG_PASSWORD: ${SUPERSET_PG_PASSWORD}
+    entrypoint: ["/bin/sh", "/init.sh"]
+    volumes:
+      - ./postgres/init.sh:/init.sh:ro
 
   minio:
     # The official minio/minio image left Docker Hub in 2025; pgsty/minio is the community build of the same server.
@@ -121,10 +142,22 @@ services:
     command: ["python", "infra/polaris/bootstrap.py"]
 
   dagster:
-    # `dagster dev` = webserver + daemon (schedules) in one container, run history in DAGSTER_HOME.
+    # `dagster dev` = webserver + daemon (schedules) in one container; runs, event log and schedules in the Postgres
+    # database `dagster` (dagster/dagster.yaml), so `make run` (dagster job execute) and the UI share one history.
     <<: *tools
     depends_on:
       polaris-init: {condition: service_completed_successfully}
+      postgres-init: {condition: service_completed_successfully}
+    environment:
+      <<: *tools-env
+      DAGSTER_PG_HOST: postgres
+      DAGSTER_PG_DB: dagster
+      DAGSTER_PG_USER: dagster
+      DAGSTER_PG_PASSWORD: ${DAGSTER_PG_PASSWORD}
+    volumes:
+      - ..:/opt/starter
+      - polaris_credentials:/run/epl
+      - ./dagster/dagster.yaml:/opt/dagster_home/dagster.yaml:ro
     command: ["dagster", "dev", "-h", "0.0.0.0", "-p", "3000", "-m", "orchestration.definitions"]
     ports:
       - "127.0.0.1:3000:3000"
@@ -140,12 +173,18 @@ services:
     image: epl-superset:dev
     depends_on:
       polaris-init: {condition: service_completed_successfully}
+      postgres-init: {condition: service_completed_successfully}
     environment: &superset-env
       SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY}
       SUPERSET_ADMIN_USER: ${SUPERSET_ADMIN_USER}
       SUPERSET_ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD}
       POLARIS_URI: http://polaris:8181/api/catalog
       POLARIS_CATALOG: ${POLARIS_CATALOG}
+      # Superset's own metadata in the Postgres database `superset` (superset_config.py)
+      SUPERSET_DB_HOST: postgres
+      SUPERSET_DB_NAME: superset
+      SUPERSET_DB_USER: superset
+      SUPERSET_DB_PASSWORD: ${SUPERSET_PG_PASSWORD}
     volumes:
       - superset_home:/app/superset_home
       # svc_bi credentials only: Superset never sees the other principals.
@@ -183,6 +222,7 @@ services:
     command: ["python", "infra/smoke.py"]
 
   # Fallback without Polaris/MinIO (`make up-lite`): Parquet + data/epl_local.duckdb, same asset graph.
+  # Dagster keeps its run history in SQLite ($DAGSTER_HOME of the image): lite starts no Postgres.
   dagster-lite:
     <<: *tools
     profiles: ["lite"]
@@ -202,8 +242,43 @@ services:
       retries: 30
       start_period: 20s
 
+  # Superset for lite: reads data/epl_local.duckdb (written by `make run-lite`) read-only, same two dashboards.
+  # Its own metadata stays in SQLite on its own volume (lite starts no Postgres).
+  superset-lite:
+    image: epl-superset:dev
+    profiles: ["lite"]
+    environment: &superset-lite-env
+      EPL_MODE: lite
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY}
+      SUPERSET_ADMIN_USER: ${SUPERSET_ADMIN_USER}
+      SUPERSET_ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD}
+    volumes:
+      - superset_lite_home:/app/superset_home
+      - ../data:/opt/starter/data:ro
+    ports:
+      - "127.0.0.1:8088:8088"
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8088/health"]
+      interval: 10s
+      retries: 30
+      start_period: 30s
+
+  superset-lite-init:
+    # register.py in lite mode: connection "EPL local (read-only DuckDB)", same datasets, charts, dashboards.
+    image: epl-superset:dev
+    profiles: ["lite"]
+    depends_on:
+      superset-lite: {condition: service_healthy}
+    environment:
+      <<: *superset-lite-env
+      SUPERSET_URL: http://superset-lite:8088
+    volumes:
+      - ./superset/register.py:/app/epl/register.py:ro
+    entrypoint: ["/app/.venv/bin/python", "/app/epl/register.py"]
+
 volumes:
   pg_data:
   minio_data:
   superset_home:
+  superset_lite_home:
   polaris_credentials:

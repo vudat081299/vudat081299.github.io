@@ -4,6 +4,7 @@
     docker compose -f infra/docker-compose.yml run --rm superset-init --check       # checks only
     docker compose -f infra/docker-compose.yml run --rm -T superset-init --export > bi/superset/epl_dashboards.zip
     docker compose -f infra/docker-compose.yml run --rm -T superset-init --import < bi/superset/epl_dashboards.zip
+    docker compose -f infra/docker-compose.yml --profile lite run --rm superset-lite-init    # `make run-lite` runs it
 
 Uses Superset's REST API as the admin user from infra/.env. Safe to rerun: finds existing objects by name.
   database   "EPL lakehouse (svc_bi)"   URI duckdb:///:memory:, allow_dml false (superset_config.py attaches
@@ -14,6 +15,10 @@ Uses Superset's REST API as the admin user from infra/.env. Safe to rerun: finds
              "EPL data health" (/superset/dashboard/epl-data-health/)
 Checks: SELECT on gold returns rows; INSERT is refused; SELECT on bronze is refused (403 from Polaris);
 every chart returns data.
+Lite (EPL_MODE=lite, `make up-lite`): the database is "EPL local (read-only DuckDB)", URI
+duckdb:////opt/starter/data/epl_local.duckdb?access_mode=read_only (the file `make run-lite` writes, mounted
+read-only); same datasets, charts and dashboards. The bronze check is printed as SKIP: lite has no Polaris and
+no principals, and the file holds bronze and silver too; read-only comes from the file mode and allow_dml false.
 """
 from __future__ import annotations
 
@@ -25,8 +30,13 @@ import time
 import requests
 
 BASE = os.environ.get("SUPERSET_URL", "http://superset:8088")
-DB_NAME = "EPL lakehouse (svc_bi)"
-DB_URI = "duckdb:///:memory:"
+LITE = os.environ.get("EPL_MODE") == "lite"
+if LITE:
+    DB_NAME = "EPL local (read-only DuckDB)"
+    DB_URI = "duckdb:////opt/starter/data/epl_local.duckdb?access_mode=read_only"
+else:
+    DB_NAME = "EPL lakehouse (svc_bi)"
+    DB_URI = "duckdb:///:memory:"
 DASHBOARDS = {"product": ("epl-product", "EPL product: four questions"),
               "health": ("epl-data-health", "EPL data health")}
 
@@ -242,6 +252,9 @@ def check(s, db: int, charts: dict[str, int]) -> int:
         ("bronze is refused (svc_bi has no grant)", "SELECT count(*) FROM lake.bronze.zenodo_matches_raw", False),
     ]
     for name, query, want in tests:
+        if LITE and "bronze" in name:
+            say(f"SKIP  superset: {name}  -- lite: no Polaris principals; the file is opened read-only")
+            continue
         ok, detail = sql(s, db, query)
         good = ok == want
         fails += not good
