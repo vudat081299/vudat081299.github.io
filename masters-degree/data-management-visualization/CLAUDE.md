@@ -108,7 +108,8 @@
 - Mỗi dữ kiện có một chỗ chính, chỗ khác một mệnh đề và link. Chuyện xG không khớp trận: `#lam-sach` (DQ-301).
 - Hạ tầng trên trang dạy đúng quyết định của `starter/infra/`: dbt build vào file DuckDB tạm rồi asset Python chép sang
   Iceberg; thay bảng bằng `BEGIN; DELETE; INSERT; COMMIT`; cột `_row_order`; WAP `gold_staging` → `gold_audit` →
-  `promote_gold`; RBAC ba principal và credential vending. Đổi thì đổi ở starter trước, rồi trang và mẫu.
+  `promote_gold`; asset `iceberg_maintenance` sau cùng; RBAC ba principal và credential vending; metadata Dagster, Superset
+  trong Postgres; luồng dưới profile `streaming` với principal `svc_stream`. Đổi thì đổi ở starter trước, rồi trang và mẫu.
 - Bảng panel ở `#truc-quan` (`panels`) theo `CHARTS` của `starter/infra/superset/register.py`; thêm BQ thì theo luật
   "một module + một dòng `BQ(...)` (+ model dbt `gold_staging/<id>_*.sql`)", `tests/infra/test_registry.py` giữ luật ấy.
 - Khái niệm (`learn[]`): `core_html` 1–3 câu luôn hiện; `more_html` là ví dụ số nhỏ trong khối gập.
@@ -133,7 +134,7 @@
 - Phần cầu thủ FPL trong tài liệu nhóm là mở rộng tuỳ chọn, chỉ làm khi nhóm xác nhận (`#hoi-nhom`).
 - `starter/`: README (ánh xạ module → asset Dagster / model dbt, kế hoạch đã khoá), `pipelines/`, `tests/`,
   `samples/` (chỉ dữ liệu tự bịa), `docs/`, `Makefile`, `infra/` (compose, Polaris, smoke, Superset; README tiếng Việt),
-  `orchestration/` (asset Dagster, đọc ghi Iceberg), `dbt/`. Không kèm `data/`, `results/`, `.venv`, `infra/.env`. Luật DQ: DQ-001…010 chặn,
+  `orchestration/` (asset Dagster, đọc ghi Iceberg), `dbt/`, `report/`, `slides/` (báo cáo, slide mẫu). Không kèm `data/`, `results/`, `.venv`, `infra/.env`. Luật DQ: DQ-001…010 chặn,
   DQ-101…108 và DQ-201, DQ-202 gắn cờ, DQ-301 cách ly cột (chạy tiếp, phân tích bỏ cột ở mùa trượt).
 
 ## Khung bước của trang đồ án

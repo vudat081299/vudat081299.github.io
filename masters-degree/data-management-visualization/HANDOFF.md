@@ -6,16 +6,17 @@ Chỉ việc còn dở. Xong việc nào thì xoá nó khỏi đây.
 
 - Trang đồ án: các trích dẫn sách và bài báo ở `#nguon` chưa đối chiếu với bản in; độ đủ của bảng thay HLV Wikipedia ở các
   mùa cũ (2005/06 chỉ 3 dòng) chưa kiểm với nguồn thứ hai.
+- Dữ liệu: `WeekDay` lệch ngày ở 1.843 dòng từ 2019/20 (`starter/docs/dq-issues.md`). Kiểm `Time` các mùa ấy với một lịch
+  thi đấu thứ hai; nếu `Time` cũng lệch thì thứ tự trận trong một ngày của BQ-4 và `kickoff_ts` đổi. Sau đó quyết có thêm
+  luật DQ-109 không (thêm luật thì số dbt ở `#so-phai-ra` đổi).
 
 ## NỢ
 
-Giới hạn của hạ tầng trong `starter/infra/`. Trang đồ án đã ghi đúng như vậy; làm xong mục nào thì sửa trang.
+Giới hạn còn lại của `starter/`; trang đồ án và `starter/report/limitations.md` (S-xx) đã ghi đúng như vậy.
 
-- Metadata của Dagster và Superset nằm trong SQLite; tài liệu nhóm dùng Postgres. Postgres chỉ giữ Polaris.
-- Không có luồng: compose không có Kafka, Spark (bước Phase 2 của mẫu).
-- Không có bảo trì Iceberg (gộp file nhỏ, hết hạn snapshot, xoá file mồ côi): mỗi lượt `make run` thêm snapshot cho mọi bảng.
-- Đường lùi `make up-lite` chưa có service Superset; trang chỉ ghi URI để tự nối.
-- Chưa đo lại sau khi thêm panel: so từng bảng `gold.*` của `make run` với `run_local` (hiện 17 bảng trong `staged_tables`).
+- Bronze (`zenodo_matches_raw`, `match_events`) không bao giờ gộp file: mỗi lần nạp thêm một snapshot.
+- Quyền `TABLE_WRITE_DATA` của Polaris không tách thêm với sửa; quyền namespace của lô phủ cả hai bảng luồng.
+- Không có lệnh xoá riêng trạng thái luồng (checkpoint, topic): hiện chỉ `make clean`.
 
 ## CHỜ CHỦ TRANG
 
@@ -26,3 +27,4 @@ Giới hạn của hạ tầng trong `starter/infra/`. Trang đồ án đã ghi 
   hỏi ở trang đồ án và ở đây.
 - Báo nhóm (trang đồ án, `#hoi-nhom`): xG của bộ Zenodo từ 2019/20 không khớp trận (luật DQ-301); BQ-1 bộ B và
   BQ-3 hiệu số xG đã bỏ. Nhóm chọn bỏ xG hay thêm một nguồn xG thứ hai, và có báo lỗi cho tác giả bộ dữ liệu không.
+- Hỏi giảng viên: hạn nộp, thời lượng demo, sản phẩm nộp (`starter/docs/scope.md`, bảng TBD).
