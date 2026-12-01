@@ -20,7 +20,7 @@
 - L-08 · xG in the file is present from 2019-20 but does not belong to its match (DQ-301: corr with goals
   ~ 0 against 0.56 in 2018-19). BQ-1 variant B and BQ-3 xGD are dropped; the question's "xG cao" part is
   answered with shots on target. A second xG source would bring them back (add it as a new source).
-- L-09 · BQ-2 red cards: about 5-25 expected per referee, so the limits are wide (at E = 10 a referee must
+- L-09 · BQ-2 red cards: about 5-75 expected per referee before VAR, 6-24 with VAR, so the limits are wide (at E = 10 a referee must
   be below 0.16 or above 2.15 times the league rate). "Nobody outside" means the chart cannot tell, not that
   referees agree. For a few referees with the smallest E, zero red cards is still inside: "lenient" cannot be
   detected for them at all.

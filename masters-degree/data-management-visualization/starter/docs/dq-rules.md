@@ -28,4 +28,4 @@ Counts on the real file: see `results/dq_report.csv` after a run.
 | DQ-108 | warn | kickoff time not HH:MM (repaired in silver) | |
 | DQ-201 | warn | team-season "changed manager in season": Zenodo disagrees with Wikipedia | BQ-3 uses Wikipedia dates |
 | DQ-202 | warn | referee names that differ only slightly (difflib >= 0.85) | merge before ANOM if any appear |
-| DQ-301 | quarantine | xG plausible per season: corr(xG, goals) and corr(xG, shots on target) >= 0.3, team-match level | failing seasons: xG unusable. 2019-20..2025-26 fail (corr -0.08..0.09; pairs swapped or repeated between same-day matches); 2018-19 passes but has xG for 197 of 380 matches. BQ-1 variant B and BQ-3 xGD therefore have no season to run on |
+| DQ-301 | quarantine | xG plausible per season: corr(xG, goals) and corr(xG, shots on target) >= 0.3, team-match level | failing seasons: xG unusable. 2019-20..2025-26 fail (corr 0.002..0.090 at team-match level, `results/xg_season_check.csv`; pairs swapped or repeated between same-day matches); 2018-19 passes but has xG for 197 of 380 matches. BQ-1 variant B and BQ-3 xGD therefore have no season to run on |
