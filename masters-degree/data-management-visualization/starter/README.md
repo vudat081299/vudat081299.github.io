@@ -49,7 +49,10 @@ layer), `results/*.csv`, `results/fig/*.png`, `results/timings.csv`, `results/ru
     samples/               self-made fixtures only (make_samples.py writes zenodo_mini.csv); never real rows
     contracts/schemas/     zenodo_matches.schema.json (one CSV row; broken rows go to quarantine),
                            match_event.schema.json (one Kafka message; broken ones go to epl.dlq.v1)
-    docs/                  data-card.md, dq-rules.md, limitations.md
+    docs/                  questions, scope, sources, licences, data-dictionary, data-card, data-model, dq-rules,
+                           dq-issues, eda-findings, analysis-plan, chart-rules, demo, data-freeze, limitations (.md); adr/
+    report/                report.md (13 chapters), limitations.md (L-xx, S-xx)
+    slides/                slides.md (Marp, four acts)
 
 Rules kept from the team architecture: compute functions are pure (DataFrame + params in, DataFrame out,
 no file IO, no plotting); bronze keeps every raw column plus `_source_id`, `_ingested_at`, `_run_id`,
