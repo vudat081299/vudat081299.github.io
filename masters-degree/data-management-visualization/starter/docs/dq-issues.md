@@ -87,3 +87,11 @@ Handling words: block (stop before gold), flag (keep rows, count), quarantine co
 - Impact: BQ-1 shots-on-target axis; absorbed by robust z within season, but raw values must not be pooled across 2013-14.
 - Cause: change of definition or supplier in the source (hypothesis).
 - Handling: none yet; candidate warn rule on the season mean of shots on target / shots.
+
+- WeekDay disagrees with the date (Year, Month, Day) in 1,849 rows: 1,843 from 2019-20 (229..300 per season), 6 before.
+  The offset is spread over 1..6 days, so it is not a time-zone slip (`docs/data-dictionary.md`, column WeekDay).
+- Impact: no BQ reads WeekDay. If `Time` is misaligned the same way, BQ-4's order of matches within one date and the UTC kickoff in silver are affected; dates are not.
+- Cause: WeekDay (possibly with Time) attached to the wrong match from 2019-20, like xG (hypothesis; not checked against a second source).
+- Handling: none yet; candidate warn rule DQ-109 (WeekDay = weekday of the date) and a check of Time against a fixture list.
+- `Round` is not a matchweek from 2019-20 (24..35 distinct values per season, a team up to 5 times in one Round): ordering uses kickoff, never Round.
+- Season* columns of 2024-25 hold the 2023-24 final table; end-of-season columns disagree with the file's own results in 21 club-seasons: silver drops them (leakage and wrong).
