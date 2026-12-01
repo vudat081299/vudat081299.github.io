@@ -4,6 +4,8 @@
   đúng thứ tự mười ba file slide (1, 2.1, 2.2, 3 … 12). Mở thẳng là chạy.
 - Đồ án có một trang, `sports-monitoring-build.html` (DMV-006, DMV-007): trang học, bốn câu hỏi trên 26 mùa
   Premier League. Chữ lặp ở `data/sports-monitoring-build.json`. Tài liệu nhóm chép ở `project/premier-league-tracker/`.
+- `project/data-handoff/`: phần data giao cho BE ở môn làm theo nhóm, theo khuôn `02-data-layer` của tài liệu nhóm;
+  số và luật lấy từ `starter/`. Trang đồ án không nhắc tới nó.
 - `sports-monitoring-project.html` chỉ còn là trang chuyển hướng sang trang đồ án: `http-equiv="refresh"`, JS đổi
   hash cũ sang id mới (bảng `MAP`), một link thường. Đừng thêm nội dung vào đó, đừng link tới nó.
 - Chỉ nạp font Google. Không build. Trang chủ có mục trang môn và mục đồ án (trỏ trang đồ án); hero trang môn có

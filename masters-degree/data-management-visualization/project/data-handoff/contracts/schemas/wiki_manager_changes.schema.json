@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "wiki_manager_changes.schema.json",
+  "title": "DS-02 Wikipedia 'Managerial changes' row after parsing (bronze contract)",
+  "description": "One parsed table row of one season article. Written by pipelines/ingestion/wiki_managers.py into bronze.wiki_manager_changes. The starter does not validate this contract yet; BE adds the check at ingestion and routes broken rows to quarantine.wiki_manager_changes_rejected. Dates are ISO dates; a missing date is null and counted in bronze.wiki_manager_coverage.",
+  "type": "object",
+  "required": ["season_id", "team_wiki", "outgoing", "manner", "vacancy_date", "incoming", "appointment_date",
+               "incoming_interim", "outgoing_interim", "_ingested_at", "_run_id"],
+  "properties": {
+    "season_id": {"type": "string", "pattern": "^20[0-9]{2}-[0-9]{2}$"},
+    "team_wiki": {"type": "string", "minLength": 1},
+    "outgoing": {"type": ["string", "null"]},
+    "manner": {"type": ["string", "null"]},
+    "vacancy_date": {"type": ["string", "null"], "format": "date"},
+    "position": {"type": ["string", "null"]},
+    "incoming": {"type": ["string", "null"]},
+    "appointment_date": {"type": ["string", "null"], "format": "date"},
+    "team": {"type": ["string", "null"], "description": "DS-01 club name via dbt/seeds/team_name_map.csv; null = unmapped"},
+    "incoming_interim": {"type": "boolean"},
+    "outgoing_interim": {"type": "boolean"},
+    "_ingested_at": {"type": "string"},
+    "_run_id": {"type": "string"}
+  }
+}

@@ -1,0 +1,76 @@
+# DL-01 · Source registry. 1 entry / nguồn. Khuôn: project/premier-league-tracker/contracts/sources.yaml.
+# Lấy từ starter: docs/sources.md, docs/licences.md, pipelines/ingestion/zenodo_matches.py (PINNED_SHA256, URL),
+# pipelines/ingestion/wiki_managers.py (tốc độ tải), data/bronze/manifest_wiki.csv (revision id từng trang).
+# classification: REAL | PROXY | PARTIAL   mode: batch | stream   access: api | scrape | file
+# status: candidate | quarantine | active | deprecated
+
+sources:
+  - id: DS-01
+    name: Comprehensive English Premier League Match Dataset (2000-2026), Zenodo record 22055597
+    domain: match
+    mode: batch
+    access: file
+    url: https://zenodo.org/api/records/22055597/files/EPL_Match_Data_2000_2026.csv/content
+    doi: 10.5281/zenodo.22055597          # this version; 10.5281/zenodo.22050038 = all versions, do not cite
+    version: 1.1.0 (published 2026-08-22)
+    file: EPL_Match_Data_2000_2026.csv
+    bytes: 4514376
+    sha256: ad2fd638047e4c7fe4a46ff19e9ac8d841096acbb6d7e412336fec30996b79b3   # a different file stops the run
+    terms: CC BY-NC 4.0 — cite the record, non-commercial only, never commit the file (docs/licences.md)
+    rate_limit: one download per run at most; same SHA-256 is not landed again
+    classification: PARTIAL              # real matches; xG unusable from 2019-20 (DQ-301), Attendance unreliable (DQ-104, DQ-106)
+    v3:
+      volume: 9,880 rows x 85 columns, 26 seasons x 380 matches, 4.5 MB
+      velocity: static release; new version only when the author publishes (record says yearly)
+      variety: one CSV, one row per match, strings as delivered (Season '0001'..'2526')
+    contract: contracts/schemas/zenodo_matches.schema.json
+    landing: data/landing/DS-01/ingest_date=YYYY-MM-DD/ (+ .sha256)
+    bronze: bronze.zenodo_matches_raw (append-only), rejects -> quarantine.zenodo_matches_rejected
+    known_gaps:
+      - xG present from 2018-19 (197/380) and every match from 2019-20, but attached to the wrong match from 2019-20 (DQ-301)
+      - Attendance > 0 for 86 closed-doors matches (DQ-104); 521 rows copy the previous row's crowd (DQ-106)
+      - WeekDay disagrees with the date in 1,849 rows, 1,843 from 2019-20; Round is not a matchweek from 2019-20
+      - Season*/Qualification* columns are end-of-season values (leak the future); 2024-25 holds the 2023-24 table
+      - no manager appointment dates (manager columns change only at the first match of a calendar year)
+      - planning documents name columns the file does not have (FTHG, HY, xGH, HomeAdvantageIndex)
+    status: active
+    owner: data
+
+  - id: DS-02
+    name: Wikipedia season articles "YYYY–YY (FA) Premier League", section "Managerial changes"
+    domain: match                        # manager events on the match timeline
+    mode: batch
+    access: scrape
+    url: https://en.wikipedia.org/wiki/<YYYY–YY>_FA_Premier_League (to 2006-07), .../<YYYY–YY>_Premier_League (after)
+    pages: 26                            # list with revision ids: starter docs/sources.md, DS-02
+    terms: CC BY-SA 4.0 — cite article + revision id; take facts only (team, dates), do not republish text
+    rate_limit: 1 request every 2 s, User-Agent names the project type (no person), HTML cached in data/cache/
+    classification: REAL
+    v3:
+      volume: 26 pages, 278 change rows (195 in-season)
+      velocity: pages are edited by volunteers; revision id stored per page per run (data/bronze/manifest_wiki.csv)
+      variety: HTML table, one row per manager change
+    contract: contracts/schemas/wiki_manager_changes.schema.json
+    bronze: bronze.wiki_manager_changes, bronze.wiki_manager_coverage (revision_id per season)
+    known_gaps:
+      - older seasons may be incomplete (2005-06 has 3 rows); not checked against a second source
+      - club spellings differ from DS-01: mapped by seed dbt/seeds/team_name_map.csv
+    status: active
+    owner: data
+
+  - id: REF-01
+    name: Crowd-restriction calendar 2020-21 (closed doors, capped windows)
+    domain: match
+    mode: batch
+    access: file                         # hand-made table in code: pipelines/common/calendar.py
+    terms: own work; dates cite DS-02 and gov.uk announcements (starter docs/data-card.md)
+    classification: REAL
+    v3:
+      volume: 5 dates
+      velocity: fixed
+      variety: constants in Python
+    contract: none (code review)
+    known_gaps:
+      - capped windows allowed crowds only at some grounds; which matches had fans is unknown (L-06)
+    status: active
+    owner: data
