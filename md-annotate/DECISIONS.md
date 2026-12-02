@@ -559,7 +559,6 @@ lưu gì. Mod + 1 không còn làm gì.
 02/12/2026 · `md-annotate/js/ui/popup.js`, `md-annotate/js/core/hint-keys.js`
 
 Khi hộp nhận xét mở (cùng điều kiện như MDAN-084, cả hộp sửa), Mod + P dán chữ của nhận xét lưu gần nhất vào ô nhận xét,
-ở chỗ con trỏ, thay chữ đang chọn trong ô; chưa lưu, hộp vẫn mở để sửa tiếp. Hoàn tác của ô gỡ được phần vừa dán. Nhận
-xét lưu gần nhất là lần lưu cuối kể từ khi mở trang (gõ tay, chọn gợi ý, hay Mod + D); chưa lưu lần nào thì lấy nhận xét
+ở chỗ con trỏ, thay chữ đang chọn trong ô; chưa lưu, hộp vẫn mở để sửa tiếp. Nhận xét lưu gần nhất là lần lưu cuối kể từ khi mở trang (gõ tay, chọn gợi ý, hay Mod + D); chưa lưu lần nào thì lấy nhận xét
 tạo gần nhất của file đang mở; không có thì báo. Phím luôn bị chặn khi hộp mở (không mở hộp in của trình duyệt). Hộp
 không hiện thì Mod + P làm việc thường của trình duyệt.

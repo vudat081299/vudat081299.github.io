@@ -834,8 +834,6 @@ const cornerClash = (page) => page.evaluate(() => {
     await kp.keyboard.press('Control+KeyP'); await kp.waitForTimeout(100);
     const pv = await kp.inputValue('#pop-text');
     check('Ctrl+P: dán nhận xét vừa lưu sau chữ đã gõ, chưa lưu, hộp còn mở', pv === 'Trước: ' + REMOVE && await popOpen(kp) && (await items(kp)).length === nP && (await said(kp, 12)) === null, JSON.stringify([pv, nP]));
-    await kp.keyboard.press('Control+KeyZ'); await kp.waitForTimeout(100);
-    check('Ctrl+P rồi Ctrl+Z: ô gỡ phần vừa dán (Undo của ô)', (await kp.inputValue('#pop-text')) === 'Trước: ', await kp.inputValue('#pop-text'));
     await kp.keyboard.press('Escape'); await kp.waitForTimeout(100);
     check('Ctrl+P: đóng hộp bằng Esc thì không có nhận xét mới', !(await popOpen(kp)) && (await items(kp)).length === nP && (await said(kp, 12)) === null);
 

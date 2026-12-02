@@ -346,7 +346,7 @@ function hintKey(e) {
 }
 
 /* Mod + P (MDAN-098): dán chữ nhận xét lưu gần nhất vào ô nhận xét, ở chỗ con trỏ (thay chữ đang chọn trong ô), như dán
-   tay: Undo của ô gỡ được, gợi ý lọc lại theo chữ mới. Không lưu. Chưa lưu gì trong lần mở trang này thì lấy nhận xét
+   tay (insertText: vào lịch sử hoàn tác của ô), gợi ý lọc lại theo chữ mới. Không lưu. Chưa lưu gì trong lần mở trang này thì lấy nhận xét
    tạo gần nhất của file đang mở; không có thì báo. */
 function lastText() {
   if (lastSaved) return lastSaved;
