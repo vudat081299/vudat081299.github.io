@@ -65,6 +65,7 @@
 - MDAN-093 · Dàn ý Review theo nhãn khi không có (hay dưới) tiêu đề · `md-annotate/js/core/review.js`
 - MDAN-094 · Hàng cây vừa thanh bên; thiếu chỗ thì ẩn ⋯, không phủ lên tên · `md-annotate/css/tree.css`, `md-annotate/js/ui/tree.js`
 - MDAN-095 · Ô nhận xét trống: Mod + C chép đoạn đã bôi đen · `md-annotate/js/ui/popup.js`
+- MDAN-096 · Giữ Shift khi bôi đen bằng chuột: hộp nhận xét mở khi thả Shift · `md-annotate/js/ui/selection.js`
 <!-- index:end -->
 
 ## MDAN-001 · Tab Source tô màu cú pháp markdown kiểu VS Code
@@ -544,3 +545,10 @@ chỗ, mới cuộn ngang như MDAN-080.
 Hộp nhận xét cho đoạn mới đang mở, ô nhận xét còn trống (chỉ khoảng trắng cũng tính là trống) và không chữ nào đang chọn
 thì Mod + C (lệnh chép của trình duyệt) chép đoạn đã bôi đen; các dòng chọn ở lề số thì chép mỗi phần một dòng. Ô đã có
 chữ, hay đang chọn chữ ở đâu đó, thì chép như thường. Lần bấm thứ hai của Mod + C vẫn chọn gợi ý 3 như MDAN-084.
+
+## MDAN-096 · Giữ Shift khi bôi đen bằng chuột: hộp nhận xét mở khi thả Shift
+02/12/2026 · `md-annotate/js/ui/selection.js`
+
+Thả chuột hay bút mà Shift đang giữ thì chưa mở hộp nhận xét. Trong lúc giữ Shift, bấm hay kéo thêm nới vùng chọn; thả
+Shift thì hộp mở cho vùng chọn lúc ấy. Hộp đoạn mới đang mở, chưa gõ gì, mà Shift + bấm thì nới từ đoạn của hộp, hộp ẩn
+tới khi thả Shift. Cửa sổ mất focus, Esc, hay vùng chọn rỗng thì thôi chờ. Không Shift thì mở ngay khi thả như cũ.

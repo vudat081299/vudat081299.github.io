@@ -209,6 +209,52 @@ const cornerClash = (page) => page.evaluate(() => {
   await page.keyboard.press('Escape');
   await page.evaluate(() => getSelection().removeAllRanges());
 
+  // 0b. Giữ Shift khi bôi đen bằng chuột: hộp chờ tới khi thả Shift; Shift + bấm thêm nới vùng chọn (MDAN-096).
+  const shiftClick = async (needle, k) => {
+    const pt = await page.evaluate(([needle, k]) => {
+      const w = document.createTreeWalker(document.getElementById('v-md'), NodeFilter.SHOW_TEXT); let n;
+      while ((n = w.nextNode())) { const i = n.data.indexOf(needle); if (i < 0) continue; const r = document.createRange(); r.setStart(n, i + k); r.setEnd(n, i + k + 1); const b = r.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; }
+      return null;
+    }, [needle, k]);
+    await page.mouse.click(pt.x, pt.y);
+    await page.waitForTimeout(200);
+  };
+  const pendingText = () => page.evaluate(() => [...(CSS.highlights.get('ma-pending') || [])].map((r) => r.toString()).join('|'));
+  await page.keyboard.down('Shift');
+  await dragSelect(page, '#v-md', 'Đoạn thứ hai');
+  await page.waitForTimeout(200);
+  check('giữ Shift: thả chuột chưa mở hộp, không hiện nút nổi', !(await page.isVisible('#pop')) && !(await page.isVisible('#fab')));
+  await page.waitForTimeout(DBL_MS);
+  await shiftClick('đậm ở đây', 1);
+  check('giữ Shift + bấm nới vùng chọn, hộp vẫn ẩn', !(await page.isVisible('#pop')) && (await page.evaluate(() => getSelection().toString())).startsWith('Đoạn thứ hai có chữ đ'), await page.evaluate(() => getSelection().toString()));
+  await page.keyboard.up('Shift');
+  await page.waitForTimeout(150);
+  check('thả Shift mở hộp với đoạn đã nới (trọn từ), ma-pending khớp', await page.isVisible('#pop') && (await page.textContent('#pop-q')) === 'Đoạn thứ hai có chữ đậm' && (await pendingText()) === 'Đoạn thứ hai có chữ đậm', `${await page.textContent('#pop-q')} / ${await pendingText()}`);
+  // Hộp đang mở: giữ Shift + bấm nới tiếp từ đoạn ấy; hộp ẩn tới khi thả Shift.
+  await page.waitForTimeout(DBL_MS);
+  await page.keyboard.down('Shift');
+  await shiftClick(' và kết', 2);
+  check('hộp đang mở, Shift + bấm: hộp ẩn, vùng chọn nới từ đoạn cũ', !(await page.isVisible('#pop')) && (await page.evaluate(() => getSelection().toString())).startsWith('Đoạn thứ hai có chữ đậm ở đây v'), await page.evaluate(() => getSelection().toString()));
+  await page.keyboard.up('Shift');
+  await page.waitForTimeout(150);
+  check('thả Shift: hộp mở lại với đoạn nới tiếp', await page.isVisible('#pop') && (await page.textContent('#pop-q')) === 'Đoạn thứ hai có chữ đậm ở đây và' && (await pendingText()) === 'Đoạn thứ hai có chữ đậm ở đây và', await page.textContent('#pop-q'));
+  await page.keyboard.press('Escape');
+  // Esc trong lúc chờ thì thôi chờ.
+  await page.waitForTimeout(DBL_MS);
+  await page.keyboard.down('Shift');
+  await dragSelect(page, '#v-md', 'Mục một');
+  await page.keyboard.press('Escape');
+  await page.keyboard.up('Shift');
+  await page.waitForTimeout(150);
+  check('giữ Shift, bấm Esc rồi thả Shift: không mở hộp', !(await page.isVisible('#pop')));
+  await page.evaluate(() => getSelection().removeAllRanges());
+  await page.waitForTimeout(DBL_MS);
+  await dragSelect(page, '#v-md', 'Mục hai');
+  check('không giữ Shift: thả chuột mở hộp ngay', await page.isVisible('#pop') && (await page.textContent('#pop-q')) === 'Mục hai', await page.textContent('#pop-q'));
+  await page.keyboard.press('Escape');
+  await page.evaluate(() => getSelection().removeAllRanges());
+  await page.waitForTimeout(DBL_MS);
+
   // 1. Bôi đen ở bản dựng, gõ nhận xét.
   // Kéo từ giữa chữ "chữ" tới giữa chữ "thúc": đoạn trích phải nới ra trọn từ.
   await dragSelect(page, '#v-md', 'ữ đậm ở đây và kết thú');

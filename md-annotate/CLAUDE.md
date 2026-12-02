@@ -84,7 +84,7 @@
 ## Hộp nhận xét
 
 - Trích dẫn tối đa 2 dòng, dài hơn thì mờ dần (`.is-long`, mask theo `--ink`). Chuyển động mở tắt khi `prefers-reduced-motion`. Highlight của nhận xét là `<mark class="ma-hl" data-ids>`; số thứ tự hiện bằng `::after`, không lọt vào chữ của khung. Đoạn đang chọn tô bằng `::highlight(ma-pending)`, không sửa DOM (sửa giữa lúc kéo chuột làm mất vùng chọn); mọi Highlight tô qua `paintHL()`.
-- Chuột / bút thì mở ngay khi thả. Kéo bắt đầu ở vùng nền (`BG` ở `ui/selection.js`: lề trang hai bên, nền thẻ, nền panel; không nút, ô nhập, hộp prompt, thẻ nhận xét, hộp thoại, vách kéo, thanh cuộn) bôi đen khung đích (MDAN-064):
+- Chuột / bút thì mở ngay khi thả; thả lúc giữ Shift thì mở khi thả Shift, Shift + bấm thêm nới vùng chọn (MDAN-096). Kéo bắt đầu ở vùng nền (`BG` ở `ui/selection.js`: lề trang hai bên, nền thẻ, nền panel; không nút, ô nhập, hộp prompt, thẻ nhận xét, hộp thoại, vách kéo, thanh cuộn) bôi đen khung đích (MDAN-064):
   điểm kéo vào hộp chữ (`clampInto`), sát mép thì cuộn (`edgeScroll`); Split: trái tâm vách là Source, phải là Preview. Cảm ứng và bàn phím thì hiện nút nổi *Comment on selection* (đoạn ở nửa dưới thì nút lên đỉnh, `fabSide`).
   Hộp dưới đoạn chọn (Split: ở khung đã bôi đen), thiếu chỗ thì lên trên, trọn khung nhìn (`popPlace`). Máy hẹp hoặc màn cảm ứng: tấm trượt đáy;
   mở thì trang (khung *Split*) cuộn ngay để đoạn nằm trên tấm (MDAN-053, `sheetReveal`), đáy trang thêm chỗ bằng tấm (`html.ma-sheet-sp`, bỏ khi không làm trang nhảy).
