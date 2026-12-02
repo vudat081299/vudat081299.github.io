@@ -66,6 +66,7 @@
 - MDAN-095 · Ô nhận xét trống: Mod + C chép đoạn đã bôi đen · `md-annotate/js/ui/popup.js`
 - MDAN-096 · Giữ Shift khi bôi đen bằng chuột: hộp nhận xét mở khi thả Shift · `md-annotate/js/ui/selection.js`
 - MDAN-097 · Mod + D lưu nhận xét "bỏ đoạn này" · thay cho MDAN-085 · `md-annotate/js/ui/popup.js`, `md-annotate/js/core/hint-keys.js`, `md-annotate/data/hints.json`
+- MDAN-098 · Mod + P dán lại nhận xét vừa lưu · `md-annotate/js/ui/popup.js`, `md-annotate/js/core/hint-keys.js`
 <!-- index:end -->
 
 ## MDAN-001 · Tab Source tô màu cú pháp markdown kiểu VS Code
@@ -553,3 +554,12 @@ Khi hộp nhận xét mở (cùng điều kiện như MDAN-084), Mod + D bấm m
 gợi ý ẩn: không thành chip, không được đếm nên không bao giờ thành gợi ý hiện, không đổi hạng của 10 phím gợi ý. Phím
 luôn bị chặn khi hộp mở (không mở hộp đánh dấu trang của trình duyệt); `data/hints.json` không nạp được thì phím không
 lưu gì. Mod + 1 không còn làm gì.
+
+## MDAN-098 · Mod + P dán lại nhận xét vừa lưu
+02/12/2026 · `md-annotate/js/ui/popup.js`, `md-annotate/js/core/hint-keys.js`
+
+Khi hộp nhận xét mở (cùng điều kiện như MDAN-084, cả hộp sửa), Mod + P dán chữ của nhận xét lưu gần nhất vào ô nhận xét,
+ở chỗ con trỏ, thay chữ đang chọn trong ô; chưa lưu, hộp vẫn mở để sửa tiếp. Hoàn tác của ô gỡ được phần vừa dán. Nhận
+xét lưu gần nhất là lần lưu cuối kể từ khi mở trang (gõ tay, chọn gợi ý, hay Mod + D); chưa lưu lần nào thì lấy nhận xét
+tạo gần nhất của file đang mở; không có thì báo. Phím luôn bị chặn khi hộp mở (không mở hộp in của trình duyệt). Hộp
+không hiện thì Mod + P làm việc thường của trình duyệt.

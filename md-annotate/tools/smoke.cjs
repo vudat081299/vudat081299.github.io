@@ -638,7 +638,7 @@ const cornerClash = (page) => page.evaluate(() => {
      hộp mở gọn (5 chip + "+N"); giữ Mod hay bấm "+N" thì mọi gợi ý, vùng chip tối đa 5,5 hàng rồi cuộn, chip đầu không dời;
      giữ Mod hiện chữ phím Z X CC VV B N M , . / (không bị cắt), thả thì gọn lại (trừ khi đã bấm "+N"); hộp không hiện thì
      mọi tổ hợp làm việc thường;
-     Mod+B không đụng cây khi hộp mở; Mod+D lưu nhận xét remove, không chip, không đếm (MDAN-097);
+     Mod+B không đụng cây khi hộp mở; Mod+D lưu nhận xét remove, không chip, không đếm (MDAN-097); Mod+P dán nhận xét vừa lưu, không lưu (MDAN-098);
      nhãn phím chép theo hệ điều hành. Chuyển động thật (no-preference): đo khi chuyển động trong #pop đã xong. ---------- */
   {
     const KDOC = '# Phím gợi ý\n\n' + Array.from({ length: 12 }, (_, i) => `Câu thứ ${i + 1} để thử phím.`).join('\n\n') + '\n';
@@ -827,11 +827,22 @@ const cornerClash = (page) => page.evaluate(() => {
     const wasEdit = await kp.isVisible('#pop-del');
     await kp.keyboard.press('Control+KeyD'); await kp.waitForTimeout(100);
     check('Ctrl+D ở hộp sửa: thay chữ nhận xét bằng remove, hộp đóng, số đếm không đổi', wasEdit && !(await popOpen(kp)) && (await said(kp, 1)) === REMOVE && (await statsNow(kp)) === st0, JSON.stringify([wasEdit, await said(kp, 1)]));
+    // Mod+P (MDAN-098): dán chữ nhận xét vừa lưu (lần lưu cuối ở trên: remove ở hộp sửa) vào chỗ con trỏ, không lưu, hộp còn mở.
+    const nP = (await items(kp)).length;
+    await openAt(kp, 12);
+    await kp.keyboard.type('Trước: ');
+    await kp.keyboard.press('Control+KeyP'); await kp.waitForTimeout(100);
+    const pv = await kp.inputValue('#pop-text');
+    check('Ctrl+P: dán nhận xét vừa lưu sau chữ đã gõ, chưa lưu, hộp còn mở', pv === 'Trước: ' + REMOVE && await popOpen(kp) && (await items(kp)).length === nP && (await said(kp, 12)) === null, JSON.stringify([pv, nP]));
+    await kp.keyboard.press('Control+KeyZ'); await kp.waitForTimeout(100);
+    check('Ctrl+P rồi Ctrl+Z: ô gỡ phần vừa dán (Undo của ô)', (await kp.inputValue('#pop-text')) === 'Trước: ', await kp.inputValue('#pop-text'));
+    await kp.keyboard.press('Escape'); await kp.waitForTimeout(100);
+    check('Ctrl+P: đóng hộp bằng Esc thì không có nhận xét mới', !(await popOpen(kp)) && (await items(kp)).length === nP && (await said(kp, 12)) === null);
 
     /* Hộp không hiện (đóng bằng Esc, đóng vì lưu): mọi tổ hợp tới trang như thường, không bị chặn (defaultPrevented ghi ở pha
        nổi của window, sau mọi nghe khác), không tạo nhận xét; giữ Ctrl không is-keys; Ctrl+B vẫn ẩn / hiện cây. */
     await kp.evaluate(() => { window.__kd = []; window.addEventListener('keydown', (e) => { if (e.ctrlKey && e.key !== 'Control') window.__kd.push(e.code + ':' + e.defaultPrevented); }); });
-    const COMBOS = ['KeyZ', 'KeyX', 'KeyC', 'KeyC', 'KeyV', 'KeyV', 'KeyB', 'KeyN', 'KeyM', 'Comma', 'Period', 'Slash', 'KeyD'];
+    const COMBOS = ['KeyZ', 'KeyX', 'KeyC', 'KeyC', 'KeyV', 'KeyV', 'KeyB', 'KeyN', 'KeyM', 'Comma', 'Period', 'Slash', 'KeyD', 'KeyP'];
     const closedKeys = async (how) => {
       await blur(kp);
       const n1 = (await items(kp)).length, tr = await treeOn(kp);
@@ -839,7 +850,7 @@ const cornerClash = (page) => page.evaluate(() => {
       for (const c of COMBOS) { if (c === 'KeyB') continue; await kp.keyboard.press('Control+' + c); }
       await kp.waitForTimeout(150);
       const kd = await kp.evaluate(() => window.__kd);
-      check(`hộp đóng (${how}): Ctrl + Z X C·C V·V N M , . / D không bị chặn, không nhận xét mới, hộp không mở`,
+      check(`hộp đóng (${how}): Ctrl + Z X C·C V·V N M , . / D P không bị chặn, không nhận xét mới, hộp không mở`,
         kd.length === COMBOS.length - 1 && kd.every((x) => x.endsWith(':false')) && (await items(kp)).length === n1 && !(await popOpen(kp)), JSON.stringify(kd));
       await kp.keyboard.down('Control'); await settle(kp);
       const held = await kp.evaluate(() => document.getElementById('pop').classList.contains('is-keys') || !!document.querySelector('#pop-chips .ma-chip__k') && getComputedStyle(document.querySelector('#pop-chips .ma-chip__k')).opacity !== '0');

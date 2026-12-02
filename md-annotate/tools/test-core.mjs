@@ -1228,6 +1228,8 @@ import * as hk from '../js/core/hint-keys.js';
   check('tapStep: phím một lần không nhớ gì', eq(hk.tapStep(null, 'KeyZ', 5), { hit: false, prev: null }));
   check('REMOVE_KEY: Mod + D, không phải hạng gợi ý nào, bấm một lần, ngắt chuỗi C / V', hk.REMOVE_KEY === 'KeyD' && hk.hintRank(hk.REMOVE_KEY) === 0 &&
     !hk.isDouble(hk.REMOVE_KEY) && !hk.tapStep(hk.tapStep(a.prev, hk.REMOVE_KEY, 1100).prev, 'KeyC', 1200).hit);
+  check('PASTE_KEY: Mod + P, không phải hạng gợi ý nào, khác REMOVE_KEY, ngắt chuỗi C / V', hk.PASTE_KEY === 'KeyP' && hk.hintRank(hk.PASTE_KEY) === 0 &&
+    hk.PASTE_KEY !== hk.REMOVE_KEY && !hk.isDouble(hk.PASTE_KEY) && !hk.tapStep(hk.tapStep(a.prev, hk.PASTE_KEY, 1100).prev, 'KeyC', 1200).hit);
 }
 // ── end phím chọn gợi ý ──
 

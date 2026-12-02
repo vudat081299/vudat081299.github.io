@@ -9,7 +9,7 @@
    is-keys (chữ phím trên 10 chip đầu, hintBadge); hộp mở thì Ctrl/⌘ + B không ẩn / hiện cây. Vùng chip gọn: 5 gợi ý đầu
    và chip "+N"; giữ Mod (thả ra thì gọn lại) hay bấm "+N" (tới khi hộp đóng) thì mọi gợi ý (lọc theo chữ đang gõ), hộp
    nổi cuộn dọc khi quá trần (css/popup.css), tấm đáy cuộn ngang một hàng. Mod + C khi ô nhận xét trống chép đoạn đã chọn
-   (copyQuote, MDAN-095).
+   (copyQuote, MDAN-095). Mod + P dán chữ nhận xét vừa lưu vào ô, không lưu (pasteLast, MDAN-098).
    Xuất: closePop, initPopup, openEdit, openNew, paintPending, pending, pop, popDirty, renderPopHints, updateNew.
    Dùng: core/text.js, core/anchor.js, core/hints.js, core/hint-keys.js, core/comments.js, core/place.js, core/picks.js, ui/dom.js,
      ui/anchor-dom.js, ui/state.js, ui/hints.js, ui/marks.js, ui/render.js, ui/list.js, ui/views.js,
@@ -17,7 +17,7 @@
 import { plural } from '../core/text.js';
 import { locate } from '../core/anchor.js';
 import { chipHints, hintTip, pct } from '../core/hints.js';
-import { hintBadge, hintPresses, hintRank, isDouble, isModKey, REMOVE_KEY, tapStep } from '../core/hint-keys.js';
+import { hintBadge, hintPresses, hintRank, isDouble, isModKey, PASTE_KEY, REMOVE_KEY, tapStep } from '../core/hint-keys.js';
 import { addComment, editComment, findComment, overlapWarning, partsOf } from '../core/comments.js';
 import { popPlace, sheetReveal } from '../core/place.js';
 import { pickSummary } from '../core/picks.js';
@@ -36,6 +36,7 @@ import { noteJump } from './dwell.js';
 export var pop = { mode: null, id: null, orig: '' };
 var held = false;       // đang giữ Mod: #pop.is-keys, mọi gợi ý (MDAN-084)
 var expanded = false;   // đã bấm "+N": mọi gợi ý tới khi hộp đóng / mở lại
+var lastSaved = '';   // chữ nhận xét lưu gần nhất trong lần mở trang này, cho Mod + P (MDAN-098)
 var tap = null;     // lần bấm Mod + C / V trước: { code, t, hint } (hint: gợi ý ở hạng ấy lúc bấm, trước khi ⌘V dán chữ lọc lại)
 export var pending = null;   // đoạn đang chọn (kết quả quoteFrom, hoặc pickInfo khi chọn dòng) khi hộp mở cho nhận xét mới
 /* Vị trí của đoạn đang chọn trong nguồn (src) và chữ bản dựng (md): [a, b] hoặc null. Khung chọn thì lấy đúng vị trí
@@ -223,6 +224,7 @@ function savePop(textOverride, uncounted) {
     id = pop.id;
     if (editComment(D, id, t) && !uncounted) recordUse(t);
   }
+  if (id) lastSaved = t;
   closePop(true);
   if (lines) clearPicks();   // lưu xong thì thoát chế độ chọn dòng
   scheduleSave();
@@ -327,6 +329,11 @@ function hintKey(e) {
     if (removeHint) savePop(removeHint, true);
     return;
   }
+  if (mod && e.code === PASTE_KEY) {   // luôn chặn khi hộp mở: không mở hộp in của trình duyệt
+    e.preventDefault(); e.stopPropagation();
+    pasteLast();
+    return;
+  }
   if (!rank) return;
   var x = hintAt(rank), ta = $('pop-text');
   if (isDouble(e.code)) {   // lần đầu chép / dán như thường; lần thứ hai chọn gợi ý đã thấy lúc bấm lần đầu
@@ -336,6 +343,26 @@ function hintKey(e) {
   } else if (!x || (e.code === 'KeyX' && ta.selectionStart !== ta.selectionEnd)) return;   // có chữ đang chọn: ⌘X cắt
   e.preventDefault(); e.stopPropagation();
   savePop(x.t);
+}
+
+/* Mod + P (MDAN-098): dán chữ nhận xét lưu gần nhất vào ô nhận xét, ở chỗ con trỏ (thay chữ đang chọn trong ô), như dán
+   tay: Undo của ô gỡ được, gợi ý lọc lại theo chữ mới. Không lưu. Chưa lưu gì trong lần mở trang này thì lấy nhận xét
+   tạo gần nhất của file đang mở; không có thì báo. */
+function lastText() {
+  if (lastSaved) return lastSaved;
+  var c = (D.comments || []).reduce(function (a, b) { return !a || (b.created || 0) >= (a.created || 0) ? b : a; }, null);
+  return c ? c.comment : '';
+}
+function pasteLast() {
+  var t = lastText(), ta = $('pop-text');
+  if (!t) { toast('No saved comment to paste yet.'); return; }
+  ta.focus();
+  var ok = false;
+  try { ok = document.execCommand('insertText', false, t); } catch (e) {}
+  if (!ok) {
+    ta.setRangeText(t, ta.selectionStart, ta.selectionEnd, 'end');
+    ta.dispatchEvent(new Event('input', { bubbles: true }));
+  }
 }
 
 /* Chép (Mod + C) khi hộp đoạn mới mở, ô nhận xét còn trống và không chữ nào đang chọn: chép đoạn đã bôi đen (chữ trong
