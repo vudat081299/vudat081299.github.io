@@ -1,6 +1,6 @@
-# 🏗️ EPL Player Performance Monitor — Architecture (HLD & LLD)
+# 🏗️ EPL Performance Analytics — Architecture (HLD & LLD)
 
-> **Status:** draft (v0.2.0) · **Pattern:** Open Lakehouse Medallion (Phase 1) → Lakehouse Lambda (Phase 2) · **Runtime:** Local Docker Compose
+> **Status:** draft (v0.3.0) · **Pattern:** Open Lakehouse Medallion + Silver Star Schema (Phase 1) → Lakehouse Lambda (Phase 2) · **Runtime:** Local Docker Compose
 
 ---
 
@@ -8,34 +8,29 @@
 
 ### 🗺️ 1.1 System Topology
 
-Phase 1 runs a **3-tier Medallion** batch pipeline on **Apache Iceberg** (MinIO + Polaris), orchestrated by **Dagster**, transformed via **dbt + DuckDB**, and served to **Apache Superset**. Phase 2 adds an optional **Speed Layer** (`--profile streaming`) writing into the same Polaris catalog.
+Phase 1 runs a **3-tier Medallion** batch pipeline over **Apache Iceberg V2** (MinIO + Apache Polaris), orchestrated by **Dagster**, modeled as a **Star Schema in Silver** and **BQ-1..BQ-4 analytical marts in Gold** with **dbt + DuckDB**, and served to **Apache Superset**. Phase 2 adds an optional **Speed Layer** (`--profile streaming`) writing into the same Polaris catalog.
 
 ```mermaid
 flowchart LR
-  subgraph SRC["External Sources (contracts/sources.yaml)"]
-    DS1["DS-01 · Vaastav FPL CSV<br/>(11 seasons)"]
-    DS2["DS-02 · FPL Public JSON API<br/>(current season)"]
-    DS3["DS-03 · ESPN / StatsBomb JSON<br/>(events & variety)"]
-  end
+  SRC["DS-01 · Zenodo 22055597<br/>EPL_Match_Data_2000_2026.csv<br/>(26 seasons · 9,880 rows · 85 cols)"]
 
   subgraph ORCH["Orchestration · Dagster (pipelines/dagster/)"]
-    ING["Python Ingestion<br/>DL-02 JSON Schema + Throttle"]
-    DBT["dbt-duckdb (:memory:)<br/>Silver · Gold Staging · DQ Gate"]
-    ML["Python Analytics (optional)<br/>UC-02 Isolation Forest"]
+    ING["Python Ingestion (pyiceberg)<br/>DL-02 JSON Schema + Provenance"]
+    DBT["dbt-duckdb (:memory:)<br/>Silver Star Schema → Gold Staging"]
     MNT["Iceberg Maintenance<br/>Snapshots · Orphans · Compact"]
   end
 
   subgraph LAKE["Storage & Catalog · MinIO (S3) + Apache Iceberg V2 + Apache Polaris"]
     Q["s3://epl-warehouse/quarantine/<br/>(invalid raw rows)"]
-    BR["bronze.*<br/>(immutable, append-only)"]
-    SI["silver.*<br/>(conformed, canonical IDs)"]
+    BR["bronze.zenodo_epl_matches_raw<br/>(immutable, append-only)"]
+    SI["silver.* (Star Schema)<br/>dims · fact_match · fact_team_match<br/>fact_team_season_summary"]
     GS["gold_staging.*<br/>(pre-gate build)"]
-    GO["gold.*<br/>(UC-01 form · UC-02 anomaly · meta)"]
+    GO["gold.* (BQ-1..BQ-4 + meta)<br/>outliers · anom · cusum · sprt"]
     OPS["ops.*<br/>(runs · dq_results · sys_metrics)"]
   end
 
   subgraph BI["Serving & BI · Apache Superset"]
-    PROD["Product Dashboards (04)<br/>P1 Overview · P2 Player · P3 Anomalies"]
+    PROD["Product Dashboards (04)<br/>BQ-1 Outliers · BQ-2 ANOM<br/>BQ-3 CUSUM · BQ-4 SPRT"]
     HEALTH["Data Health (02 · DL-07)<br/>Freshness · DQ · Pipeline Runs"]
   end
 
@@ -43,7 +38,6 @@ flowchart LR
   ING -. invalid .-> Q
   ING --> BR
   BR --> DBT --> SI --> DBT --> GS
-  GS --> ML --> GS
   GS -- "dbt test (WAP Gate)" --> GO
   ING -. telemetry .-> OPS
   DBT -. telemetry .-> OPS
@@ -56,25 +50,25 @@ flowchart LR
     KAFKA --> STREAM["Spark Structured Streaming"]
   end
   STREAM -. Phase 2 .-> BR
-  STREAM -. "gold.match_live (P4 Live)" .-> GO
+  STREAM -. "gold.match_live" .-> GO
 ```
 
 ### 🧩 1.2 Component Responsibilities & Footprint
 
-| Component | Role | Container(s) | Est. RAM |
+| Component | Role | Runtime | Est. RAM |
 |---|---|---|---|
-| **MinIO** | S3 object store for Iceberg files, `quarantine/`, JSON run logs | `minio` (+ `minio-init`) | ~250 MB |
-| **PostgreSQL** | Shared metadata store (`polaris_db`, `dagster_db`, `superset_db`) | `postgres` | ~250 MB |
-| **Apache Polaris** | Iceberg REST Catalog (`bronze`, `silver`, `gold_staging`, `gold`, `ops`) + RBAC | `polaris` (+ `polaris-init`) | ~500 MB |
-| **Dagster** | Software-Defined Assets (`dagster-dbt`), schedules, backfills, failure alerts | `dagster-webserver` + `dagster-daemon` | ~500 MB |
-| **DuckDB + dbt** | Stateless `:memory:` SQL compute, `dbt test` DQ gate, `dbt docs` lineage | Inside Dagster user-code / CLI | ~300–500 MB (burst) |
-| **Apache Superset** | Product (`04`) and Data Health (`02 · DL-07`) BI over read-only DuckDB | `superset` | ~1.0–1.5 GB |
+| **MinIO** | S3 object store for Iceberg files, `quarantine/`, JSON run logs | Container or local binary (`RELEASE.2025-09-07`) | ~250 MB |
+| **PostgreSQL** | Shared metadata store (`polaris_db`, `dagster_db`, `superset_db`) | Container or local service | ~250 MB |
+| **Apache Polaris** | Iceberg REST Catalog (`epl_lakehouse`: `bronze`, `silver`, `gold_staging`, `gold`, `ops`) + RBAC | Local binary `1.9.1` (Temurin JRE 21) or container | ~500 MB |
+| **Dagster** | Software-Defined Assets (`dagster-dbt`), schedules, season backfills, failure alerts | `dagster-webserver` + `dagster-daemon` | ~500 MB |
+| **DuckDB + dbt** | Stateless `:memory:` SQL compute (`DuckDB 2.0.1`), `dbt test` WAP gate, `dbt docs` lineage | Inside Dagster user-code / CLI | ~300–500 MB (burst) |
+| **Apache Superset** | Product (`BQ-1`..`BQ-4`) and Data Health (`DL-07`) BI over read-only DuckDB | `superset` | ~1.0–1.5 GB |
 | *(Phase 2 opt-in)* | Kafka KRaft + Spark Structured Streaming (`infra/docker-compose.streaming.yml`) | `--profile streaming` | +~1.5 GB |
 
 ### 🔒 1.3 Network & Exposure Boundaries
 
-- **Internal network (`epl_internal`, `internal: true`):** `postgres`, `minio`, `polaris`, `dagster-daemon`, `dagster-code` (unexposed to host).
-- **Localhost bindings (`127.0.0.1` only):** `8088` (Superset), `3000` (Dagster UI), `9001` (MinIO Console, optional).
+- **Internal network (`epl_internal`, `internal: true`):** `postgres`, `minio`, `polaris`, `dagster-daemon`, `dagster-code`.
+- **Localhost bindings (`127.0.0.1` only):** `8088` (Superset), `3030` (Dagster UI), `9001` (MinIO Console).
 
 ---
 
@@ -82,92 +76,94 @@ flowchart LR
 
 ### 🧊 2.1 Storage & Polaris Catalog Layout
 
+Full column-level schema lives in [docs/02-data-layer/data-model.md](../02-data-layer/data-model.md) and [contracts/datasets.yaml](../../contracts/datasets.yaml).
+
 - **Bucket (`s3://epl-warehouse/`):**
   - `warehouse/<namespace>/<table>/` — Iceberg V2 Parquet + snapshot metadata (managed via Polaris)
-  - `quarantine/<source_id>/ingest_date=YYYY-MM-DD/run_id=<id>/rejected.jsonl` — invalid rows + `error_reason`
+  - `quarantine/DS-01/ingest_date=YYYY-MM-DD/run_id=<id>/rejected.jsonl` — invalid rows + `error_reason`
   - `logs/date=YYYY-MM-DD/run_id=<id>.jsonl` — structured JSON run logs
-- **Polaris Catalog:** `epl_lakehouse`
+- **Polaris Catalog (`epl_lakehouse`):**
 
-| Namespace | Tables | Grain / Natural Key | Partitioning |
-|---|---|---|---|
-| `bronze` | `vaastav_gw_raw`, `fpl_bootstrap_raw`, `fpl_fixtures_raw`, `match_events_raw` | Raw record + provenance | `(season, days(_ingested_at))` |
-| `silver` | `dim_player`, `dim_team`, `bridge_player_id`, `fact_match`, `fact_player_match_stats`, `fact_match_event` | `player_id` / `team_id` / `(player_id, match_id)` / `event_id` | `(season)` on facts |
-| `gold_staging` | Pre-gate mirror of `gold.*` | Same as `gold.*` | Same as `gold.*` |
-| `gold` | `player_form` (`UC-01`), `player_anomaly` (`UC-02`), `league_matchweek_summary` (`P1`), `dataset_meta` | `(player_id, match_id)` / `(season, gw)` | `(season)` |
-| `ops` | `pipeline_runs`, `dq_results`, `system_metrics` | `(run_id, step)` / `(run_id, test_id)` / `(ts, container)` | `days(ts)` |
+| Namespace | Tables | Partitioning |
+|---|---|---|
+| `bronze` | `zenodo_epl_matches_raw` (`9,880` rows × `85` cols + provenance) | `Season` |
+| `silver` | Star Schema: `dim_season`, `dim_team`, `dim_referee`, `bridge_referee_name`, `dim_manager`, `dim_manager_tenure`, `fact_match`, `fact_team_match`, `fact_team_season_summary` | `season_id` on `fact_match` & `fact_team_match`; dims & season summary unpartitioned |
+| `gold_staging` | Pre-gate mirror of `gold.*` | Matches `gold.*` |
+| `gold` | `bq1_match_outliers`, `bq2_referee_anom`, `bq3_team_cusum`, `bq4_home_advantage_sprt`, `dataset_meta` | `season_id` on match-grain marts; `bq2` & `dataset_meta` unpartitioned |
+| `ops` | `pipeline_runs`, `dq_results`, `system_metrics` | `run_date` / `metric_date` |
 
 ### 🏷️ 2.2 Canonical Keys, Provenance & Schema Hygiene
 
-- **Provenance (Bronze → Gold):** `_source_id`, `_ingested_at`, `_run_id` (Dagster `run_id`), `_schema_version`, `_event_ts` (`kickoff_time` in batch; event time in Phase 2).
-- **Entity Resolution (`silver.bridge_player_id`):**
-  - `player_id`: `pl_<element_code>` from persistent FPL `code` (not seasonal `element`). Non-FPL sources map via normalized name + team + season + manual override CSV.
-  - `team_id`: Canonical slug (`ARS`, `LIV`, ...) mapped from persistent FPL `team_code`.
-  - `match_id`: `{season_id}_{gw:02d}_{home_team_id}_{away_team_id}`.
-- **Schema Evolution:** Missing pre-`2022-23` `xG`/`xA` fields cast to `NULL` (not `0.0`) in `staging`/`silver`.
+- **Provenance (Bronze → Gold):** `_source_id` (`'DS-01'`), `_ingested_at`, `_run_id` (Dagster `run_id`), `_schema_version`, `_source_row_num`.
+- **Canonical Keys:**
+  - `season_id`: `'2000-01'`..`'2025-26'` mapped from raw `'0001'`..`'2526'`.
+  - `team_id` / `referee_id` / `manager_id`: deterministic canonical slugs; referee spelling variants normalized via `silver.bridge_referee_name`.
+  - `tenure_id`: `{team_id}_{manager_id}_{tenure_seq}` derived from chronological `HomeManager`/`AwayManager` transitions (supplies missing `ManagerStartDate`).
+  - `match_id`: `{season_id}_{home_team_id}_{away_team_id}` (verified unique across all `9,880` matches).
+- **Nullable Epochs & Leakage Prevention:**
+  - `xg_home` / `xg_away` stay strictly `NULL` before `2018-19` and wherever missing (never imputed).
+  - End-of-season standings (`cols 32–51`) and trophy flags (`cols 66–85`) are stripped from `fact_match` into `silver.fact_team_season_summary`.
+  - `is_closed_doors = (attendance == 0)` flags actual fanless games (`6` in `2019-20`, `357` in `2020-21`) alongside `dim_season.is_covid_season`.
 
-### 💎 2.3 Dagster Asset Graph & Execution (`pipelines/dagster/`)
-
-Dagster models the pipeline as **Software-Defined Assets** wrapping CLI-callable modules in `pipelines/` and `dbt/`:
+### 💎 2.3 Dagster Asset Graph & DuckDB Write Mechanics (`pipelines/dagster/`)
 
 ```text
-[bronze_vaastav_gw] [bronze_fpl_api] [bronze_match_events]   # Python assets (season-partitioned)
-          \                 |                 /
-           ▼                ▼                ▼
-    [dbt: stg_* -> silver_* -> gold_staging_*]               # dagster-dbt (@dbt_assets)
-                            │
-                            ├──► [ml_player_anomaly]         # Optional Python ML asset
-                            ▼
-                [dbt_dq_gate / AssetChecks]                  # `dbt test` (contracts/dq-rules.yaml)
-                  ├── severity:error fails -> HALT + @run_failure_sensor + log ops.dq_results
-                  └── pass
-                            ▼
-               [promote_gold_tables]                         # Iceberg promote gold_staging -> gold
-                            │
-                            ▼
-            [ops_telemetry_and_meta_asset]                   # Updates gold.dataset_meta + ops.pipeline_runs
+[bronze_zenodo_epl_matches]                                   # Python + pyiceberg asset (DS-01 -> bronze)
+            │
+            ▼
+[dbt: stg_* -> silver_* (Star Schema) -> gold_staging_*]      # dagster-dbt (@dbt_assets on DuckDB 2.0.1)
+            │
+            ▼
+[dbt_dq_gate / AssetChecks]                                   # `dbt test` (contracts/dq-rules.yaml)
+  ├── severity:error fails -> HALT + @run_failure_sensor + log ops.dq_results
+  └── pass
+            │
+            ▼
+[promote_gold_tables]                                         # Promote gold_staging -> gold
+            │
+            ▼
+[ops_telemetry_and_meta_asset]                                # Updates gold.dataset_meta + ops.pipeline_runs
 ```
 
+- **DuckDB + Polaris Write Path:**
+  - DuckDB attaches Polaris using warehouse name (`ATTACH 'epl_lakehouse' AS polaris (TYPE ICEBERG, URI '.../api/catalog', OAUTH2_SERVER_URI '.../api/catalog/v1/oauth/tokens', CLIENT_ID ..., CLIENT_SECRET ...)`).
+  - DuckDB Iceberg attach rejects `CREATE OR REPLACE TABLE`; `dbt` models use a custom materialization emitting `DROP TABLE IF EXISTS` + `CREATE TABLE` (or create-then-swap into `gold_staging` → `gold`).
+  - Polaris requires `-Dpolaris.features."ALLOW_DIRECT_STORAGE_ACCESS"=true` for pyiceberg direct S3 writes.
 - **Schedules & Sensors:**
-  - `daily_epl_batch_schedule` (`04:00 UTC`): `DS-02` + `DS-03` → Silver → Gold Staging → DQ Gate → Promote.
-  - `weekly_iceberg_maintenance_schedule`: `expire_snapshots` (keep 20 / 30d), `remove_orphan_files`, Parquet compaction (64–128 MB), and `pg_dump` of `polaris_db`.
-  - `season_backfill_job`: Partitioned by `season` (`2016-17`..`2026-27`) for idempotent historical runs.
-  - `pipeline_alert_sensor`: `@run_failure_sensor` + DQ warning check posting to `ALERT_WEBHOOK_URL` and `ops.dq_results`.
-- **Idempotency:** Append-only Bronze; Silver deduplicates on natural PK by latest `_ingested_at`; Gold overwrites dynamically per `season` partition.
+  - `season_refresh_job`: Manual or scheduled refresh of `DS-01` → Silver → Gold Staging → DQ Gate → Promote.
+  - `weekly_iceberg_maintenance_schedule`: `expire_snapshots` (keep 20 / 30d), `remove_orphan_files`, Parquet compaction (`iceberg_rewrite_data_files`), and `pg_dump` of `polaris_db`.
+  - `pipeline_alert_sensor`: `@run_failure_sensor` posting to `ALERT_WEBHOOK_URL` and `ops.dq_results`.
 
-### 🦆 2.4 Ingestion, Analytics & Serving
+### 🦆 2.4 Analytics & Serving
 
-- **Ingestion (`pipelines/ingestion/`):** `pipelines/common/http_client.py` enforces rate limits (1–2s delay, exponential backoff, `User-Agent`). Payloads validate against `contracts/schemas/*.schema.json`; unknown fields emit `schema_drift` warnings; invalid rows write to `quarantine/`.
-- **Analytics (`dbt/models/gold/` + `pipelines/analytics/`):**
-  - **`UC-01` (`gold.player_form`):** Window `ROWS BETWEEN 5 PRECEDING AND CURRENT ROW` (`kickoff_ts <= anchor_ts`), canonical `PF-03` per-90 macros, OLS trend slope, and `eligible_min_sample` (`>= 450` season / `>= 180` rolling mins).
-  - **`UC-02` (`gold.player_anomaly`):** Strictly prior window `ROWS BETWEEN 15 PRECEDING AND 1 PRECEDING` (`kickoff_ts < anchor_ts`; position-peer fallback under 5 games). Outputs median/MAD Z-score (and optional expanding-window Isolation Forest score), threshold, `is_anomaly`, and `top_features` labeled `Observation`.
+- **Four Statistical Marts (`dbt/models/gold/` + optional Python statistical helpers):**
+  - **BQ-1 (`gold.bq1_match_outliers`):** 3-axis Z-score + IQR flagging across goals, shots/xG (computed over non-null axes when `has_xg_data = false`), and discipline; multivariate anomaly score + rank.
+  - **BQ-2 (`gold.bq2_referee_anom`):** Analysis of Means (ANOM) comparing per-match yellow/red card rates against league grand mean with `alpha = 0.05` decision limits (`anom_ldl`, `anom_udl`) and `eligible_min_sample` (`>= 20` matches).
+  - **BQ-3 (`gold.bq3_team_cusum`):** Strictly chronological CUSUM (`C_t^+`, `C_t^-`) over team goal difference and shot conversion from `silver.fact_team_match`, overlaid with `dim_manager_tenure.tenure_start_date` (observational coincidence only).
+  - **BQ-4 (`gold.bq4_home_advantage_sprt`):** Sequential Probability Ratio Test accumulating per-match log-likelihood ratios across seasons and eras (`pre_xg`, `var_pre_covid`, `covid_season`, `post_covid_var`) with parameterized `h0_p`, `h1_p`, and `exclude_draws`.
 - **Serving (`bi/superset/`):**
-  - **Primary:** Superset connects via `duckdb:///:memory:` (`duckdb-engine`) attaching Polaris read-only as `svc_bi` so concurrent workers read immutable Iceberg snapshots safely.
-  - **Fallback:** `promote_gold_tables` can export an atomic read-only `serving.duckdb` cache (`temp` + `os.replace`) while Iceberg/Polaris remains the source of truth.
-  - Dashboard YAML/ZIP exports live in `bi/superset/product/` (`04`) and `bi/superset/ops/` (`02`).
+  - **Primary:** Superset connects via `duckdb:///:memory:` (`duckdb-engine`) attaching Polaris read-only as `svc_bi`.
+  - **Fallback:** `promote_gold_tables` can export an atomic read-only `serving.duckdb` cache (`temp` + `os.replace`) while Polaris Iceberg remains the source of truth.
 
 ### 🛡️ 2.5 IAM, Security, Logging & Governance
 
 | Control Plane | Enforcement |
 |---|---|
-| **Polaris RBAC** | Bootstrapped via `infra/polaris/init_polaris.py`: `svc_ingest` (write `bronze`, `ops`), `svc_transform` (read `bronze`; read/write `silver`, `gold_staging`, `gold`, `ops`), `svc_bi` (read-only `gold`, `ops`). |
+| **Polaris RBAC** | Bootstrapped via `infra/polaris/init_polaris.py`:<br>• `svc_ingest` (`role_ingest`): `TABLE_CREATE`, `TABLE_WRITE_DATA`, `TABLE_READ_DATA`, `TABLE_READ_PROPERTIES` on `bronze` & `ops`<br>• `svc_transform` (`role_transform`): read `bronze`; create/read/write/drop on `silver`, `gold_staging`, `gold`, `ops`<br>• `svc_bi` (`role_bi`): `TABLE_READ_DATA` + `TABLE_READ_PROPERTIES` on `gold` & `ops` only |
 | **MinIO Policies** | Prefix-scoped policies (`infra/minio/init.sh`) with `s3:DeleteObject` denied on `bronze/*` for pipeline roles. |
-| **Superset & Secrets** | `Admin` vs. read-only `Viewer` roles; SQL Lab limited to `gold.*`. Secrets stay in `.env` (`env_var()`); Docker tags and Python deps pinned. |
-| **Logging & Audit** | JSON logs (`ts`, `level`, `run_id`, `job`, `source_id`, `dataset`, `records_in/out/rejected`, `duration_ms`) synced to `s3://epl-warehouse/logs/`. `run_id` links Dagster, Bronze, `quarantine/`, and `ops.*`; Iceberg `$snapshots`/`$history` audits commits. |
-| **Governance & Ethics** | `dbt docs` lineage (`DL-04`); `schema.yml` carries `metric_id`, `caveats`, and `pii: false`. Private details, medical diagnoses, and social usernames are excluded pre-Bronze. |
-| **Backup & Rollback** | Scheduled `pg_dump` backs up `polaris_db` and `superset_db`; bad Gold publishes revert via Iceberg `rollback_to_snapshot`. |
+| **Superset & Secrets** | `Admin` vs. read-only `Viewer` roles; SQL Lab limited to `gold.*`. Secrets stay in gitignored `.env` (`env_var()`); persist Polaris principal credentials at creation time (shown once). |
+| **Logging & Audit** | JSON logs (`ts`, `level`, `run_id`, `job`, `source_id`, `dataset`, `records_in/out/rejected`, `duration_ms`) synced to `s3://epl-warehouse/logs/`. `run_id` correlates Dagster, Bronze, `quarantine/`, and `ops.*`; Iceberg `iceberg_snapshots` audits commits. |
+| **Backup & Rollback** | Scheduled `pg_dump` backs up `polaris_db` and `superset_db`; bad Gold publishes revert via `iceberg_rollback_to_snapshot`. |
 
 ### ⚡ 2.6 Phase 2 Streaming Extension (Lakehouse Lambda Seam)
 
-Enabling `infra/docker-compose.streaming.yml --profile streaming`:
-1. Adds single-node **Kafka KRaft** (`epl.match.events.v1`, `epl.dlq.v1`), a matchday poller/replayer, and one **Spark Structured Streaming** job.
-2. Sinks raw events into Polaris `bronze.match_events` and live counters into `gold.match_live` + lag/latency into `ops.system_metrics`.
-3. Unlocks Superset **P4 Live** alongside Phase 1 batch views.
+Enabling `infra/docker-compose.streaming.yml --profile streaming` adds single-node **Kafka KRaft** (`epl.match.events.v1`, `epl.dlq.v1`) and one **Spark Structured Streaming** job writing into Polaris `bronze.match_events` and `gold.match_live` alongside Phase 1 batch views.
 
 ### 🧪 2.7 Verification Suite (`tests/`)
 
 | Suite | Location | Assertion |
 |---|---|---|
-| **Schema & Quarantine** | `tests/ingestion/` | Valid fixture commits to Bronze; invalid payload writes to `quarantine/` with `records_rejected == 1`. |
-| **Idempotency** | `tests/transform/` | Re-running `silver` + `gold` on the same season fixture yields identical row counts and content hashes. |
-| **Anti-Leakage** | `tests/analytics/` | Mutating future matches (`t+1`, `t+2`) leaves `gold.player_form` and `gold.player_anomaly` at `<= t` identical. |
+| **Schema & Quarantine** | `tests/ingestion/` | Valid fixture commits to `bronze.zenodo_epl_matches_raw`; invalid payload routes to `quarantine/` with `records_rejected == 1`. |
+| **Star Integrity & Idempotency** | `tests/transform/` | Re-running Silver + Gold yields identical row counts (`9,880` / `19,760` / `520`) and hashes; pre-2018 `xg_*` remains `NULL`. |
+| **Anti-Leakage** | `tests/analytics/` | Mutating future match `t+1` leaves `gold.bq3_team_cusum` and `gold.bq4_home_advantage_sprt` at `<= t` identical. |
 | **Catalog & BI Smoke** | `tests/bi/` | `svc_bi` queries all `gold.*`/`ops.*` views cleanly and is denied access to `bronze.*`/`silver.*`. |

@@ -1,0 +1,17 @@
+storage:
+  postgres:
+    postgres_db:
+      hostname: postgres
+      username:
+        env: DAGSTER_DB_USER
+      password:
+        env: DAGSTER_DB_PASS
+      db_name: dagster_db
+      port: 5432
+
+run_coordinator:
+  module: dagster.core.run_coordinator
+  class: QueuedRunCoordinator
+
+telemetry:
+  enabled: false

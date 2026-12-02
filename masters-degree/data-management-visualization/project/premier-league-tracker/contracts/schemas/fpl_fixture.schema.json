@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "epl/fpl_fixture/0.1.0",
+  "title": "fpl_fixtures_raw",
+  "description": "Fixture record from FPL /api/fixtures/ plus Bronze provenance.",
+  "type": "object",
+  "required": [
+    "id",
+    "code",
+    "team_h",
+    "team_a",
+    "finished",
+    "started",
+    "minutes",
+    "_source_id",
+    "_ingested_at",
+    "_run_id",
+    "_schema_version"
+  ],
+  "properties": {
+    "id": { "type": "integer", "minimum": 1 },
+    "code": { "type": "integer", "minimum": 1 },
+    "event": { "type": ["integer", "null"], "minimum": 1, "maximum": 38 },
+    "kickoff_time": { "type": ["string", "null"] },
+    "team_h": { "type": "integer", "minimum": 1, "maximum": 20 },
+    "team_a": { "type": "integer", "minimum": 1, "maximum": 20 },
+    "team_h_score": { "type": ["integer", "null"], "minimum": 0 },
+    "team_a_score": { "type": ["integer", "null"], "minimum": 0 },
+    "team_h_difficulty": { "type": ["integer", "null"], "minimum": 1, "maximum": 5 },
+    "team_a_difficulty": { "type": ["integer", "null"], "minimum": 1, "maximum": 5 },
+    "finished": { "type": "boolean" },
+    "finished_provisional": { "type": ["boolean", "null"] },
+    "started": { "type": ["boolean", "null"] },
+    "minutes": { "type": "integer", "minimum": 0, "maximum": 130 },
+    "pulse_id": { "type": ["integer", "null"] },
+    "stats": { "type": ["array", "null"] },
+    "_source_id": { "type": "string", "const": "DS-04" },
+    "_ingested_at": { "type": "string", "format": "date-time" },
+    "_run_id": { "type": "string", "minLength": 1 },
+    "_schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" }
+  },
+  "additionalProperties": true
+}

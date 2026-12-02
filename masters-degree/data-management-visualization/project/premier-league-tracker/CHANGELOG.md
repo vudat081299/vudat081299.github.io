@@ -8,6 +8,14 @@ Append-only, newest first.
 - Impact: ...
 ```
 
+## ✨ 2026-12-02 · schema & docs v0.3.0 · MAJOR
+- Changes:
+  - Aligned data model, contracts, and architecture docs to the Part 1 match-level scope (`2000–2026`, `26` seasons, `9,880` matches, `85` columns from Zenodo `10.5281/zenodo.22055597`) and four analytical methods (`BQ-1` Outlier Detection, `BQ-2` ANOM, `BQ-3` CUSUM, `BQ-4` SPRT).
+  - Designed Medallion + Silver Star Schema in `docs/02-data-layer/data-model.md` (`dim_season`, `dim_team`, `dim_referee`, `bridge_referee_name`, `dim_manager`, `dim_manager_tenure`, `fact_match`, `fact_team_match`, `fact_team_season_summary`) plus denormalized `gold.bq1`..`bq4` marts.
+  - Added verified raw JSON Schema (`contracts/schemas/zenodo_epl_matches.schema.json`) and updated `contracts/{sources,datasets,serving,dq-rules}.yaml`, `docs/02-data-layer/issues.md`, `docs/03-architecture/architecture.md`, `CLAUDE.md`, `README.md`, and domain `AGENTS.md` files.
+  - Documented DuckDB `2.0.1` + Polaris `1.9.1` write-path (`DROP` + `CREATE`) and namespace-scoped RBAC grants.
+- Impact: Replaces legacy player-level scaffold tables with match-level Star Schema + BQ-1..BQ-4 serving marts.
+
 ## ✨ 2026-11-27 · repo & architecture v0.2.0 · MAJOR
 - Changes:
   - Adopted an **Open Lakehouse 3-tier Medallion** Phase 1 stack (`MinIO`, `PostgreSQL`, `Apache Iceberg V2`, `Apache Polaris`, `DuckDB`, `dbt`, `Dagster`, `Apache Superset`) with an additive Phase 2 Lakehouse Lambda streaming seam (`--profile streaming`).
