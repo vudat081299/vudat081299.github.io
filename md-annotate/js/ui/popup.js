@@ -5,7 +5,7 @@
    trang cuộn để đoạn nằm ngay trên tấm (revealAbove), đáy trang có thêm chỗ bằng tấm (html.ma-sheet-sp), bỏ đi khi đóng mà
    không làm trang nhảy. Lưu không cuộn trang. Màn cảm ứng: Return trong ô chữ xuống dòng, lưu bằng nút Save.
    Phím chọn gợi ý (MDAN-084, core/hint-keys.js): Mod (⌘ ở Mac, Ctrl nơi khác) + Z X C·C V·V B N M , . / chọn gợi ý 1–10;
-   Mod + 1 lưu gợi ý ẩn "bỏ đoạn này" (removeHint của ui/hints.js; không chip, không đếm). Giữ Mod thì #pop có lớp
+   Mod + D lưu gợi ý ẩn "bỏ đoạn này" (removeHint của ui/hints.js; không chip, không đếm). Giữ Mod thì #pop có lớp
    is-keys (chữ phím trên 10 chip đầu, hintBadge); hộp mở thì Ctrl/⌘ + B không ẩn / hiện cây. Vùng chip gọn: 5 gợi ý đầu
    và chip "+N"; giữ Mod (thả ra thì gọn lại) hay bấm "+N" (tới khi hộp đóng) thì mọi gợi ý (lọc theo chữ đang gõ), hộp
    nổi cuộn dọc khi quá trần (css/popup.css), tấm đáy cuộn ngang một hàng. Mod + C khi ô nhận xét trống chép đoạn đã chọn
@@ -211,7 +211,7 @@ export function popDirty() {
   var v = $('pop-text').value.trim();
   return pop.mode === 'new' ? !!v : v !== pop.orig.trim();
 }
-/* uncounted: không đếm vào số đếm gợi ý (gợi ý ẩn Mod + 1 không bao giờ thành chip). */
+/* uncounted: không đếm vào số đếm gợi ý (gợi ý ẩn Mod + D không bao giờ thành chip). */
 function savePop(textOverride, uncounted) {
   var t = (textOverride != null ? textOverride : $('pop-text').value).trim();
   if (!t) { $('pop-text').focus(); toast('Type a comment or pick a hint.'); return; }

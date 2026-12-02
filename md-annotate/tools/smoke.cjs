@@ -638,7 +638,7 @@ const cornerClash = (page) => page.evaluate(() => {
      hộp mở gọn (5 chip + "+N"); giữ Mod hay bấm "+N" thì mọi gợi ý, vùng chip tối đa 5,5 hàng rồi cuộn, chip đầu không dời;
      giữ Mod hiện chữ phím Z X CC VV B N M , . / (không bị cắt), thả thì gọn lại (trừ khi đã bấm "+N"); hộp không hiện thì
      mọi tổ hợp làm việc thường;
-     Mod+B không đụng cây khi hộp mở; Mod+1 lưu nhận xét remove, không chip, không đếm (MDAN-085);
+     Mod+B không đụng cây khi hộp mở; Mod+D lưu nhận xét remove, không chip, không đếm (MDAN-097);
      nhãn phím chép theo hệ điều hành. Chuyển động thật (no-preference): đo khi chuyển động trong #pop đã xong. ---------- */
   {
     const KDOC = '# Phím gợi ý\n\n' + Array.from({ length: 12 }, (_, i) => `Câu thứ ${i + 1} để thử phím.`).join('\n\n') + '\n';
@@ -807,31 +807,31 @@ const cornerClash = (page) => page.evaluate(() => {
     await kp.keyboard.press('Control+KeyB'); await kp.waitForTimeout(200);
     check('đóng hộp: Ctrl+B ẩn / hiện cây như cũ', t1 === !t0 && (await treeOn(kp)) === t0, JSON.stringify([t0, t1]));
 
-    // Mod+1 (MDAN-085): lưu ngay nhận xét remove của data/hints.json; không chip, không đếm, không đổi hạng gợi ý.
+    // Mod+D (MDAN-097): lưu ngay nhận xét remove của data/hints.json; không chip, không đếm, không đổi hạng gợi ý.
     const REMOVE = await kp.evaluate(() => fetch('data/hints.json').then((r) => r.json()).then((d) => d.remove));
     const statsNow = (p) => p.evaluate(async () => JSON.stringify((await import('./js/ui/state.js')).S.hints));
     const st0 = await statsNow(kp);
     await openAt(kp, 10);
     await kp.click('#pop-chips .ma-chip--more'); await settle(kp);
     hs = await hintTexts(kp);
-    check('Ctrl+1: chữ remove không phải chip (mọi gợi ý sau "+N")', typeof REMOVE === 'string' && REMOVE.length > 0 && hs.length === total && !hs.includes(REMOVE), JSON.stringify([REMOVE, hs.length]));
-    await kp.keyboard.press('Control+Digit1'); await kp.waitForTimeout(100);
-    check('Ctrl+1: lưu nhận xét remove, hộp đóng', !(await popOpen(kp)) && (await said(kp, 10)) === REMOVE, JSON.stringify([REMOVE, await said(kp, 10)]));
+    check('Ctrl+D: chữ remove không phải chip (mọi gợi ý sau "+N")', typeof REMOVE === 'string' && REMOVE.length > 0 && hs.length === total && !hs.includes(REMOVE), JSON.stringify([REMOVE, hs.length]));
+    await kp.keyboard.press('Control+KeyD'); await kp.waitForTimeout(100);
+    check('Ctrl+D: lưu nhận xét remove, hộp đóng', !(await popOpen(kp)) && (await said(kp, 10)) === REMOVE, JSON.stringify([REMOVE, await said(kp, 10)]));
     await openAt(kp, 11);
     await kp.click('#pop-chips .ma-chip--more'); await settle(kp);
     const hs1 = await hintTexts(kp);
     await kp.keyboard.press('Escape');
-    check('Ctrl+1: số đếm gợi ý của phiên không đổi, gợi ý cùng hạng, không chip remove', (await statsNow(kp)) === st0 && JSON.stringify(hs1) === JSON.stringify(hs) && !hs1.includes(REMOVE));
-    // Hộp sửa: Ctrl+1 thay chữ nhận xét, như chọn chip.
+    check('Ctrl+D: số đếm gợi ý của phiên không đổi, gợi ý cùng hạng, không chip remove', (await statsNow(kp)) === st0 && JSON.stringify(hs1) === JSON.stringify(hs) && !hs1.includes(REMOVE));
+    // Hộp sửa: Ctrl+D thay chữ nhận xét, như chọn chip.
     await kp.click('#list .ma-item:nth-child(1) [aria-label="Edit comment"]'); await settle(kp);
     const wasEdit = await kp.isVisible('#pop-del');
-    await kp.keyboard.press('Control+Digit1'); await kp.waitForTimeout(100);
-    check('Ctrl+1 ở hộp sửa: thay chữ nhận xét bằng remove, hộp đóng, số đếm không đổi', wasEdit && !(await popOpen(kp)) && (await said(kp, 1)) === REMOVE && (await statsNow(kp)) === st0, JSON.stringify([wasEdit, await said(kp, 1)]));
+    await kp.keyboard.press('Control+KeyD'); await kp.waitForTimeout(100);
+    check('Ctrl+D ở hộp sửa: thay chữ nhận xét bằng remove, hộp đóng, số đếm không đổi', wasEdit && !(await popOpen(kp)) && (await said(kp, 1)) === REMOVE && (await statsNow(kp)) === st0, JSON.stringify([wasEdit, await said(kp, 1)]));
 
     /* Hộp không hiện (đóng bằng Esc, đóng vì lưu): mọi tổ hợp tới trang như thường, không bị chặn (defaultPrevented ghi ở pha
        nổi của window, sau mọi nghe khác), không tạo nhận xét; giữ Ctrl không is-keys; Ctrl+B vẫn ẩn / hiện cây. */
     await kp.evaluate(() => { window.__kd = []; window.addEventListener('keydown', (e) => { if (e.ctrlKey && e.key !== 'Control') window.__kd.push(e.code + ':' + e.defaultPrevented); }); });
-    const COMBOS = ['KeyZ', 'KeyX', 'KeyC', 'KeyC', 'KeyV', 'KeyV', 'KeyB', 'KeyN', 'KeyM', 'Comma', 'Period', 'Slash', 'Digit1'];
+    const COMBOS = ['KeyZ', 'KeyX', 'KeyC', 'KeyC', 'KeyV', 'KeyV', 'KeyB', 'KeyN', 'KeyM', 'Comma', 'Period', 'Slash', 'KeyD'];
     const closedKeys = async (how) => {
       await blur(kp);
       const n1 = (await items(kp)).length, tr = await treeOn(kp);
@@ -839,7 +839,7 @@ const cornerClash = (page) => page.evaluate(() => {
       for (const c of COMBOS) { if (c === 'KeyB') continue; await kp.keyboard.press('Control+' + c); }
       await kp.waitForTimeout(150);
       const kd = await kp.evaluate(() => window.__kd);
-      check(`hộp đóng (${how}): Ctrl + Z X C·C V·V N M , . / 1 không bị chặn, không nhận xét mới, hộp không mở`,
+      check(`hộp đóng (${how}): Ctrl + Z X C·C V·V N M , . / D không bị chặn, không nhận xét mới, hộp không mở`,
         kd.length === COMBOS.length - 1 && kd.every((x) => x.endsWith(':false')) && (await items(kp)).length === n1 && !(await popOpen(kp)), JSON.stringify(kd));
       await kp.keyboard.down('Control'); await settle(kp);
       const held = await kp.evaluate(() => document.getElementById('pop').classList.contains('is-keys') || !!document.querySelector('#pop-chips .ma-chip__k') && getComputedStyle(document.querySelector('#pop-chips .ma-chip__k')).opacity !== '0');
@@ -886,10 +886,10 @@ const cornerClash = (page) => page.evaluate(() => {
     await mp.keyboard.press('KeyZ'); await mp.keyboard.up('Meta'); await mp.waitForTimeout(100);
     check('Mac: tooltip chip "⌘Z"; Ctrl+Z không chọn; giữ ⌘ có is-keys; ⌘Z lưu gợi ý 1', / · ⌘Z$/.test(mtip) && ctrlNo && mKeys && !(await popOpen(mp)) && (await said(mp, 1)) === hs[0], JSON.stringify([mtip, ctrlNo, mKeys, hs[0], await said(mp, 1)]));
     await openAt(mp, 2);
-    await mp.keyboard.press('Control+Digit1'); await mp.waitForTimeout(100);
+    await mp.keyboard.press('Control+KeyD'); await mp.waitForTimeout(100);
     const ctrl1 = (await popOpen(mp)) && (await said(mp, 2)) === null;
-    await mp.keyboard.press('Meta+Digit1'); await mp.waitForTimeout(100);
-    check('Mac: Ctrl+1 không làm gì; ⌘1 lưu nhận xét remove', ctrl1 && !(await popOpen(mp)) && (await said(mp, 2)) === REMOVE, JSON.stringify([ctrl1, await said(mp, 2)]));
+    await mp.keyboard.press('Meta+KeyD'); await mp.waitForTimeout(100);
+    check('Mac: Ctrl+D không làm gì; ⌘D lưu nhận xét remove', ctrl1 && !(await popOpen(mp)) && (await said(mp, 2)) === REMOVE, JSON.stringify([ctrl1, await said(mp, 2)]));
     await mctx.close();
   }
 
@@ -961,7 +961,7 @@ const cornerClash = (page) => page.evaluate(() => {
   const mi = mig.items;
   check('gợi ý cũ: khoá chung stats:v1 bị xoá, không chép sang phiên (không số đếm cũ, không ẩn cũ, không gợi ý tự gõ cũ)',
     mig.old === null && mi['viết gọn lại'] && mi['viết gọn lại'].n === 1 && mi['viết gọn lại'].seed && !mi['make it shorter'] && mi['xoá đoạn này'] && !mi['xoá đoạn này'].hidden && !mi['ý riêng của tôi'], JSON.stringify({ old: mig.old, keys: Object.keys(mi), v: mi['viết gọn lại'], x: mi['xoá đoạn này'] }));
-  check('gợi ý cũ: phiên dựng gợi ý từ nhận xét của nó, bỏ nhận xét Mod + 1', mi['nhận xét riêng của phiên cũ'] && mi['nhận xét riêng của phiên cũ'].n === 1 && !mi['bỏ đoạn này khỏi văn bản'], JSON.stringify(Object.keys(mi)));
+  check('gợi ý cũ: phiên dựng gợi ý từ nhận xét của nó, bỏ nhận xét Mod + D', mi['nhận xét riêng của phiên cũ'] && mi['nhận xét riêng của phiên cũ'].n === 1 && !mi['bỏ đoạn này khỏi văn bản'], JSON.stringify(Object.keys(mi)));
   check('phiên cũ còn nguyên, nhận xét giữ đúng chữ đã gõ', (await out(vp)).includes('"Một câu cũ." — Viết gọn lại'), JSON.stringify(await out(vp)));
   check('trang có lang="en"', (await vp.getAttribute('html', 'lang')) === 'en');
   await vctx.close();

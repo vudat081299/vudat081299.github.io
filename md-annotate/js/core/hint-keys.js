@@ -10,7 +10,7 @@ var CHARS = 'ZXCVBNM,./';
 var DOUBLE = { KeyC: true, KeyV: true };
 export var HINT_KEYS = KEYS.length;   // số gợi ý đầu có phím
 export var TAP_MS = 400;              // lần bấm thứ hai của C / V phải tới trong ngần này (ms)
-export var REMOVE_KEY = 'Digit1';     // Mod + 1: lưu nhận xét "bỏ đoạn này" (remove của data/hints.json), bấm một lần
+export var REMOVE_KEY = 'KeyD';     // Mod + D: lưu nhận xét "bỏ đoạn này" (remove của data/hints.json), bấm một lần
 
 /* Hạng của phím (1..10); 0: không phải phím chọn gợi ý. */
 export function hintRank(code) { return KEYS.indexOf(code) + 1; }

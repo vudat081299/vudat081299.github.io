@@ -15,7 +15,7 @@
         { "keys": [["Ctrl", ","], ["⌘", ","]], "action": "Pick hint 8" },
         { "keys": [["Ctrl", "."], ["⌘", "."]], "action": "Pick hint 9" },
         { "keys": [["Ctrl", "/"], ["⌘", "/"]], "action": "Pick hint 10" },
-        { "keys": [["Ctrl", "1"], ["⌘", "1"]], "action": "Save a comment asking to remove the selected passage" }
+        { "keys": [["Ctrl", "D"], ["⌘", "D"]], "action": "Save a comment asking to remove the selected passage" }
       ]
     },
     {
