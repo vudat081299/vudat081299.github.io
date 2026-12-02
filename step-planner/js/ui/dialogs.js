@@ -1,11 +1,12 @@
 // @ts-check
 /* Hộp thoại: mở (showDlg, openDlg: thân về đầu, focus ô đầu trừ màn cảm ứng), đóng thì hỏi lại khi chữ chưa lưu
-   (tryClose, closeSaved), hộp hỏi #dlg-ask (ask, thay alert / confirm / prompt; Enter trong ô là OK, câu hỏi xoá / bỏ
-   chữ focus nút an toàn), gộp khi Lưu mà tab khác đã ghi (mergeSaved, askRecreate); đóng mà nút mở đã bị vẽ lại thì focus
-   nút mới (openerSel); ô bắt buộc chỉ có khoảng trắng thì báo ngay trên ô (markBlank); ô chữ tự cao (textarea.grow-title:
-   tên, Enter là Lưu; .grow-line: ô một dòng khác, Enter không làm gì; .grow: nhiều dòng, có trần); hộp sửa chỉ Lưu bằng
-   Enter ở ô tên; focus vào ô khuất trong thân hộp thì cuộn tới; mọi <select>
-   có nghĩa dùng danh sách tự dựng (ui/dropdown.js); vòng focus chỉ cho bàn phím, ở mọi phần tử của trang (lớp quiet-focus).
+   (tryClose, closeSaved), hộp hỏi #dlg-ask (ask, thay alert / confirm / prompt; mở ra focus nút OK, cả câu hỏi xoá / bỏ chữ:
+   Enter là đồng ý, Esc / Close là thôi; Enter trong ô là OK; Enter giữ lặp không bấm nút nào), gộp khi Lưu mà tab khác đã ghi
+   (mergeSaved, askRecreate); đóng mà nút mở đã bị vẽ lại thì focus nút mới (openerSel); ô bắt buộc chỉ có khoảng trắng
+   thì báo ngay trên ô (markBlank); ô chữ tự cao (textarea.grow-title: tên, Enter là Lưu; .grow-line: ô một dòng khác,
+   Enter không làm gì; .grow: nhiều dòng, có trần); hộp sửa chỉ Lưu bằng Enter ở ô tên; focus vào ô khuất trong thân hộp
+   thì cuộn tới; mọi <select> có nghĩa dùng danh sách tự dựng (ui/dropdown.js); vòng focus chỉ cho bàn phím, ở mọi phần
+   tử của trang (lớp quiet-focus).
    Xuất: focusField, showDlg, openDlg, tryClose, closeSaved, ask, mergeSaved, askRecreate, initDialogs.
    Dùng: core/io.js, core/model.js, ui/dom.js, ui/dropdown.js, ui/state.js. */
 import { plural } from '../core/io.js';
@@ -119,8 +120,8 @@ export function closeSaved(dlg) {
 }
 
 /** Hỏi lại trong #dlg-ask. Trả chữ trong ô (không có ô: ''), ASK_ALT khi bấm nút thứ hai (`alt`), null khi đóng.
- * list: mỗi mục [nhãn, của mình, của tab kia] (xung đột giữa hai tab). danger (xoá, bỏ chữ): focus Close, để Enter hay
- * Esc rồi Enter không làm mất gì; còn lại focus OK, hay ô chữ khi có ô.
+ * list: mỗi mục [nhãn, của mình, của tab kia] (xung đột giữa hai tab). danger (xoá, bỏ chữ): nút OK màu cảnh báo, dấu thùng
+ * rác ở đầu hộp. Mở ra focus OK (có ô thì focus ô, Enter trong ô là OK): Enter là đồng ý ngay, Esc hay Close là thôi (PLAN-048).
  * @param {{title:string, text?:string, label?:string, value?:string, ok:string, alt?:string, danger?:boolean, list?:string[][]}} o
  * @returns {Promise<string|null>} */
 export function ask(o) {
@@ -140,13 +141,11 @@ export function ask(o) {
   $('ask-alt').hidden = !o.alt;
   $('ask-ok').textContent = o.ok;
   $('ask-ok').className = 'btn ' + (o.danger ? 'danger' : 'go');
+  dlg.classList.toggle('is-danger', !!o.danger);
   dlg.returnValue = '';
-  const safe = dlg.querySelector('.dlg-foot [data-close]');
-  const first = o.danger ? safe : $('ask-ok');
-  $('ask-ok').autofocus = coarse.matches && first === $('ask-ok');
-  safe.autofocus = coarse.matches && first === safe;
+  $('ask-ok').autofocus = coarse.matches; // cảm ứng: showModal không focus ô chữ (bàn phím ảo che hộp)
   showModalFrom(dlg);
-  if (o.label) focusField($('ask-input'), true); else first.focus();
+  if (o.label) focusField($('ask-input'), true); else $('ask-ok').focus();
   return new Promise((resolve) => {
     dlg.addEventListener('close', () => resolve(dlg.returnValue === 'ok' ? $('ask-input').value : dlg.returnValue === 'alt' ? ASK_ALT : null), { once: true });
   });
@@ -231,8 +230,10 @@ export function initDialogs() {
   $('ask-input').addEventListener('keydown', (/** @type {any} */ e) => {
     if (e.key !== 'Enter' || e.isComposing) return;
     e.preventDefault();
-    $('ask-form').requestSubmit($('ask-ok'));
+    if (!e.repeat) $('ask-form').requestSubmit($('ask-ok'));
   });
+  /* Enter giữ lặp không bấm nút: giữ Enter từ nút xoá không tự đồng ý ở #dlg-ask, rồi Hoàn tác ở toast; mỗi lần bấm một lần nhấn. */
+  window.addEventListener('keydown', (/** @type {any} */ e) => { if (e.key === 'Enter' && e.repeat && e.target.closest?.('button')) e.preventDefault(); }, true);
 
   /* Focus vào ô khuất trong thân hộp (Tab vòng lại về ô tên đã chọn sẵn chữ): Chromium không cuộn tới; cuộn thân hộp. */
   document.addEventListener('focusin', (/** @type {any} */ e) => {

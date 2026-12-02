@@ -84,8 +84,8 @@
   Mở vòng `round + 1`; bước con đã chọn về New, mang dấu Redo tới khi xong lại; nhật ký ghi "Reopened: tên (iteration N)" gắn với bước.
 - Reopen: đầu ra của bước, của bước con gửi lại đang được nơi khác dùng thì hộp nêu "Also check: …", dòng ấy vào Why của nhật ký.
 - Băng Reopened đếm "k of n redo tasks left"; xong hết thì "Close iteration" là nút chính. Đóng vòng bỏ dấu Redo. Mỗi thao tác một Hoàn tác.
-- Xoá bước con, quyết định, tài liệu: một bấm. Xoá bước còn bước con, xoá dự án (không hoàn tác): hỏi lại. Sau khi xoá, focus vào
-  Hoàn tác của toast; Ctrl/Cmd + Z hoàn tác khi không gõ chữ, không có hộp mở, và không bấm nút toast khác Hoàn tác. Hoàn tác tìm lại dự án, bước theo id.
+- Xoá bước con, quyết định, tài liệu: một bấm. Xoá bước còn bước con, xoá dự án (không hoàn tác): hỏi lại; hộp hỏi focus nút đồng ý, Enter đồng ý,
+  Esc / Close thôi (PLAN-048). Sau khi xoá, focus vào Hoàn tác của toast; Ctrl/Cmd + Z hoàn tác khi không gõ chữ, không có hộp mở, và không bấm nút toast khác Hoàn tác. Hoàn tác tìm lại dự án, bước theo id.
 - Hộp sửa: Enter ở tên lưu; Esc, ×, Close, Duplicate khi chữ đổi thì hỏi lại. Nút đóng ghi "Close", không "Cancel". Đóng: focus về chỗ mở.
 - Lưu hộp sửa (bước con, bước, quyết định): chỉ ghi trường đã đổi so với lúc mở (`EDIT_FIELDS`, `mergeEdit`) lên bản mới nhất. Trường mới của hộp sửa phải thêm vào `EDIT_FIELDS`.
 - Cùng trường bị tab khác đổi khác: `#dlg-ask` liệt kê, "Keep mine" / "Keep the other tab's"; Close thì hộp sửa vẫn mở.
