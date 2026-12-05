@@ -24,6 +24,7 @@ nằm ở CLAUDE.md trong thư mục của nó; Claude Code tự nạp file ấy
 | `json-analysis/` | project | công cụ xem, sửa, so JSON |
 | `md-annotate/` | project | nhận xét lên văn bản markdown, gom thành prompt cho AI |
 | `step-planner/` | project | Data Science Step Planner: kế hoạch dự án dữ liệu theo bước và bước con, xuất / nhập Markdown |
+| `translation-drill/` | project | Translation Drill: luyện dịch câu Việt → Anh, chấm độ sát với câu mẫu |
 | `loto/` | project | thống kê và heatmap xổ số |
 | `read-excel-file-to-table/` | project | đọc file Excel ra bảng |
 | `poem/` | project | thơ Việt, engine Truyện Kiều |

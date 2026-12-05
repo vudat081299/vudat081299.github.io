@@ -431,6 +431,14 @@
           "kind": "tiles",
           "items": [
             {
+              "key": "8",
+              "icon": "keyboard",
+              "name": "Translation Drill",
+              "desc": "Luyện dịch câu Việt sang Anh, chấm độ sát với câu mẫu; 3.000 câu A1–C1 theo 80 chủ đề",
+              "href": "translation-drill/",
+              "tags": "Vietnamese to English translation practice, writing drill, sentence scoring, 3000 câu tiếng Anh"
+            },
+            {
               "key": "5",
               "icon": "account_tree",
               "name": "JSON Analysis",
