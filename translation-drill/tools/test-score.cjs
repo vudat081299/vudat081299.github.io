@@ -24,6 +24,9 @@ check('nháy cong = nháy thẳng', sc('I don’t know', "I don't know") === 100
 check('sở hữu giữ nguyên', S.normWord("John's").join(' ') === "john's");
 check('gạch nối tách từ', S.normWord('well-known').join(' ') === 'well known');
 
+check('dấu ngăn hàng nghìn không tính', sc('It costs 250000 dong', 'It costs 250,000 dong.') === 100);
+check('số thập phân giữ nguyên', S.normWord('3.5').join(' ') === '3 5');
+
 // Rỗng.
 check('câu gõ rỗng = 0', sc('', 'Hello world') === 0);
 check('chỉ dấu câu = 0', sc('...', 'Hello world') === 0);

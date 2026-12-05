@@ -1,7 +1,8 @@
 /* =============================================================================
    CHẤM ĐIỂM — câu người học gõ so với câu mẫu.
 
-   1. Chuẩn hoá: chữ thường, bỏ dấu câu, mở dạng rút gọn (don't → do not, it's → it is).
+   1. Chuẩn hoá: chữ thường, bỏ dấu câu, mở dạng rút gọn (don't → do not, it's → it is), bỏ dấu ngăn
+      hàng nghìn (250,000 = 250000).
    2. Tách từ. Hai từ khớp đủ khi giống hệt; khớp một phần khi cùng dài ≥ 3 chữ và độ giống
       (1 − khoảng cách sửa / độ dài từ dài hơn) ≥ 0,75 — bắt lỗi gõ (recieve) và đuôi (report/reports).
    3. Dóng hai câu theo thứ tự (LCS có trọng số): chọn tập cặp từ khớp, không bắt chéo, tổng điểm lớn nhất.
@@ -39,6 +40,7 @@
   function normWord(w) {
     var s = String(w).normalize('NFKC').toLowerCase().replace(/[‘’ʼ`´]/g, "'");
     for (var k = 0; k < CONTRACTIONS.length; k++) s = s.replace(CONTRACTIONS[k][0], CONTRACTIONS[k][1]);
+    s = s.replace(/(\d)[,.](?=\d{3}\b)/g, '$1');   // 250,000 = 250.000 = 250000
     s = s.replace(/[^a-z0-9'À-ɏ]+/g, ' ');
     return s.split(' ')
       .map(function (t) { return t.replace(/^'+|'+$/g, ''); })
