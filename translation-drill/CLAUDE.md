@@ -32,6 +32,7 @@
 - Thuật toán và lời hứa của nó ở chú thích đầu `js/score.js`; mục "Cách chấm điểm" trong `index.html` nói lại cho
   người học. Đổi thuật toán thì sửa cả hai, và `tools/test-score.cjs`.
 - Ngưỡng tô điểm (`HI`, `MID`) ở đầu `js/app.js`.
+- "Xuất câu sai" lấy câu đã chấm dưới `HI`, cùng ngưỡng với nút làm lại. Lời nhờ AI ở hằng `PROMPT` trong `js/app.js`.
 
 ## Cổng: `sh translation-drill/tools/check.sh`
 

@@ -564,6 +564,7 @@
     var low = s.done - s.hi;
     $('retry-low').hidden = !low;
     $('retry-low').textContent = 'Làm lại ' + low + ' câu dưới ' + HI + '%';
+    $('export').hidden = !low && !wrongPairs(true).length;
     $('next').hidden = cur >= deck.topics.length - 1;
   }
 
@@ -711,6 +712,74 @@
     try { localStorage.setItem('hub-theme', dark ? 'dark' : 'light'); } catch (e) {}
     $('theme-color').setAttribute('content', dark ? '#090b0a' : '#f5f6f3');
   });
+
+  /* ------------------------------------------------- xuất câu sai ---- */
+  // Câu "sai" = đã chấm và dưới HI, cùng ngưỡng với nút "Làm lại câu dưới 85%".
+  var PROMPT = 'Đây là các câu tôi dịch từ tiếng Việt sang tiếng Anh bị sai. Hãy đọc từng câu, chỉ ra lỗi của tôi ' +
+    '(ngữ pháp, từ vựng, cách diễn đạt), giải thích vì sao sai và đưa ra câu đúng, tự nhiên. Cuối cùng tóm tắt ' +
+    'những lỗi tôi hay lặp lại.';
+  var PROMPT_SAMPLE = ' Cột "Câu mẫu" chỉ là một cách dịch tham khảo: câu nào tôi dịch vẫn đúng thì nói rõ.';
+  var exp = { all: false };
+  var errdlg = $('errdlg');
+
+  function wrongPairs(all) {
+    var out = [];
+    (all ? deck.topics : [deck.topics[cur]]).forEach(function (t) {
+      t.pairs.forEach(function (p) { var r = results[p.k]; if (r && r.score < HI) out.push(p); });
+    });
+    return out;
+  }
+  function mdCell(s) { return String(s).replace(/\s*\n\s*/g, ' ').replace(/\|/g, '\\|').trim(); }
+  function wrongTable() {
+    var withSample = $('exp-sample').checked, a = answers();
+    var rowsMd = wrongPairs(exp.all).map(function (p) {
+      var c = [p.vi, a[p.k]];
+      if (withSample) { var r = results[p.k]; c.push(r.alts[r.best] || p.en); }
+      return '| ' + c.map(mdCell).join(' | ') + ' |';
+    });
+    if (!rowsMd.length) return '';
+    var head = withSample ? ['Tiếng Việt', 'Tôi dịch', 'Câu mẫu'] : ['Tiếng Việt', 'Tôi dịch'];
+    return ['| ' + head.join(' | ') + ' |', '|' + head.map(function () { return '---'; }).join('|') + '|']
+      .concat(rowsMd).join('\n');
+  }
+  function paintExport() {
+    $('exp-topic').setAttribute('aria-pressed', exp.all ? 'false' : 'true');
+    $('exp-all').setAttribute('aria-pressed', exp.all ? 'true' : 'false');
+    $('exp-topic').textContent = 'Chủ đề này · ' + wrongPairs(false).length;
+    $('exp-all').textContent = 'Cả bộ · ' + wrongPairs(true).length;
+    var md = wrongTable();
+    $('exp-out').value = md || 'Không có câu nào dưới ' + HI + '%.';
+    $('exp-copy').disabled = $('exp-prompt').disabled = !md;
+  }
+  function copyText(text, n) {
+    function done() { toast('Đã chép ' + n + ' câu.'); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
+    function fallback() {
+      var ta = $('exp-out'), keep = ta.value;
+      ta.value = text; ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.value = keep;
+      if (ok) done(); else toast('Trình duyệt chặn chép: bôi đen bảng rồi bấm Ctrl+C.');
+    }
+  }
+  $('export').addEventListener('click', function () {
+    exp.all = !wrongPairs(false).length;
+    paintExport();
+    if (errdlg.showModal) errdlg.showModal(); else errdlg.setAttribute('open', '');
+  });
+  $('exp-topic').addEventListener('click', function () { exp.all = false; paintExport(); });
+  $('exp-all').addEventListener('click', function () { exp.all = true; paintExport(); });
+  $('exp-sample').addEventListener('change', paintExport);
+  $('exp-copy').addEventListener('click', function () { copyText(wrongTable(), wrongPairs(exp.all).length); });
+  $('exp-prompt').addEventListener('click', function () {
+    var p = PROMPT + ($('exp-sample').checked ? PROMPT_SAMPLE : '');
+    copyText(p + '\n\n' + wrongTable(), wrongPairs(exp.all).length);
+  });
+  function closeErr() { if (errdlg.close) errdlg.close(); else errdlg.removeAttribute('open'); }
+  $('expclose').addEventListener('click', closeErr);
+  errdlg.addEventListener('click', function (e) { if (e.target === errdlg) closeErr(); });
 
   /* ------------------------------------------------------ nạp bộ câu ---- */
   var dlg = $('deckdlg');
