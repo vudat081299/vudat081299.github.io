@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""Cổng bộ câu mặc định (data/vi-en-3000.md).
+"""Cổng bộ câu mặc định (data/vi-en.md).
 
 Kiểm:
   1. Mỗi dòng bảng có đúng hai ô, cả hai không rỗng.
   2. Mỗi chủ đề `## NN. … (câu XXXX–YYYY)` có đúng YYYY − XXXX + 1 câu, các khoảng nối tiếp nhau từ 1.
   3. Mục lục đầu file khớp từng tiêu đề chủ đề (số, tên, khoảng câu).
   4. Không có cặp câu trùng hệt (cùng Việt và cùng Anh).
-  5. Số chủ đề và tổng số câu khớp dòng tóm tắt đầu file (`**3.000 cặp câu · 80 chủ đề`).
+  5. Số chủ đề và tổng số câu khớp dòng tóm tắt đầu file (`**N cặp câu · M chủ đề`).
 
-Chạy:  python3 translation-drill/tools/lint-deck.py
+Chạy:  python3 translation-drill/tools/lint-deck.py [file]
 """
 import os
 import re
 import sys
 
-PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'vi-en-3000.md')
+PATH = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'vi-en.md')
 HEAD = re.compile(r'^## (\d+)\. (.+?) \(câu (\d+)–(\d+)\)$')
 TOC = re.compile(r'^- (\d+)\. (.+?) — câu (\d+)–(\d+)$')
 SUMMARY = re.compile(r'^\*\*([\d.]+) cặp câu · (\d+) chủ đề')

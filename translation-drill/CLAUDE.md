@@ -12,18 +12,20 @@
 | `index.html` | markup, toàn bộ CSS (token ở `:root` / `html.dark`, cùng giá trị với trang chủ), script theme trước lần vẽ đầu |
 | `js/score.js` | thuật toán chấm; chạy cả trình duyệt (`window.TDScore`) lẫn Node (`module.exports`) |
 | `js/app.js` | trạng thái, đọc file (Markdown, CSV, TSV, chữ dán, Excel qua SheetJS tải lúc cần), vẽ chủ đề, phím, lưu tiến độ |
-| `data/vi-en-3000.md` | bộ câu mặc định: `##` là chủ đề, bảng `\| Tiếng Việt \| English \|` là câu |
+| `data/vi-en.md` | bộ câu mặc định: `##` là chủ đề, bảng `\| Tiếng Việt \| English \|` là câu |
 
 ## Dữ liệu
 
 - Khuôn bộ câu: cột trái tiếng Việt, cột phải tiếng Anh. Nhiều cách nói tiếng Anh trong một ô: ngăn bằng `|`
   (trong bảng Markdown viết `\|`).
 - Tiêu đề chủ đề dạng `NN. <cấp> – <tên> (câu XXXX–YYYY)`; trang tách số, cấp, tên. Cột chủ đề nhóm theo cấp đầu.
-- Sửa câu trong `vi-en-3000.md` thì giữ số câu mỗi chủ đề khớp khoảng `(câu XXXX–YYYY)` và mục lục đầu file.
-- Tiến độ lưu theo số thứ tự câu trong cả bộ (`n`). Chèn hay xoá câu giữa bộ làm lệch tiến độ đã lưu: chỉ sửa
-  tại chỗ, đừng chèn.
-- Khoá `localStorage`: `translation-drill` (chủ đề đang mở, câu đã gõ theo bộ), `translation-drill:deck` (bộ tự
-  nạp), `hub-theme` (theme chung cả site).
+- Thêm, bớt câu trong `data/vi-en.md`: chạy `python3 translation-drill/tools/renumber-deck.py` để đánh lại số chủ đề,
+  khoảng `(câu XXXX–YYYY)`, mục lục và dòng tóm tắt đầu file.
+- Tiến độ lưu theo khoá nội dung câu (băm câu Việt + câu Anh), không theo số thứ tự: thêm, bớt, đổi chỗ câu không
+  làm lệch; sửa chữ một câu thì câu ấy về chưa làm.
+- Câu đang gõ chưa chấm lưu thành nháp ngay khi gõ; tải lại trang không chấm nháp.
+- Khoá `localStorage`: `translation-drill` (chủ đề đang mở, câu đã chấm, nháp, thứ tự xáo trộn — theo bộ),
+  `translation-drill:deck` (bộ tự nạp), `hub-theme` (theme chung cả site).
 
 ## Chấm điểm
 

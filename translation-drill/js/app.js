@@ -2,10 +2,14 @@
    TRANSLATION DRILL — trạng thái, nạp bộ câu, vẽ chủ đề, chấm từng hàng.
 
    Dữ liệu
-     deck   = { id, name, topics: [{ title, num, level, name, pairs: [{ n, vi, en }] }] }
-              n là số thứ tự câu trong cả bộ, đếm từ 1; tiến độ lưu theo n.
-     state  = localStorage['translation-drill'] = { topic: { deckId: chỉ số chủ đề },
-                                                    answers: { deckId: { n: câu đã gõ } } }
+     deck   = { id, name, topics: [{ title, num, level, name, pairs: [{ n, k, vi, en }] }] }
+              n là số thứ tự câu trong cả bộ (chỉ để hiện); k là khoá theo nội dung câu (băm vi + en).
+              Tiến độ lưu theo k: thêm, bớt, đổi chỗ câu không làm lệch câu đã làm; sửa chữ một câu thì câu ấy làm lại.
+     state  = localStorage['translation-drill'] = {
+                topic:   { deckId: chỉ số chủ đề đang mở },
+                answers: { deckId: { k: câu đã chấm } },
+                drafts:  { deckId: { k: câu đang gõ, chưa chấm } },
+                order:   { deckId: { chỉ số chủ đề: [thứ tự xáo trộn] } } }
      Bộ tự nạp: localStorage['translation-drill:deck'] (bộ mặc định thì không lưu, đọc lại từ file).
 
    Phím trong ô gõ: Enter chấm rồi xuống câu sau; ↑ ở đầu ô / ↓ ở cuối ô đổi câu; Esc rời ô.
@@ -17,7 +21,7 @@
   var S = window.TDScore;
   var KEY = 'translation-drill';
   var DECK_KEY = 'translation-drill:deck';
-  var DEFAULT = { id: 'vi-en-3000', url: 'data/vi-en-3000.md', name: '3.000 câu tiếng Anh thực hành' };
+  var DEFAULT = { id: 'vi-en', url: 'data/vi-en.md', name: 'Câu tiếng Anh thực hành' };
   var HI = 85, MID = 60;          // ngưỡng tô điểm: ≥ 85 xanh, ≥ 60 đen, còn lại xám
   var CHUNK = 50;                 // bảng không có tiêu đề chủ đề thì cắt mỗi 50 câu một chủ đề
   var SHEETJS = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
@@ -36,9 +40,11 @@
   function loadState() {
     try {
       var s = JSON.parse(localStorage.getItem(KEY));
-      if (s && typeof s === 'object') return { topic: s.topic || {}, answers: s.answers || {} };
+      if (s && typeof s === 'object') {
+        return { topic: s.topic || {}, answers: s.answers || {}, drafts: s.drafts || {}, order: s.order || {} };
+      }
     } catch (e) { /* bộ nhớ hỏng: bắt đầu lại */ }
-    return { topic: {}, answers: {} };
+    return { topic: {}, answers: {}, drafts: {}, order: {} };
   }
   var saveTimer = 0;
   function writeState() {
@@ -51,6 +57,8 @@
     saveTimer = setTimeout(writeState, 150);
   }
   function answers() { return state.answers[deck.id] || (state.answers[deck.id] = {}); }
+  function drafts() { return state.drafts[deck.id] || (state.drafts[deck.id] = {}); }
+  function orders() { return state.order[deck.id] || (state.order[deck.id] = {}); }
 
   /* ----------------------------------------------------------- đọc file ---- */
   function clean(s) {
@@ -248,7 +256,7 @@
         num: m[1] ? m[1] : String(i + 1).padStart(2, '0'),
         level: m[2] ? m[2].replace(/\s*[-–]\s*/, '–').toUpperCase() : '',
         name: m[3] || t.title,
-        pairs: t.pairs.map(function (p) { return { n: ++n, vi: p.vi, en: p.en }; })
+        pairs: t.pairs.map(function (p) { return { n: ++n, k: hash(p.vi + '\u0001' + p.en), vi: p.vi, en: p.en }; })
       };
     });
     return { id: id, name: name, topics: topics, total: n };
@@ -259,7 +267,7 @@
     results = {};
     var a = answers();
     deck.topics.forEach(function (t) {
-      t.pairs.forEach(function (p) { if (a[p.n]) results[p.n] = S.grade(a[p.n], p.en); });
+      t.pairs.forEach(function (p) { if (a[p.k]) results[p.k] = S.grade(a[p.k], p.en); });
     });
     var t = state.topic[deck.id];
     cur = typeof t === 'number' && t >= 0 && t < deck.topics.length ? t : 0;
@@ -310,7 +318,7 @@
   function topicStats(t) {
     var done = 0, sum = 0, hi = 0;
     t.pairs.forEach(function (p) {
-      var r = results[p.n];
+      var r = results[p.k];
       if (r) { done++; sum += r.score; if (r.score >= HI) hi++; }
     });
     return { done: done, total: t.pairs.length, avg: done ? Math.round(sum / done) : 0, hi: hi };
@@ -387,7 +395,11 @@
 
   function openTopic(i, opt) {
     opt = opt || {};
-    cur = i; order = null;
+    cur = i;
+    var saved = orders()[i];
+    var size = deck.topics[i].pairs.length;
+    order = Array.isArray(saved) && saved.length === size &&
+      saved.slice().sort(function (x, y) { return x - y; }).every(function (v, k) { return v === k; }) ? saved : null;
     state.topic[deck.id] = i; save();
     var t = deck.topics[i];
     $('topic').hidden = false; $('how').hidden = false;
@@ -395,7 +407,7 @@
     $('t-title').textContent = t.name;
     $('topicbtn-n').textContent = t.num;
     $('topicbtn-t').textContent = t.name;
-    $('shuffle').setAttribute('aria-pressed', 'false');
+    $('shuffle').setAttribute('aria-pressed', order ? 'true' : 'false');
     document.title = 'Translation Drill — ' + t.num + '. ' + t.name;
     renderList();
     deck.topics.forEach(function (_, k) { paintSideItem(k); });
@@ -412,20 +424,21 @@
     var t = deck.topics[cur];
     var idx = order || t.pairs.map(function (_, k) { return k; });
     var list = $('list'), tpl = $('row-tpl').content;
-    var a = answers();
+    var a = answers(), dr = drafts();
     list.textContent = '';
     idx.forEach(function (k) {
       var p = t.pairs[k];
       var li = tpl.firstElementChild.cloneNode(true);
-      li.dataset.n = p.n;
+      li.dataset.k = p.k;
       li.querySelector('.td-row__n').textContent = pad(p.n);
       li.querySelector('.td-vi').textContent = p.vi;
       var ta = li.querySelector('.td-input');
       ta.setAttribute('aria-label', 'Câu ' + p.n + ' bằng tiếng Anh: ' + p.vi);
-      ta.value = a[p.n] || '';
-      ta.dataset.committed = ta.value;
+      ta.dataset.committed = a[p.k] || '';
+      ta.value = dr[p.k] != null ? dr[p.k] : ta.dataset.committed;
       list.appendChild(li);
-      if (results[p.n]) paint(li, results[p.n], false);
+      if (results[p.k]) paint(li, results[p.k], false);
+      if (results[p.k] && ta.value.trim() !== ta.dataset.committed) li.classList.add('is-stale');
     });
     requestAnimationFrame(function () { list.querySelectorAll('.td-input').forEach(autosize); });
     updateTopic();
@@ -437,9 +450,9 @@
   }
 
   function pairOf(li) {
-    var n = +li.dataset.n;
+    var key = li.dataset.k;
     var t = deck.topics[cur];
-    for (var k = 0; k < t.pairs.length; k++) if (t.pairs[k].n === n) return t.pairs[k];
+    for (var k = 0; k < t.pairs.length; k++) if (t.pairs[k].k === key) return t.pairs[k];
     return null;
   }
 
@@ -510,18 +523,23 @@
   function commit(li) {
     var ta = li.querySelector('.td-input');
     var text = ta.value.trim();
-    if (text === ta.dataset.committed && (text === '' || results[li.dataset.n])) { li.classList.remove('is-stale'); return; }
+    if (text === ta.dataset.committed && (text === '' || results[li.dataset.k])) {
+      li.classList.remove('is-stale');
+      if (drafts()[li.dataset.k] != null) { delete drafts()[li.dataset.k]; save(); }
+      return;
+    }
     var p = pairOf(li);
     if (!p) return;
     ta.dataset.committed = text;
     var a = answers();
+    delete drafts()[p.k];
     if (!text) {
-      delete a[p.n]; delete results[p.n];
+      delete a[p.k]; delete results[p.k];
       unpaint(li);
     } else {
-      a[p.n] = text;
-      results[p.n] = S.grade(text, p.en);
-      paint(li, results[p.n], true);
+      a[p.k] = text;
+      results[p.k] = S.grade(text, p.en);
+      paint(li, results[p.k], true);
     }
     save();
     updateTopic();
@@ -607,6 +625,10 @@
     autosize(ta);
     var li = ta.closest('.td-row');
     if (li.classList.contains('is-done')) li.classList.toggle('is-stale', ta.value.trim() !== ta.dataset.committed);
+    // Lưu câu đang gõ dở ngay khi gõ: tải lại trang, tắt tab hay hết pin vẫn còn.
+    var dr = drafts();
+    if (ta.value.trim() === ta.dataset.committed) delete dr[li.dataset.k]; else dr[li.dataset.k] = ta.value;
+    save();
   });
   list.addEventListener('focusin', function (e) {
     var li = e.target.closest('.td-row');
@@ -620,12 +642,8 @@
     setTimeout(function () { if (!list.contains(document.activeElement)) li.classList.remove('is-active'); }, 0);
   });
   window.addEventListener('resize', function () { list.querySelectorAll('.td-input').forEach(autosize); });
-  // Đóng / tải lại trang không phát blur: chấm ô đang gõ và ghi ngay, khỏi mất câu cuối.
-  window.addEventListener('pagehide', function () {
-    var ta = document.activeElement;
-    if (deck && ta && ta.classList && ta.classList.contains('td-input')) commit(ta.closest('.td-row'));
-    if (saveTimer) writeState();
-  });
+  // Đóng / tải lại trang: ghi ngay phần còn chờ. Câu đang gõ ở lại là bản nháp, không bị chấm.
+  window.addEventListener('pagehide', function () { if (saveTimer) writeState(); });
 
   /* ------------------------------------------------------------ nút ---- */
   $('topics').addEventListener('click', function (e) {
@@ -642,16 +660,18 @@
         var j = Math.floor(Math.random() * (k + 1)), x = order[k]; order[k] = order[j]; order[j] = x;
       }
     } else order = null;
+    if (order) orders()[cur] = order; else delete orders()[cur];
+    save();
     this.setAttribute('aria-pressed', on ? 'true' : 'false');
     renderList();
     if (fine) focusFirstOpen();
   });
   function clearRows(filter, ask) {
-    var t = deck.topics[cur], a = answers();
-    var hit = t.pairs.filter(function (p) { return results[p.n] && filter(results[p.n]); });
+    var t = deck.topics[cur], a = answers(), dr = drafts();
+    var hit = t.pairs.filter(function (p) { return results[p.k] && filter(results[p.k]); });
     if (!hit.length) return;
     if (ask && !window.confirm(ask.replace('{n}', hit.length))) return;
-    hit.forEach(function (p) { delete a[p.n]; delete results[p.n]; });
+    hit.forEach(function (p) { delete a[p.k]; delete dr[p.k]; delete results[p.k]; });
     save();
     renderList(); paintSideItem(cur); updateTotal();
     var first = rows().filter(function (r) { return !r.querySelector('.td-input').value; })[0];

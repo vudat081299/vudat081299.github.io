@@ -21,5 +21,5 @@ hàng dưới.
 ## DRILL-003 · Bộ câu từ file hai cột: trái tiếng Việt, phải tiếng Anh
 05/12/2026 · `translation-drill/`
 
-Người học nạp file của mình (Markdown, Excel, CSV, hoặc dán từ bảng tính). Bộ mặc định là 3.000 câu chia 80 chủ đề do
+Người học nạp file của mình (Markdown, Excel, CSV, hoặc dán từ bảng tính). Bộ mặc định chia theo chủ đề, gốc từ file do
 chủ trang đưa. Tiến độ lưu trong trình duyệt.
