@@ -279,7 +279,7 @@
         padding-top: 4px; font: 500 11px/1 var(--mono); color: var(--ink-3); font-variant-numeric: tabular-nums;
       }
       .td-row.is-active .td-row__n { color: var(--green); }
-      .td-row__body { min-width: 0; }
+      .td-row__body { grid-column: 2; min-width: 0; }   /* đặt cột rõ: ở màn hẹp số câu ra khỏi lưới */
       .td-vi { margin: 0; font-size: 16.5px; font-weight: 600; line-height: 1.45; overflow-wrap: break-word; }
 
       .td-input {
@@ -295,7 +295,7 @@
       .td-row.is-done .td-input:focus { border-bottom-color: var(--green); }
 
       /* ---- điểm ------------------------------------------------------------------ */
-      .td-score { padding-top: 2px; text-align: right; font-variant-numeric: tabular-nums; }
+      .td-score { grid-column: 3; grid-row: 1; padding-top: 2px; text-align: right; font-variant-numeric: tabular-nums; }
       .td-score__v { font: 600 22px/1 var(--display); letter-spacing: -.02em; color: var(--ink-3); }
       .td-score__v small { font: 500 11px/1 var(--mono); margin-left: 1px; }
       .td-score__bar { display: block; height: 3px; margin: 8px 0 0 auto; width: 100%; border-radius: 3px; background: var(--line-2); overflow: hidden; }
