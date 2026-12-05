@@ -41,12 +41,14 @@
     return { topic: {}, answers: {} };
   }
   var saveTimer = 0;
+  function writeState() {
+    clearTimeout(saveTimer); saveTimer = 0;
+    try { localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch (e) { toast('Không lưu được tiến độ: bộ nhớ trình duyệt đầy.'); }
+  }
   function save() {
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(function () {
-      try { localStorage.setItem(KEY, JSON.stringify(state)); }
-      catch (e) { toast('Không lưu được tiến độ: bộ nhớ trình duyệt đầy.'); }
-    }, 150);
+    saveTimer = setTimeout(writeState, 150);
   }
   function answers() { return state.answers[deck.id] || (state.answers[deck.id] = {}); }
 
@@ -164,6 +166,7 @@
   }
 
   function chunk(pairs, label) {
+    if (!pairs.length) return [];
     if (pairs.length <= CHUNK * 2) return [{ title: label, pairs: pairs }];
     var out = [];
     for (var i = 0; i < pairs.length; i += CHUNK) {
@@ -267,6 +270,8 @@
   }
 
   function loadDefault() {
+    // file:// không fetch được; báo ngay thay vì để trình duyệt ghi lỗi vào console.
+    if (location.protocol === 'file:') return Promise.reject(new Error('file'));
     return fetch(DEFAULT.url).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.text();
@@ -569,7 +574,9 @@
     if (!ta || e.isComposing || e.keyCode === 229) return;
     var li = ta.closest('.td-row');
     var all = rows(), i = all.indexOf(li);
-    if (e.key === 'Enter' && !e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey) {
+    if (e.key === 'Enter' && (e.shiftKey || e.altKey)) {
+      e.preventDefault();               // câu trả lời là một dòng: không chèn xuống dòng
+    } else if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey) {
       e.preventDefault();
       commit(li);
       if (i + 1 < all.length) focusRow(all[i + 1]);
@@ -592,6 +599,11 @@
   list.addEventListener('input', function (e) {
     var ta = e.target.closest('.td-input');
     if (!ta) return;
+    if (/[\r\n]/.test(ta.value)) {    // dán chữ nhiều dòng: gộp thành một dòng
+      var at = ta.selectionStart;
+      ta.value = ta.value.replace(/\s*[\r\n]+\s*/g, ' ');
+      ta.setSelectionRange(Math.min(at, ta.value.length), Math.min(at, ta.value.length));
+    }
     autosize(ta);
     var li = ta.closest('.td-row');
     if (li.classList.contains('is-done')) li.classList.toggle('is-stale', ta.value.trim() !== ta.dataset.committed);
@@ -608,6 +620,12 @@
     setTimeout(function () { if (!list.contains(document.activeElement)) li.classList.remove('is-active'); }, 0);
   });
   window.addEventListener('resize', function () { list.querySelectorAll('.td-input').forEach(autosize); });
+  // Đóng / tải lại trang không phát blur: chấm ô đang gõ và ghi ngay, khỏi mất câu cuối.
+  window.addEventListener('pagehide', function () {
+    var ta = document.activeElement;
+    if (deck && ta && ta.classList && ta.classList.contains('td-input')) commit(ta.closest('.td-row'));
+    if (saveTimer) writeState();
+  });
 
   /* ------------------------------------------------------------ nút ---- */
   $('topics').addEventListener('click', function (e) {
@@ -648,6 +666,7 @@
 
   /* Ngăn kéo chủ đề ở màn hẹp. */
   function openSide() {
+    if (!deck) { openDlg(); return; }   // chưa có bộ câu: ngăn kéo rỗng vô ích, mở hộp nạp file
     $('side').classList.add('is-open'); $('scrim').hidden = false;
     $('topicbtn').setAttribute('aria-expanded', 'true');
     document.documentElement.classList.add('td-locked');
@@ -659,6 +678,7 @@
     $('side').classList.remove('is-open'); $('scrim').hidden = true;
     $('topicbtn').setAttribute('aria-expanded', 'false');
     document.documentElement.classList.remove('td-locked');
+    if ($('side').contains(document.activeElement)) $('topicbtn').focus({ preventScroll: true });
   }
   $('topicbtn').addEventListener('click', openSide);
   $('sideclose').addEventListener('click', closeSide);
@@ -729,10 +749,11 @@
   function showFileNotice() {
     var n = $('notice');
     n.hidden = false;
-    n.innerHTML = '<h2>Chưa nạp được bộ câu mặc định</h2>' +
-      '<p>Trang đang mở bằng <code>file://</code> nên trình duyệt chặn đọc file dữ liệu. Chạy ' +
-      '<code>python3 -m http.server</code> ở gốc repo rồi mở <code>http://localhost:8000/translation-drill/</code>, ' +
-      'hoặc nạp file của bạn ngay.</p>';
+    n.innerHTML = '<h2>Chưa nạp được bộ câu mặc định</h2>' + (location.protocol === 'file:'
+      ? '<p>Trang đang mở bằng <code>file://</code> nên trình duyệt chặn đọc file dữ liệu. Chạy ' +
+        '<code>python3 -m http.server</code> ở gốc repo rồi mở <code>http://localhost:8000/translation-drill/</code>, ' +
+        'hoặc nạp file của bạn ngay.</p>'
+      : '<p>Không tải được <code>' + DEFAULT.url + '</code>. Kiểm tra mạng rồi tải lại trang, hoặc nạp file của bạn ngay.</p>');
     var b = document.createElement('button');
     b.className = 'td-btn is-primary'; b.type = 'button'; b.textContent = 'Nạp file bộ câu';
     b.addEventListener('click', openDlg);
