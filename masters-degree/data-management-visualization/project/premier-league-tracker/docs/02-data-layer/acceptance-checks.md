@@ -7,7 +7,7 @@
 
 | Item | Value |
 |---|---|
-| Commit | `d3fff27` (`git rev-parse --short HEAD`) |
+| Build | BE `v0.4.0` (`CHANGELOG.md` 2026-12-03, silver, gold & dagster); on a re-run, record the team repository's `git rev-parse --short HEAD` here |
 | Code built | `dbt/` (all models + tests), `pipelines/analytics/bq3_cusum.py` (`build_bq3_team_cusum_staging`, `alias=None`) — unmodified |
 | Profile | `local_test` (`dbt/profiles.yml`), DuckDB file outside the repo |
 | Bronze | real Zenodo CSV loaded into `bronze.zenodo_epl_matches_raw` with BE's own `ingest_zenodo.parse_zenodo_row` + `build_zenodo_arrow` |
@@ -19,7 +19,7 @@ Status words: **pass** = data correct for the BQ; **fail** = wrong data reaches 
 
 ## 📋 Checks
 
-| ID | What | Expected (source of truth) | Result on `d3fff27` | Status | Link | Owner to fix |
+| ID | What | Expected (source of truth) | Result on BE `v0.4.0` | Status | Link | Owner to fix |
 |---|---|---|---|---|---|---|
 | AC-01 | Bronze volume | `9,880` rows, `9,880` distinct `_source_row_num` | `9,880` / `9,880` | pass | DS-01 | 03-architecture |
 | AC-02 | dbt build on real data | `ERROR=0` | `PASS=58 WARN=2 ERROR=0` | pass | DQ-001..012 | 03-architecture |
@@ -49,9 +49,9 @@ Status words: **pass** = data correct for the BQ; **fail** = wrong data reaches 
 
 Withdrawn: AC-18, AC-19, AC-20, AC-22.
 
-AC-15 and AC-16 expected values come from a simulated fixed build: Silver of `d3fff27` with the `data-model.md` tenure reference SQL applied (REQ-04, REQ-14), `DS-08` loaded as `bronze.wiki_manager_changes` (REQ-03), and the BQ-3 builder logic unchanged plus the three REQ-05 columns.
+AC-15 and AC-16 expected values come from a simulated fixed build: Silver of BE `v0.4.0` with the `data-model.md` tenure reference SQL applied (REQ-04, REQ-14), `DS-08` loaded as `bronze.wiki_manager_changes` (REQ-03), and the BQ-3 builder logic unchanged plus the three REQ-05 columns.
 
-**Summary on `d3fff27`:** `15` pass · `6` fail (AC-12, 13, 15, 16, 21, 26) · `1` warn (AC-28) · `1` pending 01 (AC-24) · `2` advisory (AC-14, 27).
+**Summary on BE `v0.4.0`:** `15` pass · `6` fail (AC-12, 13, 15, 16, 21, 26) · `1` warn (AC-28) · `1` pending 01 (AC-24) · `2` advisory (AC-14, 27).
 
 ## 🔁 How to re-run
 Run from `P` (this project's root). Nothing is written inside the repo: dbt `target/`, `logs/` and the DuckDB file go to a scratch copy (they are not git-ignored here).
@@ -223,7 +223,7 @@ SELECT season_id >= '2019-20', is_var_era, COUNT(*) FROM silver.fact_match GROUP
 ## 📌 Findings for 03
 Each failed or warned check maps to one requirement of the canonical list in [`data-model.md` → Required changes](data-model.md#-required-changes) (owner, change, expected value). Done = the AC turns `pass` on the next build.
 
-| AC | Status on `d3fff27` | REQ |
+| AC | Status on BE `v0.4.0` | REQ |
 |---|---|---|
 | AC-12 | fail | REQ-01 |
 | AC-13 | fail | REQ-02 |

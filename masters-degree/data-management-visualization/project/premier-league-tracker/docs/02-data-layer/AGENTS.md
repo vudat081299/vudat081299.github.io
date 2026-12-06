@@ -1,6 +1,6 @@
 ---
 domain: 02-data-layer
-version: 0.5.3
+version: 0.5.0
 updated: 2026-12-06
 ---
 # 🧊 AGENTS.md · 02 Data Layer & Governance

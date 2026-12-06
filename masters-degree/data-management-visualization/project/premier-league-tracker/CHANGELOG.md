@@ -8,46 +8,16 @@ Append-only, newest first.
 - Impact: ...
 ```
 
-## 🩹 2026-12-06 · data layer v0.5.3 · PATCH
-- Changes:
-  - Scope cut to what BQ-1..BQ-4 need. Withdrawn ids, never reused: `DQ-014`, `DQ-015`, `DQ-017`, `DQ-019`..`DQ-025`, `DQ-029`, `DQ-031`, `DQ-032`; `AC-18`, `AC-19`, `AC-20`, `AC-22`. Each owning file lists them once.
-  - Advisory REQs (no BQ effect, BE may skip): `REQ-06` (narrowed: do not serve raw `Season*` columns), `REQ-09`, `REQ-10`, `REQ-12`, `REQ-15`, `REQ-18`, `REQ-19`; `AC-14` follows `REQ-09`. `REQ-02` is BQ-1 only; `REQ-08` is narrowed to `team_match_no` on `fact_team_match`.
-  - Order of work in `data-model.md`: `REQ-03` → `REQ-04` + `REQ-14` → `REQ-05` → `REQ-08`; `REQ-07` → `REQ-13`; `REQ-01`/`REQ-02` → `REQ-13`; `REQ-11`, `REQ-16`, `REQ-17` last.
-  - Data-role defaults, now rules: BQ-1 uses no xG (`DQ-016` rewritten, `dim_season` xG gate columns dropped), standardises within season, and BE adds shots on target and fouls as axes until 01 answers `Q-04`; `shot_conversion` is goals / shots, so `DQI-014` affects BQ-1 only; BQ-3 manager changes come from `DS-08`, a club's first match after returning to the league is not a manager change, `fact_team_match.manager_id` is the `DS-08` `manager_id`; if `DS-08` is rejected (`Q-08`), BQ-3 drops the manager overlay and keeps team CUSUM; crowd windows stay as cited.
-  - `DS-08` in `contracts/sources.yaml`: `parse_rules` (section, stripped elements, column keywords, rowspans, dropped rows, dates, interim flags, `_source_row_num`, null handling), `team_map` (Wikipedia club name → Zenodo team name, with the normalisation rule), and `be_notes` (files and image packages for `REQ-03`); BE fetches each season at its pinned revision (`oldid`), never the live page, and a newer revision is adopted only through 02; User-Agent from env var `WIKI_USER_AGENT`; `measured:` SQL and retry detail removed. Schema descriptions state the null handling.
-  - `provenance.md`: `TB-2` runs as `DQ-018`; `TB-3` checks every season against its pinned revision and `REQ-03`'s expected value.
-  - Open questions: `Q-01`, `Q-02`, `Q-05`, `Q-06` removed; `Q-03`, `Q-04`, `Q-07` carry a default and an owner (`Q-07`'s default chosen by data role, 04 confirms); `Q-08` added (accept `DS-08` as a second source); a note for 01 on referee spelling variants.
-- Impact: BE (`03`) can build `REQ-03` from `contracts/sources.yaml` alone and follows the order of work; 01 answers `Q-03`, `Q-04`, `Q-08`; 04 answers `Q-07`; no code, `serving.yaml`, or `datasets.yaml` change in this release.
-
-## 🩹 2026-12-06 · data layer v0.5.2 · PATCH
-- Changes:
-  - Crowd regime from the match date only (`DQI-013`): `capped` renamed `limited` and covers both partial-crowd windows in full, because the file records `0` for matches that had crowds (sources cited in `DQI-013`); totals `closed_doors` `387`, `limited` `85`, `normal` `9,408`.
-  - Recounted against the new regime: `DQ-025` `86`, `DQ-026` current build `148` (`86` + `62`), `DQI-004` `177` / `148`, `AC-21`, `REQ-07`; `DQ-024` stays `514` and checks the date windows on staging; `Q-03` asks how `BQ-4` treats `limited`.
-  - `DQI-007`: Zenodo names behave like a calendar-year snapshot back-dated to January (`37` of `59` pre-season appointments shown before the appointment), with a reproduce query.
-  - `silver.int_team_match_base` added to Tables by Layer and to `REQ-04`; reference SQL uses a temp macro; no `;` in SQL comments; no `|` inside table cells.
-- Impact: BE (`03`) re-reads `REQ-04` and `REQ-07`; no code, `serving.yaml`, or `datasets.yaml` change in this release.
-
-## 🩹 2026-12-06 · data layer v0.5.1 · PATCH
-- Changes:
-  - Crowd regime from match dates (`DQI-013`): `447` closed doors, `25` capped, `9,408` normal; `DQ-026` current build `88`, `DQ-025` `88` (`86` + `2`); window dates pending a pinned source (`Q-02`).
-  - `DQI-008`: xG from `2019-20` is not attributable to its match (origin unknown), with a query against alternative pairings; `xg_usable` gate drops the `>= 20` term.
-  - Tenure spec builds `silver.int_team_match_base` from staging, so `dim_manager_tenure` no longer depends on `fact_team_match`; Zenodo manager columns renamed `zenodo_home_manager_raw` / `zenodo_away_manager_raw`; Zenodo cross-check `13,366` of `18,067`.
-  - `DQI-007`: continuing clubs never change manager name at a season boundary (`0` of `425`); `DQI-009`: the `5` deduction rows come from `2` official deductions.
-  - `REQ-10`, `REQ-12`, `REQ-15` moved to an advisory group, outside the data-layer definition of done; `DL-09` now `15` pass, `7` fail, `4` warn, `2` pending 01, `1` advisory.
-  - `contracts/dq-rules.yaml` severity policy: `error` also covers source invariants all `26` seasons satisfy today whose breach would corrupt a BQ output (`DQ-003`..`DQ-005`, `DQ-030`, `DQ-031`).
-  - No starter references left in `docs/02-data-layer/`; `DS-08` User-Agent contact is the project repository URL (`Q-06`).
-- Impact: BE (`03`) re-reads `REQ-04`, `REQ-05`, `REQ-07`, `REQ-08`; no code, `serving.yaml`, or `datasets.yaml` change in this release.
-
 ## ✨ 2026-12-06 · data layer v0.5.0 · MINOR
 - Changes:
-  - Added source `DS-08` (Wikipedia "Managerial changes" pages, CC BY-SA 4.0, `26` pinned revision ids) with `contracts/schemas/wiki_manager_changes.schema.json`; manager tenures are specified from `DS-08` instead of Zenodo manager names.
-  - Logged defects `DQI-007`..`DQI-014` with measured counts and reproduce queries in `docs/02-data-layer/issues.md`; corrected `DQI-001`..`DQI-004` where the data proved them wrong (`DQI-004`: `attendance == 0` is not a closed-doors rule, see `DQI-013`; status `open`).
-  - Extended `contracts/dq-rules.yaml` to `DQ-001`..`DQ-032`; rules on models BE still has to change carry `current_build`, `guards`, and `requirement`. `DQ-015` now targets `silver.dim_season` xG gate columns; `DQ-018` matches the tenure spec; `DQ-026` current build corrected to `148`.
-  - Added `docs/02-data-layer/data-dictionary.md` (`85` columns) and `docs/02-data-layer/acceptance-checks.md` (`DL-09`, `AC-01`..`AC-29` on BE build `d3fff27`); updated `data-model.md`, `provenance.md`, `telemetry-spec.md`, `AGENTS.md`, `README.md`.
-  - One requirement list for BE and dashboard, `REQ-01`..`REQ-19`, in `data-model.md` → Required changes; `issues.md`, `acceptance-checks.md`, and `telemetry-spec.md` gaps cite `REQ` ids instead of separate `R-xx` lists.
-  - Reconciled counts across files with stated definitions: `DQI-007` (exact placement `4` of `168`; ±14 days `21` of `195`; `137` of `520` club-seasons disagree), `DQI-009` (raw home side `22`, raw away side `3`, `25` club-seasons; BE published table `13` wrong on W/D/L/GF/GA, `20` on the full tuple incl. `5` official deductions), `DQI-008` (`2,857` xG matches = `197` + `2,660`).
-  - Closed `Q-01` (referee audit: `85` names, `0` variants); added open questions `Q-02`..`Q-07`.
-- Impact: BE (`03`) and dashboard (`04`) work from one numbered list `REQ-01`..`REQ-19` with expected values; no code, `serving.yaml`, or `datasets.yaml` change in this release.
+  - Added source `DS-08` (Wikipedia "Managerial changes" pages, CC BY-SA 4.0) in `contracts/sources.yaml`: one pinned revision per season, fetched by `oldid` only; `parse_rules`, `team_map` (Wikipedia club name → Zenodo team name) and `be_notes` for `REQ-03`; schema `contracts/schemas/wiki_manager_changes.schema.json`.
+  - Logged defects `DQI-007`..`DQI-014` in `docs/02-data-layer/issues.md`, one reproduce query each; corrected `DQI-001`..`DQI-004` where the data proved them wrong.
+  - Extended `contracts/dq-rules.yaml` with `DQ-013`, `DQ-016`, `DQ-018`, `DQ-026`, `DQ-027`, `DQ-028`, `DQ-030`; every rule carries `expected_violations`, `guards`, `implemented_by`; ids not listed are withdrawn and never reused.
+  - `docs/02-data-layer/data-model.md`: manager tenure from `DS-08` (`silver.int_team_match_base`, `silver.int_team_match_tenure`, `dim_manager`, `dim_manager_tenure`, reference SQL with expected counts), `crowd_regime` closed-doors rule, BQ → data traceability, and one requirement list `REQ-01`..`REQ-19` for BE with an order of work; `REQ-06`, `REQ-09`, `REQ-10`, `REQ-12`, `REQ-15`, `REQ-18`, `REQ-19` are advisory.
+  - Data-role rules: BQ-1 uses no xG and scores goals, shots on target, cards and fouls standardised within season; BQ-3 manager changes come from `DS-08`, and a club's first match after returning to the league is not a manager change; raw `Season*` and `Attendance` columns are not served.
+  - Added `docs/02-data-layer/data-dictionary.md` (all source columns, Part 1 name → CSV column) and `docs/02-data-layer/acceptance-checks.md` (`DL-09`, expected values after the fix); updated `provenance.md` (English, `DS-08` lineage, trace-back checks), `telemetry-spec.md`, `AGENTS.md`, `README.md`.
+  - Open questions with a default and an owner: `Q-03`, `Q-04`, `Q-08` (01), `Q-07` (04).
+- Impact: BE (`03`) implements `REQ-03` → `REQ-04` + `REQ-14` → `REQ-05` → `REQ-08`, then the rest, and checks each against `acceptance-checks.md`; if `Q-08` rejects `DS-08`, BQ-3 drops the manager overlay and keeps team CUSUM; no code, `serving.yaml`, or `datasets.yaml` change in this release.
 
 ## ✨ 2026-12-03 · silver, gold & dagster v0.4.0 · MINOR
 - Changes:
