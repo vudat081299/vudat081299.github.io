@@ -37,8 +37,9 @@ flowchart LR
   STG --> DIMS["silver.dim_season, dim_team,<br/>dim_referee, bridge_referee_name"]
   STG --> FTS["silver.fact_team_season_summary"]
   FTM --> FTS
+  STG --> INT["silver.int_team_match_base<br/>(staging unpivoted)"]
   BW --> DMT["silver.dim_manager,<br/>silver.dim_manager_tenure"]
-  FTM --> DMT
+  INT --> DMT
   DMT --> FM
   FM --> G1["gold.bq1_match_outliers"]
   FM --> G2["gold.bq2_referee_anom"]
@@ -48,6 +49,7 @@ flowchart LR
   FM --> GM["gold.dataset_meta"]
 ```
 
+- Build order has no cycle: the tenure assignment reads `silver.int_team_match_base` (staging unpivoted), never `fact_match` or `fact_team_match` (`data-model.md`, Manager tenure from DS-08).
 - `DS-08` enters only `silver.dim_manager` and `silver.dim_manager_tenure`, and through `tenure_id` reaches `silver.fact_match`, `silver.fact_team_match` and `gold.bq3_team_cusum`. Zenodo manager columns reach no Gold table (`DQI-007`).
 
 ## 🔁 Trace-back checks

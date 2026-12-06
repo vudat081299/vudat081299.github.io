@@ -163,7 +163,7 @@ sources:
     access_policy:
       - Read the /wiki/ HTML page (not the action API); one request at a time, at least 2 s between requests.
       - Retry only on 429/500/502/503/504 with exponential backoff (5, 10, 20, 40 s), then fail the run.
-      - Descriptive User-Agent naming the client and the project type (non-commercial coursework); never a personal name or e-mail.
+      - 'Descriptive User-Agent with a contact, per the Wikimedia User-Agent policy, e.g. "epl-tracker-coursework/1.0 (<project-repository-URL>; non-commercial coursework)". The contact is the project repository URL (open question Q-06 in docs/02-data-layer/AGENTS.md); never a personal name, e-mail, or personal account name.'
       - Cache raw HTML outside Git; a page is fetched once per revision and later runs parse the cache.
     pinning:
       revision_id: read from the page (`"wgRevisionId":<n>`), stored per page in the fetch manifest and on every Bronze row as `_revision_id` (DL-04).

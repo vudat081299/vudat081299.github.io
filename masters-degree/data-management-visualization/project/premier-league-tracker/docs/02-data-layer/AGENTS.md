@@ -1,6 +1,6 @@
 ---
 domain: 02-data-layer
-version: 0.5.0
+version: 0.5.1
 updated: 2026-12-06
 ---
 # 🧊 AGENTS.md · 02 Data Layer & Governance
@@ -48,16 +48,16 @@ Keep Lakehouse data traceable, validated, and observable across Zenodo source co
 
 ## ✅ Definition of Done
 - [ ] `DS-01` and `DS-08` schemas, Silver Star Schema, and `DQ-001`..`DQ-032` implemented in `dbt test` (`REQ-11`): `error` rules pass, `warn` rules report their `expected_violations`.
-- [ ] `REQ-01`..`REQ-19` closed; `DL-09` checks `AC-01`..`AC-29` pass on BE's build.
+- [ ] Data requirements `REQ-01`..`REQ-19` closed, except the advisory `REQ-10`, `REQ-12`, `REQ-15`; `DL-09` shows no `fail` or `warn` on BE's build (`pending 01` and `advisory` checks are tracked, not blocking).
 - [ ] End-to-end lineage (`dbt docs` + Iceberg snapshots) covers all `gold.bq1`..`bq4` tables; trace-back checks `TB-1`..`TB-3` pass.
 - [ ] `DL-07` Superset ops dashboard renders real `ops.*` telemetry.
 - [ ] `DL-08` tracks all known issues with status and owners.
 
 ## ❓ Open Questions
 - Q-01 (closed): referee audit found `85` raw names, `85` canonical `referee_id`, `0` spelling variants; `silver.bridge_referee_name` needs no merge rows (`DQ-028`).
-- Q-02: Which reference source (`DS-xx` id) cites the crowd-calendar dates behind `crowd_regime` (`REQ-07`)?
-- Q-03: BQ-4: count the `85` capped-crowd matches of `2020-21` as fanless, or keep them a separate group?
+- Q-02: Which pinned reference source (`DS-xx` id) cites the crowd window dates behind `crowd_regime` (`REQ-07`)? Until then the dates are a reference only.
+- Q-03: BQ-4: count the `25` capped matches of `2020-21` (`5` December, `20` May) as fanless, as crowd matches, or as a separate group?
 - Q-04: BQ-1: no season has usable xG; confirm the xG axis is replaced by shots on target (`REQ-01`, `REQ-02`).
 - Q-05: Season standings: model official points deductions, or publish results-only `points_from_results` (`REQ-06`)?
-- Q-06: `DS-08` fetch: which team contact (no personal e-mail) goes in the Wikimedia User-Agent?
+- Q-06: `DS-08` fetch: which public project repository URL replaces `<project-repository-URL>` in the Wikimedia User-Agent?
 - Q-07: Dashboard policy for person names: `serving.yaml` exposes `referee_name_canonical` and `manager_name_canonical`; show names or ids only?

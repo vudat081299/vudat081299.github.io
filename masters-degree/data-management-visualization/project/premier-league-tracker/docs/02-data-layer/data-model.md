@@ -48,7 +48,7 @@ erDiagram
 
 - **Typing:** `'0001'` → `'2000-01'`; `Year/Month/Day/Time` → `match_date` & `kickoff_ts`; float counts → `INT`; `'Yes'`/`'No'` → `BOOL`; drop opaque `HomeForm`/`AwayForm`/`H2HForm` from Silver.
 - **Nullable epochs:** Keep `xg_home` (`7,022` nulls) & `xg_away` (`7,023` nulls) as `NULL` — never impute. Non-null xG is still not usable in any season ([DQI-008](#-xg-usability-dqi-008), `DQ-015`, `DQ-016`).
-- **Closed doors:** `is_closed_doors = (crowd_regime = 'closed_doors')`. `crowd_regime` comes from a dated calendar seed, never from `attendance`: `closed_doors` = `2020-06-17`..`2021-05-23` except the capped windows (`387` matches: `92` of the `2019-20` restart + `295` of `2020-21`); `capped` = `2020-12-02`..`2021-01-03` and `2021-05-17`..`2021-05-23` (`85`: `62` with `Attendance = 0`, `23` with `2,000`..`10,000`); `normal` = the rest (`9,408`). The rule `attendance == 0` is wrong: it misses `86` restart matches that carry `Attendance > 0` and labels `62` capped-window matches as closed (`DQI-013`, `DQI-004`, `DQ-025`, `DQ-026`, `REQ-07`).
+- **Closed doors:** `is_closed_doors = (crowd_regime = 'closed_doors')`. `crowd_regime` comes from dated reference windows (pending a cited, pinned source, Q-02), never from `attendance` alone: `normal` outside `2020-06-17`..`2021-05-23` (`9,408`); inside it `closed_doors`, except the December window `2020-12-02`..`2021-01-03`, where crowds of `2,000` were allowed only in Tier 1/2 areas, so `capped` = `attendance > 0` (`5`, all `2020-12-05..07`; `60` closed), and the May window `2021-05-17`..`2021-05-23`, all `capped` (`20`; `2` of them carry `Attendance = 0` although the Premier League match pages list crowds of `3,387` and `5,096`). Totals: `closed_doors` `447` (`92` restart of `2019-20` + `355` of `2020-21`), `capped` `25`, `normal` `9,408`. The rule `attendance == 0` is wrong: it misses `86` restart matches that carry `Attendance > 0` and labels the `2` May crowd matches as closed (`DQI-013`, `DQI-004`, `DQ-025`, `DQ-026`, `REQ-07`).
 - **Iceberg writes:** Avoid `CREATE OR REPLACE` on DuckDB-attached Polaris tables; use `DROP` + `CREATE` or staging swap.
 - **Flag, never impute:** every defect below adds a boolean or a season-level gate; raw values stay in Silver unchanged.
 
@@ -70,9 +70,12 @@ Query for the three counts: `issues.md` → Reproduce, "DQI-007 · Zenodo vs DS-
 |---|---|---|---|
 | `silver.dim_manager` | one manager name as written on the `DS-08` pages | `manager_id` = slug of the name with any parenthesised marker removed, accents stripped | `209` holding ≥ `1` match + `unknown` + `unlisted_caretaker` |
 | `silver.dim_manager_tenure` | one uninterrupted spell of one manager (or caretaker gap) at one club | `tenure_id = {team_id}_{manager_id}_{tenure_seq}` (CLAUDE.md convention; `tenure_seq` counts that manager's spells at that club, max `4`) | `406` |
+| `silver.int_team_match_base` | one team in one match, from `staging.stg_zenodo_epl_matches` unpivoted (`match_id`, `team_id`, `season_id`, `match_date`, `kickoff_ts`) | (`match_id`, `team_id`) | `19,760` |
 | `silver.fact_team_match` | one team in one match | (`match_id`, `team_id`) → exactly one `tenure_id` | `19,760` (all assigned) |
 
-**Placing a change on the team timeline** (`team_id` = slug of the parsed `team` column; all `42` `DS-08` clubs map to a `DS-01` `team_id`)
+**Build order (no cycle):** `staging.stg_zenodo_epl_matches` → `silver.int_team_match_base` → `silver.dim_manager_tenure` → `silver.fact_match` → `silver.fact_team_match`. The tenure assignment never reads `fact_match` or `fact_team_match`.
+
+**Placing a change on the team timeline** (input `silver.int_team_match_base`; `team_id` = slug of the parsed `team` column; all `42` `DS-08` clubs map to a `DS-01` `team_id`)
 
 1. A team match belongs to the latest `DS-08` row of the same club and the same contiguous EPL spell whose `vacancy_date` is **strictly before** `match_date`. A match on the vacancy date stays with the outgoing manager.
 2. If `match_date >= appointment_date` of that row → the row's `incoming` manager. Otherwise the match falls in the gap between vacancy and appointment → `manager_id = 'unlisted_caretaker'`, `is_caretaker = TRUE`.
@@ -85,7 +88,7 @@ Query for the three counts: `issues.md` → Reproduce, "DQI-007 · Zenodo vs DS-
 | Column | Rule |
 |---|---|
 | `tenure_start_date` | `appointment_date` of the `DS-08` row (`start_source = 'ds08_appointment'`, `273` tenures); `vacancy_date` for an `unlisted_caretaker` gap (`47`); `NULL` for `spell_start` (`86`) |
-| `tenure_end_date` | `vacancy_date` of the next `DS-08` row of the club whose `outgoing` ends this tenure; `NULL` when still open at the end of scope or when the club left the EPL first |
+| `tenure_end_date` | `vacancy_date` of the next `DS-08` row of the club whose `outgoing` ends this tenure; for an `unlisted_caretaker` gap, `appointment_date` of the same `DS-08` row (gap = (`vacancy_date`, `appointment_date`); `47` of `47` gaps have every match inside it); `NULL` when still open at the end of scope or when the club left the EPL first |
 | `first_match_date`, `last_match_date`, `matches_managed` | from the team matches assigned above (EPL league matches only) |
 | `is_caretaker` | `TRUE` for incoming names marked interim/caretaker/acting on the page (`39` tenures) and for every `unlisted_caretaker` gap (`47` tenures, `97` team-matches) |
 | `start_ds08_revision_id`, `start_ds08_season_id`, `start_ds08_row_num` | `_revision_id`, `season_id`, `_source_row_num` of the `DS-08` row that opened the tenure (`320` tenures); NULL for `spell_start` and `unknown` (trace-back, `DL-04`) |
@@ -95,11 +98,11 @@ Query for the three counts: `issues.md` → Reproduce, "DQI-007 · Zenodo vs DS-
 - `DS-08` lists changes only while the club is in the EPL: `21` consecutive rows of a club break the name chain (next `outgoing` ≠ previous `incoming`), and all `21` straddle a non-EPL season; `0` breaks inside a continuous EPL spell. The rule in step 3 starts a new tenure at the return season for those.
 - `28` spells (`1,596` team-matches; `21` clubs, e.g. `blackpool`, `coventry`, `ipswich`, `luton` with no row at all) have no `DS-08` row, so `manager_id = 'unknown'`. Do not fill them from Zenodo: `9` of these `28` spells show two Zenodo names although `DS-08` lists no change.
 
-**Zenodo columns as cross-check only.** `home_manager_id`/`away_manager_id` stay in `silver.fact_match` (raw slug) for one warn-level comparison: `DQ-017` (per club-season "changed manager in season", `137` of `520` disagree). Reported here, not a rule: per team-match the last name token of the Zenodo slug equals the `DS-08` `manager_id` in `13,360` of `18,067` team-matches with a named `DS-08` manager (`73.9 %`). No Silver/Gold column may take a manager, tenure, or change date from Zenodo.
+**Zenodo columns as cross-check only.** The Zenodo names stay in `silver.fact_match` as `zenodo_home_manager_raw`/`zenodo_away_manager_raw` (renamed from `home_manager_id`/`away_manager_id` so no one reads them as a `dim_manager` key; `REQ-04`) for one warn-level comparison: `DQ-017` (per club-season "changed manager in season", `137` of `520` disagree). Reported here, not a rule: of `18,067` team-matches with a named `DS-08` manager, with both names passed through the same slug (`mslug`, accents stripped), the last slug token agrees in `13,366` (`74.0 %`) and the full slug in `12,554` (`69.5 %`); query at the end of [Reproduce](#-reproduce). No Silver/Gold column may take a manager, tenure, or change date from Zenodo.
 
 ## 📈 xG usability (DQI-008)
 
-`silver.dim_season.xg_usable = COALESCE(xg_team_matches >= 20 AND xg_coverage >= 0.95 AND r_xg_goals >= 0.3 AND r_xg_sot >= 0.3, FALSE)`, where `xg_team_matches` = team-matches of the season with non-null `xg_for`, `xg_coverage` = `xg_team_matches` / team-matches of the season (`760`), and `r_*` are Pearson correlations at team-match level (`xg_for` vs `goals_for`, `xg_for` vs `shots_on_target_for`). Rules: `DQ-015` (warn, seasons with xG that are not usable: `8`), `DQ-016` (error, BQ-1 uses xG only where `xg_usable`).
+`silver.dim_season.xg_usable = COALESCE(xg_coverage >= 0.95 AND r_xg_goals >= 0.3 AND r_xg_sot >= 0.3, FALSE)`, where `xg_team_matches` = team-matches of the season with non-null `xg_for`, `xg_coverage` = `xg_team_matches` / team-matches of the season (`760`), and `r_*` are Pearson correlations at team-match level (`xg_for` vs `goals_for`, `xg_for` vs `shots_on_target_for`). Rules: `DQ-015` (warn, seasons with xG that are not usable: `8`), `DQ-016` (error, BQ-1 uses xG only where `xg_usable`).
 
 | Season | Team-matches with xG (coverage) | r(xG, goals) | r(xG, SOT) | `xg_usable` |
 |---|---|---|---|---|
@@ -113,8 +116,9 @@ Query for the three counts: `issues.md` → Reproduce, "DQI-007 · Zenodo vs DS-
 | `2024-25` | `760 / 760` (`1.000`) | `0.020` | `0.019` | false |
 | `2025-26` | `760 / 760` (`1.000`) | `0.009` | `0.034` | false |
 
-- From `2019-20` xG is present for every match but belongs to other matches (only `162`..`311` distinct (`xg_home`, `xg_away`) pairs per `380` matches). Result: `0` usable seasons.
-- `gold.bq1_match_outliers.has_xg_data` must be `xg_home IS NOT NULL AND xg_away IS NOT NULL AND dim_season.xg_usable`. On the BE build `d3fff27` it is `TRUE` for `2,857` matches = `197` in `2018-19` (both xG present, `52 %` season coverage) + `2,660` in `2019-20`..`2025-26` (`7 × 380`, misaligned); with the gate it is `TRUE` for `0` (`DQ-016`), so the xG axis falls back to the non-xG axis for every match. `xg_total` is `NULL` whenever `has_xg_data` is false.
+- Thresholds: coverage `>= 0.95` so a season is not a partial, self-selected sample; correlations `>= 0.3`, about half of the `2018-19` values (`0.558`, `0.647`) and far above `0.002..0.090` of later seasons. `0.95 × 760 = 722`, so no separate minimum count.
+- From `2019-20` xG is present for every match but is not attributable to its match: r ≈ 0 against the own match and against every tested alternative pairing (file-order neighbours, home/away swap, reverse fixture, same fixture in the adjacent season; `issues.md` → DQI-008); origin unknown. Only `162`..`311` distinct (`xg_home`, `xg_away`) pairs per `380` matches. Result: `0` usable seasons.
+- `gold.bq1_match_outliers.has_xg_data` must be `xg_home IS NOT NULL AND xg_away IS NOT NULL AND dim_season.xg_usable`. On the BE build `d3fff27` it is `TRUE` for `2,857` matches = `197` in `2018-19` (both xG present, `52 %` season coverage) + `2,660` in `2019-20`..`2025-26` (`7 × 380`, not attributable to their match); with the gate it is `TRUE` for `0` (`DQ-016`), so the xG axis falls back to the non-xG axis for every match. `xg_total` is `NULL` whenever `has_xg_data` is false.
 - `silver.fact_match.xg_home`/`xg_away` keep the raw values (no imputation, no deletion); only consumers apply the gate.
 
 ## 🏆 Season standings (DQI-009)
@@ -129,11 +133,11 @@ Definitions used everywhere (`issues.md` DQI-009, `acceptance-checks.md` AC-18, 
 | `raw_away_contradicts_results` | raw away side W/D/L/GF/GA ≠ computed | `3` (`2001-02 bolton`; `2009-10 birmingham` and `bolton`, values swapped between the two clubs) |
 | either side (`DQ-019`) | home or away flag above | `25` (`0` with both sides wrong) = `475` side-rows (`25 × 19`) |
 | `raw_points_differ` | raw points ≠ `points_from_results` with equal W/D/L | `2` (`2009-10 portsmouth` both sides `−9`; `2023-24 everton` home side `−8`): official deductions, not defects |
-| `raw_position_differs` | raw position ≠ `position_from_results` with equal W/D/L/GF/GA | `6`: `4` in `2023-24` (`bournemouth`, `everton`, `fulham`, `wolves`, both sides: the official table after deductions) and `2` source errors (`2005-06 bolton` home side, `2008-09 bolton` away side) |
+| `raw_position_differs` | raw position ≠ `position_from_results` with equal W/D/L/GF/GA | `6`: `4` in `2023-24`, both sides: the official table after the one `everton` deduction (`everton` plus `bournemouth`, `fulham`, `wolves` shifted one place) and `2` source errors (`2005-06 bolton` home side, `2008-09 bolton` away side) |
 | `raw_sides_disagree` | raw home and away `Season*` tuples (P/W/D/L/GF/GA/Pts/Pos) differ | `28` (the `25` + `2005-06 bolton`, `2008-09 bolton`, `2023-24 everton`) |
 
 - `2024-25` raw home sides carry the `2023-24` table: `15` of the `17` clubs present in both seasons have exactly their `2023-24` W/D/L/GF/GA there; raw away sides match `2024-25` results for `20` of `20`.
-- BE published today, compared with computed (P/W/D/L/GF/GA and `RANK()` by points, goal difference, goals for): W/D/L/GF/GA wrong for `13` club-seasons (`10` in `2024-25` + `2001-02 bolton`, `2002-03 bolton`, `2009-10 birmingham`; `DQ-020` current build); on the full P/W/D/L/GF/GA/Pts/Pos tuple `20` differ (`AC-18`) = those `13` + `2` raw position errors + `5` official deductions (`2009-10 portsmouth` points, `4` positions of `2023-24`). In `2024-25` the published table has `5` duplicated positions.
+- BE published today, compared with computed (P/W/D/L/GF/GA and `RANK()` by points, goal difference, goals for): W/D/L/GF/GA wrong for `13` club-seasons (`10` in `2024-25` + `2001-02 bolton`, `2002-03 bolton`, `2009-10 birmingham`; `DQ-020` current build); on the full P/W/D/L/GF/GA/Pts/Pos tuple `20` differ (`AC-18`) = those `13` + `2` raw position errors + `5` rows from `2` official deductions (`2009-10 portsmouth` `−9` points; `2023-24` `everton` `−8` seen as its position, which shifts `bournemouth`, `fulham`, `wolves` one place each). In `2024-25` the published table has `5` duplicated positions.
 - Points deductions are not modelled: the file shows two, not every one (`2023-24 nottingham_forest` raw `36` = results). `position_from_results` is a results table, not the official table (open question Q-05 in `AGENTS.md`).
 - Picking "the row with the latest `match_date`" (current dbt model) returns the home or away side depending on the last fixture; replace with the computed columns (`REQ-06`).
 
@@ -147,7 +151,7 @@ Definitions used everywhere (`issues.md` DQI-009, `acceptance-checks.md` AC-18, 
 ## 🎟️ Attendance (DQI-012)
 
 - Raw pattern: `attendance > 0 AND attendance = LAG(attendance)` over file order (`_source_row_num`) `AND stadium_name <> LAG(stadium_name)`: `521` matches (`2009-10` `3`, `2019-20` `172`, `2020-21` `7`, `2021-22` `34`, `2023-24` `83`, `2024-25` `110`, `2025-26` `112`); same count with `home_team_id` in place of `stadium_name`.
-- `fact_match.is_attendance_repeated` = raw pattern `AND crowd_regime <> 'capped'`: `514` (the `7` of `2020-21` are official cap values `2,000`/`10,000` and are real; `DQ-024`). `40` of the `514` lie inside the `2019-20` closed-doors restart.
+- `fact_match.is_attendance_repeated` = raw pattern `AND crowd_regime <> 'capped'`: `514` (the other `7`, all `capped` in `2020-21`, are official cap values `2,000`/`10,000` and are real; `DQ-024`). `40` of the `514` lie inside the `2019-20` closed-doors restart.
 - Flag only: `attendance` keeps the raw value; no imputation, no NULLing. Any attendance metric excludes flagged rows or shows them as such.
 
 ## 🔗 BQ → data traceability
@@ -162,29 +166,34 @@ Definitions used everywhere (`issues.md` DQI-009, `acceptance-checks.md` AC-18, 
 
 ## 📌 Required changes
 
-The one numbered requirement list for BE and dashboard. `issues.md`, `acceptance-checks.md`, and `telemetry-spec.md` cite these ids. Owners: `03` = `03-architecture` (BE), `04` = `04-dashboard`, `01` = `01-problem-framing`; `03 → 04` = BE builds it, dashboard shows it; `01 → 03` = 01 confirms the method, BE builds it. The data layer does not edit `dbt/`, `pipelines/`, `contracts/serving.yaml`, or `contracts/datasets.yaml`. Done = the listed AC turns `pass` and the listed DQ rules give the expected value.
+The one numbered requirement list for BE and dashboard (data requirements first, then the advisory group). `issues.md`, `acceptance-checks.md`, and `telemetry-spec.md` cite these ids. Owners: `03` = `03-architecture` (BE), `04` = `04-dashboard`, `01` = `01-problem-framing`; `03 → 04` = BE builds it, dashboard shows it; `01 → 03` = 01 confirms the method, BE builds it. The data layer does not edit `dbt/`, `pipelines/`, `contracts/serving.yaml`, or `contracts/datasets.yaml`. Done = the listed AC turns `pass` and the listed DQ rules give the expected value.
 
 | ID | Owner | Change | Closes | Expected after fix |
 |---|---|---|---|---|
 | REQ-01 | 03 | Add `xg_team_matches`, `xg_coverage`, `r_xg_goals`, `r_xg_sot`, `xg_usable` to `silver.dim_season` ([rule](#-xg-usability-dqi-008)); `bq1_match_outliers.has_xg_data` = both xG non-null AND `xg_usable`; `xg_total` NULL when false; `z_shots_xg` then uses the non-xG axis. Keep raw xG in silver, never impute. | DQI-008, DQI-001 · DQ-015, DQ-016 · AC-12 | `xg_usable` false for `26` of `26` seasons; `has_xg_data` true for `0` matches (today `2,857`); `DQ-016` `0`; `DQ-015` `8` (warn, source) |
 | REQ-02 | 01 → 03 | BQ-1 scores the BQ's axes (goals, shots on target, cards, fouls; xG only per REQ-01) with z/IQR within season (or within era `<= 2012-13` / `>= 2013-14`), never pooled across `2013-14`; BQ-3 standardises `shot_conversion` the same way. 01 confirms the axis list. | DQI-014 · DQ-027 · AC-13 | no BQ-1 or BQ-3 statistic pools raw shots on target across `2012-13`/`2013-14`; `DQ-027` stays `1` (warn, source) |
 | REQ-03 | 03 | Ingest `DS-08` to `bronze.wiki_manager_changes`, validated by `contracts/schemas/wiki_manager_changes.schema.json`, with `_revision_id`, `_page_title`, `_fetched_at` on every row (`DL-04`). | DQI-007, DQI-003 (input) · AC-15 (input) · TB-3 | `278` rows, `26` seasons, `42` clubs; `26` of `26` revision ids equal `DS-08.pinning` |
-| REQ-04 | 03 | Rebuild `silver.dim_manager` and `silver.dim_manager_tenure` from `DS-08` per [the spec](#-manager-tenure-from-ds-08-dqi-007); `fact_match.home/away_tenure_id`, `fact_team_match.tenure_id` and `is_manager_change` from that assignment. Zenodo manager names stay only for the `DQ-017` cross-check. | DQI-007, DQI-003 · DQ-017, DQ-018 · AC-15 | `406` tenures; `19,760` of `19,760` team-matches assigned; `360` `is_manager_change` (`239` inside a season); `DQ-018` `0` (today `164`); `DQ-017` stays `137` (warn, source) |
-| REQ-05 | 03 → 04 | `gold.bq3_team_cusum`: `tenure_start_date` = `DS-08` appointment date (NULL for `spell_start`); add `is_caretaker` and `tenure_start_source`; `break_near_manager_change` only near a REQ-04 change, never at a team's first tenure in the data. Dashboard shows CC BY-SA attribution and the revision link on the BQ-3 page. | DQI-007 · AC-16 | `0` flagged breaks from a team's first tenure or from a Zenodo January boundary (today `10` and `66` of `87`) |
+| REQ-04 | 03 | Rebuild `silver.dim_manager` and `silver.dim_manager_tenure` from `DS-08` per [the spec](#-manager-tenure-from-ds-08-dqi-007); `fact_match.home/away_tenure_id`, `fact_team_match.tenure_id` and `is_manager_change` from that assignment. Zenodo manager names stay only for the `DQ-017` cross-check, renamed `fact_match.zenodo_home_manager_raw` / `zenodo_away_manager_raw` (today `home_manager_id` / `away_manager_id`, which look like `dim_manager` keys; full slug equal to the `DS-08` `manager_id` on only `12,554` of `18,067` team-matches). | DQI-007, DQI-003 · DQ-017, DQ-018 · AC-15 | `406` tenures; `19,760` of `19,760` team-matches assigned; `360` `is_manager_change` (`239` inside a season); `DQ-018` `0` (today `164`); `DQ-017` stays `137` (warn, source) |
+| REQ-05 | 03 → 04 | `gold.bq3_team_cusum`: `tenure_start_date` = `DS-08` appointment date (NULL for `spell_start`); add `is_caretaker` and `tenure_start_source`; `break_near_manager_change` only near a REQ-04 change, never at a team's first tenure in the data; an `unlisted_caretaker` gap tenure has `tenure_start_date` = the `DS-08` row's `vacancy_date` and `tenure_end_date` = its `appointment_date`. Dashboard shows CC BY-SA attribution and the revision link on the BQ-3 page. | DQI-007 · AC-16 | `0` flagged breaks at a team's first tenure or at a Zenodo January boundary with no `DS-08` event (today, of `87`: `10` first tenure, `50` January artefact; `16` more January starts happen to lie within 35 days of a `DS-08` event; AC-16 buckets) |
 | REQ-06 | 03 | `silver.fact_team_season_summary` computed from `fact_team_match` (`played`, `won`, `drawn`, `lost`, `goals_for`, `goals_against`, `goal_diff`, `points_from_results`, `position_from_results`); raw `Season*` kept as `raw_home_*`/`raw_away_*` with the [flags](#-season-standings-dqi-009); never "latest row". Points deductions wait for Q-05. | DQI-009, DQI-002 · DQ-019, DQ-020 · AC-18 | `DQ-020` `0` (today `13`); AC-18 `0` club-seasons differ on P/W/D/L/GF/GA; `DQ-019` stays `25` (warn, source) |
-| REQ-07 | 03 → 04 | Add `crowd_regime` (`closed_doors` / `capped` / `normal`) to `silver.fact_match` from a dated calendar seed with a cited source (Q-02); `is_closed_doors = (crowd_regime = 'closed_doors')`; BQ-4 reads only these, and `capped` follows Q-03. | DQI-013, DQI-004 · DQ-025, DQ-026 · AC-21 | `closed_doors` `387`, `capped` `85`, `normal` `9,408`; `DQ-026` `0` (today `148`); `DQ-025` stays `86` (warn, source) |
-| REQ-08 | 03 → 04 | Add `week_day_derived`, `is_week_day_mismatch`, `season_week_num` to `fact_match`, `team_match_no` to `fact_team_match`, `is_attendance_repeated` to `fact_match`. No model orders, partitions, or windows by `round_num`. Dashboard never labels `round_num` as a matchweek, shows `week_day_derived`, and never shows a flagged `attendance` as a crowd size. | DQI-010, DQI-011, DQI-012 · DQ-021, DQ-022, DQ-023, DQ-024 · AC-19, AC-20, AC-22 | `is_week_day_mismatch` `1,849`; `is_attendance_repeated` `514`; `team_match_no` `1..38` for `520` of `520` club-seasons; warn rules stay `8`, `1,849`, `203`, `514` (source) |
+| REQ-07 | 03 → 04 | Add `crowd_regime` (`closed_doors` / `capped` / `normal`) to `silver.fact_match` per the closed-doors rule in Hygiene Rules above: a dated window seed (source pending, Q-02) plus `attendance > 0` inside the December window; `is_closed_doors = (crowd_regime = 'closed_doors')`; BQ-4 reads only these, and `capped` follows Q-03. | DQI-013, DQI-004 · DQ-025, DQ-026 · AC-21 | `closed_doors` `447`, `capped` `25`, `normal` `9,408`; `DQ-026` `0` (today `88`); `DQ-025` stays `88` (warn, source) |
+| REQ-08 | 03 → 04 | Add `week_day_derived`, `is_week_day_mismatch`, `season_week_num` to `fact_match`, `team_match_no` to `fact_team_match`, `is_attendance_repeated` to `fact_match`. No model orders, partitions, or windows by `round_num`. Dashboard never labels `round_num` as a matchweek, shows `week_day_derived`, and never shows a flagged `attendance` as a crowd size. | DQI-010, DQI-011, DQI-012 · DQ-021, DQ-022, DQ-023, DQ-024 · AC-19, AC-20, AC-22 | `is_week_day_mismatch` `1,849`; `is_attendance_repeated` `514`; `team_match_no` `1..38` for `520` of `520` club-seasons; warn rules stay `26` (`DQ-021`, seasons), `1,849`, `203`, `514` (source) |
 | REQ-09 | 03 | Store `kickoff_ts` in UTC (convert from `Europe/London`) and keep the local time in its own column (`CLAUDE.md` §4); from `2019-20` use it only as a tie-break after `match_date` (`DQI-011`). | DQI-011 · AC-14 | AC-14 `0` rows where `kickoff_ts` ≠ the UTC conversion (today `4,559` BST rows) |
-| REQ-10 | 01 → 03 | Make the BQ-4 SPRT absorbing: freeze `sprt_decision` at the first bound crossing and record `decision_match_seq`; 01 confirms the stopping rule. | AC-24 · DQ-012 | `0` of `52` (season, mode) runs return to `continue` after a crossing (today `40`) |
 | REQ-11 | 03 | Implement every catalog rule as a `dbt test` whose name or `meta` carries the `DQ-xxx` id: `DQ-008`, `DQ-009`, `DQ-012`, and each `DQ-013`..`DQ-032` with empty `implemented_by`. | AC-26 | every `DQ-001`..`DQ-032` id has a test; `error` rules pass with `0`; `warn` rules report their `expected_violations` |
-| REQ-12 | 03 | Make `bq1_match_outliers.outlier_rank` deterministic: round `multi_axis_score` before ranking, tie-break by `match_id`. | AC-27 · DQ-010 | `0` rank differences between two fresh builds (today `91`..`110`) |
 | REQ-13 | 03 → 04 | `gold.dataset_meta`: one row per `gold.bq1`..`bq4` in every target (resolve the catalog name; the bq3 row is missing in `local_test`); add `xg_usable_seasons` next to `xg_non_null_pct`; `active_caveats` names `DQI-007`, `DQI-008`, `DQI-009`, `DQI-013`. Header badge must not imply xG is used. | DQI-007, DQI-008 · AC-28 | `4` rows; `xg_usable_seasons` `0` |
 | REQ-14 | 03 | Carry `_source_row_num` from staging into `silver.fact_match`, and `start_ds08_revision_id`, `start_ds08_season_id`, `start_ds08_row_num` into `dim_manager_tenure`. | DL-04 TB-1, TB-2 · DQ-024 (can then run on `fact_match`) | TB-1 `9,880` / `9,880` / `0`; TB-2 `320` / `320` / `0` |
-| REQ-15 | 03 | Git-ignore `dbt/target/`, `dbt/logs/`, `dbt/dbt_packages/`, and local `*.duckdb`. | `acceptance-checks.md` re-run | `git status` clean after a local `dbt build` |
 | REQ-16 | 03 | `ops.dq_results`: after `dbt test`, one row per test with `check_id` = `DQ-xxx`, `status`, `severity`, plus new nullable columns `rows_checked`, `rows_failed`. | `telemetry-spec.md` G-4, G-5 · DL-07 | one row per `DQ-001`..`DQ-032` per run; `DQ-006` `rows_failed = 1`, `DQ-013` `3` |
 | REQ-17 | 03 | `ops.pipeline_runs`: one row per silver table after `dbt run`, one per `gold.<table>` at promote, one for the bq3 build, and a `failed` row with `error_message` for every stage that raises. | `telemetry-spec.md` G-2, G-3, G-6 | row-flow table of `telemetry-spec.md` (e.g. `silver.fact_team_match` `9,880` → `19,760`, `0` rejected) |
 | REQ-18 | 03 | Create `ops.*` with the contracted partitions (`run_date`, `metric_date`); list the columns of the three `ops.*` views as `fields` in `serving.yaml`; wrap telemetry writes so a failed ops write never masks the stage result. | `telemetry-spec.md` G-7, G-8, G-9 | three partitioned tables; BI smoke test checks the `ops.*` fields |
 | REQ-19 | 03 | Write `ops.system_metrics` (CPU, memory, disk per container), or drop the view and the container chart from `DL-07`. | `telemetry-spec.md` G-1 | at least one sample per container at job start and end, every `30 s` while a job runs |
+
+**Advisory (not data requirements).** Method or engineering calls found while checking the build; ids kept so links stay valid. They do not block the data DoD.
+
+| ID | Owner | Change | Closes | Expected after fix |
+|---|---|---|---|---|
+| REQ-10 | 01 → 03 (pending 01) | Make the BQ-4 SPRT absorbing: freeze `sprt_decision` at the first bound crossing and record `decision_match_seq`; 01 confirms the stopping rule. | AC-24 | `0` of `52` (season, mode) runs return to `continue` after a crossing (today `40`) |
+| REQ-12 | 03 (advisory) | Make `bq1_match_outliers.outlier_rank` deterministic: round `multi_axis_score` before ranking, tie-break by `match_id`. | AC-27 | `0` rank differences between two fresh builds (today `91`..`110`) |
+| REQ-15 | 03 (advisory) | Git-ignore `dbt/target/`, `dbt/logs/`, `dbt/dbt_packages/`, and local `*.duckdb`. | `acceptance-checks.md` re-run | `git status` clean after a local `dbt build` |
 
 ## 🧪 Reproduce
 
@@ -192,7 +201,7 @@ DuckDB, on Silver as built today (`fact_match`, `fact_team_match`) and on `bronz
 
 ```sql
 -- DQI-007: Zenodo manager changes inside a team-season, and how many fall on a new calendar year
--- (today's fact_team_match.manager_id is the Zenodo slug; after REQ-04 use fact_match.home/away_manager_id)
+-- (today's fact_team_match.manager_id is the Zenodo slug; after REQ-04 use fact_match.zenodo_home/away_manager_raw)
 WITH t AS (SELECT team_id, season_id, match_date, manager_id,
              LAG(manager_id) OVER w AS prev_m, LAG(match_date) OVER w AS prev_d
            FROM silver.fact_team_match WINDOW w AS (PARTITION BY season_id, team_id ORDER BY match_date, kickoff_ts, match_id))
@@ -235,10 +244,14 @@ Tenure assignment (reference implementation of the spec above; on the real data 
 
 ```sql
 CREATE MACRO mslug(x) AS trim(lower(regexp_replace(strip_accents(regexp_replace(x, '\(.*?\)', '', 'g')), '[^a-zA-Z0-9]+', '_', 'g')), '_');
+CREATE TEMP TABLE int_team_match_base AS                  -- staging unpivoted; no dependency on fact_match / fact_team_match
+SELECT match_id, season_id, match_date, kickoff_ts, home_team_id AS team_id FROM staging.stg_zenodo_epl_matches
+UNION ALL
+SELECT match_id, season_id, match_date, kickoff_ts, away_team_id FROM staging.stg_zenodo_epl_matches;
 CREATE TEMP TABLE ts AS                                   -- contiguous EPL spells of a club
 SELECT team_id, season_id,
        dense_rank() OVER (ORDER BY season_id) - row_number() OVER (PARTITION BY team_id ORDER BY season_id) AS spell_key
-FROM (SELECT DISTINCT team_id, season_id FROM silver.fact_team_match);
+FROM (SELECT DISTINCT team_id, season_id FROM int_team_match_base);
 CREATE TEMP TABLE ev AS                                   -- DS-08 rows placed in a spell
 SELECT row_number() OVER (ORDER BY w.season_id, w._source_row_num) AS ds08_row, ts.team_id, ts.spell_key,
        w.vacancy_date::DATE AS vacancy_date, w.appointment_date::DATE AS appointment_date,
@@ -246,7 +259,7 @@ SELECT row_number() OVER (ORDER BY w.season_id, w._source_row_num) AS ds08_row, 
 FROM bronze.wiki_manager_changes w
 JOIN ts ON ts.team_id = trim(lower(regexp_replace(w.team, '[^a-zA-Z0-9]+', '_', 'g')), '_') AND ts.season_id = w.season_id;
 CREATE TEMP TABLE seg AS                                  -- each team-match -> manager segment
-WITH m AS (SELECT f.*, ts.spell_key FROM silver.fact_team_match f JOIN ts USING (team_id, season_id)),
+WITH m AS (SELECT f.*, ts.spell_key FROM int_team_match_base f JOIN ts USING (team_id, season_id)),
 last_ev AS (SELECT m.match_id, m.team_id, arg_max(e.ds08_row, (e.vacancy_date, e.appointment_date, e.ds08_row)) AS ds08_row
             FROM m JOIN ev e ON e.team_id = m.team_id AND e.spell_key = m.spell_key AND e.vacancy_date < m.match_date
             GROUP BY ALL),
@@ -272,4 +285,11 @@ b AS (SELECT *, (prev_seg IS NULL OR (seg_key <> prev_seg AND NOT (manager_id = 
 g AS (SELECT *, sum(is_new::INT) OVER (PARTITION BY team_id ORDER BY match_date, kickoff_ts, match_id) AS tenure_no FROM b)
 SELECT *, team_id || '_' || manager_id || '_' || dense_rank() OVER (PARTITION BY team_id, manager_id ORDER BY tenure_no) AS tenure_id,
        (is_new AND prev_seg IS NOT NULL) AS is_manager_change FROM g;
+-- Zenodo names vs the assignment above (last slug token, full slug): 18067, 13366, 12554
+WITH z AS (SELECT match_id, home_team_id AS team_id, mslug(home_manager_raw) AS z FROM staging.stg_zenodo_epl_matches
+           UNION ALL SELECT match_id, away_team_id, mslug(away_manager_raw) FROM staging.stg_zenodo_epl_matches)
+SELECT count(*), count(*) FILTER (WHERE split_part(z, '_', -1) = split_part(t.manager_id, '_', -1)),
+       count(*) FILTER (WHERE z = t.manager_id)
+FROM team_match_tenure t JOIN z USING (match_id, team_id)
+WHERE t.manager_id NOT IN ('unknown', 'unlisted_caretaker');
 ```

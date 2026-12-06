@@ -150,14 +150,14 @@ Requirements for `03-architecture` (BE). Nothing here is a change to code made b
 | G-10 | Envelope `ts, run_id, job, layer, dataset, metric, value, unit, labels{}` of the previous spec | not implemented; the code uses wide tables | superseded by the three table specs above; the envelope remains only as the long layout of `ops.system_metrics` | — (superseded) |
 
 ## 📈 What DL-07 needs from `ops.*`
-Reference: `starter/infra/superset/register.py` data-health panels (read only). The starter's four panels and their project-team equivalent:
+The four data-health panels DL-07 needs and where each reads from:
 
-| Starter panel | Source | Needs here | Available today? |
-|---|---|---|---|
-| DQ rule violations per rule id (bar) | `gold.dq_results` (`rule_id`, `violations`) | `ops.dq_results` `check_id`, `rows_failed`, `status`, `severity` | no: G-4, G-5 (`REQ-16`) |
-| xG coverage and usability per season | `gold.dq_xg_seasons` | not an `ops.*` need; xG usability comes from the `silver.dim_season` xG gate columns (DQI-008, `DQ-015`) | no (outside DL-06; `REQ-01`) |
-| Ingest checks: rows in, to bronze, to quarantine, sha256 | `ops.ingest_checks` | `ops.pipeline_runs` Bronze row (`records_in/out/rejected`) | yes for counts; no file hash column |
-| Pipeline runs, latest first | `ops.pipeline_runs` (`finished_at`, `asset`, `seconds`, `rows_out`) | `ops.pipeline_runs` (`ended_at`, `dataset`, `duration_s`, `records_out`) | partly: only 3 writers (G-2, G-3: `REQ-17`) |
+| Panel | Needs here | Available today? |
+|---|---|---|
+| DQ rule violations per rule id (bar) | `ops.dq_results` `check_id`, `rows_failed`, `status`, `severity` | no: G-4, G-5 (`REQ-16`) |
+| xG coverage and usability per season | not an `ops.*` need; xG usability comes from the `silver.dim_season` xG gate columns (DQI-008, `DQ-015`) | no (outside DL-06; `REQ-01`) |
+| Ingest checks: rows in, to bronze, to quarantine, sha256 | `ops.pipeline_runs` Bronze row (`records_in/out/rejected`) | yes for counts; no file hash column |
+| Pipeline runs, latest first | `ops.pipeline_runs` (`ended_at`, `dataset`, `duration_s`, `records_out`) | partly: only 3 writers (G-2, G-3: `REQ-17`) |
 
 DL-07 charts and the columns each reads (all four panels render from existing columns once G-2..G-5 land):
 | Chart | Table | Columns |

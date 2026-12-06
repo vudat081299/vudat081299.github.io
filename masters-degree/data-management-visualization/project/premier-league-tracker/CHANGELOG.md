@@ -8,6 +8,17 @@ Append-only, newest first.
 - Impact: ...
 ```
 
+## 🩹 2026-12-06 · data layer v0.5.1 · PATCH
+- Changes:
+  - Crowd regime from match dates (`DQI-013`): `447` closed doors, `25` capped, `9,408` normal; `DQ-026` current build `88`, `DQ-025` `88` (`86` + `2`); window dates pending a pinned source (`Q-02`).
+  - `DQI-008`: xG from `2019-20` is not attributable to its match (origin unknown), with a query against alternative pairings; `xg_usable` gate drops the `>= 20` term.
+  - Tenure spec builds `silver.int_team_match_base` from staging, so `dim_manager_tenure` no longer depends on `fact_team_match`; Zenodo manager columns renamed `zenodo_home_manager_raw` / `zenodo_away_manager_raw`; Zenodo cross-check `13,366` of `18,067`.
+  - `DQI-007`: continuing clubs never change manager name at a season boundary (`0` of `425`); `DQI-009`: the `5` deduction rows come from `2` official deductions.
+  - `REQ-10`, `REQ-12`, `REQ-15` moved to an advisory group, outside the data-layer definition of done; `DL-09` now `15` pass, `7` fail, `4` warn, `2` pending 01, `1` advisory.
+  - `contracts/dq-rules.yaml` severity policy: `error` also covers source invariants all `26` seasons satisfy today whose breach would corrupt a BQ output (`DQ-003`..`DQ-005`, `DQ-030`, `DQ-031`).
+  - No starter references left in `docs/02-data-layer/`; `DS-08` User-Agent contact is the project repository URL (`Q-06`).
+- Impact: BE (`03`) re-reads `REQ-04`, `REQ-05`, `REQ-07`, `REQ-08`; no code, `serving.yaml`, or `datasets.yaml` change in this release.
+
 ## ✨ 2026-12-06 · data layer v0.5.0 · MINOR
 - Changes:
   - Added source `DS-08` (Wikipedia "Managerial changes" pages, CC BY-SA 4.0, `26` pinned revision ids) with `contracts/schemas/wiki_manager_changes.schema.json`; manager tenures are specified from `DS-08` instead of Zenodo manager names.

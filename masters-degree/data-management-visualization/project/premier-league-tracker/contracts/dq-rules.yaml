@@ -1,7 +1,9 @@
 # DL-05 · DQ Rules — mapped 1:1 to `dbt test` (WAP gate on silver.* and gold_staging.*).
 # dimension: completeness | uniqueness | validity | freshness | volume | consistency
 # severity: error (halts gold_staging -> gold promote) | warn (logs to ops.dq_results + alerts)
-#   warn  = true source defect that we keep and flag; error = broken key or invariant of our own tables.
+#   warn  = true source defect that we keep and flag.
+#   error = broken key or invariant of our own tables, or a source invariant that all 26 seasons satisfy today
+#           and whose breach would corrupt a BQ output (DQ-003, DQ-004, DQ-005, DQ-030, DQ-031).
 # expected_violations: measured on DS-01 EPL_Match_Data_2000_2026.csv (9,880 rows); evidence and SQL in docs/02-data-layer/issues.md.
 #   For a rule on a model that 03 still has to change, `current_build` is the count the current dbt model would give.
 # guards: DQI-xxx it watches (docs/02-data-layer/issues.md); implemented_by: dbt test that runs it (empty = 03 to add, REQ-11).
@@ -127,8 +129,9 @@ rules:
     columns: [season_id, xg_team_matches, xg_coverage, r_xg_goals, r_xg_sot, xg_usable]
     dimension: validity
     description: >-
-      xG usable per season. xg_usable = COALESCE(xg_team_matches >= 20 AND xg_coverage >= 0.95 AND corr(xg_for, goals_for) >= 0.3
+      xG usable per season. xg_usable = COALESCE(xg_coverage >= 0.95 AND corr(xg_for, goals_for) >= 0.3
       AND corr(xg_for, shots_on_target_for) >= 0.3, FALSE), one value per team-match (xg_coverage = xg_team_matches / 760).
+      Thresholds: 0.95 keeps partial seasons out (2018-19: 0.520); 0.3 is about half the 2018-19 correlations (0.558, 0.647).
       The test fails one row per season that has any xG but is not usable.
     check: xg_team_matches > 0 AND NOT xg_usable
     severity: warn
@@ -152,8 +155,8 @@ rules:
     status: draft
 
   - id: DQ-017
-    dataset: silver.fact_team_match  # with the Zenodo slugs silver.fact_match.home_manager_id / away_manager_id
-    columns: [season_id, team_id, home_manager_id, away_manager_id]
+    dataset: silver.fact_team_match  # with the Zenodo names silver.fact_match.zenodo_home_manager_raw / zenodo_away_manager_raw (REQ-04)
+    columns: [season_id, team_id, zenodo_home_manager_raw, zenodo_away_manager_raw]
     dimension: consistency
     description: club-seasons where Zenodo manager names and DS-08 Wikipedia disagree on "changed manager in season" (source defect, flagged)
     check: zenodo_in_season_change <> ds08_in_season_change per (season_id, team_id); Zenodo change = name differs from the club's previous match of the same season; DS-08 event = vacancy_date after the club's first and on or before its last match of the season
@@ -173,9 +176,9 @@ rules:
       (tenure_start_date = appointment_date) or 'unlisted_caretaker' (tenure_start_date = vacancy_date), and first_match_date =
       the club's first match after that row's vacancy_date and, for 'ds08_appointment', on or after its appointment_date
       (spec: docs/02-data-layer/data-model.md, Manager tenure from DS-08; 239 in-season tenure starts on the reference implementation)
-    check: first_match_date > first match of the club in the season AND (start_source NOT IN ('ds08_appointment', 'unlisted_caretaker') OR first_match_date <> first club match with match_date > vacancy_date AND (start_source = 'unlisted_caretaker' OR match_date >= appointment_date))
+    check: (first_match_date > first match of the club in the season) AND ((start_source NOT IN ('ds08_appointment', 'unlisted_caretaker')) OR (first_match_date <> (first club match with match_date > vacancy_date AND (start_source = 'unlisted_caretaker' OR match_date >= appointment_date))))
     severity: error
-    expected_violations: 0  # after REQ-04; current_build: 164 of 168 Zenodo-derived in-season boundaries are not the club's first match on or after any DS-08 appointment_date (exact placement; 4 are)
+    expected_violations: 0  # after REQ-04; the rule can run only once REQ-04/REQ-14 add start_source and start_ds08_*. current_build is measured with the exact-placement definition instead: 164 of 168 Zenodo-derived in-season boundaries are not the club's first match on or after any DS-08 appointment_date (4 are)
     guards: [DQI-007, DQI-003]
     implemented_by: ""
     requirement: REQ-04
@@ -203,7 +206,7 @@ rules:
     description: published standings equal the aggregation of silver.fact_team_match (points_from_results = 3W + D; official deductions are not modelled, open question Q-05)
     check: summary row IS DISTINCT FROM (count, sum(win), sum(draw), sum(loss), sum(goals_for), sum(goals_against), 3*win+draw) of fact_team_match per (season_id, team_id)
     severity: error
-    expected_violations: 0  # after REQ-06; current_build (latest row per club-season): 13 club-seasons wrong on W/D/L/GF/GA (2024-25 10, 2001-02 1, 2002-03 1, 2009-10 1); 20 differ on P/W/D/L/GF/GA/Pts/Pos (AC-18) = those 13 + 2 raw position errors + 5 official deductions
+    expected_violations: 0  # after REQ-06; current_build (latest row per club-season): 13 club-seasons wrong on W/D/L/GF/GA (2024-25 10, 2001-02 1, 2002-03 1, 2009-10 1); 20 differ on P/W/D/L/GF/GA/Pts/Pos (AC-18) = those 13 + 2 raw position errors + 5 rows from 2 official deductions (2009-10 portsmouth -9 points; 2023-24 everton -8 seen as its position, which shifts bournemouth, fulham, wolves one place)
     guards: [DQI-009, DQI-002]
     implemented_by: ""
     requirement: REQ-06
@@ -211,12 +214,14 @@ rules:
 
   - id: DQ-021
     dataset: silver.fact_match
-    columns: [season_id, round_num]
+    columns: [season_id, team_id, round_num]
     dimension: validity
-    description: round_num is a matchweek only if a season has 38 distinct values; seasons that fail must not be ordered or bucketed by round_num (no silver/gold model may)
-    check: count(DISTINCT round_num) <> 38 per season_id
+    description: >-
+      round_num would be a matchweek only if a season has 38 distinct values AND no team plays twice in one round_num.
+      No season passes, so no silver/gold model may order, partition, or bucket by round_num (REQ-08).
+    check: per season_id, count(DISTINCT round_num) <> 38 OR any (team_id, round_num) with more than 1 match
     severity: warn
-    expected_violations: 8  # seasons: 2005-06 (37), 2019-20..2025-26 (24..35)
+    expected_violations: 26  # seasons; 8 with <> 38 distinct values (2005-06: 37, 2019-20..2025-26: 24..35); all 26 have team-round repeats (2,316 team-round pairs: 593 before 2019-20, 1,723 from 2019-20)
     guards: [DQI-010]
     implemented_by: ""
     requirement: REQ-08
@@ -239,21 +244,21 @@ rules:
     dataset: silver.fact_match
     columns: [match_date, kickoff_ts]
     dimension: validity
-    description: Tue-Thu kickoff before 17:00 on a non-holiday date (excl. 26 Dec-3 Jan and Jun-Jul 2020); signals Time misaligned with the date
+    description: Tue-Thu kickoff before 17:00 on a non-holiday date (excl. 26 Dec-3 Jan and Jun-Jul 2020); signals a Time that does not belong to the date
     check: dayname(match_date) IN (Tue, Wed, Thu) AND kickoff time < '17:00' AND NOT holiday window
     severity: warn
     expected_violations: 203  # 3 before 2019-20; 200 in 2019-20..2025-26 (18, 34, 27, 30, 29, 31, 31)
     guards: [DQI-011]
     implemented_by: ""
-    requirement: REQ-09
+    requirement: REQ-08
     status: draft
 
   - id: DQ-024
-    dataset: silver.stg_zenodo_epl_matches  # needs _source_row_num (file order); moves to silver.fact_match.is_attendance_repeated after REQ-14
+    dataset: staging.stg_zenodo_epl_matches  # needs _source_row_num (file order); moves to silver.fact_match.is_attendance_repeated after REQ-14
     columns: [_source_row_num, home_team_id, attendance, match_date]
     dimension: validity
-    description: non-zero attendance equal to the previous file row's for a different home club, outside the COVID capped windows (source defect, flagged)
-    check: attendance > 0 AND attendance = LAG(attendance) OVER (ORDER BY _source_row_num) AND home_team_id <> LAG(home_team_id) AND match_date NOT IN capped windows
+    description: non-zero attendance equal to the previous file row's for a different home club, outside crowd_regime = 'capped' (source defect, flagged)
+    check: attendance > 0 AND attendance = LAG(attendance) OVER (ORDER BY _source_row_num) AND home_team_id <> LAG(home_team_id) AND crowd_regime <> 'capped'
     severity: warn
     expected_violations: 514  # 2009-10 3, 2019-20 172, 2021-22 34, 2023-24 83, 2024-25 110, 2025-26 112 (7 cap values in 2020-21 excluded)
     guards: [DQI-012]
@@ -265,10 +270,10 @@ rules:
     dataset: silver.fact_match
     columns: [match_date, crowd_regime, attendance]
     dimension: validity
-    description: attendance > 0 recorded for a match the crowd calendar marks closed_doors (source defect, flagged)
-    check: crowd_regime = 'closed_doors' AND attendance > 0
+    description: attendance disagrees with crowd_regime (source defect, flagged) - a crowd recorded for a closed_doors match, or 0 recorded for a capped match
+    check: (crowd_regime = 'closed_doors' AND attendance > 0) OR (crowd_regime = 'capped' AND attendance = 0)
     severity: warn
-    expected_violations: 86  # all in the 2019-20 restart (2020-06-17..2020-07-26), max 63,328
+    expected_violations: 88  # 86 closed_doors with a crowd, all in the 2019-20 restart (2020-06-17..2020-07-26, max 63,328); 2 capped with 0 in the May 2021 window (match pages list 3,387 and 5,096)
     guards: [DQI-013, DQI-004]
     implemented_by: ""
     requirement: REQ-07
@@ -279,11 +284,12 @@ rules:
     columns: [match_date, crowd_regime, is_closed_doors]
     dimension: consistency
     description: >-
-      is_closed_doors follows the dated crowd calendar, not Attendance. crowd_regime = closed_doors for 2020-06-17..2021-05-23
-      except capped (2020-12-02..2021-01-03, 2021-05-17..2021-05-23); normal otherwise.
+      is_closed_doors follows crowd_regime, not Attendance alone. crowd_regime: normal outside 2020-06-17..2021-05-23; inside it
+      closed_doors, except 2020-12-02..2021-01-03 (capped when attendance > 0, Tier 1/2 grounds only) and 2021-05-17..2021-05-23 (all capped).
+      Window dates are a reference pending a cited, pinned source (Q-02 in docs/02-data-layer/AGENTS.md).
     check: is_closed_doors IS DISTINCT FROM (crowd_regime = 'closed_doors')
     severity: error
-    expected_violations: 0  # after REQ-07 (closed_doors 387, capped 85, normal 9,408); current_build (is_closed_doors = attendance = 0): 148 = 86 closed_doors matches with attendance > 0 not flagged + 62 capped matches with attendance 0 flagged
+    expected_violations: 0  # after REQ-07 (closed_doors 447, capped 25, normal 9,408); current_build (is_closed_doors = attendance = 0): 88 = 86 closed_doors matches with attendance > 0 not flagged + 2 capped May 2021 matches with attendance 0 flagged
     guards: [DQI-013, DQI-004]
     implemented_by: ""
     requirement: REQ-07
@@ -332,7 +338,7 @@ rules:
     dimension: volume
     description: 380 matches per season and 19 home + 19 away matches per club-season (BQ-3 and BQ-4 sequences)
     check: count(*) <> 380 per season_id OR count(*) <> 19 per (season_id, home_team_id) OR count(*) <> 19 per (season_id, away_team_id)
-    severity: error
+    severity: error  # source invariant (26 of 26 seasons today); a missing or extra match shifts every later BQ-3/BQ-4 sequence step
     expected_violations: 0
     guards: []
     implemented_by: ""
@@ -344,14 +350,14 @@ rules:
     dimension: validity
     description: match_date lies between 1 July of the season's start year and 31 August of the next year
     check: match_date < make_date(start_year, 7, 1) OR match_date > make_date(start_year + 1, 8, 31)
-    severity: error
+    severity: error  # source invariant (26 of 26 seasons today); a match outside its season window breaks the per-season BQ-3/BQ-4 order
     expected_violations: 0
     guards: []
     implemented_by: ""
     status: draft
 
   - id: DQ-032
-    dataset: silver.stg_zenodo_epl_matches
+    dataset: staging.stg_zenodo_epl_matches
     columns: [match_time]
     dimension: validity
     description: raw Time not in HH:MM form (repaired by RTRIM(Time, ':')); counts repairs
