@@ -7,7 +7,7 @@
 | `_ingested_at` | timestamp UTC | Ingest time |
 | `_run_id` | string | ID of the job run that produced the record (Dagster `run_id`) |
 | `_schema_version` | string | Version of the DL-02 contract used for validation |
-| `_source_row_num` | integer | 1-based row of the record in its source unit: CSV data line for `DS-01` (file line − 1 header line); row of the parsed "Managerial changes" table of one page, in page order, for `DS-08` |
+| `_source_row_num` | integer | 1-based row of the record in its source unit: CSV data line for `DS-01` (file line − 1 header line); kept row of the "Managerial changes" section of one page for `DS-08`, continuous across its tables in page order (`DS-08.parse_rules.source_row_num` in `contracts/sources.yaml`) |
 | `_event_ts` | timestamp UTC | Event time / `kickoff_time` (batch and Phase 2 stream) |
 
 ### `DS-08` extra provenance (Wikipedia, CC BY-SA 4.0)
@@ -18,7 +18,7 @@
 | `_fetched_at` | timestamp UTC | HTTP fetch time of the cached page (fetch manifest, action `fetched`); a run that parses the cache keeps the original fetch time |
 
 - Exact text of any `DS-08` row: `https://en.wikipedia.org/w/index.php?oldid=<_revision_id>`, section "Managerial changes", row `_source_row_num`.
-- A changed `_revision_id` is a new source version: compare revision ids before comparing counts across runs.
+- BE fetches each season at its pinned revision (`https://en.wikipedia.org/w/index.php?oldid=<pinned id>`), never the live page. A new `_revision_id` is a new source version, adopted only through 02 by updating `DS-08.pinning.pinned_revisions`.
 - Contract: `contracts/schemas/wiki_manager_changes.schema.json` requires all `DS-08` provenance columns; `278` of `278` parsed rows of the reference run pass once these columns are attached.
 
 ## 🌿 Lineage
@@ -58,8 +58,8 @@ A Gold row must lead back to one source row without guessing. Run after every pr
 | Check | Path | Pass condition |
 |---|---|---|
 | TB-1 Gold → CSV row | `gold.bq1..bq4` row → `match_id` → `silver.fact_match` (`_run_id`, `_source_row_num`) → `bronze.zenodo_epl_matches_raw` same keys → line `_source_row_num + 1` of the landed CSV of that run | every Gold `match_id` resolves to exactly `1` bronze row (`9,880` of `9,880`), and `HomeGoal`/`AwayGoal` of that row equal the Silver goals |
-| TB-2 Gold → wiki revision | `gold.bq3_team_cusum.tenure_id` → `silver.dim_manager_tenure` (`start_ds08_revision_id`, `start_ds08_season_id`, `start_ds08_row_num`) → `bronze.wiki_manager_changes` same keys | every tenure with `start_source` in (`ds08_appointment`, `unlisted_caretaker`) (`320` of `406`) resolves to exactly `1` bronze row whose `appointment_date` (or `vacancy_date` for a gap) equals `tenure_start_date`; the other `86` have `start_source = 'spell_start'` and NULL keys |
-| TB-3 Pinned revisions | `bronze.wiki_manager_changes._revision_id` per `season_id` vs `DS-08.pinning.pinned_revisions` | `26` of `26` seasons equal (reference run: fetch manifest and parsed pages agree for `26` of `26`) |
+| TB-2 Gold → wiki revision | `gold.bq3_team_cusum.tenure_id` → `silver.dim_manager_tenure` (`start_ds08_revision_id`, `start_ds08_season_id`, `start_ds08_row_num`, `REQ-14`) → `bronze.wiki_manager_changes` same keys | runs as `DQ-018` in `contracts/dq-rules.yaml` (same join); no separate query |
+| TB-3 Pinned revisions | `bronze.wiki_manager_changes._revision_id` per `season_id` vs `DS-08.pinning.pinned_revisions` | every season equals its pinned id (the fetch is by `oldid`, so a mismatch is a fetch or parse error); counts at the expected value of `REQ-03` in `data-model.md` |
 
 ```sql
 -- TB-1 (needs _source_row_num on silver.fact_match: REQ-14 in data-model.md)
@@ -69,15 +69,4 @@ FROM gold.bq1_match_outliers g
 JOIN silver.fact_match f USING (match_id)
 LEFT JOIN bronze.zenodo_epl_matches_raw b ON b._run_id = f._run_id AND b._source_row_num = f._source_row_num;
 -- expect 9880, 9880, 0
-
--- TB-2 (needs start_ds08_* on silver.dim_manager_tenure: REQ-14)
-SELECT count(*) FILTER (WHERE t.start_source <> 'spell_start') AS traced,
-       count(w._source_row_num) AS resolved,
-       count(*) FILTER (WHERE t.tenure_start_date <> CASE t.start_source WHEN 'unlisted_caretaker'
-                         THEN w.vacancy_date::DATE ELSE w.appointment_date::DATE END) AS date_mismatch
-FROM silver.dim_manager_tenure t
-LEFT JOIN bronze.wiki_manager_changes w
-  ON w._revision_id = t.start_ds08_revision_id AND w.season_id = t.start_ds08_season_id
- AND w._source_row_num = t.start_ds08_row_num;
--- expect 320, 320, 0
 ```

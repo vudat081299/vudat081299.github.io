@@ -5,25 +5,25 @@ Defines external sources, validation schemas, canonical data modeling, lineage, 
 ## 📦 Artifacts
 ```text
 contracts/
-├── sources.yaml          # DL-01 — source registry: DS-01 Zenodo, DS-08 Wikipedia managerial changes
+├── sources.yaml          # DL-01 — source registry: DS-01 Zenodo, DS-08 Wikipedia managerial changes (parse rules, team map)
 ├── schemas/              # DL-02 — raw ingestion JSON Schemas (zenodo_epl_matches, wiki_manager_changes)
-└── dq-rules.yaml         # DL-05 — DQ rules DQ-001..032 executed via `dbt test`
+└── dq-rules.yaml         # DL-05 — DQ rules DQ-001..030 (withdrawn ids listed in the file) executed as tests
 
 docs/02-data-layer/
 ├── AGENTS.md             # Domain scope, I/O, rules, DoD, open questions
-├── data-model.md         # DL-03 — Bronze/Silver/Gold/Ops grain, PKs, entity resolution, required changes REQ-xx
+├── data-model.md         # DL-03 — Bronze/Silver/Gold/Ops grain, PKs, entity resolution, required changes REQ-xx (data, advisory, order of work)
 ├── data-dictionary.md    # DL-03 companion — the 85 raw DS-01 columns, measured
 ├── provenance.md         # DL-04 — provenance envelope, quarantine/, lineage, trace-back checks
 ├── telemetry-spec.md     # DL-06 — ops.* tables, structured logs, alerts
 ├── issues.md             # DL-08 — DQ issue log DQI-001..014 with reproduce queries
-└── acceptance-checks.md  # DL-09 — data acceptance checks AC-01..29 on BE's build
+└── acceptance-checks.md  # DL-09 — data acceptance checks AC-01..29 (withdrawn ids listed in the file) on BE's build
 
 bi/superset/ops/          # DL-07 — exported Superset Data Health dashboard
 ```
 
 ## 🐾 Workflow
 1. Register verified sources in `contracts/sources.yaml` and add matching JSON Schemas in `contracts/schemas/`.
-2. Maintain table grains and canonical entity resolution in `data-model.md`; list every change BE or dashboard must make as one `REQ-xx` there.
+2. Maintain table grains and canonical entity resolution in `data-model.md`; list every change BE or dashboard must make as one `REQ-xx` there, data or advisory, in the order of work.
 3. Map declarative DQ rules in `contracts/dq-rules.yaml` 1:1 to `dbt test`.
 4. Log each data defect in `issues.md` with its measured count and a reproduce query.
 5. Re-run `acceptance-checks.md` on each BE build; a failed check points to its `REQ-xx`.

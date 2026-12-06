@@ -8,6 +8,17 @@ Append-only, newest first.
 - Impact: ...
 ```
 
+## 🩹 2026-12-06 · data layer v0.5.3 · PATCH
+- Changes:
+  - Scope cut to what BQ-1..BQ-4 need. Withdrawn ids, never reused: `DQ-014`, `DQ-015`, `DQ-017`, `DQ-019`..`DQ-025`, `DQ-029`, `DQ-031`, `DQ-032`; `AC-18`, `AC-19`, `AC-20`, `AC-22`. Each owning file lists them once.
+  - Advisory REQs (no BQ effect, BE may skip): `REQ-06` (narrowed: do not serve raw `Season*` columns), `REQ-09`, `REQ-10`, `REQ-12`, `REQ-15`, `REQ-18`, `REQ-19`; `AC-14` follows `REQ-09`. `REQ-02` is BQ-1 only; `REQ-08` is narrowed to `team_match_no` on `fact_team_match`.
+  - Order of work in `data-model.md`: `REQ-03` → `REQ-04` + `REQ-14` → `REQ-05` → `REQ-08`; `REQ-07` → `REQ-13`; `REQ-01`/`REQ-02` → `REQ-13`; `REQ-11`, `REQ-16`, `REQ-17` last.
+  - Data-role defaults, now rules: BQ-1 uses no xG (`DQ-016` rewritten, `dim_season` xG gate columns dropped), standardises within season, and BE adds shots on target and fouls as axes until 01 answers `Q-04`; `shot_conversion` is goals / shots, so `DQI-014` affects BQ-1 only; BQ-3 manager changes come from `DS-08`, a club's first match after returning to the league is not a manager change, `fact_team_match.manager_id` is the `DS-08` `manager_id`; if `DS-08` is rejected (`Q-08`), BQ-3 drops the manager overlay and keeps team CUSUM; crowd windows stay as cited.
+  - `DS-08` in `contracts/sources.yaml`: `parse_rules` (section, stripped elements, column keywords, rowspans, dropped rows, dates, interim flags, `_source_row_num`, null handling), `team_map` (Wikipedia club name → Zenodo team name, with the normalisation rule), and `be_notes` (files and image packages for `REQ-03`); BE fetches each season at its pinned revision (`oldid`), never the live page, and a newer revision is adopted only through 02; User-Agent from env var `WIKI_USER_AGENT`; `measured:` SQL and retry detail removed. Schema descriptions state the null handling.
+  - `provenance.md`: `TB-2` runs as `DQ-018`; `TB-3` checks every season against its pinned revision and `REQ-03`'s expected value.
+  - Open questions: `Q-01`, `Q-02`, `Q-05`, `Q-06` removed; `Q-03`, `Q-04`, `Q-07` carry a default and an owner (`Q-07`'s default chosen by data role, 04 confirms); `Q-08` added (accept `DS-08` as a second source); a note for 01 on referee spelling variants.
+- Impact: BE (`03`) can build `REQ-03` from `contracts/sources.yaml` alone and follows the order of work; 01 answers `Q-03`, `Q-04`, `Q-08`; 04 answers `Q-07`; no code, `serving.yaml`, or `datasets.yaml` change in this release.
+
 ## 🩹 2026-12-06 · data layer v0.5.2 · PATCH
 - Changes:
   - Crowd regime from the match date only (`DQI-013`): `capped` renamed `limited` and covers both partial-crowd windows in full, because the file records `0` for matches that had crowds (sources cited in `DQI-013`); totals `closed_doors` `387`, `limited` `85`, `normal` `9,408`.

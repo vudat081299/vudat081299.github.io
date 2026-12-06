@@ -21,37 +21,37 @@ Status words: **pass** = data correct for the BQ; **fail** = wrong data reaches 
 
 | ID | What | Expected (source of truth) | Result on `d3fff27` | Status | Link | Owner to fix |
 |---|---|---|---|---|---|---|
-| AC-01 | Bronze volume | `9,880` rows, `9,880` distinct `_source_row_num` (CSV) | `9,880` / `9,880` | pass | DS-01 | 03-architecture |
-| AC-02 | dbt build on real data | builds with `ERROR=0` | `PASS=58 WARN=2 ERROR=0` | pass | DQ-001..012 | 03-architecture |
-| AC-03 | `silver.fact_match` grain | `9,880` rows; `match_id` unique; no row lost to dedup (CSV has `9,880` distinct `(Season, HomeTeam, AwayTeam)`) | `9,880` rows, `9,880` distinct `match_id`, `0` collisions | pass | DQ-001 | 03-architecture |
-| AC-04 | Seasons | `26` seasons `2000-01..2025-26`, `380` matches each; `dim_season` `26` rows | `26`, `2000-01..2025-26`, `0` seasons ≠ `380`, `dim_season` `26` | pass | DQ-009 | 03-architecture |
-| AC-05 | Teams | distinct raw team names = distinct `team_id` (no slug merge/split); CSV has `46` distinct `HomeTeam` names | `46` raw → `46` `team_id`, `0` ids with >1 raw name | pass | — | 03-architecture |
-| AC-06 | `silver.fact_team_match` grain | `19,760` = `2 × 9,880`; `(match_id, team_id)` unique; each match exactly 1 home + 1 away row | `19,760`; `19,760` distinct; `0` bad matches | pass | DQ-008 | 03-architecture |
-| AC-07 | Club-seasons | `520` = `20 × 26`; each club-season `19` home + `19` away; `fact_team_season_summary` `520` unique | `520`; `0` ≠ `19/19`; summary `520` / `520` distinct | pass | DQ-009 | 03-architecture |
-| AC-08 | Home/away mirror | opponent row mirrors goals, goal diff, shots, xG; points per match ∈ `{2, 3}` | `0` mirror violations; `0` matches with points ∉ `{2,3}` | pass | DQ-008 | 03-architecture |
-| AC-09 | Goals ↔ result | FT and HT result agree with score; HT ≤ FT; values equal the CSV | `0` / `0` / `0`; goals, result, date, cards, xG equal the bronze CSV values on all `9,880` rows (joined by `_source_row_num`): `0` differ | pass | DQ-004 | 03-architecture |
-| AC-10 | Referee normalisation (BQ-2) | every match has a referee; variants merged; CSV has `85` distinct `Referee` names and `0` pairs with difflib ratio ≥ `0.85` (`DQ-028`) | raw `85` → `referee_id` `85` → `dim_referee` `85`; `0` pairs with difflib ratio ≥ `0.85`; `0` null/unknown | pass | DQ-028; Q-01 closed (`AGENTS.md`) | — |
-| AC-11 | xG nullable epoch | no xG before `2018-19`; `2018-19` partial; never imputed | `0` non-null before `2018-19`; `2018-19`: `198` home / `197` away (1 asymmetric row) | pass | DQ-005, DQ-006, DQI-001 | — |
-| AC-12 | xG plausibility (BQ-1) | xG feeds BQ-1 only in seasons where `silver.dim_season.xg_usable` (coverage ≥ `0.95`, corr(xG, goals) ≥ `0.3` and corr(xG, SoT) ≥ `0.3` at team-match level; raw xG stays in silver): today no season, so `has_xg_data` true for `0` matches | BE keeps xG: corr(xG, goals) `0.009..0.090` and corr(xG, SoT) `0.002..0.068` for `2019-20..2025-26` (`0.558` / `0.647` in `2018-19`); `bq1_match_outliers.has_xg_data` (both xG non-null) is true for `2,857` matches = `197` in `2018-19` (`52 %` coverage) + `2,660` in `2019-20..2025-26` (not attributable to their match), and each scores the shots/xG axis with xG; `20` of `51` multi-axis outliers are xG rows; `dataset_meta` caveat names only L-01 | **fail** | DQI-008, DQ-015, DQ-016; REQ-01, REQ-13 | 03-architecture |
-| AC-13 | BQ-1 axes match the BQ | BQ-1 asks goals, shots on target, cards, fouls, xG; SoT has a definition step at `2013-14` so z-scores must not pool across it | axes are goals, xG-or-total-shots, weighted cards; SoT and fouls are not axes; z-scores pooled over all `26` seasons while SoT per match falls `14.24` (`2012-13`) → `8.92` (`2013-14`) | pending 01 | DQI-014, DQ-027, BQ-1; REQ-02 | 01-problem-framing, then 03-architecture |
-| AC-14 | Kickoff time | `kickoff_ts` non-null; trailing colon repaired; stored in UTC (`CLAUDE.md` §4) | `0` nulls; `18:30:` repaired (1 row); `kickoff_ts` is UK wall-clock: `4,559` rows differ from UTC by 1 h (BST) | **fail** | DQI-005, DQ-032; REQ-09 | 03-architecture |
-| AC-15 | Manager tenure (BQ-3) | manager changes on their real dates (DS-08 Wikipedia: `195` in-season events) | `is_manager_change` `199` = `168` in-season + `31` between seasons; all `168` in-season changes fall on the team's first match of a calendar year (all in January); `0` in `2024-25`/`2025-26`; exact placement: `4` of `168` BE in-season changes fall on the team's first match on or after a DS-08 appointment date; ±14 days: `21` of `195` DS-08 events have a BE change within 14 days of the vacancy or appointment date, and `21` of `168` BE changes have such an event | **fail** | DQI-007, DQ-017, DQ-018, DS-08; REQ-03, REQ-04 | 03-architecture |
-| AC-16 | BQ-3 break ↔ manager change | `break_near_manager_change` true only near a real change | `87` breaks flagged, in exclusive buckets (first match wins): `10` at a team's first tenure in the data (no change); `16` at a January tenure start that is also within 35 days of a DS-08 in-season event; `50` at a January tenure start with no DS-08 event within 35 days (Zenodo artefact); `2` other, within 35 days of a DS-08 event; `9` other | **fail** | DQI-007; REQ-05 | 03-architecture |
-| AC-17 | BQ-3 chronology / leakage | `team_match_seq` dense and date-ordered; output at match *t* unchanged when matches after *t* are removed | `0` gaps, `0` date inversions, `0` teams twice on a date; recompute on input truncated at `2005-01-01`, `2012-06-30`, `2020-06-17`, `2024-01-01`: `0` rows differ; input-order shuffle: `0` differ; stored = recomputed on `19,760` rows | pass | DQ-011 | — |
-| AC-18 | Season summary (DQI-009) | BE published `silver.fact_team_season_summary` equals the season's own matches: P/W/D/L/GF/GA, Pts = `3W+D`, Pos = `RANK()` by Pts, GD, GF (official points deductions aside; definitions in `data-model.md` → Season standings) | `20` of `520` club-seasons differ on P/W/D/L/GF/GA/Pts/Pos = `13` wrong on W/D/L/GF/GA (`10` in `2024-25`: `7` of the `8` clubs also in `2023-24` carry exactly their `2023-24` W/D/L/GF/GA, e.g. `tottenham`, `newcastle`, plus `2` promoted clubs; `5` duplicated positions; and `2001-02`, `2002-03`, `2009-10` one each) + `2` raw position errors (`2005-06`, `2008-09`) + `5` rows from `2` official deductions (`2009-10` `portsmouth` `−9` points; `2023-24` `everton` `−8` seen as its position, which shifts `bournemouth`, `fulham`, `wolves` one place each). Raw columns overall: home side wrong in `22`, away side in `3` club-seasons (`DQ-019` `25`). No gold model reads the table yet | **fail** | DQI-009, DQI-002, DQ-019, DQ-020; REQ-06 | 03-architecture |
-| AC-19 | `Round` usage (DQI-010) | no BQ orders or windows by `round_num` | BQ-3/BQ-4 order by date, kickoff, `match_id`: OK. But `round_num` is exposed in `fact_match`/`fact_team_match` without caveat: distinct rounds per season `24..35` from `2019-20` (`37..38` before), a team up to `5` times in one round, `705` team-match steps where round goes backwards in time | warn | DQI-010, DQ-021; REQ-08 | 03-architecture |
-| AC-20 | `WeekDay` (DQI-011) | `week_day` = weekday of `match_date` | `1,849` mismatches (`1,843` from `2019-20`, `6` before); passed through to `fact_match`; no gold use | warn | DQI-011, DQ-022; REQ-08 | 03-architecture |
-| AC-21 | Closed doors (BQ-4) | `is_closed_doors = (crowd_regime = 'closed_doors')`, rule in `data-model.md` → Hygiene rules (match date only; window dates pending a pinned source, Q-02) → `387` closed, `85` limited | BE uses `attendance = 0` → `363`; `86` closed-doors matches (all `2019-20` restart, attendance > 0) not flagged; `62` `limited` matches recorded with attendance `0` flagged; `148` disagreements (`DQ-026`) | **fail** | DQI-013, DQI-004, DQ-025, DQ-026; REQ-07 | 03-architecture |
-| AC-22 | Attendance repeated (DQI-012) | Attendance not used by a BQ | `521` rows repeat the previous row's non-zero crowd at another ground (`514` outside `crowd_regime = 'limited'`, `DQ-024`; the other `7` are official cap values); `gold_staging.bq4_home_advantage_sprt.attendance` carries it on all `19,760` rows | warn | DQI-012, DQ-024; REQ-08 | 03-architecture |
-| AC-23 | BQ-4 sequencing | `26 × 2 modes × 380` rows; `match_seq` dense, date-ordered; season win rate = recomputed | `19,760`; `0` (season, mode) ≠ `380`; `0` inversions; `2020-21` home-win rate `0.3789` = `144/380` | pass | DQ-012 | — |
-| AC-24 | BQ-4 termination | SPRT stops at the first bound crossing (BQ-4: "terminates when sufficient evidence accumulates") | LLR keeps accumulating after a crossing; in `40` of `52` (season, mode) runs `sprt_decision` returns to `continue` after crossing a bound | pending 01 | BQ-4; REQ-10 (advisory) | 01-problem-framing, then 03-architecture |
-| AC-25 | BQ-2 inputs | every match counted once per scope; min-sample rule applied | `all_time` scope sums to `9,880` matches; `58` of `85` referees eligible (≥ `20` matches); `242` rows over `6` scopes | pass | — | — |
-| AC-26 | DQ catalog enforced by the gate | `DQ-008`, `DQ-009`, `DQ-012` run as `dbt test` | not implemented: `unique(match_id, team_id)` (DQ-008), `unique(season_id, team_id)` + `count = 20 × seasons` (DQ-009), monotonic `match_seq` (DQ-012); values pass today (AC-06, AC-07, AC-23) but nothing blocks a regression | **fail** | DQ-008, DQ-009, DQ-012; REQ-11 | 03-architecture |
-| AC-27 | Reproducible gold | same input → same gold on every fresh build | silver, bq3, bq4 identical across fresh builds; `bq1.outlier_rank` differs on `91`..`110` rows (≤ `5` places) between two fresh builds (same or newer `dbt-core`); `bq2` limits differ in the last float digits (`0` status changes). About `1,675` scores are shared by more than one match, so near-ties rank by float summation noise | advisory | REQ-12 (advisory) | 03-architecture |
-| AC-28 | `gold.dataset_meta` | one row per gold table, caveats current | `3` rows in `local_test` (bq3 row skipped: builder checks catalog `memory`, the local catalog is the DuckDB file name); caveat text lacks DQI-007/008 | warn | DQI-007, DQI-008; REQ-13 | 03-architecture |
-| AC-29 | VAR era flag | `is_var_era` true exactly from `2019-20` | `2,660` true, all `2019-20+`; `7,220` false, all earlier | pass | — | — |
+| AC-01 | Bronze volume | `9,880` rows, `9,880` distinct `_source_row_num` | `9,880` / `9,880` | pass | DS-01 | 03-architecture |
+| AC-02 | dbt build on real data | `ERROR=0` | `PASS=58 WARN=2 ERROR=0` | pass | DQ-001..012 | 03-architecture |
+| AC-03 | `silver.fact_match` grain | `9,880` rows, `match_id` unique, `0` lost to dedup | `9,880` / `9,880` / `0` | pass | DQ-001 | 03-architecture |
+| AC-04 | Seasons | `26` seasons × `380` matches | `0` seasons ≠ `380` | pass | DQ-030 | 03-architecture |
+| AC-05 | Teams | `46` raw names → `46` `team_id` | `0` ids with > 1 raw name | pass | — | 03-architecture |
+| AC-06 | `silver.fact_team_match` grain | `19,760` unique `(match_id, team_id)`; 1 home + 1 away per match | `19,760` / `19,760`; `0` bad matches | pass | DQ-008 | 03-architecture |
+| AC-07 | Club-seasons | `520`, each `19` home + `19` away | `0` ≠ `19/19` | pass | DQ-030 | 03-architecture |
+| AC-08 | Home/away mirror | opponent row mirrors goals, goal diff, shots, xG | `0` violations | pass | DQ-008 | 03-architecture |
+| AC-09 | Goals ↔ result, values = CSV | `0` result, HT, value mismatches | `0` / `0` / `0`; `0` of `9,880` differ from bronze | pass | DQ-004 | 03-architecture |
+| AC-10 | Referee names (BQ-2) | `85` raw → `85` `referee_id`; `0` pairs within `2` edits (`DQ-028`) | `85` → `85`; `0` of `3,570` pairs (closest `3` edits); `0` null | pass | DQ-028 | — |
+| AC-11 | xG nullable epoch | no xG before `2018-19`; never imputed | `0` before `2018-19`; `2018-19`: `198` home / `197` away | pass | DQ-005, DQ-006, DQI-001 | — |
+| AC-12 | No xG in BQ-1 | `0` of `26` seasons usable (`DQI-008`): `gold.bq1_match_outliers` has `has_xg_data` FALSE and `xg_total` NULL on every row (`DQ-016` `0`) | `DQ-016` `2,857` = `197` in `2018-19` + `2,660` in `2019-20`..`2025-26`; `20` of `51` multi-axis outliers are xG rows | **fail** | DQI-008, DQ-016; REQ-01 | 03-architecture |
+| AC-13 | BQ-1 axes and standardisation | Part 1 axes goals, shots on target, cards, fouls (xG excluded, Q-04 default), each z/IQR computed within `season_id`: shots on target per match fall `14.24` (`2012-13`) → `8.92` (`2013-14`) (`DQ-027`) | `3` axes: goals, xG or total shots, cards; shots on target and fouls are not axes; all z-scores and IQR bounds pooled over `26` seasons (`OVER ()`) | **fail** | DQI-014, DQ-027; REQ-02 | 03-architecture |
+| AC-14 | Kickoff time | `kickoff_ts` in UTC (`CLAUDE.md` §4) | `0` nulls; `4,559` BST rows are UK wall-clock | advisory | DQI-005; REQ-09 (advisory) | 03-architecture |
+| AC-15 | Manager tenure (BQ-3) | after REQ-03/04: `315` changes = `239` in season + `76` at a season boundary; of the `239`, `7` cross a calendar year and `24` are in `2024-25`/`2025-26`; `239` of `239` fall on the club's first match on or after a `DS-08` appointment or after a `DS-08` vacancy; ±14 days: `191` of `195` in-season `DS-08` events have a change, `232` of `239` changes have an event | `199` changes = `168` in season, all `168` at the first match of a calendar year, `0` in `2024-25`/`2025-26`; exact placement `4` of `168`; ±14 days: `21` of `195` events, `21` of `168` changes | **fail** | DQI-007, DQ-018, DS-08; REQ-03, REQ-04 | 03-architecture |
+| AC-16 | BQ-3 break ↔ manager change | after REQ-05: (a) `is_caretaker`, `tenure_start_source` present and non-null on `19,760` of `19,760` rows, `tenure_start_source` ∈ {`ds08_appointment`, `unlisted_caretaker`, `spell_start`}, `is_caretaker` TRUE on `375`; (b) `99` flagged breaks in exclusive buckets: `0` at a team's first tenure, `0` at a `spell_start` tenure, `93` within `35` days of a `DS-08` date of the club, `6` at the club's first match after an earlier `DS-08` appointment, `0` other | (a) both columns absent (`0` of `2`); (b) `87` flagged: `10` at a team's first tenure, `18` within `35` days of a `DS-08` date, `59` other | **fail** | DQI-007; REQ-05 | 03-architecture |
+| AC-17 | BQ-3 chronology / leakage | `team_match_seq` dense and date-ordered; output at match *t* unchanged when matches after *t* are removed | `0` gaps or inversions; recompute on input truncated at `2005-01-01`, `2012-06-30`, `2020-06-17`, `2024-01-01`: `0` rows differ | pass | DQ-011 | — |
+| AC-21 | Closed doors (BQ-4) | `is_closed_doors = (crowd_regime = 'closed_doors')`, rule in `data-model.md` → Hygiene Rules: `387` closed, `85` limited, `9,408` normal | BE uses `attendance = 0` → `363`; `86` closed-doors matches not flagged, `62` `limited` matches flagged: `148` (`DQ-026`) | **fail** | DQI-013, DQI-004, DQ-026; REQ-07 | 03-architecture |
+| AC-23 | BQ-4 sequencing | `26 × 2 modes × 380` rows; `match_seq` dense, date-ordered | `19,760`; `0` (season, mode) ≠ `380` | pass | DQ-012 | — |
+| AC-24 | BQ-4 termination | SPRT stops at the first bound crossing (BQ-4: "terminates when sufficient evidence accumulates") | in `40` of `52` (season, mode) runs `sprt_decision` returns to `continue` after crossing a bound | pending 01 | BQ-4; REQ-10 (advisory) | 01-problem-framing, then 03-architecture |
+| AC-25 | BQ-2 inputs | every match counted once per scope; min-sample rule applied | `all_time` sums to `9,880` matches; `58` of `85` referees eligible; `242` rows over `6` scopes | pass | — | — |
+| AC-26 | DQ catalog enforced by the gate | each kept rule runs with its id: the REQ-11 list `DQ-001`, `DQ-002`, `DQ-007`, `DQ-008`, `DQ-009`, `DQ-011`, `DQ-012`, `DQ-013`, `DQ-016`, `DQ-018`, `DQ-026`, `DQ-027`, `DQ-028`, `DQ-030` | `5` of `19` kept ids run with their id (`DQ-003`..`DQ-006`, `DQ-010`); the `14` above have no test, a partial test, or a test without the id | **fail** | REQ-11 | 03-architecture |
+| AC-27 | Reproducible gold | same input → same gold on every fresh build | `bq1.outlier_rank` differs on `91`..`110` rows between two fresh builds; `1,675` scores shared by more than one match | advisory | REQ-12 (advisory) | 03-architecture |
+| AC-28 | `gold.dataset_meta` | one row per gold table; `active_caveats` names `DQI-007`, `DQI-008`, `DQI-013` | `3` rows in `local_test` (bq3 row skipped); caveats name only `L-01`, `L-02` | warn | DQI-007, DQI-008, DQI-013; REQ-13 | 03-architecture |
+| AC-29 | VAR era flag | `is_var_era` true exactly from `2019-20` | `2,660` true, all `2019-20+`; `7,220` false | pass | — | — |
 
-**Summary on `d3fff27`:** `15` pass · `7` fail (AC-12, 14, 15, 16, 18, 21, 26) · `4` warn (AC-19, 20, 22, 28) · `2` pending 01 (AC-13, 24) · `1` advisory (AC-27).
+Withdrawn: AC-18, AC-19, AC-20, AC-22.
+
+AC-15 and AC-16 expected values come from a simulated fixed build: Silver of `d3fff27` with the `data-model.md` tenure reference SQL applied (REQ-04, REQ-14), `DS-08` loaded as `bronze.wiki_manager_changes` (REQ-03), and the BQ-3 builder logic unchanged plus the three REQ-05 columns.
+
+**Summary on `d3fff27`:** `15` pass · `6` fail (AC-12, 13, 15, 16, 21, 26) · `1` warn (AC-28) · `1` pending 01 (AC-24) · `2` advisory (AC-14, 27).
 
 ## 🔁 How to re-run
 Run from `P` (this project's root). Nothing is written inside the repo: dbt `target/`, `logs/` and the DuckDB file go to a scratch copy (they are not git-ignored here).
@@ -94,7 +94,11 @@ for stmt in open(sys.argv[2]).read().split(";"):
     body = "\n".join(l for l in lines if not l.startswith("--")).strip()
     tags = [l for l in lines if l.startswith("--")]
     if body:
-        print(tags[-1] if tags else "", con.execute(body).fetchall())
+        try:
+            res = con.execute(body).fetchall()
+        except Exception as e:                      # a failing check prints its error and the run goes on
+            res = "ERROR: " + str(e).splitlines()[0]
+        print(tags[-1] if tags else "", res)
 EOF
 ```
 
@@ -133,73 +137,72 @@ SELECT COUNT(*), COUNT(*) FILTER (WHERE f.home_goals <> b.HomeGoal OR f.away_goa
   OR f.xg_home IS DISTINCT FROM TRY_CAST(b.XGHome AS DOUBLE) OR f.xg_away IS DISTINCT FROM TRY_CAST(b.XGAway AS DOUBLE))
 FROM silver.fact_match f JOIN staging.stg_zenodo_epl_matches s USING (match_id)
 JOIN bronze.zenodo_epl_matches_raw b ON b._source_row_num = s._source_row_num;
--- AC-10 (near-duplicates: difflib.SequenceMatcher ratio >= 0.85 over dim_referee names, in Python)
+-- AC-10 (DQ-028: pairs of referees within 2 edits, closest pair)
 SELECT (SELECT COUNT(DISTINCT TRIM(Referee)) FROM bronze.zenodo_epl_matches_raw), (SELECT COUNT(*) FROM silver.dim_referee),
        (SELECT COUNT(*) FROM silver.fact_match WHERE referee_id IS NULL);
--- AC-11, AC-12
-SELECT season_id, COUNT(xg_home), COUNT(xg_away) FROM silver.fact_match GROUP BY 1 ORDER BY 1;
-SELECT season_id, ROUND(CORR(xg_for, goals_for), 3), ROUND(CORR(xg_for, shots_on_target_for), 3)
-FROM silver.fact_team_match WHERE season_id >= '2018-19' GROUP BY 1 ORDER BY 1;
-SELECT COUNT(*) FILTER (WHERE has_xg_data), COUNT(*) FILTER (WHERE has_xg_data AND season_id >= '2019-20'),
+SELECT COUNT(*) FILTER (WHERE levenshtein(LOWER(a.referee_name_canonical), LOWER(b.referee_name_canonical)) <= 2),
+       MIN(levenshtein(LOWER(a.referee_name_canonical), LOWER(b.referee_name_canonical))), COUNT(*)
+FROM silver.dim_referee a JOIN silver.dim_referee b ON a.referee_id < b.referee_id;
+-- AC-11
+SELECT season_id, COUNT(xg_home), COUNT(xg_away) FROM silver.fact_match WHERE season_id <= '2018-19' GROUP BY 1 ORDER BY 1;
+-- AC-12 (DQ-016)
+SELECT COUNT(*) FILTER (WHERE has_xg_data OR xg_total IS NOT NULL), COUNT(*) FILTER (WHERE (has_xg_data OR xg_total IS NOT NULL) AND season_id = '2018-19'),
        COUNT(*) FILTER (WHERE is_multi_axis_outlier), COUNT(*) FILTER (WHERE is_multi_axis_outlier AND has_xg_data)
 FROM gold_staging.bq1_match_outliers;
--- AC-13
+-- AC-13 (series break, the pooling itself is read in dbt/models/gold/bq1_match_outliers.sql: every OVER () must become OVER (PARTITION BY season_id))
 SELECT season_id, ROUND(AVG(home_shots_on_target + away_shots_on_target), 2) FROM silver.fact_match
-WHERE season_id BETWEEN '2011-12' AND '2014-15' GROUP BY 1 ORDER BY 1;
+WHERE season_id BETWEEN '2012-13' AND '2013-14' GROUP BY 1 ORDER BY 1;
 -- AC-14 (BST rows: kickoff_ts equals UTC + 1 h)
 SELECT COUNT(*) FROM silver.fact_match WHERE timezone('Europe/London', kickoff_ts) <> timezone('UTC', kickoff_ts);
--- AC-15
+-- AC-15: changes, in season, in season across a calendar year, in season in 2024-25/2025-26
 WITH t AS (SELECT *, LAG(season_id) OVER w ps, LAG(match_date) OVER w pd FROM silver.fact_team_match
            WINDOW w AS (PARTITION BY team_id ORDER BY team_match_seq))
 SELECT COUNT(*), COUNT(*) FILTER (WHERE season_id = ps), COUNT(*) FILTER (WHERE season_id = ps AND YEAR(match_date) <> YEAR(pd)),
        COUNT(*) FILTER (WHERE season_id = ps AND season_id >= '2024-25') FROM t WHERE is_manager_change;
 -- AC-15, AC-16 vs DS-08: in-season event = vacancy (else appointment) date after the team's first and up to its last match of that season
+-- DS-08 rows: the parquet before REQ-03, or read bronze.wiki_manager_changes after it
 SET VARIABLE wiki_parquet = '/path/to/wiki_manager_changes.parquet';
+CREATE TEMP VIEW ds08 AS
+SELECT d.team_id, w.season_id, w.vacancy_date::DATE vac, w.appointment_date::DATE app
+FROM read_parquet(getvariable('wiki_parquet')) w JOIN silver.dim_team d ON d.team_name_canonical = w.team;
 CREATE TEMP VIEW wiki AS
-SELECT d.team_id, w.vacancy_date::DATE vac, w.appointment_date::DATE app
-FROM read_parquet(getvariable('wiki_parquet')) w JOIN silver.dim_team d ON d.team_name_canonical = w.team
-JOIN (SELECT season_id, team_id, MIN(match_date) f, MAX(match_date) l FROM silver.fact_team_match GROUP BY 1, 2) s
-  ON s.season_id = w.season_id AND s.team_id = d.team_id
-WHERE COALESCE(w.vacancy_date, w.appointment_date)::DATE > s.f AND COALESCE(w.vacancy_date, w.appointment_date)::DATE <= s.l;
+SELECT ds08.* FROM ds08
+JOIN (SELECT season_id, team_id, MIN(match_date) f, MAX(match_date) l FROM silver.fact_team_match GROUP BY 1, 2) s USING (season_id, team_id)
+WHERE COALESCE(vac, app) > s.f AND COALESCE(vac, app) <= s.l;
 CREATE TEMP VIEW mc AS SELECT * FROM (SELECT *, LAG(season_id) OVER (PARTITION BY team_id ORDER BY team_match_seq) ps
   FROM silver.fact_team_match) WHERE is_manager_change AND season_id = ps;
+-- AC-15 exact placement: first match on or after an appointment, or first match after a vacancy
+SELECT COUNT(*) FILTER (WHERE EXISTS (SELECT 1 FROM ds08 WHERE ds08.team_id = mc.team_id AND (
+    mc.match_date = (SELECT MIN(t.match_date) FROM silver.fact_team_match t WHERE t.team_id = mc.team_id AND t.match_date >= ds08.app)
+ OR mc.match_date = (SELECT MIN(t.match_date) FROM silver.fact_team_match t WHERE t.team_id = mc.team_id AND t.match_date > ds08.vac)))),
+       COUNT(*) FROM mc;
+-- AC-15 ±14 days: events with a change, changes with an event
 SELECT COUNT(*) FILTER (WHERE EXISTS (SELECT 1 FROM mc WHERE mc.team_id = wiki.team_id
   AND LEAST(ABS(DATEDIFF('day', mc.match_date, app)), ABS(DATEDIFF('day', mc.match_date, vac))) <= 14)), COUNT(*) FROM wiki;
-SELECT COUNT(*) FILTER (WHERE EXISTS (SELECT 1 FROM read_parquet(getvariable('wiki_parquet')) w JOIN silver.dim_team d ON d.team_name_canonical = w.team
-  WHERE d.team_id = mc.team_id AND mc.match_date = (SELECT MIN(t.match_date) FROM silver.fact_team_match t
-    WHERE t.team_id = mc.team_id AND t.match_date >= w.appointment_date::DATE))), COUNT(*) FROM mc;
 SELECT COUNT(*) FILTER (WHERE EXISTS (SELECT 1 FROM wiki WHERE wiki.team_id = mc.team_id
   AND LEAST(ABS(DATEDIFF('day', mc.match_date, app)), ABS(DATEDIFF('day', mc.match_date, vac))) <= 14)), COUNT(*) FROM mc;
-SELECT CASE WHEN tenure_start_date = (SELECT MIN(x.match_date) FROM silver.fact_team_match x WHERE x.team_id = b.team_id) THEN '1 first tenure in data'
-            WHEN MONTH(tenure_start_date) = 1 AND near THEN '2 January start, near a DS-08 event'
-            WHEN MONTH(tenure_start_date) = 1 THEN '3 January start (Zenodo artefact)'
-            WHEN near THEN '4 other, near a DS-08 event'
+-- AC-16 (a): the REQ-05 columns exist and are populated (errors while they are absent = fail)
+SELECT COUNT(*), COUNT(is_caretaker), COUNT(tenure_start_source),
+       COUNT(*) FILTER (WHERE tenure_start_source NOT IN ('ds08_appointment', 'unlisted_caretaker', 'spell_start')),
+       COUNT(*) FILTER (WHERE is_caretaker), COUNT(*) FILTER (WHERE break_near_manager_change)
+FROM gold_staging.bq3_team_cusum;
+-- AC-16 (b): flagged breaks against DS-08 dates, exclusive buckets (first match wins)
+SELECT CASE WHEN b.tenure_id = (SELECT ARG_MIN(x.tenure_id, x.team_match_seq) FROM silver.fact_team_match x WHERE x.team_id = b.team_id)
+              THEN '1 first tenure of the team in the data'
+            WHEN b.tenure_start_source = 'spell_start' THEN '2 spell_start tenure'
+            WHEN EXISTS (SELECT 1 FROM ds08 WHERE ds08.team_id = b.team_id
+                   AND LEAST(ABS(DATEDIFF('day', b.match_date, app)), ABS(DATEDIFF('day', b.match_date, vac))) <= 35)
+              THEN '3 within 35 days of a DS-08 date of the club'
+            WHEN b.is_manager_change AND EXISTS (SELECT 1 FROM ds08 WHERE ds08.team_id = b.team_id AND b.match_date =
+                   (SELECT MIN(t.match_date) FROM silver.fact_team_match t WHERE t.team_id = b.team_id AND t.match_date >= ds08.app))
+              THEN '4 first match after an earlier DS-08 appointment'
             ELSE '5 other' END AS bucket, COUNT(*)
-FROM (SELECT b.*, EXISTS (SELECT 1 FROM wiki WHERE wiki.team_id = b.team_id
-        AND LEAST(ABS(DATEDIFF('day', b.match_date, app)), ABS(DATEDIFF('day', b.match_date, vac))) <= 35) AS near
-      FROM gold_staging.bq3_team_cusum b WHERE break_near_manager_change) b
-GROUP BY 1 ORDER BY 1;
+FROM gold_staging.bq3_team_cusum b WHERE break_near_manager_change GROUP BY 1 ORDER BY 1;
 -- AC-17: Python — run compute_cusum_rows on the builder's input filtered to match_date <= cutoff and compare to the full run
--- AC-18
-WITH rc AS (SELECT season_id, team_id, COUNT(*) p, SUM((goals_for > goals_against)::INT) w, SUM((goals_for = goals_against)::INT) d,
-              SUM((goals_for < goals_against)::INT) l, SUM(goals_for) gf, SUM(goals_against) ga, SUM(points_earned) pts
-            FROM silver.fact_team_match GROUP BY 1, 2),
-     rk AS (SELECT *, RANK() OVER (PARTITION BY season_id ORDER BY pts DESC, gf - ga DESC, gf DESC) rnk FROM rc)
-SELECT s.season_id, COUNT(*) FROM silver.fact_team_season_summary s JOIN rk USING (season_id, team_id)
-WHERE season_played <> p OR season_win <> w OR season_draw <> d OR season_loss <> l OR season_gf <> gf OR season_ga <> ga
-   OR season_points <> pts OR season_pos <> rnk GROUP BY ROLLUP (s.season_id) ORDER BY 1 NULLS LAST;
--- AC-19
-SELECT season_id >= '2019-20', MIN(n), MAX(n) FROM (SELECT season_id, COUNT(DISTINCT round_num) n FROM silver.fact_match GROUP BY 1) GROUP BY 1;
--- AC-20
-SELECT COUNT(*), COUNT(*) FILTER (WHERE season_id >= '2019-20') FROM silver.fact_match WHERE week_day <> STRFTIME(match_date, '%a');
 -- AC-21
 SELECT CASE WHEN match_date BETWEEN '2020-12-02' AND '2021-01-03' OR match_date BETWEEN '2021-05-17' AND '2021-05-23' THEN 'limited'
             WHEN match_date BETWEEN '2020-06-17' AND '2021-05-23' THEN 'closed_doors' ELSE 'normal' END regime,
        is_closed_doors, COUNT(*) FROM silver.fact_match GROUP BY ALL ORDER BY ALL;
--- AC-22
-WITH l AS (SELECT Attendance a, HomeStadium st, LAG(Attendance) OVER o pa, LAG(HomeStadium) OVER o pst
-           FROM bronze.zenodo_epl_matches_raw WINDOW o AS (ORDER BY _source_row_num))
-SELECT COUNT(*) FROM l WHERE a = pa AND a > 0 AND st <> pst;
 -- AC-23
 SELECT COUNT(*) FROM (SELECT season_id, sprt_mode FROM gold_staging.bq4_home_advantage_sprt GROUP BY 1, 2
   HAVING COUNT(*) <> 380 OR COUNT(DISTINCT match_seq) <> 380);
@@ -222,16 +225,12 @@ Each failed or warned check maps to one requirement of the canonical list in [`d
 
 | AC | Status on `d3fff27` | REQ |
 |---|---|---|
-| AC-12 | fail | REQ-01, REQ-13 |
-| AC-13 | pending 01 | REQ-02 |
-| AC-14 | fail | REQ-09 |
+| AC-12 | fail | REQ-01 |
+| AC-13 | fail | REQ-02 |
+| AC-14 | advisory | REQ-09 (advisory) |
 | AC-15 | fail | REQ-03, REQ-04 |
 | AC-16 | fail | REQ-05 |
-| AC-18 | fail | REQ-06 |
-| AC-19 | warn | REQ-08 |
-| AC-20 | warn | REQ-08 |
 | AC-21 | fail | REQ-07 |
-| AC-22 | warn | REQ-08 |
 | AC-24 | pending 01 | REQ-10 (advisory) |
 | AC-26 | fail | REQ-11 |
 | AC-27 | advisory | REQ-12 (advisory) |

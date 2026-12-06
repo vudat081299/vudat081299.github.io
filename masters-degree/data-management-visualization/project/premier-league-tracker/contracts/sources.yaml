@@ -154,20 +154,19 @@ sources:
     domain: manager
     mode: batch
     access: scrape
-    url: https://en.wikipedia.org/wiki/{YYYY}%E2%80%93{YY}_{FA_Premier_League|Premier_League}
+    url: https://en.wikipedia.org/w/index.php?oldid={pinned revision id of the season}
     url_notes:
-      - One article per season, 26 pages (2000-01..2025-26); title "YYYY–YY FA Premier League" up to 2006-07, "YYYY–YY Premier League" from 2007-08 (en dash U+2013).
-      - Parsed: every wikitable between the heading id "Managerial_changes" and the next heading; one row per change (team, outgoing manager, manner of departure, date of vacancy, position in table, incoming manager, date of appointment).
-      - Pinned text of a row: https://en.wikipedia.org/w/index.php?oldid={revision_id}
+      - Fetch the pinned revision of each season from pinning.pinned_revisions (this URL, or the API equivalent with oldid), never the live page. A newer revision is adopted only through 02 by updating pinned_revisions.
+      - Article title per season (for _page_title and attribution): https://en.wikipedia.org/wiki/{YYYY}%E2%80%93{YY}_{FA_Premier_League|Premier_League}; one article per season, 26 pages (2000-01..2025-26); title "YYYY–YY FA Premier League" up to 2006-07, "YYYY–YY Premier League" from 2007-08 (en dash U+2013).
+      - Pinned text of a row: https://en.wikipedia.org/w/index.php?oldid={revision_id}, row `_source_row_num` of the section.
     terms: CC BY-SA 4.0. Attribute "Wikipedia contributors", article title, and the oldid URL of the parsed revision on every dashboard page that shows manager fields; tables that copy page text (names, manner) are adaptations shared under CC BY-SA 4.0.
     access_policy:
-      - Read the /wiki/ HTML page (not the action API); one request at a time, at least 2 s between requests.
-      - Retry only on 429/500/502/503/504 with exponential backoff (5, 10, 20, 40 s), then fail the run.
-      - 'Descriptive User-Agent with a contact, per the Wikimedia User-Agent policy, e.g. "epl-tracker-coursework/1.0 (<project-repository-URL>; non-commercial coursework)". The contact is the project repository URL (open question Q-06 in docs/02-data-layer/AGENTS.md); never a personal name, e-mail, or personal account name.'
+      - One request at a time, at least 2 s between requests.
+      - User-Agent from env var WIKI_USER_AGENT, per the Wikimedia User-Agent policy, e.g. "epl-tracker-coursework/1.0 (<team repository URL>; non-commercial coursework)". The contact is the team repository URL; never a personal name, e-mail, or personal account name. Unset variable = the run fails before the first request.
       - Cache raw HTML outside Git; a page is fetched once per revision and later runs parse the cache.
     pinning:
-      revision_id: read from the page (`"wgRevisionId":<n>`), stored per page in the fetch manifest and on every Bronze row as `_revision_id` (DL-04).
-      rule: Compare revision ids before comparing counts across runs; a newer revision is a new source version.
+      revision_id: the pinned id fetched; the page's `"wgRevisionId":<n>` must equal it (else the run fails); stored per page in the fetch manifest and on every Bronze row as `_revision_id` (DL-04).
+      rule: BE fetches only pinned_revisions; a newer revision is a new source version, adopted only through 02 by updating pinned_revisions (then recheck REQ-03's expected values).
       pinned_revisions:   # parsed by the reference run (fetched 2026-12-01T17:32:50Z..17:33:44Z UTC)
         "2000-01": 1371813087
         "2001-02": 1377477843
@@ -195,11 +194,89 @@ sources:
         "2023-24": 1385234693
         "2024-25": 1385234983
         "2025-26": 1387837949
+    parse_rules:   # page HTML -> bronze.wiki_manager_changes rows; the reference run gives REQ-03's expected values
+      section: every table.wikitable between the element with id "Managerial_changes" and the next heading (h2/h3/h4 or div.mw-heading), in document order. All 26 pinned pages hold exactly 1 such table.
+      strip_before_reading: remove the elements sup.reference, sup.noprint and span.sortkey.
+      cell_text: remove any "[...]" text, collapse whitespace to one space, trim; a missing cell is "".
+      header: a multi-row header is joined with a space per column, then lowercased.
+      column_keywords:   # each header column takes the first canonical column below, in this order, not yet taken whose keyword occurs in its lowercased header
+        team_wiki: [team, club]
+        outgoing: [outgoing]
+        manner: [manner]
+        vacancy_date: [vacancy]
+        position: [position]
+        incoming: [incoming, replaced]
+        appointment_date: [appointment]
+      table_kept_if: the header yields team_wiki, outgoing and incoming; other tables in the section are skipped.
+      rowspan: a cell with rowspan=n is copied into each of the n rows it spans (every pinned table uses rowspan; pandas.read_html does this).
+      rows_dropped: rows whose team_wiki is "" (1 such row in 2007-08) or equals "team" case-insensitively (a header row repeated inside tbody; 0 in the pinned revisions).
+      dates: vacancy_date and appointment_date as ISO date; cell text is day-first "D Month YYYY" (the only form in the pinned revisions); drop an ordinal suffix on the day ("1st" -> "1") before parsing; a cell that does not parse is NULL.
+      interim:
+        incoming_interim: incoming matches /interim|caretaker|acting/i
+        outgoing_interim: outgoing OR manner matches /interim|caretaker|acting/i
+      team: team_map lookup of team_wiki (below); no match = NULL.
+      source_row_num: 1-based per page, counting kept rows only, continuous across the tables of one page in document order (1..n, n = rows of that page).
+      nulls:
+        vacancy_date: NULL fails the schema; the row goes to quarantine/ and the run reports it (0 in the pinned revisions).
+        team: NULL (club not in team_map) lands in Bronze; Silver skips the row, so the count must be 0. A non-zero count is a team_map gap for 02 to close (0 in the pinned revisions).
+        appointment_date: NULL lands in Bronze and means no appointment at the pinned revision (vacancy still open); Silver treats the club's matches after vacancy_date as an unlisted_caretaker gap tenure with no end date (0 in the pinned revisions).
+    team_map:   # team_wiki -> Zenodo HomeTeam/AwayTeam value (DS-01); team_id = slugify(team) as in silver.dim_team
+      normalise: NFKD and drop non-ASCII (strips accents); remove "[...]"; trim; remove a trailing "A.F.C.", "AFC", "F.C." or "FC" (dots optional, case-insensitive, whole word); collapse whitespace; lowercase. Look up the result below.
+      map:
+        afc bournemouth: Bournemouth
+        arsenal: Arsenal
+        aston villa: Aston Villa
+        birmingham city: Birmingham
+        blackburn rovers: Blackburn
+        blackpool: Blackpool
+        bolton wanderers: Bolton
+        bournemouth: Bournemouth
+        bradford city: Bradford
+        brentford: Brentford
+        brighton & hove albion: Brighton
+        brighton and hove albion: Brighton
+        burnley: Burnley
+        cardiff city: Cardiff
+        charlton athletic: Charlton
+        chelsea: Chelsea
+        coventry city: Coventry
+        crystal palace: Crystal Palace
+        derby county: Derby
+        everton: Everton
+        fulham: Fulham
+        huddersfield town: Huddersfield
+        hull city: Hull
+        ipswich town: Ipswich
+        leeds united: Leeds
+        leicester city: Leicester
+        liverpool: Liverpool
+        luton town: Luton
+        manchester city: Man City
+        manchester united: Man United
+        middlesbrough: Middlesbrough
+        newcastle united: Newcastle
+        norwich city: Norwich
+        nottingham forest: Nottingham
+        portsmouth: Portsmouth
+        queens park rangers: QPR
+        reading: Reading
+        sheffield united: Sheffield
+        southampton: Southampton
+        stoke city: Stoke
+        sunderland: Sunderland
+        swansea city: Swansea
+        tottenham hotspur: Tottenham
+        watford: Watford
+        west bromwich albion: West Brom
+        west ham united: West Ham
+        wigan athletic: Wigan
+        wolverhampton wanderers: Wolves
+      coverage: the 48 keys give the 46 distinct DS-01 team names, each present in the CSV; the 42 distinct team_wiki values of the pinned revisions (278 rows) all map.
     classification: REAL
     v3:
       volume: 278 parsed change rows x 11 cols from 26 of 26 season pages (3..22 rows per season); 26 HTML pages = 22,493,693 bytes; 42 clubs (all map to a DS-01 team_id)
       velocity: Seasonal batch; pages are volunteer-edited, so re-fetch only to adopt a new pinned revision
-      variety: Semi-structured HTML wikitables with rowspans, footnote marks and free-text dates ("1st June 2000") normalized to ISO dates
+      variety: Semi-structured HTML wikitables with rowspans, footnote marks and free-text dates ("1 June 2000") normalized to ISO dates
     contract: contracts/schemas/wiki_manager_changes.schema.json
     used_for:
       - BQ-3 manager tenures and in-season change events (silver.dim_manager, silver.dim_manager_tenure); replaces Zenodo HomeManager/AwayManager (DQI-007)
@@ -207,12 +284,15 @@ sources:
       - Lists changes only while the club is a Premier League member; changes during non-EPL seasons are absent (21 consecutive-row name breaks for a club, all across a non-EPL season)
       - 4 clubs (blackpool, coventry, ipswich, luton) have no row in any of their EPL seasons; the manager identity of such spells is not in DS-08
       - 47 caretaker spells that hold at least one match are not listed as rows (match between vacancy_date and appointment_date of one row)
-      - position is empty in 29 rows; "Pre-season" in 72 rows
-    measured: |
-      -- DuckDB on bronze.wiki_manager_changes (+ fetch manifest)
-      SELECT count(*), count(DISTINCT season_id), count(DISTINCT team) FROM bronze.wiki_manager_changes;          -- 278, 26, 42
-      SELECT count(*) FILTER (WHERE vacancy_date IS NULL), count(*) FILTER (WHERE appointment_date IS NULL),
-             count(*) FILTER (WHERE appointment_date < vacancy_date) FROM bronze.wiki_manager_changes;          -- 0, 0, 0
-      SELECT count(*) FILTER (WHERE incoming_interim), count(*) FILTER (WHERE outgoing_interim) FROM bronze.wiki_manager_changes;  -- 40, 31
+      - position is "" in 29 rows (2008-09, 2009-10, 2010-11 head the column "Table", which column_keywords does not match) and "Pre-season" in 72 rows; no BQ reads position
+    be_notes:   # for 03-architecture, REQ-03 in docs/02-data-layer/data-model.md; a list of what to touch, not code
+      files:
+        - pipelines/ingestion/ingest_wiki_managers.py (new; fetch + cache + parse_rules + team_map, then pipelines/ingestion/base.py execute_bronze_dataset with wiki_manager_changes.schema.json)
+        - pipelines/ingestion/run_all.py (add DS-08 to INGESTORS and to the --sources default)
+        - pipelines/dagster/definitions.py (Bronze asset for DS-08 upstream of the dbt asset)
+        - contracts/datasets.yaml (register bronze.wiki_manager_changes; add it to the inputs of silver.dim_manager and silver.dim_manager_tenure)
+        - dbt/models/staging/sources.yml (declare wiki_manager_changes in the bronze source)
+        - infra/dagster/Dockerfile (parser packages below); infra/docker-compose.yml and .env.example (pass WIKI_USER_AGENT)
+      image_packages: beautifulsoup4 and lxml (HTML parsing, element stripping); pandas if pandas.read_html expands the rowspans (else expand them by hand); HTTP through stdlib urllib or requests.
     status: active
     owner: 02-data-layer
