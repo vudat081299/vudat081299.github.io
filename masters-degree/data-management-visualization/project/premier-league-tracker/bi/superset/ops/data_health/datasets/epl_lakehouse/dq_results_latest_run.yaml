@@ -1,0 +1,33 @@
+table_name: dq_results_latest_run
+schema: ops
+main_dttm_col: null
+description: ops.dq_results rows of the newest run_id (H-4)
+sql: |-
+  SELECT run_id, recorded_at, dataset, check_id, severity, status, detail, rows_checked, rows_failed
+  FROM ops.dq_results
+  WHERE run_id = (SELECT run_id FROM ops.dq_results ORDER BY recorded_at DESC LIMIT 1)
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 4da98c79-9ffa-4bd2-bde2-63820009bb6e
+database_uuid: 39b913e8-f9c7-486b-9aed-f64624a25f00
+version: 1.0.0
+metrics:
+- metric_name: count
+  verbose_name: COUNT(*)
+  metric_type: count
+  expression: COUNT(*)
+columns:
+- {column_name: run_id, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: recorded_at, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: dataset, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: check_id, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: severity, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: status, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: detail, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: rows_checked, type: BIGINT, groupby: false, filterable: true, is_dttm: false}
+- {column_name: rows_failed, type: BIGINT, groupby: false, filterable: true, is_dttm: false}

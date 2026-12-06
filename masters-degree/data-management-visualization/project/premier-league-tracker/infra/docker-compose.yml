@@ -226,11 +226,12 @@ services:
       POLARIS_CATALOG: ${POLARIS_CATALOG:-epl_lakehouse}
       POLARIS_CREDS_FILE: /runtime/polaris_creds.json
       MINIO_ENDPOINT: http://minio:9000
+      MINIO_BUCKET: ${MINIO_BUCKET:-epl-warehouse}
       MINIO_BI_KEY: ${MINIO_BI_KEY}
       MINIO_BI_SECRET: ${MINIO_BI_SECRET}
     volumes:
       - ../bi/superset:/app/bi_exports:ro
-      - ./.runtime:/runtime:ro
+      - ./.runtime/bi:/runtime:ro  # svc_bi credentials only
     ports:
       - "127.0.0.1:${SUPERSET_PORT:-8088}:8088"
     networks: [epl_internal, epl_ui]

@@ -1,14 +1,13 @@
-# DL-05 · DQ Rules — mapped 1:1 to `dbt test` (WAP gate on silver.* and gold_staging.*); DQ-011 is a Python test (test_type: pytest).
+# DL-05 · DQ Rules — mapped 1:1 to `dbt test` (WAP gate on silver.* and gold_staging.*); DQ-011 is a pytest run by `make test-analytics`, outside the gate.
 # dimension: completeness | uniqueness | validity | freshness | volume | consistency
 # severity: error (halts gold_staging -> gold promote) | warn (logs to ops.dq_results + alerts)
 #   warn  = true source defect that we keep and flag.
 #   error = broken key or invariant of our own tables, or a source invariant that all 26 seasons satisfy today
 #           and whose breach would corrupt a BQ output (DQ-003, DQ-004, DQ-005, DQ-030).
 # expected_violations: measured on DS-01 EPL_Match_Data_2000_2026.csv (9,880 rows); evidence and SQL in docs/02-data-layer/issues.md.
-#   For a rule on a model that 03 still has to change, `current_build` is the count the current dbt model gives.
 # guards: DQI-xxx it watches (docs/02-data-layer/issues.md).
-# implemented_by: test that runs the rule today; empty = 03 to add it (REQ-11). A test whose name or meta lacks the DQ id is also REQ-11.
-# requirement: REQ-xx in docs/02-data-layer/data-model.md "Required changes" that makes the rule hold (column or model 03 still has to build).
+# implemented_by: the test that carries the rule's id: dbt `meta.dq_id` (written to ops.dq_results.check_id), or pytest marker `dq_id` (DQ-011).
+# requirement: REQ-xx in docs/02-data-layer/data-model.md "Required changes" that built the column or model the rule needs.
 # withdrawn: DQ-014, DQ-015, DQ-017, DQ-019, DQ-020, DQ-021, DQ-022, DQ-023, DQ-024, DQ-025, DQ-029, DQ-031, DQ-032
 
 rules:
@@ -19,7 +18,7 @@ rules:
     severity: error
     status: draft
     expected_violations: 0  # 9,880 rows, 9,880 distinct match_id after slugify
-    implemented_by: dbt/models/silver/schema.yml  # fact_match.match_id unique, not_null; DQ id missing from test meta (REQ-11)
+    implemented_by: dbt/models/silver/schema.yml  # fact_match.match_id unique, not_null
 
   - id: DQ-002
     dataset: silver.fact_match
@@ -28,7 +27,7 @@ rules:
     severity: error
     status: draft
     expected_violations: 0
-    implemented_by: dbt/models/silver/schema.yml  # not_null on each column except match_date; DQ id missing from test meta (REQ-11)
+    implemented_by: dbt/models/silver/schema.yml  # not_null on each listed column of fact_match
 
   - id: DQ-003
     dataset: silver.fact_match
@@ -46,7 +45,7 @@ rules:
     severity: error
     status: draft
     expected_violations: 0
-    implemented_by: dbt/tests/test_fact_match_validity.sql
+    implemented_by: dbt/tests/test_dq004_result_consistency.sql
 
   - id: DQ-005
     dataset: silver.fact_match
@@ -73,7 +72,7 @@ rules:
     severity: error
     status: draft
     expected_violations: 0
-    implemented_by: dbt/models/silver/schema.yml  # relationships tests; DQ id missing from test meta (REQ-11)
+    implemented_by: dbt/models/silver/schema.yml  # relationships tests on fact_match
 
   - id: DQ-008
     dataset: silver.fact_team_match
@@ -82,7 +81,7 @@ rules:
     severity: error
     status: draft
     expected_violations: 0
-    implemented_by: ""  # dbt/tests/test_volume_invariants.sql checks the count only; unique(match_id, team_id) missing (REQ-11)
+    implemented_by: dbt/tests/test_volume_invariants.sql
 
   - id: DQ-009
     dataset: silver.fact_team_season_summary
@@ -91,7 +90,7 @@ rules:
     severity: error
     status: draft
     expected_violations: 0  # 520 club-seasons = 20 x 26
-    implemented_by: ""
+    implemented_by: dbt/tests/test_dq009_team_season_summary_grain.sql
 
   - id: DQ-010
     dataset: gold.bq1_match_outliers
@@ -100,7 +99,7 @@ rules:
     severity: error
     status: draft
     expected_violations: 0
-    implemented_by: dbt/tests/test_volume_invariants.sql  # count; unique(match_id) in dbt/models/gold/schema.yml
+    implemented_by: dbt/tests/test_dq010_bq1_volume.sql  # count; unique, not_null(match_id) in dbt/models/gold/schema.yml
 
   - id: DQ-011
     dataset: gold.bq3_team_cusum
@@ -109,8 +108,8 @@ rules:
     severity: error
     status: draft
     expected_violations: 0  # the test passes
-    test_type: pytest  # not SQL: compares two runs of pipelines/analytics/bq3_cusum.py
-    implemented_by: tests/analytics/test_bq3_cusum.py::test_cusum_anti_leakage_future_mutation  # DQ id missing from the test; run it in the gate before promote (REQ-11)
+    test_type: pytest  # not SQL: compares two runs of pipelines/analytics/bq3_cusum.py; `make test-analytics`, not in the WAP gate
+    implemented_by: tests/analytics/test_bq3_cusum.py::test_cusum_anti_leakage_future_mutation  # @pytest.mark.dq_id("DQ-011")
 
   - id: DQ-012
     dataset: gold.bq4_home_advantage_sprt
@@ -119,7 +118,7 @@ rules:
     severity: error
     status: draft
     expected_violations: 0
-    implemented_by: ""  # not_null in dbt/models/gold/schema.yml; monotonic match_seq missing (REQ-11)
+    implemented_by: dbt/tests/test_dq012_bq4_match_seq_monotonic.sql  # not_null(match_seq, cum_llr, sprt_decision) in dbt/models/gold/schema.yml
 
   - id: DQ-013
     dataset: silver.fact_match
@@ -130,7 +129,7 @@ rules:
     severity: warn
     expected_violations: 3  # 2000-01: 2, 2021-22: 1
     guards: [DQI-006]
-    implemented_by: ""  # dbt/tests/test_shots_on_target_exceed_shots.sql runs this check but its header carries DQ-003 (REQ-11)
+    implemented_by: dbt/tests/test_shots_on_target_exceed_shots.sql
     status: draft
 
   - id: DQ-016
@@ -142,9 +141,9 @@ rules:
       and z_shots_xg is computed from shots only
     check: has_xg_data OR xg_total IS NOT NULL
     severity: error
-    expected_violations: 0  # after REQ-01; current_build: 2,857 (197 in 2018-19 + 2,660 in 2019-20..2025-26)
+    expected_violations: 0
     guards: [DQI-008, DQI-001]
-    implemented_by: ""
+    implemented_by: dbt/models/gold/schema.yml  # accepted_values on bq1_match_outliers
     requirement: REQ-01
     status: draft
 
@@ -167,9 +166,9 @@ rules:
       OR first_match_date IS DISTINCT FROM (SELECT min(b.match_date) FROM b WHERE b.team_id = t.team_id AND b.match_date > w.vacancy_date
       AND (start_source = 'unlisted_caretaker' OR b.match_date >= w.appointment_date))))
     severity: error
-    expected_violations: 0  # after REQ-04 and REQ-14 (start_source, start_ds08_*); current_build cannot run it (columns missing)
+    expected_violations: 0
     guards: [DQI-007, DQI-003]
-    implemented_by: ""
+    implemented_by: dbt/tests/test_dq018_tenure_starts_match_ds08.sql
     requirement: REQ-04
     status: draft
 
@@ -182,9 +181,9 @@ rules:
       and 2021-05-17..2021-05-23; closed_doors in 2020-06-17..2021-05-23 outside those windows; normal otherwise.
     check: is_closed_doors IS DISTINCT FROM (crowd_regime = 'closed_doors')
     severity: error
-    expected_violations: 0  # after REQ-07 (closed_doors 387, limited 85, normal 9,408); current_build (is_closed_doors = attendance = 0): 148
+    expected_violations: 0  # closed_doors 387, limited 85, normal 9,408
     guards: [DQI-013, DQI-004]
-    implemented_by: ""
+    implemented_by: dbt/tests/test_dq026_closed_doors_follow_crowd_regime.sql
     requirement: REQ-07
     status: draft
 
@@ -197,7 +196,7 @@ rules:
     severity: warn
     expected_violations: 1  # 2013-14 (0.566 -> 0.332); next largest change 0.057
     guards: [DQI-014]
-    implemented_by: ""
+    implemented_by: dbt/tests/test_dq027_shots_on_target_share_break.sql
     requirement: REQ-02
     status: draft
 
@@ -213,7 +212,7 @@ rules:
     severity: warn
     expected_violations: 0  # 85 names, 3,570 pairs
     guards: []
-    implemented_by: ""
+    implemented_by: dbt/tests/test_dq028_referee_near_duplicates.sql
     status: draft
 
   - id: DQ-030
@@ -225,5 +224,5 @@ rules:
     severity: error  # source invariant (26 of 26 seasons today); a missing or extra match shifts every later BQ-3/BQ-4 sequence step
     expected_violations: 0
     guards: []
-    implemented_by: ""
+    implemented_by: dbt/tests/test_dq030_season_volume.sql
     status: draft

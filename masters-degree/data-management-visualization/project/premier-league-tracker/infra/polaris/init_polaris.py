@@ -4,7 +4,8 @@
 Polaris 1.9.x / DuckDB 2.0.x / pyiceberg 0.12.x notes:
   - OAuth2 token endpoint is `/api/catalog/v1/oauth/tokens`
   - Writers require TABLE_CREATE + TABLE_WRITE_DATA for vended-credential delegation
-  - Principal credentials are shown once at creation and saved to `infra/.runtime/polaris_creds.json`
+  - Principal credentials are shown once at creation and saved to `infra/.runtime/polaris_creds.json`;
+    `infra/.runtime/bi/polaris_creds.json` holds svc_bi only and is the one Superset mounts
 """
 from __future__ import annotations
 
@@ -203,6 +204,11 @@ def main() -> int:
     CREDS_FILE.write_text(json.dumps(saved, indent=2) + "\n", encoding="utf-8")
     os.chmod(CREDS_FILE, 0o644)
     print(f"[polaris-init] Saved principal credentials -> {CREDS_FILE}")
+    bi_file = CREDS_FILE.parent / "bi" / CREDS_FILE.name
+    bi_file.parent.mkdir(parents=True, exist_ok=True)
+    bi_file.write_text(json.dumps({"svc_bi": saved.get("svc_bi")}, indent=2) + "\n", encoding="utf-8")
+    os.chmod(bi_file, 0o644)
+    print(f"[polaris-init] Saved svc_bi credentials -> {bi_file}")
     return 0
 
 

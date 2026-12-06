@@ -8,6 +8,17 @@ Append-only, newest first.
 - Impact: ...
 ```
 
+## ✨ 2026-12-06 · data engineering v0.6.0 · MINOR
+- Changes:
+  - `DS-08` ingestion: `pipelines/ingestion/ingest_wiki_managers.py` → `bronze.wiki_manager_changes`; `make fetch-data` fetches the pinned pages by `oldid`; new env var `WIKI_USER_AGENT` (`.env.example`); Dagster asset `bronze_wiki_manager_changes` in `season_refresh_job`; `beautifulsoup4`, `lxml`, `pandas` in `infra/dagster/Dockerfile` (`make up` rebuilds the image). `fetch_data.py` checks each page's `wgRevisionId`, re-downloads a stale cached page and fails with fewer than `26` pins; `make fetch-data` loads `.env`. A season whose pinned revision changes is appended again. Dagster `bronze_zenodo_epl_matches` now raises when ingestion fails.
+  - Silver: new `stg_wiki_manager_changes`, `int_team_match_base`, `int_team_match_tenure`; `dim_manager` and `dim_manager_tenure` from `DS-08` (new `start_source`, `start_ds08_revision_id`, `start_ds08_season_id`, `start_ds08_row_num`); `fact_match` new `crowd_regime` (from match-date windows), `_source_row_num`, `is_closed_doors` from `crowd_regime`, manager and tenure ids from `DS-08`; `fact_team_match` new `team_match_no`, `is_caretaker`; `is_manager_change` is never NULL.
+  - Gold: `bq1_match_outliers` drops xG (`xg_total` NULL, `has_xg_data` FALSE) and scores goals, shots on target (`z_shots_xg`), cards, fouls within season; new serving fields `z_fouls` (BQ-1), `is_caretaker`, `tenure_start_source`, `start_ds08_revision_id` (BQ-3), `crowd_regime` (BQ-4); `dataset_meta` row for every BQ table.
+  - dbt: every catalog test carries its DQ id in `meta.dq_id`; new `dbt/tests/test_dq0xx_*.sql`; `DQ-011` is the pytest marked `dq_id("DQ-011")` (`make test-analytics`); test fixtures use synthetic manager names.
+  - ops: `ops.dq_results` new columns `rows_checked`, `rows_failed` (added to an existing table on its next write), one row per DQ id per `dbt test`; `ops.pipeline_runs` new jobs `ingest_wiki_managers`, `ingest_bronze`, `dbt_run`, `bq3_cusum`, `dbt_test`, one promote row per `gold.<table>` instead of `gold.*`, `failed` rows for every stage; transform rows carry `source_id` `DS-01,DS-08`.
+  - `DL-07`: Superset bundle `bi/superset/ops/data_health/`, imported by `infra/superset/init_superset.sh`; `infra/superset/superset_config.py` attaches Polaris as `svc_bi` on each DuckDB connection and then locks the DuckDB configuration; Superset mounts only `infra/.runtime/bi/polaris_creds.json` (svc_bi), written by `infra/polaris/init_polaris.py`; the Superset database is not exposed in SQL Lab.
+  - Contracts and docs: `datasets.yaml`, `serving.yaml`, `dq-rules.yaml` (`implemented_by`), `docs/02-data-layer/` status, `docs/03-architecture/architecture.md`.
+- Impact: Run `make up` to rebuild the image; `polaris-init` writes the svc_bi credentials file. BQ-1 scores change (no xG, within season); dashboard (`04`) can show the new fields. BE keeps the advisory REQs (`docs/02-data-layer/BE-handoff.md`).
+
 ## ✨ 2026-12-06 · data layer v0.5.0 · MINOR
 - Changes:
   - Added source `DS-08` (Wikipedia "Managerial changes" pages, CC BY-SA 4.0) in `contracts/sources.yaml`: one pinned revision per season, fetched by `oldid` only; `parse_rules`, `team_map` (Wikipedia club name → Zenodo team name) and `be_notes` for `REQ-03`; schema `contracts/schemas/wiki_manager_changes.schema.json`.

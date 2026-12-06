@@ -1,0 +1,38 @@
+table_name: dq_results
+schema: ops
+main_dttm_col: recorded_ts
+description: DL-06 ops.dq_results, one row per check result
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 87582b48-d05b-4b73-99e1-c62254dfa312
+database_uuid: 39b913e8-f9c7-486b-9aed-f64624a25f00
+version: 1.0.0
+metrics:
+- metric_name: count
+  verbose_name: COUNT(*)
+  metric_type: count
+  expression: COUNT(*)
+columns:
+- {column_name: run_id, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: run_date, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: recorded_at, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: dataset, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: check_id, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: severity, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: status, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: detail, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: rows_checked, type: BIGINT, groupby: false, filterable: true, is_dttm: false}
+- {column_name: rows_failed, type: BIGINT, groupby: false, filterable: true, is_dttm: false}
+- column_name: recorded_ts
+  verbose_name: recorded at
+  type: TIMESTAMP
+  expression: CAST(recorded_at AS TIMESTAMP)
+  is_dttm: true
+  groupby: true
+  filterable: true

@@ -1,0 +1,36 @@
+slice_name: Gold freshness (minutes)
+description: 'H-6: minutes since max(ended_at) of successful gold rows.'
+viz_type: big_number_total
+params:
+  viz_type: big_number_total
+  metric:
+    expressionType: SQL
+    sqlExpression: date_diff('minute', MAX(CAST(ended_at AS TIMESTAMPTZ)), now())
+    label: minutes since last gold promote
+    hasCustomLabel: true
+    optionName: metric_gold_freshness_min
+  adhoc_filters:
+  - clause: WHERE
+    expressionType: SIMPLE
+    subject: layer
+    operator: ==
+    comparator: gold
+    filterOptionName: filter_layer_gold
+    isExtra: false
+    isNew: false
+  - clause: WHERE
+    expressionType: SIMPLE
+    subject: status
+    operator: ==
+    comparator: success
+    filterOptionName: filter_status_success
+    isExtra: false
+    isNew: false
+  subheader: minutes since the last successful gold promote
+  header_font_size: 0.4
+  subheader_font_size: 0.15
+  y_axis_format: SMART_NUMBER
+cache_timeout: null
+uuid: 9e1cfe58-f37e-45e8-bfcb-77aea3651419
+dataset_uuid: 71e0803e-c6c6-43f3-beae-b845d243bcbe
+version: 1.0.0

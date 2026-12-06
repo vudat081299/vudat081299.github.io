@@ -9,8 +9,9 @@ Open Lakehouse platform for retrospective anomaly detection and structural-chang
 ```mermaid
 flowchart LR
   SRC["DS-01 · Zenodo 22055597<br/>9,880 matches · 85 cols"] --> ING["Ingestion (Dagster + pyiceberg)<br/>JSON Schema + Provenance"]
+  SRC8["DS-08 · Wikipedia managerial changes<br/>26 pinned revisions"] --> ING
   ING -. invalid .-> Q["MinIO · quarantine/"]
-  ING --> BR["Iceberg · bronze.zenodo_epl_matches_raw"]
+  ING --> BR["Iceberg · bronze.zenodo_epl_matches_raw<br/>bronze.wiki_manager_changes"]
   BR --> DBT["dbt-duckdb (:memory:)<br/>Silver Star Schema → gold_staging.*"]
   DBT -- "dbt test (WAP gate)" --> GO["Iceberg · gold.bq1..bq4 & ops.*<br/>(Apache Polaris RBAC)"]
   GO -- "DuckDB read-only (svc_bi)" --> BI["Apache Superset<br/>BQ-1..BQ-4 · Data Health (DL-07)"]
@@ -59,7 +60,7 @@ flowchart LR
 
 - **Architecture & Data Model:** [docs/03-architecture/architecture.md](docs/03-architecture/architecture.md), [docs/02-data-layer/data-model.md](docs/02-data-layer/data-model.md)
 - **Problem & Metrics:** [docs/01-problem-framing/problem-statement.md](docs/01-problem-framing/problem-statement.md), [docs/01-problem-framing/requirements.md](docs/01-problem-framing/requirements.md), [contracts/metrics.yaml](contracts/metrics.yaml)
-- **Data Contracts:** [contracts/sources.yaml](contracts/sources.yaml), [contracts/schemas/zenodo_epl_matches.schema.json](contracts/schemas/zenodo_epl_matches.schema.json), [contracts/dq-rules.yaml](contracts/dq-rules.yaml), [docs/02-data-layer/issues.md](docs/02-data-layer/issues.md)
+- **Data Contracts:** [contracts/sources.yaml](contracts/sources.yaml), [contracts/schemas/zenodo_epl_matches.schema.json](contracts/schemas/zenodo_epl_matches.schema.json), [contracts/schemas/wiki_manager_changes.schema.json](contracts/schemas/wiki_manager_changes.schema.json), [contracts/dq-rules.yaml](contracts/dq-rules.yaml), [docs/02-data-layer/issues.md](docs/02-data-layer/issues.md)
 - **Serving & BI:** [contracts/datasets.yaml](contracts/datasets.yaml), [contracts/serving.yaml](contracts/serving.yaml), [docs/04-dashboard/spec.md](docs/04-dashboard/spec.md)
 - **Rules & History:** [CLAUDE.md](CLAUDE.md) · [CHANGELOG.md](CHANGELOG.md)
 
@@ -72,4 +73,4 @@ cp .env.example .env
 make help
 ```
 
-Local stack targets (`up`, `run-batch`, `down`) will be added to [Makefile](Makefile) with `infra/`.
+Stack and batch run (`make up`, `make fetch-data`, `make ingest-bronze`, `make transform`, `make down`): [`docs/02-data-layer/BE-handoff.md`](docs/02-data-layer/BE-handoff.md), section *How to run*.

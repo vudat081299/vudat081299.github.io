@@ -15,6 +15,9 @@ RUN pip install --no-cache-dir \
     pyarrow==26.0.1 \
     boto3==1.44.15 \
     jsonschema==4.23.0 \
+    beautifulsoup4==4.15.0 \
+    lxml==6.2.1 \
+    pandas==3.1.2 \
     dbt-core==1.9.4 \
     dbt-duckdb==1.11.1 \
     dagster==1.13.31 \

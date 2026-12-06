@@ -1,5 +1,7 @@
 version: 2
 
+# meta.dq_id = rule id in contracts/dq-rules.yaml; severity as listed there
+
 models:
   - name: dim_season
     columns:
@@ -21,6 +23,32 @@ models:
       - name: manager_id
         tests: [unique, not_null]
 
+  - name: int_team_match_base
+    columns:
+      - name: match_id
+        tests: [not_null]
+      - name: team_id
+        tests: [not_null]
+
+  - name: int_team_match_tenure
+    columns:
+      - name: tenure_id
+        tests: [not_null]
+      - name: manager_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_manager')
+              field: manager_id
+      - name: start_source
+        tests:
+          - accepted_values:
+              values: ['ds08_appointment', 'unlisted_caretaker', 'spell_start']
+      - name: is_caretaker
+        tests: [not_null]
+      - name: is_manager_change
+        tests: [not_null]
+
   - name: dim_manager_tenure
     columns:
       - name: tenure_id
@@ -29,55 +57,89 @@ models:
   - name: fact_match
     columns:
       - name: match_id
-        tests: [unique, not_null]
+        tests:
+          - unique: &dq001
+              config: {severity: error, meta: {dq_id: DQ-001}}
+          - not_null: *dq001
       - name: _source_id
-        tests: [not_null]
+        tests:
+          - not_null: &dq002
+              config: {severity: error, meta: {dq_id: DQ-002}}
       - name: _ingested_at
-        tests: [not_null]
+        tests:
+          - not_null: *dq002
       - name: _run_id
-        tests: [not_null]
+        tests:
+          - not_null: *dq002
       - name: _schema_version
-        tests: [not_null]
+        tests:
+          - not_null: *dq002
+      - name: match_date
+        tests:
+          - not_null: *dq002
       - name: season_id
         tests:
-          - not_null
+          - not_null: *dq002
           - relationships:
               to: ref('dim_season')
               field: season_id
+              config: &dq007 {severity: error, meta: {dq_id: DQ-007}}
       - name: home_team_id
         tests:
-          - not_null
+          - not_null: *dq002
           - relationships:
               to: ref('dim_team')
               field: team_id
+              config: *dq007
       - name: away_team_id
         tests:
-          - not_null
+          - not_null: *dq002
           - relationships:
               to: ref('dim_team')
               field: team_id
+              config: *dq007
       - name: referee_id
         tests:
-          - not_null
+          - not_null: *dq002
           - relationships:
               to: ref('dim_referee')
               field: referee_id
+              config: *dq007
       - name: home_tenure_id
         tests:
           - relationships:
               to: ref('dim_manager_tenure')
               field: tenure_id
+              config: *dq007
       - name: away_tenure_id
         tests:
           - relationships:
               to: ref('dim_manager_tenure')
               field: tenure_id
+              config: *dq007
+      - name: crowd_regime
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['closed_doors', 'limited', 'normal']
 
   - name: fact_team_match
     columns:
       - name: match_id
         tests: [not_null]
       - name: team_id
+        tests: [not_null]
+      - name: tenure_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_manager_tenure')
+              field: tenure_id
+      - name: team_match_no
+        tests: [not_null]
+      - name: is_caretaker
+        tests: [not_null]
+      - name: is_manager_change
         tests: [not_null]
 
   - name: fact_team_season_summary

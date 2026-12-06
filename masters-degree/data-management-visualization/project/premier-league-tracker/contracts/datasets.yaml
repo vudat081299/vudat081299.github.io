@@ -113,6 +113,18 @@ datasets:
     retention: immutable
     status: draft
 
+  - name: bronze.wiki_manager_changes
+    phase: 1
+    layer: bronze
+    location: s3://epl-warehouse/warehouse/bronze/wiki_manager_changes/
+    format: iceberg-v2
+    schema: contracts/schemas/wiki_manager_changes.schema.json
+    partitioning: []
+    inputs: [DS-08]
+    producer: pipelines/ingestion/ingest_wiki_managers.py
+    retention: immutable
+    status: draft
+
   # --- Silver (conformed Star Schema anchored to DS-01) ---
   - name: silver.dim_season
     phase: 1
@@ -150,12 +162,30 @@ datasets:
     producer: dbt/models/silver/bridge_referee_name.sql
     status: draft
 
-  - name: silver.dim_manager
+  - name: silver.int_team_match_base
     phase: 1
     layer: silver
     format: iceberg-v2
     partitioning: []
     inputs: [bronze.zenodo_epl_matches_raw]
+    producer: dbt/models/silver/int_team_match_base.sql
+    status: draft
+
+  - name: silver.int_team_match_tenure
+    phase: 1
+    layer: silver
+    format: iceberg-v2
+    partitioning: []
+    inputs: [silver.int_team_match_base, bronze.wiki_manager_changes]
+    producer: dbt/models/silver/int_team_match_tenure.sql
+    status: draft
+
+  - name: silver.dim_manager
+    phase: 1
+    layer: silver
+    format: iceberg-v2
+    partitioning: []
+    inputs: [bronze.wiki_manager_changes, silver.int_team_match_tenure]
     producer: dbt/models/silver/dim_manager.sql
     status: draft
 
@@ -164,7 +194,7 @@ datasets:
     layer: silver
     format: iceberg-v2
     partitioning: []
-    inputs: [bronze.zenodo_epl_matches_raw, silver.dim_team, silver.dim_manager]
+    inputs: [bronze.wiki_manager_changes, silver.int_team_match_tenure]
     producer: dbt/models/silver/dim_manager_tenure.sql
     status: draft
 
@@ -173,7 +203,7 @@ datasets:
     layer: silver
     format: iceberg-v2
     partitioning: [season_id]
-    inputs: [bronze.zenodo_epl_matches_raw, silver.dim_season, silver.dim_team, silver.dim_referee, silver.dim_manager_tenure]
+    inputs: [bronze.zenodo_epl_matches_raw, silver.bridge_referee_name, silver.int_team_match_tenure]
     producer: dbt/models/silver/fact_match.sql
     status: draft
 
@@ -182,7 +212,7 @@ datasets:
     layer: silver
     format: iceberg-v2
     partitioning: [season_id]
-    inputs: [silver.fact_match]
+    inputs: [silver.fact_match, silver.int_team_match_tenure]
     producer: dbt/models/silver/fact_team_match.sql
     status: draft
 
@@ -219,8 +249,8 @@ datasets:
     layer: gold
     format: iceberg-v2
     partitioning: [season_id]
-    inputs: [silver.fact_team_match, silver.dim_team, silver.dim_manager_tenure]
-    producer: dbt/models/gold/bq3_team_cusum.sql
+    inputs: [silver.fact_team_match, silver.dim_team, silver.dim_manager, silver.dim_manager_tenure]
+    producer: pipelines/analytics/bq3_cusum.py
     status: draft
 
   - name: gold.bq4_home_advantage_sprt

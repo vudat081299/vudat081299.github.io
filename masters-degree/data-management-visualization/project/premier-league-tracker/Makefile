@@ -13,10 +13,10 @@ validate-infra: ## Validate Compose config and infra scripts (no containers star
 	@python3 -m py_compile infra/polaris/init_polaris.py infra/superset/superset_config.py pipelines/dagster/definitions.py
 	@echo "infra validation OK"
 
-fetch-data: ## Download DS-01..DS-06 batch sources into gitignored data/raw/
-	@python3 pipelines/ingestion/fetch_data.py
+fetch-data: ## Download DS-01..DS-06, DS-08 into gitignored data/raw/ (WIKI_USER_AGENT from env or .env)
+	@set -a; [ -f .env ] && . ./.env; set +a; python3 pipelines/ingestion/fetch_data.py
 
-ingest-bronze: ## Validate and load DS-01..DS-06 from data/raw/ into Polaris Bronze
+ingest-bronze: ## Validate and load DS-01..DS-06, DS-08 from data/raw/ into Polaris Bronze
 	@$(COMPOSE) --profile cli run --rm --no-deps pipeline python3 -m pipelines.ingestion.run_all
 
 transform: ## Run dbt Silver + Gold Staging, Python CUSUM, WAP gate, and promote Gold

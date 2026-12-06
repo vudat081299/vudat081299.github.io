@@ -7,3 +7,5 @@ sources:
     tables:
       - name: zenodo_epl_matches_raw
         description: "DS-01 immutable raw Zenodo EPL matches (2000-2026+)."
+      - name: wiki_manager_changes
+        description: "DS-08 parsed Wikipedia 'Managerial changes' rows at the pinned revisions; key (_revision_id, _source_row_num)."

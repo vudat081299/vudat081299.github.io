@@ -1,0 +1,20 @@
+slice_name: Run log (latest first)
+description: 'H-7: every stage execution in ops.pipeline_runs, newest first.'
+viz_type: table
+params:
+  viz_type: table
+  query_mode: raw
+  all_columns: [ended_at, run_id, job, layer, dataset, status, duration_s, records_in, records_out,
+    records_rejected, error_message]
+  order_by_cols: ['["ended_at", false]']
+  adhoc_filters: []
+  row_limit: 1000
+  server_pagination: false
+  page_length: 20
+  include_search: true
+  show_cell_bars: false
+  table_timestamp_format: smart_date
+cache_timeout: null
+uuid: 221c2838-057a-4f0a-b39d-292547a7446d
+dataset_uuid: 71e0803e-c6c6-43f3-beae-b845d243bcbe
+version: 1.0.0

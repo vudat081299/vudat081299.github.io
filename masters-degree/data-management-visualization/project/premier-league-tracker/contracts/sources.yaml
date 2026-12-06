@@ -285,14 +285,10 @@ sources:
       - 4 clubs (blackpool, coventry, ipswich, luton) have no row in any of their EPL seasons; the manager identity of such spells is not in DS-08
       - 47 caretaker spells that hold at least one match are not listed as rows (match between vacancy_date and appointment_date of one row)
       - position is "" in 29 rows (2008-09, 2009-10, 2010-11 head the column "Table", which column_keywords does not match) and "Pre-season" in 72 rows; no BQ reads position
-    be_notes:   # for 03-architecture, REQ-03 in docs/02-data-layer/data-model.md; a list of what to touch, not code
-      files:
-        - pipelines/ingestion/ingest_wiki_managers.py (new; fetch + cache + parse_rules + team_map, then pipelines/ingestion/base.py execute_bronze_dataset with wiki_manager_changes.schema.json)
-        - pipelines/ingestion/run_all.py (add DS-08 to INGESTORS and to the --sources default)
-        - pipelines/dagster/definitions.py (Bronze asset for DS-08 upstream of the dbt asset)
-        - contracts/datasets.yaml (register bronze.wiki_manager_changes; add it to the inputs of silver.dim_manager and silver.dim_manager_tenure)
-        - dbt/models/staging/sources.yml (declare wiki_manager_changes in the bronze source)
-        - infra/dagster/Dockerfile (parser packages below); infra/docker-compose.yml and .env.example (pass WIKI_USER_AGENT)
-      image_packages: beautifulsoup4 and lxml (HTML parsing, element stripping); pandas if pandas.read_html expands the rowspans (else expand them by hand); HTTP through stdlib urllib or requests.
+    be_notes:   # as built (REQ-03 in docs/02-data-layer/data-model.md)
+      fetch: pipelines/ingestion/fetch_data.py on the host (make fetch-data, WIKI_USER_AGENT from .env) saves the 26 pinned revisions to data/raw/DS-08/<season_id>.html and checks each page's wgRevisionId
+      ingest: pipelines/ingestion/ingest_wiki_managers.py parses the cached HTML offline (no network) per parse_rules and team_map, then loads through pipelines/ingestion/base.py execute_bronze_dataset with wiki_manager_changes.schema.json
+      wiring: pipelines/ingestion/run_all.py (DS-08 in INGESTORS), pipelines/dagster/definitions.py (bronze_wiki_manager_changes asset), contracts/datasets.yaml, dbt/models/staging/sources.yml
+      image_packages: beautifulsoup4, lxml, pandas (read_html expands the rowspans), pinned in infra/dagster/Dockerfile
     status: active
     owner: 02-data-layer

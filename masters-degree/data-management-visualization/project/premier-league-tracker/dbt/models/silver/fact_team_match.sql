@@ -71,16 +71,21 @@ WITH unpivoted AS (
 ),
 ordered AS (
     SELECT
-        *,
+        u.*,
         ROW_NUMBER() OVER (
-            PARTITION BY team_id
-            ORDER BY match_date, kickoff_ts, match_id
+            PARTITION BY u.team_id
+            ORDER BY u.match_date, u.kickoff_ts, u.match_id
         ) AS team_match_seq,
-        LAG(tenure_id) OVER (
-            PARTITION BY team_id
-            ORDER BY match_date, kickoff_ts, match_id
-        ) AS prev_tenure_id
-    FROM unpivoted
+        ROW_NUMBER() OVER (
+            PARTITION BY u.season_id, u.team_id
+            ORDER BY u.match_date, u.kickoff_ts, u.match_id
+        ) AS team_match_no,
+        t.is_caretaker,
+        t.is_manager_change
+    FROM unpivoted u
+    LEFT JOIN {{ ref('int_team_match_tenure') }} t
+        ON u.match_id = t.match_id
+        AND u.team_id = t.team_id
 )
 SELECT
     match_id,
@@ -90,11 +95,13 @@ SELECT
     kickoff_ts,
     round_num,
     team_match_seq,
+    team_match_no,
     opponent_team_id,
     is_home,
     manager_id,
     tenure_id,
-    (prev_tenure_id IS NOT NULL AND prev_tenure_id IS DISTINCT FROM tenure_id) AS is_manager_change,
+    is_caretaker,
+    is_manager_change,
     goals_for,
     goals_against,
     goal_diff,

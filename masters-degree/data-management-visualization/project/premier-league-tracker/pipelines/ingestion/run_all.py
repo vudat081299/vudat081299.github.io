@@ -1,4 +1,4 @@
-"""Unified CLI runner to ingest DS-01..DS-06 into Polaris Bronze Iceberg tables as svc_ingest."""
+"""Unified CLI runner to ingest DS-01..DS-06 and DS-08 into Polaris Bronze Iceberg tables as svc_ingest."""
 from __future__ import annotations
 
 import argparse
@@ -8,12 +8,15 @@ from datetime import datetime, timezone
 
 from pipelines.common.config import LakehouseConfig
 from pipelines.common.iceberg import connect_polaris
+from pipelines.common.logging import utc_now_iso
+from pipelines.common.telemetry import record_stage_failure
 from pipelines.ingestion import (
     ingest_espn,
     ingest_football_data,
     ingest_fpl_api,
     ingest_statsbomb,
     ingest_vaastav,
+    ingest_wiki_managers,
     ingest_zenodo,
 )
 from pipelines.ingestion.base import IngestSummary
@@ -25,15 +28,16 @@ INGESTORS = {
     "DS-04": ingest_fpl_api.ingest,
     "DS-05": ingest_statsbomb.ingest,
     "DS-06": ingest_espn.ingest,
+    "DS-08": ingest_wiki_managers.ingest,
 }
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Validate and load DS-01..DS-06 into Polaris Bronze")
+    parser = argparse.ArgumentParser(description="Validate and load DS-01..DS-06, DS-08 into Polaris Bronze")
     parser.add_argument(
         "--sources",
-        default="DS-01,DS-02,DS-03,DS-04,DS-05,DS-06",
-        help="Comma-separated source IDs (DS-01..DS-06)",
+        default=",".join(INGESTORS),
+        help=f"Comma-separated source IDs ({', '.join(INGESTORS)})",
     )
     parser.add_argument(
         "--force-append",
@@ -57,6 +61,7 @@ def main(argv: list[str] | None = None) -> int:
     failed = False
     try:
         for src in selected:
+            started_at = utc_now_iso()
             try:
                 summaries = INGESTORS[src](con, cfg, run_id=run_id, force_append=args.force_append)
                 all_summaries.extend(summaries)
@@ -74,6 +79,16 @@ def main(argv: list[str] | None = None) -> int:
                     )
                 )
                 print(f"[ERROR] {src} failed: {exc}", file=sys.stderr, flush=True)
+                record_stage_failure(
+                    con,
+                    run_id=run_id,
+                    job="ingest_bronze",
+                    source_id=src,
+                    layer="bronze",
+                    dataset=f"bronze.{src}",
+                    started_at=started_at,
+                    error_message=f"{type(exc).__name__}: {exc}",
+                )
     finally:
         con.close()
 

@@ -1,0 +1,28 @@
+slice_name: Rejected rows per run date
+description: 'H-3: sum of records_rejected per run_date (Bronze is the only stage that rejects rows).'
+viz_type: echarts_timeseries_line
+params:
+  viz_type: echarts_timeseries_line
+  x_axis: run_day
+  time_grain_sqla: P1D
+  metrics:
+  - expressionType: SIMPLE
+    column: {column_name: records_rejected}
+    aggregate: SUM
+    label: records_rejected
+    hasCustomLabel: true
+    optionName: metric_records_rejected
+  groupby: []
+  adhoc_filters: []
+  row_limit: 10000
+  truncate_metric: true
+  show_legend: false
+  markerEnabled: true
+  markerSize: 6
+  y_axis_format: SMART_NUMBER
+  rich_tooltip: true
+  zoomable: false
+cache_timeout: null
+uuid: 33aba590-3aeb-4d31-9183-93bcd645ef48
+dataset_uuid: 71e0803e-c6c6-43f3-beae-b845d243bcbe
+version: 1.0.0

@@ -73,7 +73,8 @@ def append_arrow_to_iceberg(
         if not table_exists(con, namespace, table, alias=alias):
             con.execute(f"CREATE TABLE {fqn} AS SELECT * FROM _incoming_arrow")
         else:
-            con.execute(f"INSERT INTO {fqn} SELECT * FROM _incoming_arrow")
+            cols = ", ".join(f'"{c}"' for c in arrow_table.column_names)
+            con.execute(f"INSERT INTO {fqn} ({cols}) SELECT {cols} FROM _incoming_arrow")
     finally:
         con.unregister("_incoming_arrow")
     return arrow_table.num_rows

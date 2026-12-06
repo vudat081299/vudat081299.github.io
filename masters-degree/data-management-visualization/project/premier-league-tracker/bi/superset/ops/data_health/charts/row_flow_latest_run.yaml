@@ -1,0 +1,41 @@
+slice_name: Row flow bronze > silver > gold (latest run)
+description: 'H-1 and H-2: records in, out and rejected per stage of the newest run_id.'
+viz_type: echarts_timeseries_bar
+params:
+  viz_type: echarts_timeseries_bar
+  x_axis: flow_step
+  metrics:
+  - expressionType: SIMPLE
+    column: {column_name: records_in}
+    aggregate: SUM
+    label: records_in
+    hasCustomLabel: true
+    optionName: metric_records_in
+  - expressionType: SIMPLE
+    column: {column_name: records_out}
+    aggregate: SUM
+    label: records_out
+    hasCustomLabel: true
+    optionName: metric_records_out
+  - expressionType: SIMPLE
+    column: {column_name: records_rejected}
+    aggregate: SUM
+    label: records_rejected
+    hasCustomLabel: true
+    optionName: metric_records_rejected
+  groupby: []
+  adhoc_filters: []
+  orientation: horizontal
+  row_limit: 1000
+  truncate_metric: true
+  show_legend: true
+  legendType: scroll
+  legendOrientation: top
+  y_axis_format: SMART_NUMBER
+  rich_tooltip: true
+  show_value: false
+  zoomable: false
+cache_timeout: null
+uuid: d506a77c-4190-4dcd-8666-7f43474017d8
+dataset_uuid: 70a054df-12d2-431e-851a-8a03754539b1
+version: 1.0.0

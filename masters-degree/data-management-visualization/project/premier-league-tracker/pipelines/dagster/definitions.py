@@ -14,13 +14,30 @@ from dagster import (
     run_failure_sensor,
 )
 
-from pipelines.analytics.bq3_cusum import build_bq3_team_cusum_staging
 from pipelines.common.config import LakehouseConfig
 from pipelines.common.iceberg import connect_polaris
 from pipelines.common.telemetry import record_dq_event
-from pipelines.ingestion import ingest_zenodo
+from pipelines.ingestion import ingest_wiki_managers, ingest_zenodo
+from pipelines.ingestion.base import IngestSummary
 from pipelines.maintenance.iceberg_maintenance import run_iceberg_maintenance
-from pipelines.transform.run_dbt import promote_gold_staging_to_gold, run_dbt_cli
+from pipelines.transform.run_dbt import (
+    bq3_stage,
+    dbt_run_stage,
+    dbt_test_stage,
+    promote_gold_staging_to_gold,
+)
+
+
+def _bronze_asset_result(context: AssetExecutionContext, summary: IngestSummary) -> dict:
+    context.log.info(f"Bronze {summary.source_id} status={summary.status} out={summary.records_out}")
+    if summary.status == "failed":
+        raise RuntimeError(f"{summary.dataset}: {summary.error_message}")
+    return {
+        "status": summary.status,
+        "records_in": summary.records_in,
+        "records_out": summary.records_out,
+        "records_rejected": summary.records_rejected,
+    }
 
 
 @asset(group_name="bronze")
@@ -29,22 +46,26 @@ def bronze_zenodo_epl_matches(context: AssetExecutionContext) -> dict:
     cfg = LakehouseConfig.from_env()
     con = connect_polaris("svc_ingest", cfg=cfg, alias="lake")
     try:
-        summary = ingest_zenodo.ingest(con, cfg, run_id=context.run_id)
-        context.log.info(f"Bronze DS-01 status={summary.status} out={summary.records_out}")
-        return {
-            "status": summary.status,
-            "records_in": summary.records_in,
-            "records_out": summary.records_out,
-            "records_rejected": summary.records_rejected,
-        }
+        return _bronze_asset_result(context, ingest_zenodo.ingest(con, cfg, run_id=context.run_id)[0])
     finally:
         con.close()
 
 
-@asset(group_name="silver_gold_staging", deps=[bronze_zenodo_epl_matches])
+@asset(group_name="bronze")
+def bronze_wiki_manager_changes(context: AssetExecutionContext) -> dict:
+    """Parse cached DS-08 Wikipedia pages (pinned revisions) into bronze.wiki_manager_changes."""
+    cfg = LakehouseConfig.from_env()
+    con = connect_polaris("svc_ingest", cfg=cfg, alias="lake")
+    try:
+        return _bronze_asset_result(context, ingest_wiki_managers.ingest(con, cfg, run_id=context.run_id)[0])
+    finally:
+        con.close()
+
+
+@asset(group_name="silver_gold_staging", deps=[bronze_zenodo_epl_matches, bronze_wiki_manager_changes])
 def dbt_silver_and_gold_staging(context: AssetExecutionContext) -> str:
-    """Run dbt models: stg_zenodo_epl_matches -> silver.* -> gold_staging.*."""
-    rc = run_dbt_cli(["run"])
+    """Run dbt models: staging -> silver.* -> gold_staging.* (ops.pipeline_runs row per table)."""
+    rc = dbt_run_stage(run_id=context.run_id)
     if rc != 0:
         raise RuntimeError(f"dbt run failed with exit code {rc}")
     context.log.info("dbt run completed for silver and gold_staging")
@@ -54,14 +75,9 @@ def dbt_silver_and_gold_staging(context: AssetExecutionContext) -> str:
 @asset(group_name="silver_gold_staging", deps=[dbt_silver_and_gold_staging])
 def gold_bq3_team_cusum_staging(context: AssetExecutionContext) -> int:
     """Compute chronological resetting CUSUM in Python/DuckDB -> gold_staging.bq3_team_cusum."""
-    cfg = LakehouseConfig.from_env()
-    con = connect_polaris("svc_transform", cfg=cfg, alias="lake")
-    try:
-        rows = build_bq3_team_cusum_staging(con, alias="lake")
-        context.log.info(f"Built gold_staging.bq3_team_cusum ({rows} rows)")
-        return rows
-    finally:
-        con.close()
+    rows = bq3_stage(run_id=context.run_id)
+    context.log.info(f"Built gold_staging.bq3_team_cusum ({rows} rows)")
+    return rows
 
 
 @asset(
@@ -69,23 +85,9 @@ def gold_bq3_team_cusum_staging(context: AssetExecutionContext) -> int:
     deps=[dbt_silver_and_gold_staging, gold_bq3_team_cusum_staging],
 )
 def promote_gold_tables(context: AssetExecutionContext) -> dict[str, int]:
-    """WAP gate: run `dbt test`, then promote gold_staging.* -> gold.*."""
-    rc = run_dbt_cli(["test"])
+    """WAP gate: run `dbt test` (ops.dq_results row per DQ id), then promote gold_staging.* -> gold.*."""
+    rc = dbt_test_stage(run_id=context.run_id)
     if rc != 0:
-        cfg = LakehouseConfig.from_env()
-        con = connect_polaris("svc_transform", cfg=cfg, alias="lake")
-        try:
-            record_dq_event(
-                con,
-                run_id=context.run_id,
-                dataset="gold_staging.*",
-                check_id="WAP_GATE",
-                severity="error",
-                status="fail",
-                detail=f"dbt test failed (rc={rc}); gold promotion halted",
-            )
-        finally:
-            con.close()
         raise RuntimeError(f"WAP gate failed: dbt test exited with {rc}")
 
     counts = promote_gold_staging_to_gold(run_id=context.run_id, job="dagster_promote_gold")
@@ -103,6 +105,7 @@ season_refresh_job = define_asset_job(
     name="season_refresh_job",
     selection=[
         bronze_zenodo_epl_matches,
+        bronze_wiki_manager_changes,
         dbt_silver_and_gold_staging,
         gold_bq3_team_cusum_staging,
         promote_gold_tables,
@@ -159,6 +162,7 @@ def pipeline_alert_sensor(context: RunFailureSensorContext) -> None:
 defs = Definitions(
     assets=[
         bronze_zenodo_epl_matches,
+        bronze_wiki_manager_changes,
         dbt_silver_and_gold_staging,
         gold_bq3_team_cusum_staging,
         promote_gold_tables,

@@ -13,6 +13,7 @@ Phase 1 runs a **3-tier Medallion** batch pipeline over **Apache Iceberg V2** (M
 ```mermaid
 flowchart LR
   SRC["DS-01 · Zenodo 22055597<br/>EPL_Match_Data_2000_2026.csv<br/>(26 seasons · 9,880 rows · 85 cols)"]
+  SRC8["DS-08 · Wikipedia managerial changes<br/>(26 pinned revisions)"]
 
   subgraph ORCH["Orchestration · Dagster (pipelines/dagster/)"]
     ING["Python Ingestion (pyiceberg)<br/>DL-02 JSON Schema + Provenance"]
@@ -22,7 +23,7 @@ flowchart LR
 
   subgraph LAKE["Storage & Catalog · MinIO (S3) + Apache Iceberg V2 + Apache Polaris"]
     Q["s3://epl-warehouse/quarantine/<br/>(invalid raw rows)"]
-    BR["bronze.zenodo_epl_matches_raw<br/>(immutable, append-only)"]
+    BR["bronze.zenodo_epl_matches_raw<br/>bronze.wiki_manager_changes<br/>(immutable, append-only)"]
     SI["silver.* (Star Schema)<br/>dims · fact_match · fact_team_match<br/>fact_team_season_summary"]
     GS["gold_staging.*<br/>(pre-gate build)"]
     GO["gold.* (BQ-1..BQ-4 + meta)<br/>outliers · anom · cusum · sprt"]
@@ -35,6 +36,7 @@ flowchart LR
   end
 
   SRC --> ING
+  SRC8 --> ING
   ING -. invalid .-> Q
   ING --> BR
   BR --> DBT --> SI --> DBT --> GS
@@ -86,29 +88,29 @@ Full column-level schema lives in [docs/02-data-layer/data-model.md](../02-data-
 
 | Namespace | Tables | Partitioning |
 |---|---|---|
-| `bronze` | `zenodo_epl_matches_raw` (`9,880` rows × `85` cols + provenance) | `Season` |
-| `silver` | Star Schema: `dim_season`, `dim_team`, `dim_referee`, `bridge_referee_name`, `dim_manager`, `dim_manager_tenure`, `fact_match`, `fact_team_match`, `fact_team_season_summary` | `season_id` on `fact_match` & `fact_team_match`; dims & season summary unpartitioned |
+| `bronze` | `zenodo_epl_matches_raw` (`9,880` rows × `85` cols + provenance); `wiki_manager_changes` (`DS-08`) | `Season` on `zenodo_epl_matches_raw` |
+| `silver` | Star Schema: `dim_season`, `dim_team`, `dim_referee`, `bridge_referee_name`, `dim_manager`, `dim_manager_tenure`, `fact_match`, `fact_team_match`, `fact_team_season_summary`; intermediates `int_team_match_base`, `int_team_match_tenure` | `season_id` on `fact_match` & `fact_team_match`; dims & season summary unpartitioned |
 | `gold_staging` | Pre-gate mirror of `gold.*` | Matches `gold.*` |
 | `gold` | `bq1_match_outliers`, `bq2_referee_anom`, `bq3_team_cusum`, `bq4_home_advantage_sprt`, `dataset_meta` | `season_id` on match-grain marts; `bq2` & `dataset_meta` unpartitioned |
 | `ops` | `pipeline_runs`, `dq_results`, `system_metrics` | `run_date` / `metric_date` |
 
 ### 🏷️ 2.2 Canonical Keys, Provenance & Schema Hygiene
 
-- **Provenance (Bronze → Gold):** `_source_id` (`'DS-01'`), `_ingested_at`, `_run_id` (Dagster `run_id`), `_schema_version`, `_source_row_num`.
+- **Provenance (Bronze → Gold):** `_source_id` (`'DS-01'`, `'DS-08'`), `_ingested_at`, `_run_id` (Dagster `run_id`), `_schema_version`, `_source_row_num`.
 - **Canonical Keys:**
   - `season_id`: `'2000-01'`..`'2025-26'` mapped from raw `'0001'`..`'2526'`.
   - `team_id` / `referee_id` / `manager_id`: deterministic canonical slugs; referee spelling variants normalized via `silver.bridge_referee_name`.
-  - `tenure_id`: `{team_id}_{manager_id}_{tenure_seq}` derived from chronological `HomeManager`/`AwayManager` transitions (supplies missing `ManagerStartDate`).
+  - `tenure_id`: `{team_id}_{manager_id}_{tenure_seq}` from `DS-08` change rows (`silver.int_team_match_tenure`); `manager_id` is the `DS-08` slug, never Zenodo `HomeManager`/`AwayManager` (`DQI-007`).
   - `match_id`: `{season_id}_{home_team_id}_{away_team_id}` (verified unique across all `9,880` matches).
 - **Nullable Epochs & Leakage Prevention:**
   - `xg_home` / `xg_away` stay strictly `NULL` before `2018-19` and wherever missing (never imputed).
   - End-of-season standings (`cols 32–51`) and trophy flags (`cols 66–85`) are stripped from `fact_match` into `silver.fact_team_season_summary`.
-  - `is_closed_doors = (attendance == 0)` flags actual fanless games (`6` in `2019-20`, `357` in `2020-21`) alongside `dim_season.is_covid_season`.
+  - `crowd_regime` (`closed_doors` / `limited` / `normal`) comes from dated windows on the match date, never `attendance`; `is_closed_doors = (crowd_regime = 'closed_doors')` (`DQI-013`).
 
 ### 💎 2.3 Dagster Asset Graph & DuckDB Write Mechanics (`pipelines/dagster/`)
 
 ```text
-[bronze_zenodo_epl_matches]                                   # Python + pyiceberg asset (DS-01 -> bronze)
+[bronze_zenodo_epl_matches, bronze_wiki_manager_changes]      # Python assets (DS-01, DS-08 pinned pages -> bronze)
             │
             ▼
 [dbt: stg_* -> silver_* (Star Schema) -> gold_staging_*]      # dagster-dbt (@dbt_assets on DuckDB 2.0.1)
@@ -130,19 +132,19 @@ Full column-level schema lives in [docs/02-data-layer/data-model.md](../02-data-
   - DuckDB Iceberg attach rejects `CREATE OR REPLACE TABLE`; `dbt` models use a custom materialization emitting `DROP TABLE IF EXISTS` + `CREATE TABLE` (or create-then-swap into `gold_staging` → `gold`).
   - Polaris requires `-Dpolaris.features."ALLOW_DIRECT_STORAGE_ACCESS"=true` for pyiceberg direct S3 writes.
 - **Schedules & Sensors:**
-  - `season_refresh_job`: Manual or scheduled refresh of `DS-01` → Silver → Gold Staging → DQ Gate → Promote.
+  - `season_refresh_job`: Manual or scheduled refresh of `DS-01` and `DS-08` → Silver → Gold Staging → DQ Gate → Promote.
   - `weekly_iceberg_maintenance_schedule`: `expire_snapshots` (keep 20 / 30d), `remove_orphan_files`, Parquet compaction (`iceberg_rewrite_data_files`), and `pg_dump` of `polaris_db`.
   - `pipeline_alert_sensor`: `@run_failure_sensor` posting to `ALERT_WEBHOOK_URL` and `ops.dq_results`.
 
 ### 🦆 2.4 Analytics & Serving
 
 - **Four Statistical Marts (`dbt/models/gold/` + optional Python statistical helpers):**
-  - **BQ-1 (`gold.bq1_match_outliers`):** 3-axis Z-score + IQR flagging across goals, shots/xG (computed over non-null axes when `has_xg_data = false`), and discipline; multivariate anomaly score + rank.
+  - **BQ-1 (`gold.bq1_match_outliers`):** Z-score + IQR flagging within `season_id` on goals, shots on target, cards and fouls, no xG (`DQI-008`); multivariate anomaly score + rank.
   - **BQ-2 (`gold.bq2_referee_anom`):** Analysis of Means (ANOM) comparing per-match yellow/red card rates against league grand mean with `alpha = 0.05` decision limits (`anom_ldl`, `anom_udl`) and `eligible_min_sample` (`>= 20` matches).
-  - **BQ-3 (`gold.bq3_team_cusum`):** Strictly chronological CUSUM (`C_t^+`, `C_t^-`) over team goal difference and shot conversion from `silver.fact_team_match`, overlaid with `dim_manager_tenure.tenure_start_date` (observational coincidence only).
+  - **BQ-3 (`gold.bq3_team_cusum`):** Strictly chronological CUSUM (`C_t^+`, `C_t^-`) over team goal difference and shot conversion from `silver.fact_team_match`, overlaid with `dim_manager_tenure.tenure_start_date` from `DS-08` (observational coincidence only).
   - **BQ-4 (`gold.bq4_home_advantage_sprt`):** Sequential Probability Ratio Test accumulating per-match log-likelihood ratios across seasons and eras (`pre_xg`, `var_pre_covid`, `covid_season`, `post_covid_var`) with parameterized `h0_p`, `h1_p`, and `exclude_draws`.
 - **Serving (`bi/superset/`):**
-  - **Primary:** Superset connects via `duckdb:///:memory:` (`duckdb-engine`) attaching Polaris read-only as `svc_bi`.
+  - **Primary:** Superset connects via `duckdb:///:memory:` (`duckdb-engine`); a connect hook in `infra/superset/superset_config.py` attaches Polaris read-only as `svc_bi` on every connection.
   - **Fallback:** `promote_gold_tables` can export an atomic read-only `serving.duckdb` cache (`temp` + `os.replace`) while Polaris Iceberg remains the source of truth.
 
 ### 🛡️ 2.5 IAM, Security, Logging & Governance

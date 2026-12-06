@@ -1,0 +1,100 @@
+dashboard_title: Data Health (DL-07)
+description: null
+css: ''
+slug: data-health
+certified_by: null
+certification_details: null
+published: true
+uuid: d7a48b7e-e2cd-49e1-b979-a1b0c14d7a17
+version: 1.0.0
+metadata:
+  color_scheme: ''
+  refresh_frequency: 0
+  expanded_slices: {}
+  label_colors: {records_in: '#1FA8C9', records_out: '#454E7C', records_rejected: '#E04355'}
+  shared_label_colors: {}
+  color_scheme_domain: []
+  timed_refresh_immune_slices: []
+  cross_filters_enabled: false
+  default_filters: '{}'
+  chart_configuration: {}
+  native_filter_configuration: []
+position:
+  DASHBOARD_VERSION_KEY: v2
+  ROOT_ID: {id: ROOT_ID, type: ROOT, children: [GRID_ID]}
+  HEADER_ID: {id: HEADER_ID, type: HEADER, meta: {text: Data Health (DL-07)}}
+  GRID_ID: {id: GRID_ID, type: GRID, parents: [ROOT_ID], children: [ROW-summary, ROW-latest, ROW-history, ROW-log]}
+  ROW-summary:
+    id: ROW-summary
+    type: ROW
+    parents: [ROOT_ID, GRID_ID]
+    children: [CHART-gold-freshness, MARKDOWN-about]
+    meta: {background: BACKGROUND_TRANSPARENT}
+  CHART-gold-freshness:
+    id: CHART-gold-freshness
+    type: CHART
+    parents: [ROOT_ID, GRID_ID, ROW-summary]
+    children: []
+    meta: {chartId: 1, uuid: 9e1cfe58-f37e-45e8-bfcb-77aea3651419, sliceName: Gold freshness (minutes), width: 3, height: 40}
+  MARKDOWN-about:
+    id: MARKDOWN-about
+    type: MARKDOWN
+    parents: [ROOT_ID, GRID_ID, ROW-summary]
+    children: []
+    meta:
+      width: 9
+      height: 40
+      code: |-
+        Reads only `ops.pipeline_runs` and `ops.dq_results` (DL-06, `docs/02-data-layer/telemetry-spec.md`) as `svc_bi`. "Latest run" is the newest `run_id`.
+
+        - H-1, H-2: row flow per stage. H-3: `records_rejected` and the `BRONZE_SCHEMA_VALIDATION` detail.
+        - H-4: DQ result per rule. H-5: `WAP_GATE`. H-6: gold freshness. H-7: `RUN_FAILURE` rows and `failed` stages in the run log.
+        - No threshold lines: NFR-02 (freshness) and NFR-03 (volume) are still open. Container usage (H-8) waits for REQ-19.
+  ROW-latest:
+    id: ROW-latest
+    type: ROW
+    parents: [ROOT_ID, GRID_ID]
+    children: [CHART-dq-result-per-rule, CHART-row-flow]
+    meta: {background: BACKGROUND_TRANSPARENT}
+  CHART-dq-result-per-rule:
+    id: CHART-dq-result-per-rule
+    type: CHART
+    parents: [ROOT_ID, GRID_ID, ROW-latest]
+    children: []
+    meta: {chartId: 2, uuid: d447b755-62ff-4a03-8ace-b94ec352fa2c, sliceName: DQ result per rule (latest run), width: 6, height: 70}
+  CHART-row-flow:
+    id: CHART-row-flow
+    type: CHART
+    parents: [ROOT_ID, GRID_ID, ROW-latest]
+    children: []
+    meta: {chartId: 3, uuid: d506a77c-4190-4dcd-8666-7f43474017d8, sliceName: Row flow bronze > silver > gold (latest run), width: 6, height: 70}
+  ROW-history:
+    id: ROW-history
+    type: ROW
+    parents: [ROOT_ID, GRID_ID]
+    children: [CHART-wap-gate-history, CHART-rejected-rows]
+    meta: {background: BACKGROUND_TRANSPARENT}
+  CHART-wap-gate-history:
+    id: CHART-wap-gate-history
+    type: CHART
+    parents: [ROOT_ID, GRID_ID, ROW-history]
+    children: []
+    meta: {chartId: 4, uuid: 13aa4b96-4be6-4d39-94d7-f14517477a87, sliceName: WAP gate and run failure history, width: 6, height: 50}
+  CHART-rejected-rows:
+    id: CHART-rejected-rows
+    type: CHART
+    parents: [ROOT_ID, GRID_ID, ROW-history]
+    children: []
+    meta: {chartId: 5, uuid: 33aba590-3aeb-4d31-9183-93bcd645ef48, sliceName: Rejected rows per run date, width: 6, height: 50}
+  ROW-log:
+    id: ROW-log
+    type: ROW
+    parents: [ROOT_ID, GRID_ID]
+    children: [CHART-run-log]
+    meta: {background: BACKGROUND_TRANSPARENT}
+  CHART-run-log:
+    id: CHART-run-log
+    type: CHART
+    parents: [ROOT_ID, GRID_ID, ROW-log]
+    children: []
+    meta: {chartId: 6, uuid: 221c2838-057a-4f0a-b39d-292547a7446d, sliceName: Run log (latest first), width: 12, height: 70}

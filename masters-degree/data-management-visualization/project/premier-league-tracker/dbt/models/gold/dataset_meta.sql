@@ -1,3 +1,4 @@
+-- gold.bq3_team_cusum is built in Python after dbt: pipelines/analytics/bq3_cusum.py adds its row here
 WITH match_stats AS (
     SELECT
         COUNT(*) AS match_count,
@@ -20,6 +21,11 @@ SELECT
     tc.row_count,
     CONCAT(ms.min_season, ' .. ', ms.max_season, ' (', CAST(ms.season_count AS VARCHAR), ' seasons)') AS seasons_covered,
     ROUND(ms.xg_non_null_pct, 2) AS xg_non_null_pct,
-    'L-01: xG NULL pre-2018-19; L-02: Observational manager tenure coincidence only' AS active_caveats
+    CONCAT_WS(
+        '; ',
+        'DQI-008: xG is not usable in any season, BQ-1 scores use no xG (xg_non_null_pct is raw coverage only)',
+        'DQI-007: manager tenures come from DS-08 Wikipedia, break vs manager change is an observation only (L-01)',
+        'DQI-013: closed doors from dated crowd windows, not attendance; 2020-21 limited-crowd matches are their own group'
+    ) AS active_caveats
 FROM table_counts tc
 CROSS JOIN match_stats ms

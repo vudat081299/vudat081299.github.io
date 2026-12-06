@@ -1,0 +1,50 @@
+table_name: pipeline_runs
+schema: ops
+main_dttm_col: ended_ts
+description: DL-06 ops.pipeline_runs, one row per stage execution
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 71e0803e-c6c6-43f3-beae-b845d243bcbe
+database_uuid: 39b913e8-f9c7-486b-9aed-f64624a25f00
+version: 1.0.0
+metrics:
+- metric_name: count
+  verbose_name: COUNT(*)
+  metric_type: count
+  expression: COUNT(*)
+columns:
+- {column_name: run_id, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: run_date, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: job, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: source_id, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: layer, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: dataset, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: started_at, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: ended_at, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: duration_s, type: DOUBLE, groupby: false, filterable: true, is_dttm: false}
+- {column_name: status, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: records_in, type: BIGINT, groupby: false, filterable: true, is_dttm: false}
+- {column_name: records_out, type: BIGINT, groupby: false, filterable: true, is_dttm: false}
+- {column_name: records_rejected, type: BIGINT, groupby: false, filterable: true, is_dttm: false}
+- {column_name: schema_drift_count, type: BIGINT, groupby: false, filterable: true, is_dttm: false}
+- {column_name: error_message, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- column_name: ended_ts
+  verbose_name: ended at
+  type: TIMESTAMP
+  expression: CAST(ended_at AS TIMESTAMP)
+  is_dttm: true
+  groupby: true
+  filterable: true
+- column_name: run_day
+  verbose_name: run date
+  type: DATE
+  expression: CAST(run_date AS DATE)
+  is_dttm: true
+  groupby: true
+  filterable: true

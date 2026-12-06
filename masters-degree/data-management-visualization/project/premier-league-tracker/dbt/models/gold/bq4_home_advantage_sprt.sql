@@ -13,6 +13,8 @@ matches_with_mode AS (
         f.kickoff_ts,
         (f.result = 'H') AS is_home_win,
         (f.result = 'D') AS is_draw,
+        -- from silver crowd_regime (match date windows), never attendance (REQ-07); 'limited' is its own group (Q-03)
+        f.crowd_regime,
         f.is_closed_doors,
         f.is_derby,
         f.attendance,
@@ -63,6 +65,7 @@ SELECT
     match_seq,
     is_home_win,
     is_draw,
+    crowd_regime,
     is_closed_doors,
     is_derby,
     attendance,

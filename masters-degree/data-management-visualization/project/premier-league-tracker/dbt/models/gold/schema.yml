@@ -1,10 +1,22 @@
 version: 2
 
+# meta.dq_id = rule id in contracts/dq-rules.yaml; severity as listed there
+
 models:
   - name: bq1_match_outliers
+    tests:
+      # DQ-016: no BQ-1 row carries xG (DQI-008, REQ-01)
+      - accepted_values:
+          column_name: "(has_xg_data OR xg_total IS NOT NULL)"
+          values: [false]
+          quote: false
+          config: {severity: error, meta: {dq_id: DQ-016}}
     columns:
       - name: match_id
-        tests: [unique, not_null]
+        tests:
+          - unique: &dq010
+              config: {severity: error, meta: {dq_id: DQ-010}}
+          - not_null: *dq010
 
   - name: bq2_referee_anom
     columns:
@@ -20,11 +32,19 @@ models:
       - name: sprt_mode
         tests: [not_null]
       - name: match_seq
-        tests: [not_null]
+        tests:
+          - not_null: &dq012
+              config: {severity: error, meta: {dq_id: DQ-012}}
       - name: cum_llr
-        tests: [not_null]
+        tests:
+          - not_null: *dq012
       - name: sprt_decision
-        tests: [not_null]
+        tests:
+          - not_null: *dq012
+      - name: crowd_regime
+        tests:
+          - accepted_values:
+              values: ['closed_doors', 'limited', 'normal']
 
   - name: dataset_meta
     columns:

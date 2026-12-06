@@ -1,3 +1,5 @@
+-- Axes: goals, shots on target, cards, fouls (REQ-02). No xG in any score: 0 of 26 seasons usable (DQI-008, REQ-01).
+-- Every mean, sd and quartile is computed within season_id: shots on target break at 2013-14 (DQI-014).
 WITH base AS (
     SELECT
         f.match_id,
@@ -10,12 +12,8 @@ WITH base AS (
         ABS(f.home_goals - f.away_goals) AS abs_goal_diff,
         (f.home_shots + f.away_shots) AS total_shots,
         (f.home_shots_on_target + f.away_shots_on_target) AS total_sot,
-        CASE
-            WHEN f.xg_home IS NOT NULL AND f.xg_away IS NOT NULL
-            THEN (f.xg_home + f.xg_away)
-            ELSE NULL
-        END AS xg_total,
-        (f.xg_home IS NOT NULL AND f.xg_away IS NOT NULL) AS has_xg_data,
+        CAST(NULL AS DOUBLE) AS xg_total,
+        FALSE AS has_xg_data,
         (f.home_fouls + f.away_fouls) AS total_fouls,
         (f.home_yellow + f.away_yellow) AS total_yellow,
         (f.home_red + f.away_red) AS total_red,
@@ -28,37 +26,50 @@ WITH base AS (
 stats AS (
     SELECT
         *,
-        AVG(total_goals) OVER () AS mean_goals,
-        STDDEV_SAMP(total_goals) OVER () AS sd_goals,
-        QUANTILE_CONT(total_goals, 0.25) OVER () AS q1_goals,
-        QUANTILE_CONT(total_goals, 0.75) OVER () AS q3_goals,
+        AVG(total_goals) OVER s AS mean_goals,
+        STDDEV_SAMP(total_goals) OVER s AS sd_goals,
+        QUANTILE_CONT(total_goals, 0.25) OVER s AS q1_goals,
+        QUANTILE_CONT(total_goals, 0.75) OVER s AS q3_goals,
 
-        AVG(xg_total) OVER () AS mean_xg,
-        STDDEV_SAMP(xg_total) OVER () AS sd_xg,
-        AVG(total_shots) OVER () AS mean_shots,
-        STDDEV_SAMP(total_shots) OVER () AS sd_shots,
-        QUANTILE_CONT(total_shots, 0.25) OVER () AS q1_shots,
-        QUANTILE_CONT(total_shots, 0.75) OVER () AS q3_shots,
+        AVG(total_sot) OVER s AS mean_sot,
+        STDDEV_SAMP(total_sot) OVER s AS sd_sot,
+        QUANTILE_CONT(total_sot, 0.25) OVER s AS q1_sot,
+        QUANTILE_CONT(total_sot, 0.75) OVER s AS q3_sot,
 
-        AVG(weighted_cards) OVER () AS mean_cards,
-        STDDEV_SAMP(weighted_cards) OVER () AS sd_cards,
-        QUANTILE_CONT(weighted_cards, 0.25) OVER () AS q1_cards,
-        QUANTILE_CONT(weighted_cards, 0.75) OVER () AS q3_cards
+        AVG(weighted_cards) OVER s AS mean_cards,
+        STDDEV_SAMP(weighted_cards) OVER s AS sd_cards,
+        QUANTILE_CONT(weighted_cards, 0.25) OVER s AS q1_cards,
+        QUANTILE_CONT(weighted_cards, 0.75) OVER s AS q3_cards,
+
+        AVG(total_fouls) OVER s AS mean_fouls,
+        STDDEV_SAMP(total_fouls) OVER s AS sd_fouls,
+        QUANTILE_CONT(total_fouls, 0.25) OVER s AS q1_fouls,
+        QUANTILE_CONT(total_fouls, 0.75) OVER s AS q3_fouls
     FROM base
+    WINDOW s AS (PARTITION BY season_id)
 ),
 z_scored AS (
     SELECT
         *,
         (total_goals - mean_goals) / NULLIF(sd_goals, 0) AS z_goals,
-        CASE
-            WHEN has_xg_data THEN (xg_total - mean_xg) / NULLIF(sd_xg, 0)
-            ELSE (total_shots - mean_shots) / NULLIF(sd_shots, 0)
-        END AS z_shots_xg,
+        -- shots on target; the name is kept for serving.yaml (REQ-02)
+        (total_sot - mean_sot) / NULLIF(sd_sot, 0) AS z_shots_xg,
         (weighted_cards - mean_cards) / NULLIF(sd_cards, 0) AS z_cards,
+        (total_fouls - mean_fouls) / NULLIF(sd_fouls, 0) AS z_fouls,
         (total_goals > q3_goals + 1.5 * (q3_goals - q1_goals)) AS iqr_flag_goals,
-        (total_shots > q3_shots + 1.5 * (q3_shots - q1_shots)) AS iqr_flag_shots,
-        (weighted_cards > q3_cards + 1.5 * (q3_cards - q1_cards)) AS iqr_flag_cards
+        (total_sot > q3_sot + 1.5 * (q3_sot - q1_sot)) AS iqr_flag_sot,
+        (weighted_cards > q3_cards + 1.5 * (q3_cards - q1_cards)) AS iqr_flag_cards,
+        (total_fouls > q3_fouls + 1.5 * (q3_fouls - q1_fouls)) AS iqr_flag_fouls
     FROM stats
+),
+flagged AS (
+    SELECT
+        *,
+        COALESCE(ABS(z_goals) >= 2.0 OR iqr_flag_goals, FALSE) AS axis_goals,
+        COALESCE(ABS(z_shots_xg) >= 2.0 OR iqr_flag_sot, FALSE) AS axis_sot,
+        COALESCE(ABS(z_cards) >= 2.0 OR iqr_flag_cards, FALSE) AS axis_cards,
+        COALESCE(ABS(z_fouls) >= 2.0 OR iqr_flag_fouls, FALSE) AS axis_fouls
+    FROM z_scored
 ),
 scored AS (
     SELECT
@@ -68,25 +79,24 @@ scored AS (
                 COALESCE(POWER(z_goals, 2), 0)
                 + COALESCE(POWER(z_shots_xg, 2), 0)
                 + COALESCE(POWER(z_cards, 2), 0)
+                + COALESCE(POWER(z_fouls, 2), 0)
             ) / NULLIF(
                 (CASE WHEN z_goals IS NOT NULL THEN 1 ELSE 0 END)
                 + (CASE WHEN z_shots_xg IS NOT NULL THEN 1 ELSE 0 END)
-                + (CASE WHEN z_cards IS NOT NULL THEN 1 ELSE 0 END),
+                + (CASE WHEN z_cards IS NOT NULL THEN 1 ELSE 0 END)
+                + (CASE WHEN z_fouls IS NOT NULL THEN 1 ELSE 0 END),
                 0
             )
         ) AS multi_axis_score,
-        (
-            (CASE WHEN ABS(z_goals) >= 2.0 OR iqr_flag_goals THEN 1 ELSE 0 END)
-            + (CASE WHEN ABS(z_shots_xg) >= 2.0 OR iqr_flag_shots THEN 1 ELSE 0 END)
-            + (CASE WHEN ABS(z_cards) >= 2.0 OR iqr_flag_cards THEN 1 ELSE 0 END)
-        ) AS axes_flagged_count,
+        (axis_goals::INT + axis_sot::INT + axis_cards::INT + axis_fouls::INT) AS axes_flagged_count,
         CONCAT_WS(
             '; ',
-            CASE WHEN ABS(z_goals) >= 2.0 OR iqr_flag_goals THEN 'goals' END,
-            CASE WHEN ABS(z_shots_xg) >= 2.0 OR iqr_flag_shots THEN 'shots_xg' END,
-            CASE WHEN ABS(z_cards) >= 2.0 OR iqr_flag_cards THEN 'cards' END
+            CASE WHEN axis_goals THEN 'goals' END,
+            CASE WHEN axis_sot THEN 'shots_on_target' END,
+            CASE WHEN axis_cards THEN 'cards' END,
+            CASE WHEN axis_fouls THEN 'fouls' END
         ) AS outlier_reason
-    FROM z_scored
+    FROM flagged
 )
 SELECT
     match_id,
@@ -107,6 +117,7 @@ SELECT
     z_goals,
     z_shots_xg,
     z_cards,
+    z_fouls,
     multi_axis_score,
     axes_flagged_count,
     (axes_flagged_count >= 2) AS is_multi_axis_outlier,

@@ -1,0 +1,33 @@
+table_name: pipeline_runs_latest_run
+schema: ops
+main_dttm_col: null
+description: ops.pipeline_runs rows of the newest non-maintenance run_id, in layer order (H-1, H-2)
+sql: |-
+  SELECT run_id, layer, dataset, records_in, records_out, records_rejected,
+    CASE layer WHEN 'bronze' THEN '1' WHEN 'silver' THEN '2' WHEN 'gold_staging' THEN '3'
+      WHEN 'gold' THEN '4' ELSE '5' END || ' ' || dataset AS flow_step
+  FROM ops.pipeline_runs
+  WHERE run_id = (SELECT run_id FROM ops.pipeline_runs WHERE layer <> 'ops' ORDER BY ended_at DESC LIMIT 1)
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: 70a054df-12d2-431e-851a-8a03754539b1
+database_uuid: 39b913e8-f9c7-486b-9aed-f64624a25f00
+version: 1.0.0
+metrics:
+- metric_name: count
+  verbose_name: COUNT(*)
+  metric_type: count
+  expression: COUNT(*)
+columns:
+- {column_name: run_id, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: layer, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: dataset, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: records_in, type: BIGINT, groupby: false, filterable: true, is_dttm: false}
+- {column_name: records_out, type: BIGINT, groupby: false, filterable: true, is_dttm: false}
+- {column_name: records_rejected, type: BIGINT, groupby: false, filterable: true, is_dttm: false}
+- {column_name: flow_step, verbose_name: stage, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}

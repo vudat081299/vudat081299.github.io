@@ -24,14 +24,15 @@ views:
       - abs_goal_diff
       - total_shots
       - total_sot
-      - xg_total
-      - has_xg_data
+      - xg_total  # NULL on every row (DQ-016)
+      - has_xg_data  # FALSE on every row (DQ-016)
       - total_fouls
       - total_yellow
       - total_red
       - z_goals
-      - z_shots_xg
+      - z_shots_xg  # shots on target; xG is not used (DQI-008, REQ-01/REQ-02)
       - z_cards
+      - z_fouls
       - multi_axis_score
       - axes_flagged_count
       - is_multi_axis_outlier
@@ -85,6 +86,9 @@ views:
       - manager_name_canonical
       - tenure_id
       - tenure_start_date
+      - tenure_start_source  # ds08_appointment | unlisted_caretaker | spell_start
+      - start_ds08_revision_id  # link https://en.wikipedia.org/w/index.php?oldid={start_ds08_revision_id}, CC BY-SA attribution
+      - is_caretaker
       - is_manager_change
       - goal_diff
       - rolling_5_gd
@@ -117,6 +121,7 @@ views:
       - match_seq
       - is_home_win
       - is_draw
+      - crowd_regime  # closed_doors | limited | normal; limited is its own group, not fanless (Q-03)
       - is_closed_doors
       - is_derby
       - attendance

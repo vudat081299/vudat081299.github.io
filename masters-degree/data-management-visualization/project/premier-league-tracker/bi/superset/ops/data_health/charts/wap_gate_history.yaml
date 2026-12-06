@@ -1,0 +1,27 @@
+slice_name: WAP gate and run failure history
+description: 'H-5 and H-7: every WAP_GATE and RUN_FAILURE row, newest first.'
+viz_type: table
+params:
+  viz_type: table
+  query_mode: raw
+  all_columns: [recorded_at, run_id, check_id, status, detail]
+  order_by_cols: ['["recorded_at", false]']
+  adhoc_filters:
+  - clause: WHERE
+    expressionType: SIMPLE
+    subject: check_id
+    operator: IN
+    comparator: [WAP_GATE, RUN_FAILURE]
+    filterOptionName: filter_wap_gate_run_failure
+    isExtra: false
+    isNew: false
+  row_limit: 1000
+  server_pagination: false
+  page_length: 10
+  include_search: false
+  show_cell_bars: false
+  table_timestamp_format: smart_date
+cache_timeout: null
+uuid: 13aa4b96-4be6-4d39-94d7-f14517477a87
+dataset_uuid: 87582b48-d05b-4b73-99e1-c62254dfa312
+version: 1.0.0

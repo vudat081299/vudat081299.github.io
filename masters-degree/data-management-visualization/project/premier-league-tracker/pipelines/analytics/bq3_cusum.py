@@ -20,6 +20,9 @@ BQ3_SCHEMA = pa.schema([
     pa.field("manager_name_canonical", pa.string(), nullable=True),
     pa.field("tenure_id", pa.string(), nullable=True),
     pa.field("tenure_start_date", pa.date32(), nullable=True),
+    pa.field("tenure_start_source", pa.string(), nullable=False),
+    pa.field("start_ds08_revision_id", pa.string(), nullable=True),
+    pa.field("is_caretaker", pa.bool_(), nullable=False),
     pa.field("is_manager_change", pa.bool_(), nullable=False),
     pa.field("goal_diff", pa.int64(), nullable=False),
     pa.field("rolling_5_gd", pa.float64(), nullable=False),
@@ -106,6 +109,9 @@ def compute_cusum_rows(
                 "manager_name_canonical": r.get("manager_name_canonical"),
                 "tenure_id": r.get("tenure_id"),
                 "tenure_start_date": t_start,
+                "tenure_start_source": r["tenure_start_source"],
+                "start_ds08_revision_id": r.get("start_ds08_revision_id"),
+                "is_caretaker": bool(r["is_caretaker"]),
                 "is_manager_change": is_mgr_change,
                 "goal_diff": int(r["goal_diff"]),
                 "rolling_5_gd": round(rolling_5_gd, 4),
@@ -144,7 +150,11 @@ def build_bq3_team_cusum_staging(con: duckdb.DuckDBPyConnection, *, alias: str |
         ftm.manager_id,
         dm.manager_name_canonical,
         ftm.tenure_id,
+        -- DS-08 appointment (or vacancy for an unlisted caretaker); NULL for spell_start (REQ-05)
         dmt.tenure_start_date,
+        dmt.start_source AS tenure_start_source,
+        dmt.start_ds08_revision_id,
+        ftm.is_caretaker,
         ftm.is_manager_change,
         ftm.goal_diff,
         ftm.shot_conversion
@@ -172,7 +182,8 @@ def build_bq3_team_cusum_staging(con: duckdb.DuckDBPyConnection, *, alias: str |
     finally:
         con.unregister("_bq3_incoming")
 
-    if table_exists(con, "gold_staging", "dataset_meta", alias=alias or "memory"):
+    catalog = alias or con.execute("SELECT current_database()").fetchone()[0]
+    if table_exists(con, "gold_staging", "dataset_meta", alias=catalog):
         meta_fqn = f"{prefix}gold_staging.dataset_meta"
         con.execute(f"DELETE FROM {meta_fqn} WHERE table_name = 'gold.bq3_team_cusum'")
         con.execute(

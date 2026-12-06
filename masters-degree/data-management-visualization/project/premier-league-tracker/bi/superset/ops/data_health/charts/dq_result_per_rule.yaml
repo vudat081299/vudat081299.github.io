@@ -1,0 +1,19 @@
+slice_name: DQ result per rule (latest run)
+description: 'H-4: status, severity and rows failed per check of the newest run_id.'
+viz_type: table
+params:
+  viz_type: table
+  query_mode: raw
+  all_columns: [check_id, severity, status, rows_failed, rows_checked, dataset, detail]
+  order_by_cols: ['["check_id", true]']
+  adhoc_filters: []
+  row_limit: 1000
+  server_pagination: false
+  page_length: 0
+  include_search: true
+  show_cell_bars: false
+  table_timestamp_format: smart_date
+cache_timeout: null
+uuid: d447b755-62ff-4a03-8ace-b94ec352fa2c
+dataset_uuid: 4da98c79-9ffa-4bd2-bde2-63820009bb6e
+version: 1.0.0
