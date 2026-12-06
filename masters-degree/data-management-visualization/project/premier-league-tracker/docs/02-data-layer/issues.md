@@ -1,11 +1,161 @@
 # 🩺 DL-08 · DQ Issue Log
 > Record confirmed vs. hypothesized root causes; promote structural caveats to `docs/01-problem-framing/limitations.md` (`L-xx`).
+> Counts are measured on DS-01 `EPL_Match_Data_2000_2026.csv` (`9,880` rows, `85` cols). Each new DQI has a query in [Reproduce](#-reproduce). "Req (03)" = requirement that `03-architecture` implements in silver/gold; the `DQ-xxx` rule in `contracts/dq-rules.yaml` checks it.
 
 | ID | Date | Dataset | Symptom | Impact | Root Cause | Status | Owner |
 |---|---|---|---|---|---|---|---|
-| DQI-001 | 2026-12-02 | `bronze.zenodo_epl_matches_raw` | `XGHome` has `7,022` nulls (`71.1%`), `XGAway` has `7,023` nulls (`182–183` nulls inside `2018-19`..`2025-26`, including `1` asymmetric row where `XGHome` is present and `XGAway` is null) | Naive averaging or imputation biases `BQ-1` Z-scores and era comparisons | confirmed: pre-`2018-19` nullable epoch (`6,840` rows) plus incomplete xG coverage in later season rows; keep `NULL` and gate `BQ-1` on `has_xg_data` (`DQ-005`, `DQ-006`) | open | 02-data-layer |
-| DQI-002 | 2026-12-02 | `bronze.zenodo_epl_matches_raw` | Columns `32–51` (`SeasonPos*..QualificationOrRelegation*`) and `66–85` (trophy flags) contain end-of-season outcomes repeated on Round 1 rows | Including these in `fact_match` duplicates season data `38×` and leaks future outcomes into match analytics | confirmed: upstream Zenodo CSV joins season-end standings onto every match row; mitigated by isolating into `silver.fact_team_season_summary` | mitigated | 02-data-layer |
-| DQI-003 | 2026-12-02 | `bronze.zenodo_epl_matches_raw` | Raw CSV lacks `ManagerStartDate`, `HomeAdvantageIndex`, and `var_incidents`/`var_outcome` (`VAR` is only `'Yes'`/`'No'`) | Part 1 column names do not exist verbatim in raw file | confirmed: verified against Zenodo CSV header (`85` cols); derive `silver.dim_manager_tenure` for start dates and compute `home_advantage_index` in `gold.bq4_home_advantage_sprt` | mitigated | 02-data-layer |
-| DQI-004 | 2026-12-02 | `bronze.zenodo_epl_matches_raw` | `Attendance == 0` occurs in `6` matches of `2019-20` and `357` of `380` matches in `2020-21` (`23` matches in `2020-21` had partial crowds) | Filtering COVID fanless games solely by `season_id = '2020-21'` misclassifies `29` matches | confirmed: Project Restart (`2019-20`) and brief limited-crowd windows (`2020-21`); mitigated via `is_closed_doors = (attendance == 0)` on `silver.fact_match` | mitigated | 02-data-layer |
-| DQI-005 | 2026-12-02 | `bronze.zenodo_epl_matches_raw` | Row `4838` (`2012-13`, `2013-03-02 Southampton vs QPR`) has trailing colon `'18:30:'` in `Time` | Strict `HH:MM` regex quarantines a valid match, leaving `2012-13` with `379` instead of `380` rows | confirmed: upstream Zenodo CSV punctuation typo; Bronze schema accepts `HH:MM:?` to preserve raw record and `silver.fact_match` normalizes with `RTRIM(Time, ':')` | mitigated | 02-data-layer |
-| DQI-006 | 2026-12-03 | `silver.fact_match` | `3` matches (`2000-01_coventry_tottenham`, `2000-01_bradford_charlton`, `2021-22_newcastle_west_ham`) have `shots_on_target > shots` in raw CSV | Hard `severity: error` check blocks Gold WAP promotion on valid historical matches | confirmed: upstream Zenodo CSV shot-stat anomaly; split into `severity: warn` test (`dbt/tests/test_shots_on_target_exceed_shots.sql`) while keeping core validity checks as `error` | mitigated | 02-data-layer |
+| DQI-001 | 2026-12-02 | `bronze.zenodo_epl_matches_raw` | `XGHome` has `7,022` nulls (`71.1%`), `XGAway` has `7,023` nulls (`182–183` nulls inside `2018-19`..`2025-26`, all of them in `2018-19`; `2019-20`..`2025-26` have `0` nulls; including `1` asymmetric row `2018-19_cardiff_arsenal` where `XGHome` is present and `XGAway` is null) | Naive averaging or imputation biases `BQ-1` Z-scores and era comparisons | confirmed: pre-`2018-19` nullable epoch (`6,840` rows) plus `183` missing matches inside `2018-19` (coverage `395/760` team-matches); keep `NULL` (`DQ-005`, `DQ-006`). Corrected 2026-12-06: `has_xg_data` is not a sufficient gate because the non-null xG is not usable either (`DQI-008`); gate `BQ-1` on season-level usability (`DQ-015`, `DQ-016`) | open | 02-data-layer |
+| DQI-002 | 2026-12-02 | `bronze.zenodo_epl_matches_raw` | Columns `32–51` (`SeasonPos*..QualificationOrRelegation*`) and `66–85` (trophy flags) contain end-of-season outcomes repeated on every match row (`0` nulls in `9,880` rows) | Including these in `fact_match` duplicates season data `38×` and leaks future outcomes into match analytics | confirmed: upstream Zenodo CSV joins season-end standings onto every match row; mitigated by isolating into `silver.fact_team_season_summary`. The values themselves are wrong in `25` club-seasons: see `DQI-009` | mitigated | 02-data-layer |
+| DQI-003 | 2026-12-02 | `bronze.zenodo_epl_matches_raw` | Raw CSV lacks `ManagerStartDate`, `HomeAdvantageIndex`, and `var_incidents`/`var_outcome` (`VAR` is only `'Yes'`/`'No'`) | Part 1 column names do not exist verbatim in raw file | confirmed: verified against Zenodo CSV header (`85` cols); compute `home_advantage_index` in `gold.bq4_home_advantage_sprt`. Corrected 2026-12-06: manager start dates cannot be derived from Zenodo `HomeManager`/`AwayManager` (`DQI-007`); take them from `DS-08` Wikipedia managerial changes into `silver.dim_manager_tenure` (`DQ-018`) | open | 02-data-layer → 03-architecture |
+| DQI-004 | 2026-12-02 | `bronze.zenodo_epl_matches_raw` | `Attendance == 0` occurs in `6` matches of `2019-20` and `357` of `380` matches in `2020-21` (`23` matches in `2020-21` had partial crowds) | Filtering COVID fanless games solely by `season_id = '2020-21'` misclassifies `29` matches | confirmed: Project Restart (`2019-20`) and brief limited-crowd windows (`2020-21`). Corrected 2026-12-06: all `92` restart matches of `2019-20` were behind closed doors, but `86` carry `Attendance > 0`; `is_closed_doors = (attendance == 0)` misses them (`DQI-013`) | open | 02-data-layer → 03-architecture |
+| DQI-005 | 2026-12-02 | `bronze.zenodo_epl_matches_raw` | Row `4838` (`2012-13`, `2013-03-02 Southampton vs QPR`) has trailing colon `'18:30:'` in `Time` | Strict `HH:MM` regex quarantines a valid match, leaving `2012-13` with `379` instead of `380` rows | confirmed: upstream Zenodo CSV punctuation typo; Bronze schema accepts `HH:MM:?` to preserve raw record and `silver.fact_match` normalizes with `RTRIM(Time, ':')` (`DQ-032`) | mitigated | 02-data-layer |
+| DQI-006 | 2026-12-03 | `silver.fact_match` | `3` matches (`2000-01_coventry_tottenham`, `2000-01_bradford_charlton`, `2021-22_newcastle_west_ham`) have `shots_on_target > shots` in raw CSV | Hard `severity: error` check blocks Gold WAP promotion on valid historical matches | confirmed: upstream Zenodo CSV shot-stat anomaly; split into `severity: warn` test (`dbt/tests/test_shots_on_target_exceed_shots.sql`, rule `DQ-013`) while keeping core validity checks as `error` | mitigated | 02-data-layer |
+| DQI-007 | 2026-12-06 | `bronze.zenodo_epl_matches_raw` (`HomeManager`, `AwayManager`) | A team's manager name changes `199` times; `199/199` changes fall on the team's first PL match of a calendar year (`168` in-season changes, all in January; `31` in August/September, all promoted teams returning). `0` in-season changes in `2024-25` and `2025-26`. Against `DS-08` Wikipedia: `195` in-season events vs `168`; the two disagree on "changed manager in season" for `137` of `520` team-seasons; only `4` of the `168` Zenodo change dates equal the team's first match after a `DS-08` appointment date; Wikipedia lists `22` in-season events in `13` team-seasons of `2024-25`/`2025-26`, Zenodo none | `BQ-3`: `silver.dim_manager_tenure` derives `tenure_start_date` from these columns, so every in-season manager event is placed at the team's first January match or is missing; CUSUM-break-vs-manager-change overlay is wrong | confirmed (pattern `199/199`); cause hypothesis: the source refreshes manager names once per calendar year. Req (03): build tenures and in-season manager events from `DS-08` (per-season "Premier League managerial changes" pages, pinned by `revision_id`); use Zenodo names only to label the manager in charge; flag the disagreement (`DQ-017` warn) and gate tenure boundaries on `DS-08` (`DQ-018` error) | open | 03-architecture (fix) · 02-data-layer (DS-08, rules) |
+| DQI-008 | 2026-12-06 | `bronze.zenodo_epl_matches_raw` (`XGHome`, `XGAway`) | From `2019-20` xG is present for every match (`760/760` team-matches per season) but does not belong to its match: team-match `corr(xG, goals)` = `0.009..0.090` and `corr(xG, shots on target)` = `0.002..0.068` per season in `2019-20`..`2025-26`, against `0.558` and `0.647` in `2018-19`. `122..206` matches per season in `2019-20`..`2023-24` share their exact (xG home, xG away) pair with another match on the same date (`2` in `2018-19`). `2018-19` is plausible but covers `395/760` team-matches (`0.520`) | `BQ-1`: `gold.bq1_match_outliers` uses `xg_total` whenever `has_xg_data`, i.e. on `2,857` matches (`197` in `2018-19` + `2,660` in `2019-20`..`2025-26`), all of them unusable; xG axis of `BQ-1` has no usable season | confirmed: values not aligned to their match (not a missing-data problem); cause hypothesis: join or ordering error in the source. Req (03): add season-level `silver.xg_season_quality` (`season_id`, `team_matches`, `with_xg`, `coverage`, `r_xg_goals`, `r_xg_sot`, `is_xg_usable`); `is_xg_usable` = coverage `>= 0.95` AND both correlations `>= 0.3` (at least `20` team-matches with xG); `BQ-1` uses xG only where `is_xg_usable` (today: no season) and answers "high xG" with shots on target; keep raw xG in silver, never impute. Rules `DQ-015` warn, `DQ-016` error | open | 03-architecture (fix) · 02-data-layer (rules) |
+| DQI-009 | 2026-12-06 | `silver.fact_team_season_summary` (raw `Season{Win,Draw,Loss,GF,GA,Pos,Points}{Home,Away}`) | End-of-season columns contradict the file's own results in `25` club-seasons (`475` side-rows): `2024-25` all `20` clubs on the home side (`380` rows; `285` equal the club's own `2023-24` line, the other `95` are `3` promoted clubs and `2` clubs matching neither season); `2009-10` two clubs have each other's line on the away side; `2001-02`, `2002-03`, `2003-04` one club each on one side. The team's summary model (latest row per club-season) would publish wrong values for `13` club-seasons (`10` in `2024-25`) | Any table, chart, or context feature built on season standings (dashboard league context, `BQ-3` season arc annotation) shows the wrong table; `2024-25` shows the `2023-24` table | confirmed (computed from `HomeGoal`/`AwayGoal`); cause hypothesis: stale merge of the season table in the source. Points differ from `3W+D` for `2` club-seasons with real points deductions (`2009-10`, `2023-24`); those are not defects. Req (03): compute `W/D/L/GF/GA/points_on_pitch` in `silver.fact_team_season_summary` from `silver.fact_team_match`; keep raw columns only as `raw_*` for comparison; `DQ-019` warn, `DQ-020` error | open | 03-architecture (fix) · 02-data-layer (rules) |
+| DQI-010 | 2026-12-06 | `silver.fact_match` (`round_num` ← `Round`) | From `2019-20` `Round` is not a matchweek: `24..35` distinct values per season (`38` expected) and one team plays up to `5` matches in one `Round` (`2..4` before, one `37`-value season `2005-06`) | `BQ-3`, `BQ-4`: ordering or bucketing matches by `round_num` scrambles the sequence that CUSUM and SPRT need | confirmed; cause unknown. Req (03): no silver/gold model orders, partitions or windows by `round_num`; order by `(match_date, kickoff_ts, match_id)` and derive `team_match_seq` per team-season; `DQ-021` warn | open | 03-architecture (fix) · 02-data-layer (rule) |
+| DQI-011 | 2026-12-06 | `silver.fact_match` (`week_day` ← `WeekDay`, `kickoff_ts` ← `Time`) | `WeekDay` disagrees with the date in `1,849` rows: `6` before `2019-20`, `1,843` in `2019-20`..`2025-26` (`229..300` per season); the offset spreads over `1..6` days (not a time zone). `Time` follows `WeekDay`, not the date: Tue–Thu kickoffs before `17:00` outside holiday dates = `200` by date in `2019-20`..`2025-26` vs `3` in the `19` seasons before; by `WeekDay` only `5` in `2019-20`..`2025-26` | `BQ-4` (and `BQ-3`) order matches within a date by `kickoff_ts`; from `2019-20` that kickoff may belong to another match. Dates themselves pass all checks (`0` same-day or next-day matches for a team) | confirmed: `WeekDay` and `Time` misaligned from `2019-20`; hypothesis: same source error as `DQI-008`. Req (03): derive `week_day` from `match_date`; keep raw `Time` but treat `kickoff_ts` as unreliable from `2019-20` (tie-break only, after `match_date`); `DQ-022`, `DQ-023` warn | open | 03-architecture (fix) · 02-data-layer (rules) |
+| DQI-012 | 2026-12-06 | `bronze.zenodo_epl_matches_raw` (`Attendance`) | `521` rows repeat the non-zero `Attendance` of the previous file row for another home club (`0` at the same stadium): `2009-10` `3`, `2019-20` `172`, `2020-21` `7`, `2021-22` `34`, `2023-24` `83`, `2024-25` `110`, `2025-26` `112`. The `7` in `2020-21` are official cap values (`2,000`, `10,000`) in the capped windows and are real; `514` remain | `BQ-4` reads `Attendance`; crowd size is wrong for `514` matches (`40` of them inside the closed-doors restart, see `DQI-013`) | confirmed (`0` repeats inside the same stadium); cause hypothesis: values carried down during data entry. Req (03): no `BQ` metric uses `Attendance` as a crowd size; crowd status comes from the crowd calendar (`DQI-013`); flag copies with `DQ-024` warn (needs `_source_row_num` in staging) | open | 03-architecture (fix) · 02-data-layer (rule) |
+| DQI-013 | 2026-12-06 | `silver.fact_match` (`is_closed_doors` ← `Attendance`) | All `92` matches from `2020-06-17` to `2020-07-26` (`2019-20` restart) were played behind closed doors, but `86` carry `Attendance > 0` (max `63,328`). In `2020-21`: `295` closed-doors matches all have `0`; the capped windows (`2020-12-02..2021-01-03`, `2021-05-17..2021-05-23`) hold `85` matches (`62` zero, `23` with `2,000..10,000`) | `BQ-4`: `is_closed_doors = (attendance == 0)` labels `86` fanless matches as crowd matches (`363` flagged vs `387` closed by calendar), so the fanless SPRT sample is wrong | confirmed against the public crowd calendar (Premier League restart and UK government rules, as in `2019–20` / `2020–21 Premier League` Wikipedia articles); source fills crowds for restart matches. Req (03): add `crowd_regime` (`closed_doors` / `capped` / `normal`) on `silver.fact_match` from a dated calendar seed; `is_closed_doors = (crowd_regime = 'closed_doors')`; `BQ-4` keeps `capped` apart; `DQ-025` warn, `DQ-026` error | open | 03-architecture (fix) · 02-data-layer (calendar seed, rules) |
+| DQI-014 | 2026-12-06 | `silver.fact_match` (`*_shots_on_target`) | Shots on target drop by a step between `2012-13` and `2013-14`: `14.24` → `8.92` per match while shots stay at `25.14` → `26.88`; share on target `0.566` → `0.332` (every other season-to-season change `<= 0.057`) | `BQ-1` (shots-on-target axis) and `BQ-3` (`shot_conversion`) pooled across seasons: pre-`2013-14` matches look anomalous and every team gets a spurious CUSUM shift at `2013-14` | confirmed discontinuity; cause hypothesis: change of definition or data supplier in the source. Req (03): standardize shots on target and conversion within season (or within era `<= 2012-13` / `>= 2013-14`), never on raw values pooled across `2013-14`; `DQ-027` warn | open | 03-architecture (fix) · 02-data-layer (rule) |
+
+## 🔁 Corrections to DQI-001..006 (2026-12-06)
+
+- DQI-001: the `182–183` later-season nulls are all in `2018-19`; non-null xG from `2019-20` is misaligned (`DQI-008`), so `has_xg_data` is not a usability gate.
+- DQI-002: the season columns are repeated on every match row, not only Round 1 rows (`0` nulls in `SeasonPosHome`, `SeasonPointsAway`, `PremierLeagueHome`, `HomeTrophies`).
+- DQI-003: start dates move from "derived from Zenodo" to `DS-08`, because Zenodo manager names change only at a new calendar year (`DQI-007`); status `mitigated` → `open`.
+- DQI-004: counts confirmed (`6`, `357`, `23`); the mitigation `is_closed_doors = (attendance == 0)` misses `86` restart matches (`DQI-013`); status `mitigated` → `open`.
+- DQI-005, DQI-006: re-measured, unchanged (`row_num 4838`; the same `3` `match_id`s). `DQ-003` in `contracts/dq-rules.yaml` no longer lists the shots-on-target clause; it lives in `DQ-013` (`warn`), as implemented.
+- Checked with no defect found: score vs `Result` (`0`), half-time score vs `Result-HalfTime` (`0`), half-time goals > full-time (`0`), duplicate fixtures (`0`), `380` matches per season and `19` home + `19` away per club-season (`0` violations), dates inside 1 Jul..31 Aug of the season (`0`), referee spelling variants (`85` distinct names, `0` pairs with similarity `>= 0.85`, `0` collapsed by the bridge normalisation; answers `Q-01`), manager and team name variants (`0` pairs).
+
+## 🧪 Reproduce
+
+DuckDB, raw column names, every value read as text. Run the setup once, then any query.
+
+```sql
+-- setup: one view over the CSV, file order kept as row_num (1-based data row)
+CREATE OR REPLACE VIEW raw AS
+SELECT *, row_number() OVER () AS row_num,
+       make_date(Year::INT, Month::INT, Day::INT) AS d
+FROM read_csv_auto('EPL_Match_Data_2000_2026.csv', all_varchar = true);
+```
+
+DQI-007 · manager changes per season (totals `199` / `199` / `168`; `2425`, `2526` in-season `0`):
+
+```sql
+WITH tm AS (
+  SELECT Season, d, Time, row_num, HomeTeam AS team, HomeManager AS mgr FROM raw
+  UNION ALL SELECT Season, d, Time, row_num, AwayTeam, AwayManager FROM raw),
+s AS (
+  SELECT *, lag(mgr) OVER w AS prev_mgr, lag(Season) OVER w AS prev_season,
+         d = min(d) OVER (PARTITION BY team, year(d)) AS first_match_of_year
+  FROM tm WINDOW w AS (PARTITION BY team ORDER BY d, Time, row_num))
+SELECT Season, count(*) AS changes,
+       count(*) FILTER (WHERE first_match_of_year) AS at_first_match_of_year,
+       count(*) FILTER (WHERE Season = prev_season) AS in_season
+FROM s WHERE mgr <> prev_mgr GROUP BY ALL ORDER BY Season;
+```
+
+DQI-008 · xG usability per season (`is_xg_usable` false for every season):
+
+```sql
+WITH tm AS (
+  SELECT Season, XGHome::DOUBLE AS xg, HomeGoal::DOUBLE AS g, HomeOnTargetShot::DOUBLE AS sot FROM raw
+  UNION ALL SELECT Season, XGAway::DOUBLE, AwayGoal::DOUBLE, AwayOnTargetShot::DOUBLE FROM raw)
+SELECT Season, count(*) AS team_matches, count(xg) AS with_xg,
+       round(count(xg) / count(*), 3) AS coverage,
+       round(corr(xg, g), 3) AS r_xg_goals, round(corr(xg, sot), 3) AS r_xg_sot,
+       coalesce(count(xg) >= 20 AND count(xg) / count(*) >= 0.95
+                AND corr(xg, g) >= 0.3 AND corr(xg, sot) >= 0.3, false) AS is_xg_usable
+FROM tm WHERE Season >= '1718' GROUP BY 1 ORDER BY 1;
+```
+
+DQI-009 · end-of-season columns vs own results (`0102` 1, `0203` 1, `0304` 1, `0910` 2, `2425` 20 club-seasons):
+
+```sql
+WITH side AS (
+  SELECT Season, HomeTeam AS team, 'home' AS side, SeasonWinHome::DOUBLE::INT AS w, SeasonDrawHome::DOUBLE::INT AS dr,
+         SeasonLossHome::DOUBLE::INT AS l, SeasonGFHome::DOUBLE::INT AS gf, SeasonGAHome::DOUBLE::INT AS ga FROM raw
+  UNION ALL
+  SELECT Season, AwayTeam, 'away', SeasonWinAway::DOUBLE::INT, SeasonDrawAway::DOUBLE::INT,
+         SeasonLossAway::DOUBLE::INT, SeasonGFAway::DOUBLE::INT, SeasonGAAway::DOUBLE::INT FROM raw),
+res AS (
+  SELECT Season, team, sum((gf > ga)::INT)::INT AS w, sum((gf = ga)::INT)::INT AS dr, sum((gf < ga)::INT)::INT AS l,
+         sum(gf)::INT AS gf, sum(ga)::INT AS ga
+  FROM (SELECT Season, HomeTeam AS team, HomeGoal::INT AS gf, AwayGoal::INT AS ga FROM raw
+        UNION ALL SELECT Season, AwayTeam, AwayGoal::INT, HomeGoal::INT FROM raw) GROUP BY ALL)
+SELECT s.Season, count(DISTINCT s.team) AS club_seasons, count(*) AS side_rows,
+       string_agg(DISTINCT s.side, ',') AS sides,
+       count(*) FILTER (WHERE (s.w, s.dr, s.l, s.gf, s.ga) = (p.w, p.dr, p.l, p.gf, p.ga)) AS equal_to_previous_season
+FROM side s
+JOIN res r USING (Season, team)
+LEFT JOIN res p ON p.team = s.team
+     AND p.Season = lpad((s.Season[1:2]::INT - 1)::VARCHAR, 2, '0') || s.Season[1:2]
+WHERE (s.w, s.dr, s.l, s.gf, s.ga) IS DISTINCT FROM (r.w, r.dr, r.l, r.gf, r.ga)
+GROUP BY 1 ORDER BY 1;
+```
+
+DQI-010 · `Round` per season (`38` distinct expected):
+
+```sql
+WITH t AS (
+  SELECT Season, Round::DOUBLE::INT AS rnd, HomeTeam AS team FROM raw
+  UNION ALL SELECT Season, Round::DOUBLE::INT, AwayTeam FROM raw),
+k AS (SELECT Season, rnd, team, count(*) AS n FROM t GROUP BY ALL)
+SELECT Season, count(DISTINCT rnd) AS distinct_rounds, max(n) AS max_matches_of_one_team_in_one_round
+FROM k GROUP BY 1 ORDER BY 1;
+```
+
+DQI-011 · `WeekDay` and `Time` vs the date:
+
+```sql
+SELECT Season,
+       count(*) FILTER (WHERE WeekDay <> strftime(d, '%a')) AS weekday_mismatch,
+       count(*) FILTER (WHERE strftime(d, '%a') IN ('Tue', 'Wed', 'Thu') AND rtrim(Time, ':') < '17:00'
+                          AND NOT (month(d) = 12 AND day(d) >= 26) AND NOT (month(d) = 1 AND day(d) <= 3)
+                          AND NOT (year(d) = 2020 AND month(d) IN (6, 7))) AS midweek_daytime_by_date,
+       count(*) FILTER (WHERE WeekDay IN ('Tue', 'Wed', 'Thu') AND rtrim(Time, ':') < '17:00'
+                          AND NOT (month(d) = 12 AND day(d) >= 26) AND NOT (month(d) = 1 AND day(d) <= 3)
+                          AND NOT (year(d) = 2020 AND month(d) IN (6, 7))) AS midweek_daytime_by_weekday
+FROM raw GROUP BY 1 ORDER BY 1;
+```
+
+DQI-012 · attendance repeated from the previous row:
+
+```sql
+WITH a AS (
+  SELECT Season, d, HomeTeam, Attendance::DOUBLE AS att,
+         lag(Attendance::DOUBLE) OVER (ORDER BY row_num) AS prev_att,
+         lag(HomeTeam) OVER (ORDER BY row_num) AS prev_home
+  FROM raw)
+SELECT Season, count(*) AS same_as_previous_row,
+       count(*) FILTER (WHERE d BETWEEN DATE '2020-12-02' AND DATE '2021-01-03'
+                           OR d BETWEEN DATE '2021-05-17' AND DATE '2021-05-23') AS official_cap_value
+FROM a WHERE att > 0 AND att = prev_att AND HomeTeam <> prev_home
+GROUP BY 1 ORDER BY 1;
+```
+
+DQI-013 · attendance inside the crowd calendar windows:
+
+```sql
+SELECT CASE WHEN d BETWEEN DATE '2020-06-17' AND DATE '2020-07-26' THEN '1 restart 2019-20 (closed)'
+            WHEN d BETWEEN DATE '2020-12-02' AND DATE '2021-01-03'
+              OR d BETWEEN DATE '2021-05-17' AND DATE '2021-05-23' THEN '3 capped 2020-21'
+            ELSE '2 closed 2020-21' END AS crowd_window,
+       count(*) AS matches, count(*) FILTER (WHERE Attendance::DOUBLE = 0) AS attendance_zero,
+       count(*) FILTER (WHERE Attendance::DOUBLE > 0) AS attendance_positive,
+       max(Attendance::DOUBLE) AS max_attendance
+FROM raw WHERE d BETWEEN DATE '2020-06-17' AND DATE '2021-05-23'
+GROUP BY 1 ORDER BY 1;
+```
+
+DQI-014 · shots on target per season:
+
+```sql
+SELECT Season,
+       round(avg(HomeOnTargetShot::DOUBLE + AwayOnTargetShot::DOUBLE), 2) AS sot_per_match,
+       round(avg(HomeShot::DOUBLE + AwayShot::DOUBLE), 2) AS shots_per_match,
+       round(sum(HomeOnTargetShot::DOUBLE + AwayOnTargetShot::DOUBLE)
+             / sum(HomeShot::DOUBLE + AwayShot::DOUBLE), 3) AS sot_share
+FROM raw GROUP BY 1 ORDER BY 1;
+```

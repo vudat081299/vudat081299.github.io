@@ -1,6 +1,10 @@
 # DL-05 · DQ Rules — mapped 1:1 to `dbt test` (WAP gate on silver.* and gold_staging.*).
 # dimension: completeness | uniqueness | validity | freshness | volume | consistency
 # severity: error (halts gold_staging -> gold promote) | warn (logs to ops.dq_results + alerts)
+#   warn  = true source defect that we keep and flag; error = broken key or invariant of our own tables.
+# expected_violations: measured on DS-01 EPL_Match_Data_2000_2026.csv (9,880 rows); evidence and SQL in docs/02-data-layer/issues.md.
+#   For a rule on a model that 03 still has to change, `current_build` is the count the current dbt model would give.
+# guards: DQI-xxx it watches (docs/02-data-layer/issues.md); implemented_by: dbt test that runs it (empty = 03 to add).
 
 rules:
   - id: DQ-001
@@ -9,6 +13,7 @@ rules:
     check: unique(match_id) AND not_null(match_id)
     severity: error
     status: draft
+    expected_violations: 0  # 9,880 rows, 9,880 distinct match_id after slugify
 
   - id: DQ-002
     dataset: silver.fact_match
@@ -20,9 +25,10 @@ rules:
   - id: DQ-003
     dataset: silver.fact_match
     dimension: validity
-    check: home_goals >= 0 AND away_goals >= 0 AND home_shots_on_target <= home_shots AND away_shots_on_target <= away_shots AND attendance >= 0 AND home_team_id <> away_team_id
+    check: home_goals >= 0 AND away_goals >= 0 AND attendance >= 0 AND home_team_id <> away_team_id  # shots_on_target <= shots moved to DQ-013 (warn), DQI-006
     severity: error
     status: draft
+    expected_violations: 0
 
   - id: DQ-004
     dataset: silver.fact_match
@@ -30,6 +36,7 @@ rules:
     check: (result = 'H' AND home_goals > away_goals) OR (result = 'D' AND home_goals = away_goals) OR (result = 'A' AND home_goals < away_goals)
     severity: error
     status: draft
+    expected_violations: 0
 
   - id: DQ-005
     dataset: silver.fact_match
@@ -37,6 +44,7 @@ rules:
     check: xg_home IS NULL AND xg_away IS NULL WHERE season_id < '2018-19'  # nullable epoch invariant (never impute)
     severity: error
     status: draft
+    expected_violations: 0  # 6,840 pre-2018-19 rows, all xG NULL
 
   - id: DQ-006
     dataset: silver.fact_match
@@ -44,6 +52,7 @@ rules:
     check: (xg_home IS NULL) = (xg_away IS NULL)  # flags asymmetric xG null rows (known 1 row in DS-01)
     severity: warn
     status: draft
+    expected_violations: 1  # 2018-19_cardiff_arsenal (DQI-001)
 
   - id: DQ-007
     dataset: silver.fact_match
@@ -65,6 +74,7 @@ rules:
     check: unique(season_id, team_id) AND count(*) = 20 * count(silver.dim_season)
     severity: error
     status: draft
+    expected_violations: 0  # 520 club-seasons = 20 x 26
 
   - id: DQ-010
     dataset: gold.bq1_match_outliers
@@ -85,4 +95,249 @@ rules:
     dimension: consistency
     check: monotonic(match_seq within season_id) AND not_null(cum_llr, sprt_decision)
     severity: error
+    status: draft
+
+  - id: DQ-013
+    dataset: silver.fact_match
+    columns: [home_shots, home_shots_on_target, away_shots, away_shots_on_target]
+    dimension: validity
+    description: shots on target exceed shots for a side (source defect, rows kept)
+    check: home_shots_on_target > home_shots OR away_shots_on_target > away_shots
+    severity: warn
+    expected_violations: 3  # 2000-01: 2, 2021-22: 1
+    guards: [DQI-006]
+    implemented_by: dbt/tests/test_shots_on_target_exceed_shots.sql
+    status: draft
+
+  - id: DQ-014
+    dataset: silver.fact_match
+    columns: [home_goals, home_shots_on_target, away_goals, away_shots_on_target]
+    dimension: consistency
+    description: goals exceed shots on target for a side; own goals count as goals but not as shots, so rows are kept (BQ-1, BQ-3 shot_conversion > 1)
+    check: home_goals > home_shots_on_target OR away_goals > away_shots_on_target
+    severity: warn
+    expected_violations: 51  # matches, spread over 23 seasons, at most 3 per season
+    guards: []
+    implemented_by: ""
+    status: draft
+
+  - id: DQ-015
+    dataset: silver.xg_season_quality  # new model, one row per season, built from silver.fact_team_match
+    columns: [season_id, team_matches, with_xg, coverage, r_xg_goals, r_xg_sot, is_xg_usable]
+    dimension: validity
+    description: >-
+      xG usable per season. is_xg_usable = with_xg >= 20 AND coverage >= 0.95 AND corr(xg_for, goals_for) >= 0.3
+      AND corr(xg_for, shots_on_target_for) >= 0.3, one value per team-match. The test fails one row per season
+      that has any xG but is not usable.
+    check: with_xg > 0 AND NOT is_xg_usable
+    severity: warn
+    expected_violations: 8  # seasons: 2018-19 (coverage 0.520, r 0.558 / 0.647); 2019-20..2025-26 (coverage 1.0, r_goals 0.009..0.090, r_sot 0.002..0.068). Usable seasons today: none
+    guards: [DQI-001, DQI-008]
+    implemented_by: ""
+    status: draft
+
+  - id: DQ-016
+    dataset: gold.bq1_match_outliers
+    columns: [season_id, xg_total, has_xg_data]
+    dimension: consistency
+    description: BQ-1 uses xG only in seasons where silver.xg_season_quality.is_xg_usable; elsewhere xg_total is NULL and the shots-on-target axis is used
+    check: has_xg_data AND season_id NOT IN (SELECT season_id FROM silver.xg_season_quality WHERE is_xg_usable)
+    severity: error
+    expected_violations: 0  # after 03 applies DQI-008; current_build: 2857 (197 in 2018-19 + 2,660 in 2019-20..2025-26)
+    guards: [DQI-008]
+    implemented_by: ""
+    status: draft
+
+  - id: DQ-017
+    dataset: silver.dim_manager_tenure
+    columns: [team_id, season_id, home_manager_raw, away_manager_raw]
+    dimension: consistency
+    description: club-seasons where Zenodo manager names and DS-08 Wikipedia disagree on "changed manager in season" (source defect, flagged)
+    check: zenodo_in_season_change <> ds08_in_season_change per (season_id, team_id); DS-08 event = vacancy_date after the club's first and on or before its last match of the season
+    severity: warn
+    expected_violations: 137  # of 520 club-seasons; Zenodo 168 in-season changes (all at a club's first match of a calendar year), DS-08 195 in-season events; 2024-25: 6, 2025-26: 7
+    guards: [DQI-007, DQI-003]
+    implemented_by: ""
+    status: draft
+
+  - id: DQ-018
+    dataset: silver.dim_manager_tenure
+    columns: [team_id, manager_id, tenure_start_date, tenure_source]
+    dimension: consistency
+    description: every in-season tenure boundary comes from DS-08; tenure_start_date = the club's first match on or after the DS-08 appointment_date
+    check: tenure_start_date > first match of the club in the season AND (tenure_source <> 'DS-08' OR tenure_start_date <> first match on/after appointment_date)
+    severity: error
+    expected_violations: 0  # after 03 applies DQI-007; current_build: 164 of 168 Zenodo-derived in-season boundaries match no DS-08 appointment
+    guards: [DQI-007, DQI-003]
+    implemented_by: ""
+    status: draft
+
+  - id: DQ-019
+    dataset: silver.fact_team_season_summary
+    columns: [raw_season_win, raw_season_draw, raw_season_loss, raw_season_gf, raw_season_ga]
+    dimension: consistency
+    description: raw end-of-season columns (either side of any match row) disagree with W/D/L/GF/GA computed from the club's own matches (source defect, flagged)
+    check: (raw W, D, L, GF, GA) on any home or away row of the club-season IS DISTINCT FROM aggregation of silver.fact_team_match
+    severity: warn
+    expected_violations: 25  # club-seasons (475 side-rows): 2001-02 1, 2002-03 1, 2003-04 1, 2009-10 2, 2024-25 20
+    guards: [DQI-009]
+    implemented_by: ""
+    status: draft
+
+  - id: DQ-020
+    dataset: silver.fact_team_season_summary
+    columns: [season_id, team_id, season_played, season_win, season_draw, season_loss, season_gf, season_ga, season_points_on_pitch]
+    dimension: consistency
+    description: published standings equal the aggregation of silver.fact_team_match (points_on_pitch = 3W + D; real deductions in 2009-10 and 2023-24 are not modelled)
+    check: summary row IS DISTINCT FROM (count, sum(win), sum(draw), sum(loss), sum(goals_for), sum(goals_against), 3*win+draw) of fact_team_match per (season_id, team_id)
+    severity: error
+    expected_violations: 0  # after 03 applies DQI-009; current_build: 13 club-seasons (10 in 2024-25) take the raw columns
+    guards: [DQI-009, DQI-002]
+    implemented_by: ""
+    status: draft
+
+  - id: DQ-021
+    dataset: silver.fact_match
+    columns: [season_id, round_num]
+    dimension: validity
+    description: round_num is a matchweek only if a season has 38 distinct values; seasons that fail must not be ordered or bucketed by round_num (no silver/gold model may)
+    check: count(DISTINCT round_num) <> 38 per season_id
+    severity: warn
+    expected_violations: 8  # seasons: 2005-06 (37), 2019-20..2025-26 (24..35)
+    guards: [DQI-010]
+    implemented_by: ""
+    status: draft
+
+  - id: DQ-022
+    dataset: silver.fact_match
+    columns: [match_date, week_day]
+    dimension: consistency
+    description: raw WeekDay disagrees with the weekday of match_date (silver must derive week_day from match_date)
+    check: raw WeekDay <> strftime(match_date, '%a')
+    severity: warn
+    expected_violations: 1849  # 6 before 2019-20; 2019-20 229, 2020-21 284, 2021-22 275, 2022-23 300, 2023-24 244, 2024-25 260, 2025-26 251
+    guards: [DQI-011]
+    implemented_by: ""
+    status: draft
+
+  - id: DQ-023
+    dataset: silver.fact_match
+    columns: [match_date, kickoff_ts]
+    dimension: validity
+    description: Tue-Thu kickoff before 17:00 on a non-holiday date (excl. 26 Dec-3 Jan and Jun-Jul 2020); signals Time misaligned with the date
+    check: dayname(match_date) IN (Tue, Wed, Thu) AND kickoff time < '17:00' AND NOT holiday window
+    severity: warn
+    expected_violations: 203  # 3 before 2019-20; 200 in 2019-20..2025-26 (18, 34, 27, 30, 29, 31, 31)
+    guards: [DQI-011]
+    implemented_by: ""
+    status: draft
+
+  - id: DQ-024
+    dataset: silver.stg_zenodo_epl_matches  # needs _source_row_num (file order); fact_match does not carry it
+    columns: [_source_row_num, home_team_id, attendance, match_date]
+    dimension: validity
+    description: non-zero attendance equal to the previous file row's for a different home club, outside the COVID capped windows (source defect, flagged)
+    check: attendance > 0 AND attendance = LAG(attendance) OVER (ORDER BY _source_row_num) AND home_team_id <> LAG(home_team_id) AND match_date NOT IN capped windows
+    severity: warn
+    expected_violations: 514  # 2009-10 3, 2019-20 172, 2021-22 34, 2023-24 83, 2024-25 110, 2025-26 112 (7 cap values in 2020-21 excluded)
+    guards: [DQI-012]
+    implemented_by: ""
+    status: draft
+
+  - id: DQ-025
+    dataset: silver.fact_match
+    columns: [match_date, crowd_regime, attendance]
+    dimension: validity
+    description: attendance > 0 recorded for a match the crowd calendar marks closed_doors (source defect, flagged)
+    check: crowd_regime = 'closed_doors' AND attendance > 0
+    severity: warn
+    expected_violations: 86  # all in the 2019-20 restart (2020-06-17..2020-07-26), max 63,328
+    guards: [DQI-013, DQI-004]
+    implemented_by: ""
+    status: draft
+
+  - id: DQ-026
+    dataset: silver.fact_match
+    columns: [match_date, crowd_regime, is_closed_doors]
+    dimension: consistency
+    description: >-
+      is_closed_doors follows the dated crowd calendar, not Attendance. crowd_regime = closed_doors for 2020-06-17..2021-05-23
+      except capped (2020-12-02..2021-01-03, 2021-05-17..2021-05-23); normal otherwise.
+    check: is_closed_doors IS DISTINCT FROM (crowd_regime = 'closed_doors')
+    severity: error
+    expected_violations: 0  # after 03 applies DQI-013 (closed_doors 387, capped 85, normal 9,408); current_build: 86 (is_closed_doors = attendance = 0)
+    guards: [DQI-013, DQI-004]
+    implemented_by: ""
+    status: draft
+
+  - id: DQ-027
+    dataset: silver.fact_match
+    columns: [season_id, home_shots, away_shots, home_shots_on_target, away_shots_on_target]
+    dimension: consistency
+    description: season share of shots on target, sum(sot) / sum(shots), changes by more than 0.10 from the previous season (series break; BQ-1, BQ-3 must standardise within season)
+    check: abs(share - LAG(share) OVER (ORDER BY season_id)) > 0.10
+    severity: warn
+    expected_violations: 1  # 2013-14 (0.566 -> 0.332); next largest change 0.057
+    guards: [DQI-014]
+    implemented_by: ""
+    status: draft
+
+  - id: DQ-028
+    dataset: silver.bridge_referee_name
+    columns: [raw_referee_name, referee_id]
+    dimension: consistency
+    description: pairs of distinct referee_id whose names are near-duplicates (difflib ratio >= 0.85 on lower case); merge in the bridge before BQ-2 ANOM if any appear
+    check: similarity(a.referee_name_canonical, b.referee_name_canonical) >= 0.85 AND a.referee_id < b.referee_id
+    severity: warn
+    expected_violations: 0  # 85 distinct raw names, 85 referee_id
+    guards: []
+    implemented_by: ""
+    status: draft
+
+  - id: DQ-029
+    dataset: silver.fact_match
+    columns: [home_red, away_red]
+    dimension: validity
+    description: 3 or more red cards for one team in a match; kept until a match report says otherwise (BQ-1 cards axis, BQ-2)
+    check: home_red >= 3 OR away_red >= 3
+    severity: warn
+    expected_violations: 1  # 2004-05_newcastle_aston_villa
+    guards: []
+    implemented_by: ""
+    status: draft
+
+  - id: DQ-030
+    dataset: silver.fact_match
+    columns: [season_id, home_team_id, away_team_id]
+    dimension: volume
+    description: 380 matches per season and 19 home + 19 away matches per club-season (BQ-3 and BQ-4 sequences)
+    check: count(*) <> 380 per season_id OR count(*) <> 19 per (season_id, home_team_id) OR count(*) <> 19 per (season_id, away_team_id)
+    severity: error
+    expected_violations: 0
+    guards: []
+    implemented_by: ""
+    status: draft
+
+  - id: DQ-031
+    dataset: silver.fact_match
+    columns: [season_id, match_date]
+    dimension: validity
+    description: match_date lies between 1 July of the season's start year and 31 August of the next year
+    check: match_date < make_date(start_year, 7, 1) OR match_date > make_date(start_year + 1, 8, 31)
+    severity: error
+    expected_violations: 0
+    guards: []
+    implemented_by: ""
+    status: draft
+
+  - id: DQ-032
+    dataset: silver.stg_zenodo_epl_matches
+    columns: [match_time]
+    dimension: validity
+    description: raw Time not in HH:MM form (repaired by RTRIM(Time, ':')); counts repairs
+    check: NOT regexp_matches(raw Time, '^[0-9]{2}:[0-9]{2}$')
+    severity: warn
+    expected_violations: 1  # 2012-13_southampton_qpr (row 4838)
+    guards: [DQI-005]
+    implemented_by: ""
     status: draft
