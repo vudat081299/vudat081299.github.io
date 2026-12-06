@@ -1,29 +1,149 @@
-# DL-01 · Source registry. 1 entry / nguồn. Chưa có contract → status: quarantine.
+# DL-01 · Source Registry
 # classification: REAL | PROXY | PARTIAL
 # mode: batch | stream     access: api | scrape | file
-# status: candidate | quarantine | active | deprecated
+# status: candidate | quarantine | active | planned | deprecated
 
 sources:
   - id: DS-01
-    name: TODO
-    domain: match | player | event | text
+    phase: 1
+    name: Comprehensive English Premier League Match Dataset (2000-2026)
+    author: Reza Asadi (Yasouj University, 2025)
+    doi: 10.5281/zenodo.22055597
+    domain: match
     mode: batch
-    access: api
-    url: TODO
-    terms: TODO            # ToS / license / rate limit — bắt buộc trước khi active
+    access: file
+    url: https://zenodo.org/api/records/22055597/files/EPL_Match_Data_2000_2026.csv/content
+    terms: CC BY-NC 4.0 (academic use; merged from 11v11, FBref, Sky Sports, PL, StatMuse, Transfermarkt, ESPN)
     classification: REAL
     v3:
-      volume: TODO         # vd: số record / mùa
-      velocity: TODO       # vd: tần suất cập nhật
-      variety: TODO        # vd: JSON event, bảng thống kê, text
-    contract: contracts/schemas/<entity>.schema.json
-    known_gaps: TODO
-    status: candidate
-    owner: TODO
+      volume: 9,880 matches x 85 cols (~4.5 MB CSV), 26 seasons (2000-01..2025-26)
+      velocity: Seasonal batch snapshot (primary backbone for Silver Star Schema & BQ-1..BQ-4)
+      variety: Tabular match stats, nullable xG era, VAR/derby flags, managers, referees, standings & trophies
+    contract: contracts/schemas/zenodo_epl_matches.schema.json
+    known_gaps:
+      - XGHome null in 7,022 rows (71.1%) and XGAway null in 7,023 rows (pre-2018-19 epoch + 182-183 later rows incl. 1 asymmetric row)
+      - No ManagerStartDate, HomeAdvantageIndex, or VAR incident counts (VAR is Yes/No; derived in Silver/Gold)
+      - End-of-season standings (cols 32-51) and trophies (cols 66-85) repeat on every match row (isolated in silver.fact_team_season_summary)
+      - Attendance == 0 in 6 matches of 2019-20 and 357 of 380 matches in 2020-21
+    status: active
+    owner: 02-data-layer
 
-# Ứng viên cần đánh giá (kiểm tra ToS & độ khả dụng trước khi dùng):
-# - Fantasy Premier League public endpoints — stats theo gameweek, cập nhật trong trận (velocity)
-# - football-data.org — fixtures / results (batch)
-# - StatsBomb Open Data — event data JSON (volume, variety)
-# - Understat — xG theo trận / cầu thủ
-# - Tin tức / Reddit — text (variety)
+  - id: DS-02
+    phase: 1
+    name: Football-Data.co.uk EPL Historical Results & Odds
+    domain: match
+    mode: batch
+    access: file
+    url: https://www.football-data.co.uk/mmz4281/{season}/E0.csv
+    terms: Public non-commercial research use (attribution to football-data.co.uk)
+    classification: REAL
+    v3:
+      volume: 26 seasons (0001..2526), ~9,880 matches x 45-120 cols (~5 MB total CSV)
+      velocity: Weekly/seasonal CSV updates
+      variety: Multi-file evolving CSV schema adding multi-bookmaker odds (B365, Pinnacle, Max/Avg)
+    contract: contracts/schemas/football_data_odds.schema.json
+    known_gaps:
+      - Column count evolves from 45 cols (2000-01) to 120 cols (2024-25); odds providers change across eras
+      - Lacks xG and manager metadata
+    status: active
+    owner: 02-data-layer
+
+  - id: DS-03
+    phase: 1
+    name: Vaastav Fantasy Premier League Historical Archive
+    domain: player
+    mode: batch
+    access: file
+    url: https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/master/data/{season}/gws/merged_gw.csv
+    terms: MIT License (GitHub community archive derived from public FPL endpoints)
+    classification: REAL
+    v3:
+      volume: 11 seasons (2016-17..2026-27), ~280K+ player x gameweek rows (~35 MB CSV)
+      velocity: Post-gameweek CSV updates
+      variety: Evolving player-level CSV (49-56 cols; xG/xA/starts added in later seasons)
+    contract: contracts/schemas/vaastav_fpl_gw.schema.json
+    known_gaps:
+      - Pre-2022-23 seasons lack expected_goals/expected_assists; 2016-17 lacks position and team columns
+      - Seasonal `element` ID resets each season
+    status: active
+    owner: 02-data-layer
+
+  - id: DS-04
+    phase: 1
+    name: Official Fantasy Premier League Public API
+    domain: player
+    mode: batch
+    access: api
+    url: https://fantasy.premierleague.com/api/{bootstrap-static,fixtures}/
+    terms: Unofficial public endpoints; throttle 1-2s with standard User-Agent (can return 429 without Retry-After)
+    classification: REAL
+    v3:
+      volume: ~674 players + 20 teams + 380 fixtures per current season (~2.2 MB JSON)
+      velocity: Daily / post-gameweek batch snapshots
+      variety: Nested REST JSON (players, teams, element_types, events, fixtures with stats arrays)
+    contract:
+      - contracts/schemas/fpl_bootstrap_player.schema.json
+      - contracts/schemas/fpl_fixture.schema.json
+    known_gaps:
+      - Current season only; undocumented schema subject to upstream changes
+    status: active
+    owner: 02-data-layer
+
+  - id: DS-05
+    phase: 1
+    name: StatsBomb Open Data (EPL Matches)
+    domain: match
+    mode: batch
+    access: file
+    url: https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/2/{27,44}.json
+    terms: StatsBomb Public Data License (non-commercial research & education with attribution)
+    classification: PARTIAL
+    v3:
+      volume: 2 historical EPL seasons (2015/16 = 380 matches, 2003/04 Invincibles = 38 matches; ~750 KB JSON)
+      velocity: Static open release
+      variety: Deeply nested JSON (teams, managers, referee, stadium, competition stage)
+    contract: contracts/schemas/statsbomb_match.schema.json
+    known_gaps:
+      - Only 2 historical EPL seasons covered; used for Variety and referee/manager spelling cross-checks
+    status: active
+    owner: 02-data-layer
+
+  - id: DS-06
+    phase: 1
+    name: ESPN Public Soccer API (eng.1)
+    domain: match
+    mode: batch
+    access: api
+    url: https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/{teams,scoreboard}
+    terms: Unofficial public site API; throttle requests and cache responses
+    classification: PARTIAL
+    v3:
+      volume: 20 current clubs + active matchweek scoreboard events (~50 KB JSON)
+      velocity: Daily / matchday batch snapshots (also candidate poller for Phase 2)
+      variety: Nested REST JSON (competitions, venues, broadcast/status metadata)
+    contract:
+      - contracts/schemas/espn_team.schema.json
+      - contracts/schemas/espn_scoreboard_event.schema.json
+    known_gaps:
+      - Unofficial schema; limited historical depth per call
+    status: active
+    owner: 02-data-layer
+
+  - id: DS-07
+    phase: 2
+    name: Live / Replayed Match Event Stream (Phase 2)
+    domain: event
+    mode: stream
+    access: api
+    url: kafka://epl.match.events.v1
+    terms: Derived from polled matchday feeds or historical event replay; schema-only in Phase 1
+    classification: PROXY
+    v3:
+      volume: ~100-1,500 events per match when enabled in Phase 2
+      velocity: Near-real-time (30-60s poll or event-time replay)
+      variety: Event-level streaming JSON with _event_ts
+    contract: contracts/schemas/match_event_stream.schema.json
+    known_gaps:
+      - Schema-only in Phase 1; not ingested until Phase 2 (--profile streaming)
+    status: planned
+    owner: 02-data-layer

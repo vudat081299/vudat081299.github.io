@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "epl/statsbomb_match/0.1.0",
+  "title": "statsbomb_matches_raw",
+  "description": "Nested match record from StatsBomb Open Data (data/matches/2/{27,44}.json) plus Bronze provenance.",
+  "type": "object",
+  "required": [
+    "match_id",
+    "match_date",
+    "competition",
+    "season",
+    "home_team",
+    "away_team",
+    "home_score",
+    "away_score",
+    "match_week",
+    "_source_id",
+    "_ingested_at",
+    "_run_id",
+    "_schema_version"
+  ],
+  "properties": {
+    "match_id": { "type": "integer", "minimum": 1 },
+    "match_date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "kick_off": { "type": ["string", "null"] },
+    "competition": {
+      "type": "object",
+      "required": ["competition_id", "competition_name"],
+      "properties": {
+        "competition_id": { "type": "integer" },
+        "competition_name": { "type": "string" },
+        "country_name": { "type": ["string", "null"] }
+      }
+    },
+    "season": {
+      "type": "object",
+      "required": ["season_id", "season_name"],
+      "properties": {
+        "season_id": { "type": "integer" },
+        "season_name": { "type": "string" }
+      }
+    },
+    "home_team": { "type": "object", "required": ["home_team_id", "home_team_name"] },
+    "away_team": { "type": "object", "required": ["away_team_id", "away_team_name"] },
+    "home_score": { "type": "integer", "minimum": 0 },
+    "away_score": { "type": "integer", "minimum": 0 },
+    "match_week": { "type": "integer", "minimum": 1, "maximum": 38 },
+    "match_status": { "type": ["string", "null"] },
+    "stadium": { "type": ["object", "null"] },
+    "referee": { "type": ["object", "null"] },
+    "competition_stage": { "type": ["object", "null"] },
+    "metadata": { "type": ["object", "null"] },
+    "_source_id": { "type": "string", "const": "DS-05" },
+    "_ingested_at": { "type": "string", "format": "date-time" },
+    "_run_id": { "type": "string", "minLength": 1 },
+    "_schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" }
+  },
+  "additionalProperties": true
+}

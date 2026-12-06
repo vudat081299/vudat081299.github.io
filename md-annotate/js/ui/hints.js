@@ -1,5 +1,5 @@
 /* Gợi ý nhận xét, phần trình duyệt: số đếm của phiên đang mở (S.hints, lưu cùng phiên; mỗi phiên một bộ, MDAN-088),
-   nạp gợi ý mặc định và chữ của gợi ý ẩn Mod + 1 (removeHint) từ data/hints.json, gieo chúng vào số đếm của phiên khi
+   nạp gợi ý mặc định và chữ của gợi ý ẩn Mod + D (removeHint) từ data/hints.json, gieo chúng vào số đếm của phiên khi
    đọc lần đầu (hintStats), hộp Hints, chữ của một gợi ý (hintSpan: gợi ý dài hiện 80 ký tự đầu; markOver: chữ tràn hộp;
    cả hai đuôi mờ dần, không "…"; MDAN-087). Logic đếm và xếp hạng ở core/hints.js. Khoá chung cũ stats:v1 bị xoá lúc nạp.
    Xuất: hintSpan, hintStats, initHints, loadDefaultHints, markOver, recordUse, removeHint, renderHintsDlg, seedState.
@@ -11,7 +11,7 @@ import { $, getJSON, h, icon } from './dom.js';
 import { S, scheduleSave } from './state.js';
 
 export var seedState = 'loading';
-export var removeHint = '';   // nhận xét Mod + 1 lưu (remove của data/hints.json); rỗng khi chưa nạp / nạp hỏng: phím không lưu gì
+export var removeHint = '';   // nhận xét Mod + D lưu (remove của data/hints.json); rỗng khi chưa nạp / nạp hỏng: phím không lưu gì
 var defaults = null;          // { list, renamed } của data/hints.json khi đã nạp
 var seeded = new WeakSet();   // số đếm đã gieo gợi ý mặc định trong lần nạp trang này
 /* Số đếm gợi ý của phiên đang mở; gợi ý mặc định đã nạp thì gieo vào (một lần mỗi bộ; lưu theo lần lưu phiên kế). */

@@ -1,34 +1,180 @@
-# AP-04 · Serving contract — 04 (product) và 02 (ops) chỉ đọc qua các view này.
-# audience: product | ops     mode: batch | realtime | merged
-# Đổi field / bỏ view = MAJOR; thêm view / field = MINOR.
+# AP-04 · Serving Contract — Superset (04 Product & 02 Data Health) reads ONLY these views via Polaris principal `svc_bi`.
+# store: polaris_iceberg (DuckDB :memory: read-only attach)
+# audience: product | ops     mode: batch | realtime
+
+catalog: epl_lakehouse
+principal: svc_bi
 
 views:
-  - name: player_form_batch
+  - name: gold.bq1_match_outliers
+    phase: 1
     audience: product
     mode: batch
-    store: elasticsearch
-    index: epl-player-form
-    source_dataset: gold.player_form
-    grain: player x match
-    fields: [player_id, match_id, match_date, TODO]
-    freshness: TODO (NFR-02)
-    serves: [QN-01]
-    status: example
+    store: polaris_iceberg
+    source_dataset: gold.bq1_match_outliers
+    grain: match_id
+    fields:
+      - match_id
+      - season_id
+      - era_label
+      - match_date
+      - home_team_name
+      - away_team_name
+      - total_goals
+      - abs_goal_diff
+      - total_shots
+      - total_sot
+      - xg_total
+      - has_xg_data
+      - total_fouls
+      - total_yellow
+      - total_red
+      - z_goals
+      - z_shots_xg
+      - z_cards
+      - multi_axis_score
+      - axes_flagged_count
+      - is_multi_axis_outlier
+      - outlier_rank
+      - outlier_reason
+    serves: [BQ-1]
+    status: draft
 
-  - name: match_live
-    phase: 2   # Phase 2 (optional streaming speed layer)
+  - name: gold.bq2_referee_anom
+    phase: 1
+    audience: product
+    mode: batch
+    store: polaris_iceberg
+    source_dataset: gold.bq2_referee_anom
+    grain: referee_id x scope_key
+    fields:
+      - referee_id
+      - referee_name_canonical
+      - scope_key
+      - matches_officiated
+      - eligible_min_sample
+      - yellow_per_match
+      - red_per_match
+      - fouls_per_match
+      - cards_per_foul
+      - league_mean_yellow
+      - anom_ldl_yellow
+      - anom_udl_yellow
+      - anom_ldl_red
+      - anom_udl_red
+      - alpha
+      - anom_status
+    serves: [BQ-2]
+    status: draft
+
+  - name: gold.bq3_team_cusum
+    phase: 1
+    audience: product
+    mode: batch
+    store: polaris_iceberg
+    source_dataset: gold.bq3_team_cusum
+    grain: team_id x match_id
+    fields:
+      - team_id
+      - team_name_canonical
+      - season_id
+      - match_id
+      - match_date
+      - team_match_seq
+      - manager_id
+      - manager_name_canonical
+      - tenure_id
+      - tenure_start_date
+      - is_manager_change
+      - goal_diff
+      - rolling_5_gd
+      - shot_conversion
+      - rolling_5_shot_conv
+      - cusum_pos_gd
+      - cusum_neg_gd
+      - cusum_pos_conv
+      - cusum_neg_conv
+      - threshold_h
+      - is_break_up
+      - is_break_down
+      - break_near_manager_change
+    serves: [BQ-3]
+    status: draft
+
+  - name: gold.bq4_home_advantage_sprt
+    phase: 1
+    audience: product
+    mode: batch
+    store: polaris_iceberg
+    source_dataset: gold.bq4_home_advantage_sprt
+    grain: season_id x sprt_mode x match_seq
+    fields:
+      - season_id
+      - era_label
+      - sprt_mode   # decisive_only (exclude_draws=true) | all_matches (exclude_draws=false)
+      - match_id
+      - match_date
+      - match_seq
+      - is_home_win
+      - is_draw
+      - is_closed_doors
+      - is_derby
+      - attendance
+      - h0_p
+      - h1_p
+      - exclude_draws
+      - llr_step
+      - cum_llr
+      - bound_a
+      - bound_b
+      - sprt_decision
+      - rolling_home_win_rate
+      - home_advantage_index
+    serves: [BQ-4]
+    status: draft
+
+  - name: gold.dataset_meta
+    phase: 1
+    audience: product
+    mode: batch
+    store: polaris_iceberg
+    source_dataset: gold.dataset_meta
+    grain: table_name
+    fields: [table_name, last_updated_ts, row_count, seasons_covered, xg_non_null_pct, active_caveats]
+    serves: [HEADER_BADGES]
+    status: draft
+
+  - name: ops.pipeline_runs
+    phase: 1
+    audience: ops
+    mode: batch
+    store: polaris_iceberg
+    source_dataset: ops.pipeline_runs
+    implements: DL-06
+    status: draft
+
+  - name: ops.dq_results
+    phase: 1
+    audience: ops
+    mode: batch
+    store: polaris_iceberg
+    source_dataset: ops.dq_results
+    implements: DL-06
+    status: draft
+
+  - name: ops.system_metrics
+    phase: 1
+    audience: ops
+    mode: batch
+    store: polaris_iceberg
+    source_dataset: ops.system_metrics
+    implements: DL-06
+    status: draft
+
+  - name: gold.match_live
+    phase: 2
     audience: product
     mode: realtime
-    store: elasticsearch
-    index: epl-match-live
-    source_dataset: epl.match.events.v1
-    freshness: TODO (NFR-01)
-    status: example
-
-  - name: ops_metrics
-    audience: ops
-    mode: realtime
-    store: elasticsearch
-    index: ops-metrics-*
-    implements: DL-06
+    store: polaris_iceberg
+    source_dataset: bronze.match_events
     status: draft

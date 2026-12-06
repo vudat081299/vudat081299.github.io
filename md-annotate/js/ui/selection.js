@@ -1,4 +1,4 @@
-/* Bôi đen → hộp nhận xét: chuột mở ngay khi thả, cảm ứng / bàn phím hiện nút nổi (ở đáy, đoạn chọn ở nửa dưới thì lên
+/* Bôi đen → hộp nhận xét: chuột mở ngay khi thả (thả mà Shift đang giữ thì mở khi thả Shift), cảm ứng / bàn phím hiện nút nổi (ở đáy, đoạn chọn ở nửa dưới thì lên
    đỉnh: core/place.js fabSide); kéo bắt đầu ở vùng nền (lề trang hai bên, nền thẻ, panel nhận xét) là bôi đen văn bản;
    bấm đoạn đã nhận xét để sửa; Split tô đoạn tương ứng ở khung kia (ma-mirror). Lề số dòng ở ui/picks.js; đang chọn
    dòng thì bôi đen không mở hộp, không hiện nút nổi, không tô ma-mirror.
@@ -12,13 +12,15 @@ import { rangeAt, readSelection } from './anchor-dom.js';
 import { D } from './state.js';
 import { mdText } from './render.js';
 import { isSplit, paneRoot, view } from './views.js';
-import { closePop, openEdit, openNew, pop, popDirty } from './popup.js';
+import { closePop, openEdit, openNew, pending, pop, popDirty } from './popup.js';
 import { gutterLine, picking } from './picks.js';
 
 var dragging = false, lastSel = null, lastSelAt = 0, selTimer = null;
+var shiftWait = false;   // thả chuột khi đang giữ Shift: hộp mở khi thả Shift (MDAN-096)
 export function onSelChange() {
   if (dragging) return;
-  var info = pop.mode || picking ? null : readSelection();
+  if (shiftWait && !readSelection()) shiftWait = false;   // vùng chọn rỗng / rời văn bản: thôi chờ
+  var info = pop.mode || picking || shiftWait ? null : readSelection();
   if (info) { lastSel = info; lastSelAt = Date.now(); }
   $('fab').hidden = !info;
   placeFab();
@@ -120,11 +122,25 @@ function bgStart(e) {
   if (e.shiftKey) { g.moved = true; bgExtend(); } else sel.removeAllRanges();   // bấm nền bỏ vùng chọn cũ, như trình duyệt
 }
 
-function cancelDrag() { if (bg) bgEnd(); dragging = false; }
+function cancelDrag() { if (bg) bgEnd(); dragging = false; shiftWait = false; }
+function openFromSel() {
+  if (picking || (pop.mode && popDirty())) return;
+  var info = readSelection();
+  if (info) { if (pop.mode) closePop(true); openNew(info); }
+}
 
 export function initSelection() {
   /* Chuột / bút: thả ra mà vùng chọn nằm trong văn bản thì mở hộp nhận xét, dù kéo bắt đầu ở đâu (nền: bgStart). Bỏ qua
-     SKIP và bấm trên thanh cuộn (offsetX/Y vượt clientWidth/Height). */
+     SKIP và bấm trên thanh cuộn (offsetX/Y vượt clientWidth/Height). Thả mà Shift đang giữ thì chờ: Shift + bấm / kéo
+     thêm nới vùng chọn, thả Shift mới mở hộp với vùng chọn lúc ấy (MDAN-096); mất focus, Esc, vùng chọn rỗng thì thôi chờ. */
+  /* Hộp đoạn mới đang mở, chưa gõ gì, mà Shift + bấm: dựng lại vùng chọn của đoạn ấy (openNew đã bỏ nó) để cú bấm nới từ
+     đó. Nghe ở window (capture) để chạy trước khi ui/popup.js đóng hộp (bấm ra ngoài). */
+  window.addEventListener('pointerdown', function (e) {
+    if (!e.shiftKey || e.pointerType === 'touch' || e.button !== 0 || pop.mode !== 'new' || !pending || pending.lines || popDirty()) return;
+    if (!e.target.closest || e.target.closest(SKIP) || gutterLine(e)) return;
+    var r = rangeAt(paneRoot(pending.origin), pending.s, pending.e);
+    if (r) window.getSelection().setBaseAndExtent(r.startContainer, r.startOffset, r.endContainer, r.endOffset);
+  }, true);
   document.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'touch' || e.button !== 0) return;
     var t = e.target;
@@ -162,17 +178,18 @@ export function initSelection() {
       openEdit(m.dataset.ids.split(' ')[0], m);
     });
   });
-  document.addEventListener('pointerup', function () {
+  document.addEventListener('pointerup', function (e) {
     if (bg) bgEnd();
     if (!dragging) return;
     dragging = false;
-    if (picking) return;   // chọn nhiều dòng chỉ bằng lề số dòng
-    setTimeout(function () {
-      if (picking || (pop.mode && popDirty())) return;
-      var info = readSelection();
-      if (info) { if (pop.mode) closePop(true); openNew(info); }
-    }, 0);
+    shiftWait = e.shiftKey && !picking;
+    if (picking || shiftWait) return;   // chọn nhiều dòng chỉ bằng lề số dòng
+    setTimeout(openFromSel, 0);
   });
+  window.addEventListener('keyup', function (e) {
+    if (e.key === 'Shift' && shiftWait) { shiftWait = false; openFromSel(); }
+  }, true);
+  window.addEventListener('keydown', function (e) { if (e.key === 'Escape') shiftWait = false; }, true);
   /* Kéo bị cắt ngang (Alt+Tab, hệ thống giành con trỏ): không còn pointerup; dừng cuộn sát mép, thôi kéo. */
   document.addEventListener('pointercancel', cancelDrag);
   window.addEventListener('blur', cancelDrag);

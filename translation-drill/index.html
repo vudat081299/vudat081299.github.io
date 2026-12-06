@@ -1,0 +1,687 @@
+<!doctype html>
+<!-- =============================================================================
+     TRANSLATION DRILL — đọc câu tiếng Việt, gõ câu tiếng Anh, chấm độ sát với câu mẫu.
+     Luật: translation-drill/CLAUDE.md. Thuật toán chấm: js/score.js.
+
+     Màu, font, thanh trên theo trang chủ (đen, trắng, một xanh lá). Prefix `td-`.
+     Bộ câu mặc định đọc bằng fetch từ data/vi-en.md nên phải chạy qua HTTP;
+     file người dùng nạp thì chạy được cả khi mở bằng file://.
+     ========================================================================== -->
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" id="theme-color" content="#f5f6f3" />
+    <title>Translation Drill — Vietnamese to English</title>
+    <meta name="description" content="Luyện dịch câu tiếng Việt sang tiếng Anh, chấm độ sát với câu mẫu." />
+
+    <script>
+      /* Theme trước lần vẽ đầu. Khoá 'hub-theme' dùng chung cả site; chưa chọn thì theo hệ điều hành. */
+      (function () {
+        var v;
+        try { v = localStorage.getItem('hub-theme'); } catch (e) {}
+        var dark = v ? v === 'dark'
+                     : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+        var m = document.getElementById('theme-color');
+        if (m) m.setAttribute('content', dark ? '#090b0a' : '#f5f6f3');
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Be+Vietnam+Pro:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+
+    <style>
+      /* ==========================================================================
+         TOKEN — cùng giá trị với trang chủ. Đổi màu ở đây, đừng rải vào từng luật.
+         ========================================================================== */
+      :root {
+        color-scheme: light;                 /* thanh cuộn, ô nhập theo theme đang chọn, không theo máy */
+        --bg:        #f5f6f3;
+        --surface:   #ffffff;
+        --surface-2: #eceee9;
+        --ink:       #0b0f0c;
+        --ink-2:     #464e48;
+        --ink-3:     #5b645e;
+        --line:      #d6dad4;
+        --line-2:    #e6e9e4;
+        --green:     #0a7a3c;              /* chữ xanh trên nền sáng */
+        --green-hi:  #16a34a;              /* chấm, vạch — không dùng cho chữ */
+        --green-soft: rgba(22, 163, 74, .09);
+        --green-line: rgba(10, 122, 60, .32);
+        --on-green:  #ffffff;
+        --miss-bg:   rgba(11, 15, 12, .07);  /* nền từ thiếu trong câu mẫu */
+        --scrim:     rgba(11, 15, 12, .38);
+        --shadow:    0 24px 60px -18px rgba(11, 15, 12, .35), 0 2px 6px rgba(11, 15, 12, .06);
+
+        --bar-h: 64px;
+        --side-w: 300px;
+        --read-w: 780px;                     /* cột câu: đủ rộng cho câu C1, không dài quá tầm mắt */
+        --pad: 32px;
+        --num-w: 44px;                       /* cột số câu */
+        --score-w: 64px;                     /* cột điểm */
+        --r-1: 6px;
+        --r-2: 11px;
+        --r-3: 18px;
+        --hit: 44px;
+        --scroll-thumb: color-mix(in srgb, var(--ink-3) 45%, transparent);   /* thanh cuộn mảnh, mọi vùng cuộn */                         /* vùng chạm tối thiểu */
+
+        --display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --sans:    'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      html.dark {
+        color-scheme: dark;
+        --bg:        #090b0a;
+        --surface:   #101412;
+        --surface-2: #171c19;
+        --ink:       #eef2ed;
+        --ink-2:     #a9b3ac;
+        --ink-3:     #8d9891;
+        --line:      #262d29;
+        --line-2:    #1a201c;
+        --green:     #5be08f;
+        --green-hi:  #5be08f;
+        --green-soft: rgba(91, 224, 143, .09);
+        --green-line: rgba(91, 224, 143, .30);
+        --on-green:  #04130a;
+        --miss-bg:   rgba(238, 242, 237, .1);
+        --scrim:     rgba(0, 0, 0, .62);
+        --shadow:    0 30px 80px -20px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .02);
+      }
+
+      /* ==========================================================================
+         NỀN
+         ========================================================================== */
+      *, *::before, *::after { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      html { -webkit-text-size-adjust: 100%; }
+      html, .td-side, .td-paste { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+      html.td-locked { overflow: hidden; }
+      body {
+        margin: 0; min-height: 100vh;
+        background: var(--bg); color: var(--ink);
+        font: 400 15px/1.55 var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; }
+      button { font: inherit; color: inherit; }
+      ::selection { background: var(--green); color: var(--bg); }
+      :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 4px; }
+      kbd {
+        font: 500 11px/1 var(--mono); color: var(--ink-2);
+        background: var(--surface); border: 1px solid var(--line); border-bottom-width: 2px;
+        border-radius: 5px; padding: 2px 5px;
+      }
+      .td-sr {
+        position: absolute; width: 1px; height: 1px; overflow: hidden;
+        clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+      }
+
+      /* ==========================================================================
+         NÚT — một khuôn cho cả trang: viền mảnh, chữ nhỏ; .is-primary là nút đen.
+         ========================================================================== */
+      .td-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 36px; padding: 0 14px;
+        font: 600 13px/1 var(--sans); color: var(--ink);
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-2);
+        cursor: pointer; white-space: nowrap; text-decoration: none;
+        transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+      }
+      .td-btn:hover { border-color: var(--ink-3); }
+      .td-btn svg { width: 15px; height: 15px; flex: none; }
+      .td-btn.is-primary { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+      .td-btn.is-primary:hover { background: var(--green); border-color: var(--green); color: var(--on-green); }
+      .td-btn.is-quiet { background: none; border-color: transparent; color: var(--ink-2); }
+      .td-btn.is-quiet:hover { color: var(--ink); border-color: var(--line); }
+      .td-btn[aria-pressed="true"] { color: var(--green); border-color: var(--green-line); background: var(--green-soft); }
+      .td-iconbtn {
+        flex: none; display: inline-grid; place-items: center;
+        width: 42px; height: 42px; padding: 0;
+        color: var(--ink-2); background: var(--surface);
+        border: 1px solid var(--line); border-radius: var(--r-2); cursor: pointer;
+        transition: color .15s ease, border-color .15s ease;
+      }
+      .td-iconbtn:hover { color: var(--ink); border-color: var(--ink-3); }
+      .td-iconbtn svg { width: 18px; height: 18px; }
+      html:not(.dark) .td-icon--moon, html.dark .td-icon--sun { display: none; }
+
+      /* ==========================================================================
+         THANH TRÊN — dính; vạch tiến độ cả bộ chạy dọc đáy thanh.
+         ========================================================================== */
+      .td-bar {
+        position: sticky; top: 0; z-index: 30;
+        background: color-mix(in srgb, var(--bg) 84%, transparent);
+        backdrop-filter: saturate(160%) blur(12px);
+        -webkit-backdrop-filter: saturate(160%) blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      @supports not (backdrop-filter: blur(1px)) { .td-bar { background: var(--bg); } }
+      .td-bar__in { display: flex; align-items: center; gap: 12px; min-height: var(--bar-h); padding: 0 var(--pad); }
+      .td-bar__prog { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; }
+      .td-bar__prog i { display: block; height: 100%; width: 0; background: var(--green-hi); transition: width .4s ease; }
+
+      .td-brand {
+        display: inline-flex; align-items: center; gap: 10px; flex: none; min-width: 0;
+        font: 500 12.5px/1 var(--mono); text-decoration: none; color: var(--ink);
+        min-height: var(--hit);
+      }
+      .td-brand__mark { position: relative; width: 24px; height: 24px; flex: none; border-radius: 7px; background: var(--ink); }
+      .td-brand__mark::after {
+        content: ''; position: absolute; left: 6px; bottom: 6px; width: 9px; height: 3px;
+        border-radius: 1px; background: var(--green-hi);
+      }
+      .td-brand span { color: var(--ink-3); }
+      .td-brand b { font-weight: 500; color: var(--ink); }
+
+      .td-total {
+        margin-left: auto; display: flex; align-items: baseline; gap: 14px;
+        font: 500 11.5px/1 var(--mono); color: var(--ink-3); white-space: nowrap; font-variant-numeric: tabular-nums;
+      }
+      .td-total b { font-weight: 500; color: var(--ink); }
+      .td-topicbtn { display: none; }
+
+      /* ==========================================================================
+         BỐ CỤC — cột chủ đề bên trái, cột câu bên phải.
+         ========================================================================== */
+      .td-layout { display: grid; grid-template-columns: var(--side-w) minmax(0, 1fr); align-items: start; }
+
+      /* ==========================================================================
+         CỘT CHỦ ĐỀ — nhóm theo cấp độ; mỗi chủ đề một hàng có vạch tiến độ.
+         ========================================================================== */
+      .td-side {
+        position: sticky; top: var(--bar-h); height: calc(100vh - var(--bar-h)); height: calc(100dvh - var(--bar-h));
+        overflow-y: auto; overscroll-behavior: contain;
+        border-right: 1px solid var(--line); padding: 22px 18px 40px 24px;
+      }
+      .td-side__deck { margin: 0 0 4px; font: 600 15px/1.3 var(--display); letter-spacing: -.01em; }
+      .td-side__meta { margin: 0 0 14px; font: 500 11px/1.4 var(--mono); color: var(--ink-3); }
+      .td-side__head { display: flex; align-items: flex-start; gap: 10px; }
+      .td-side__head > div { min-width: 0; flex: 1; }
+      .td-side__close { display: none; }
+
+      .td-grp { margin-top: 18px; }
+      .td-grp__l {
+        display: flex; align-items: center; gap: 10px; margin: 0 0 6px;
+        font: 500 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3);
+      }
+      .td-grp__l::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+      .td-ti {
+        position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto;
+        column-gap: 10px; align-items: baseline; width: 100%;
+        min-height: 40px; padding: 8px 8px 10px; margin: 0;
+        text-align: left; background: none; border: 0; border-radius: 9px; cursor: pointer;
+      }
+      .td-ti:hover { background: var(--surface-2); }
+      .td-ti[aria-current="true"] { background: var(--green-soft); }
+      .td-ti__n { font: 500 10.5px/1 var(--mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+      .td-ti[aria-current="true"] .td-ti__n { color: var(--green); }
+      .td-ti__t { font-size: 13.5px; font-weight: 600; line-height: 1.3; min-width: 0; }
+      .td-ti__lv { display: block; margin-top: 3px; font: 500 10px/1 var(--mono); color: var(--ink-3); letter-spacing: .04em; }
+      .td-ti__c { font: 500 10.5px/1 var(--mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+      .td-ti.is-done .td-ti__c { color: var(--green); }
+      .td-ti::after {
+        content: ''; position: absolute; left: 40px; right: 8px; bottom: 4px; height: 2px; border-radius: 2px;
+        background: linear-gradient(var(--green-hi), var(--green-hi)) 0 0 / var(--p, 0%) 100% no-repeat, var(--line-2);
+        opacity: 0; transition: opacity .15s ease;
+      }
+      .td-ti.is-started::after { opacity: 1; }
+
+      /* ==========================================================================
+         ĐẦU CHỦ ĐỀ
+         ========================================================================== */
+      .td-main { min-width: 0; padding: 0 var(--pad) 64px; }
+      .td-col { max-width: var(--read-w); margin: 0 auto; }
+      .td-topic { padding: 34px 0 8px; }
+      .td-eyebrow {
+        display: flex; align-items: center; gap: 10px; margin: 0 0 14px;
+        font: 500 11.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2);
+      }
+      .td-eyebrow::before { content: ''; width: 18px; height: 2px; background: var(--green-hi); border-radius: 2px; }
+      .td-topic h1 {
+        margin: 0; font: 600 clamp(26px, 3.4vw, 40px)/1.08 var(--display);
+        letter-spacing: -.03em; overflow-wrap: break-word;
+      }
+      .td-topic__bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 8px; margin-top: 18px; }
+      .td-topic__meta {
+        margin-right: auto; font: 500 12px/1.4 var(--mono); color: var(--ink-3); font-variant-numeric: tabular-nums;
+      }
+      .td-topic__meta b { font-weight: 500; color: var(--ink); }
+      .td-keys {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 18px 0 0;
+        padding-top: 14px; border-top: 1px solid var(--line);
+        font-size: 12.5px; color: var(--ink-3);
+      }
+      .td-keys span { display: inline-flex; align-items: center; gap: 6px; }
+
+      /* ==========================================================================
+         HÀNG CÂU — số | câu Việt, ô gõ, kết quả | điểm.
+         ========================================================================== */
+      .td-list { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: none; }
+      .td-row {
+        position: relative; isolation: isolate;
+        display: grid; grid-template-columns: var(--num-w) minmax(0, 1fr) var(--score-w);
+        column-gap: 14px; padding: 18px 0 16px;
+        border-top: 1px solid var(--line-2);
+        scroll-margin: calc(var(--bar-h) + 80px) 0 120px;
+      }
+      .td-row::before {
+        content: ''; position: absolute; z-index: -1; inset: 0 -16px;
+        border-radius: var(--r-3); background: var(--green-soft); opacity: 0;
+        transition: opacity .15s ease;
+      }
+      .td-row.is-active::before { opacity: 1; }
+      .td-row.is-active { border-top-color: transparent; }
+      .td-row.is-active + .td-row { border-top-color: transparent; }
+
+      .td-row__n {
+        padding-top: 4px; font: 500 11px/1 var(--mono); color: var(--ink-3); font-variant-numeric: tabular-nums;
+      }
+      .td-row.is-active .td-row__n { color: var(--green); }
+      .td-row__body { grid-column: 2; min-width: 0; }   /* đặt cột rõ: ở màn hẹp số câu ra khỏi lưới */
+      .td-vi { margin: 0; font-size: 16.5px; font-weight: 600; line-height: 1.45; overflow-wrap: break-word; }
+
+      .td-input {
+        display: block; width: 100%; margin: 8px 0 0; padding: 6px 0 7px;
+        font: 400 16px/1.5 var(--sans); color: var(--ink);
+        background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+        resize: none; overflow: hidden; -webkit-appearance: none; appearance: none;
+        transition: border-color .15s ease;
+      }
+      .td-input::placeholder { color: var(--ink-3); opacity: 1; }
+      .td-input:focus { outline: none; border-bottom-color: var(--green); }
+      .td-row.is-done .td-input { border-bottom-color: transparent; }
+      .td-row.is-done .td-input:focus { border-bottom-color: var(--green); }
+
+      /* ---- điểm ------------------------------------------------------------------ */
+      .td-score { grid-column: 3; grid-row: 1; padding-top: 2px; text-align: right; font-variant-numeric: tabular-nums; }
+      .td-score__v { font: 600 22px/1 var(--display); letter-spacing: -.02em; color: var(--ink-3); }
+      .td-score__v small { font: 500 11px/1 var(--mono); margin-left: 1px; }
+      .td-score__bar { display: block; height: 3px; margin: 8px 0 0 auto; width: 100%; border-radius: 3px; background: var(--line-2); overflow: hidden; }
+      .td-score__bar i { display: block; height: 100%; width: 0; background: var(--ink-3); border-radius: 3px; transition: width .35s ease; }
+      .td-score__lbl { display: block; margin-top: 6px; font: 500 10px/1.2 var(--mono); color: var(--ink-3); }
+      .td-row:not(.is-done) .td-score { visibility: hidden; }
+      .td-row[data-lv="hi"] .td-score__v { color: var(--green); }
+      .td-row[data-lv="hi"] .td-score__bar i { background: var(--green-hi); }
+      .td-row[data-lv="mid"] .td-score__v { color: var(--ink); }
+      .td-row[data-lv="mid"] .td-score__bar i { background: var(--ink); }
+      .td-row.is-stale .td-score { opacity: .35; }
+
+      /* ---- kết quả: câu mẫu có tô từng từ ----------------------------------------- */
+      .td-res { margin-top: 10px; }
+      .td-res__line { display: grid; grid-template-columns: 42px minmax(0, 1fr); column-gap: 10px; align-items: baseline; }
+      .td-res__line + .td-res__line { margin-top: 6px; }
+      .td-res__k { font: 500 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+      .td-sample { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-2); overflow-wrap: break-word; }
+      .td-w { border-radius: 4px; }
+      .td-w.ok { color: var(--ink); }
+      .td-w.near { color: var(--ink); text-decoration: underline wavy var(--green-hi); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+      .td-w.miss { color: var(--ink); font-weight: 600; background: var(--miss-bg); padding: 1px 3px; margin: 0 -1px; }
+      .td-extra { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-3); }
+      .td-extra s { color: var(--ink-2); text-decoration-thickness: 1px; }
+      .td-alts { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-3); }
+      @media (prefers-reduced-motion: no-preference) {
+        .td-res.is-new { animation: td-in .28s ease both; }
+      }
+      @keyframes td-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+
+      /* ==========================================================================
+         TỔNG KẾT CHỦ ĐỀ
+         ========================================================================== */
+      .td-sum {
+        margin-top: 28px; padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--r-3);
+        background: var(--surface);
+      }
+      .td-sum.is-complete {
+        border-color: var(--green-line);
+        background: radial-gradient(120% 90% at 0% 0%, var(--green-soft), transparent 60%), var(--surface);
+      }
+      .td-sum__stats { display: flex; flex-wrap: wrap; gap: 18px 36px; margin: 0 0 18px; }
+      .td-stat { display: flex; flex-direction: column; gap: 6px; }
+      .td-stat dt { font: 500 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+      .td-stat dd { margin: 0; font: 600 26px/1 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+      .td-sum.is-complete .td-stat:nth-child(2) dd { color: var(--green); }
+      .td-sum__act { display: flex; flex-wrap: wrap; gap: 8px; }
+      .td-sum__act .is-primary { margin-left: auto; }
+
+      /* ==========================================================================
+         CÁCH CHẤM — chú giải gập được dưới danh sách.
+         ========================================================================== */
+      .td-how { margin-top: 22px; font-size: 13.5px; color: var(--ink-2); }
+      .td-how summary {
+        display: inline-flex; align-items: center; gap: 8px; min-height: var(--hit); cursor: pointer;
+        font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3);
+        list-style: none;
+      }
+      .td-how summary::-webkit-details-marker { display: none; }
+      .td-how summary::before { content: '+'; font-size: 13px; }
+      .td-how[open] summary::before { content: '−'; }
+      .td-how ol { margin: 4px 0 12px; padding-left: 20px; }
+      .td-how li { margin: 4px 0; }
+      .td-how code { font: 500 12px var(--mono); background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+      .td-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; }
+
+      /* ==========================================================================
+         THÔNG BÁO — lỗi nạp, mở bằng file://
+         ========================================================================== */
+      .td-notice {
+        margin: 28px 0 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--r-3);
+        background: var(--surface); font-size: 14px; color: var(--ink-2);
+      }
+      .td-notice h2 { margin: 0 0 6px; font: 600 18px/1.25 var(--display); color: var(--ink); }
+      .td-notice p { margin: 0 0 12px; }
+      .td-notice code { font: 500 12.5px var(--mono); background: var(--surface-2); padding: 2px 6px; border-radius: 5px; }
+
+      /* ==========================================================================
+         HỘP THOẠI BỘ CÂU
+         ========================================================================== */
+      .td-dlg {
+        width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 48px);
+        padding: 0; color: var(--ink); background: var(--surface);
+        border: 1px solid var(--line); border-radius: var(--r-3); box-shadow: var(--shadow);
+      }
+      .td-dlg::backdrop { background: var(--scrim); }
+      .td-dlg__in { padding: 22px 24px 20px; }
+      .td-dlg h2 { margin: 0 0 4px; font: 600 22px/1.2 var(--display); letter-spacing: -.01em; }
+      .td-dlg__cur { margin: 0 0 18px; font-size: 13px; color: var(--ink-3); }
+      .td-dlg__cur b { color: var(--ink); font-weight: 600; }
+      .td-drop {
+        display: block; position: relative; padding: 18px; border: 1px dashed var(--line); border-radius: var(--r-2);
+        cursor: pointer; text-align: center; transition: border-color .15s ease, background-color .15s ease;
+      }
+      .td-drop:hover, .td-drop.is-over { border-color: var(--green); background: var(--green-soft); }
+      .td-drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+      .td-drop__t { display: block; font-weight: 600; font-size: 14px; }
+      .td-drop__d { display: block; margin-top: 4px; font-size: 12.5px; color: var(--ink-3); }
+      .td-fmt { width: 100%; margin: 14px 0 0; border-collapse: collapse; font-size: 12.5px; }
+      .td-fmt th, .td-fmt td { padding: 6px 10px; text-align: left; border: 1px solid var(--line); }
+      .td-fmt th { font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); background: var(--surface-2); }
+      .td-dlg__or { margin: 16px 0 8px; font: 500 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+      .td-paste {
+        display: block; width: 100%; min-height: 92px; padding: 10px 12px;
+        font: 400 13px/1.5 var(--mono); color: var(--ink);
+        background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-2); resize: vertical;
+      }
+      .td-paste::placeholder { color: var(--ink-3); opacity: 1; }
+      .td-paste:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+      .td-dlg__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+      .td-dlg__foot .td-btn:first-child { margin-right: auto; }
+
+      /* Hộp xuất câu sai: chọn phạm vi, bảng Markdown chỉ đọc, hai nút chép. */
+      .td-exp__opts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 14px 0 10px; }
+      .td-exp__seg { display: flex; gap: 6px; }
+      .td-exp__chk { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); cursor: pointer; }
+      .td-exp__chk input { width: 16px; height: 16px; margin: 0; accent-color: var(--green-hi); }
+      .td-exp__out { min-height: 240px; white-space: pre; overflow: auto; resize: vertical; }
+
+      /* Thả file vào bất kỳ đâu trên trang. */
+      .td-dropall {
+        position: fixed; inset: 12px; z-index: 60; display: grid; place-items: center;
+        border: 2px dashed var(--green); border-radius: var(--r-3);
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        font: 600 20px/1.2 var(--display); color: var(--green); pointer-events: none;
+      }
+
+      .td-toast {
+        position: fixed; left: 50%; bottom: 24px; z-index: 70; transform: translate(-50%, 12px);
+        width: max-content; max-width: calc(100vw - 32px); padding: 11px 16px;
+        font-size: 13.5px; color: var(--bg); background: var(--ink); border-radius: var(--r-2);
+        box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+      }
+      .td-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+      .td-scrim { position: fixed; inset: 0; z-index: 40; background: var(--scrim); }
+
+      /* ==========================================================================
+         MÀN HẸP — cột chủ đề thành ngăn kéo, mở bằng nút trên thanh.
+         ========================================================================== */
+      @media (max-width: 900px) {
+        :root { --pad: 18px; }
+        .td-layout { display: block; }
+        .td-side {
+          position: fixed; top: 0; left: 0; bottom: 0; z-index: 50; height: auto;
+          width: min(340px, 88vw); background: var(--bg); border-right: 1px solid var(--line);
+          transform: translateX(-102%); transition: transform .22s ease; visibility: hidden;
+          padding-top: 16px;
+        }
+        .td-side.is-open { transform: none; visibility: visible; }
+        .td-side__close { display: inline-grid; }
+        .td-topicbtn {
+          display: inline-flex; align-items: center; gap: 8px; min-width: 0; min-height: var(--hit);
+          padding: 0 12px; margin-left: auto;
+          font: 600 13px/1.2 var(--sans); background: var(--surface);
+          border: 1px solid var(--line); border-radius: var(--r-2); cursor: pointer;
+        }
+        .td-topicbtn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .td-topicbtn b { font: 500 11px/1 var(--mono); color: var(--green); }
+        .td-topicbtn svg { width: 14px; height: 14px; flex: none; color: var(--ink-3); }
+        .td-total { display: none; }
+        .td-brand > span:last-child { display: none; }
+        .td-ti { min-height: var(--hit); }
+      }
+      @media (max-width: 560px) {
+        :root { --num-w: 0px; --score-w: 52px; }
+        .td-row { column-gap: 10px; }
+        .td-row__n { position: absolute; top: 4px; left: 0; padding: 0; font-size: 10px; }
+        .td-row { padding-top: 22px; }
+        .td-row::before { inset: 0 -10px; }
+        .td-row__body { grid-column: 1 / 3; }   /* cột số rỗng: câu thẳng mép với số câu */
+        .td-vi { font-size: 16px; }
+        .td-score__v { font-size: 19px; }
+        .td-score__lbl { display: none; }
+        .td-res__line { grid-template-columns: minmax(0, 1fr); }
+        .td-res__k { margin-bottom: 4px; }
+        .td-topic__meta { flex-basis: 100%; }
+        .td-sum { padding: 18px; }
+        .td-sum__act .is-primary { margin-left: 0; }
+        .td-keys { display: none; }
+        .td-iconbtn { width: var(--hit); height: var(--hit); }
+        .td-btn { min-height: var(--hit); }
+        .td-brand { min-width: var(--hit); }
+        .td-topic__meta + .td-btn { margin-left: -14px; }   /* nút quiet: chữ thẳng mép với dòng meta */
+        .td-dlg__in { padding: 18px; }
+        .td-dlg__foot { flex-direction: column-reverse; align-items: stretch; }
+        .td-dlg__foot .td-btn:first-child { margin-right: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { transition: none !important; animation: none !important; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ============================== THANH TRÊN ============================== -->
+    <header class="td-bar">
+      <div class="td-bar__in">
+        <a class="td-brand" href="../"><span class="td-brand__mark" aria-hidden="true"></span><span><b>vudat081299</b> / translation-drill</span></a>
+
+        <button class="td-topicbtn" id="topicbtn" type="button" aria-controls="side" aria-expanded="false">
+          <b id="topicbtn-n"></b><span id="topicbtn-t">Chủ đề</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+        </button>
+
+        <div class="td-total" id="total" aria-live="polite"></div>
+
+        <button class="td-iconbtn" id="deckbtn" type="button" aria-label="Đổi bộ câu" title="Đổi bộ câu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15M12 15V4M7.5 8.5 12 4l4.5 4.5" />
+          </svg>
+        </button>
+        <button class="td-iconbtn" id="theme" type="button" aria-label="Đổi nền sáng / tối" title="Sáng / tối">
+          <svg class="td-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" />
+          </svg>
+          <svg class="td-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" />
+          </svg>
+        </button>
+      </div>
+      <div class="td-bar__prog" aria-hidden="true"><i id="totalbar"></i></div>
+    </header>
+
+    <div class="td-layout">
+      <!-- ============================== CHỦ ĐỀ ============================== -->
+      <aside class="td-side" id="side" aria-label="Chủ đề">
+        <div class="td-side__head">
+          <div>
+            <p class="td-side__deck" id="deckname">Đang nạp…</p>
+            <p class="td-side__meta" id="deckmeta"></p>
+          </div>
+          <button class="td-iconbtn td-side__close" id="sideclose" type="button" aria-label="Đóng danh sách chủ đề">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" /></svg>
+          </button>
+        </div>
+        <nav id="topics" aria-label="Danh sách chủ đề"></nav>
+      </aside>
+
+      <!-- ============================== CÂU ============================== -->
+      <main class="td-main" id="main">
+        <div class="td-col">
+          <div class="td-notice" id="notice" hidden></div>
+
+          <header class="td-topic" id="topic" hidden>
+            <p class="td-eyebrow" id="t-eyebrow"></p>
+            <h1 id="t-title"></h1>
+            <div class="td-topic__bar">
+              <span class="td-topic__meta" id="t-meta"></span>
+              <button class="td-btn is-quiet" id="shuffle" type="button" aria-pressed="false">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h2.5c1.7 0 2.6.8 3.5 2.2L9 8c.9 1.4 1.8 2 3.5 2H14M12 8l2 2-2 2M2 12h2.5c1 0 1.7-.3 2.3-.9M9.2 4.9c.6-.6 1.3-.9 2.3-.9H14M12 2l2 2-2 2" /></svg>
+                Xáo trộn
+              </button>
+              <button class="td-btn is-quiet" id="reset" type="button">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9M2.5 2.5v2.8h2.8" /></svg>
+                Làm lại
+              </button>
+            </div>
+            <p class="td-keys">
+              <span><kbd>Enter</kbd> chấm, xuống câu sau</span>
+              <span><kbd>↑</kbd><kbd>↓</kbd> đổi câu</span>
+              <span><kbd>Esc</kbd> rời ô gõ</span>
+            </p>
+          </header>
+
+          <ol class="td-list" id="list"></ol>
+
+          <section class="td-sum" id="sum" aria-labelledby="sum-h" hidden>
+            <h2 class="td-sr" id="sum-h">Kết quả chủ đề</h2>
+            <dl class="td-sum__stats">
+              <div class="td-stat"><dt>Đã làm</dt><dd id="s-done"></dd></div>
+              <div class="td-stat"><dt>Trung bình</dt><dd id="s-avg"></dd></div>
+              <div class="td-stat"><dt>Câu ≥ 85%</dt><dd id="s-hi"></dd></div>
+            </dl>
+            <div class="td-sum__act">
+              <button class="td-btn" id="retry-low" type="button">Làm lại câu dưới 85%</button>
+              <button class="td-btn" id="export" type="button">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5" /><path d="M10.5 5V3.5A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9A1.5 1.5 0 0 0 3.5 10.5H5" /></svg>
+                Xuất câu sai
+              </button>
+              <button class="td-btn is-primary" id="next" type="button">Chủ đề tiếp
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+              </button>
+            </div>
+          </section>
+
+          <details class="td-how" id="how" hidden>
+            <summary>Cách chấm điểm</summary>
+            <ol>
+              <li>Không tính hoa thường, dấu câu; dạng rút gọn được mở ra trước khi so (<code>don't</code> = <code>do not</code>, <code>it's</code> = <code>it is</code>).</li>
+              <li>Hai câu được dóng từng từ theo thứ tự. Từ gõ sai nhẹ (<code>recieve</code>, <code>report</code> / <code>reports</code>) được tính một phần.</li>
+              <li>Điểm = 2 × số từ khớp ÷ (số từ bạn gõ + số từ câu mẫu). Thiếu từ, thừa từ, đảo thứ tự đều bị trừ.</li>
+              <li>Câu mẫu có nhiều cách nói thì lấy cách cho điểm cao nhất.</li>
+              <li>Câu mẫu chỉ là một cách nói. Điểm thấp chưa chắc là sai: đọc lại câu mẫu để so.</li>
+            </ol>
+            <p class="td-legend">
+              <span><span class="td-w ok">khớp</span></span>
+              <span><span class="td-w near">gần đúng</span></span>
+              <span><span class="td-w miss">thiếu</span></span>
+              <span class="td-extra">thừa: <s>word</s></span>
+            </p>
+          </details>
+        </div>
+      </main>
+    </div>
+
+    <div class="td-scrim" id="scrim" hidden></div>
+    <div class="td-dropall" id="dropall" hidden>Thả file để nạp bộ câu</div>
+    <div class="td-toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- ============================== HỘP THOẠI BỘ CÂU ============================== -->
+    <dialog class="td-dlg" id="deckdlg" aria-labelledby="deck-h">
+      <div class="td-dlg__in">
+        <h2 id="deck-h">Bộ câu</h2>
+        <p class="td-dlg__cur">Đang dùng: <b id="deckcur"></b></p>
+
+        <label class="td-drop" id="drop">
+          <input type="file" id="file" accept=".md,.markdown,.txt,.csv,.tsv,.xlsx,.xls" aria-label="Chọn file bộ câu" />
+          <span class="td-drop__t">Chọn file, hoặc kéo thả vào đây</span>
+          <span class="td-drop__d">Markdown, Excel, CSV. Cột trái tiếng Việt, cột phải tiếng Anh. Tiêu đề <code>##</code> trong Markdown thành chủ đề.</span>
+        </label>
+        <table class="td-fmt" aria-label="Khuôn file">
+          <thead><tr><th scope="col">Tiếng Việt</th><th scope="col">English</th></tr></thead>
+          <tbody><tr><td>Rất vui được gặp bạn.</td><td lang="en">Nice to meet you.</td></tr></tbody>
+        </table>
+
+        <p class="td-dlg__or">hoặc dán hai cột từ Excel, Google Sheets</p>
+        <textarea class="td-paste" id="paste" spellcheck="false" aria-label="Dán bộ câu"
+                  placeholder="Rất vui được gặp bạn.&#9;Nice to meet you.&#10;Bạn khỏe không? | How are you?"></textarea>
+
+        <div class="td-dlg__foot">
+          <button class="td-btn is-quiet" id="usedefault" type="button">Dùng bộ mặc định</button>
+          <button class="td-btn" id="dlgclose" type="button">Đóng</button>
+          <button class="td-btn is-primary" id="pastego" type="button">Nạp chữ đã dán</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ============================== HỘP THOẠI XUẤT CÂU SAI ============================== -->
+    <dialog class="td-dlg" id="errdlg" aria-labelledby="err-h">
+      <div class="td-dlg__in">
+        <h2 id="err-h">Câu dịch sai</h2>
+        <p class="td-dlg__cur">Các câu dưới 85%, dạng bảng Markdown. Chép bảng, hoặc chép kèm lời nhờ AI giải thích lỗi.</p>
+        <div class="td-exp__opts">
+          <div class="td-exp__seg" role="group" aria-label="Phạm vi">
+            <button class="td-btn" id="exp-topic" type="button" aria-pressed="true">Chủ đề này</button>
+            <button class="td-btn" id="exp-all" type="button" aria-pressed="false">Cả bộ</button>
+          </div>
+          <label class="td-exp__chk"><input type="checkbox" id="exp-sample" /> Kèm câu mẫu</label>
+        </div>
+        <textarea class="td-paste td-exp__out" id="exp-out" readonly spellcheck="false" aria-label="Bảng câu sai"></textarea>
+        <div class="td-dlg__foot">
+          <button class="td-btn" id="expclose" type="button">Đóng</button>
+          <button class="td-btn" id="exp-copy" type="button">Chép bảng</button>
+          <button class="td-btn is-primary" id="exp-prompt" type="button">Chép prompt</button>
+        </div>
+      </div>
+    </dialog>
+
+    <template id="row-tpl">
+      <li class="td-row">
+        <span class="td-row__n"></span>
+        <div class="td-row__body">
+          <p class="td-vi"></p>
+          <textarea class="td-input" rows="1" lang="en" spellcheck="false" autocomplete="off"
+                    autocapitalize="sentences" autocorrect="off" enterkeyhint="next"
+                    placeholder="Type in English…"></textarea>
+          <div class="td-res" hidden>
+            <div class="td-res__line"><span class="td-res__k">Mẫu</span><p class="td-sample" lang="en"></p></div>
+          </div>
+        </div>
+        <div class="td-score" aria-live="polite">
+          <span class="td-score__v"></span>
+          <span class="td-score__bar"><i></i></span>
+          <span class="td-score__lbl"></span>
+        </div>
+      </li>
+    </template>
+
+    <script src="js/score.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+name: epl_lakehouse
+version: "1.0.0"
+config-version: 2
+
+profile: epl_lakehouse
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  epl_lakehouse:
+    staging:
+      +materialized: view
+      +schema: staging
+    silver:
+      +materialized: iceberg_table
+      +schema: silver
+      +database: "{{ 'lake' if target.name == 'dev' else target.database }}"
+    gold:
+      +materialized: iceberg_table
+      +schema: gold_staging
+      +database: "{{ 'lake' if target.name == 'dev' else target.database }}"

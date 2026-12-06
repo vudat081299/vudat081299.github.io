@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "epl/espn_team/0.1.0",
+  "title": "espn_teams_raw",
+  "description": "Club record from ESPN soccer/eng.1/teams plus Bronze provenance.",
+  "type": "object",
+  "required": [
+    "id",
+    "abbreviation",
+    "displayName",
+    "name",
+    "slug",
+    "_source_id",
+    "_ingested_at",
+    "_run_id",
+    "_schema_version"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "uid": { "type": ["string", "null"] },
+    "abbreviation": { "type": "string", "minLength": 2, "maxLength": 5 },
+    "displayName": { "type": "string", "minLength": 1 },
+    "shortDisplayName": { "type": ["string", "null"] },
+    "name": { "type": "string", "minLength": 1 },
+    "nickname": { "type": ["string", "null"] },
+    "location": { "type": ["string", "null"] },
+    "slug": { "type": "string", "minLength": 1 },
+    "color": { "type": ["string", "null"] },
+    "alternateColor": { "type": ["string", "null"] },
+    "isActive": { "type": ["boolean", "null"] },
+    "_source_id": { "type": "string", "const": "DS-06" },
+    "_ingested_at": { "type": "string", "format": "date-time" },
+    "_run_id": { "type": "string", "minLength": 1 },
+    "_schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" }
+  },
+  "additionalProperties": true
+}

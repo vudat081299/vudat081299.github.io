@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: dim_season
+    columns:
+      - name: season_id
+        tests: [unique, not_null]
+
+  - name: dim_team
+    columns:
+      - name: team_id
+        tests: [unique, not_null]
+
+  - name: dim_referee
+    columns:
+      - name: referee_id
+        tests: [unique, not_null]
+
+  - name: dim_manager
+    columns:
+      - name: manager_id
+        tests: [unique, not_null]
+
+  - name: dim_manager_tenure
+    columns:
+      - name: tenure_id
+        tests: [unique, not_null]
+
+  - name: fact_match
+    columns:
+      - name: match_id
+        tests: [unique, not_null]
+      - name: _source_id
+        tests: [not_null]
+      - name: _ingested_at
+        tests: [not_null]
+      - name: _run_id
+        tests: [not_null]
+      - name: _schema_version
+        tests: [not_null]
+      - name: season_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_season')
+              field: season_id
+      - name: home_team_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_team')
+              field: team_id
+      - name: away_team_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_team')
+              field: team_id
+      - name: referee_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_referee')
+              field: referee_id
+      - name: home_tenure_id
+        tests:
+          - relationships:
+              to: ref('dim_manager_tenure')
+              field: tenure_id
+      - name: away_tenure_id
+        tests:
+          - relationships:
+              to: ref('dim_manager_tenure')
+              field: tenure_id
+
+  - name: fact_team_match
+    columns:
+      - name: match_id
+        tests: [not_null]
+      - name: team_id
+        tests: [not_null]
+
+  - name: fact_team_season_summary
+    columns:
+      - name: season_id
+        tests: [not_null]
+      - name: team_id
+        tests: [not_null]

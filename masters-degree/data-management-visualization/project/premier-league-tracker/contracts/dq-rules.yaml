@@ -1,18 +1,88 @@
-# DL-05 · DQ rules. `dataset` theo tên trong AP-03.
+# DL-05 · DQ Rules — mapped 1:1 to `dbt test` (WAP gate on silver.* and gold_staging.*).
 # dimension: completeness | uniqueness | validity | freshness | volume | consistency
-# severity: error (chặn publish gold/serving) | warn (chỉ alert)
+# severity: error (halts gold_staging -> gold promote) | warn (logs to ops.dq_results + alerts)
 
 rules:
   - id: DQ-001
-    dataset: silver.fact_player_match_stats
+    dataset: silver.fact_match
     dimension: uniqueness
-    check: unique(player_id, match_id)
+    check: unique(match_id) AND not_null(match_id)
     severity: error
-    status: example
+    status: draft
 
   - id: DQ-002
-    dataset: silver.fact_player_match_stats
-    dimension: freshness
-    check: max(_ingested_at) >= now() - <NFR-02>
+    dataset: silver.fact_match
+    dimension: completeness
+    check: not_null(_source_id, _ingested_at, _run_id, _schema_version, season_id, match_date, home_team_id, away_team_id, referee_id)
+    severity: error
+    status: draft
+
+  - id: DQ-003
+    dataset: silver.fact_match
+    dimension: validity
+    check: home_goals >= 0 AND away_goals >= 0 AND home_shots_on_target <= home_shots AND away_shots_on_target <= away_shots AND attendance >= 0 AND home_team_id <> away_team_id
+    severity: error
+    status: draft
+
+  - id: DQ-004
+    dataset: silver.fact_match
+    dimension: consistency
+    check: (result = 'H' AND home_goals > away_goals) OR (result = 'D' AND home_goals = away_goals) OR (result = 'A' AND home_goals < away_goals)
+    severity: error
+    status: draft
+
+  - id: DQ-005
+    dataset: silver.fact_match
+    dimension: validity
+    check: xg_home IS NULL AND xg_away IS NULL WHERE season_id < '2018-19'  # nullable epoch invariant (never impute)
+    severity: error
+    status: draft
+
+  - id: DQ-006
+    dataset: silver.fact_match
+    dimension: consistency
+    check: (xg_home IS NULL) = (xg_away IS NULL)  # flags asymmetric xG null rows (known 1 row in DS-01)
     severity: warn
-    status: example
+    status: draft
+
+  - id: DQ-007
+    dataset: silver.fact_match
+    dimension: consistency
+    check: referential_integrity(season_id -> dim_season, home_team_id/away_team_id -> dim_team, referee_id -> dim_referee, home_tenure_id/away_tenure_id -> dim_manager_tenure)
+    severity: error
+    status: draft
+
+  - id: DQ-008
+    dataset: silver.fact_team_match
+    dimension: volume
+    check: count(*) = 2 * count(silver.fact_match) AND unique(match_id, team_id)
+    severity: error
+    status: draft
+
+  - id: DQ-009
+    dataset: silver.fact_team_season_summary
+    dimension: uniqueness
+    check: unique(season_id, team_id) AND count(*) = 20 * count(silver.dim_season)
+    severity: error
+    status: draft
+
+  - id: DQ-010
+    dataset: gold.bq1_match_outliers
+    dimension: uniqueness
+    check: unique(match_id) AND count(*) = count(silver.fact_match)
+    severity: error
+    status: draft
+
+  - id: DQ-011
+    dataset: gold.bq3_team_cusum
+    dimension: consistency
+    check: anti_leakage(mutating match t+1 leaves cusum/rolling metrics at <= t unchanged)
+    severity: error
+    status: draft
+
+  - id: DQ-012
+    dataset: gold.bq4_home_advantage_sprt
+    dimension: consistency
+    check: monotonic(match_seq within season_id) AND not_null(cum_llr, sprt_decision)
+    severity: error
+    status: draft

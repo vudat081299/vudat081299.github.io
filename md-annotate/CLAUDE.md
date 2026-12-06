@@ -84,7 +84,7 @@
 ## Hộp nhận xét
 
 - Trích dẫn tối đa 2 dòng, dài hơn thì mờ dần (`.is-long`, mask theo `--ink`). Chuyển động mở tắt khi `prefers-reduced-motion`. Highlight của nhận xét là `<mark class="ma-hl" data-ids>`; số thứ tự hiện bằng `::after`, không lọt vào chữ của khung. Đoạn đang chọn tô bằng `::highlight(ma-pending)`, không sửa DOM (sửa giữa lúc kéo chuột làm mất vùng chọn); mọi Highlight tô qua `paintHL()`.
-- Chuột / bút thì mở ngay khi thả. Kéo bắt đầu ở vùng nền (`BG` ở `ui/selection.js`: lề trang hai bên, nền thẻ, nền panel; không nút, ô nhập, hộp prompt, thẻ nhận xét, hộp thoại, vách kéo, thanh cuộn) bôi đen khung đích (MDAN-064):
+- Chuột / bút thì mở ngay khi thả; thả lúc giữ Shift thì mở khi thả Shift, Shift + bấm thêm nới vùng chọn (MDAN-096). Kéo bắt đầu ở vùng nền (`BG` ở `ui/selection.js`: lề trang hai bên, nền thẻ, nền panel; không nút, ô nhập, hộp prompt, thẻ nhận xét, hộp thoại, vách kéo, thanh cuộn) bôi đen khung đích (MDAN-064):
   điểm kéo vào hộp chữ (`clampInto`), sát mép thì cuộn (`edgeScroll`); Split: trái tâm vách là Source, phải là Preview. Cảm ứng và bàn phím thì hiện nút nổi *Comment on selection* (đoạn ở nửa dưới thì nút lên đỉnh, `fabSide`).
   Hộp dưới đoạn chọn (Split: ở khung đã bôi đen), thiếu chỗ thì lên trên, trọn khung nhìn (`popPlace`). Máy hẹp hoặc màn cảm ứng: tấm trượt đáy;
   mở thì trang (khung *Split*) cuộn ngay để đoạn nằm trên tấm (MDAN-053, `sheetReveal`), đáy trang thêm chỗ bằng tấm (`html.ma-sheet-sp`, bỏ khi không làm trang nhảy).
@@ -156,9 +156,9 @@
 
 ## Gợi ý nhận xét
 
-- Mỗi phiên một bộ gợi ý (MDAN-088): số đếm, ghim, ẩn, *Reset* ở `S.hints`, lưu / xoá / Undo cùng phiên; `hintStats()` (`ui/hints.js`) gieo gợi ý mặc định khi đọc. Phiên chưa có `hints` dựng từ nhận xét của nó (`statsFromDocs`, bỏ chữ Mod + 1: `dropBuilt`).
+- Mỗi phiên một bộ gợi ý (MDAN-088): số đếm, ghim, ẩn, *Reset* ở `S.hints`, lưu / xoá / Undo cùng phiên; `hintStats()` (`ui/hints.js`) gieo gợi ý mặc định khi đọc. Phiên chưa có `hints` dựng từ nhận xét của nó (`statsFromDocs`, bỏ chữ Mod + D: `dropBuilt`).
   Đếm theo khoá chuẩn hoá (`normKey`); xếp theo số lần, lần dùng gần nhất, thứ tự gốc. Tỉ lệ (số lần + 1) / (tổng + số gợi ý), hiện từ 5 lần (`MIN_PCT`).
-- Hộp nhận xét hiện 5 gợi ý đầu (`POP_CHIPS`), còn lại sau chip `+N`; giữ Mod hay bấm `+N` hiện mọi gợi ý (lọc theo chữ gõ), vùng chip cuộn; Mod + phím chọn gợi ý 1–10, giữ Mod hiện chữ phím trên chip (MDAN-084); Mod + 1 lưu `remove` của `hints.json`, không chip, không đếm (MDAN-085). Ô nhận xét trống (hộp đoạn mới, không chữ nào đang chọn): Mod + C chép đoạn đã chọn (`copyQuote`, MDAN-095). Nhãn phím tắt chỉ qua `shortcut()` (`ui/dom.js`). Mọi nhận xét gõ tay được đếm và thành gợi ý ngay lần đầu (MDAN-086); gợi ý không giới hạn độ dài, chip và hàng *Hints* hiện `HINT_SHOW` (80) ký tự đầu (`hintShown`, `hintSpan`); bị cắt hay tràn hộp (`markOver`) thì đuôi mờ dần, không "…"; tooltip chữ trọn tối đa `HINT_TIP` (400) ký tự (`hintTip`); chọn thì lưu chữ trọn (MDAN-087).
+- Hộp nhận xét hiện 5 gợi ý đầu (`POP_CHIPS`), còn lại sau chip `+N`; giữ Mod hay bấm `+N` hiện mọi gợi ý (lọc theo chữ gõ), vùng chip cuộn; Mod + phím chọn gợi ý 1–10, giữ Mod hiện chữ phím trên chip (MDAN-084); Mod + D lưu `remove` của `hints.json`, không chip, không đếm (MDAN-097); Mod + P dán chữ nhận xét vừa lưu vào ô, không lưu (`pasteLast`, MDAN-098). Ô nhận xét trống (hộp đoạn mới, không chữ nào đang chọn): Mod + C chép đoạn đã chọn (`copyQuote`, MDAN-095). Nhãn phím tắt chỉ qua `shortcut()` (`ui/dom.js`). Mọi nhận xét gõ tay được đếm và thành gợi ý ngay lần đầu (MDAN-086); gợi ý không giới hạn độ dài, chip và hàng *Hints* hiện `HINT_SHOW` (80) ký tự đầu (`hintShown`, `hintSpan`); bị cắt hay tràn hộp (`markOver`) thì đuôi mờ dần, không "…"; tooltip chữ trọn tối đa `HINT_TIP` (400) ký tự (`hintTip`); chọn thì lưu chữ trọn (MDAN-087).
 - Bỏ gợi ý là ẩn, không xoá số đếm (gợi ý mặc định không quay lại). Đổi chữ gợi ý mặc định: cặp cũ → mới vào `renamed` của `data/hints.json`;
   `migrateHints()` dồn số đếm, giữ trạng thái ẩn, chỉ cho khoá từng là gợi ý mặc định (`seed`).
 

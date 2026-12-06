@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: bq1_match_outliers
+    columns:
+      - name: match_id
+        tests: [unique, not_null]
+
+  - name: bq2_referee_anom
+    columns:
+      - name: referee_id
+        tests: [not_null]
+      - name: scope_key
+        tests: [not_null]
+
+  - name: bq4_home_advantage_sprt
+    columns:
+      - name: season_id
+        tests: [not_null]
+      - name: sprt_mode
+        tests: [not_null]
+      - name: match_seq
+        tests: [not_null]
+      - name: cum_llr
+        tests: [not_null]
+      - name: sprt_decision
+        tests: [not_null]
+
+  - name: dataset_meta
+    columns:
+      - name: table_name
+        tests: [unique, not_null]

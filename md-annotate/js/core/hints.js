@@ -114,7 +114,7 @@ export function chipHints(stats, text, size) {
   return { q: q, list: list.slice(0, cap), more: Math.max(0, list.length - cap), showPct: showPct };
 }
 /* Số đếm của một phiên lưu trước khi gợi ý tách theo phiên (MDAN-088): đếm chữ mọi nhận xét đã lưu trong docs
-   (fileId → doc), mỗi nhận xét một lần, theo giờ tạo; lần dùng gần nhất là giờ tạo. built: chữ nhận xét Mod + 1 có thể
+   (fileId → doc), mỗi nhận xét một lần, theo giờ tạo; lần dùng gần nhất là giờ tạo. built: chữ nhận xét Mod + D có thể
    đã bị đếm, dropBuilt bỏ nó khi biết chữ ấy. */
 export function statsFromDocs(docs) {
   var stats = { items: {}, built: true }, all = [];
@@ -125,7 +125,7 @@ export function statsFromDocs(docs) {
   });
   return stats;
 }
-/* Số đếm dựng từ nhận xét (built): bỏ khoá của chữ t (nhận xét Mod + 1, không bao giờ đếm), một lần. */
+/* Số đếm dựng từ nhận xét (built): bỏ khoá của chữ t (nhận xét Mod + D, không bao giờ đếm), một lần. */
 export function dropBuilt(stats, t) {
   if (!stats.built || !normKey(t || '')) return;
   var it = stats.items[normKey(t)];

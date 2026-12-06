@@ -1,33 +1,296 @@
-# AP-03 · Dataset registry — mọi topic / bảng pipeline tạo ra.
-# 02 gắn lineage & DQ theo `name`. Đổi name / location / partition = MAJOR.
-# layer: topic | bronze | silver | gold
-# status: example | draft | active | deprecated
+# AP-03 · Dataset Registry — Polaris Iceberg Catalog (`epl_lakehouse`) on MinIO (`s3://epl-warehouse/`)
+# namespaces: bronze | silver | gold_staging | gold | ops | quarantine
+# status: draft | active | planned | deprecated
+
+catalog: epl_lakehouse
+warehouse_uri: s3://epl-warehouse/
 
 datasets:
+  # --- Quarantine (invalid raw rows across all Bronze sources) ---
+  - name: quarantine.raw_rejected
+    phase: 1
+    layer: quarantine
+    location: s3://epl-warehouse/quarantine/<source_id>/
+    format: jsonl
+    partitioning: [source_id, ingest_date, run_id]
+    producer: pipelines/ingestion/*
+    status: draft
+
+  # --- Bronze (immutable multi-source raw landing) ---
+  - name: bronze.zenodo_epl_matches_raw
+    phase: 1
+    layer: bronze
+    location: s3://epl-warehouse/warehouse/bronze/zenodo_epl_matches_raw/
+    format: iceberg-v2
+    schema: contracts/schemas/zenodo_epl_matches.schema.json
+    partitioning: [Season]
+    inputs: [DS-01]
+    producer: pipelines/ingestion/ingest_zenodo.py
+    retention: immutable (keep >= 20 snapshots / 30d metadata)
+    status: draft
+
+  - name: bronze.football_data_odds_raw
+    phase: 1
+    layer: bronze
+    location: s3://epl-warehouse/warehouse/bronze/football_data_odds_raw/
+    format: iceberg-v2
+    schema: contracts/schemas/football_data_odds.schema.json
+    partitioning: [season_code]
+    inputs: [DS-02]
+    producer: pipelines/ingestion/ingest_football_data.py
+    retention: immutable
+    status: draft
+
+  - name: bronze.vaastav_fpl_gw_raw
+    phase: 1
+    layer: bronze
+    location: s3://epl-warehouse/warehouse/bronze/vaastav_fpl_gw_raw/
+    format: iceberg-v2
+    schema: contracts/schemas/vaastav_fpl_gw.schema.json
+    partitioning: [season_id]
+    inputs: [DS-03]
+    producer: pipelines/ingestion/ingest_vaastav.py
+    retention: immutable
+    status: draft
+
+  - name: bronze.fpl_bootstrap_raw
+    phase: 1
+    layer: bronze
+    location: s3://epl-warehouse/warehouse/bronze/fpl_bootstrap_raw/
+    format: iceberg-v2
+    schema: contracts/schemas/fpl_bootstrap_player.schema.json
+    partitioning: [ingest_date]
+    inputs: [DS-04]
+    producer: pipelines/ingestion/ingest_fpl_api.py
+    retention: immutable
+    status: draft
+
+  - name: bronze.fpl_fixtures_raw
+    phase: 1
+    layer: bronze
+    location: s3://epl-warehouse/warehouse/bronze/fpl_fixtures_raw/
+    format: iceberg-v2
+    schema: contracts/schemas/fpl_fixture.schema.json
+    partitioning: [ingest_date]
+    inputs: [DS-04]
+    producer: pipelines/ingestion/ingest_fpl_api.py
+    retention: immutable
+    status: draft
+
+  - name: bronze.statsbomb_matches_raw
+    phase: 1
+    layer: bronze
+    location: s3://epl-warehouse/warehouse/bronze/statsbomb_matches_raw/
+    format: iceberg-v2
+    schema: contracts/schemas/statsbomb_match.schema.json
+    partitioning: []
+    inputs: [DS-05]
+    producer: pipelines/ingestion/ingest_statsbomb.py
+    retention: immutable
+    status: draft
+
+  - name: bronze.espn_teams_raw
+    phase: 1
+    layer: bronze
+    location: s3://epl-warehouse/warehouse/bronze/espn_teams_raw/
+    format: iceberg-v2
+    schema: contracts/schemas/espn_team.schema.json
+    partitioning: [ingest_date]
+    inputs: [DS-06]
+    producer: pipelines/ingestion/ingest_espn.py
+    retention: immutable
+    status: draft
+
+  - name: bronze.espn_scoreboard_raw
+    phase: 1
+    layer: bronze
+    location: s3://epl-warehouse/warehouse/bronze/espn_scoreboard_raw/
+    format: iceberg-v2
+    schema: contracts/schemas/espn_scoreboard_event.schema.json
+    partitioning: [ingest_date]
+    inputs: [DS-06]
+    producer: pipelines/ingestion/ingest_espn.py
+    retention: immutable
+    status: draft
+
+  # --- Silver (conformed Star Schema anchored to DS-01) ---
+  - name: silver.dim_season
+    phase: 1
+    layer: silver
+    format: iceberg-v2
+    partitioning: []
+    inputs: [bronze.zenodo_epl_matches_raw]
+    producer: dbt/models/silver/dim_season.sql
+    status: draft
+
+  - name: silver.dim_team
+    phase: 1
+    layer: silver
+    format: iceberg-v2
+    partitioning: []
+    inputs: [bronze.zenodo_epl_matches_raw]
+    producer: dbt/models/silver/dim_team.sql
+    status: draft
+
+  - name: silver.dim_referee
+    phase: 1
+    layer: silver
+    format: iceberg-v2
+    partitioning: []
+    inputs: [bronze.zenodo_epl_matches_raw, silver.bridge_referee_name]
+    producer: dbt/models/silver/dim_referee.sql
+    status: draft
+
+  - name: silver.bridge_referee_name
+    phase: 1
+    layer: silver
+    format: iceberg-v2
+    partitioning: []
+    inputs: [bronze.zenodo_epl_matches_raw]
+    producer: dbt/models/silver/bridge_referee_name.sql
+    status: draft
+
+  - name: silver.dim_manager
+    phase: 1
+    layer: silver
+    format: iceberg-v2
+    partitioning: []
+    inputs: [bronze.zenodo_epl_matches_raw]
+    producer: dbt/models/silver/dim_manager.sql
+    status: draft
+
+  - name: silver.dim_manager_tenure
+    phase: 1
+    layer: silver
+    format: iceberg-v2
+    partitioning: []
+    inputs: [bronze.zenodo_epl_matches_raw, silver.dim_team, silver.dim_manager]
+    producer: dbt/models/silver/dim_manager_tenure.sql
+    status: draft
+
+  - name: silver.fact_match
+    phase: 1
+    layer: silver
+    format: iceberg-v2
+    partitioning: [season_id]
+    inputs: [bronze.zenodo_epl_matches_raw, silver.dim_season, silver.dim_team, silver.dim_referee, silver.dim_manager_tenure]
+    producer: dbt/models/silver/fact_match.sql
+    status: draft
+
+  - name: silver.fact_team_match
+    phase: 1
+    layer: silver
+    format: iceberg-v2
+    partitioning: [season_id]
+    inputs: [silver.fact_match]
+    producer: dbt/models/silver/fact_team_match.sql
+    status: draft
+
+  - name: silver.fact_team_season_summary
+    phase: 1
+    layer: silver
+    format: iceberg-v2
+    partitioning: []
+    inputs: [bronze.zenodo_epl_matches_raw, silver.dim_season, silver.dim_team]
+    producer: dbt/models/silver/fact_team_season_summary.sql
+    status: draft
+
+  # --- Gold (promoted from gold_staging.* after dbt test WAP gate) ---
+  - name: gold.bq1_match_outliers
+    phase: 1
+    layer: gold
+    format: iceberg-v2
+    partitioning: [season_id]
+    inputs: [silver.fact_match, silver.dim_season, silver.dim_team]
+    producer: dbt/models/gold/bq1_match_outliers.sql
+    status: draft
+
+  - name: gold.bq2_referee_anom
+    phase: 1
+    layer: gold
+    format: iceberg-v2
+    partitioning: []
+    inputs: [silver.fact_match, silver.dim_referee, silver.dim_season]
+    producer: dbt/models/gold/bq2_referee_anom.sql
+    status: draft
+
+  - name: gold.bq3_team_cusum
+    phase: 1
+    layer: gold
+    format: iceberg-v2
+    partitioning: [season_id]
+    inputs: [silver.fact_team_match, silver.dim_team, silver.dim_manager_tenure]
+    producer: dbt/models/gold/bq3_team_cusum.sql
+    status: draft
+
+  - name: gold.bq4_home_advantage_sprt
+    phase: 1
+    layer: gold
+    format: iceberg-v2
+    partitioning: [season_id]
+    inputs: [silver.fact_match, silver.dim_season]
+    producer: dbt/models/gold/bq4_home_advantage_sprt.sql
+    status: draft
+
+  - name: gold.dataset_meta
+    phase: 1
+    layer: gold
+    format: iceberg-v2
+    partitioning: []
+    inputs: [gold.bq1_match_outliers, gold.bq2_referee_anom, gold.bq3_team_cusum, gold.bq4_home_advantage_sprt]
+    producer: dbt/models/gold/dataset_meta.sql
+    status: draft
+
+  # --- Ops (observability) ---
+  - name: ops.pipeline_runs
+    phase: 1
+    layer: ops
+    format: iceberg-v2
+    partitioning: [run_date]
+    producer: pipelines/common/telemetry.py
+    status: draft
+
+  - name: ops.dq_results
+    phase: 1
+    layer: ops
+    format: iceberg-v2
+    partitioning: [run_date]
+    producer: pipelines/common/telemetry.py
+    status: draft
+
+  - name: ops.system_metrics
+    phase: 1
+    layer: ops
+    format: iceberg-v2
+    partitioning: [metric_date]
+    producer: pipelines/common/telemetry.py
+    status: draft
+
+  # --- Phase 2 (schema-only in Phase 1; not ingested yet) ---
   - name: epl.match.events.v1
-    phase: 2   # Phase 2 (optional streaming)
+    phase: 2
     layer: topic
     location: kafka://epl.match.events.v1
-    schema: contracts/schemas/<entity>.schema.json
+    schema: contracts/schemas/match_event_stream.schema.json
     partition_key: match_id
     retention: 7d
-    producer: pipelines/ingestion/<job>
-    status: example
+    producer: pipelines/ingestion/stream_producer.py
+    status: planned
 
   - name: bronze.match_events
-    phase: 2   # Phase 2 (streaming sink into Bronze)
+    phase: 2
     layer: bronze
-    location: ${LAKE_URI}/bronze/match_events/
-    format: parquet
+    format: iceberg-v2
+    schema: contracts/schemas/match_event_stream.schema.json
     partitioning: [ingest_date]
     inputs: [epl.match.events.v1]
-    producer: pipelines/streaming/<job>
-    status: example
+    producer: pipelines/streaming/match_events_stream.py
+    status: planned
 
   - name: epl.dlq.v1
-    phase: 2   # Phase 2 (optional streaming DLQ)
+    phase: 2
     layer: topic
     location: kafka://epl.dlq.v1
     retention: 30d
-    producer: pipelines/ingestion/*
-    status: draft
+    producer: pipelines/ingestion/stream_producer.py
+    status: planned

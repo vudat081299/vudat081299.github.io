@@ -1,0 +1,32 @@
+epl_lakehouse:
+  target: "{{ env_var('DBT_TARGET', 'dev') }}"
+  outputs:
+    dev:
+      type: duckdb
+      path: ":memory:"
+      threads: 4
+      extensions:
+        - httpfs
+        - avro
+        - iceberg
+      secrets:
+        - type: s3
+          key_id: "{{ env_var('MINIO_TRANSFORM_KEY', '') }}"
+          secret: "{{ env_var('MINIO_TRANSFORM_SECRET', '') }}"
+          endpoint: "{{ env_var('MINIO_ENDPOINT_HOST', 'minio:9000') }}"
+          use_ssl: "{{ env_var('MINIO_USE_SSL', 'false') }}"
+          url_style: path
+          region: "{{ env_var('MINIO_REGION', 'us-east-1') }}"
+      attach:
+        - path: "{{ env_var('POLARIS_CATALOG', 'epl_lakehouse') }}"
+          alias: lake
+          type: iceberg
+          options:
+            uri: "{{ env_var('POLARIS_URL', 'http://polaris:8181') }}/api/catalog"
+            oauth2_server_uri: "{{ env_var('POLARIS_URL', 'http://polaris:8181') }}/api/catalog/v1/oauth/tokens"
+            client_id: "{{ env_var('POLARIS_TRANSFORM_CLIENT_ID', '') }}"
+            client_secret: "{{ env_var('POLARIS_TRANSFORM_CLIENT_SECRET', '') }}"
+    local_test:
+      type: duckdb
+      path: "{{ env_var('DBT_LOCAL_DUCKDB_PATH', '/tmp/epl_dbt_test.duckdb') }}"
+      threads: 2

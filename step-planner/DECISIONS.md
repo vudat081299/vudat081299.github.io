@@ -44,6 +44,7 @@
 - PLAN-045 · Mẫu EPL Performance Monitoring: giám sát Premier League 2000–2026 qua bốn câu hỏi nghiệp vụ, một người, stack lakehouse của nhóm · `step-planner/data/templates.json`
 - PLAN-046 · Mẫu EPL tách tầng nền tảng và tầng câu hỏi: sổ BQ và công thức thêm BQ · `step-planner/data/templates.json`
 - PLAN-047 · Mẫu EPL mỏng: checklist và chỗ ghi, giải thích ở trang học · `step-planner/data/templates.json`
+- PLAN-048 · Hộp hỏi lại xác nhận ngay bằng Enter; Esc hay Close là thôi · `step-planner/`
 <!-- index:end -->
 
 ## PLAN-001 · Dự án là các bước có thứ tự, mỗi bước có bước con có thứ tự
@@ -263,3 +264,8 @@ Mẫu epl-performance-monitoring chia việc thành tầng nền tảng (nguồn
 29/11/2026 · `step-planner/data/templates.json`
 
 Mẫu epl-performance-monitoring chỉ là checklist và chỗ người làm ghi số mình ra, quyết định, link commit; trang học của đồ án là nơi duy nhất có giải thích, lệnh, số đích, bẫy và phương án lùi (nội dung đồ án của PLAN-045, PLAN-046 nằm ở đó, mẫu không chép lại). Mười lăm bước theo đúng thứ tự mục của trang, mỗi bước trỏ tới mục ấy: Khởi động, Bài toán, Nguồn dữ liệu, Hạ tầng, Bronze, Silver, Mô hình dữ liệu và cổng WAP, Luồng (tuỳ chọn, Phase 2), Sổ BQ, EDA và khoá kế hoạch, Kiểm chứng, Bốn BQ (mỗi BQ một thẻ), Trực quan, Thêm một BQ (ba thẻ: vào sổ và kiểm nguồn; code và test qua cổng WAP; panel, kết luận, cập nhật sổ; nhân bản bước cho mỗi BQ mới), Ra sản phẩm. Khoảng 36 thẻ, cả mẫu 1.200–1.800 chữ. Tên thẻ tối đa tám chữ; Done when tối đa hai mươi chữ, một điều kiện nhìn thấy được, không chép số đích mà ghi "khớp Số phải ra" và trỏ bảng ấy của trang. Ghi chú bước là một dòng link; ghi chú thẻ để trống cho người làm, hoặc một dòng "Ghi: số bạn ra" ở thẻ có số phải đối chiếu. Không đầu ra, đầu vào. Hỏi giảng viên, hỏi nhóm là thẻ người làm để Pending khi chờ trả lời. Bronze xong khi hai asset bronze xanh, không đòi cả lô chạy xong; bước khoá kế hoạch đóng băng ngày, SHA, revision, snapshot Bronze, còn snapshot Gold chốt ở bước Ra sản phẩm; Trực quan xong khi mỗi BQ có panel trả lời trực tiếp (BQ-2 theo loại thẻ, BQ-3 báo động theo đội và ngày, BQ-4 lượt SPRT theo mùa hay cửa sổ). Giữ System design đặt sẵn stack của nhóm và nhật ký kiến trúc tự sinh (PLAN-033, PLAN-042).
+
+## PLAN-048 · Hộp hỏi lại xác nhận ngay bằng Enter; Esc hay Close là thôi
+02/12/2026 · `step-planner/`
+
+Mọi câu hỏi lại trước khi xoá hay bỏ chữ (xoá bước còn bước con, xoá dự án, bỏ chữ chưa lưu khi đóng hộp sửa) mở ra là sẵn sàng đồng ý: nhấn Enter là xoá hay bỏ ngay, không phải chọn nút trước; Esc hay Close là thôi, không mất gì. Các câu hỏi khác (đổi tên, trùng trường giữa hai tab, mục bị tab khác xoá) cũng vậy: Enter chọn câu trả lời chính. Lần nhấn Enter mở hộp không tính là đồng ý, giữ Enter không xoá thêm hay hoàn tác lại; mỗi lần đồng ý cần một lần nhấn mới. Chỗ nào có Hoàn tác (PLAN-006) thì vẫn hoàn tác được sau khi xoá; xoá dự án không hoàn tác được, câu hỏi nói rõ điều ấy.

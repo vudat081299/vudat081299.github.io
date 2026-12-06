@@ -1,0 +1,838 @@
+[
+  {
+    "match_id": 3754217,
+    "match_date": "2015-09-19",
+    "kick_off": "11:45:00.000",
+    "competition": {
+      "competition_id": 2,
+      "country_name": "England",
+      "competition_name": "Premier League"
+    },
+    "season": {
+      "season_id": 27,
+      "season_name": "2015/2016"
+    },
+    "home_team": {
+      "home_team_id": 33,
+      "home_team_name": "Chelsea",
+      "home_team_gender": "male",
+      "home_team_group": null,
+      "country": {
+        "id": 68,
+        "name": "England"
+      },
+      "managers": [
+        {
+          "id": 383,
+          "name": "Jos\u00e9 Mario Felix dos Santos Mourinho",
+          "nickname": "Jos\u00e9 Mourinho",
+          "dob": "1963-01-26",
+          "country": {
+            "id": 183,
+            "name": "Portugal"
+          }
+        }
+      ]
+    },
+    "away_team": {
+      "away_team_id": 1,
+      "away_team_name": "Arsenal",
+      "away_team_gender": "male",
+      "away_team_group": null,
+      "country": {
+        "id": 68,
+        "name": "England"
+      },
+      "managers": [
+        {
+          "id": 577,
+          "name": "Ars\u00e8ne Wenger",
+          "nickname": null,
+          "dob": "1949-10-22",
+          "country": {
+            "id": 78,
+            "name": "France"
+          }
+        }
+      ]
+    },
+    "home_score": 2,
+    "away_score": 0,
+    "match_status": "available",
+    "match_status_360": "scheduled",
+    "last_updated": "2025-12-16T17:01:18.696515",
+    "last_updated_360": "2021-06-13T16:17:31.694",
+    "metadata": {
+      "data_version": "1.1.0",
+      "shot_fidelity_version": "2",
+      "xy_fidelity_version": "2"
+    },
+    "match_week": 6,
+    "competition_stage": {
+      "id": 1,
+      "name": "Regular Season"
+    },
+    "stadium": {
+      "id": 10,
+      "name": "Stamford Bridge",
+      "country": {
+        "id": 68,
+        "name": "England"
+      }
+    },
+    "referee": {
+      "id": 6,
+      "name": "Mike Dean",
+      "country": {
+        "id": 68,
+        "name": "England"
+      }
+    }
+  },
+  {
+    "match_id": 3754117,
+    "match_date": "2015-12-13",
+    "kick_off": "12:30:00.000",
+    "competition": {
+      "competition_id": 2,
+      "country_name": "England",
+      "competition_name": "Premier League"
+    },
+    "season": {
+      "season_id": 27,
+      "season_name": "2015/2016"
+    },
+    "home_team": {
+      "home_team_id": 59,
+      "home_team_name": "Aston Villa",
+      "home_team_gender": "male",
+      "home_team_group": null,
+      "country": {
+        "id": 68,
+        "name": "England"
+      },
+      "managers": [
+        {
+          "id": 92,
+          "name": "R\u00e9mi Garde",
+          "nickname": null,
+          "dob": "1966-04-03",
+          "country": {
+            "id": 78,
+            "name": "France"
+          }
+        }
+      ]
+    },
+    "away_team": {
+      "away_team_id": 1,
+      "away_team_name": "Arsenal",
+      "away_team_gender": "male",
+      "away_team_group": null,
+      "country": {
+        "id": 68,
+        "name": "England"
+      },
+      "managers": [
+        {
+          "id": 577,
+          "name": "Ars\u00e8ne Wenger",
+          "nickname": null,
+          "dob": "1949-10-22",
+          "country": {
+            "id": 78,
+            "name": "France"
+          }
+        }
+      ]
+    },
+    "home_score": 0,
+    "away_score": 2,
+    "match_status": "available",
+    "match_status_360": "scheduled",
+    "last_updated": "2025-12-16T17:04:24.176407",
+    "last_updated_360": "2021-06-13T16:17:31.694",
+    "metadata": {
+      "data_version": "1.1.0",
+      "shot_fidelity_version": "2",
+      "xy_fidelity_version": "2"
+    },
+    "match_week": 16,
+    "competition_stage": {
+      "id": 1,
+      "name": "Regular Season"
+    },
+    "stadium": {
+      "id": 211,
+      "name": "Villa Park",
+      "country": {
+        "id": 68,
+        "name": "England"
+      }
+    },
+    "referee": {
+      "id": 12,
+      "name": "Kevin Friend",
+      "country": {
+        "id": 68,
+        "name": "England"
+      }
+    }
+  },
+  {
+    "match_id": 3754296,
+    "match_date": "2015-12-21",
+    "kick_off": "19:00:00.000",
+    "competition": {
+      "competition_id": 2,
+      "country_name": "England",
+      "competition_name": "Premier League"
+    },
+    "season": {
+      "season_id": 27,
+      "season_name": "2015/2016"
+    },
+    "home_team": {
+      "home_team_id": 1,
+      "home_team_name": "Arsenal",
+      "home_team_gender": "male",
+      "home_team_group": null,
+      "country": {
+        "id": 68,
+        "name": "England"
+      },
+      "managers": [
+        {
+          "id": 577,
+          "name": "Ars\u00e8ne Wenger",
+          "nickname": null,
+          "dob": "1949-10-22",
+          "country": {
+            "id": 78,
+            "name": "France"
+          }
+        }
+      ]
+    },
+    "away_team": {
+      "away_team_id": 36,
+      "away_team_name": "Manchester City",
+      "away_team_gender": "male",
+      "away_team_group": null,
+      "country": {
+        "id": 68,
+        "name": "England"
+      },
+      "managers": [
+        {
+          "id": 733,
+          "name": "Manuel Luis Pellegrini Ripamonti",
+          "nickname": "Manuel Pellegrini",
+          "dob": "1953-09-16",
+          "country": {
+            "id": 45,
+            "name": "Chile"
+          }
+        }
+      ]
+    },
+    "home_score": 2,
+    "away_score": 1,
+    "match_status": "available",
+    "match_status_360": "scheduled",
+    "last_updated": "2025-12-17T11:59:35.059270",
+    "last_updated_360": "2021-06-13T16:17:31.694",
+    "metadata": {
+      "data_version": "1.1.0",
+      "shot_fidelity_version": "2",
+      "xy_fidelity_version": "2"
+    },
+    "match_week": 17,
+    "competition_stage": {
+      "id": 1,
+      "name": "Regular Season"
+    },
+    "stadium": {
+      "id": 3,
+      "name": "Emirates Stadium",
+      "country": {
+        "id": 68,
+        "name": "England"
+      }
+    },
+    "referee": {
+      "id": 5,
+      "name": "Andre Marriner",
+      "country": {
+        "id": 68,
+        "name": "England"
+      }
+    }
+  },
+  {
+    "match_id": 3753983,
+    "match_date": "2015-10-31",
+    "kick_off": "14:00:00.000",
+    "competition": {
+      "competition_id": 2,
+      "country_name": "England",
+      "competition_name": "Premier League"
+    },
+    "season": {
+      "season_id": 27,
+      "season_name": "2015/2016"
+    },
+    "home_team": {
+      "home_team_id": 26,
+      "home_team_name": "Swansea City",
+      "home_team_gender": "male",
+      "home_team_group": null,
+      "country": {
+        "id": 249,
+        "name": "Wales"
+      },
+      "managers": [
+        {
+          "id": 270,
+          "name": "Garry Monk",
+          "nickname": null,
+          "dob": "1979-03-06",
+          "country": {
+            "id": 68,
+            "name": "England"
+          }
+        }
+      ]
+    },
+    "away_team": {
+      "away_team_id": 1,
+      "away_team_name": "Arsenal",
+      "away_team_gender": "male",
+      "away_team_group": null,
+      "country": {
+        "id": 68,
+        "name": "England"
+      },
+      "managers": [
+        {
+          "id": 577,
+          "name": "Ars\u00e8ne Wenger",
+          "nickname": null,
+          "dob": "1949-10-22",
+          "country": {
+            "id": 78,
+            "name": "France"
+          }
+        }
+      ]
+    },
+    "home_score": 0,
+    "away_score": 3,
+    "match_status": "available",
+    "match_status_360": "scheduled",
+    "last_updated": "2025-12-16T17:02:24.849544",
+    "last_updated_360": "2021-06-13T16:17:31.694",
+    "metadata": {
+      "data_version": "1.1.0",
+      "shot_fidelity_version": "2",
+      "xy_fidelity_version": "2"
+    },
+    "match_week": 11,
+    "competition_stage": {
+      "id": 1,
+      "name": "Regular Season"
+    },
+    "stadium": {
+      "id": 45,
+      "name": "Swansea.com Stadium",
+      "country": {
+        "id": 249,
+        "name": "Wales"
+      }
+    },
+    "referee": {
+      "id": 12,
+      "name": "Kevin Friend",
+      "country": {
+        "id": 68,
+        "name": "England"
+      }
+    }
+  },
+  {
+    "match_id": 3754160,
+    "match_date": "2015-12-05",
+    "kick_off": "14:00:00.000",
+    "competition": {
+      "competition_id": 2,
+      "country_name": "England",
+      "competition_name": "Premier League"
+    },
+    "season": {
+      "season_id": 27,
+      "season_name": "2015/2016"
+    },
+    "home_team": {
+      "home_team_id": 1,
+      "home_team_name": "Arsenal",
+      "home_team_gender": "male",
+      "home_team_group": null,
+      "country": {
+        "id": 68,
+        "name": "England"
+      },
+      "managers": [
+        {
+          "id": 577,
+          "name": "Ars\u00e8ne Wenger",
+          "nickname": null,
+          "dob": "1949-10-22",
+          "country": {
+            "id": 78,
+            "name": "France"
+          }
+        }
+      ]
+    },
+    "away_team": {
+      "away_team_id": 41,
+      "away_team_name": "Sunderland",
+      "away_team_gender": "male",
+      "away_team_group": null,
+      "country": {
+        "id": 68,
+        "name": "England"
+      },
+      "managers": [
+        {
+          "id": 561,
+          "name": "Sam Allardyce",
+          "nickname": null,
+          "dob": "1954-10-19",
+          "country": {
+            "id": 68,
+            "name": "England"
+          }
+        }
+      ]
+    },
+    "home_score": 3,
+    "away_score": 1,
+    "match_status": "available",
+    "match_status_360": "scheduled",
+    "last_updated": "2025-12-16T17:03:25.661537",
+    "last_updated_360": "2021-06-13T16:17:31.694",
+    "metadata": {
+      "data_version": "1.1.0",
+      "shot_fidelity_version": "2",
+      "xy_fidelity_version": "2"
+    },
+    "match_week": 15,
+    "competition_stage": {
+      "id": 1,
+      "name": "Regular Season"
+    },
+    "stadium": {
+      "id": 3,
+      "name": "Emirates Stadium",
+      "country": {
+        "id": 68,
+        "name": "England"
+      }
+    },
+    "referee": {
+      "id": 9,
+      "name": "Robert Madley",
+      "country": {
+        "id": 68,
+        "name": "England"
+      }
+    }
+  },
+  {
+    "match_id": 3749493,
+    "match_date": "2003-08-16",
+    "kick_off": "13:00:00.000",
+    "competition": {
+      "competition_id": 2,
+      "country_name": "England",
+      "competition_name": "Premier League"
+    },
+    "season": {
+      "season_id": 44,
+      "season_name": "2003/2004"
+    },
+    "home_team": {
+      "home_team_id": 1,
+      "home_team_name": "Arsenal",
+      "home_team_gender": "male",
+      "home_team_group": null,
+      "country": {
+        "id": 68,
+        "name": "England"
+      },
+      "managers": [
+        {
+          "id": 577,
+          "name": "Ars\u00e8ne Wenger",
+          "nickname": null,
+          "dob": "1949-10-22",
+          "country": {
+            "id": 78,
+            "name": "France"
+          }
+        }
+      ]
+    },
+    "away_team": {
+      "away_team_id": 29,
+      "away_team_name": "Everton",
+      "away_team_gender": "male",
+      "away_team_group": null,
+      "country": {
+        "id": 68,
+        "name": "England"
+      },
+      "managers": [
+        {
+          "id": 86,
+          "name": "David Moyes",
+          "nickname": null,
+          "dob": "1963-04-25",
+          "country": {
+            "id": 201,
+            "name": "Scotland"
+          }
+        }
+      ]
+    },
+    "home_score": 2,
+    "away_score": 1,
+    "match_status": "available",
+    "match_status_360": "scheduled",
+    "last_updated": "2025-06-24T13:51:11.128121",
+    "last_updated_360": "2021-06-13T16:17:31.694",
+    "metadata": {
+      "data_version": "1.1.0",
+      "shot_fidelity_version": "2",
+      "xy_fidelity_version": "2"
+    },
+    "match_week": 1,
+    "competition_stage": {
+      "id": 1,
+      "name": "Regular Season"
+    },
+    "stadium": {
+      "id": 1000243,
+      "name": "Arsenal Stadium",
+      "country": {
+        "id": 68,
+        "name": "England"
+      }
+    }
+  },
+  {
+    "match_id": 3749448,
+    "match_date": "2004-04-09",
+    "kick_off": "11:30:00.000",
+    "competition": {
+      "competition_id": 2,
+      "country_name": "England",
+      "competition_name": "Premier League"
+    },
+    "season": {
+      "season_id": 44,
+      "season_name": "2003/2004"
+    },
+    "home_team": {
+      "home_team_id": 1,
+      "home_team_name": "Arsenal",
+      "home_team_gender": "male",
+      "home_team_group": null,
+      "country": {
+        "id": 68,
+        "name": "England"
+      }
+    },
+    "away_team": {
+      "away_team_id": 24,
+      "away_team_name": "Liverpool",
+      "away_team_gender": "male",
+      "away_team_group": null,
+      "country": {
+        "id": 68,
+        "name": "England"
+      }
+    },
+    "home_score": 4,
+    "away_score": 2,
+    "match_status": "available",
+    "match_status_360": "scheduled",
+    "last_updated": "2025-06-24T13:50:14.170144",
+    "last_updated_360": "2021-06-13T16:17:31.694",
+    "metadata": {
+      "data_version": "1.1.0",
+      "shot_fidelity_version": "2",
+      "xy_fidelity_version": "2"
+    },
+    "match_week": 31,
+    "competition_stage": {
+      "id": 1,
+      "name": "Regular Season"
+    },
+    "stadium": {
+      "id": 1000243,
+      "name": "Arsenal Stadium",
+      "country": {
+        "id": 68,
+        "name": "England"
+      }
+    }
+  },
+  {
+    "match_id": 3749196,
+    "match_date": "2003-11-08",
+    "kick_off": "14:00:00.000",
+    "competition": {
+      "competition_id": 2,
+      "country_name": "England",
+      "competition_name": "Premier League"
+    },
+    "season": {
+      "season_id": 44,
+      "season_name": "2003/2004"
+    },
+    "home_team": {
+      "home_team_id": 1,
+      "home_team_name": "Arsenal",
+      "home_team_gender": "male",
+      "home_team_group": null,
+      "country": {
+        "id": 68,
+        "name": "England"
+      },
+      "managers": [
+        {
+          "id": 577,
+          "name": "Ars\u00e8ne Wenger",
+          "nickname": null,
+          "dob": "1949-10-22",
+          "country": {
+            "id": 78,
+            "name": "France"
+          }
+        }
+      ]
+    },
+    "away_team": {
+      "away_team_id": 38,
+      "away_team_name": "Tottenham Hotspur",
+      "away_team_gender": "male",
+      "away_team_group": null,
+      "country": {
+        "id": 68,
+        "name": "England"
+      },
+      "managers": [
+        {
+          "id": 3533,
+          "name": "David Pleat",
+          "nickname": null,
+          "dob": "1945-01-15",
+          "country": {
+            "id": 68,
+            "name": "England"
+          }
+        }
+      ]
+    },
+    "home_score": 2,
+    "away_score": 1,
+    "match_status": "available",
+    "match_status_360": "scheduled",
+    "last_updated": "2025-06-24T13:48:21.086533",
+    "last_updated_360": "2021-06-13T16:17:31.694",
+    "metadata": {
+      "data_version": "1.1.0",
+      "shot_fidelity_version": "2",
+      "xy_fidelity_version": "2"
+    },
+    "match_week": 12,
+    "competition_stage": {
+      "id": 1,
+      "name": "Regular Season"
+    },
+    "stadium": {
+      "id": 1000243,
+      "name": "Arsenal Stadium",
+      "country": {
+        "id": 68,
+        "name": "England"
+      }
+    }
+  },
+  {
+    "match_id": 3749454,
+    "match_date": "2003-08-31",
+    "kick_off": "14:05:00.000",
+    "competition": {
+      "competition_id": 2,
+      "country_name": "England",
+      "competition_name": "Premier League"
+    },
+    "season": {
+      "season_id": 44,
+      "season_name": "2003/2004"
+    },
+    "home_team": {
+      "home_team_id": 36,
+      "home_team_name": "Manchester City",
+      "home_team_gender": "male",
+      "home_team_group": null,
+      "country": {
+        "id": 68,
+        "name": "England"
+      },
+      "managers": [
+        {
+          "id": 4202,
+          "name": "Kevin Joseph Keegan",
+          "nickname": "Kevin Keegan",
+          "dob": "1951-02-14",
+          "country": {
+            "id": 68,
+            "name": "England"
+          }
+        }
+      ]
+    },
+    "away_team": {
+      "away_team_id": 1,
+      "away_team_name": "Arsenal",
+      "away_team_gender": "male",
+      "away_team_group": null,
+      "country": {
+        "id": 68,
+        "name": "England"
+      },
+      "managers": [
+        {
+          "id": 577,
+          "name": "Ars\u00e8ne Wenger",
+          "nickname": null,
+          "dob": "1949-10-22",
+          "country": {
+            "id": 78,
+            "name": "France"
+          }
+        }
+      ]
+    },
+    "home_score": 1,
+    "away_score": 2,
+    "match_status": "available",
+    "match_status_360": "scheduled",
+    "last_updated": "2025-06-24T13:42:03.275764",
+    "last_updated_360": "2021-06-13T16:17:31.694",
+    "metadata": {
+      "data_version": "1.1.0",
+      "shot_fidelity_version": "2",
+      "xy_fidelity_version": "2"
+    },
+    "match_week": 1,
+    "competition_stage": {
+      "id": 1,
+      "name": "Regular Season"
+    },
+    "stadium": {
+      "id": 4715,
+      "name": "Etihad Stadium",
+      "country": {
+        "id": 68,
+        "name": "England"
+      }
+    }
+  },
+  {
+    "match_id": 3749603,
+    "match_date": "2004-05-09",
+    "kick_off": "14:05:00.000",
+    "competition": {
+      "competition_id": 2,
+      "country_name": "England",
+      "competition_name": "Premier League"
+    },
+    "season": {
+      "season_id": 44,
+      "season_name": "2003/2004"
+    },
+    "home_team": {
+      "home_team_id": 55,
+      "home_team_name": "Fulham",
+      "home_team_gender": "male",
+      "home_team_group": null,
+      "country": {
+        "id": 68,
+        "name": "England"
+      },
+      "managers": [
+        {
+          "id": 403,
+          "name": "Chris Coleman",
+          "nickname": "\u00d3scar Pareja",
+          "dob": "1970-06-10",
+          "country": {
+            "id": 249,
+            "name": "Wales"
+          }
+        }
+      ]
+    },
+    "away_team": {
+      "away_team_id": 1,
+      "away_team_name": "Arsenal",
+      "away_team_gender": "male",
+      "away_team_group": null,
+      "country": {
+        "id": 68,
+        "name": "England"
+      },
+      "managers": [
+        {
+          "id": 577,
+          "name": "Ars\u00e8ne Wenger",
+          "nickname": null,
+          "dob": "1949-10-22",
+          "country": {
+            "id": 78,
+            "name": "France"
+          }
+        }
+      ]
+    },
+    "home_score": 0,
+    "away_score": 1,
+    "match_status": "available",
+    "match_status_360": "scheduled",
+    "last_updated": "2025-06-24T09:42:29.802608",
+    "last_updated_360": "2021-06-13T16:17:31.694",
+    "metadata": {
+      "data_version": "1.1.0",
+      "shot_fidelity_version": "2",
+      "xy_fidelity_version": "2"
+    },
+    "match_week": 2,
+    "competition_stage": {
+      "id": 1,
+      "name": "Regular Season"
+    },
+    "stadium": {
+      "id": 4844,
+      "name": "MATRADE Loftus Road",
+      "country": {
+        "id": 68,
+        "name": "England"
+      }
+    }
+  }
+]

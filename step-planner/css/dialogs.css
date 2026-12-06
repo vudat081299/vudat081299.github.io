@@ -93,15 +93,38 @@ html { scrollbar-gutter: stable; }   /* khoá cuộn không làm trang nhảy ng
   min-height: var(--ctl-sm); margin-right: var(--s3); padding: 0 var(--s3); cursor: pointer;
   font: 600 var(--fs-sm)/1 var(--sans); color: var(--ink); background: var(--surface); border: var(--line-w) solid var(--line); border-radius: var(--r-sm);
 }
-/* Hộp hỏi lại: nhỏ, giữa màn ở mọi khổ; đầu không gạch dưới khi không có thân. */
-.dlg-ask .dlg-head { padding-bottom: var(--s3); }
-.dlg-ask:has(#ask-field[hidden]):has(#ask-list[hidden]) .dlg-head { border-bottom: 0; padding-bottom: var(--s5); }
+/* ── Hộp hỏi lại: nhỏ, giữa màn ở mọi khổ, một mặt liền (đầu, thân, chân không gạch, chân không nền riêng). Câu hỏi xoá / bỏ
+   chữ (.is-danger): dấu thùng rác trên nền đỏ nhạt cạnh tiêu đề. Xung đột giữa hai tab: mỗi trường một khối viền đủ bốn cạnh,
+   nhãn mono như nhóm trong thân, "Yours" / "Other tab" thẳng cột. Điện thoại: nút chia đều; ba nút thì xếp dọc, nút chính trên ── */
+.dlg-ask .dlg-head { gap: var(--s4); padding: var(--s5) var(--s5) var(--s3); border-bottom: 0; }
+.dlg-ask .dlg-titles { gap: var(--s2); }
 .dlg-ask .dlg-sub { font-size: var(--fs-md); color: var(--ink-2); }
-/* Xung đột giữa hai tab: mỗi trường một mục, giá trị của mình và của tab kia. */
-.ask-list { display: grid; gap: var(--s3); margin: 0; padding: 0; list-style: none; font-size: var(--fs-sm); }
-.ask-list li { display: grid; gap: var(--s1); min-width: 0; }
-.ask-list b { color: var(--ink); }
-.ask-list p { margin: 0; color: var(--ink-2); overflow-wrap: anywhere; }
+.ask-mark {
+  display: none; place-items: center; flex: none; width: var(--ask-mark); height: var(--ask-mark);
+  margin-top: calc((var(--fs-xl) * var(--lh-tight) - var(--ask-mark)) / 2);
+  border-radius: var(--r); background: var(--red-soft); color: var(--danger);
+}
+.dlg-ask.is-danger .ask-mark { display: grid; }
+.dlg-ask .dlg-body { gap: var(--s3); padding: var(--s2) var(--s5) var(--s3); }
+.dlg-ask .dlg-foot { padding: var(--s3) var(--s5) var(--s5); background: none; border-top: 0; }
+.ask-list { display: grid; gap: var(--s2); margin: 0; padding: 0; list-style: none; font-size: var(--fs-sm); }
+.ask-list li {
+  display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--s1) var(--s3); min-width: 0;
+  padding: var(--s3) var(--s4); background: var(--field-bg); border: var(--line-w) solid var(--line-2); border-radius: var(--r);
+}
+.ask-list b {
+  grid-column: 1 / -1; margin-bottom: var(--s1);
+  font: 500 var(--fs-xs)/var(--lh-tight) var(--mono); letter-spacing: var(--track); text-transform: uppercase; color: var(--ink-3);
+}
+.ask-list p { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.ask-list .lbl { color: var(--ink-3); }
+@media (max-width: 640px) {
+  .dlg-ask .dlg-head { gap: var(--s3); padding: var(--s4) var(--s4) var(--s3); }
+  .dlg-ask .dlg-body { padding: var(--s2) var(--s4) var(--s3); }
+  .dlg-ask .dlg-foot { padding: var(--s3) var(--s4) var(--s4); }
+  .dlg-ask .dlg-foot:has(#ask-alt:not([hidden])) { flex-direction: column-reverse; align-items: stretch; }
+  .dlg-ask .dlg-foot:has(#ask-alt:not([hidden])) .btn { flex: none; }
+}
 @keyframes dlg-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sheet-in { from { transform: translateY(var(--s5)); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) { .dlg[open] { animation: dlg-in var(--dur-sheet) var(--ease); } }
@@ -127,9 +150,6 @@ html { scrollbar-gutter: stable; }   /* khoá cuộn không làm trang nhảy ng
   .dlg-foot .dlg-status:empty { display: none; }
   .backup-row .btn { flex: 1 1 100%; }
   #dlg-export .dlg-foot { flex-wrap: wrap; }
-  /* Hộp hỏi có ba nút (xung đột giữa hai tab): hai hàng, nút chính cả hàng dưới. */
-  .dlg-ask .dlg-foot:has(#ask-alt:not([hidden])) { flex-wrap: wrap; }
-  .dlg-ask .dlg-foot:has(#ask-alt:not([hidden])) #ask-ok { flex-basis: 100%; }
   .field-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .place-row .f-step { grid-column: 1 / -1; grid-row: 1; }
   .title-row { grid-template-columns: minmax(0, 1fr) var(--pos-w); }

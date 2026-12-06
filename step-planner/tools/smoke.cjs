@@ -695,11 +695,17 @@ const check = (name, ok, detail = '') => {
   await page.click('#step-form button[type="submit"]');
   check('sửa bước', (await cur(page)).steps[nSteps].title === 'Bước đổi tên');
   const s2id = ws.steps[1].id;
-  await page.click(`.step[data-step="${s2id}"] [data-act="del-step"]`);
-  check('xoá bước có bước con: hỏi lại trước', await page.isVisible('#dlg-ask') && (await cur(page)).steps.length === nSteps + 1);
-  await page.click('#ask-ok');
+  // Hỏi xoá (PLAN-048): focus nút xoá; Enter vừa mở hộp không xoá, Enter mới xoá đúng một lần; giữ Enter không bấm thêm (Hoàn tác).
+  await page.focus(`.step[data-step="${s2id}"] [data-act="del-step"]`);
+  await page.keyboard.press('Enter');
+  check('xoá bước có bước con: hỏi lại trước, focus nút xoá', await page.isVisible('#dlg-ask') && (await cur(page)).steps.length === nSteps + 1
+    && await page.evaluate(() => document.activeElement?.id === 'ask-ok' && document.activeElement.textContent === 'Delete step'));
+  await page.keyboard.down('Enter');
+  await page.keyboard.down('Enter');
+  await page.keyboard.up('Enter');
   await waitTo(page, 'bộ nhớ ghi bước đã xoá', (n) => JSON.parse(localStorage.getItem('stepPlanner.v2')).workspaces[0].steps.length === n, nSteps);
-  check('xoá bước', (await cur(page)).steps.length === nSteps);
+  await afterSave(page);
+  check('Enter xoá bước; Enter giữ lặp không bấm Hoàn tác', (await cur(page)).steps.length === nSteps && !(await page.isVisible('#dlg-ask')));
   await page.keyboard.press('Control+z');
   await page.waitForTimeout(50);
   check('hoàn tác xoá bước bằng Ctrl+Z', (await cur(page)).steps[1].id === s2id);
@@ -1110,8 +1116,14 @@ const check = (name, ok, detail = '') => {
   const nw = (await stored(page)).workspaces.length;
   await page.click('.ws-item:first-child [data-act="ws-dup"]');
   check('nhân bản dự án', (await stored(page)).workspaces.length === nw + 1);
-  await page.click('.ws-item:nth-child(2) [data-act="ws-del"]');
-  await page.click('#ask-ok');
+  await page.focus('.ws-item:nth-child(2) [data-act="ws-dup"]');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  const delAsk = await page.evaluate(() => { const a = document.activeElement, cs = getComputedStyle(a);
+    return { id: a.id, text: a.textContent, ring: a.matches(':focus-visible') && cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0 }; });
+  check('xoá dự án bằng bàn phím: hỏi lại, focus nút Delete có vòng focus, chưa xoá', delAsk.id === 'ask-ok' && delAsk.text === 'Delete' && delAsk.ring
+    && (await stored(page)).workspaces.length === nw + 1, JSON.stringify(delAsk));
+  await page.keyboard.press('Enter');
   await waitTo(page, 'bộ nhớ ghi dự án nhân bản', (n) => JSON.parse(localStorage.getItem('stepPlanner.v2')).workspaces.length === n, nw);
   check('xoá dự án sau khi hỏi lại', (await stored(page)).workspaces.length === nw);
   await page.click('#dlg-ws [data-close]');
@@ -1128,13 +1140,14 @@ const check = (name, ok, detail = '') => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.fill('#sub-form [name="notes"]', 'chữ đang gõ');
   await page.keyboard.press('Escape');
-  check('Esc khi có chữ chưa lưu: hỏi lại', await page.isVisible('#dlg-ask') && await page.isVisible('#dlg-sub'));
+  check('Esc khi có chữ chưa lưu: hỏi lại, focus Discard', await page.isVisible('#dlg-ask') && await page.isVisible('#dlg-sub')
+    && await page.evaluate(() => document.activeElement?.id === 'ask-ok'));
   await page.click('#dlg-ask [data-close]');
   check('chọn ở lại: chữ còn nguyên', await page.isVisible('#dlg-sub') && (await page.inputValue('#sub-form [name="notes"]')) === 'chữ đang gõ');
   await page.click('#dlg-sub .dlg-foot [data-close]');
-  await page.click('#ask-ok');
+  await page.keyboard.press('Enter');
   await page.waitForTimeout(100);
-  check('chọn bỏ: hộp đóng, không lưu', !(await page.isVisible('#dlg-sub')) && (await cur(page)).steps[0].subs[0].notes === firstSub.notes);
+  check('Enter ở hỏi lại: bỏ chữ, hộp đóng, không lưu', !(await page.isVisible('#dlg-sub')) && (await cur(page)).steps[0].subs[0].notes === firstSub.notes);
   await page.click(subSel(firstSub.id, 'edit-sub'));
   await page.keyboard.press('Escape');
   check('Esc khi chưa sửa gì: đóng ngay', !(await page.isVisible('#dlg-sub')) && !(await page.isVisible('#dlg-ask')));
@@ -4474,7 +4487,7 @@ const check = (name, ok, detail = '') => {
     await fc.close();
   });
 
-  /* ── Hộp hỏi và ô nhập: Enter trong ô hỏi là OK, câu hỏi xoá / bỏ chữ focus Close, xoá bước huỷ giữ hộp sửa, chữ chỉ có
+  /* ── Hộp hỏi và ô nhập: Enter trong ô hỏi là OK, câu hỏi xoá / bỏ chữ focus nút đồng ý (Esc thôi), xoá bước huỷ giữ hộp sửa, chữ chỉ có
    * khoảng trắng bị chặn, Enter ngoài ô tên không Lưu, Tab vòng lại thấy ô tên, focus không rơi về body, nhập chữ bất kỳ
    * bị chặn, danh sách chọn nằm trong hộp, tên miền dài không lấn tên tài liệu ── */
   await section('Hộp hỏi và ô nhập', async () => {
@@ -4493,25 +4506,32 @@ const check = (name, ok, detail = '') => {
     await closed('dlg-ask');
     const renamed = (await cur(q)).name;
     check('hỏi tên: Enter trong ô là OK', renamed === 'Đổi tên bằng Enter', JSON.stringify(renamed));
-    // Xoá dự án: focus Close, Enter không xoá.
+    // Xoá dự án (PLAN-048): focus Delete (Enter xoá: phần Dự án); Esc thôi, không xoá.
     await q.click('#ws-list .ws-item:first-child [data-act="ws-del"]');
     const delFocus = await focused();
-    await q.keyboard.press('Enter');
+    await q.keyboard.press('Escape');
     await closed('dlg-ask');
-    check('hỏi xoá dự án: focus Close, Enter không xoá', delFocus === 'Close' && (await stored(q)).workspaces.length === 1, delFocus);
+    check('hỏi xoá dự án: focus Delete, Esc không xoá', delFocus === 'ask-ok' && (await stored(q)).workspaces.length === 1, delFocus);
     await q.keyboard.press('Escape');
     await closed('dlg-ws');
 
-    // Esc rồi Enter trên "Discard changes?": hộp sửa vẫn mở, chữ còn.
+    // "Discard changes?": focus Discard; Esc thôi (hộp sửa, chữ còn); Esc rồi Enter bỏ chữ, đóng hộp sửa.
     const sub0 = await q.$eval('.card[data-sub]', (x) => x.dataset.sub);
+    const subTitle0 = (await cur(q)).steps[0].subs[0].title;
     await q.click(subSel(sub0, 'edit-sub'));
     await q.fill('#sub-form [name="title"]', 'Chữ chưa lưu');
     await q.keyboard.press('Escape');
     const discardFocus = await focused();
-    await q.keyboard.press('Enter');
+    await q.keyboard.press('Escape');
     await closed('dlg-ask');
-    check('Esc rồi Enter trên "Discard changes?": focus Close, hộp sửa và chữ còn', discardFocus === 'Close' && (await openIds()) === 'dlg-sub'
-      && (await q.inputValue('#sub-form [name="title"]')) === 'Chữ chưa lưu', discardFocus);
+    const keptEsc = { open: await openIds(), title: await q.inputValue('#sub-form [name="title"]') };
+    await q.click('#dlg-sub .dlg-foot [data-close]');
+    await q.waitForSelector('#dlg-ask[open]');
+    await q.keyboard.press('Enter');
+    await closed('dlg-sub');
+    check('"Discard changes?": focus Discard, Esc giữ hộp sửa và chữ, Enter bỏ chữ', discardFocus === 'ask-ok' && keptEsc.open === 'dlg-sub'
+      && keptEsc.title === 'Chữ chưa lưu' && (await openIds()) === '' && (await cur(q)).steps[0].subs[0].title === subTitle0, JSON.stringify({ discardFocus, keptEsc }));
+    await q.click(subSel(sub0, 'edit-sub'));
 
     // Tên chỉ có khoảng trắng: Lưu dừng ở ô tên, có câu báo; tên đầu ra chỉ có khoảng trắng: như thế.
     const title0 = (await cur(q)).steps[0].subs[0].title;
@@ -4557,7 +4577,7 @@ const check = (name, ok, detail = '') => {
     await q.click('#ask-ok');
     await closed('dlg-step');
     const gone = { steps: (await cur(q)).steps.length, focus: await focused() };
-    check('xoá bước: Close giữ hộp sửa và chữ; Delete step xoá, focus Hoàn tác', stepDelFocus === 'Close' && kept.open === 'dlg-step' && kept.goal === 'Mục tiêu đang gõ'
+    check('xoá bước: focus Delete step; Close giữ hộp sửa và chữ; Delete step xoá, focus Hoàn tác', stepDelFocus === 'ask-ok' && kept.open === 'dlg-step' && kept.goal === 'Mục tiêu đang gõ'
       && kept.steps === nSteps0 && gone.steps === nSteps0 - 1 && gone.focus === 'toast-undo', JSON.stringify({ stepDelFocus, kept, gone }));
     await q.keyboard.press('Enter'); // Hoàn tác
     await waitTo(q, 'hoàn tác xoá bước', (n) => JSON.parse(localStorage.getItem('stepPlanner.v2')).workspaces[0].steps.length === n, nSteps0);
