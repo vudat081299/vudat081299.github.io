@@ -1,26 +1,30 @@
 # 🧊 02 · Data Layer & Governance
 
-Defines external sources, validation schemas, canonical data modeling, lineage, DQ rules, and operational telemetry.
+Defines external sources, validation schemas, canonical data modeling, lineage, DQ rules, acceptance checks on BE builds, and operational telemetry.
 
 ## 📦 Artifacts
 ```text
 contracts/
-├── sources.yaml          # DL-01 — source registry (3V, ToS, rate limits)
-├── schemas/              # DL-02 — raw ingestion JSON Schemas
-└── dq-rules.yaml         # DL-05 — DQ rules executed via `dbt test`
+├── sources.yaml          # DL-01 — source registry: DS-01 Zenodo, DS-08 Wikipedia managerial changes
+├── schemas/              # DL-02 — raw ingestion JSON Schemas (zenodo_epl_matches, wiki_manager_changes)
+└── dq-rules.yaml         # DL-05 — DQ rules DQ-001..032 executed via `dbt test`
 
 docs/02-data-layer/
-├── AGENTS.md             # Domain scope, I/O, rules, DoD
-├── data-model.md         # DL-03 — Bronze/Silver/Gold/Ops grain, PKs, entity resolution
-├── provenance.md         # DL-04 — provenance envelope, quarantine/, lineage
+├── AGENTS.md             # Domain scope, I/O, rules, DoD, open questions
+├── data-model.md         # DL-03 — Bronze/Silver/Gold/Ops grain, PKs, entity resolution, required changes REQ-xx
+├── data-dictionary.md    # DL-03 companion — the 85 raw DS-01 columns, measured
+├── provenance.md         # DL-04 — provenance envelope, quarantine/, lineage, trace-back checks
 ├── telemetry-spec.md     # DL-06 — ops.* tables, structured logs, alerts
-└── issues.md             # DL-08 — active DQ issue log
+├── issues.md             # DL-08 — DQ issue log DQI-001..014 with reproduce queries
+└── acceptance-checks.md  # DL-09 — data acceptance checks AC-01..29 on BE's build
 
 bi/superset/ops/          # DL-07 — exported Superset Data Health dashboard
 ```
 
 ## 🐾 Workflow
 1. Register verified sources in `contracts/sources.yaml` and add matching JSON Schemas in `contracts/schemas/`.
-2. Maintain table grains and canonical entity resolution in `data-model.md`.
+2. Maintain table grains and canonical entity resolution in `data-model.md`; list every change BE or dashboard must make as one `REQ-xx` there.
 3. Map declarative DQ rules in `contracts/dq-rules.yaml` 1:1 to `dbt test`.
-4. Surface `ops.*` telemetry in `bi/superset/ops/` and track incidents in `issues.md`.
+4. Log each data defect in `issues.md` with its measured count and a reproduce query.
+5. Re-run `acceptance-checks.md` on each BE build; a failed check points to its `REQ-xx`.
+6. Surface `ops.*` telemetry in `bi/superset/ops/`.

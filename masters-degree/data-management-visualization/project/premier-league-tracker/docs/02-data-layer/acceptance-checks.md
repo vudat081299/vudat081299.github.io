@@ -1,6 +1,6 @@
-# ✅ Data Acceptance Checks · BE Silver/Gold build
+# ✅ DL-09 · Data Acceptance Checks · BE Silver/Gold build
 > Data-role checklist re-run on every BE build. It answers one question: is the data that `silver.*` and `gold_staging.*` hand to BQ-1..BQ-4 correct?
-> Source of truth for expected values: the DS-01 Zenodo CSV (`9,880` rows, `85` cols), the DS-08 Wikipedia manager-change extract, and the DQ issue log (`docs/02-data-layer/issues.md`, `DQI-xxx`).
+> Source of truth for expected values: the DS-01 Zenodo CSV (`9,880` rows, `85` cols), the DS-08 Wikipedia manager-change extract, and the DQ issue log (`docs/02-data-layer/issues.md`, `DQI-xxx`). Rules are `DQ-xxx` in `contracts/dq-rules.yaml`; fixes are `REQ-xx` in [`data-model.md` → Required changes](data-model.md#-required-changes).
 > Every number below was measured on the real CSV; the SQL is in [Check SQL](#-check-sql).
 
 ## 🧪 Build under test
@@ -30,25 +30,25 @@ Status words: **pass** = data correct for the BQ; **fail** = wrong data reaches 
 | AC-07 | Club-seasons | `520` = `20 × 26`; each club-season `19` home + `19` away; `fact_team_season_summary` `520` unique | `520`; `0` ≠ `19/19`; summary `520` / `520` distinct | pass | DQ-009 | 03-architecture |
 | AC-08 | Home/away mirror | opponent row mirrors goals, goal diff, shots, xG; points per match ∈ `{2, 3}` | `0` mirror violations; `0` matches with points ∉ `{2,3}` | pass | DQ-008 | 03-architecture |
 | AC-09 | Goals ↔ result | FT and HT result agree with score; HT ≤ FT; values equal the CSV | `0` / `0` / `0`; goals, result, date, cards, xG equal the starter silver on all `9,880` rows (joined by source row) | pass | DQ-004 | 03-architecture |
-| AC-10 | Referee normalisation (BQ-2) | every match has a referee; variants merged; starter: `85` referees, `0` near-duplicate pairs | raw `85` → `referee_id` `85` → `dim_referee` `85`; `0` pairs with difflib ratio ≥ `0.85`; `0` null/unknown | pass | Q-01 (AGENTS.md) | — |
+| AC-10 | Referee normalisation (BQ-2) | every match has a referee; variants merged; starter: `85` referees, `0` near-duplicate pairs | raw `85` → `referee_id` `85` → `dim_referee` `85`; `0` pairs with difflib ratio ≥ `0.85`; `0` null/unknown | pass | DQ-028; Q-01 closed (`AGENTS.md`) | — |
 | AC-11 | xG nullable epoch | no xG before `2018-19`; `2018-19` partial; never imputed | `0` non-null before `2018-19`; `2018-19`: `198` home / `197` away (1 asymmetric row) | pass | DQ-005, DQ-006, DQI-001 | — |
-| AC-12 | xG plausibility (BQ-1) | xG from `2019-20` is misaligned and must not feed BQ-1: per-season corr(xG, goals) ≥ `0.3` at team-match level, else quarantined | BE keeps xG: corr(xG, goals) `0.009..0.090` and corr(xG, SoT) `0.002..0.068` for `2019-20..2025-26` (`0.558` / `0.647` in `2018-19`); `bq1_match_outliers` scores the shots/xG axis with xG on `2,857` matches, `2,660` of them in misaligned seasons; `20` of `51` multi-axis outliers are xG rows; `dataset_meta` caveat names only L-01 | **fail** | DQI-008 | 03-architecture |
-| AC-13 | BQ-1 axes match the BQ | BQ-1 asks goals, shots on target, cards, fouls, xG; SoT has a definition step at `2013-14` so z-scores must not pool across it | axes are goals, xG-or-total-shots, weighted cards; SoT and fouls are not axes; z-scores pooled over all `26` seasons while SoT per match falls `14.24` (`2012-13`) → `8.92` (`2013-14`) | **fail** | DQI-008, BQ-1 | 03-architecture, 01-problem-framing |
-| AC-14 | Kickoff time | `kickoff_ts` non-null; trailing colon repaired; stored in UTC (`CLAUDE.md` §4) | `0` nulls; `18:30:` repaired (1 row); `kickoff_ts` is UK wall-clock: `4,559` rows differ from UTC by 1 h (BST) | **fail** | DQI-005 | 03-architecture |
-| AC-15 | Manager tenure (BQ-3) | manager changes on their real dates (DS-08 Wikipedia: `195` in-season events) | `is_manager_change` `199` = `168` in-season + `31` between seasons; all `168` in-season changes fall on the team's first match of a calendar year (all in January); `0` in `2024-25`/`2025-26`; only `21` of `195` Wikipedia events have a BE change within 14 days, and `21` of `168` BE changes are confirmed | **fail** | DQI-007, DS-08 | 03-architecture |
-| AC-16 | BQ-3 break ↔ manager change | `break_near_manager_change` true only near a real change | `87` breaks flagged: `66` from January tenure starts (Zenodo artefact), `10` from a team's first tenure (start of data, no change), `18` within 35 days of a Wikipedia event | **fail** | DQI-007 | 03-architecture |
+| AC-12 | xG plausibility (BQ-1) | xG from `2019-20` is misaligned and must not feed BQ-1: per-season corr(xG, goals) ≥ `0.3` at team-match level, else quarantined | BE keeps xG: corr(xG, goals) `0.009..0.090` and corr(xG, SoT) `0.002..0.068` for `2019-20..2025-26` (`0.558` / `0.647` in `2018-19`); `bq1_match_outliers.has_xg_data` (both xG non-null) is true for `2,857` matches = `197` in `2018-19` (`52 %` coverage) + `2,660` in `2019-20..2025-26` (misaligned), and each scores the shots/xG axis with xG; `20` of `51` multi-axis outliers are xG rows; `dataset_meta` caveat names only L-01 | **fail** | DQI-008, DQ-015, DQ-016; REQ-01, REQ-13 | 03-architecture |
+| AC-13 | BQ-1 axes match the BQ | BQ-1 asks goals, shots on target, cards, fouls, xG; SoT has a definition step at `2013-14` so z-scores must not pool across it | axes are goals, xG-or-total-shots, weighted cards; SoT and fouls are not axes; z-scores pooled over all `26` seasons while SoT per match falls `14.24` (`2012-13`) → `8.92` (`2013-14`) | **fail** | DQI-014, DQ-027, BQ-1; REQ-02 | 03-architecture, 01-problem-framing |
+| AC-14 | Kickoff time | `kickoff_ts` non-null; trailing colon repaired; stored in UTC (`CLAUDE.md` §4) | `0` nulls; `18:30:` repaired (1 row); `kickoff_ts` is UK wall-clock: `4,559` rows differ from UTC by 1 h (BST) | **fail** | DQI-005, DQ-032; REQ-09 | 03-architecture |
+| AC-15 | Manager tenure (BQ-3) | manager changes on their real dates (DS-08 Wikipedia: `195` in-season events) | `is_manager_change` `199` = `168` in-season + `31` between seasons; all `168` in-season changes fall on the team's first match of a calendar year (all in January); `0` in `2024-25`/`2025-26`; exact placement: `4` of `168` BE in-season changes fall on the team's first match on or after a DS-08 appointment date; ±14 days: `21` of `195` DS-08 events have a BE change within 14 days of the vacancy or appointment date, and `21` of `168` BE changes have such an event | **fail** | DQI-007, DQ-017, DQ-018, DS-08; REQ-03, REQ-04 | 03-architecture |
+| AC-16 | BQ-3 break ↔ manager change | `break_near_manager_change` true only near a real change | `87` breaks flagged: `66` from January tenure starts (Zenodo artefact), `10` from a team's first tenure (start of data, no change), `18` within 35 days of a Wikipedia event | **fail** | DQI-007; REQ-05 | 03-architecture |
 | AC-17 | BQ-3 chronology / leakage | `team_match_seq` dense and date-ordered; output at match *t* unchanged when matches after *t* are removed | `0` gaps, `0` date inversions, `0` teams twice on a date; recompute on input truncated at `2005-01-01`, `2012-06-30`, `2020-06-17`, `2024-01-01`: `0` rows differ; input-order shuffle: `0` differ; stored = recomputed on `19,760` rows | pass | DQ-011 | — |
-| AC-18 | Season summary (DQI-009) | end-of-season columns agree with the season's own matches (official points deductions aside) | `20` of `520` club-seasons disagree on P/W/D/L/GF/GA/Pts/Pos: `10` in `2024-25` (rows carry `2023-24` lines, e.g. `tottenham`, `newcastle`, `man_united` equal their `2023-24` record; `5` duplicated positions), `10` elsewhere (`2001-02` 1, `2002-03` 1, `2005-06` 1, `2008-09` 1, `2009-10` 2, `2023-24` 4). `portsmouth` `2009-10` points and the `2023-24` positions match the official deductions; the rest are source errors. No gold model reads the table yet | **fail** | DQI-009, DQI-002 | 03-architecture |
-| AC-19 | `Round` usage (DQI-010) | no BQ orders or windows by `round_num` | BQ-3/BQ-4 order by date, kickoff, `match_id`: OK. But `round_num` is exposed in `fact_match`/`fact_team_match` without caveat: distinct rounds per season `24..35` from `2019-20` (`37..38` before), a team up to `5` times in one round, `705` team-match steps where round goes backwards in time | warn | DQI-010 | 03-architecture |
-| AC-20 | `WeekDay` (DQI-011) | `week_day` = weekday of `match_date` | `1,849` mismatches (`1,843` from `2019-20`, `6` before); passed through to `fact_match`; no gold use | warn | DQI-011 | 03-architecture |
-| AC-21 | Closed doors (BQ-4) | `is_closed_doors` follows the crowd calendar: closed doors `2020-06-17..2021-05-23` minus capped windows `2020-12-02..2021-01-03`, `2021-05-17..2021-05-23` → `387` matches | BE uses `attendance = 0` → `363`; `86` calendar closed-doors matches (all `2019-20` restart, attendance > 0) not flagged; `62` capped-window matches flagged | **fail** | DQI-004, DQI-012 | 03-architecture, 02-data-layer (DQI-004 text) |
-| AC-22 | Attendance repeated (DQI-012) | Attendance not used by a BQ | `521` rows repeat the previous row's non-zero crowd at another ground; `gold_staging.bq4_home_advantage_sprt.attendance` carries it on all `19,760` rows | warn | DQI-012 | 03-architecture |
+| AC-18 | Season summary (DQI-009) | BE published `silver.fact_team_season_summary` equals the season's own matches: P/W/D/L/GF/GA, Pts = `3W+D`, Pos = `RANK()` by Pts, GD, GF (official points deductions aside; definitions in `data-model.md` → Season standings) | `20` of `520` club-seasons differ on P/W/D/L/GF/GA/Pts/Pos = `13` wrong on W/D/L/GF/GA (`10` in `2024-25`: `7` of the `8` clubs also in `2023-24` carry exactly their `2023-24` W/D/L/GF/GA, e.g. `tottenham`, `newcastle`, plus `2` promoted clubs; `5` duplicated positions; and `2001-02`, `2002-03`, `2009-10` one each) + `2` raw position errors (`2005-06`, `2008-09`) + `5` official deductions (`2009-10` `portsmouth` points; `2023-24` `4` positions). Raw columns overall: home side wrong in `22`, away side in `3` club-seasons (`DQ-019` `25`). No gold model reads the table yet | **fail** | DQI-009, DQI-002, DQ-019, DQ-020; REQ-06 | 03-architecture |
+| AC-19 | `Round` usage (DQI-010) | no BQ orders or windows by `round_num` | BQ-3/BQ-4 order by date, kickoff, `match_id`: OK. But `round_num` is exposed in `fact_match`/`fact_team_match` without caveat: distinct rounds per season `24..35` from `2019-20` (`37..38` before), a team up to `5` times in one round, `705` team-match steps where round goes backwards in time | warn | DQI-010, DQ-021; REQ-08 | 03-architecture |
+| AC-20 | `WeekDay` (DQI-011) | `week_day` = weekday of `match_date` | `1,849` mismatches (`1,843` from `2019-20`, `6` before); passed through to `fact_match`; no gold use | warn | DQI-011, DQ-022; REQ-08 | 03-architecture |
+| AC-21 | Closed doors (BQ-4) | `is_closed_doors` follows the crowd calendar: closed doors `2020-06-17..2021-05-23` minus capped windows `2020-12-02..2021-01-03`, `2021-05-17..2021-05-23` → `387` matches | BE uses `attendance = 0` → `363`; `86` calendar closed-doors matches (all `2019-20` restart, attendance > 0) not flagged; `62` capped-window matches flagged; `148` disagreements (`DQ-026`) | **fail** | DQI-013, DQI-004, DQ-025, DQ-026; REQ-07 | 03-architecture |
+| AC-22 | Attendance repeated (DQI-012) | Attendance not used by a BQ | `521` rows repeat the previous row's non-zero crowd at another ground (`514` outside the capped windows, `DQ-024`; the other `7` are official cap values); `gold_staging.bq4_home_advantage_sprt.attendance` carries it on all `19,760` rows | warn | DQI-012, DQ-024; REQ-08 | 03-architecture |
 | AC-23 | BQ-4 sequencing | `26 × 2 modes × 380` rows; `match_seq` dense, date-ordered; season win rate = recomputed | `19,760`; `0` (season, mode) ≠ `380`; `0` inversions; `2020-21` home-win rate `0.3789` = `144/380` | pass | DQ-012 | — |
-| AC-24 | BQ-4 termination | SPRT stops at the first bound crossing (BQ-4: "terminates when sufficient evidence accumulates") | LLR keeps accumulating after a crossing; in `40` of `52` (season, mode) runs `sprt_decision` returns to `continue` after crossing a bound | **fail** | BQ-4, DQ-012 | 03-architecture, 01-problem-framing |
+| AC-24 | BQ-4 termination | SPRT stops at the first bound crossing (BQ-4: "terminates when sufficient evidence accumulates") | LLR keeps accumulating after a crossing; in `40` of `52` (season, mode) runs `sprt_decision` returns to `continue` after crossing a bound | **fail** | BQ-4, DQ-012; REQ-10 | 03-architecture, 01-problem-framing |
 | AC-25 | BQ-2 inputs | every match counted once per scope; min-sample rule applied | `all_time` scope sums to `9,880` matches; `58` of `85` referees eligible (≥ `20` matches); `242` rows over `6` scopes | pass | — | — |
-| AC-26 | DQ catalog enforced by the gate | `DQ-008`, `DQ-009`, `DQ-012` run as `dbt test` | not implemented: `unique(match_id, team_id)` (DQ-008), `unique(season_id, team_id)` + `count = 20 × seasons` (DQ-009), monotonic `match_seq` (DQ-012); values pass today (AC-06, AC-07, AC-23) but nothing blocks a regression | **fail** | DQ-008, DQ-009, DQ-012 | 03-architecture |
-| AC-27 | Reproducible gold | same input → same gold on every fresh build | silver, bq3, bq4 identical across fresh builds; `bq1.outlier_rank` differs on `91`..`110` rows (≤ `5` places) between two fresh builds (same or newer `dbt-core`); `bq2` limits differ in the last float digits (`0` status changes). About `1,675` scores are shared by more than one match, so near-ties rank by float summation noise | warn | DQ-010 | 03-architecture |
-| AC-28 | `gold.dataset_meta` | one row per gold table, caveats current | `3` rows in `local_test` (bq3 row skipped: builder checks catalog `memory`, the local catalog is the DuckDB file name); caveat text lacks DQI-007/008 | warn | DQI-007, DQI-008 | 03-architecture |
+| AC-26 | DQ catalog enforced by the gate | `DQ-008`, `DQ-009`, `DQ-012` run as `dbt test` | not implemented: `unique(match_id, team_id)` (DQ-008), `unique(season_id, team_id)` + `count = 20 × seasons` (DQ-009), monotonic `match_seq` (DQ-012); values pass today (AC-06, AC-07, AC-23) but nothing blocks a regression | **fail** | DQ-008, DQ-009, DQ-012; REQ-11 | 03-architecture |
+| AC-27 | Reproducible gold | same input → same gold on every fresh build | silver, bq3, bq4 identical across fresh builds; `bq1.outlier_rank` differs on `91`..`110` rows (≤ `5` places) between two fresh builds (same or newer `dbt-core`); `bq2` limits differ in the last float digits (`0` status changes). About `1,675` scores are shared by more than one match, so near-ties rank by float summation noise | warn | DQ-010; REQ-12 | 03-architecture |
+| AC-28 | `gold.dataset_meta` | one row per gold table, caveats current | `3` rows in `local_test` (bq3 row skipped: builder checks catalog `memory`, the local catalog is the DuckDB file name); caveat text lacks DQI-007/008 | warn | DQI-007, DQI-008; REQ-13 | 03-architecture |
 | AC-29 | VAR era flag | `is_var_era` true exactly from `2019-20` | `2,660` true, all `2019-20+`; `7,220` false, all earlier | pass | — | — |
 
 **Summary on `d3fff27`:** `15` pass · `9` fail (AC-12, 13, 14, 15, 16, 18, 21, 24, 26) · `5` warn (AC-19, 20, 22, 27, 28).
@@ -98,7 +98,7 @@ for stmt in open(sys.argv[2]).read().split(";"):
 EOF
 ```
 
-Record the commit, the `dbt build` summary line and each AC result; a status change is a new row in `issues.md` or a closed requirement below.
+Record the commit, the `dbt build` summary line and each AC result; a status change is a new row in `issues.md` or a closed `REQ-xx` (table below).
 
 ## 🧾 Check SQL
 DuckDB, against the build file. One query per check; expected value in the table above.
@@ -159,6 +159,11 @@ CREATE TEMP VIEW mc AS SELECT * FROM (SELECT *, LAG(season_id) OVER (PARTITION B
   FROM silver.fact_team_match) WHERE is_manager_change AND season_id = ps;
 SELECT COUNT(*) FILTER (WHERE EXISTS (SELECT 1 FROM mc WHERE mc.team_id = wiki.team_id
   AND LEAST(ABS(DATEDIFF('day', mc.match_date, app)), ABS(DATEDIFF('day', mc.match_date, vac))) <= 14)), COUNT(*) FROM wiki;
+SELECT COUNT(*) FILTER (WHERE EXISTS (SELECT 1 FROM read_parquet(getvariable('wiki_parquet')) w JOIN silver.dim_team d ON d.team_name_canonical = w.team
+  WHERE d.team_id = mc.team_id AND mc.match_date = (SELECT MIN(t.match_date) FROM silver.fact_team_match t
+    WHERE t.team_id = mc.team_id AND t.match_date >= w.appointment_date::DATE))), COUNT(*) FROM mc;
+SELECT COUNT(*) FILTER (WHERE EXISTS (SELECT 1 FROM wiki WHERE wiki.team_id = mc.team_id
+  AND LEAST(ABS(DATEDIFF('day', mc.match_date, app)), ABS(DATEDIFF('day', mc.match_date, vac))) <= 14)), COUNT(*) FROM mc;
 SELECT COUNT(*) FILTER (WHERE MONTH(tenure_start_date) = 1),
        COUNT(*) FILTER (WHERE EXISTS (SELECT 1 FROM wiki WHERE wiki.team_id = b.team_id
          AND LEAST(ABS(DATEDIFF('day', b.match_date, app)), ABS(DATEDIFF('day', b.match_date, vac))) <= 35)), COUNT(*)
@@ -202,20 +207,22 @@ SELECT season_id >= '2019-20', is_var_era, COUNT(*) FROM silver.fact_match GROUP
 ```
 
 ## 📌 Findings for 03
-Each failed or warned check as a requirement. Done = the AC turns `pass` on the next build.
+Each failed or warned check maps to one requirement of the canonical list in [`data-model.md` → Required changes](data-model.md#-required-changes) (owner, change, expected value). Done = the AC turns `pass` on the next build.
 
-| Req | From | Requirement for `03-architecture` |
+| AC | Status on `d3fff27` | REQ |
 |---|---|---|
-| R-01 | AC-12 | Add a per-season xG plausibility flag (`xg_usable`, false for `2019-20..2025-26` and for `2018-19` at 52 % coverage) and use xG in `bq1_match_outliers` only where `xg_usable`; never let misaligned xG drive `z_shots_xg`. Add DQI-008 to `dataset_meta.active_caveats`. |
-| R-02 | AC-13 | Score BQ-1 on the BQ's axes (goals, shots on target, cards, fouls; xG only per R-01) with z/IQR computed within season (or era split at `2013-14`), not pooled over `26` seasons. Axis choice confirmed by 01-problem-framing. |
-| R-03 | AC-14 | Store `kickoff_ts` in UTC (convert from `Europe/London`) and keep the local time as a separate column, per `CLAUDE.md` §4. |
-| R-04 | AC-15 | Ingest DS-08 (Wikipedia manager changes, pinned revision) to bronze and build `silver.dim_manager_tenure` / `is_manager_change` from its dates. Zenodo `HomeManager`/`AwayManager` may stay as a reported column only. |
-| R-05 | AC-16 | Compute `break_near_manager_change` from R-04 events; never from a team's first tenure in the data. |
-| R-06 | AC-18 | Derive standings (P/W/D/L/GF/GA/Pts/Pos) in `fact_team_season_summary` from `fact_team_match`, plus a small seed of official points deductions; keep the raw `Season*` values as `*_reported` with a mismatch flag. Never use reported `2024-25` values. |
-| R-07 | AC-21 | Replace `is_closed_doors = (attendance = 0)` with a crowd calendar by date (closed doors `2020-06-17..2021-05-23`, capped `2020-12-02..2021-01-03` and `2021-05-17..2021-05-23`) exposed as `crowd_regime`; BQ-4 reads only that. |
-| R-08 | AC-24 | Make SPRT absorbing: freeze the decision at the first crossing (record `decision_match_seq`), and report the per-season stop point; confirm the stopping rule with 01-problem-framing. |
-| R-09 | AC-26 | Implement DQ-008 `unique(match_id, team_id)`, DQ-009 `unique(season_id, team_id)` + `count = 20 × seasons`, DQ-012 monotonic `match_seq` as `dbt test` so the WAP gate enforces them. |
-| R-10 | AC-19, AC-20, AC-22 | Mark `round_num`, `week_day` and `attendance` as not-for-analysis (column description + caveat), or drop them from gold; never order or window by `round_num`. |
-| R-11 | AC-27 | Make `outlier_rank` deterministic: round `multi_axis_score` before ranking and tie-break by `match_id`. |
-| R-12 | AC-28 | Write the bq3 `dataset_meta` row in every target (resolve the catalog name instead of assuming `memory`/`lake`). |
-| R-13 | How to re-run | Git-ignore `dbt/target/`, `dbt/logs/`, `dbt/dbt_packages/` and local `*.duckdb` so a local build cannot dirty the tree. |
+| AC-12 | fail | REQ-01, REQ-13 |
+| AC-13 | fail | REQ-02 |
+| AC-14 | fail | REQ-09 |
+| AC-15 | fail | REQ-03, REQ-04 |
+| AC-16 | fail | REQ-05 |
+| AC-18 | fail | REQ-06 |
+| AC-19 | warn | REQ-08 |
+| AC-20 | warn | REQ-08 |
+| AC-21 | fail | REQ-07 |
+| AC-22 | warn | REQ-08 |
+| AC-24 | fail | REQ-10 |
+| AC-26 | fail | REQ-11 |
+| AC-27 | warn | REQ-12 |
+| AC-28 | warn | REQ-13 |
+| How to re-run | — | REQ-15 |

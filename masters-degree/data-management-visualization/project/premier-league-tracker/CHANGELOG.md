@@ -8,6 +8,17 @@ Append-only, newest first.
 - Impact: ...
 ```
 
+## ✨ 2026-12-06 · data layer v0.5.0 · MINOR
+- Changes:
+  - Added source `DS-08` (Wikipedia "Managerial changes" pages, CC BY-SA 4.0, `26` pinned revision ids) with `contracts/schemas/wiki_manager_changes.schema.json`; manager tenures are specified from `DS-08` instead of Zenodo manager names.
+  - Logged defects `DQI-007`..`DQI-014` with measured counts and reproduce queries in `docs/02-data-layer/issues.md`; corrected `DQI-001`..`DQI-004` where the data proved them wrong (`DQI-004`: `attendance == 0` is not a closed-doors rule, see `DQI-013`; status `open`).
+  - Extended `contracts/dq-rules.yaml` to `DQ-001`..`DQ-032`; rules on models BE still has to change carry `current_build`, `guards`, and `requirement`. `DQ-015` now targets `silver.dim_season` xG gate columns; `DQ-018` matches the tenure spec; `DQ-026` current build corrected to `148`.
+  - Added `docs/02-data-layer/data-dictionary.md` (`85` columns) and `docs/02-data-layer/acceptance-checks.md` (`DL-09`, `AC-01`..`AC-29` on BE build `d3fff27`); updated `data-model.md`, `provenance.md`, `telemetry-spec.md`, `AGENTS.md`, `README.md`.
+  - One requirement list for BE and dashboard, `REQ-01`..`REQ-19`, in `data-model.md` → Required changes; `issues.md`, `acceptance-checks.md`, and `telemetry-spec.md` gaps cite `REQ` ids instead of separate `R-xx` lists.
+  - Reconciled counts across files with stated definitions: `DQI-007` (exact placement `4` of `168`; ±14 days `21` of `195`; `137` of `520` club-seasons disagree), `DQI-009` (raw home side `22`, raw away side `3`, `25` club-seasons; BE published table `13` wrong on W/D/L/GF/GA, `20` on the full tuple incl. `5` official deductions), `DQI-008` (`2,857` xG matches = `197` + `2,660`).
+  - Closed `Q-01` (referee audit: `85` names, `0` variants); added open questions `Q-02`..`Q-07`.
+- Impact: BE (`03`) and dashboard (`04`) work from one numbered list `REQ-01`..`REQ-19` with expected values; no code, `serving.yaml`, or `datasets.yaml` change in this release.
+
 ## ✨ 2026-12-03 · silver, gold & dagster v0.4.0 · MINOR
 - Changes:
   - Implemented `dbt-duckdb` project (`dbt/dbt_project.yml`, `dbt/profiles.yml`, `dbt/macros/{generate_schema_name,iceberg_table,slugify}.sql`) with two-step transaction `DROP` + `CREATE` for Polaris Iceberg idempotency and `local_test` offline profile.

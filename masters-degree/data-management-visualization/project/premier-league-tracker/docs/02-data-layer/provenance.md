@@ -60,7 +60,7 @@ A Gold row must lead back to one source row without guessing. Run after every pr
 | TB-3 Pinned revisions | `bronze.wiki_manager_changes._revision_id` per `season_id` vs `DS-08.pinning.pinned_revisions` | `26` of `26` seasons equal (reference run: fetch manifest and parsed pages agree for `26` of `26`) |
 
 ```sql
--- TB-1 (needs _source_row_num on silver.fact_match, required change R-09 in data-model.md)
+-- TB-1 (needs _source_row_num on silver.fact_match: REQ-14 in data-model.md)
 SELECT count(*) AS gold_rows, count(b._source_row_num) AS resolved,
        count(*) FILTER (WHERE CAST(b.HomeGoal AS INT) <> f.home_goals OR CAST(b.AwayGoal AS INT) <> f.away_goals) AS value_mismatch
 FROM gold.bq1_match_outliers g
@@ -68,7 +68,7 @@ JOIN silver.fact_match f USING (match_id)
 LEFT JOIN bronze.zenodo_epl_matches_raw b ON b._run_id = f._run_id AND b._source_row_num = f._source_row_num;
 -- expect 9880, 9880, 0
 
--- TB-2
+-- TB-2 (needs start_ds08_* on silver.dim_manager_tenure: REQ-14)
 SELECT count(*) FILTER (WHERE t.start_source <> 'spell_start') AS traced,
        count(w._source_row_num) AS resolved,
        count(*) FILTER (WHERE t.tenure_start_date <> CASE t.start_source WHEN 'unlisted_caretaker'

@@ -82,7 +82,7 @@ Writers today:
 | `WAP_GATE` | `run_dbt.py` (`pass`, dataset `gold.*`, detail lists promoted counts), `dagster/definitions.py` and `run_dbt.py` (`fail`, dataset `gold_staging.*`) | each promote attempt |
 | `RUN_FAILURE` | `pipeline_alert_sensor` | any failed Dagster run |
 
-Required: one row per catalog rule `DQ-001`..`DQ-012` (and later `DQ-013+`) per `dbt test` run, with `status`, `severity`, `rows_failed`. Warn-severity rules today are `DQ-006` (asymmetric xG nulls, expected `rows_failed = 1`) and the shots-on-target test (expected `rows_failed = 3`, DQI-006). `dbt test` exits `0` on warn, so warn results are currently lost.
+Required (`REQ-16`): one row per catalog rule `DQ-001`..`DQ-032` per `dbt test` run, with `status`, `severity`, `rows_failed`. Warn-severity rules implemented today are `DQ-006` (asymmetric xG nulls, expected `rows_failed = 1`) and `DQ-013` (shots on target above shots, expected `rows_failed = 3`, DQI-006); the other warn rules arrive with `REQ-11`. `dbt test` exits `0` on warn, so warn results are currently lost.
 
 ### `ops.system_metrics`
 | | |
@@ -127,37 +127,37 @@ Run as `svc_bi` over `ops.*`; `<latest>` = rows of the newest `run_id` with `job
 | H-1 | Did every layer load and how many rows? | `SELECT layer, dataset, records_in, records_out, records_rejected FROM ops.pipeline_runs WHERE run_id = <latest>` | table in `ops.pipeline_runs` above |
 | H-2 | Where were rows lost between layers? | silver `records_out` minus Bronze `records_out`, per run | `0` |
 | H-3 | How many rows were rejected at Bronze and why? | `records_rejected` of the Bronze row + `detail` of `BRONZE_SCHEMA_VALIDATION` | `0` |
-| H-4 | Which DQ rules failed or warned? | `SELECT check_id, severity, status, rows_failed FROM ops.dq_results WHERE run_id = <latest> AND status <> 'pass'` | only `DQ-006` (`1`) and the shots-on-target test (`3`) as `warn` |
+| H-4 | Which DQ rules failed or warned? | `SELECT check_id, severity, status, rows_failed FROM ops.dq_results WHERE run_id = <latest> AND status <> 'pass'` | only `warn` rows, each with `rows_failed` = its `expected_violations` in `contracts/dq-rules.yaml` (implemented today: `DQ-006` `1`, `DQ-013` `3`) |
 | H-5 | Did the WAP gate promote? | `check_id = 'WAP_GATE'` for the run | `status = 'pass'` |
 | H-6 | How fresh is Gold? | minutes since `max(ended_at)` where `layer = 'gold'` and `status = 'success'` | within the NFR-02 threshold once set |
 | H-7 | Did anything crash? | `check_id = 'RUN_FAILURE'`, or `status = 'failed'` in `pipeline_runs` | no rows |
 | H-8 | Is the stack under pressure? | `max(value)` per `container`, `metric` over the run window | no sustained `> 90 %` |
 
 ## 🕳️ Gaps vs implementation
-Requirements for `03-architecture` (BE). Nothing here is a change to code made by 02.
+Requirements for `03-architecture` (BE). Nothing here is a change to code made by 02. Each gap points to a `REQ-xx` in [`data-model.md` → Required changes](data-model.md#-required-changes), the one requirement list for BE and dashboard.
 
-| # | Spec requires | Code today | Requirement for 03 |
-|---|---|---|---|
-| G-1 | `ops.system_metrics` rows (container CPU, memory, disk) | table is in `contracts/serving.yaml`, `datasets.yaml` and the RBAC grants, but no code writes it (`system_metrics` appears only in contracts) | add a sampler writing the columns above; or drop the view and the "container usage" chart from DL-07 (AGENTS.md rule 5) |
-| G-2 | Silver stage rows in `ops.pipeline_runs` (H-1, H-2) | `dbt run` is not instrumented; only Bronze, Gold promote and maintenance write | after `dbt run`, write one row per silver table with `COUNT(*)` as `records_out`; `records_in` of `silver.fact_match` = Bronze count |
-| G-3 | Per-table Gold rows, and a `gold_staging` row | promote writes one aggregated `gold.*` row (`rejected = 0`); the CUSUM build (`bq3_cusum.py`) writes none | write one row per `gold.<table>` with its own count; add the `bq3_team_cusum` build |
-| G-4 | Per-rule rows in `ops.dq_results` for `DQ-001`..`DQ-012` incl. warn | only `WAP_GATE` pass/fail, Bronze checks and `RUN_FAILURE`; `check_id` values are not DQ ids; `dbt test` warn is invisible (exit `0`) | after `dbt test`, read `target/run_results.json` and write one row per test with `check_id` = DQ id (from test meta or name), `status`, `severity`, `rows_failed` |
-| G-5 | `rows_checked`, `rows_failed` columns | not in `DQ_RESULTS_SCHEMA` | add both (nullable bigint); old rows stay valid |
-| G-6 | Failed runs of dbt and promote visible in `ops.pipeline_runs` | failed `dbt run`/`dbt test` write only a `WAP_GATE` fail row (test) or nothing (run); `status = 'failed'` exists only for Bronze | write a `failed` row with `error_message` for every stage that raises |
-| G-7 | Partitioning `run_date` / `metric_date` per contract | `append_arrow_to_iceberg` creates ops tables with `CREATE TABLE … AS SELECT`, unpartitioned | create the three tables with the contracted partition spec, or change the contract |
-| G-8 | `fields` of the three `ops.*` views | `serving.yaml` lists `source_dataset` only (no `fields`), unlike `gold.*` views | list the columns of this spec so the BI smoke test can check them |
-| G-9 | Telemetry write must not mask a stage result | `record_*` calls sit inside the stage's `try`; a failed ops write raises | wrap ops writes so a telemetry failure logs and continues |
-| G-10 | Envelope `ts, run_id, job, layer, dataset, metric, value, unit, labels{}` of the previous spec | not implemented; the code uses wide tables | superseded by the three table specs above; the envelope remains only as the long layout of `ops.system_metrics` |
+| # | Spec requires | Code today | Requirement for 03 | REQ |
+|---|---|---|---|---|
+| G-1 | `ops.system_metrics` rows (container CPU, memory, disk) | table is in `contracts/serving.yaml`, `datasets.yaml` and the RBAC grants, but no code writes it (`system_metrics` appears only in contracts) | add a sampler writing the columns above; or drop the view and the "container usage" chart from DL-07 (AGENTS.md rule 5) | REQ-19 |
+| G-2 | Silver stage rows in `ops.pipeline_runs` (H-1, H-2) | `dbt run` is not instrumented; only Bronze, Gold promote and maintenance write | after `dbt run`, write one row per silver table with `COUNT(*)` as `records_out`; `records_in` of `silver.fact_match` = Bronze count | REQ-17 |
+| G-3 | Per-table Gold rows, and a `gold_staging` row | promote writes one aggregated `gold.*` row (`rejected = 0`); the CUSUM build (`bq3_cusum.py`) writes none | write one row per `gold.<table>` with its own count; add the `bq3_team_cusum` build | REQ-17 |
+| G-4 | Per-rule rows in `ops.dq_results` for `DQ-001`..`DQ-032` incl. warn | only `WAP_GATE` pass/fail, Bronze checks and `RUN_FAILURE`; `check_id` values are not DQ ids; `dbt test` warn is invisible (exit `0`) | after `dbt test`, read `target/run_results.json` and write one row per test with `check_id` = DQ id (from test meta or name), `status`, `severity`, `rows_failed` | REQ-16, REQ-11 |
+| G-5 | `rows_checked`, `rows_failed` columns | not in `DQ_RESULTS_SCHEMA` | add both (nullable bigint); old rows stay valid | REQ-16 |
+| G-6 | Failed runs of dbt and promote visible in `ops.pipeline_runs` | failed `dbt run`/`dbt test` write only a `WAP_GATE` fail row (test) or nothing (run); `status = 'failed'` exists only for Bronze | write a `failed` row with `error_message` for every stage that raises | REQ-17 |
+| G-7 | Partitioning `run_date` / `metric_date` per contract | `append_arrow_to_iceberg` creates ops tables with `CREATE TABLE … AS SELECT`, unpartitioned | create the three tables with the contracted partition spec, or change the contract | REQ-18 |
+| G-8 | `fields` of the three `ops.*` views | `serving.yaml` lists `source_dataset` only (no `fields`), unlike `gold.*` views | list the columns of this spec so the BI smoke test can check them | REQ-18 |
+| G-9 | Telemetry write must not mask a stage result | `record_*` calls sit inside the stage's `try`; a failed ops write raises | wrap ops writes so a telemetry failure logs and continues | REQ-18 |
+| G-10 | Envelope `ts, run_id, job, layer, dataset, metric, value, unit, labels{}` of the previous spec | not implemented; the code uses wide tables | superseded by the three table specs above; the envelope remains only as the long layout of `ops.system_metrics` | — (superseded) |
 
 ## 📈 What DL-07 needs from `ops.*`
 Reference: `starter/infra/superset/register.py` data-health panels (read only). The starter's four panels and their project-team equivalent:
 
 | Starter panel | Source | Needs here | Available today? |
 |---|---|---|---|
-| DQ rule violations per rule id (bar) | `gold.dq_results` (`rule_id`, `violations`) | `ops.dq_results` `check_id`, `rows_failed`, `status`, `severity` | no: G-4, G-5 |
-| xG coverage and usability per season | `gold.dq_xg_seasons` | not an `ops.*` need; xG usability comes from the DQI-008 evidence and a Gold or silver view | no (outside DL-06; raise with dq-evidence and 03) |
+| DQ rule violations per rule id (bar) | `gold.dq_results` (`rule_id`, `violations`) | `ops.dq_results` `check_id`, `rows_failed`, `status`, `severity` | no: G-4, G-5 (`REQ-16`) |
+| xG coverage and usability per season | `gold.dq_xg_seasons` | not an `ops.*` need; xG usability comes from the `silver.dim_season` xG gate columns (DQI-008, `DQ-015`) | no (outside DL-06; `REQ-01`) |
 | Ingest checks: rows in, to bronze, to quarantine, sha256 | `ops.ingest_checks` | `ops.pipeline_runs` Bronze row (`records_in/out/rejected`) | yes for counts; no file hash column |
-| Pipeline runs, latest first | `ops.pipeline_runs` (`finished_at`, `asset`, `seconds`, `rows_out`) | `ops.pipeline_runs` (`ended_at`, `dataset`, `duration_s`, `records_out`) | partly: only 3 writers (G-2, G-3) |
+| Pipeline runs, latest first | `ops.pipeline_runs` (`finished_at`, `asset`, `seconds`, `rows_out`) | `ops.pipeline_runs` (`ended_at`, `dataset`, `duration_s`, `records_out`) | partly: only 3 writers (G-2, G-3: `REQ-17`) |
 
 DL-07 charts and the columns each reads (all four panels render from existing columns once G-2..G-5 land):
 | Chart | Table | Columns |
@@ -168,6 +168,6 @@ DL-07 charts and the columns each reads (all four panels render from existing co
 | WAP gate history | `ops.dq_results` | `recorded_at`, `status` where `check_id = 'WAP_GATE'` |
 | Freshness tile | `ops.pipeline_runs` | `max(ended_at)` where `layer = 'gold'`, `status = 'success'` |
 | Run log (latest first) | `ops.pipeline_runs` | `ended_at`, `job`, `dataset`, `status`, `duration_s`, `error_message` |
-| Container usage (line) | `ops.system_metrics` | `metric_ts`, `container`, `metric`, `value` (blocked by G-1) |
+| Container usage (line) | `ops.system_metrics` | `metric_ts`, `container`, `metric`, `value` (blocked by G-1, `REQ-19`) |
 
 `bi/superset/ops/` is empty today (DL-07 status `planned`).

@@ -25,7 +25,7 @@ artifact: DL-03 companion
 | `HY` / `AY`, `HR` / `AR`, `HF` / `AF` | `HomeYellow` / `AwayYellow`, `HomeRed` / `AwayRed`, `HomeFoul` / `AwayFoul` | |
 | `xGH` / `xGA` | `XGHome` / `XGAway` | DQI-001, DQI-008 |
 | `FTR` | `Result` | |
-| `ManagerStartDate`, `HomeAdvantageIndex` | not in the file | DQI-003: derived in `silver.dim_manager_tenure` and `gold.bq4_home_advantage_sprt` |
+| `ManagerStartDate`, `HomeAdvantageIndex` | not in the file | DQI-003, DQI-007: `tenure_start_date` from `DS-08` in `silver.dim_manager_tenure`; `home_advantage_index` in `gold.bq4_home_advantage_sprt` |
 | `var_incidents`, `var_outcome` | not in the file (`VAR` is Yes/No) | DQI-003 |
 | "65 columns" (Part 1 header) | `85` columns in the file | columns 66-85 are the trophy flags (DQI-002) |
 
@@ -37,8 +37,8 @@ artifact: DL-03 companion
 | 3 | `Month` | integer [1,12]; observed ok | `match_month` | 0 | 0.0 | 1..12 | all (`match_date`) | - | Month of the match date. |
 | 4 | `Day` | integer [1,31]; observed ok | `match_day` | 0 | 0.0 | 1..31 | all (`match_date`) | - | Day of the month of the match date. |
 | 5 | `WeekDay` | string enum; observed ok | `week_day` | 0 | 0.0 | 7 distinct | none | DQI-011 | Day of the week as written in the file. Disagrees with the date in part of the rows; silver keeps it, no BQ reads it. |
-| 6 | `Time` | string pattern; observed ok | `match_time` | 0 | 0.0 | 46 distinct | BQ-3, BQ-4 (kickoff order) | DQI-005 | Kickoff time, UK clock `HH:MM`. One row ends with a colon; staging applies `RTRIM(Time, ':')`. |
-| 7 | `Round` | number [1,38]; observed ok | `round_num` | 0 | 0.0 | 1..38 | none (not in `match_id`) | DQI-010 | Round number as recorded, 1-38. Not a matchweek from 2019-20; match order must come from kickoff time. |
+| 6 | `Time` | string pattern; observed ok | `match_time` | 0 | 0.0 | 46 distinct | BQ-3, BQ-4 (kickoff order) | DQI-005, DQI-011 | Kickoff time, UK clock `HH:MM`. One row ends with a colon; staging applies `RTRIM(Time, ':')`. From 2019-20 it follows `WeekDay`, not the date, so it is a tie-break only after the date. |
+| 7 | `Round` | number [1,38]; observed ok | `round_num` | 0 | 0.0 | 1..38 | none (not in `match_id`) | DQI-010 | Round number as recorded, 1-38. Not a matchweek from 2019-20; match order comes from the date, then kickoff time. |
 | 8 | `HomeTeam` | string; observed ok | `home_team_raw` | 0 | 0.0 | 46 distinct | all (`home_team_id`, `match_id`) | - | Home club, short name. 46 clubs; `slugify` makes `team_id`. |
 | 9 | `AwayTeam` | string; observed ok | `away_team_raw` | 0 | 0.0 | 46 distinct | all (`away_team_id`, `match_id`) | - | Away club, same names as HomeTeam. |
 | 10 | `HomeGoal` | integer [0,20]; observed ok | `home_goals` | 0 | 0.0 | 0..9 | BQ-1, BQ-3 | - | Full-time goals, home. FTHG in Part 1. |
@@ -47,12 +47,12 @@ artifact: DL-03 companion
 | 13 | `HomeGoal-HalfTime` | number [0,20]; observed ok | `home_goals_ht` | 0 | 0.0 | 0..5 | none | - | Half-time goals, home. |
 | 14 | `AwayGoal-HalfTime` | number [0,20]; observed ok | `away_goals_ht` | 0 | 0.0 | 0..5 | none | - | Half-time goals, away. |
 | 15 | `Result-HalfTime` | string enum; observed ok | `result_ht` | 0 | 0.0 | D 4023, H 3480, A 2377 | none | - | Half-time result H/D/A. |
-| 16 | `Attendance` | number [0,100000]; observed ok | `attendance` | 0 | 0.0 | 0..83014 | BQ-4 (`attendance`, `is_closed_doors`) | DQI-004, DQI-012 | Reported crowd. 0 = closed doors (`is_closed_doors`); some values repeat the previous row. |
-| 17 | `Referee` | string; observed ok | `raw_referee_name` | 0 | 0.0 | 85 distinct | BQ-2 (`referee_id` via `bridge_referee_name`) | - | Referee of the match (name text, never printed here). Spelling variants normalised in silver; see Q-01 in `AGENTS.md`. |
+| 16 | `Attendance` | number [0,100000]; observed ok | `attendance` | 0 | 0.0 | 0..83014 | BQ-4 (`attendance`) | DQI-004, DQI-012, DQI-013 | Reported crowd. Not a closed-doors flag: 86 restart matches of 2019-20 played behind closed doors carry a crowd above 0 (DQI-013); closed doors come from the crowd calendar (`crowd_regime`). Some values repeat the previous row (DQI-012). |
+| 17 | `Referee` | string; observed ok | `raw_referee_name` | 0 | 0.0 | 85 distinct | BQ-2 (`referee_id` via `bridge_referee_name`) | - | Referee of the match (name text, never printed here). Spelling variants normalised in silver; 85 raw names give 85 `referee_id`, no variants (DQ-028, Q-01 closed in `AGENTS.md`). |
 | 18 | `HomeShot` | number [0,]; observed ok | `home_shots` | 0 | 0.0 | 0..43 | BQ-1, BQ-3 (`shot_conversion`) | DQI-006 | Shots, home. HS in Part 1. |
 | 19 | `AwayShot` | number [0,]; observed ok | `away_shots` | 0 | 0.0 | 0..37 | BQ-1, BQ-3 | DQI-006 | Shots, away. AS in Part 1. |
-| 20 | `HomeOnTargetShot` | number [0,]; observed ok | `home_shots_on_target` | 0 | 0.0 | 0..24 | BQ-1 (`total_sot`), BQ-3 | DQI-006 | Shots on target, home. HST in Part 1; exceeds shots in 3 matches (any side). |
-| 21 | `AwayOnTargetShot` | number [0,]; observed ok | `away_shots_on_target` | 0 | 0.0 | 0..20 | BQ-1 (`total_sot`), BQ-3 | DQI-006 | Shots on target, away. AST in Part 1. |
+| 20 | `HomeOnTargetShot` | number [0,]; observed ok | `home_shots_on_target` | 0 | 0.0 | 0..24 | BQ-1 (`total_sot`), BQ-3 | DQI-006, DQI-014 | Shots on target, home. HST in Part 1; exceeds shots in 3 matches (any side). Share on target drops by a step at 2013-14: standardise within season. |
+| 21 | `AwayOnTargetShot` | number [0,]; observed ok | `away_shots_on_target` | 0 | 0.0 | 0..20 | BQ-1 (`total_sot`), BQ-3 | DQI-006, DQI-014 | Shots on target, away. AST in Part 1. Same 2013-14 step as the home column. |
 | 22 | `HomeFoul` | number [0,]; observed ok | `home_fouls` | 0 | 0.0 | 0..33 | BQ-1, BQ-2 | - | Fouls committed, home. HF in Part 1. |
 | 23 | `AwayFoul` | number [0,]; observed ok | `away_fouls` | 0 | 0.0 | 1..29 | BQ-1, BQ-2 | - | Fouls committed, away. AF in Part 1. |
 | 24 | `HomeCorner` | number [0,]; observed ok | `home_corners` | 0 | 0.0 | 0..20 | none | - | Corners, home. |
@@ -61,8 +61,8 @@ artifact: DL-03 companion
 | 27 | `AwayYellow` | number [0,15]; observed ok | `away_yellow` | 0 | 0.0 | 0..9 | BQ-1, BQ-2 | - | Yellow cards, away. AY in Part 1. |
 | 28 | `HomeRed` | number [0,6]; observed ok | `home_red` | 0 | 0.0 | 0..3 | BQ-1, BQ-2 | - | Red cards, home. HR in Part 1. |
 | 29 | `AwayRed` | number [0,6]; observed ok | `away_red` | 0 | 0.0 | 0..2 | BQ-1, BQ-2 | - | Red cards, away. AR in Part 1. |
-| 30 | `XGHome` | number | null [0,]; observed ok | `xg_home` | 7,022 | 71.1 | 0..5.9 | BQ-1 (`xg_total`, `has_xg_data`) | DQI-001, DQI-008 | Expected goals, home. NULL before 2018-19 (never impute); from 2019-20 values are misaligned. |
-| 31 | `XGAway` | number | null [0,]; observed ok | `xg_away` | 7,023 | 71.1 | 0..5.9 | BQ-1 (`xg_total`, `has_xg_data`) | DQI-001, DQI-008 | Expected goals, away. 1 row has XGHome present and XGAway null (DQ-006). |
+| 30 | `XGHome` | number or null [0,]; observed ok | `xg_home` | 7,022 | 71.1 | 0..5.9 | BQ-1 (`xg_total`, `has_xg_data`) | DQI-001, DQI-008 | Expected goals, home. NULL before 2018-19 (never impute); from 2019-20 values are misaligned. |
+| 31 | `XGAway` | number or null [0,]; observed ok | `xg_away` | 7,023 | 71.1 | 0..5.9 | BQ-1 (`xg_total`, `has_xg_data`) | DQI-001, DQI-008 | Expected goals, away. 1 row has XGHome present and XGAway null (DQ-006). |
 | 32 | `SeasonPosHome` | not in schema (drift field) | `season_pos_home` | 0 | 0.0 | 1..20 | none | DQI-002, DQI-009 | End-of-season column `SeasonPosHome` (home club). End-of-season value repeated on every match row; isolated in `silver.fact_team_season_summary`. |
 | 33 | `SeasonPlayedHome` | not in schema (drift field) | `season_played_home` | 0 | 0.0 | 38..38 | none | DQI-002, DQI-009 | End-of-season column `SeasonPlayedHome` (home club). End-of-season value repeated on every match row; isolated in `silver.fact_team_season_summary`. |
 | 34 | `SeasonWinHome` | not in schema (drift field) | `season_win_home` | 0 | 0.0 | 1..32 | none | DQI-002, DQI-009 | End-of-season column `SeasonWinHome` (home club). End-of-season value repeated on every match row; isolated in `silver.fact_team_season_summary`. |
@@ -93,9 +93,9 @@ artifact: DL-03 companion
 | 59 | `AwayManager` | string; observed ok | `away_manager_raw` | 0 | 0.0 | 157 distinct | BQ-3 | DQI-007 | Away manager as recorded in the file. |
 | 60 | `HomeTrophies` | not in schema (drift field) | `home_trophies` | 0 | 0.0 | 0..4 | none | DQI-002 | Count of trophies won by the club in the season. End-of-season value repeated on every match row; isolated in `silver.fact_team_season_summary`. |
 | 61 | `AwayTrophies` | not in schema (drift field) | `away_trophies` | 0 | 0.0 | 0..4 | none | DQI-002 | Count of trophies won by the club in the season. End-of-season value repeated on every match row; isolated in `silver.fact_team_season_summary`. |
-| 62 | `HomeForm` | string | null; observed ok | not used | 20 | 0.2 | 286 distinct | none | - | Last results string of the home club before the match. Empty at a club's first match in the file. |
-| 63 | `AwayForm` | string | null; observed ok | not used | 26 | 0.3 | 292 distinct | none | - | Last results string of the away club before the match. |
-| 64 | `H2HForm` | string | null; observed ok | not used | 797 | 8.1 | 361 distinct | none | - | Last meetings string of the two clubs before the match. Empty when the clubs have not met before in the file. |
+| 62 | `HomeForm` | string or null; observed ok | not used | 20 | 0.2 | 286 distinct | none | - | Last results string of the home club before the match. Empty at a club's first match in the file. |
+| 63 | `AwayForm` | string or null; observed ok | not used | 26 | 0.3 | 292 distinct | none | - | Last results string of the away club before the match. |
+| 64 | `H2HForm` | string or null; observed ok | not used | 797 | 8.1 | 361 distinct | none | - | Last meetings string of the two clubs before the match. Empty when the clubs have not met before in the file. |
 | 65 | `VAR` | string enum; observed ok | `is_var_match` | 0 | 0.0 | No 7220, Yes 2660 | none directly (era from `season_id`) | DQI-003 | Yes when VAR was in use. Only Yes/No; no `var_incidents` or `var_outcome` columns. |
 | 66 | `PremierLeagueHome` | not in schema (drift field) | `pl_winner_home` | 0 | 0.0 | No 9386, Yes 494 | none | DQI-002 | Yes/No: club won this competition in the season. End-of-season value repeated on every match row; isolated in `silver.fact_team_season_summary`. |
 | 67 | `PremierLeagueAway` | not in schema (drift field) | `pl_winner_away` | 0 | 0.0 | No 9386, Yes 494 | none | DQI-002 | Yes/No: club won this competition in the season. End-of-season value repeated on every match row; isolated in `silver.fact_team_season_summary`. |
@@ -122,5 +122,5 @@ artifact: DL-03 companion
 - Null counts are non-zero only for `XGHome` (`7,022`), `XGAway` (`7,023`), `HomeForm` (`20`), `AwayForm` (`26`), `H2HForm` (`797`). Every other column is complete.
 - Columns used by at least one BQ: `27` of `85`. Columns used by no BQ: `58`.
 - Columns in the schema whose observed values all conform: `41` of `41`.
-- Quick checks behind defect ids (DuckDB over the same file): `Attendance = 0` in `363` rows (DQI-004); `Time` ends with a colon in `1` row (DQI-005); shots on target above shots in `3` rows (DQI-006); first `VAR = 'Yes'` season `2019-20`; first non-null `XGHome` season `2018-19` (DQI-001).
-- Defect ids DQI-007..012 are measured by the dq-evidence work and logged in `issues.md`; this file only points at the column they hit.
+- Quick checks behind defect ids (DuckDB over the same file): `Attendance = 0` in `363` rows (DQI-004; not the closed-doors count, which is `387` by the crowd calendar, DQI-013); `Time` ends with a colon in `1` row (DQI-005); shots on target above shots in `3` rows (DQI-006); first `VAR = 'Yes'` season `2019-20`; first non-null `XGHome` season `2018-19` (DQI-001).
+- Defect ids DQI-007..014 are measured and logged in `issues.md`; this file only points at the column they hit.
