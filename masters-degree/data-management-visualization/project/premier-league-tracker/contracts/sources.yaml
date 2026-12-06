@@ -147,3 +147,72 @@ sources:
       - Schema-only in Phase 1; not ingested until Phase 2 (--profile streaming)
     status: planned
     owner: 02-data-layer
+
+  - id: DS-08
+    phase: 1
+    name: English Wikipedia Premier League season articles, section "Managerial changes"
+    domain: manager
+    mode: batch
+    access: scrape
+    url: https://en.wikipedia.org/wiki/{YYYY}%E2%80%93{YY}_{FA_Premier_League|Premier_League}
+    url_notes:
+      - One article per season, 26 pages (2000-01..2025-26); title "YYYY–YY FA Premier League" up to 2006-07, "YYYY–YY Premier League" from 2007-08 (en dash U+2013).
+      - Parsed: every wikitable between the heading id "Managerial_changes" and the next heading; one row per change (team, outgoing manager, manner of departure, date of vacancy, position in table, incoming manager, date of appointment).
+      - Pinned text of a row: https://en.wikipedia.org/w/index.php?oldid={revision_id}
+    terms: CC BY-SA 4.0. Attribute "Wikipedia contributors", article title, and the oldid URL of the parsed revision on every dashboard page that shows manager fields; tables that copy page text (names, manner) are adaptations shared under CC BY-SA 4.0.
+    access_policy:
+      - Read the /wiki/ HTML page (not the action API); one request at a time, at least 2 s between requests.
+      - Retry only on 429/500/502/503/504 with exponential backoff (5, 10, 20, 40 s), then fail the run.
+      - Descriptive User-Agent naming the client and the project type (non-commercial coursework); never a personal name or e-mail.
+      - Cache raw HTML outside Git; a page is fetched once per revision and later runs parse the cache.
+    pinning:
+      revision_id: read from the page (`"wgRevisionId":<n>`), stored per page in the fetch manifest and on every Bronze row as `_revision_id` (DL-04).
+      rule: Compare revision ids before comparing counts across runs; a newer revision is a new source version.
+      pinned_revisions:   # parsed by the reference run (fetched 2026-12-01T17:32:50Z..17:33:44Z UTC)
+        "2000-01": 1371813087
+        "2001-02": 1377477843
+        "2002-03": 1384505570
+        "2003-04": 1377475949
+        "2004-05": 1377460135
+        "2005-06": 1379044704
+        "2006-07": 1386821162
+        "2007-08": 1384509247
+        "2008-09": 1386715734
+        "2009-10": 1378398479
+        "2010-11": 1386946937
+        "2011-12": 1386951607
+        "2012-13": 1388014945
+        "2013-14": 1388327983
+        "2014-15": 1386681979
+        "2015-16": 1389066107
+        "2016-17": 1386694186
+        "2017-18": 1378397285
+        "2018-19": 1388134856
+        "2019-20": 1386500947
+        "2020-21": 1388358177
+        "2021-22": 1383732454
+        "2022-23": 1376677138
+        "2023-24": 1385234693
+        "2024-25": 1385234983
+        "2025-26": 1387837949
+    classification: REAL
+    v3:
+      volume: 278 parsed change rows x 11 cols from 26 of 26 season pages (3..22 rows per season); 26 HTML pages = 22,493,693 bytes; 42 clubs (all map to a DS-01 team_id)
+      velocity: Seasonal batch; pages are volunteer-edited, so re-fetch only to adopt a new pinned revision
+      variety: Semi-structured HTML wikitables with rowspans, footnote marks and free-text dates ("1st June 2000") normalized to ISO dates
+    contract: contracts/schemas/wiki_manager_changes.schema.json
+    used_for:
+      - BQ-3 manager tenures and in-season change events (silver.dim_manager, silver.dim_manager_tenure); replaces Zenodo HomeManager/AwayManager (DQI-007)
+    known_gaps:
+      - Lists changes only while the club is a Premier League member; changes during non-EPL seasons are absent (21 consecutive-row name breaks for a club, all across a non-EPL season)
+      - 4 clubs (blackpool, coventry, ipswich, luton) have no row in any of their EPL seasons; the manager identity of such spells is not in DS-08
+      - 47 caretaker spells that hold at least one match are not listed as rows (match between vacancy_date and appointment_date of one row)
+      - position is empty in 29 rows; "Pre-season" in 72 rows
+    measured: |
+      -- DuckDB on bronze.wiki_manager_changes (+ fetch manifest)
+      SELECT count(*), count(DISTINCT season_id), count(DISTINCT team) FROM bronze.wiki_manager_changes;          -- 278, 26, 42
+      SELECT count(*) FILTER (WHERE vacancy_date IS NULL), count(*) FILTER (WHERE appointment_date IS NULL),
+             count(*) FILTER (WHERE appointment_date < vacancy_date) FROM bronze.wiki_manager_changes;          -- 0, 0, 0
+      SELECT count(*) FILTER (WHERE incoming_interim), count(*) FILTER (WHERE outgoing_interim) FROM bronze.wiki_manager_changes;  -- 40, 31
+    status: active
+    owner: 02-data-layer
