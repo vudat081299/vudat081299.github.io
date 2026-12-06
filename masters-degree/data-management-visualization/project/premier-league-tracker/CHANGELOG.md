@@ -8,6 +8,15 @@ Append-only, newest first.
 - Impact: ...
 ```
 
+## ✨ 2026-12-03 · silver, gold & dagster v0.4.0 · MINOR
+- Changes:
+  - Implemented `dbt-duckdb` project (`dbt/dbt_project.yml`, `dbt/profiles.yml`, `dbt/macros/{generate_schema_name,iceberg_table,slugify}.sql`) with two-step transaction `DROP` + `CREATE` for Polaris Iceberg idempotency and `local_test` offline profile.
+  - Built Silver Star Schema (`stg_zenodo_epl_matches`, `dim_season`, `dim_team`, `bridge_referee_name`, `dim_referee`, `dim_manager`, `dim_manager_tenure`, `fact_match`, `fact_team_match`, `fact_team_season_summary`) and Gold marts (`bq1_match_outliers`, `bq2_referee_anom`, `bq4_home_advantage_sprt`, `dataset_meta`) plus singular/schema DQ tests (`46` tests).
+  - Implemented `pipelines/analytics/bq3_cusum.py` (chronological resetting CUSUM with `gold.bq3_team_cusum` metadata registration) and `pipelines/transform/run_dbt.py` (Polaris `svc_transform` runner + WAP gate + `gold_staging` → `gold` promotion).
+  - Wired Dagster assets, `season_refresh_job`, `weekly_iceberg_maintenance_schedule`, and `pipeline_alert_sensor` in `pipelines/dagster/definitions.py` and `pipelines/maintenance/iceberg_maintenance.py`.
+  - Updated `infra/docker-compose.yml`, `Makefile`, `docs/02-data-layer/issues.md` (`DQI-006`), and added `tests/{analytics,transform,bi}/`.
+- Impact: End-to-end Bronze → Silver → Gold → BI RBAC pipeline verified on 9,880 real Zenodo matches in Polaris Iceberg.
+
 ## ✨ 2026-12-02 · schema & docs v0.3.0 · MAJOR
 - Changes:
   - Aligned data model, contracts, and architecture docs to the Part 1 match-level scope (`2000–2026`, `26` seasons, `9,880` matches, `85` columns from Zenodo `10.5281/zenodo.22055597`) and four analytical methods (`BQ-1` Outlier Detection, `BQ-2` ANOM, `BQ-3` CUSUM, `BQ-4` SPRT).

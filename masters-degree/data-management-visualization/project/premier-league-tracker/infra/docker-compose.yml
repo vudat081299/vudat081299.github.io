@@ -64,6 +64,9 @@ services:
       MINIO_TRANSFORM_SECRET: ${MINIO_TRANSFORM_SECRET}
       MINIO_BI_KEY: ${MINIO_BI_KEY}
       MINIO_BI_SECRET: ${MINIO_BI_SECRET}
+      PYTHONPATH: /app
+      DBT_PROJECT_DIR: /app/dbt
+      DBT_PROFILES_DIR: /app/dbt
     volumes:
       - ./minio/init.sh:/init.sh:ro
     entrypoint: ["/bin/sh", "/init.sh"]
@@ -146,6 +149,9 @@ services:
       MINIO_TRANSFORM_SECRET: ${MINIO_TRANSFORM_SECRET}
       MINIO_BI_KEY: ${MINIO_BI_KEY}
       MINIO_BI_SECRET: ${MINIO_BI_SECRET}
+      PYTHONPATH: /app
+      DBT_PROJECT_DIR: /app/dbt
+      DBT_PROFILES_DIR: /app/dbt
       ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
     volumes:
       - ../pipelines:/app/pipelines:ro
@@ -186,6 +192,9 @@ services:
       MINIO_TRANSFORM_SECRET: ${MINIO_TRANSFORM_SECRET}
       MINIO_BI_KEY: ${MINIO_BI_KEY}
       MINIO_BI_SECRET: ${MINIO_BI_SECRET}
+      PYTHONPATH: /app
+      DBT_PROJECT_DIR: /app/dbt
+      DBT_PROFILES_DIR: /app/dbt
       ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
     volumes:
       - ../pipelines:/app/pipelines:ro
@@ -251,6 +260,9 @@ services:
       MINIO_TRANSFORM_SECRET: ${MINIO_TRANSFORM_SECRET}
       MINIO_BI_KEY: ${MINIO_BI_KEY}
       MINIO_BI_SECRET: ${MINIO_BI_SECRET}
+      PYTHONPATH: /app
+      DBT_PROJECT_DIR: /app/dbt
+      DBT_PROFILES_DIR: /app/dbt
     volumes:
       - ../pipelines:/app/pipelines
       - ../dbt:/app/dbt

@@ -1,7 +1,7 @@
 COMPOSE := docker compose --env-file .env -f infra/docker-compose.yml
 COMPOSE_STREAM := $(COMPOSE) -f infra/docker-compose.streaming.yml
 
-.PHONY: help validate-infra up up-streaming down ps logs init-polaris backup-catalog fetch-data ingest-bronze test-ingestion
+.PHONY: help validate-infra up up-streaming down ps logs init-polaris backup-catalog fetch-data ingest-bronze transform dbt-parse test-ingestion test-transform test-analytics test-bi test-all
 
 help: ## List available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-16s %s\n", $$1, $$2}'
@@ -19,8 +19,26 @@ fetch-data: ## Download DS-01..DS-06 batch sources into gitignored data/raw/
 ingest-bronze: ## Validate and load DS-01..DS-06 from data/raw/ into Polaris Bronze
 	@$(COMPOSE) --profile cli run --rm --no-deps pipeline python3 -m pipelines.ingestion.run_all
 
+transform: ## Run dbt Silver + Gold Staging, Python CUSUM, WAP gate, and promote Gold
+	@$(COMPOSE) --profile cli run --rm --no-deps pipeline python3 -m pipelines.transform.run_dbt
+
+dbt-parse: ## Validate dbt project syntax and DAG
+	@$(COMPOSE) --profile cli run --rm --no-deps pipeline python3 -m pipelines.transform.run_dbt parse
+
 test-ingestion: ## Run Bronze ingestion & quarantine unit/integration tests
 	@$(COMPOSE) --profile cli run --rm --no-deps pipeline python3 -m pytest -q /app/tests/ingestion
+
+test-transform: ## Run Silver/Gold dbt idempotency & schema tests
+	@$(COMPOSE) --profile cli run --rm --no-deps pipeline python3 -m pytest -q /app/tests/transform
+
+test-analytics: ## Run BQ-3 CUSUM unit & anti-leakage tests
+	@$(COMPOSE) --profile cli run --rm --no-deps pipeline python3 -m pytest -q /app/tests/analytics
+
+test-bi: ## Run Polaris svc_bi RBAC & Gold serving smoke tests
+	@$(COMPOSE) --profile cli run --rm --no-deps pipeline python3 -m pytest -q /app/tests/bi
+
+test-all: ## Run all unit & integration tests
+	@$(COMPOSE) --profile cli run --rm --no-deps pipeline python3 -m pytest -q /app/tests
 
 up: ## Start Phase 1 Lakehouse stack (MinIO, Postgres, Polaris, Dagster, Superset)
 	@$(COMPOSE) up -d --build
