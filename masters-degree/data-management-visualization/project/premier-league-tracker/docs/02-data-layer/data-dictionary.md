@@ -47,7 +47,7 @@ artifact: DL-03 companion
 | 13 | `HomeGoal-HalfTime` | number [0,20]; observed ok | `home_goals_ht` | 0 | 0.0 | 0..5 | none | - | Half-time goals, home. |
 | 14 | `AwayGoal-HalfTime` | number [0,20]; observed ok | `away_goals_ht` | 0 | 0.0 | 0..5 | none | - | Half-time goals, away. |
 | 15 | `Result-HalfTime` | string enum; observed ok | `result_ht` | 0 | 0.0 | D 4023, H 3480, A 2377 | none | - | Half-time result H/D/A. |
-| 16 | `Attendance` | number [0,100000]; observed ok | `attendance` | 0 | 0.0 | 0..83014 | BQ-4 (`attendance`) | DQI-004, DQI-012, DQI-013 | Reported crowd. Not a closed-doors flag: 86 restart matches of 2019-20 played behind closed doors carry a crowd above 0 (DQI-013); closed doors come from `crowd_regime` (dated windows, plus `Attendance > 0` inside the December 2020 window); 2 May 2021 matches with crowds carry 0. Some values repeat the previous row (DQI-012). |
+| 16 | `Attendance` | number [0,100000]; observed ok | `attendance` | 0 | 0.0 | 0..83014 | BQ-4 (`attendance`) | DQI-004, DQI-012, DQI-013 | Reported crowd. Not a closed-doors flag: 86 restart matches of 2019-20 played behind closed doors carry a crowd above 0 (DQI-013); closed doors come from `crowd_regime` (match date only); inside the December 2020 and May 2021 `limited` windows a 0 is not reliable (at least 6 matches with cited crowds carry 0, DQI-013). Some values repeat the previous row (DQI-012). |
 | 17 | `Referee` | string; observed ok | `raw_referee_name` | 0 | 0.0 | 85 distinct | BQ-2 (`referee_id` via `bridge_referee_name`) | - | Referee of the match (name text, never printed here). Spelling variants normalised in silver; 85 raw names give 85 `referee_id`, no variants (DQ-028, Q-01 closed in `AGENTS.md`). |
 | 18 | `HomeShot` | number [0,]; observed ok | `home_shots` | 0 | 0.0 | 0..43 | BQ-1, BQ-3 (`shot_conversion`) | DQI-006 | Shots, home. HS in Part 1. |
 | 19 | `AwayShot` | number [0,]; observed ok | `away_shots` | 0 | 0.0 | 0..37 | BQ-1, BQ-3 | DQI-006 | Shots, away. AS in Part 1. |
@@ -61,7 +61,7 @@ artifact: DL-03 companion
 | 27 | `AwayYellow` | number [0,15]; observed ok | `away_yellow` | 0 | 0.0 | 0..9 | BQ-1, BQ-2 | - | Yellow cards, away. AY in Part 1. |
 | 28 | `HomeRed` | number [0,6]; observed ok | `home_red` | 0 | 0.0 | 0..3 | BQ-1, BQ-2 | - | Red cards, home. HR in Part 1. |
 | 29 | `AwayRed` | number [0,6]; observed ok | `away_red` | 0 | 0.0 | 0..2 | BQ-1, BQ-2 | - | Red cards, away. AR in Part 1. |
-| 30 | `XGHome` | number or null [0,]; observed ok | `xg_home` | 7,022 | 71.1 | 0..5.9 | BQ-1 (`xg_total`, `has_xg_data`) | DQI-001, DQI-008 | Expected goals, home. NULL before 2018-19 (never impute); from 2019-20 values are misaligned. |
+| 30 | `XGHome` | number or null [0,]; observed ok | `xg_home` | 7,022 | 71.1 | 0..5.9 | BQ-1 (`xg_total`, `has_xg_data`) | DQI-001, DQI-008 | Expected goals, home. NULL before 2018-19 (never impute); from 2019-20 values are not attributable to their match (DQI-008). |
 | 31 | `XGAway` | number or null [0,]; observed ok | `xg_away` | 7,023 | 71.1 | 0..5.9 | BQ-1 (`xg_total`, `has_xg_data`) | DQI-001, DQI-008 | Expected goals, away. 1 row has XGHome present and XGAway null (DQ-006). |
 | 32 | `SeasonPosHome` | not in schema (drift field) | `season_pos_home` | 0 | 0.0 | 1..20 | none | DQI-002, DQI-009 | End-of-season column `SeasonPosHome` (home club). End-of-season value repeated on every match row; isolated in `silver.fact_team_season_summary`. |
 | 33 | `SeasonPlayedHome` | not in schema (drift field) | `season_played_home` | 0 | 0.0 | 38..38 | none | DQI-002, DQI-009 | End-of-season column `SeasonPlayedHome` (home club). End-of-season value repeated on every match row; isolated in `silver.fact_team_season_summary`. |
@@ -122,5 +122,5 @@ artifact: DL-03 companion
 - Null counts are non-zero only for `XGHome` (`7,022`), `XGAway` (`7,023`), `HomeForm` (`20`), `AwayForm` (`26`), `H2HForm` (`797`). Every other column is complete.
 - Columns used by at least one BQ: `27` of `85`. Columns used by no BQ: `58`.
 - Columns in the schema whose observed values all conform: `41` of `41`.
-- Quick checks behind defect ids (DuckDB over the same file): `Attendance = 0` in `363` rows (DQI-004; not the closed-doors count, which is `447` by `crowd_regime`, DQI-013); `Time` ends with a colon in `1` row (DQI-005); shots on target above shots in `3` rows (DQI-006); first `VAR = 'Yes'` season `2019-20`; first non-null `XGHome` season `2018-19` (DQI-001).
+- Quick checks behind defect ids (DuckDB over the same file): `Attendance = 0` in `363` rows (DQI-004; not the closed-doors count, which is `387` by `crowd_regime`, DQI-013); `Time` ends with a colon in `1` row (DQI-005); shots on target above shots in `3` rows (DQI-006); first `VAR = 'Yes'` season `2019-20`; first non-null `XGHome` season `2018-19` (DQI-001).
 - Defect ids DQI-007..014 are measured and logged in `issues.md`; this file only points at the column they hit.

@@ -8,6 +8,14 @@ Append-only, newest first.
 - Impact: ...
 ```
 
+## 🩹 2026-12-06 · data layer v0.5.2 · PATCH
+- Changes:
+  - Crowd regime from the match date only (`DQI-013`): `capped` renamed `limited` and covers both partial-crowd windows in full, because the file records `0` for matches that had crowds (sources cited in `DQI-013`); totals `closed_doors` `387`, `limited` `85`, `normal` `9,408`.
+  - Recounted against the new regime: `DQ-025` `86`, `DQ-026` current build `148` (`86` + `62`), `DQI-004` `177` / `148`, `AC-21`, `REQ-07`; `DQ-024` stays `514` and checks the date windows on staging; `Q-03` asks how `BQ-4` treats `limited`.
+  - `DQI-007`: Zenodo names behave like a calendar-year snapshot back-dated to January (`37` of `59` pre-season appointments shown before the appointment), with a reproduce query.
+  - `silver.int_team_match_base` added to Tables by Layer and to `REQ-04`; reference SQL uses a temp macro; no `;` in SQL comments; no `|` inside table cells.
+- Impact: BE (`03`) re-reads `REQ-04` and `REQ-07`; no code, `serving.yaml`, or `datasets.yaml` change in this release.
+
 ## 🩹 2026-12-06 · data layer v0.5.1 · PATCH
 - Changes:
   - Crowd regime from match dates (`DQI-013`): `447` closed doors, `25` capped, `9,408` normal; `DQ-026` current build `88`, `DQ-025` `88` (`86` + `2`); window dates pending a pinned source (`Q-02`).

@@ -1,6 +1,6 @@
 ---
 domain: 02-data-layer
-version: 0.5.1
+version: 0.5.2
 updated: 2026-12-06
 ---
 # 🧊 AGENTS.md · 02 Data Layer & Governance
@@ -55,8 +55,8 @@ Keep Lakehouse data traceable, validated, and observable across Zenodo source co
 
 ## ❓ Open Questions
 - Q-01 (closed): referee audit found `85` raw names, `85` canonical `referee_id`, `0` spelling variants; `silver.bridge_referee_name` needs no merge rows (`DQ-028`).
-- Q-02: Which pinned reference source (`DS-xx` id) cites the crowd window dates behind `crowd_regime` (`REQ-07`)? Until then the dates are a reference only.
-- Q-03: BQ-4: count the `25` capped matches of `2020-21` (`5` December, `20` May) as fanless, as crowd matches, or as a separate group?
+- Q-02: Which pinned reference source (`DS-xx` id) cites the crowd window dates behind `crowd_regime` (`REQ-07`)? Cited so far, not pinned: fans returned from Matchweek 11 (https://www.premierleague.com/news/1924351) and the match records listed in `DQI-013`. Until then the dates are a reference only.
+- Q-03: BQ-4: treat the `85` `limited` matches of `2020-21` (`65` December, `20` May) as their own group, or exclude them?
 - Q-04: BQ-1: no season has usable xG; confirm the xG axis is replaced by shots on target (`REQ-01`, `REQ-02`).
 - Q-05: Season standings: model official points deductions, or publish results-only `points_from_results` (`REQ-06`)?
 - Q-06: `DS-08` fetch: which public project repository URL replaces `<project-repository-URL>` in the Wikimedia User-Agent?

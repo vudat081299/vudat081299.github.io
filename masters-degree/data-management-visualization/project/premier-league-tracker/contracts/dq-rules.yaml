@@ -257,10 +257,10 @@ rules:
     dataset: staging.stg_zenodo_epl_matches  # needs _source_row_num (file order); moves to silver.fact_match.is_attendance_repeated after REQ-14
     columns: [_source_row_num, home_team_id, attendance, match_date]
     dimension: validity
-    description: non-zero attendance equal to the previous file row's for a different home club, outside crowd_regime = 'capped' (source defect, flagged)
-    check: attendance > 0 AND attendance = LAG(attendance) OVER (ORDER BY _source_row_num) AND home_team_id <> LAG(home_team_id) AND crowd_regime <> 'capped'
+    description: non-zero attendance equal to the previous file row's for a different home club, outside the limited crowd windows 2020-12-02..2021-01-03 and 2021-05-17..2021-05-23 (source defect, flagged)
+    check: attendance > 0 AND attendance = LAG(attendance) OVER (ORDER BY _source_row_num) AND home_team_id <> LAG(home_team_id) AND NOT (match_date BETWEEN '2020-12-02' AND '2021-01-03' OR match_date BETWEEN '2021-05-17' AND '2021-05-23')
     severity: warn
-    expected_violations: 514  # 2009-10 3, 2019-20 172, 2021-22 34, 2023-24 83, 2024-25 110, 2025-26 112 (7 cap values in 2020-21 excluded)
+    expected_violations: 514  # 2009-10 3, 2019-20 172, 2021-22 34, 2023-24 83, 2024-25 110, 2025-26 112 (7 cap values inside the limited windows of 2020-21 excluded)
     guards: [DQI-012]
     implemented_by: ""
     requirement: REQ-08
@@ -270,10 +270,10 @@ rules:
     dataset: silver.fact_match
     columns: [match_date, crowd_regime, attendance]
     dimension: validity
-    description: attendance disagrees with crowd_regime (source defect, flagged) - a crowd recorded for a closed_doors match, or 0 recorded for a capped match
-    check: (crowd_regime = 'closed_doors' AND attendance > 0) OR (crowd_regime = 'capped' AND attendance = 0)
+    description: attendance disagrees with crowd_regime (source defect, flagged) - a crowd recorded for a closed_doors match, or 0 recorded for a normal match; limited matches are not checked (a 0 there is not reliable, DQI-013)
+    check: (crowd_regime = 'closed_doors' AND attendance > 0) OR (crowd_regime = 'normal' AND attendance = 0)
     severity: warn
-    expected_violations: 88  # 86 closed_doors with a crowd, all in the 2019-20 restart (2020-06-17..2020-07-26, max 63,328); 2 capped with 0 in the May 2021 window (match pages list 3,387 and 5,096)
+    expected_violations: 86  # 86 closed_doors with a crowd, all in the 2019-20 restart (2020-06-17..2020-07-26, max 63,328); 0 normal with 0
     guards: [DQI-013, DQI-004]
     implemented_by: ""
     requirement: REQ-07
@@ -284,12 +284,12 @@ rules:
     columns: [match_date, crowd_regime, is_closed_doors]
     dimension: consistency
     description: >-
-      is_closed_doors follows crowd_regime, not Attendance alone. crowd_regime: normal outside 2020-06-17..2021-05-23; inside it
-      closed_doors, except 2020-12-02..2021-01-03 (capped when attendance > 0, Tier 1/2 grounds only) and 2021-05-17..2021-05-23 (all capped).
+      is_closed_doors follows crowd_regime, never Attendance. crowd_regime from the match date only: limited in 2020-12-02..2021-01-03
+      and 2021-05-17..2021-05-23; closed_doors in 2020-06-17..2021-05-23 outside those windows; normal otherwise.
       Window dates are a reference pending a cited, pinned source (Q-02 in docs/02-data-layer/AGENTS.md).
     check: is_closed_doors IS DISTINCT FROM (crowd_regime = 'closed_doors')
     severity: error
-    expected_violations: 0  # after REQ-07 (closed_doors 447, capped 25, normal 9,408); current_build (is_closed_doors = attendance = 0): 88 = 86 closed_doors matches with attendance > 0 not flagged + 2 capped May 2021 matches with attendance 0 flagged
+    expected_violations: 0  # after REQ-07 (closed_doors 387, limited 85, normal 9,408); current_build (is_closed_doors = attendance = 0): 148 = 86 closed_doors matches with attendance > 0 not flagged + 62 limited matches with attendance 0 flagged (0 normal flagged)
     guards: [DQI-013, DQI-004]
     implemented_by: ""
     requirement: REQ-07
