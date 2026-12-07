@@ -2005,7 +2005,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     <article class="key"><h3><span class="ix">01</span>Trước NoSQL</h3><p>RDBMS gánh cả giao dịch (OLTP: rất nhiều lệnh đọc ghi nhỏ) lẫn phân tích (OLAP: truy vấn gộp lớn trên kho dữ liệu). Kho ấy dựng theo star schema (một bảng sự kiện nối các bảng chiều) hoặc cube (số liệu gộp sẵn theo nhiều chiều). Một kiến trúc cho mọi tải: “one size fits all”.</p></article>
     <article class="key"><h3><span class="ix">02</span>Một cỡ hết vừa</h3><p>Stonebraker và Çetintemel (ICDE 2005): thị trường sẽ vỡ thành nhiều engine độc lập, mỗi engine hợp một kiểu ứng dụng.</p></article>
     <article class="key"><h3><span class="ix">03</span>Web cần gì</h3><ul><li>Mở rộng ngang bằng máy rẻ, co giãn</li><li>Phân tán địa lý, sẵn sàng cao</li><li>Lược đồ linh hoạt cho dữ liệu bán cấu trúc</li></ul></article>
-    <article class="key"><h3><span class="ix">04</span>Web không luôn cần</h3><p>Giao dịch ACID (trọn vẹn, nhất quán theo ràng buộc dữ liệu, cô lập, bền), nhất quán mạnh giữa các bản sao, truy vấn phức tạp. Bỏ bớt là đổi được quy mô: nhiều hệ chỉ hứa <i>nhất quán cuối cùng</i>, các bản sao khớp nhau sau một lúc. Hai chữ “nhất quán” ở đây khác nhau; <a href="#b4-2">bài 4.2</a> gỡ rõ.</p></article>
+    <article class="key"><h3><span class="ix">04</span>Web không luôn cần</h3><p>Giao dịch ACID (trọn vẹn, nhất quán theo ràng buộc dữ liệu, cô lập, bền), nhất quán chặt giữa các bản sao, truy vấn phức tạp. Bỏ bớt là đổi được quy mô: nhiều hệ chỉ hứa <i>nhất quán cuối cùng</i>, các bản sao khớp nhau sau một lúc. Hai chữ “nhất quán” ở đây khác nhau; <a href="#b4-2">bài 4.2</a> gỡ rõ.</p></article>
   </div>
 
   <h3 class="sec">Các thời kỳ cơ sở dữ liệu</h3>
@@ -2045,10 +2045,10 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
   <h3 class="sec">SQL và NoSQL</h3>
   <p>Xu hướng chung, không phải luật: CSDL quan hệ thường chạy tập trung, lược đồ ổn định, truy vấn bằng SQL có join, ưu tiên giao dịch ACID. NoSQL thường chạy phân tán, dữ liệu bán cấu trúc không cần lược đồ, ưu tiên sẵn sàng và mở rộng, chấp nhận nhất quán cuối cùng.</p>
   <details class="deep">
-    <summary>Hai phía khác nhau về quy mô, cách truy vấn ra sao, và có ngoại lệ nào?<span class="hint">GB–TB so với tới hàng trăm PB; API theo mô hình; NoSQL có ACID, SQL chạy phân tán</span></summary>
+    <summary>Hai phía khác nhau về quy mô, cách truy vấn ra sao, và có ngoại lệ nào?<span class="hint">GB–TB so với TB–PB, lớn nhất cỡ EB; API theo mô hình; NoSQL có ACID, SQL chạy phân tán</span></summary>
     <div class="deep-body">
-  <p>Về quy mô, CSDL quan hệ thường ở mức GB tới TB, NoSQL từ TB tới hàng trăm PB (slide ghi tới EB, ZB: phóng đại, vì cả thế giới tạo khoảng 64 ZB năm 2020). Truy vấn NoSQL thường qua API theo mô hình dữ liệu, trên cấu trúc lồng nhau.</p>
-  <div class="callout note"><p><b>Ngoại lệ có ở cả hai phía.</b> HBase nhất quán mạnh trên từng hàng; Neo4j, và MongoDB từ bản 4.0, có giao dịch ACID; Cassandra có CQL, Neo4j có Cypher, đều là ngôn ngữ truy vấn khai báo. Ngược lại, NewSQL (Spanner, CockroachDB) đưa SQL lên nhiều máy.</p></div>
+  <p>Về quy mô, CSDL quan hệ thường ở mức GB tới TB, NoSQL từ TB tới PB, dịch vụ lớn nhất cỡ EB (Bigtable của Google quản lý hơn 10 EB); slide ghi tới ZB là phóng đại, vì cả thế giới tạo khoảng 64 ZB năm 2020. Truy vấn NoSQL thường qua API theo mô hình dữ liệu, trên cấu trúc lồng nhau.</p>
+  <div class="callout note"><p><b>Ngoại lệ có ở cả hai phía.</b> HBase nhất quán chặt trên từng hàng; Neo4j, và MongoDB từ bản 4.0, có giao dịch ACID; Cassandra có CQL, Neo4j có Cypher, đều là ngôn ngữ truy vấn khai báo. Ngược lại, NewSQL (Spanner, CockroachDB) đưa SQL lên nhiều máy.</p></div>
     </div>
   </details>
   <div class="callout note"><p><b>Khi nào cần NoSQL.</b> Khối lượng khổng lồ (volume), tải truy vấn cực lớn (velocity), cần sẵn sàng liên tục, hoặc lược đồ thay đổi thường xuyên.</p></div>
@@ -2057,7 +2057,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
   <p>Mô hình quan hệ làm mốc so sánh: lưu theo hàng, lược đồ định trước, join gộp nhiều bảng. Ưu: ACID chín muồi, bảo mật mịn. Nhược: phải mô hình hoá trước, khó mở rộng ngang.</p>
   <div class="tabs">
     <section class="tab" data-label="Key–value">
-      <p>Một bảng hai cột với ba thao tác: <code>PUT(key, value)</code>, <code>GET(key)</code>, <code>DELETE(key)</code>. Ở dạng thuần, value là hộp kín, CSDL không nhìn vào; hệ thật như Redis hiểu vài kiểu cấu trúc (list, set, hash), DynamoDB còn tra được theo một dải của khoá phụ (sort key). Không join nên chia ra nhiều máy rất dễ: băm khoá là biết máy nào giữ nó.</p>
+      <p>Một bảng hai cột với ba thao tác: <code>PUT(key, value)</code>, <code>GET(key)</code>, <code>DELETE(key)</code>. Ở dạng thuần, value là hộp kín, CSDL không nhìn vào; hệ thật như Redis, DynamoDB hiểu thêm một ít cấu trúc trong value hoặc khoá. Không join nên chia ra nhiều máy rất dễ: băm khoá là biết máy nào giữ nó.</p>
       <p><b>Dùng khi</b> chỉ cần tra theo khoá: cache, phiên đăng nhập, giỏ hàng, hồ sơ người dùng. <b>Không hợp khi</b> cần tìm theo nội dung value hay lọc theo thuộc tính: phải quét hết hoặc tự dựng chỉ mục.</p>
       <details class="deep">
         <summary>Memcached, Redis, DynamoDB, Riak khác nhau ra sao?<span class="hint">Bốn hệ key–value trong slide</span></summary>
@@ -2067,7 +2067,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
         <tbody>
           <tr><td>Memcached</td><td>Cache trong RAM, rải trên nhiều web server; giảm tải cho CSDL chính.</td></tr>
           <tr><td>Redis</td><td>Trong RAM, tuỳ chọn ghi bền; value là list, set, hash; có expiration, pub/sub, partitioning.</td></tr>
-          <tr><td>DynamoDB</td><td>Dịch vụ của Amazon; thông lượng và độ trễ đọc ghi dự đoán được. Ngoài tra theo khoá còn truy vấn được theo dải của khoá sắp xếp (sort key) và qua chỉ mục phụ.</td></tr>
+          <tr><td>DynamoDB</td><td>Dịch vụ của Amazon; thông lượng và độ trễ đọc ghi dự đoán được. Ngoài tra theo khoá còn truy vấn được một dải theo khoá sắp xếp (sort key) trong cùng một khoá phân vùng, và qua chỉ mục phụ.</td></tr>
           <tr><td>Riak</td><td>Theo thiết kế Dynamo, viết bằng Erlang; nhân bản, tự chia shard, cân bằng lại khi lỗi.</td></tr>
         </tbody>
       </table></div>
@@ -2113,7 +2113,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
           </g>
         </svg></div>
         <ol class="steps">
-          <li><b>Row key.</b> Hàng được sắp theo row key (Bigtable, HBase; Cassandra băm partition key nên chỉ sắp trong một partition). Tên miền viết ngược (com.cnn.www) để mọi trang cùng site nằm cạnh nhau trên đĩa.</li>
+          <li><b>Row key.</b> Hàng được sắp theo row key (Bigtable, HBase; Cassandra rải hàng theo băm của khoá phân vùng, partition key, nên chỉ sắp trong một phân vùng). Tên miền viết ngược (com.cnn.www) để mọi trang cùng site nằm cạnh nhau trên đĩa.</li>
           <li><b>Column family.</b> Family khai báo trước (contents:, anchor:); cột trong family thêm tự do lúc ghi, như anchor:cnnsi.com.</li>
           <li><b>Timestamp.</b> Mỗi ô giữ nhiều phiên bản theo thời gian: contents: có ba bản t3, t5, t6. Bản cũ được dọn theo luật giữ n bản gần nhất hoặc theo tuổi.</li>
           <li><b>Đọc một ô.</b> Ba toạ độ (row, column, timestamp) xác định đúng một giá trị. Bỏ timestamp thì nhận bản có timestamp lớn nhất: contents: trả bản t6.</li>
@@ -2155,7 +2155,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       </details>
     </section>
     <section class="tab" data-label="Document">
-      <p>Đơn vị lưu là tài liệu JSON hoặc XML, định danh bằng ID, đánh chỉ mục được trên thuộc tính. Lợi ích: tài liệu trong ứng dụng và trong CSDL gần như một, nên tầng ánh xạ đối tượng – quan hệ (ORM) mỏng đi hẳn; cả thực thể nằm một chỗ nên không cần join, dễ chia ra nhiều máy.</p>
+      <p>Đơn vị lưu là tài liệu JSON hoặc XML, định danh bằng ID, đánh chỉ mục được trên thuộc tính. Lợi ích: tài liệu trong ứng dụng và trong CSDL gần như một, nên tầng ánh xạ đối tượng – quan hệ (ORM) mỏng đi hẳn; thực thể đọc ghi cùng nhau nằm một chỗ nên ít cần join, dễ chia ra nhiều máy.</p>
       <figure class="fig">
         <div class="canvas"><svg class="dg" viewBox="0 0 720 208" role="img" aria-label="So sánh: với CSDL quan hệ dữ liệu qua bốn phép chuyển T1 đến T4 giữa HTML, đối tượng và bảng; với CSDL document ứng dụng và CSDL giữ cùng một tài liệu">
           <text class="t3" x="20" y="22">Quan hệ: ánh xạ qua tầng đối tượng (ORM)</text>
@@ -2254,15 +2254,15 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     </section>
   </div>
 
-  <section class="recap"><h3>Nhớ</h3><ul><li>Một RDBMS cho mọi tải (one size fits all) không còn đủ ở quy mô web.</li><li>Nhiều hệ NoSQL nới ACID để mở rộng ngang và luôn sẵn sàng.</li><li>Key–value chỉ tra theo khoá, nên chia ra nhiều máy rất dễ.</li><li>Column family: ô xác định bởi (row key, cột, timestamp), hàng thưa.</li><li>Graph lưu quan hệ thành cạnh; truy vấn là duyệt cạnh, không join.</li><li>Document lưu nguyên cây JSON: tầng ánh xạ đối tượng – quan hệ mỏng đi, không cần join.</li><li>Chọn mô hình theo cách sẽ đọc dữ liệu.</li></ul></section>
+  <section class="recap"><h3>Nhớ</h3><ul><li>Một RDBMS cho mọi tải (one size fits all) không còn đủ ở quy mô web.</li><li>Nhiều hệ NoSQL nới ACID để mở rộng ngang và luôn sẵn sàng.</li><li>Key–value chỉ tra theo khoá, nên chia ra nhiều máy rất dễ.</li><li>Column family: ô xác định bởi (row key, cột, timestamp), hàng thưa.</li><li>Graph lưu quan hệ thành cạnh; truy vấn là duyệt cạnh, không join.</li><li>Document lưu nguyên cây JSON: tầng ánh xạ đối tượng – quan hệ mỏng đi, ít cần join.</li><li>Chọn mô hình theo cách sẽ đọc dữ liệu.</li></ul></section>
 
   <div class="quiz">
     <h3>Tự kiểm tra</h3>
     <details><summary>Vì sao key–value dễ chia ra nhiều máy hơn bảng quan hệ?</summary><p>Mọi thao tác chỉ chạm một khoá, không có join. Băm khoá là biết máy nào giữ nó, không cần phối hợp nhiều máy cho một yêu cầu.</p></details>
-    <details><summary>Webtable: gọi get(com.cnn.www, contents:) không ghi timestamp thì nhận gì? Thêm cột anchor:abc.com cho riêng hàng này có phải sửa lược đồ không?</summary><p>Nhận bản có timestamp lớn nhất, tức bản mới nhất, vì một ô xác định bởi ba toạ độ (row key, cột, timestamp). Không phải sửa: lược đồ động, mỗi hàng có tập cột riêng.</p></details>
+    <details><summary>Webtable: gọi get(com.cnn.www, contents:) không ghi timestamp thì nhận gì? Thêm cột anchor:abc.com cho riêng hàng này có phải sửa lược đồ không?</summary><p>Nhận bản t6, bản có timestamp lớn nhất: ô xác định bởi (row key, cột, timestamp), bỏ timestamp thì Bigtable trả bản mới nhất. Không phải sửa: lược đồ động, mỗi hàng có tập cột riêng.</p></details>
     <details><summary>Ứng dụng gợi ý “bạn của bạn” nên chọn mô hình nào, vì sao?</summary><p>Graph. Câu hỏi là duyệt cạnh hai bước; với bảng quan hệ đó là self-join lặp lại, càng sâu càng đắt.</p></details>
-    <details><summary>Chuyển khoản giữa hai tài khoản: nên dùng hệ có giao dịch ACID và nhất quán mạnh, hay hệ nhất quán cuối cùng?</summary><p>Hệ có giao dịch ACID và nhất quán mạnh. Với nhất quán cuối cùng, hai lần rút tiền đồng thời ở hai bản sao có thể cùng thành công trước khi các bản hội tụ, làm số dư âm. Lượt thích hay giỏ hàng thì chịu được vài giây lệch.</p></details>
-    <details><summary>Document store bỏ được bước nào so với kiến trúc ba tầng có ORM?</summary><p>Bước xé đối tượng thành hàng ở nhiều bảng (T2) và ráp lại khi đọc (T3). Tài liệu trong ứng dụng và trong CSDL là một.</p></details>
+    <details><summary>Chuyển khoản giữa hai tài khoản: nên dùng hệ có giao dịch ACID và nhất quán chặt, hay hệ nhất quán cuối cùng?</summary><p>Hệ có giao dịch ACID và nhất quán chặt. Với nhất quán cuối cùng, hai lần rút tiền đồng thời ở hai bản sao có thể cùng thành công trước khi các bản hội tụ, làm số dư âm. Lượt thích hay giỏ hàng thì chịu được vài giây lệch.</p></details>
+    <details><summary>Document store bỏ được bước nào so với kiến trúc ba tầng có ORM?</summary><p>Bước xé đối tượng thành hàng ở nhiều bảng (T2) và ráp lại khi đọc (T3). Tài liệu trong ứng dụng và trong CSDL gần như một.</p></details>
   </div>
 </section>
 
@@ -2295,11 +2295,11 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       <text class="t2" x="24" y="162">RDBMS một máy</text>
       <text class="t3" x="24" y="179">(không có mạng giữa</text>
       <text class="t3" x="24" y="196">các bản sao để đứt)</text>
-      <rect class="bxa" x="510" y="126" width="190" height="88" rx="8"/>
-      <text class="ta tb" x="522" y="147">CP · đứt mạng thì bỏ A</text>
-      <text class="t2" x="522" y="166">HBase, Bigtable,</text>
-      <text class="t2" x="522" y="183">MongoDB, ZooKeeper,</text>
-      <text class="t2" x="522" y="200">cụm commit 2PC</text>
+      <rect class="bxa" x="510" y="112" width="190" height="88" rx="8"/>
+      <text class="ta tb" x="522" y="133">CP · đứt mạng thì bỏ A</text>
+      <text class="t2" x="522" y="152">HBase, Bigtable,</text>
+      <text class="t2" x="522" y="169">MongoDB, ZooKeeper,</text>
+      <text class="t2" x="522" y="186">cụm commit 2PC</text>
       <rect class="bxa" x="240" y="318" width="240" height="52" rx="8"/>
       <text class="ta tb tc" x="360" y="338">AP · đứt mạng thì bỏ C</text>
       <text class="t2 tc" x="360" y="358">Dynamo, Cassandra, Riak, CouchDB</text>
@@ -2310,7 +2310,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
   <h3 class="sec">Khái niệm cốt lõi</h3>
   <div class="keys two">
     <article class="key"><h3><span class="ix">C</span>Consistency</h3><p>Nhất quán chặt (linearizability): mọi lần đọc thấy lần ghi đã xong gần nhất, như thể chỉ có một bản dữ liệu.</p></article>
-    <article class="key"><h3><span class="ix">A</span>Availability</h3><p>Mọi node còn sống nhận yêu cầu đều phải trả lời (trả lời lỗi không tính), kể cả khi mạng đứt. Khác “sẵn sàng cao” theo % thời gian chạy: ZooKeeper, HBase sẵn sàng cao mà vẫn là CP.</p></article>
+    <article class="key"><h3><span class="ix">A</span>Availability</h3><p>Mọi node còn sống nhận yêu cầu đều phải trả lời (trả lời lỗi không tính), kể cả khi mạng đứt. Khác “sẵn sàng cao” theo % thời gian chạy: ZooKeeper vẫn phục vụ khi đa số node còn liên lạc được, nhưng phía thiểu số thì từ chối, nên vẫn là CP.</p></article>
     <article class="key"><h3><span class="ix">P</span>Partition tolerance</h3><p>Hệ vẫn chạy khi mạng chia cụm thành các nhóm không liên lạc được với nhau.</p></article>
     <article class="key"><h3><span class="ix">∴</span>Định lý</h3><p>Eric Brewer nêu ở PODC 2000; Gilbert và Lynch chứng minh năm 2002. Khi có phân hoạch, không giữ được cả C lẫn A.</p></article>
   </div>
@@ -2443,7 +2443,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
   </details>
 
   <h3 class="sec">Từ ACID sang BASE</h3>
-  <p>RDBMS dựa trên ACID (trọn vẹn, nhất quán theo ràng buộc, cô lập, bền). Trải ACID ra nhiều bản sao thì cần thêm nhất quán chặt (C của CAP), nên khi mạng đứt phải bỏ A: đó là lựa chọn CP của Spanner, CockroachDB. Nhiều hệ web chọn ngược lại, bỏ nhất quán chặt để luôn trả lời, và theo mô hình BASE: <b>B</b>asically <b>A</b>vailable (luôn ưu tiên trả lời), <b>S</b>oft state (trạng thái có thể tự đổi theo thời gian), <b>E</b>ventual consistency (rồi sẽ nhất quán).</p>
+  <p>RDBMS dựa trên ACID (trọn vẹn, nhất quán theo ràng buộc, cô lập, bền). Trải ACID ra nhiều bản sao thì cần thêm nhất quán chặt (C của CAP), nên khi mạng đứt phải bỏ A: đó là lựa chọn CP của các CSDL SQL phân tán (NewSQL) như Spanner, CockroachDB. Nhiều hệ web chọn ngược lại, bỏ nhất quán chặt để luôn trả lời, và theo mô hình BASE: <b>B</b>asically <b>A</b>vailable (luôn ưu tiên trả lời), <b>S</b>oft state (trạng thái có thể tự đổi theo thời gian), <b>E</b>ventual consistency (rồi sẽ nhất quán).</p>
   <details class="deep">
     <summary>Vì sao nhiều hệ web chịu bỏ ACID, và BASE đổi được gì?<span class="hint">Sẵn sàng 24/7; bốn tính chất ACID; chặt so với lỏng</span></summary>
     <div class="deep-body">
@@ -2498,7 +2498,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
         </tbody>
       </table></div>
       <p>Chặt mạnh hơn nhân quả; nhân quả bao hàm cả read your own writes lẫn monotonic reads, còn hai mức này không so được với nhau; cuối cùng là yếu nhất. Mức càng yếu càng dễ làm, nhanh và sẵn sàng hơn; đổi lại ứng dụng phải chịu nhiều kiểu bất thường hơn.</p>
-      <p>Slide lấy S3 làm ví dụ read-after-write (đọc-sau-ghi), một hứa hẹn mạnh hơn read your own writes: ghi xong thì mọi lần đọc sau đó, từ bất kỳ client nào, đều thấy bản mới. Trước đây S3 chỉ đảm bảo đọc-sau-ghi cho object mới tạo, còn ghi đè thì nhất quán cuối cùng. Từ 12/2020, S3 nhất quán chặt đọc-sau-ghi cho mọi thao tác ghi, ghi đè, xoá và liệt kê object; riêng cấu hình bucket vẫn nhất quán cuối cùng.</p>
+      <p>Slide lấy S3 làm ví dụ read-after-write (đọc-sau-ghi), một hứa hẹn mạnh hơn read your own writes: ghi xong thì mọi lần đọc sau đó, từ bất kỳ client nào, đều thấy bản mới. Trước đây S3 chỉ đảm bảo đọc-sau-ghi cho object mới tạo, còn ghi đè thì nhất quán cuối cùng. Từ 12/2020, sau khi ghi, ghi đè hay xoá một object, mọi lần đọc và liệt kê object sau đó đều thấy bản mới; riêng cấu hình bucket vẫn nhất quán cuối cùng.</p>
     </div>
   </details>
 
@@ -2739,7 +2739,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
   <details class="deep">
     <summary>Tập đọc và tập ghi trượt nhau thế nào?<span class="hint">Ví dụ N = 3, R = W = 2 với B vắng</span></summary>
     <div class="deep-body">
-      <p>Đảm bảo “R + W &gt; N thì chạm bản mới” chỉ đúng với quorum chặt trên đúng N node đầu của preference list. Ví dụ: B vắng, lần ghi W = 2 được C và E xác nhận; B sống lại trước khi E trả hint, lần đọc R = 2 hỏi B và D, cả hai chưa có bản mới.</p>
+      <p>Đảm bảo “R + W &gt; N thì chạm bản mới” chỉ đúng với quorum chặt trên đúng N node đầu của preference list. Ví dụ: B vắng, lần ghi gửi tới C, D, E; C và E xác nhận trước nên ghi xong (W = 2), D chưa kịp nhận. B sống lại trước khi E trả hint; lần đọc R = 2 hỏi B và D, cả hai chưa có bản mới.</p>
       <p>Bản cũ được vá sau bằng hinted handoff hoặc anti-entropy; khi hai phiên bản cùng về một chỗ, vector clock cho biết bản nào mới hơn hay chúng xung đột.</p>
     </div>
   </details>
@@ -2773,7 +2773,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
   </figure>
 
   <h3 class="sec">Phiên bản: vector clock</h3>
-  <p><code>put()</code> có thể trả về trước khi mọi bản sao được cập nhật, nên <code>get()</code> có thể thấy nhiều phiên bản của cùng một object. Vector clock là danh sách cặp (node, bộ đếm) gắn với từng phiên bản, cho biết bản nào là tổ tiên của bản nào. Node điều phối thêm một lần ghi chỉ tăng bộ đếm của nó, nên clock dài theo số node đã điều phối ghi, không theo số lần cập nhật.</p>
+  <p><code>put()</code> có thể trả về trước khi mọi bản sao được cập nhật, nên <code>get()</code> có thể thấy nhiều phiên bản của cùng một object. Vector clock là danh sách cặp (node, bộ đếm) gắn với từng phiên bản, cho biết bản nào là tổ tiên của bản nào. Mỗi lần ghi, node điều phối (node nhận và xử lý lần ghi ấy) chỉ tăng bộ đếm của chính nó, nên clock dài theo số node đã điều phối ghi, không theo số lần cập nhật.</p>
   <figure class="fig stepper" id="b4-3-vc">
     <p class="fig-t">Ví dụ của bài báo Dynamo</p>
     <div class="canvas"><svg class="dg" viewBox="0 0 720 280" role="img" aria-label="D1 với Sx bằng 1, D2 với Sx bằng 2, hai nhánh song song D3 qua Sy và D4 qua Sz, rồi bản hoà giải D5 với Sx bằng 3, Sy bằng 1, Sz bằng 1">
@@ -2812,7 +2812,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       <li><b>D2.</b> Client cập nhật, Sx lại xử lý: D2 [(Sx, 2)]. Mọi bộ đếm của D1 ≤ D2 nên D1 là tổ tiên và có thể bỏ.</li>
       <li><b>Hai nhánh.</b> Hai client cập nhật D2 cùng lúc, một qua Sy, một qua Sz: D3 [(Sx, 2), (Sy, 1)] và D4 [(Sx, 2), (Sz, 1)].</li>
       <li><b>Xung đột.</b> So D3 với D4: Sy là 1 &gt; 0, nhưng Sz là 0 &lt; 1. Không bản nào ≤ bản kia ở mọi node, nên chúng song song. Một node có cả hai thì <code>get()</code> trả cả hai.</li>
-      <li><b>Hoà giải.</b> Client gộp hai bản (vd gộp giỏ hàng) rồi ghi; Sx xử lý: lấy max từng bộ đếm, tăng Sx thành 3: D5 [(Sx, 3), (Sy, 1), (Sz, 1)]. D5 lớn hơn hoặc bằng cả D3 lẫn D4. Gộp giỏ hàng kiểu hợp không bao giờ mất món đã thêm, nhưng món đã xoá có thể sống lại; hệ không muốn client gộp thì dùng “ghi sau thắng” (last write wins) theo timestamp, chấp nhận mất một bản.</li>
+      <li><b>Hoà giải.</b> Client gộp hai bản (vd gộp giỏ hàng) rồi ghi; Sx xử lý: lấy max từng bộ đếm, tăng Sx thành 3: D5 [(Sx, 3), (Sy, 1), (Sz, 1)]. D5 lớn hơn hoặc bằng cả D3 lẫn D4. Gộp giỏ hàng bằng cách lấy hợp (union) hai giỏ thì không bao giờ mất món đã thêm, nhưng món đã xoá có thể sống lại; hệ không muốn client gộp thì dùng “ghi sau thắng” (last write wins) theo timestamp, chấp nhận mất một bản.</li>
     </ol>
   </figure>
   <details class="deep">
