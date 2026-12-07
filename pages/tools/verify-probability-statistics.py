@@ -2,7 +2,6 @@
 """Kiểm phép tính, danh mục và trạng thái biên của các mô phỏng. Cần Node.js trong PATH."""
 
 import json
-import os
 import subprocess
 from pathlib import Path
 
@@ -17,7 +16,7 @@ data = json.loads(CATALOGUE.read_text(encoding='utf-8'))
 CHECKS = r"""
 const assert = require('node:assert/strict');
 
-const chapters = JSON.parse(process.env.PS_LESSONS);
+const chapters = PS_LESSONS;
 const lessons = chapters.flatMap(chapter => chapter.lessons);
 assert.deepEqual(lessons.map(lesson => lesson.id).sort(), Object.keys(labs).sort());
 for (const lesson of lessons) {
@@ -88,6 +87,29 @@ assert.equal(sample('conditional-probability', {mode: 'spam'})['Xác suất'], '
 assert.equal(sample('roc-pr', {threshold: 1}).Precision, 'Không xác định');
 assert.equal(sample('roc-pr', {threshold: 0, balance: '49'}).Precision, '2,0%');
 assert.equal(sample('statistical-power', {delta: .7, n: 100}).Power, '>99,9%');
+assert.equal(sample('statistical-power')['n cần cho power 80%'], '65');
+assert.equal(sample('statistical-power', {n: 65}).Power, '80,6%');
+assert.equal(sample('likelihood')['Tỷ số hai xác suất'], '0,193');
+assert.equal(sample('proportion-interval')['Wilson 95%'], '0,0% → 7,1%');
+assert.equal(sample('hypothesis-test')['p-value hai phía'], '0,0455');
+assert.equal(sample('hypothesis-test', {alpha: '1'})['Kết luận'], 'Chưa bác bỏ H₀');
+assert.equal(sample('type-errors')['β (Type II)'], '19,6%');
+const paired = sample('t-tests', {mode: 'paired'});
+assert.deepEqual([paired['t = chênh lệch / SE'], paired['p hai phía'], paired['Cùng dữ liệu, bỏ ghép cặp (Welch)']], ['2,39', '0,0356', 'SE 11,4 · p 0,2329']);
+assert.equal(sample('two-proportions')['p hai phía'], '0,2343');
+const table = sample('chi-square-fisher');
+assert.deepEqual([table['p theo χ²(1)'], table['p Fisher chính xác']], ['0,1596', '0,3498']);
+assert.equal(sample('normality-checks')['χ² (df = 5)'], '13,40');
+assert.equal(sample('anova')['F (2, 39)'], '5,20');
+assert.deepEqual(['Cực đoan ít nhất bằng vậy', 'p hai phía'].map(key => sample('permutation-rank')[key]), [34, '0,1349']);
+assert.equal(sample('multiple-testing')['Thô / Bonferroni / BH'], '3 / 1 / 2');
+assert.equal(sample('multiple-testing', {mode: 'raw', m: 60})['Đúng / báo động sai'], '3 / 2');
+assert.equal(sample('confounding')['B − A gộp'], '−10,75 đpt');
+assert.equal(sample('confounding', {share: .55})['B − A gộp'], '+5,00 đpt');
+assert.equal(sample('experiment-design')['Chỉ kiểm ở lần cuối'], '4,9%');
+assert.equal(sample('ab-test')['Khoảng 95%'], '−0,16 đến 2,96 đpt');
+assert.match(sample('ab-test', {n: 10000})['Đọc khoảng'], /^B tốt hơn, chưa chắc vượt 1 đpt/);
+assert.equal(sample('test-selection', {scenario: 'small'})['Phép kiểm'], 'Fisher’s exact test');
 messages.length = 0;
 sample('law-of-large-numbers', {n: 10});
 assert.ok(messages.includes('Số lần tung') && messages.every(label => label !== '2,5' && label !== '7,5'));
@@ -154,5 +176,6 @@ console.log('verify-probability-statistics: ' + lessons.length + ' bài, ' + var
 """
 
 if __name__ == '__main__':
-    env = {**os.environ, 'PS_LESSONS': json.dumps(data, ensure_ascii=False)}
-    raise SystemExit(subprocess.run(['node', '-'], input=html[start:end] + CHECKS, text=True, env=env).returncode)
+    # The catalogue goes in through stdin: an environment variable is capped at 128 KB.
+    checks = CHECKS.replace('PS_LESSONS', json.dumps(data, ensure_ascii=False), 1)
+    raise SystemExit(subprocess.run(['node', '-'], input=html[start:end] + checks, text=True).returncode)
