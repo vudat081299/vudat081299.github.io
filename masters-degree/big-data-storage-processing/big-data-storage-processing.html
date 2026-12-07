@@ -2516,7 +2516,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
 <section class="chap" id="b4-3" data-stage="store" data-lec="4.3" data-short="Amazon Dynamo">
   <header class="chap-head">
     <h2>Amazon Dynamo — kho key–value luôn ghi được</h2>
-    <p class="lede">Dynamo bỏ nhất quán chặt để không bao giờ từ chối một lần ghi: băm nhất quán chia dữ liệu, quorum N/R/W chỉnh độ nhất quán, vector clock giữ các phiên bản xung đột để lúc đọc mới hoà giải.</p>
+    <p class="lede">Dynamo bỏ nhất quán chặt để gần như không từ chối lần ghi nào: băm nhất quán chia dữ liệu, quorum N/R/W chỉnh độ nhất quán, vector clock giữ các phiên bản xung đột để lúc đọc mới hoà giải.</p>
   </header>
 
   <figure class="fig map">
@@ -2584,10 +2584,10 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
 
   <h3 class="sec">Khái niệm cốt lõi</h3>
   <div class="keys two">
-    <article class="key"><h3><span class="ix">01</span>Luôn ghi được</h3><p>Không lần ghi nào bị từ chối vì lỗi hay ghi đồng thời. Xung đột được giải lúc đọc, không phải lúc ghi.</p></article>
+    <article class="key"><h3><span class="ix">01</span>Luôn ghi được</h3><p>Thiết kế để gần như không lần ghi nào bị từ chối vì lỗi hay ghi đồng thời; chỉ từ chối khi không đủ W node khoẻ (mục quorum). Xung đột được giải lúc đọc, không phải lúc ghi.</p></article>
     <article class="key"><h3><span class="ix">02</span>Đối xứng, phi tập trung</h3><p>Mọi node có cùng trách nhiệm, không có node chủ. Điều khiển tập trung từng gây sự cố ngừng dịch vụ.</p></article>
     <article class="key"><h3><span class="ix">03</span>Mở rộng dần, dị chủng</h3><p>Thêm từng máy một; máy mạnh nhận nhiều phần việc hơn mà không phải nâng cấp cả cụm.</p></article>
-    <article class="key"><h3><span class="ix">04</span>Giao diện đơn giản</h3><p>Chỉ <code>get(key)</code> và <code>put(key, context, object)</code>; context mang vector clock của bản vừa đọc. Chạy trong một miền quản trị, mọi node được tin cậy.</p></article>
+    <article class="key"><h3><span class="ix">04</span>Giao diện đơn giản</h3><p>Chỉ <code>get(key)</code> và <code>put(key, context, object)</code>; context mang thông tin phiên bản (vector clock, mục cuối bài) của bản vừa đọc. Chạy trong một miền quản trị, mọi node được tin cậy.</p></article>
   </div>
 
   <h3 class="sec">Chia dữ liệu: vòng băm nhất quán</h3>
@@ -2695,7 +2695,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     <article class="key"><h3><span class="ix">W</span>Ghi thành công</h3><p>Cần ít nhất W node xác nhận. Độ trễ = node chậm nhất trong W.</p></article>
     <article class="key"><h3><span class="ix">R</span>Đọc thành công</h3><p>Cần ít nhất R node trả lời. Độ trễ = node chậm nhất trong R.</p></article>
   </div>
-  <p>Nếu R + W &gt; N, tập node đọc và tập node ghi trong đúng N node ấy (quorum chặt) luôn chung ít nhất một node, nên lần đọc chạm bản mới.</p>
+  <p>Nếu R + W &gt; N, tập node đọc và tập node ghi trong đúng N node ấy (quorum chặt) luôn chung ít nhất một node, nên lần đọc chạm bản mới; bên đọc nhận ra bản nào mới hơn nhờ vector clock (mục cuối bài). Chạm bản mới chưa phải nhất quán chặt: ghi đồng thời vẫn sinh xung đột, và Dynamo dùng quorum lỏng (mục dưới), nên nó vẫn là hệ AP.</p>
   <figure class="fig" id="b4-3-quorum">
     <p class="fig-t">Chỉnh N, R, W và xem tập đọc có chạm bản mới không</p>
     <div class="canvas"><svg class="dg" id="b4-3-q-svg" viewBox="0 0 720 160" role="img" aria-label="N bản sao xếp thành hàng; W bản đầu nhận bản ghi mới, R bản cuối trả lời lần đọc; ô đậm là chỗ hai tập giao nhau"></svg></div>
@@ -2708,9 +2708,9 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     <figcaption>Trường hợp xấu nhất: W node nhận bản ghi ở đầu hàng, R node trả lời lần đọc ở cuối hàng.</figcaption>
   </figure>
   <details class="deep">
-    <summary>Vì sao R, W thường nhỏ hơn N?<span class="hint">Đổi độ trễ lấy độ bền; cấu hình phổ biến</span></summary>
+    <summary>Vì sao R, W thường nhỏ hơn N?<span class="hint">Đổi độ trễ lấy độ bền và mức nhất quán; cấu hình phổ biến</span></summary>
     <div class="deep-body">
-      <p>Chọn R, W là đổi độ trễ lấy độ bền: R = 1, W = N cho đọc nhanh; W = 1 cho ghi nhanh nhất nhưng ít bền nhất. Mặc định (N, R, W) = (3, 2, 2) của hình là cấu hình bài báo Dynamo nêu là phổ biến.</p>
+      <p>Chọn R, W là đổi độ trễ lấy độ bền và mức nhất quán: R = 1, W = N cho đọc nhanh; W = 1 cho ghi nhanh nhất nhưng ít bền nhất. Mặc định (N, R, W) = (3, 2, 2) của hình là cấu hình bài báo Dynamo nêu là phổ biến.</p>
     </div>
   </details>
 
@@ -2734,12 +2734,13 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       <path class="lna dash" d="M 640 148 V 186 H 220 V 151.3" marker-end="url(#ah-store)"/>
       <text class="t2 ta tc" x="430" y="208">② B sống lại → E gửi trả bản sao, rồi xoá bản của mình</text>
     </svg></div>
-    <figcaption>Quorum “lỏng”: đọc và ghi đi tới N node khoẻ đầu tiên trong preference list, bỏ qua node đang sập, nên không nhất thiết là N node đầu tiên trên vòng. B sập thì E, node kế tiếp trong danh sách, nhận bản sao kèm hint (ghi chú: bản này của B) và trả lại cho B khi B sống lại (hinted handoff). Nhờ vậy vẫn “always writeable” khi một node vắng mặt.</figcaption>
+    <figcaption>Quorum “lỏng”: đọc và ghi đi tới N node khoẻ đầu tiên trong preference list, bỏ qua node đang sập, nên không nhất thiết là N node đầu tiên trên vòng. B sập thì E, node kế tiếp trong danh sách, nhận bản sao kèm hint (ghi chú: bản này của B) và trả lại cho B khi B sống lại (hinted handoff). Nhờ vậy vẫn “always writeable” khi một node vắng mặt; đổi lại, tập đọc và tập ghi lúc ấy có thể không giao nhau, nên vẫn có thể đọc phải bản cũ.</figcaption>
   </figure>
   <details class="deep">
-    <summary>Sloppy quorum có giữ được đảm bảo R + W &gt; N không?<span class="hint">Khi có node vắng thì không</span></summary>
+    <summary>Tập đọc và tập ghi trượt nhau thế nào?<span class="hint">Ví dụ N = 3, R = W = 2 với B vắng</span></summary>
     <div class="deep-body">
-      <p>Không trọn vẹn. Đảm bảo “R + W &gt; N thì chạm bản mới” chỉ đúng với quorum chặt trên đúng N node đầu của preference list. Với sloppy quorum, khi có node vắng vẫn có thể đọc phải bản cũ, rồi hoà giải bằng vector clock.</p>
+      <p>Đảm bảo “R + W &gt; N thì chạm bản mới” chỉ đúng với quorum chặt trên đúng N node đầu của preference list. Ví dụ: B vắng, lần ghi W = 2 được C và E xác nhận; B sống lại trước khi E trả hint, lần đọc R = 2 hỏi B và D, cả hai chưa có bản mới.</p>
+      <p>Bản cũ được vá sau bằng hinted handoff hoặc anti-entropy; khi hai phiên bản cùng về một chỗ, vector clock cho biết bản nào mới hơn hay chúng xung đột.</p>
     </div>
   </details>
 
@@ -2772,7 +2773,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
   </figure>
 
   <h3 class="sec">Phiên bản: vector clock</h3>
-  <p><code>put()</code> có thể trả về trước khi mọi bản sao được cập nhật, nên <code>get()</code> có thể thấy nhiều phiên bản của cùng một object. Vector clock là danh sách cặp (node, bộ đếm) gắn với từng phiên bản, cho biết bản nào là tổ tiên của bản nào.</p>
+  <p><code>put()</code> có thể trả về trước khi mọi bản sao được cập nhật, nên <code>get()</code> có thể thấy nhiều phiên bản của cùng một object. Vector clock là danh sách cặp (node, bộ đếm) gắn với từng phiên bản, cho biết bản nào là tổ tiên của bản nào. Node điều phối thêm một lần ghi chỉ tăng bộ đếm của nó, nên clock dài theo số node đã điều phối ghi, không theo số lần cập nhật.</p>
   <figure class="fig stepper" id="b4-3-vc">
     <p class="fig-t">Ví dụ của bài báo Dynamo</p>
     <div class="canvas"><svg class="dg" viewBox="0 0 720 280" role="img" aria-label="D1 với Sx bằng 1, D2 với Sx bằng 2, hai nhánh song song D3 qua Sy và D4 qua Sz, rồi bản hoà giải D5 với Sx bằng 3, Sy bằng 1, Sz bằng 1">
@@ -2811,18 +2812,17 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       <li><b>D2.</b> Client cập nhật, Sx lại xử lý: D2 [(Sx, 2)]. Mọi bộ đếm của D1 ≤ D2 nên D1 là tổ tiên và có thể bỏ.</li>
       <li><b>Hai nhánh.</b> Hai client cập nhật D2 cùng lúc, một qua Sy, một qua Sz: D3 [(Sx, 2), (Sy, 1)] và D4 [(Sx, 2), (Sz, 1)].</li>
       <li><b>Xung đột.</b> So D3 với D4: Sy là 1 &gt; 0, nhưng Sz là 0 &lt; 1. Không bản nào ≤ bản kia ở mọi node, nên chúng song song. Một node có cả hai thì <code>get()</code> trả cả hai.</li>
-      <li><b>Hoà giải.</b> Client gộp hai bản (vd gộp giỏ hàng) rồi ghi; Sx xử lý: lấy max từng bộ đếm, tăng Sx thành 3: D5 [(Sx, 3), (Sy, 1), (Sz, 1)]. D5 lớn hơn hoặc bằng cả D3 lẫn D4.</li>
+      <li><b>Hoà giải.</b> Client gộp hai bản (vd gộp giỏ hàng) rồi ghi; Sx xử lý: lấy max từng bộ đếm, tăng Sx thành 3: D5 [(Sx, 3), (Sy, 1), (Sz, 1)]. D5 lớn hơn hoặc bằng cả D3 lẫn D4. Gộp giỏ hàng kiểu hợp không bao giờ mất món đã thêm, nhưng món đã xoá có thể sống lại; hệ không muốn client gộp thì dùng “ghi sau thắng” (last write wins) theo timestamp, chấp nhận mất một bản.</li>
     </ol>
   </figure>
   <details class="deep">
-    <summary>Vector clock có phình mãi không?<span class="hint">Một cặp mỗi node; cắt khi vượt ngưỡng</span></summary>
+    <summary>Nhiều node cùng điều phối ghi thì clock có phình mãi không?<span class="hint">Cắt cặp cũ nhất khi vượt ngưỡng</span></summary>
     <div class="deep-body">
-      <p>Không. Mỗi node chỉ có một cặp: điều phối thêm lần ghi thì chỉ tăng bộ đếm của nó, nên clock dài theo số node đã điều phối ghi chứ không theo số lần cập nhật.</p>
       <p>Khi số cặp (node, bộ đếm) vượt ngưỡng (vd 10), cặp cũ nhất bị bỏ. Có thể mất thông tin tổ tiên, nhưng theo bài báo chuyện này hiếm khi xảy ra.</p>
     </div>
   </details>
 
-  <section class="recap"><h3>Nhớ</h3><ul><li>Dynamo luôn ghi được: xung đột để lúc đọc mới hoà giải.</li><li>Vòng băm nhất quán: thêm hay bớt node chỉ dời key của một cung.</li><li>Virtual node rải tải đều, máy mạnh giữ nhiều điểm hơn.</li><li>Mỗi key ở N node đầu của preference list; R + W &gt; N thì tập đọc chạm bản mới (với quorum chặt).</li><li>Node vắng: sloppy quorum ghi tạm sang node khác kèm hint, trả lại sau.</li><li>Anti-entropy so Merkle tree, chỉ chép nhánh lệch.</li><li>Vector clock: mọi bộ đếm ≤ là tổ tiên; không so được là xung đột.</li></ul></section>
+  <section class="recap"><h3>Nhớ</h3><ul><li>Dynamo ưu tiên luôn ghi được (hệ AP): xung đột để lúc đọc mới hoà giải.</li><li>Vòng băm nhất quán: thêm hay bớt node chỉ dời key của một cung.</li><li>Virtual node rải tải đều, máy mạnh giữ nhiều điểm hơn.</li><li>Mỗi key ở N node đầu của preference list; R + W &gt; N thì tập đọc chạm bản mới (với quorum chặt).</li><li>Node vắng: sloppy quorum ghi tạm sang node khác kèm hint, trả lại sau.</li><li>Anti-entropy so Merkle tree, chỉ chép nhánh lệch.</li><li>Vector clock: mọi bộ đếm ≤ là tổ tiên; không so được là xung đột.</li></ul></section>
 
   <div class="quiz">
     <h3>Tự kiểm tra</h3>
