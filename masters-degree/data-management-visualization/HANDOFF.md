@@ -6,7 +6,6 @@ Chỉ việc còn dở. Xong việc nào thì xoá nó khỏi đây.
 
 - Trang môn, hình lỗi màu ở `b9-loi-mau`: hàng "cầu vồng" đang dùng bảng màu định tính của trang, độ sáng gần phẳng, không cho
   thấy độ sáng nhảy. Vẽ thang cầu vồng thật (cần token màu riêng) kèm hàng xám cùng độ sáng.
-- Trang môn, hình density hai giới ở `b8-vai-phan-phoi`: đường bắt đầu ở khoảng −5 tuổi; cắt tại 0 tuổi.
 - Trang đồ án: các trích dẫn sách và bài báo ở `#nguon` chưa đối chiếu với bản in; độ đủ của bảng thay HLV Wikipedia ở các
   mùa cũ (2005/06 chỉ 3 dòng) chưa kiểm với nguồn thứ hai.
 - Dữ liệu: `WeekDay` lệch ngày ở 1.843 dòng từ 2019/20 (`starter/docs/dq-issues.md`). Kiểm `Time` các mùa ấy với một lịch
