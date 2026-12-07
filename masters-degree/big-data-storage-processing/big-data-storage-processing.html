@@ -5492,7 +5492,7 @@ query.<span class="f">stop</span>(); query.<span class="f">awaitTermination</spa
   </div>
 
   <h3 class="sec">Máy học là gì, có mấy loại</h3>
-  <p>Theo Arthur Samuel (1959), máy học cho máy tính khả năng học mà không cần lập trình tường minh. Có ba loại: có giám sát, không giám sát và học tăng cường.</p>
+  <p>Một định nghĩa thường được gán cho Arthur Samuel (người viết chương trình chơi cờ đam tự học, 1959): máy học cho máy tính khả năng học mà không cần lập trình tường minh. Có ba loại: có giám sát, không giám sát và học tăng cường.</p>
   <details class="deep">
     <summary>Học mà không lập trình tường minh trông ra sao?<span class="hint">Chương trình tự học chơi Mario trong slide</span></summary>
     <div class="deep-body">
@@ -5513,7 +5513,7 @@ query.<span class="f">stop</span>(); query.<span class="f">awaitTermination</spa
       <rect class="bx" x="255" y="165" width="210" height="60" rx="8"/><text class="tb tc" x="360" y="186">Phân cụm</text><text class="t3 tc" x="360" y="203">clustering · K-means</text><text class="t3 tc" x="360" y="218">gom điểm gần nhau</text>
       <rect class="bx" x="495" y="165" width="210" height="60" rx="8"/><text class="tb tc" x="600" y="186">Agent chơi Mario</text><text class="t3 tc" x="600" y="203">quan sát, bấm phím</text><text class="t3 tc" x="600" y="218">tối đa hoá điểm</text>
     </svg></div>
-    <figcaption>Phân loại email spam dùng logistic regression; hồi quy tuyến tính tìm đường thẳng có tổng bình phương sai số tới các điểm nhỏ nhất; phân cụm gom điểm theo một định nghĩa "gần".</figcaption>
+    <figcaption>Phân loại email spam có thể dùng logistic regression; hồi quy tuyến tính tìm đường thẳng có tổng bình phương sai số tới các điểm nhỏ nhất; phân cụm gom điểm theo một định nghĩa "gần".</figcaption>
   </figure>
   <details class="deep">
     <summary>Máy học dùng vào đâu, và cỡ dữ liệu nào hợp công cụ nào?<span class="hint">Ứng dụng, công cụ theo cỡ dữ liệu, năm kỹ thuật slide tổng kết</span></summary>
@@ -5566,6 +5566,7 @@ query.<span class="f">stop</span>(); query.<span class="f">awaitTermination</spa
 
   <h3 class="sec">Lọc cộng tác bằng ALS</h3>
   <p>Hệ gợi ý cần điền các ô trống của ma trận user × item. MLlib mô tả mỗi user và mỗi item bằng một vài nhân tố ẩn (latent factor), học bằng alternating least squares (ALS).</p>
+  <p>Mỗi nhân tố là một sở thích ẩn mà mô hình tự tìm ra, chẳng hạn mức thích phim hành động; điểm dự đoán của một ô là tích vô hướng giữa vector nhân tố của user và của item. Mô hình chỉ khớp sai số trên các ô đã có điểm, cộng một số hạng phạt độ lớn của vector (regularization); ô trống không bị coi là điểm 0.</p>
   <figure class="fig">
     <div class="canvas"><svg class="dg" viewBox="0 0 720 230" role="img" aria-label="Ma trận đánh giá 4 user nhân 5 item có nhiều ô trống, xấp xỉ bằng tích ma trận user 4 nhân 2 và ma trận item 2 nhân 5; ALS luân phiên cố định một ma trận và giải ma trận kia">
       <text class="tb tc" x="115" y="30">R: user × item</text>
@@ -5644,7 +5645,7 @@ query.<span class="f">stop</span>(); query.<span class="f">awaitTermination</spa
     <ol class="steps">
       <li><b>Bước 1 · Dữ liệu.</b> DataFrame có id, text, label. Chưa có gì mô hình đọc được: text là chuỗi.</li>
       <li><b>Bước 2 · Tokenizer.</b> Transformer: thêm cột <code>words</code>, giữ nguyên các cột cũ.</li>
-      <li><b>Bước 3 · HashingTF.</b> Transformer: mỗi từ băm vào một ô trong 1000 ô; cột <code>features</code> là vector thưa ghi số lần xuất hiện. Vị trí ô do hàm băm quyết định, nên không cần từ điển.</li>
+      <li><b>Bước 3 · HashingTF.</b> Transformer: mỗi từ băm vào một ô trong 1000 ô; cột <code>features</code> là vector thưa ghi số lần xuất hiện. Vị trí ô do hàm băm quyết định, nên không cần từ điển; đổi lại hai từ có thể rơi chung một ô (va chạm băm), và không dịch ngược được từ ô ra từ.</li>
       <li><b>Bước 4 · LogisticRegression.fit().</b> Estimator: đọc <code>features</code> và <code>label</code>, chạy nhiều vòng tối ưu trên cụm, trả về LogisticRegressionModel, một Transformer.</li>
       <li><b>Bước 5 · Dự đoán.</b> <code>PipelineModel.transform(test)</code> chạy Tokenizer, HashingTF với đúng tham số cũ, rồi model thêm cột dự đoán.</li>
     </ol>
@@ -5737,7 +5738,7 @@ model.<span class="f">transform</span>(test).<span class="f">select</span>(<span
       <path class="lna" d="M 595 165 L 595 232 L 85 232 L 85 168.3" marker-end="url(#ah-query)"/>
       <text class="t2 ta tc" x="340" y="250">tâm mới = Σp / n; lặp tới khi tâm dịch chuyển &lt; ε</text>
     </svg></div>
-    <figcaption>Dữ liệu được <code>cache()</code> nên mỗi vòng chỉ đọc RAM; thứ đi qua mạng mỗi vòng chỉ là K tâm, và mỗi partition phát tối đa K cặp (tổng, số điểm). Nhờ vậy, từ vòng thứ hai, mỗi vòng K-means trên Spark nhanh hơn Hadoop 2–3 lần (mục cuối bài).</figcaption>
+    <figcaption>Dữ liệu được <code>cache()</code> nên mỗi vòng chỉ đọc RAM; thứ đi qua mạng mỗi vòng chỉ là K tâm, và mỗi partition phát tối đa K cặp (tổng, số điểm). Lợi thế so với Hadoop chủ yếu nằm ở chỗ đọc RAM thay vì đọc lại HDFS, vì Hadoop có combiner cũng chỉ gửi K cặp mỗi mapper: từ vòng thứ hai, mỗi vòng K-means trên Spark nhanh hơn Hadoop 2–3 lần (mục cuối bài).</figcaption>
   </figure>
 
   <details class="deep">
@@ -5766,7 +5767,7 @@ model = <span class="f">KMeans</span>(k=<span class="o">2</span>, seed=<span cla
   </details>
 
   <h3 class="sec">Dễ dùng và nhanh</h3>
-  <p>K-means viết bằng Spark khoảng 90 dòng; bằng Hadoop/Mahout là 4 file, hơn 300 dòng. Shell tương tác tiện cho trích đặc trưng và tiền xử lý. Từ vòng thứ hai trên 100 GB dữ liệu, mỗi vòng Spark nhanh hơn Hadoop khoảng 2 tới 3 lần với K-means và 12 tới 25 lần với logistic regression; vòng đầu còn phải đọc HDFS nên chỉ nhanh hơn vừa phải.</p>
+  <p>K-means viết bằng Spark khoảng 90 dòng; bằng Hadoop/Mahout là 4 file, hơn 300 dòng. Shell tương tác tiện cho trích đặc trưng và tiền xử lý. Từ vòng thứ hai trên 100 GB dữ liệu, mỗi vòng Spark nhanh hơn Hadoop khoảng 2 tới 3 lần với K-means và 12 tới 22 lần với logistic regression; vòng đầu còn phải đọc HDFS nên chỉ nhanh hơn vừa phải.</p>
   <details class="deep">
     <summary>Vì sao logistic regression được lợi nhiều hơn K-means?<span class="hint">Thời gian một vòng trên 25, 50, 100 máy, theo bài báo RDD</span></summary>
     <div class="deep-body">
@@ -5778,7 +5779,7 @@ model = <span class="f">KMeans</span>(k=<span class="o">2</span>, seed=<span cla
       <tr><td>K-means · Spark</td><td>143</td><td>61</td><td>33</td></tr>
       <tr><td>Logistic regression · Hadoop</td><td>184</td><td>111</td><td>76</td></tr>
       <tr><td>Logistic regression · HadoopBinMem</td><td>116</td><td>80</td><td>62</td></tr>
-      <tr><td>Logistic regression · Spark</td><td>15</td><td>6</td><td>3</td></tr>
+      <tr><td>Logistic regression · Spark</td><td>15.4</td><td>6.2</td><td>3.4</td></tr>
     </tbody>
   </table></div>
       <p>Số trong slide, trích bài báo RDD (NSDI 2012): các vòng sau vòng đầu, 100 GB dữ liệu. HadoopBinMem là Hadoop đọc dữ liệu nhị phân từ HDFS đặt trong RAM. Logistic regression tính rất nhẹ mỗi vòng nên lợi thế bộ nhớ lộ rõ nhất; K-means nặng tính toán hơn.</p>
