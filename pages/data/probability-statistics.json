@@ -963,84 +963,372 @@
         "id": "pdf-cdf",
         "name": "PDF & CDF",
         "vi": "Hàm mật độ và hàm phân phối tích lũy",
-        "line": "CDF tại x là xác suất tích lũy bên trái x, bằng diện tích dưới PDF đến x trong demo này.",
-        "detail": "Demo dùng phân phối chuẩn tắc μ = 0 và σ = 1. PDF cho mật độ. CDF cho F(x) = P(X ≤ x). Kéo x để xem cùng một xác suất dưới dạng diện tích và độ cao. Số hiển thị tính cả đuôi bên trái ngoài khung vẽ. Với biến liên tục, xác suất đúng một giá trị bằng 0.",
-        "use": "CDF chuyển một ngưỡng điểm thành tỷ lệ nằm dưới ngưỡng. Đảo CDF để tìm percentile như p95 của độ trễ, từ một mô hình phù hợp hoặc từ dữ liệu thực nghiệm.",
-        "question": "Tính P(−1 < X ≤ 1) từ CDF bằng phép gì?",
-        "answer": "Lấy F(1) − F(−1), xấp xỉ 0,8413 − 0,1587 = 0,6826.",
-        "focus": true
+        "line": "CDF F(x) là xác suất biến nhận giá trị không quá x, và bằng diện tích dưới đường mật độ PDF tính tới x.",
+        "detail": [
+          "PDF: f(x) ≥ 0 và tích phân của f trên toàn trục bằng 1. Mật độ có thể lớn hơn 1 khi phân phối rất hẹp; thứ bị chặn là diện tích.",
+          "CDF: F(x) = P(X ≤ x) = ∫ f(t) dt từ −∞ tới x. F không giảm, tiến về 0 ở bên trái, về 1 ở bên phải, và f(x) = F′(x) ở chỗ F khả vi.",
+          "Với biến liên tục P(X = a) = 0, nên P(X ≤ a) = P(X < a) và P(a < X ≤ b) = F(b) − F(a). Với biến rời rạc, dấu ≤ và < cho kết quả khác nhau.",
+          "Phân phối chuẩn N(μ, σ²): F(x) = Φ((x − μ)/σ), với Φ là CDF chuẩn tắc. Số trên hình tính cả đuôi trái ngoài khung vẽ.",
+          "Hàm ngược của CDF là hàm phân vị (quantile): x_q thỏa F(x_q) = q. Phân vị 95% của thời gian đi học là 30 + 1,645 × 5 ≈ 38,2 phút."
+        ],
+        "use": [
+          "Đặt ngưỡng: tỷ lệ yêu cầu được xử lý trong 2 giây là F(2). Báo p95 (phân vị 95%) của thời gian phản hồi là đọc CDF ngược tại 0,95, từ mô hình hoặc từ CDF thực nghiệm (ECDF) của dữ liệu.",
+          "Nếu X có CDF liên tục F thì F(X) phân phối đều trên [0, 1]. Đây là nền của việc sinh số ngẫu nhiên bằng hàm ngược và của Q–Q plot."
+        ],
+        "question": "Thời gian đi học X ~ N(30, 5²). Xác suất đi hết từ 25 tới 35 phút là bao nhiêu? Xác suất đi đúng 30 phút là bao nhiêu?",
+        "answer": [
+          "P(25 < X ≤ 35) = F(35) − F(25) = 0,8413 − 0,1587 = 0,6826, khoảng 68%: đó là khoảng μ ± σ của phân phối chuẩn.",
+          "P(X = 30) = 0. Mật độ tại 30 phút lớn nhất (0,0798 / phút), nhưng một điểm đơn lẻ không có diện tích."
+        ],
+        "focus": true,
+        "problem": [
+          "Thời gian đi xe buýt từ nhà tới trường mỗi sáng dao động quanh 30 phút. Ghi lại nhiều ngày thì thấy nó có dạng phân phối chuẩn với trung bình 30 phút và độ lệch chuẩn 5 phút.",
+          "Tiết đầu vào sau 35 phút kể từ lúc lên xe. Xác suất tới kịp, tức đi hết không quá 35 phút, là bao nhiêu? Và xác suất đi đúng 35 phút, không hơn không kém, là bao nhiêu?",
+          "Thời gian là biến liên tục: nó nhận vô số giá trị, nên không liệt kê được xác suất từng giá trị như với xúc xắc. Cần hai hàm. PDF (probability density function, hàm mật độ) cho biết giá trị nào hay gặp. CDF (cumulative distribution function, hàm phân phối tích lũy) cho xác suất dồn từ trái tới một ngưỡng."
+        ],
+        "read": [
+          "Trục ngang ở cả hai hình là thời gian đi học x, tính bằng phút. Hai hình dùng chung trục này.",
+          "Hình trên: đường xanh lá là PDF f(x), cao nhất ở 30 phút. Trục dọc là mật độ, đơn vị \"trên phút\", không phải xác suất.",
+          "Vùng tô xanh nhạt là diện tích dưới PDF từ trái tới ngưỡng x. Số ghi cạnh vùng tô là diện tích đó.",
+          "Hình dưới: đường xanh dương là CDF F(x), đi từ 0 lên 1. Chấm cam là F tại ngưỡng; nét đứt cam dẫn sang trục dọc để đọc giá trị.",
+          "Nét đứt xám dọc là ngưỡng x, chung cho hai hình. Chấm cam ở hình dưới luôn bằng diện tích tô ở hình trên."
+        ],
+        "try": [
+          "Để \"Ngưỡng x\" ở 35 phút: diện tích tô 0,841, chấm cam ở 0,8413. Khoảng 84% số ngày tới kịp.",
+          "Kéo ngưỡng về 30 phút: F(30) = 0,5000. Đường chuẩn đối xứng quanh trung bình nên nửa diện tích nằm bên trái.",
+          "Kéo ngưỡng tới 40 rồi 45 phút: F tăng lên 0,9772 rồi 0,9987, còn mật độ f(x) giảm còn 0,0108 rồi 0,0009. CDF chỉ tăng; PDF có thể lên hoặc xuống.",
+          "So 25 và 35 phút: mật độ bằng nhau (0,0484 / phút) vì đường chuông đối xứng, nhưng F khác hẳn: 0,1587 và 0,8413. Độ cao của PDF không phải xác suất."
+        ],
+        "explain": [
+          "Với biến liên tục, xác suất nằm ở diện tích, không nằm ở độ cao. Xác suất X rơi vào một khoảng là diện tích dưới PDF trên khoảng đó. Tổng diện tích dưới cả đường bằng 1.",
+          "CDF gom sẵn diện tích ấy: F(x) = P(X ≤ x) là diện tích từ tận cùng bên trái tới x. Vì vậy chấm cam ở hình dưới luôn bằng con số ở vùng tô hình trên.",
+          "Mật độ f(x) giống \"xác suất trên mỗi phút\" quanh x. Nhân với một khoảng rất hẹp Δ mới ra xác suất: P(x < X ≤ x + Δ) ≈ f(x) · Δ. Khi Δ về 0 thì xác suất cũng về 0, nên P(X = 35) = 0 dù f(35) > 0.",
+          "Xác suất của một khoảng lấy từ CDF bằng phép trừ: P(a < X ≤ b) = F(b) − F(a)."
+        ],
+        "example": [
+          "X là thời gian đi học, X ~ N(30, 5²): trung bình μ = 30 phút, độ lệch chuẩn σ = 5 phút.",
+          "Đổi 35 phút sang thang chuẩn: z = (35 − 30) / 5 = 1. Ngưỡng nằm trên trung bình đúng một độ lệch chuẩn.",
+          "Tra bảng chuẩn tắc: Φ(1) = 0,8413. Vậy F(35) = P(X ≤ 35) = 0,8413, đúng số trên hình.",
+          "Xác suất trễ học: P(X > 35) = 1 − 0,8413 = 0,1587, khoảng 16% số ngày.",
+          "Mật độ tại 35 phút: f(35) = φ(1) / σ = 0,2420 / 5 = 0,0484 trên phút. Đây không phải xác suất; P(X = 35) = 0."
+        ],
+        "tags": "commute quantile"
       },
       {
         "id": "continuous-families",
         "name": "Uniform, Exponential & Gamma",
         "vi": "Phân phối đều, mũ và Gamma",
-        "line": "So ba họ mật độ để thấy cơ chế sinh thời gian chờ tạo dạng khác nhau.",
-        "detail": "Uniform(0,6) có mật độ không đổi trong đoạn. Exponential(rate λ) là thời gian chờ sự kiện đầu của Poisson process. Gamma với shape k nguyên là tổng k thời gian chờ mũ độc lập và có mean k/λ. Xác suất đọc bằng diện tích, và hình có thể cắt đuôi dài.",
-        "use": "Gamma linh hoạt cho dữ liệu dương lệch phải. Exponential ngầm giả định hazard không đổi.",
-        "question": "Nếu λ=2 mỗi giờ, thời gian chờ sự kiện đầu trung bình?",
-        "answer": "0,5 giờ.",
-        "tags": "gamma exponential erlang",
-        "focus": false
+        "line": "Cùng là thời gian chờ, ba cơ chế sinh khác nhau cho ba dạng mật độ: Uniform, Exponential và Gamma.",
+        "detail": [
+          "Uniform(a, b): f(x) = 1/(b − a) trên [a, b]; E[X] = (a + b)/2; Var(X) = (b − a)²/12. Hình dùng a = 0, b = 2θ.",
+          "Exponential với tốc độ λ, trung bình θ = 1/λ: f(x) = λe^(−λx) với x ≥ 0; F(x) = 1 − e^(−λx); E[X] = 1/λ; Var(X) = 1/λ². Tính không nhớ: P(X > s + t | X > s) = P(X > t).",
+          "Gamma(k, θ): f(x) = x^(k−1) e^(−x/θ) / (Γ(k) θ^k); E[X] = kθ; Var(X) = kθ². Với k nguyên, P(X > x) = e^(−x/θ) Σ (x/θ)^i / i! với i từ 0 tới k − 1.",
+          "Gamma có hai cách tham số hóa: theo scale θ hoặc theo rate λ = 1/θ. Đọc kỹ thư viện đang dùng cách nào.",
+          "Exponential giả định hazard, tức tốc độ xảy ra sự kiện tức thời, không đổi theo thời gian. Khi xe càng trễ càng sắp tới, hoặc máy càng cũ càng dễ hỏng, giả định này sai.",
+          "Hình cắt ở một mốc bên phải; đuôi ngoài khung vẫn được tính trong các con số."
+        ],
+        "use": [
+          "Gamma hợp với dữ liệu dương lệch phải như thời gian xử lý, lượng mưa, số tiền bồi thường. GLM với họ Gamma dùng khi độ lệch chuẩn tăng tỷ lệ với trung bình.",
+          "Exponential là mô hình cơ sở cho thời gian giữa hai sự kiện trong survival analysis và trong mô phỏng hàng đợi."
+        ],
+        "question": "Khách đến quán cà phê ngẫu nhiên, trung bình 2 khách mỗi phút. Thời gian chờ trung bình tới khách đầu tiên là bao lâu? Xác suất chờ quá 1 phút là bao nhiêu?",
+        "answer": [
+          "Thời gian chờ là Exponential với λ = 2 khách/phút, trung bình 1/λ = 0,5 phút.",
+          "P(X > 1) = e^(−2 × 1) = e⁻² ≈ 0,135."
+        ],
+        "focus": false,
+        "problem": [
+          "Hai tuyến xe buýt cùng có thời gian chờ trung bình 5 phút. Tuyến A chạy đúng lịch, 10 phút một chuyến, và người đi ra trạm vào lúc bất kỳ. Tuyến B không theo lịch: xe tới ngẫu nhiên, trung bình 12 chuyến mỗi giờ, chuyến sau không phụ thuộc chuyến trước.",
+          "Ở mỗi tuyến, xác suất phải chờ quá 10 phút là bao nhiêu? Trung bình bằng nhau nên dễ nghĩ hai đáp án gần nhau. Thực tế tuyến A không bao giờ bắt chờ quá 10 phút, còn tuyến B bắt chờ quá 10 phút khoảng 13,5% số lần.",
+          "Câu hỏi thêm: đi học phải đổi 3 tuyến kiểu B. Tổng thời gian chờ ở cả 3 trạm phân phối thế nào? Đó là phân phối Gamma."
+        ],
+        "read": [
+          "Trục ngang là thời gian chờ, tính bằng phút. Trục dọc là mật độ (trên phút); xác suất là diện tích dưới đường.",
+          "Đường xám là Uniform: phẳng từ 0 tới 2θ rồi rơi về 0. Đường xanh dương là Exponential: cao nhất ở 0 rồi giảm dần. Đường xanh lá là Gamma: tổng chờ ở k trạm.",
+          "Đường đang chọn vẽ đậm; hai đường còn lại vẽ mảnh để so.",
+          "Nét đứt cam là mốc 10 phút. Vùng tô cam là diện tích bên phải 10 phút của đường đang chọn, tức P(X > 10)."
+        ],
+        "try": [
+          "Mặc định (Exponential, θ = 5 phút): E[X] = 5,0 phút, SD = 5,00 phút, P(X > 10 phút) = 13,5%.",
+          "Chọn \"Uniform: xe theo lịch\": E[X] vẫn 5,0 phút nhưng SD còn 2,89 phút và P(X > 10 phút) = 0,0%. Cùng trung bình, đuôi khác hẳn.",
+          "Chọn \"Gamma: tổng chờ ở k trạm\" với k = 3: E[X] = 15,0 phút, SD = 8,66 phút, P(X > 10 phút) = 67,7%. Kéo \"Số trạm k\" về 1 thì đường xanh lá trùng đường xanh dương: Gamma với k = 1 chính là Exponential.",
+          "Kéo θ lên 10 phút với Exponential: P(X > 10 phút) = 36,8%, tức e⁻¹. Với Uniform lúc đó xe 20 phút một chuyến, P(X > 10 phút) = 50,0%."
+        ],
+        "explain": [
+          "Uniform mô tả việc ra trạm vào lúc ngẫu nhiên trong một chu kỳ cố định: mọi điểm trong [0, 2θ] khả năng như nhau, nên mật độ phẳng ở mức 1/(2θ).",
+          "Exponential mô tả thời gian tới sự kiện đầu tiên khi sự kiện đến ngẫu nhiên với tốc độ không đổi λ (Poisson process). Mật độ f(x) = λe^(−λx), trung bình θ = 1/λ. Nó không nhớ: đã chờ 5 phút thì phần còn phải chờ vẫn có cùng phân phối như lúc mới ra trạm.",
+          "Gamma với k nguyên (còn gọi là Erlang) là tổng k thời gian chờ Exponential độc lập cùng θ. Cộng nhiều lần chờ nên đường dịch sang phải và bớt lệch: đỉnh ở (k − 1)θ, trung bình kθ.",
+          "Ý chung: hình dạng phân phối đến từ cơ chế sinh dữ liệu, không chỉ từ trung bình. Biết trung bình chưa đủ để trả lời câu hỏi về đuôi như \"chờ quá 10 phút\"."
+        ],
+        "example": [
+          "Tuyến A: X ~ Uniform(0, 10). P(X > 10) = 0 vì xe chắc chắn đến trong 10 phút. SD = 10/√12 ≈ 2,89 phút.",
+          "Tuyến B: λ = 12 chuyến/giờ = 0,2 chuyến/phút, θ = 1/λ = 5 phút. P(X > 10) = e^(−0,2 × 10) = e⁻² ≈ 0,135.",
+          "Đổi 3 tuyến B: tổng chờ T ~ Gamma(k = 3, θ = 5). E[T] = 3 × 5 = 15 phút, Var(T) = 3 × 5² = 75, SD ≈ 8,66 phút.",
+          "T > 10 nghĩa là trong 10 phút có ít hơn 3 chuyến đến. Số chuyến trong 10 phút là Poisson với trung bình 2, nên P(T > 10) = e⁻²(1 + 2 + 2²/2) = 5e⁻² ≈ 0,677."
+        ],
+        "tags": "gamma exponential erlang uniform bus waiting"
       },
       {
         "id": "transformation",
         "name": "Transformations, Z-score & Lognormal",
         "vi": "Biến đổi, chuẩn hóa và log-chuẩn",
-        "line": "Standardization đổi tâm và đơn vị, còn log có thể đổi cả hình dạng phân phối.",
-        "detail": "Dữ liệu gốc là exp(Z) với Z chuẩn. Z-score trừ mean, chia sample SD và giữ hình dạng. Log của exp(Z) trả lại Z. So histogram và thống kê trong ba chế độ.",
-        "use": "Fit scaler trên train. Log phù hợp với đặc trưng dương sinh theo cơ chế nhân. Khi đổi thang dự đoán ngược, kỳ vọng cần xử lý riêng.",
-        "question": "Z-score có làm dữ liệu lệch phải thành chuẩn không?",
-        "answer": "Không. Đó là biến đổi tuyến tính.",
-        "tags": "scaler standardize lognormal",
-        "focus": true
+        "line": "Z-score chỉ đổi tâm và đơn vị nên giữ nguyên hình dạng; log nén đuôi phải và có thể đổi hẳn hình dạng.",
+        "detail": [
+          "Z-score: z = (x − x̄)/s với s là sample SD. Mọi biến đổi a + bx với b > 0 giữ nguyên skewness, kurtosis và hệ số tương quan với biến khác.",
+          "Log chỉ dùng cho giá trị dương. Có số 0 thì phải chọn cách xử lý như log(1 + x), và lựa chọn ấy ảnh hưởng kết quả.",
+          "Nếu ln X ~ N(μ, σ²) thì X là lognormal: median = e^μ, mean = e^(μ + σ²/2). Ở đây μ = 0, σ = 0,8: median lý thuyết 1, mean lý thuyết e^0,32 ≈ 1,38; mẫu 500 hoá đơn cho 0,97 và 1,33.",
+          "Skewness trên hình là trung bình của ((x − mean)/SD)³, với SD chia n. Khi đuôi dài, con số này dao động mạnh giữa các mẫu.",
+          "Với Y chuẩn, E[e^Y] = e^(μ + σ²/2) chứ không phải e^μ. Đổi dự đoán từ thang log về thang gốc cần hiệu chỉnh này nếu muốn ra mean."
+        ],
+        "use": [
+          "Fit scaler (mean, SD) trên tập train rồi áp cho tập test. Tính trên cả dữ liệu làm thông tin của test rò vào train.",
+          "Log hóa đặc trưng hoặc biến mục tiêu dương, lệch phải (giá, doanh thu, số lượt xem) trước hồi quy tuyến tính; hệ số khi đó đọc theo phần trăm thay đổi.",
+          "Mô hình dựa trên khoảng cách (k-NN, SVM, k-means) và gradient descent cần các đặc trưng cùng thang. Z-score giải quyết thang, không giải quyết lệch."
+        ],
+        "question": "Một cột thời gian xem video có skewness 3. Chuẩn hóa Z-score xong, skewness là bao nhiêu? Lấy log thì skewness tăng hay giảm?",
+        "answer": [
+          "Vẫn 3. Z-score là biến đổi tuyến tính với hệ số dương nên không đổi hình dạng.",
+          "Thường giảm, vì log nén đuôi phải. Mức giảm tùy cơ chế sinh dữ liệu: với dữ liệu lognormal thì về gần 0."
+        ],
+        "focus": true,
+        "problem": [
+          "Một cửa hàng ghi 500 hoá đơn. Đa số trong khoảng 50 nghìn tới 200 nghìn đồng, vài hoá đơn lên tới 800 nghìn. Histogram lệch phải: đuôi dài về bên phải.",
+          "Trước khi đưa cột số tiền vào mô hình, người ta hay biến đổi nó. Chuẩn hóa Z-score có làm phân phối hết lệch không? Lấy log thì sao? Mean và median lúc đó quan hệ thế nào?",
+          "Dễ nghĩ Z-score \"làm dữ liệu thành chuẩn\" vì tên gọi có chữ chuẩn. Thực ra nó chỉ dời và co giãn trục."
+        ],
+        "read": [
+          "Trục ngang là giá trị sau biến đổi đang chọn: số tiền (trăm nghìn đồng), Z-score, hoặc ln của số tiền. Trục dọc là số hoá đơn trong mỗi khoảng.",
+          "Cột xanh lá là histogram của 500 hoá đơn.",
+          "Nét đứt cam là mean, nét đứt xanh dương là median. Hai nét cách xa nhau là dấu hiệu lệch: đuôi phải kéo mean sang phải median.",
+          "Dòng số ghi mean, median, SD và độ lệch (skewness): 0 là đối xứng, dương là đuôi phải dài."
+        ],
+        "try": [
+          "Để \"Số tiền gốc\": mean 1,33, median 0,97 (trăm nghìn đồng), skewness 2,49. Mean nằm bên phải median.",
+          "Chọn \"Z-score\": mean thành 0,00, SD thành 1,00, nhưng skewness vẫn 2,49 và histogram giữ nguyên hình, chỉ đổi số trên trục.",
+          "Chọn \"Log tự nhiên\": skewness còn 0,04, mean −0,01 và median −0,03 gần trùng nhau. Histogram gần đối xứng, dạng chuông."
+        ],
+        "explain": [
+          "Z-score là biến đổi tuyến tính z = (x − mean) / SD: trừ một hằng số rồi chia một hằng số dương. Mọi điểm dời và co theo cùng tỷ lệ, nên thứ tự, khoảng cách tương đối và hình dạng giữ nguyên. Chỉ tâm về 0 và độ rộng về 1.",
+          "Log là biến đổi phi tuyến: nó nén giá trị lớn mạnh hơn giá trị nhỏ. ln 8 − ln 4 = ln 2 − ln 1: gấp đôi ở đâu cũng thành cùng một khoảng. Đuôi phải bị kéo về nên hình đổi.",
+          "Dữ liệu ở đây sinh theo cơ chế nhân: số tiền = e^(0,8·Z) với Z chuẩn tắc, tức phân phối log-chuẩn (lognormal). Lấy log trả lại đúng 0,8·Z, nên ra chuẩn. Dữ liệu sinh theo cơ chế khác thì log có thể giúp ít hơn.",
+          "Số tiền hay đến từ phép nhân (số món × giá × khuyến mãi), nên log thường hợp với tiền, giá nhà, thu nhập."
+        ],
+        "example": [
+          "Ba hoá đơn 1, 2 và 6 (trăm nghìn đồng). Mean = 3, SD mẫu = √[(4 + 1 + 9)/2] = √7 ≈ 2,65.",
+          "Z-score: (1 − 3)/2,65 = −0,76; (2 − 3)/2,65 = −0,38; (6 − 3)/2,65 = 1,13. Khoảng từ hoá đơn 2 tới 6 (1,51) vẫn gấp 4 lần khoảng từ 1 tới 2 (0,38), như dữ liệu gốc.",
+          "Log: ln 1 = 0; ln 2 ≈ 0,69; ln 6 ≈ 1,79. Khoảng từ 2 tới 6 giờ chỉ dài 1,10, gấp khoảng 1,6 lần khoảng từ 1 tới 2. Đuôi phải bị nén.",
+          "Đưa về thang gốc: e mũ trung bình của log là trung bình nhân, ở đây (1 × 2 × 6)^(1/3) ≈ 2,29, nhỏ hơn mean 3. Dự đoán trên thang log rồi lấy e mũ cho ra gần median, thấp hơn mean nếu không hiệu chỉnh."
+        ],
+        "tags": "scaler standardize lognormal z-score skewness"
       },
       {
         "id": "joint-distributions",
         "name": "Joint, Marginal & Conditional Distributions",
         "vi": "Phân phối đồng thời, biên và có điều kiện",
-        "line": "Cộng ô để lấy phân phối biên, rồi chuẩn hóa một nhóm để lấy phân phối có điều kiện.",
-        "detail": "Hai biến nhị phân có bốn ô xác suất chung. Phân phối biên của Y cộng theo X. Phân phối Y khi biết X=1 lấy hàng X=1 chia tổng hàng 0,4. Thay P(Y=1 khi biết X=1) để xem cả ba thay đổi.",
-        "use": "Phân phối biên có thể che khác biệt giữa nhóm đặc trưng. Xem cả joint và conditional trước khi quyết định mô hình.",
-        "question": "Ô X=1,Y=1 bằng 0,24 và tổng hàng X=1 là 0,4. Xác suất Y=1 trong nhóm đó?",
-        "answer": "0,6.",
-        "tags": "joint marginal conditional probability",
-        "focus": true
+        "line": "Bảng đồng thời ghi xác suất từng cặp giá trị; cộng theo hàng ra phân phối biên, chia trong một nhóm ra phân phối có điều kiện.",
+        "detail": [
+          "Joint PMF: p(x, y) = P(X = x, Y = y), với p ≥ 0 và tổng mọi ô bằng 1.",
+          "Marginal: p_Y(y) = Σₓ p(x, y). Conditional: p(y | x) = p(x, y) / p_X(x), chỉ xác định khi p_X(x) > 0.",
+          "X và Y độc lập khi và chỉ khi p(x, y) = p_X(x) · p_Y(y) ở mọi ô, tương đương p(y | x) không phụ thuộc x.",
+          "Biến liên tục: thay tổng bằng tích phân, PMF bằng mật độ; f(y | x) = f(x, y) / f_X(x).",
+          "Thanh trượt đi theo bước 5% nên số học sinh luôn nguyên. Nhóm không học thêm giữ cố định 12/60 em đạt từ 8."
+        ],
+        "use": [
+          "Phân phối biên có thể che khác biệt giữa các nhóm: tỷ lệ chung 36% không cho thấy nhóm học thêm gấp 3 lần nhóm kia. Xem theo từng nhóm trước khi kết luận.",
+          "Mô hình phân loại ước lượng P(Y | X); Naive Bayes ước lượng P(đặc trưng | lớp) rồi đảo lại bằng Bayes.",
+          "Bảng này không chứng minh học thêm làm tăng điểm: học sinh tự chọn học thêm có thể khác nhóm kia ngay từ đầu (bài Confounding)."
+        ],
+        "question": "Cùng lớp đó, biết một học sinh đạt từ 8. Xác suất em ấy có học thêm là bao nhiêu?",
+        "answer": [
+          "Đây là P(X = 1 | Y = 1): mẫu số là 36 em đạt từ 8, tử số là 24 em vừa đạt vừa học thêm.",
+          "P(X = 1 | Y = 1) = 24/36 ≈ 0,667. Khác P(Y = 1 | X = 1) = 0,6 vì mẫu số khác."
+        ],
+        "focus": true,
+        "problem": [
+          "Một lớp có 100 học sinh: 40 em đi học thêm (X = 1), 60 em không (X = 0). Sau kỳ thi, Y = 1 nếu điểm từ 8 trở lên, Y = 0 nếu dưới 8. Nhóm không học thêm có 12 em đạt từ 8; nhóm học thêm có 24 em.",
+          "Trên cùng bảng số có ba câu hỏi khác nhau. Chọn ngẫu nhiên một học sinh: xác suất em đó vừa học thêm vừa đạt từ 8 là bao nhiêu (đồng thời)? Xác suất đạt từ 8, bất kể học thêm hay không (biên)? Biết em đó có học thêm, xác suất đạt từ 8 là bao nhiêu (có điều kiện)?",
+          "Ba đáp án là 24%, 36% và 60%. Lẫn ba loại này là nguồn của nhiều kết luận sai."
+        ],
+        "read": [
+          "Hình là bảng 2 × 2 vẽ theo diện tích (mosaic plot). Cột trái là 60 học sinh không học thêm (X = 0), cột phải là 40 học sinh học thêm (X = 1). Bề rộng cột tỷ lệ với số học sinh.",
+          "Trong mỗi cột, ô xanh lá phía trên là học sinh đạt từ 8 (Y = 1), ô xám phía dưới là dưới 8 (Y = 0). Chiều cao ô là tỷ lệ trong cột, nên diện tích ô là xác suất đồng thời.",
+          "Cột hẹp \"Cả lớp\" bên phải gộp hai cột theo Y: đó là phân phối biên của Y.",
+          "Khung xanh đậm là nhóm đang xét, tức mẫu số; ô mờ bị loại khỏi phép đếm. Trên màn hình hẹp, số trong ô là số học sinh."
+        ],
+        "try": [
+          "\"Đồng thời: cả 4 ô\": khung bao cả 100 học sinh. Bốn ô có 12, 48, 24, 16 học sinh, cộng lại 100. P(X = 1, Y = 1) = 24/100 = 24,0%.",
+          "\"Biên của Y: cả lớp\": chỉ cột \"Cả lớp\" sáng. 12 + 24 = 36 em đạt từ 8, P(Y = 1) = 36,0%.",
+          "\"Có điều kiện: Y khi X = 1\": chỉ cột học thêm sáng, mẫu số còn 40. P(Y = 1 | X = 1) = 24/40 = 60,0%.",
+          "Kéo \"Tỷ lệ giỏi trong nhóm học thêm\" về 20%: hai cột cùng tỷ lệ, đường chia ngang thẳng hàng, P(Y = 1) = 20,0%. Lúc đó X và Y độc lập: biết X không đổi gì về Y."
+        ],
+        "explain": [
+          "Phân phối đồng thời (joint) trả lời câu hỏi về một cặp: X bằng mấy và Y bằng mấy cùng lúc. Với hai biến nhị phân, đó là bốn con số cộng lại bằng 1.",
+          "Phân phối biên (marginal) của Y bỏ qua X: cộng các ô cùng giá trị Y. P(Y = 1) = P(X = 0, Y = 1) + P(X = 1, Y = 1) = 0,12 + 0,24 = 0,36. Tên \"biên\" đến từ việc tổng này hay được ghi ở lề bảng.",
+          "Phân phối có điều kiện (conditional) của Y khi biết X = 1 chỉ xét cột X = 1, rồi chia cho tổng cột để các xác suất trong cột cộng lại bằng 1: P(Y = 1 | X = 1) = 0,24 / 0,40 = 0,6.",
+          "Ba loại nối với nhau bằng quy tắc nhân: P(X = x, Y = y) = P(Y = y | X = x) · P(X = x). Trên hình: diện tích ô = chiều cao ô (có điều kiện) × bề rộng cột (biên của X)."
+        ],
+        "example": [
+          "Số đếm: (X = 0, Y = 1) = 12; (X = 0, Y = 0) = 48; (X = 1, Y = 1) = 24; (X = 1, Y = 0) = 16. Tổng 100.",
+          "Đồng thời: chia cho 100. P(X = 1, Y = 1) = 0,24; P(X = 0, Y = 0) = 0,48.",
+          "Biên: P(Y = 1) = (12 + 24)/100 = 0,36. P(X = 1) = (24 + 16)/100 = 0,40.",
+          "Có điều kiện: P(Y = 1 | X = 1) = 24/40 = 0,60; P(Y = 1 | X = 0) = 12/60 = 0,20.",
+          "Kiểm độc lập: P(X = 1) · P(Y = 1) = 0,40 × 0,36 = 0,144, khác P(X = 1, Y = 1) = 0,24. Hai biến phụ thuộc nhau."
+        ],
+        "tags": "joint marginal conditional probability mosaic contingency"
       },
       {
         "id": "covariance",
         "name": "Covariance & Correlation",
         "vi": "Hiệp phương sai và tương quan",
-        "line": "Đổi đơn vị Y làm Covariance đổi, trong khi Pearson r giữ nguyên khi nhân với hệ số dương.",
-        "detail": "Sample covariance là tổng (xᵢ−x̄)(yᵢ−ȳ) chia n−1. Điểm cùng dấu độ lệch góp dương. Pearson r chia covariance cho tích hai sample SD. Vạch ngang và dọc đánh dấu mean.",
-        "use": "Covariance matrix dùng trong PCA. Covariance bằng 0 vẫn có thể đi cùng phụ thuộc phi tuyến.",
-        "question": "Đổi giây thành mili giây cho Y thì covariance và r đổi thế nào?",
-        "answer": "Covariance nhân 1.000, r giữ nguyên.",
-        "tags": "sample covariance Pearson",
-        "focus": false
+        "line": "Covariance đo hai biến cùng lệch về một phía tới đâu nhưng đổi theo đơn vị; Pearson r chia bớt đơn vị nên giữ nguyên.",
+        "detail": [
+          "Sample covariance: Cov(X, Y) = Σ(xᵢ − x̄)(yᵢ − ȳ) / (n − 1). Chia n − 1 để ước lượng không chệch covariance của tổng thể.",
+          "Cov(aX + b, cY + d) = ac · Cov(X, Y). Pearson r giữ nguyên khi ac > 0 và đổi dấu khi ac < 0.",
+          "Cov(X, X) = Var(X). Ma trận covariance của nhiều biến có phương sai trên đường chéo và đối xứng.",
+          "Độc lập thì Cov = 0; chiều ngược lại không đúng nói chung. Cov = 0 chỉ nói không có thành phần tuyến tính; hai biến vẫn có thể phụ thuộc theo đường cong (bài Scatter Plot)."
+        ],
+        "use": [
+          "PCA phân tích ma trận covariance. Nếu các cột khác đơn vị, cột có số lớn áp đảo, nên thường chuẩn hóa trước, tức dùng ma trận tương quan.",
+          "Covariance giữa các đặc trưng cho biết đặc trưng nào trùng thông tin; covariance giữa các tài sản là đầu vào của bài toán phân bổ danh mục đầu tư."
+        ],
+        "question": "Đổi giờ tự học thành phút (nhân 60), giữ điểm thang 10. Từ Cov = 2,619 và r = 0,746, hai con số mới là bao nhiêu?",
+        "answer": [
+          "Cov nhân 60: 2,619 × 60 ≈ 157,1 phút·điểm.",
+          "r giữ nguyên 0,746, vì s_X cũng nhân 60 và triệt tiêu."
+        ],
+        "focus": false,
+        "problem": [
+          "Khảo sát 64 học sinh: X là số giờ tự học mỗi tuần, Y là điểm thi. Nhìn qua thì học nhiều hay đi cùng điểm cao.",
+          "Muốn đo mức \"đi cùng nhau\" bằng một con số. Covariance (hiệp phương sai) là ứng viên đầu tiên. Nhưng cùng dữ liệu, chấm theo thang 10 cho covariance 2,6, theo thang 100 cho 26,2. Con số nào nói lên mức liên hệ, và vì sao chỉ đổi thang điểm mà nó đổi?"
+        ],
+        "read": [
+          "Mỗi chấm là một học sinh: trục ngang là giờ tự học mỗi tuần, trục dọc là điểm thi theo thang đang chọn.",
+          "Hai nét đứt xám là trung bình x̄ (dọc) và ȳ (ngang). Chúng chia hình thành bốn góc.",
+          "Chấm xanh lá góp dương vào covariance: học sinh nằm cùng phía so với hai trung bình (trên–phải hoặc dưới–trái). Chấm cam góp âm (trên–trái hoặc dưới–phải).",
+          "Chữ ở bốn góc ghi dấu của tích hai độ lệch, ví dụ (+)·(+) > 0."
+        ],
+        "try": [
+          "Để \"Thang 10\": Cov(X, Y) = 2,619, Pearson r = 0,746. Đa số chấm xanh lá nên covariance dương.",
+          "Chọn \"Thang 100\": đám chấm giữ nguyên hình, chỉ số trên trục dọc nhân 10. Cov thành 26,194, gấp 10 lần; r vẫn 0,746.",
+          "Chọn \"Thang 4\": Cov còn 1,048, tức 0,4 lần; SD của Y còn 0,66 điểm; r vẫn 0,746."
+        ],
+        "explain": [
+          "Với mỗi học sinh, lấy độ lệch giờ học (x − x̄) nhân độ lệch điểm (y − ȳ). Cả hai cùng trên hoặc cùng dưới trung bình thì tích dương. Covariance là trung bình các tích ấy: nhiều chấm xanh lá thì covariance dương.",
+          "Đơn vị của covariance là \"giờ × điểm\". Đổi thang điểm nhân mọi (y − ȳ) với cùng hệ số, nên covariance nhân theo. Con số 2,6 hay 26 không cho biết liên hệ mạnh hay yếu.",
+          "Pearson r chia covariance cho tích hai độ lệch chuẩn: r = Cov(X, Y) / (s_X · s_Y). Hệ số đơn vị ở tử và mẫu triệt tiêu nhau. r không có đơn vị và luôn nằm trong [−1, 1]."
+        ],
+        "example": [
+          "Ba học sinh: (2 giờ, 4 điểm), (4 giờ, 5 điểm), (6 giờ, 9 điểm). x̄ = 4, ȳ = 6.",
+          "Độ lệch: (−2, −2), (0, −1), (2, 3). Tích: 4, 0, 6. Tổng = 10.",
+          "Cov = 10 / (3 − 1) = 5 giờ·điểm.",
+          "s_X = √[(4 + 0 + 4)/2] = 2; s_Y = √[(4 + 1 + 9)/2] = √7 ≈ 2,65. r = 5 / (2 × 2,65) ≈ 0,94.",
+          "Đổi sang thang 100: điểm thành 40, 50, 90. Cov = 50, s_Y ≈ 26,5, r = 50 / (2 × 26,5) ≈ 0,94, không đổi."
+        ],
+        "tags": "sample covariance Pearson units scale"
       },
       {
         "id": "sum-of-variables",
         "name": "Sums, Convolution & Linearity of Expectation",
         "vi": "Tổng biến ngẫu nhiên, tích chập và tính tuyến tính của kỳ vọng",
-        "line": "Hai tổng có cùng kỳ vọng vẫn có thể có phân phối và phương sai khác nhau.",
-        "detail": "Hai xúc xắc độc lập cho xác suất mỗi cặp bằng tích, rồi cộng các cặp cùng tổng để có convolution. Chế độ tung một lần rồi dùng lại kết quả giữ E[X+Y]=7 nhưng Var(X+Y)=Var(X)+Var(Y)+2Cov(X,Y) tăng.",
-        "use": "Tính độ bất định của tổng KPI. Bỏ qua đồng biến dương có thể đánh giá thấp phương sai tổng.",
-        "question": "Dùng hai kết quả giống hệt nhau làm kỳ vọng tổng thay đổi không?",
-        "answer": "Không. Mỗi biên vẫn có mean 3,5.",
-        "tags": "convolution expected value",
-        "focus": false
+        "line": "Kỳ vọng của tổng luôn bằng tổng các kỳ vọng; phương sai của tổng còn phụ thuộc hai biến đi cùng nhau tới đâu.",
+        "detail": [
+          "E[aX + bY + c] = aE[X] + bE[Y] + c với mọi X, Y có kỳ vọng hữu hạn; không cần độc lập.",
+          "Var(X + Y) = Var(X) + Var(Y) + 2Cov(X, Y); Var(X − Y) = Var(X) + Var(Y) − 2Cov(X, Y). Tổng quát: Var(aX + bY) = a²Var(X) + b²Var(Y) + 2ab·Cov(X, Y).",
+          "Tổng hai biến rời rạc độc lập: P(X + Y = s) = Σₓ P(X = x) · P(Y = s − x). Biến liên tục: f_{X+Y}(s) = ∫ f_X(x) f_Y(s − x) dx.",
+          "Cov = 0 đủ để phương sai cộng thẳng, nhưng muốn ra cả phân phối bằng tích chập thì cần độc lập."
+        ],
+        "use": [
+          "Cộng độ bất định: tổng doanh số nhiều cửa hàng có phương sai lớn hơn tổng các phương sai nếu các cửa hàng cùng chịu một yếu tố chung như thời tiết. Bỏ qua Cov dương sẽ đánh giá thấp rủi ro.",
+          "Ensemble: lấy trung bình nhiều mô hình giảm phương sai mạnh nhất khi lỗi của chúng ít tương quan; các mô hình giống nhau (Cov lớn) gần như không giảm.",
+          "Tính tuyến tính của kỳ vọng cho phép tính kỳ vọng của một tổng mà không cần biết phân phối của nó, ví dụ tổng số khách trung bình qua nhiều ngày."
+        ],
+        "question": "Tung hai xúc xắc độc lập rồi lấy hiệu X − Y. Kỳ vọng và phương sai của hiệu là bao nhiêu?",
+        "answer": [
+          "E[X − Y] = 3,5 − 3,5 = 0.",
+          "Var(X − Y) = Var(X) + Var(Y) − 2 × 0 = 35/6 ≈ 5,83. Phương sai cộng chứ không trừ, vì hiệu cũng dao động."
+        ],
+        "focus": false,
+        "problem": [
+          "Trò cá ngựa: mỗi lượt đi số bước bằng tổng hai xúc xắc. Mỗi xúc xắc trung bình 3,5, nên tổng trung bình 7.",
+          "So hai luật. Luật thường: tung hai xúc xắc độc lập. Luật lười: tung một xúc xắc rồi tính số đó hai lần. Cả hai đều trung bình 7 bước. Tổng nào dao động nhiều hơn? Xác suất đi đúng 7 bước ở mỗi luật là bao nhiêu?"
+        ],
+        "read": [
+          "Trục ngang là tổng số bước, từ 2 tới 12. Trục dọc là xác suất.",
+          "Mỗi cột xanh lá là chồng các khối; mỗi khối là một cặp (xúc xắc 1 + xúc xắc 2) cho đúng tổng đó. Trên màn hình rộng, khối ghi cặp, ví dụ 3+4.",
+          "Gạch đứt xám là chiều cao cột của luật còn lại, để so.",
+          "Nét đứt cam là kỳ vọng 7, chung cho cả hai luật."
+        ],
+        "try": [
+          "\"Tung hai lần độc lập\": 36 cặp, mỗi cặp 1/36. Cột 7 cao nhất với 6 khối: 6/36 ≈ 0,167. Var(X + Y) = 5,83, SD = 2,42.",
+          "\"Tung một lần, dùng lại kết quả\": chỉ còn 6 cặp (1+1, 2+2, …, 6+6), mỗi cặp 1/6. Tổng luôn chẵn nên tổng 7 có xác suất 0. E vẫn 7,00 nhưng Var = 11,67, SD = 3,42.",
+          "Dòng số: Cov(X, Y) = 0,00 ở luật thường và 2,92 ở luật lười. Phần chênh phương sai 11,67 − 5,83 = 5,83 đúng bằng 2 × 2,92."
+        ],
+        "explain": [
+          "Tổng X + Y bằng s khi có một cặp (x, y) với x + y = s. Xác suất của s là tổng xác suất các cặp ấy. Khi X và Y độc lập, xác suất mỗi cặp là tích P(X = x) · P(Y = y). Phép \"nhân rồi cộng các cặp cùng tổng\" này là tích chập (convolution).",
+          "Kỳ vọng tuyến tính: E[X + Y] = E[X] + E[Y] luôn đúng, kể cả khi X, Y phụ thuộc. Vì vậy cả hai luật đều có kỳ vọng 7.",
+          "Phương sai thì không: Var(X + Y) = Var(X) + Var(Y) + 2Cov(X, Y). Khi hai biến cùng lớn cùng nhỏ (Cov > 0), cái lệch của biến này không được biến kia bù, tổng dao động mạnh hơn. Khi độc lập, Cov = 0 và phương sai chỉ cộng."
+        ],
+        "example": [
+          "Một xúc xắc: E[X] = 3,5; E[X²] = (1 + 4 + 9 + 16 + 25 + 36)/6 = 91/6; Var(X) = 91/6 − 3,5² = 35/12 ≈ 2,92.",
+          "Luật thường: P(tổng = 7) = 6/36, từ các cặp 1+6, 2+5, 3+4, 4+3, 5+2, 6+1. Var = 35/12 + 35/12 = 35/6 ≈ 5,83.",
+          "Luật lười: Y = X nên tổng = 2X, chỉ nhận 2, 4, …, 12. P(tổng = 7) = 0. Var(2X) = 4 × 35/12 = 35/3 ≈ 11,67.",
+          "Kiểm bằng công thức: Var(X + X) = 35/12 + 35/12 + 2Cov(X, X), với Cov(X, X) = Var(X) = 35/12. Tổng = 35/3."
+        ],
+        "tags": "convolution expected value dice"
       },
       {
         "id": "reference-distributions",
         "name": "Student’s t, Chi-square & F Distributions",
         "vi": "Phân phối t, chi bình phương và F",
-        "line": "Ba phân phối tham chiếu đổi hình theo bậc tự do và có các miền giá trị khác nhau.",
-        "detail": "Student t lấy Z chuẩn tắc chia căn U/df với U chi bình phương độc lập. Chi-square là tổng bình phương chuẩn tắc độc lập. F là tỷ số hai chi-square độc lập đã chia cho bậc tự do. F trong demo cố định df mẫu số bằng 10.",
-        "use": "t dùng cho mean với σ chưa biết. Chi-square dùng trong bảng chéo và goodness-of-fit. F dùng trong ANOVA.",
-        "question": "Khi df của t tăng, nó gần phân phối nào hơn?",
-        "answer": "Chuẩn tắc.",
-        "tags": "student chi squared degrees of freedom",
-        "focus": false
+        "line": "t, chi-square và F là các phân phối dùng làm thước đo cho thống kê kiểm định; bậc tự do quyết định hình dạng và ngưỡng cắt.",
+        "detail": [
+          "t(k): đối xứng quanh 0; E = 0 khi k > 1; Var = k/(k − 2) khi k > 2. k = 1 là phân phối Cauchy, không có kỳ vọng.",
+          "χ²(k): E = k, Var = 2k. Đây là Gamma với shape k/2 và scale 2.",
+          "F(d₁, d₂): E = d₂/(d₂ − 2) khi d₂ > 2. Nếu T ~ t(k) thì T² ~ F(1, k). Hình cố định d₂ = 10.",
+          "Ngưỡng t trên hình là hai phía: P(|T| > t*) = 5%. Ngưỡng χ² và F là một phía: P(X > c) = 5%.",
+          "Các phân phối này chính xác khi dữ liệu gốc chuẩn và độc lập. Với mẫu lớn, nhờ CLT, kiểm định t vẫn dùng được cho dữ liệu lệch vừa phải."
+        ],
+        "use": [
+          "t: khoảng tin cậy và kiểm định cho trung bình khi σ chưa biết, kể cả kiểm định từng hệ số hồi quy tuyến tính.",
+          "χ²: kiểm định độc lập trên bảng chéo, goodness-of-fit, khoảng tin cậy cho phương sai.",
+          "F: ANOVA so nhiều nhóm; kiểm định cả mô hình hồi quy so với mô hình chỉ có hệ số chặn."
+        ],
+        "question": "Đo 10 học sinh thay vì 5. df bằng mấy? Ngưỡng t cho khoảng tin cậy 95% hai phía lớn hơn hay nhỏ hơn 2,776?",
+        "answer": [
+          "df = 10 − 1 = 9. Kéo thanh trượt tới 9 ra ngưỡng khoảng 2,262.",
+          "Nhỏ hơn 2,776, vì df lớn hơn thì s ổn định hơn và t gần chuẩn hơn. Vẫn lớn hơn 1,96."
+        ],
+        "focus": false,
+        "problem": [
+          "Muốn ước lượng chiều cao trung bình của học sinh một trường nhưng chỉ đo được 5 em. Không biết độ lệch chuẩn thật σ, nên phải ước lượng nó bằng chính 5 số đó, gọi là s.",
+          "Nếu biết σ, khoảng tin cậy 95% dùng ngưỡng 1,96 của phân phối chuẩn. Thay σ bằng s thì thêm một nguồn sai: s cũng ngẫu nhiên, có lúc nhỏ hơn σ. Ngưỡng phải nới ra bao nhiêu? Đáp án nằm ở phân phối t với 4 bậc tự do: 2,776.",
+          "Cùng họ này còn chi-square (chi bình phương), xuất hiện khi cộng bình phương các độ lệch, và F, xuất hiện khi so hai phương sai. Ba phân phối này có mặt trong hầu hết các kiểm định ở chương sau."
+        ],
+        "read": [
+          "Trục ngang là giá trị của thống kê (t, χ² hoặc F). Trục dọc là mật độ.",
+          "Đường xanh lá là phân phối đang chọn với bậc tự do df trên thanh trượt. Với t, nét đứt xám là chuẩn tắc N(0, 1) để so, và hai vạch chấm xám là ±1,96 của nó.",
+          "Vùng tô cam là 5% diện tích ở đuôi: hai đuôi, mỗi bên 2,5%, với t; đuôi phải 5% với χ² và F.",
+          "Nét đứt cam là ngưỡng cắt, giá trị ghi ngay trên hình. Thống kê vượt ngưỡng này được coi là hiếm ở mức 5%."
+        ],
+        "try": [
+          "Mặc định (t, df = 4): ngưỡng 2,776 so với 1,960 của chuẩn. Đường xanh lá thấp hơn ở giữa và cao hơn ở hai đầu: đuôi dày hơn.",
+          "Kéo df về 2: ngưỡng 4,303. Kéo lên 30: ngưỡng 2,042, đường xanh lá gần trùng nét đứt.",
+          "Chọn Chi-square, df = 4: đường lệch phải, chỉ có giá trị dương, kỳ vọng 4,00, ngưỡng 5% là 9,488. Tăng df thì đường dịch phải và gần đối xứng hơn.",
+          "Chọn F, df = 4 (df₂ = 10): ngưỡng 3,478. Kỳ vọng 1,25 không đổi khi kéo df₁, vì nó chỉ phụ thuộc df₂: 10/(10 − 2)."
+        ],
+        "explain": [
+          "Chi-square với k bậc tự do là tổng bình phương của k biến chuẩn tắc độc lập: χ²(k) = Z₁² + … + Z_k². Bình phương nên luôn dương; kỳ vọng bằng k. Với dữ liệu chuẩn, (n − 1)s²/σ² có phân phối χ²(n − 1).",
+          "Student t là Z chia cho căn của một chi-square độc lập đã chia bậc tự do: T = Z / √(U/k). Mẫu số chính là phần \"dùng s thay σ\". Khi k nhỏ, mẫu số hay nhỏ nên T hay lớn: đuôi dày. Khi k lớn, U/k gần 1 và t gần chuẩn tắc.",
+          "F là tỷ số hai chi-square độc lập, mỗi cái chia bậc tự do của nó: F = (U₁/d₁)/(U₂/d₂). Nó so hai phương sai, nên dùng trong ANOVA và kiểm định mô hình hồi quy.",
+          "Bậc tự do đếm số mẩu thông tin độc lập còn lại sau khi đã ước lượng. Với 5 học sinh, ước lượng mean xong còn 4 độ lệch tự do, vì 5 độ lệch luôn cộng lại bằng 0: df = n − 1 = 4."
+        ],
+        "example": [
+          "Đo 5 học sinh: 158, 162, 165, 160, 170 cm. x̄ = 163. Độ lệch: −5, −1, 2, −3, 7; tổng bình phương 88.",
+          "s = √(88/4) = √22 ≈ 4,69 cm. Sai số chuẩn s/√n = 4,69/√5 ≈ 2,10 cm.",
+          "df = 5 − 1 = 4, ngưỡng t = 2,776 như hình. Khoảng tin cậy 95%: 163 ± 2,776 × 2,10 = 163 ± 5,8, tức 157,2 tới 168,8 cm.",
+          "Dùng nhầm 1,96 thì được 163 ± 4,1: khoảng hẹp hơn, và qua nhiều lần lặp sẽ phủ giá trị thật ít hơn 95% số lần."
+        ],
+        "tags": "student chi squared degrees of freedom critical value"
       }
     ]
   },
@@ -1053,78 +1341,360 @@
         "id": "histogram-kde",
         "name": "Histogram & KDE",
         "vi": "Biểu đồ tần suất và ước lượng mật độ hạt nhân",
-        "line": "Gom dữ liệu vào khoảng hoặc làm mượt từng quan sát để nhìn hình dạng phân phối.",
-        "detail": "Chiều cao histogram ở đây bằng số quan sát trong khoảng chia cho cỡ mẫu và bề rộng khoảng. Diện tích của toàn bộ cột bằng 1. Kernel density estimation (KDE) đặt một đường chuẩn quanh mỗi quan sát rồi lấy trung bình. Bandwidth lớn làm đường mượt hơn và có thể che nhóm nhỏ. Đuôi của KDE chuẩn có thể nằm ngoài vùng vẽ.",
-        "use": "Xem độ lệch, nhiều đỉnh hoặc thay đổi phân phối giữa tập train và tập đánh giá. Thử nhiều cách chia khoảng hoặc bandwidth trước khi quyết định dữ liệu có mấy nhóm.",
-        "question": "Nếu một đỉnh biến mất khi tăng bandwidth, có thể kết luận nhóm đó không tồn tại không?",
-        "answer": "Chưa đủ bằng chứng. Bandwidth lớn có thể gộp hai đỉnh thật, còn bandwidth nhỏ có thể tách nhiễu thành đỉnh giả.",
-        "focus": true
+        "line": "Histogram gom điểm vào khoảng, KDE làm mượt từng điểm; cả hai cho thấy hình dạng phân phối và cả hai phụ thuộc một tham số độ rộng.",
+        "detail": [
+          "Histogram mật độ: chiều cao = số đếm / (n × bề rộng). Histogram đếm: chiều cao = số đếm. Hai dạng chỉ khác thang trục dọc.",
+          "KDE: f̂(x) = (1/n) Σ K_h(x − xᵢ), với K_h là mật độ chuẩn độ lệch chuẩn h. Diện tích dưới f̂ bằng 1 trên toàn trục; một phần có thể rơi ra ngoài khung vẽ hoặc ngoài miền hợp lệ (dưới 0 điểm).",
+          "Quy tắc chọn h tự động phổ biến là Silverman: h ≈ 0,9 · min(s, IQR/1,34) · n^(−1/5). Quy tắc này giả định gần chuẩn một đỉnh, nên hay làm mượt quá khi dữ liệu nhiều đỉnh.",
+          "Số đỉnh trên dòng số là số cực đại địa phương của đường KDE trên lưới vẽ."
+        ],
+        "use": [
+          "EDA: xem phân phối từng đặc trưng để thấy lệch, nhiều đỉnh, hoặc giá trị bị chặn ở biên (như điểm 0 hoặc 10).",
+          "So phân phối một đặc trưng giữa tập train và dữ liệu mới để phát hiện dữ liệu đổi theo thời gian (data drift).",
+          "Hai đỉnh thường gợi ý một biến nhóm bị ẩn, ở đây là lớp học. Thêm biến đó vào mô hình hoặc tách dữ liệu theo nó."
+        ],
+        "question": "Tăng bandwidth làm một đỉnh biến mất. Có kết luận được nhóm đó không tồn tại không?",
+        "answer": [
+          "Không. Bandwidth lớn có thể gộp hai đỉnh thật thành một; bandwidth nhỏ có thể tạo đỉnh giả từ nhiễu.",
+          "Cần thử nhiều giá trị, xem đỉnh có bền không, và tìm biến giải thích nhóm (ở đây là lớp học)."
+        ],
+        "focus": true,
+        "problem": [
+          "Gộp điểm thi môn Toán của hai lớp, tổng 260 bài, thang 10. Một lớp có điểm quanh 3,6, lớp kia quanh 6,5. Trên bảng tính chỉ thấy một cột số.",
+          "Vẽ thế nào để thấy dữ liệu có hai nhóm? Nếu vẽ khác đi, có lúc nào hai nhóm biến mất, hoặc hiện ra nhóm không có thật?",
+          "Hai công cụ: histogram (biểu đồ tần suất) chia trục thành các khoảng rồi đếm; KDE (kernel density estimation, ước lượng mật độ hạt nhân) đặt một quả đồi nhỏ lên mỗi bài rồi cộng lại."
+        ],
+        "read": [
+          "Trục ngang là điểm thi, thang 10. Trục dọc là mật độ: chiều cao được chọn sao cho tổng diện tích bằng 1, để histogram và KDE cùng thang.",
+          "Cột xanh nhạt là histogram. Chiều cao cột = (số bài trong khoảng ÷ 260) ÷ bề rộng khoảng.",
+          "Đường xanh đậm là KDE.",
+          "Các vạch nhỏ ở đáy là từng bài thi (rug plot). Chỗ vạch dày là chỗ nhiều bài."
+        ],
+        "try": [
+          "Mặc định (\"Hai lớp gộp lại\", 18 khoảng, bandwidth 0,45): KDE có 2 đỉnh, gần 3,6 và 6,5.",
+          "Kéo \"Bandwidth\" lên 1,2: KDE còn 1 đỉnh, hai lớp bị trộn thành một quả đồi. Ở 2 cũng chỉ 1 đỉnh.",
+          "Kéo bandwidth xuống 0,15: KDE có 5 đỉnh. Ba đỉnh thừa là nhiễu của mẫu, không phải nhóm thật.",
+          "Kéo \"Số khoảng\" về 5 (mỗi khoảng 2 điểm): cột thô, chi tiết hình dạng mất. Lên 36: cột lởm chởm vì mỗi khoảng ít bài.",
+          "Chọn \"Đề quá khó\": điểm dồn ở mức thấp, đuôi kéo dài sang phải. Đó là hình lệch phải."
+        ],
+        "explain": [
+          "Histogram trả lời \"bao nhiêu bài rơi vào mỗi khoảng\". Số khoảng quyết định độ chi tiết: ít khoảng thì gộp mất hình dạng, nhiều khoảng thì mỗi cột ít bài và nhiễu.",
+          "KDE thay việc chia khoảng cứng bằng một đường chuẩn nhỏ có độ lệch chuẩn h (bandwidth) đặt quanh mỗi bài, rồi lấy trung bình 260 đường đó. Kết quả là một đường mượt, không phụ thuộc chỗ đặt mép khoảng.",
+          "Bandwidth đóng vai trò như bề rộng khoảng. h nhỏ: mỗi bài thành một gai nhọn, đường bám nhiễu. h lớn: các đồi chồng lên nhau thành một khối, che mất nhóm thật.",
+          "Vì vậy số đỉnh nhìn thấy là kết quả của cả dữ liệu lẫn tham số. Trước khi kết luận dữ liệu có mấy nhóm, thử vài giá trị."
+        ],
+        "example": [
+          "260 bài, 18 khoảng trên [0, 10]: mỗi khoảng rộng 10/18 ≈ 0,56 điểm.",
+          "Khoảng [3,33; 3,89] có 48 bài. Tỷ lệ 48/260 ≈ 0,185. Chiều cao cột = 0,185 / 0,56 ≈ 0,33, cột cao nhất trên hình.",
+          "Diện tích cột = 0,33 × 0,56 ≈ 0,185, đúng bằng tỷ lệ bài trong khoảng. Cộng diện tích mọi cột ra 1.",
+          "KDE tại x = 3,6 với h = 0,45: trung bình của 260 giá trị φ((3,6 − xᵢ)/0,45)/0,45, với φ là mật độ chuẩn tắc. Bài nằm sát 3,6 góp nhiều; bài cách xa hơn 3h ≈ 1,35 điểm gần như không góp."
+        ],
+        "tags": "bandwidth bins"
       },
       {
         "id": "box-plot",
         "name": "Box Plot",
         "vi": "Biểu đồ hộp",
-        "line": "Hộp trải từ Q1 tới Q3, vạch trong hộp đánh dấu median, còn các chấm xa đáng kiểm tra.",
-        "detail": "Q1, median và Q3 là phân vị 25%, 50% và 75%. Demo nội suy tuyến tính trên dữ liệu đã sắp xếp. Với IQR = Q3 − Q1, mỗi râu dừng ở quan sát xa nhất trong hàng rào Q1 − 1,5 × IQR và Q3 + 1,5 × IQR về phía tương ứng. Chấm ngoài được vẽ riêng. Dải chấm mờ chứa các quan sát gốc.",
-        "use": "So sánh độ trễ hoặc lỗi dự đoán giữa các nhóm trên cùng thang đo. Điểm vượt hàng rào có thể là lỗi nhập liệu, giao dịch quan trọng hoặc giá trị hợp lệ ở đuôi.",
-        "question": "Thêm một điểm cực lớn thường kéo mean hay median đi mạnh hơn?",
-        "answer": "Mean thường đổi mạnh hơn vì dùng trực tiếp độ lớn của điểm mới. Median chủ yếu phụ thuộc vào vị trí trong thứ tự.",
-        "focus": true
+        "line": "Hộp trải từ Q1 tới Q3, vạch giữa là median, râu tới điểm xa nhất trong hàng rào; điểm ngoài hàng rào là ứng viên cần kiểm tra.",
+        "detail": [
+          "Có nhiều cách tính phân vị. Hình dùng nội suy tuyến tính tại vị trí (n − 1)·q tính từ 0 trên dữ liệu đã sắp xếp, là cách mặc định của NumPy và type 7 của R. Phần mềm khác có thể cho Q1, Q3 lệch một chút với mẫu nhỏ.",
+          "Râu dừng ở quan sát xa nhất còn trong [Q1 − 1,5·IQR, Q3 + 1,5·IQR], không dừng ở chính hàng rào.",
+          "Với dữ liệu chuẩn, khoảng 0,7% quan sát nằm ngoài hàng rào 1,5·IQR. Dữ liệu lệch phải hoặc đuôi dày có nhiều điểm ngoài hơn mà không có gì sai.",
+          "Box plot giấu số đỉnh: hai nhóm tách biệt vẫn có thể cho một hộp trông bình thường. Vẽ kèm các điểm gốc hoặc histogram khi có thể."
+        ],
+        "use": [
+          "So một đại lượng giữa nhiều nhóm trên cùng thang: thời gian xử lý theo máy chủ, lỗi dự đoán theo nhóm khách hàng, điểm theo lớp.",
+          "Lọc điểm cần kiểm tra trước khi huấn luyện. Điểm ngoài hàng rào có thể là lỗi nhập liệu, trường hợp đặc biệt, hoặc giá trị hợp lệ ở đuôi; quyết định bỏ hay giữ dựa vào nguồn gốc dữ liệu."
+        ],
+        "question": "Quán B có 13 đơn: 7, 10, 12, 14, 14, 16, 19, 20, 21, 25, 26, 29, 30. Tính median, IQR và hàng rào trên. Đơn 30 phút có ngoài hàng rào không?",
+        "answer": [
+          "Median là số thứ 7: 19. Q1 là số thứ 4: 14. Q3 là số thứ 10: 25. IQR = 11.",
+          "Hàng rào trên = 25 + 1,5 × 11 = 41,5. Đơn 30 phút nằm trong, nên râu phải của B dừng ở 30."
+        ],
+        "focus": true,
+        "problem": [
+          "Hai quán ăn A và B, mỗi quán ghi thời gian giao của 13 đơn gần nhất, tính bằng phút. Quán A: 5, 8, 9, 11, 12, 12, 14, 16, 17, 18, 19, 22, và một đơn 38 phút vì shipper lạc đường. Quán B: 7, 10, 12, 14, 14, 16, 19, 20, 21, 25, 26, 29, 30.",
+          "Quán nào thường giao nhanh hơn? Quán nào thất thường hơn? Đơn 38 phút có nên coi là bất thường không? Một con số trung bình không trả lời được cả ba.",
+          "Box plot (biểu đồ hộp) tóm mỗi nhóm bằng vài mốc theo thứ tự: Q1, median, Q3, hai đầu râu, cộng các điểm ngoại lai."
+        ],
+        "read": [
+          "Trục ngang là thời gian giao, tính bằng phút. Hàng trên là quán A (xanh lá), hàng dưới là quán B (xanh dương).",
+          "Hộp đi từ Q1 tới Q3, tức phân vị 25% và 75%: nửa giữa số đơn nằm trong hộp. Vạch đậm trong hộp là median. Trên màn hình rộng, các mốc của A có nhãn Q1, median, Q3.",
+          "Râu là đoạn thẳng hai bên hộp, dừng ở đơn xa nhất còn trong hàng rào. Hai nét đứt xám là hàng rào của A: Q1 − 1,5·IQR và Q3 + 1,5·IQR.",
+          "Chấm cam là đơn ngoài hàng rào. Chấm đen phía trên hộp là mean. Hàng chấm nhỏ dưới hộp là từng đơn gốc."
+        ],
+        "try": [
+          "Mặc định (đơn chậm nhất của A là 38 phút): median A 14,0 phút, mean A 15,5 phút, IQR A 7,0 phút, hàng rào trên 28,5 phút. Đơn 38 phút nằm ngoài, thành chấm cam.",
+          "Kéo \"Đơn chậm nhất của quán A\" lên 62: mean A tăng lên 17,3 phút, còn median vẫn 14,0 và hộp đứng yên. Median và IQR không bị một điểm cực kéo đi.",
+          "Kéo về 28: đơn này vào trong hàng rào 28,5, chấm cam biến mất, râu phải dài tới 28. Kéo về 14: IQR đổi thành 6,0 vì đơn ấy không còn là lớn nhất và thứ tự thay đổi.",
+          "So A với B: median B là 19 phút và hộp B rộng hơn (IQR 11): B thường chậm hơn và thất thường hơn, dù A có một đơn rất chậm."
+        ],
+        "explain": [
+          "Median và hai tứ phân vị chỉ dựa vào thứ tự. Đẩy đơn chậm nhất từ 38 lên 62 không đổi thứ tự, nên hộp không nhúc nhích. Mean cộng trực tiếp độ lớn nên bị kéo theo.",
+          "IQR = Q3 − Q1 là bề rộng của nửa giữa dữ liệu, một thước đo độ phân tán không nhạy với ngoại lai.",
+          "Quy tắc 1,5·IQR của Tukey: điểm cách hộp quá 1,5 lần IQR được vẽ riêng. Đây là quy ước để đánh dấu chỗ cần xem lại, không phải bằng chứng điểm đó sai."
+        ],
+        "example": [
+          "Sắp xếp 13 đơn của A: 5, 8, 9, 11, 12, 12, 14, 16, 17, 18, 19, 22, 38.",
+          "Median là số thứ 7: 14 phút. Q1 ở vị trí (13 − 1) × 0,25 = 3 tính từ 0, tức số thứ 4: 11. Q3 ở vị trí 9, tức số thứ 10: 18.",
+          "IQR = 18 − 11 = 7. Hàng rào dưới = 11 − 1,5 × 7 = 0,5; hàng rào trên = 18 + 10,5 = 28,5.",
+          "38 > 28,5 nên là điểm ngoài. Râu phải dừng ở 22, đơn lớn nhất còn trong hàng rào; râu trái dừng ở 5.",
+          "Mean = 201/13 ≈ 15,5 phút, lớn hơn median 14 vì đơn 38 phút kéo lên."
+        ],
+        "tags": "quartile IQR outlier"
       },
       {
         "id": "scatter-correlation",
         "name": "Scatter Plot & Pearson Correlation",
         "vi": "Biểu đồ phân tán và tương quan Pearson",
-        "line": "Scatter plot cho thấy quan hệ cong mà một hệ số tương quan tuyến tính có thể bỏ qua.",
-        "detail": "Mỗi chấm là một cặp (x, y) của cùng quan sát. Pearson r chuẩn hóa hiệp phương sai bằng tích hai độ lệch chuẩn và nằm trong [−1, 1] khi cả hai biến có độ biến thiên. Trong chế độ chữ U, các cặp x đối xứng và y = x² cho r = 0 dù y xác định từ x.",
-        "use": "Xem scatter trước khi bỏ đặc trưng có r thấp hoặc chọn mô hình tuyến tính. Khi cần kết luận nhân quả phải có thiết kế nghiên cứu hoặc giả định bổ sung.",
-        "question": "Nếu r = 0 trong demo chữ U, biết x có giúp dự đoán y không?",
-        "answer": "Có. Biết x cho ta y = x². Pearson r chỉ đo thành phần liên hệ tuyến tính.",
-        "focus": true
+        "line": "Scatter plot cho thấy mọi kiểu quan hệ; Pearson r chỉ đo phần đường thẳng, nên r = 0 vẫn có thể đi với một quan hệ rất chặt.",
+        "detail": [
+          "r = Σ(xᵢ − x̄)(yᵢ − ȳ) / √[Σ(xᵢ − x̄)² · Σ(yᵢ − ȳ)²], nằm trong [−1, 1] khi cả hai biến có độ biến thiên. r = ±1 khi và chỉ khi các điểm nằm đúng trên một đường thẳng không nằm ngang.",
+          "Độ dốc đường bình phương tối thiểu là b = r · s_Y / s_X, nên r = 0 tương đương đường khớp nhất nằm ngang.",
+          "r nhạy với điểm ngoại lai: một điểm xa có thể tạo ra hoặc xóa đi tương quan. Spearman (tương quan trên thứ hạng) đo quan hệ đơn điệu và bền hơn, nhưng cũng cho gần 0 với chữ U đối xứng.",
+          "Dữ liệu chữ U trên hình không có nhiễu và nhiệt độ đối xứng quanh 22 °C, nên r bằng đúng 0. Dữ liệu thật cho r gần 0."
+        ],
+        "use": [
+          "Xem scatter của từng đặc trưng với biến mục tiêu trước khi bỏ đặc trưng có r thấp. Quan hệ cong vẫn dùng được với mô hình cây, với đặc trưng bình phương, hoặc bằng cách chia khoảng.",
+          "Tương quan không chứng minh nhân quả: đồ uống lạnh và điện máy lạnh cùng tăng vì cùng do trời nóng, không phải cái này gây ra cái kia."
+        ],
+        "question": "Thêm đặc trưng (nhiệt độ − 22)² vào dữ liệu chữ U. Pearson r giữa đặc trưng mới và điện dùng là bao nhiêu?",
+        "answer": [
+          "Bằng 1. Điện = 10 + 2·((t − 22)/4)² = 10 + (t − 22)²/8, là hàm bậc nhất của (t − 22)² với hệ số dương.",
+          "Biến đổi đặc trưng đúng cách biến quan hệ cong thành quan hệ thẳng mà r và hồi quy tuyến tính đo được."
+        ],
+        "focus": true,
+        "problem": [
+          "Một quán cà phê ghi 53 ngày: nhiệt độ ngoài trời, lượng điện dùng, số ly đồ uống lạnh và số ly đồ uống nóng bán được.",
+          "Trời nóng thì bật máy lạnh, trời lạnh thì bật máy sưởi; điện dùng ít nhất quanh 22 °C. Quan hệ giữa nhiệt độ và điện có dạng chữ U. Pearson r giữa hai cột này ra đúng 0,00.",
+          "r = 0 có nghĩa là nhiệt độ không giúp đoán điện dùng không? Và r đo được gì ở hai quan hệ kia, đồ uống lạnh và đồ uống nóng?"
+        ],
+        "read": [
+          "Mỗi chấm xanh lá là một ngày: trục ngang là nhiệt độ (°C), trục dọc là đại lượng đang chọn: điện, ly lạnh hoặc ly nóng.",
+          "Nét đứt cam là đường thẳng khớp nhất theo bình phương tối thiểu. Độ dốc của nó ghi ở dòng số.",
+          "Pearson r ở dòng số đo các chấm bám đường thẳng ấy chặt tới đâu, từ −1 tới 1."
+        ],
+        "try": [
+          "Mặc định \"Điện dùng (chữ U)\": các chấm nằm đúng trên một đường cong, nhưng đường thẳng khớp nhất nằm ngang: độ dốc 0,00 và r = 0,00.",
+          "Chọn \"Đồ uống lạnh (dương)\": r = 0,90, đường thẳng dốc lên 3,40 ly mỗi °C. Kéo \"Mức phụ thuộc vào nhiệt độ\" về 0: r còn 0,09; lên 2,1: r = 0,96.",
+          "Chọn \"Đồ uống nóng (âm)\": r = −0,89, đường dốc xuống. Dấu của r là chiều; độ lớn là mức bám đường thẳng."
+        ],
+        "explain": [
+          "Pearson r = Cov(X, Y) / (s_X · s_Y), tức covariance đã chuẩn hóa. Nó lớn khi các điểm nằm gần một đường thẳng có độ dốc khác 0.",
+          "Ở dạng chữ U, ngày lạnh (bên trái 22 °C) có điện cao, ngày nóng (bên phải) cũng có điện cao. Ngày lạnh cho tích độ lệch âm, ngày nóng cho tích dương; hai bên đối xứng triệt tiêu nhau. Covariance bằng 0 nên r bằng 0.",
+          "Nhưng biết nhiệt độ thì đoán đúng điện dùng: quan hệ là một hàm, chỉ không phải đường thẳng. r = 0 nghĩa là không có xu hướng tuyến tính, không có nghĩa là không liên quan.",
+          "Vì vậy nhìn scatter plot trước khi đọc r: hình cho thấy đường cong, cụm, điểm ngoại lai mà một con số giấu đi."
+        ],
+        "example": [
+          "Năm ngày đối xứng quanh 22 °C: 14, 18, 22, 26, 30 °C. Điện = 10 + 2·((t − 22)/4)² cho 18, 12, 10, 12, 18 kWh.",
+          "Độ lệch nhiệt độ: −8, −4, 0, 4, 8. Mean điện = 14, độ lệch điện: 4, −2, −4, −2, 4.",
+          "Tích: −32, 8, 0, −8, 32. Tổng = 0, nên Cov = 0 và r = 0.",
+          "Trong khi đó điện là hàm chính xác của nhiệt độ: biết t = 30 °C thì điện = 18 kWh."
+        ],
+        "tags": "nonlinear cafe"
       },
       {
         "id": "correlation-heatmap",
         "name": "Correlation Heatmap",
         "vi": "Bản đồ nhiệt tương quan",
-        "line": "Màu và số trong mỗi ô tóm tắt tương quan Pearson của một cặp đặc trưng.",
-        "detail": "Tính Pearson r theo từng cặp trên cùng các hàng. Ma trận đối xứng, đường chéo bằng 1 khi biến có độ biến thiên. Ô xanh biểu diễn dấu dương, ô xám biểu diễn dấu âm. Số trong ô được làm tròn đến hai chữ số thập phân.",
-        "use": "Dò đặc trưng trùng tín hiệu hoặc biến kết quả bị đưa nhầm vào đầu vào. Xác minh rò rỉ dữ liệu bằng nguồn gốc dữ liệu và thời điểm đặc trưng có mặt.",
-        "question": "Một cặp có r = 0,98 có chứng minh một biến gây ra biến còn lại không?",
-        "answer": "Cặp đó có quan hệ tuyến tính mạnh trong mẫu. Hai biến cũng có thể cùng phản ánh một yếu tố khác.",
-        "focus": false
+        "line": "Bản đồ nhiệt tương quan đặt Pearson r của mọi cặp biến vào một lưới; màu cho thấy ngay cặp nào đi cùng nhau, cùng chiều hay ngược chiều.",
+        "detail": [
+          "Ma trận tương quan R có Rᵢᵢ = 1, Rᵢⱼ = Rⱼᵢ và luôn nửa xác định dương. Nó chính là ma trận covariance của dữ liệu đã chuẩn hóa Z-score.",
+          "Với n = 180, r của hai biến thật sự độc lập dao động quanh 0 với độ lệch chuẩn khoảng 1/√n ≈ 0,075. |r| dưới khoảng 0,15 khó phân biệt với 0.",
+          "Ma trận lớn có rất nhiều cặp; nhìn đủ nhiều ô sẽ gặp vài |r| lớn do ngẫu nhiên (vấn đề kiểm định bội).",
+          "Số trong ô làm tròn hai chữ số. Dữ liệu thiếu cần quy ước: bỏ cả hàng hay chỉ bỏ theo từng cặp; hai cách cho ma trận khác nhau."
+        ],
+        "use": [
+          "Dò đặc trưng trùng tín hiệu (|r| gần 1): giữ một hoặc gộp lại để tránh đa cộng tuyến trong hồi quy tuyến tính.",
+          "Dò rò rỉ dữ liệu: đặc trưng có |r| gần 1 với biến mục tiêu thường là bản sao của kết quả, ví dụ \"điểm tổng kết\" khi dự đoán \"đậu hay trượt\". Xác minh bằng nguồn gốc và thời điểm đặc trưng có mặt."
+        ],
+        "question": "Một cặp đặc trưng có r = 0,98. Có kết luận được biến này gây ra biến kia không? Nên làm gì với cặp này khi xây hồi quy tuyến tính?",
+        "answer": [
+          "Không. r cao chỉ nói hai biến đi cùng nhau theo đường thẳng trong mẫu; cả hai có thể cùng phản ánh một yếu tố khác, như điểm thi và giờ game cùng phụ thuộc giờ tự học.",
+          "Hai đặc trưng gần trùng nhau làm hệ số hồi quy không ổn định. Thường giữ một, gộp thành một, hoặc dùng regularization."
+        ],
+        "focus": false,
+        "problem": [
+          "Khảo sát 180 học sinh với bốn cột: giờ tự học mỗi tuần, điểm thi, giờ chơi game mỗi tuần và chiều cao. Trước khi xây mô hình dự đoán điểm, cần biết các cột liên hệ với nhau thế nào.",
+          "Bốn biến cho sáu cặp. Cặp nào liên hệ mạnh, theo chiều nào, cặp nào gần như không liên quan? Xem sáu scatter plot riêng lẻ thì chậm; heatmap gói cả sáu con số vào một hình."
+        ],
+        "read": [
+          "Hàng và cột cùng là bốn biến theo cùng thứ tự. Ô ở hàng i, cột j ghi Pearson r giữa biến i và biến j. Trên màn hình hẹp, biến được đánh số 1–4, chú thích ngay dưới lưới.",
+          "Ô xanh lá là r dương (cùng tăng), ô cam là r âm (biến này tăng thì biến kia giảm). Màu càng đậm thì |r| càng gần 1; gần 0 thì ô nhạt về xám.",
+          "Đường chéo luôn là 1,00 vì mỗi biến tương quan hoàn toàn với chính nó. Ma trận đối xứng qua đường chéo, nên chỉ cần đọc một nửa."
+        ],
+        "try": [
+          "Mặc định: r(Giờ tự học, Điểm thi) = 0,73 (xanh), r(Giờ tự học, Giờ game) = −0,80 (cam), các ô của Chiều cao gần 0.",
+          "Ô (Điểm thi, Giờ game) = −0,60 dù cách sinh dữ liệu không nối trực tiếp hai cột này: cả hai cùng phụ thuộc giờ tự học.",
+          "Kéo \"Hệ số nối Giờ tự học với Điểm thi\" về 0: r(Giờ tự học, Điểm thi) còn 0,07 và ô (Điểm thi, Giờ game) cũng nhạt đi. Kéo lên 0,99: r = 0,99, hai cột gần như trùng thông tin."
+        ],
+        "explain": [
+          "Mỗi ô là một hệ số Pearson r tính trên cùng 180 học sinh. Heatmap không thêm phép tính mới; nó đổi một bảng số thành màu để mắt quét nhanh.",
+          "Tương quan có thể truyền qua biến trung gian. Giờ tự học kéo điểm lên và kéo giờ game xuống, nên điểm và giờ game tương quan âm dù giữa chúng không có quan hệ trực tiếp.",
+          "Mỗi ô chỉ đo phần tuyến tính của một cặp. Quan hệ cong, hoặc quan hệ chỉ hiện ra khi xét ba biến cùng lúc, không thấy được trên heatmap."
+        ],
+        "example": [
+          "Dữ liệu sinh từ bốn biến chuẩn tắc độc lập Z₁…Z₄: Tự học = Z₁; Điểm = 0,7·Z₁ + √(1 − 0,7²)·Z₂; Game = −0,8·Z₁ + 0,6·Z₃; Chiều cao = Z₄. Cả bốn cột có phương sai 1.",
+          "r(Tự học, Điểm) = Cov = 0,7 trên tổng thể; mẫu 180 học sinh cho 0,73.",
+          "r(Tự học, Game) = −0,8; mẫu cho −0,80.",
+          "r(Điểm, Game) = Cov(0,7·Z₁, −0,8·Z₁) = −0,56; mẫu cho −0,60. Đây là tương quan qua biến trung gian.",
+          "Chiều cao độc lập với cả ba nên r tổng thể bằng 0; mẫu cho 0,06, −0,04, −0,05 vì nhiễu lấy mẫu."
+        ],
+        "tags": "multicollinearity leakage"
       },
       {
         "id": "lag-plot",
         "name": "Lag Plot & Autocorrelation",
         "vi": "Biểu đồ độ trễ và tự tương quan",
-        "line": "Ghép giá trị hiện tại với giá trị cách k bước để dò cấu trúc theo thời gian.",
-        "detail": "Mỗi chấm là (yₜ₋ₖ, yₜ). Ở chế độ ACF, cột k lấy tổng tích độ lệch so với trung bình toàn chuỗi ở các cặp cách k bước, chia tổng bình phương độ lệch toàn chuỗi. Đây là một quy ước ACF mẫu. Pearson trên riêng các cặp có thể khác ACF mẫu. Chuỗi mùa vụ ở đây lặp sau 12 bước. Chuỗi AR(1) mô phỏng khởi tạo từ 0, nên các mốc đầu có giai đoạn quá độ.",
-        "use": "Đỉnh ở lag 12 gợi ý dùng đặc trưng của 12 mốc trước. Kiểm tra xu hướng và chia train/test theo thời gian để mô phỏng dự báo thực tế.",
-        "question": "Nếu ACF có đỉnh quanh lag 12 và 24, lag nào là ứng viên cho một chu kỳ lặp ngắn hơn?",
-        "answer": "12 bước. Xem thêm chuỗi gốc để phân biệt mùa vụ với xu hướng hoặc một cấu trúc khác.",
-        "focus": true
+        "line": "Lag plot ghép mỗi giá trị với giá trị k bước trước; ACF tóm mức giống nhau ấy thành một con số cho từng k.",
+        "detail": [
+          "ACF mẫu: r_k = Σ(yₜ − ȳ)(yₜ₋ₖ − ȳ) / Σ(yₜ − ȳ)², tử số lấy t từ k + 1 tới n, mẫu số lấy cả chuỗi. Vì mean và mẫu số dùng toàn chuỗi, r_k hơi khác Pearson r của riêng các cặp và co về 0 khi k lớn.",
+          "Dải ±1,96/√n là khoảng 95% xấp xỉ cho r_k khi chuỗi là nhiễu trắng. Với 24 độ trễ, trung bình khoảng 1 cột vượt dải do ngẫu nhiên.",
+          "Chuỗi mùa vụ trên hình: 1,65·sin(2πt/12) + 0,38·nhiễu. Chuỗi AR(1): yₜ = 0,78·yₜ₋₁ + 0,55·nhiễu, bắt đầu từ 0 nên vài mốc đầu chưa ổn định.",
+          "Chuỗi có xu hướng (tăng dần theo thời gian) cho ACF lớn ở mọi k và giảm rất chậm. Bỏ xu hướng trước, ví dụ bằng sai phân, rồi mới đọc nhịp."
+        ],
+        "use": [
+          "Chọn đặc trưng trễ (lag feature) cho mô hình dự báo: đỉnh ACF ở 12 gợi ý dùng giá trị 12 kỳ trước; ACF giảm dần gợi ý dùng vài giá trị gần nhất.",
+          "Kiểm phần dư của mô hình chuỗi thời gian: phần dư tốt phải giống nhiễu trắng, ACF nằm trong dải.",
+          "Có tự tương quan thì các quan sát không độc lập: chia train/test theo thời gian, không dùng k-fold xáo trộn."
+        ],
+        "question": "ACF của một chuỗi theo tháng có đỉnh ở độ trễ 12 và 24, đáy ở 6 và 18. Chuỗi lặp lại sau bao nhiêu tháng? Nên thêm đặc trưng trễ nào?",
+        "answer": [
+          "Lặp sau 12 tháng: đỉnh ở bội của 12, đáy ở nửa chu kỳ.",
+          "Thêm giá trị 12 tháng trước (lag 12). Xem chuỗi gốc để chắc đó là mùa vụ, không phải xu hướng hay cấu trúc khác."
+        ],
+        "focus": true,
+        "problem": [
+          "Nhiệt độ trung bình từng tháng của một thành phố, ghi 180 tháng (15 năm), đã trừ đi mức trung bình chung. Tháng 7 năm nay giống tháng 7 năm ngoái hơn là giống tháng 1.",
+          "Giá trị hiện tại giống giá trị cách đó bao nhiêu bước nhất? Biết điều này thì chọn được đặc trưng cho mô hình dự báo, ví dụ \"nhiệt độ 12 tháng trước\".",
+          "So thêm hai chuỗi: số khách mỗi ngày của một quán (hôm nay đông thì mai cũng hay đông, gọi là AR(1)), và nhiễu trắng (mỗi bước độc lập, như tung xúc xắc)."
+        ],
+        "read": [
+          "\"Chuỗi gốc\": trục ngang là thời điểm t (60 mốc đầu), trục dọc là giá trị. Hai chấm cam nối nét đứt là một cặp cách nhau k bước.",
+          "\"Lag Plot\": mỗi chấm xanh lá là một cặp: trục ngang là giá trị k bước trước (yₜ₋ₖ), trục dọc là giá trị hiện tại (yₜ). Nét đứt xám là đường yₜ = yₜ₋ₖ.",
+          "Chấm bám đường chéo đi lên: hai thời điểm cách k bước giống nhau. Bám đường chéo đi xuống: ngược nhau. Thành đám tròn: không liên quan.",
+          "\"ACF\": mỗi cột xám là tự tương quan ở một độ trễ k từ 1 tới 24; cột xanh lá là k đang chọn. Hai nét đứt xanh dương ±1,96/√n là vùng mà nhiễu trắng thường nằm trong."
+        ],
+        "try": [
+          "Mặc định (nhiệt độ, k = 12): chấm bám sát đường chéo, ACF(12) = 0,85. Cách đúng 12 tháng là cùng mùa.",
+          "Kéo \"Độ trễ k\" về 6: chấm theo đường chéo đi xuống, ACF(6) = −0,88, vì tháng 7 ngược tháng 1. Về 3: ACF(3) = 0,00, một đám tròn.",
+          "Chọn \"Khách mỗi ngày: AR(1)\": ACF(1) = 0,73, ACF(2) = 0,46, ACF(5) = 0,11. Mức giống nhau giảm dần khi xa hơn và không lặp lại.",
+          "Chọn \"Nhiễu trắng\" và \"Biểu đồ\" là ACF: các cột gần như nằm trong dải xanh dương, ví dụ ACF(1) = 0,07."
+        ],
+        "explain": [
+          "Lag plot là scatter plot của chuỗi với chính nó dịch đi k bước. Có cấu trúc theo thời gian thì các cặp (yₜ₋ₖ, yₜ) tạo hình; không có thì chỉ là đám tròn.",
+          "ACF (autocorrelation function, hàm tự tương quan) tại độ trễ k gần bằng Pearson r của các cặp trong lag plot. Vẽ ACF cho mọi k cho thấy cả nhịp lặp: chuỗi mùa vụ 12 tháng có đỉnh ở 12, 24 và đáy ở 6, 18.",
+          "Chuỗi AR(1), yₜ = φ·yₜ₋₁ + nhiễu, có ACF lý thuyết φᵏ: giảm theo cấp số nhân. Ở đây φ = 0,78 nên ACF(1) ≈ 0,78, ACF(2) ≈ 0,61; mẫu 180 điểm cho 0,73 và 0,46.",
+          "Nhiễu trắng có ACF lý thuyết bằng 0 ở mọi k ≥ 1. Cột mẫu vẫn lệch khỏi 0 một chút; dải ±1,96/√n cho biết lệch bao nhiêu là bình thường."
+        ],
+        "example": [
+          "Chuỗi 5 điểm: 2, 0, −2, 0, 2. Mean = 0,4; độ lệch: 1,6; −0,4; −2,4; −0,4; 1,6.",
+          "Mẫu số ACF là tổng bình phương độ lệch: 2,56 + 0,16 + 5,76 + 0,16 + 2,56 = 11,2.",
+          "Độ trễ 2 có ba cặp. Tích độ lệch: 1,6 × (−2,4) = −3,84; (−0,4) × (−0,4) = 0,16; (−2,4) × 1,6 = −3,84. Tổng = −7,52.",
+          "ACF(2) = −7,52 / 11,2 ≈ −0,67: cách hai bước thì ngược dấu, đúng nhịp lặp 4 bước của chuỗi."
+        ],
+        "tags": "ACF seasonality AR(1)"
       },
       {
         "id": "qq-plot",
         "name": "Q–Q Plot",
         "vi": "Biểu đồ so sánh phân vị",
-        "line": "So phân vị của mẫu với phân vị chuẩn để thấy độ lệch và hình dạng đuôi.",
-        "detail": "Sắp xếp n quan sát. Quan sát thứ i được ghép với phân vị chuẩn tắc (i−0,5)/n. Mẫu chuẩn có xu hướng bám một đường thẳng, với vị trí và độ dốc phụ thuộc trung tâm và thang đo. Đường tham chiếu đi qua các cặp phân vị 25% và 75%. Điểm ở đuôi có thể lệch vì nhiễu lấy mẫu.",
-        "use": "Xem Q–Q plot của phần dư, tức quan sát trừ dự đoán, khi tính chuẩn của sai số quan trọng cho khoảng tin cậy hoặc kiểm định đang dùng.",
-        "question": "Nếu các điểm bám đường thẳng có độ dốc khác 1, dữ liệu có thể vẫn gần chuẩn không?",
-        "answer": "Có. Độ dốc phản ánh thang đo. Hình cong hoặc lệch có hệ thống ở đuôi gợi ý khác biệt về hình dạng.",
-        "focus": true
+        "line": "Q–Q plot đặt phân vị của mẫu cạnh phân vị của phân phối chuẩn; điểm bám đường thẳng thì hình dạng khớp, cong ở đuôi thì không.",
+        "detail": [
+          "Vị trí vẽ (i − 0,5)/n là một quy ước; R dùng (i − 3/8)/(n + 1/4) khi n ≤ 10. Khác biệt nhỏ, chỉ đáng kể ở đuôi.",
+          "Đường tham chiếu đi qua (Φ⁻¹(0,25), Q1) và (Φ⁻¹(0,75), Q3) của mẫu, nên không bị đuôi kéo lệch như đường khớp bằng bình phương tối thiểu.",
+          "Ba bộ dữ liệu trên hình đều có mean 0, SD 1: chuẩn tắc; Exponential(1) trừ 1; Student t với 3 bậc tự do chia √3. Chúng khác nhau ở hình dạng, không ở tâm và độ rộng.",
+          "Q–Q plot so được với phân phối bất kỳ, không chỉ chuẩn: thay trục ngang bằng phân vị của phân phối muốn so.",
+          "Với n nhỏ, điểm ở đuôi dao động mạnh. Kiểm định Shapiro–Wilk cho một p-value, nhưng với n lớn nó bác bỏ cả những lệch nhỏ không đáng kể."
+        ],
+        "use": [
+          "Kiểm phần dư của hồi quy tuyến tính khi dùng khoảng tin cậy hoặc kiểm định t cho hệ số với mẫu nhỏ.",
+          "Nhận ra đuôi dày trong thời gian xử lý, lỗi dự đoán, biến động giá trước khi dùng mô hình giả định chuẩn; khi đó cân nhắc biến đổi log hoặc mô hình đuôi dày."
+        ],
+        "question": "Q–Q plot của phần dư có các chấm bám một đường thẳng độ dốc 2,5. Phần dư có thể gần chuẩn không?",
+        "answer": [
+          "Có. Độ dốc là độ lệch chuẩn, ở đây khoảng 2,5; chỗ cắt trục dọc là mean.",
+          "Dấu hiệu không chuẩn là độ cong: một đầu cong lên, hoặc hình chữ S."
+        ],
+        "focus": true,
+        "problem": [
+          "Nhiều phương pháp, như khoảng tin cậy cho mẫu nhỏ hay kiểm định t, giả định dữ liệu hoặc phần dư có phân phối chuẩn. Có ba bộ 100 quan sát: chiều cao học sinh, thời gian chờ xe buýt, và một đại lượng hay có giá trị cực ở cả hai phía.",
+          "Bộ nào gần chuẩn, bộ nào lệch, và lệch ở đâu: ở giữa hay ở đuôi? Histogram 100 điểm khó đọc đuôi vì đuôi chỉ có vài điểm. Q–Q plot (quantile–quantile plot, biểu đồ so phân vị) phóng to đúng chỗ đó."
+        ],
+        "read": [
+          "Mỗi chấm là một quan sát. Trục dọc là giá trị của nó (dữ liệu đã đưa về mean 0, SD 1). Trục ngang là giá trị mà quan sát cùng thứ hạng sẽ có nếu dữ liệu chuẩn tắc.",
+          "Chấm xanh lá là 80 quan sát ở giữa; chấm cam là 10 quan sát nhỏ nhất và 10 lớn nhất, tức hai đuôi.",
+          "Nét đứt xám đi qua cặp phân vị 25% và 75% của mẫu. Dữ liệu chuẩn sẽ bám đường này.",
+          "Dòng số so quan sát lớn nhất với giá trị đường thẳng dự đoán ở cùng thứ hạng."
+        ],
+        "try": [
+          "Mặc định \"Chiều cao: gần chuẩn\": chấm bám nét đứt ở cả hai đầu. Lớn nhất 2,44 so với đường 2,23.",
+          "Chọn \"Thời gian chờ: lệch phải\": đầu trái nằm ngang trên đường (nhỏ nhất −0,98, không xuống thấp hơn được), đầu phải vọt lên (lớn nhất 4,61 so với đường 2,28). Hình cong như chữ J.",
+          "Chọn \"Đuôi dày: Student t, df = 3\": phần giữa bám đường, hai đầu bẻ ra xa: lớn nhất 4,30 so với đường 1,66, nhỏ nhất −3,55. Hình chữ S nằm ngang.",
+          "Bấm \"Lấy mẫu mới\" vài lần với dữ liệu chuẩn: vài chấm ở đuôi lệch nhẹ khỏi đường là bình thường với 100 điểm."
+        ],
+        "explain": [
+          "Sắp 100 quan sát từ nhỏ đến lớn. Quan sát thứ i được ghép với phân vị chuẩn tắc ở mức (i − 0,5)/100: chấm đầu ở mức 0,5%, chấm cuối ở 99,5%. Nếu dữ liệu chuẩn, mỗi quan sát xấp xỉ μ + σ × phân vị chuẩn, nên các chấm nằm trên một đường thẳng.",
+          "Độ dốc của đường là σ, chỗ cắt trục dọc là μ. Vì vậy đường thẳng với độ dốc bất kỳ đều nghĩa là hình dạng khớp chuẩn; thứ cần nhìn là độ cong.",
+          "Đuôi phải dài (lệch phải): quan sát lớn lớn hơn mức chuẩn dự đoán, đầu phải cong lên. Đuôi dày cả hai bên: đầu phải cong lên, đầu trái cong xuống, thành chữ S."
+        ],
+        "example": [
+          "Mẫu 4 quan sát đã sắp xếp: −1,2; −0,1; 0,3; 1,4.",
+          "Mức phân vị (i − 0,5)/4: 0,125; 0,375; 0,625; 0,875.",
+          "Phân vị chuẩn tắc tương ứng: −1,15; −0,32; 0,32; 1,15.",
+          "Bốn chấm: (−1,15; −1,2), (−0,32; −0,1), (0,32; 0,3), (1,15; 1,4). Chúng gần đường y = x, nên mẫu không mâu thuẫn với chuẩn tắc; 4 điểm thì không đủ để kết luận gì mạnh hơn."
+        ],
+        "tags": "normality residual"
       },
       {
         "id": "contour-plot",
         "name": "Contour Plot",
         "vi": "Biểu đồ đường đồng mức",
-        "line": "Mỗi đường nối các cặp (x, y) có cùng độ cao, như bản đồ địa hình nhìn từ trên xuống.",
-        "detail": "Bề mặt là J(x,y) = x² + 2ρxy + y², với |ρ| < 1 để đáy nằm tại gốc. Hình vẽ J = 1, 2, 4, 8 và 12. Dấu ρ chọn một trong hai đường chéo làm hướng của trục dài. |ρ| càng lớn, đường càng dẹt. Khi ρ = 0, đường đồng mức là đường tròn.",
-        "use": "Contour giúp quan sát độ nhạy của loss theo hai tham số trên một lát cắt. Thung lũng hẹp gợi ý các hướng có độ cong khác nhau, có thể khiến gradient descent đi zigzag.",
-        "question": "Hai điểm cùng đường J = 4 có cần chung x hoặc y không?",
-        "answer": "Không cần. Chẳng hạn (2,0) và (0,2) đều có J = 4.",
-        "focus": true
+        "line": "Contour plot nhìn một mặt cong từ trên xuống: mỗi đường nối các điểm cùng độ cao, đường dày đặc là chỗ dốc.",
+        "detail": [
+          "J(w) = (w − w*)ᵀ Σ (w − w*), với Σ = [[1, ρ], [ρ, 1]] là ma trận tương quan của hai đặc trưng. Đây là phần MSE vượt mức tốt nhất của hồi quy tuyến tính trên tổng thể; cần |ρ| < 1 để đáy duy nhất.",
+          "Trị riêng của Σ là 1 + ρ (hướng (1, 1)) và 1 − ρ (hướng (1, −1)). Đường J = c là elip với hai bán trục √(c/(1 + ρ)) và √(c/(1 − ρ)).",
+          "Gradient descent: w ← w − η∇J, với ∇J = 2Σw. Hội tụ khi η < 1/(1 + |ρ|). η = 0,5 là bước cố định tốt nhất cho hàm này; khi đó mỗi bước nhân khoảng cách tới đáy theo mỗi hướng riêng với |ρ|, nên J giảm theo hệ số ρ² mỗi bước.",
+          "Số điều kiện κ = (1 + |ρ|)/(1 − |ρ|). Với bước cố định tốt nhất, tốc độ hội tụ là (κ − 1)/(κ + 1), ở đây đúng bằng |ρ|: κ càng lớn càng chậm."
+        ],
+        "use": [
+          "Chuẩn hóa đặc trưng làm các hướng có thang giống nhau; bỏ bớt hoặc gộp đặc trưng tương quan mạnh làm thung lũng bớt hẹp. Cả hai giúp gradient descent hội tụ nhanh hơn.",
+          "Momentum và Adam giảm zigzag trong thung lũng hẹp. Contour của hàm mất mát theo hai tham số, hoặc theo một lát cắt hai chiều, dùng để minh họa và chẩn đoán điều này.",
+          "Contour còn dùng cho mật độ hai biến (KDE 2D) và cho đường biên quyết định của mô hình phân loại."
+        ],
+        "question": "Hai điểm (2, 0) và (0, 2) có cùng nằm trên một đường đồng mức với mọi ρ không? Còn (1, 1) và (1, −1) khi ρ = 0,5?",
+        "answer": [
+          "Có: J(2, 0) = 4 và J(0, 2) = 4 với mọi ρ, vì số hạng 2ρ·w₁·w₂ bằng 0.",
+          "Không: J(1, 1) = 1 + 1 + 1 = 3, còn J(1, −1) = 1 − 1 + 1 = 1. Theo hướng (1, 1) hàm cong mạnh hơn."
+        ],
+        "focus": true,
+        "problem": [
+          "Một mô hình hồi quy tuyến tính dự đoán điểm thi từ hai đặc trưng đã chuẩn hóa: giờ tự học và số bài tập đã làm, với hai hệ số w₁ và w₂. Hàm mất mát MSE (sai số bình phương trung bình) đổi theo cả hai hệ số, nên nó là một mặt trên mặt phẳng (w₁, w₂).",
+          "Học sinh làm nhiều bài tập thường cũng học nhiều giờ: hai đặc trưng tương quan với hệ số ρ. ρ làm mặt mất mát có hình gì? Vì sao gradient descent (thuật toán đi dần xuống dốc) chậm hẳn khi ρ lớn?",
+          "Mặt 3D khó đọc số. Contour plot (biểu đồ đường đồng mức) vẽ như bản đồ địa hình: mỗi đường là một độ cao."
+        ],
+        "read": [
+          "Trục ngang là w₁, trục dọc là w₂, cả hai đo từ bộ hệ số tốt nhất, đặt ở gốc. J là phần MSE tăng thêm so với mức tốt nhất.",
+          "Mỗi đường xanh lá nối các điểm có cùng J; số ghi trên đường là giá trị J: 1, 4, 9, 16, 25. Chấm đen ở gốc là đáy, J = 0.",
+          "Đường cam là gradient descent: chấm lớn là điểm xuất phát (5, −1), mỗi chấm nhỏ là một bước với learning rate 0,5."
+        ],
+        "try": [
+          "Mặc định ρ = 0,7: đường đồng mức là elip dẹt theo đường chéo. Đường cam nảy qua nảy lại hai bên thung lũng; cần 11 bước để J < 0,01.",
+          "Kéo \"Tương quan hai đặc trưng ρ\" về 0: đường đồng mức thành đường tròn, tỷ lệ độ cong 1,0×, và 1 bước là tới đáy.",
+          "Kéo lên 0,88: tỷ lệ độ cong 15,7×, thung lũng rất hẹp, cần 30 bước. Kéo sang −0,7: elip xoay sang đường chéo kia, cần 12 bước."
+        ],
+        "explain": [
+          "Đường đồng mức là tập các điểm có cùng giá trị hàm. Các đường sát nhau là chỗ dốc, xa nhau là chỗ thoải. Gradient luôn vuông góc với đường đồng mức và chỉ hướng lên dốc nhất, nên gradient descent cắt vuông góc các đường, về phía J nhỏ.",
+          "Với hai đặc trưng chuẩn hóa có tương quan ρ, phần MSE tăng thêm là J = w₁² + 2ρ·w₁·w₂ + w₂². Khi ρ ≠ 0, hàm cong mạnh theo một đường chéo và thoải theo đường chéo kia: thung lũng hẹp và dài.",
+          "Trong thung lũng hẹp, gradient chỉ gần như ngang qua thung lũng thay vì dọc theo nó. Bước đủ lớn để tiến dọc thung lũng thì vượt sang bờ bên kia: đường zigzag. Tỷ lệ độ cong lớn trên độ cong nhỏ, (1 + |ρ|)/(1 − |ρ|), quyết định số bước."
+        ],
+        "example": [
+          "ρ = 0,7, điểm (5, −1): J = 25 + 2 × 0,7 × 5 × (−1) + 1 = 25 − 7 + 1 = 19, như dòng số.",
+          "Gradient: ∂J/∂w₁ = 2w₁ + 2ρw₂ = 10 − 1,4 = 8,6; ∂J/∂w₂ = 2w₂ + 2ρw₁ = −2 + 7 = 5.",
+          "Một bước với learning rate 0,5: (5, −1) − 0,5 × (8,6; 5) = (0,7; −3,5). J tại đó = 0,49 − 3,43 + 12,25 = 9,31.",
+          "Hai điểm (3, 0) và (0, 3) đều có J = 9 khi ρ = 0,7, nên cùng nằm trên đường đồng mức 9."
+        ],
+        "tags": "loss gradient descent condition number"
       }
     ]
   },
@@ -1137,47 +1707,211 @@
         "id": "law-of-large-numbers",
         "name": "Law of Large Numbers",
         "vi": "Luật số lớn",
-        "line": "Với các lần tung độc lập cùng xác suất p, tỷ lệ mặt ngửa tiến về p khi số lần tung tăng.",
-        "detail": "Điểm thứ t là số mặt ngửa trong t lần đầu chia cho t. Mỗi lần tung độc lập và có cùng xác suất p, nên tỷ lệ tích lũy hội tụ về p khi t tăng. Trong một đoạn của lần mô phỏng, đường vẫn có thể đi xa p trở lại.",
-        "use": "Monte Carlo lấy trung bình nhiều lần mô phỏng độc lập để xấp xỉ xác suất hoặc kỳ vọng. Lấy thêm mẫu giảm nhiễu mô phỏng. Độ đúng của mô hình sinh dữ liệu cần được kiểm riêng.",
-        "question": "Nếu 20 lần đầu ra ít mặt ngửa, lần thứ 21 có dễ ra mặt ngửa hơn không?",
-        "answer": "Xác suất vẫn là p vì các lần tung độc lập.",
-        "focus": false
+        "line": "Tung đồng xu càng nhiều lần, tỷ lệ mặt ngửa càng sát xác suất thật p, dù số lần lệch tuyệt đối vẫn có thể lớn.",
+        "detail": [
+          "Luật số lớn yếu: với X₁, X₂, … độc lập cùng phân phối và kỳ vọng μ hữu hạn, P(|X̄ₜ − μ| > ε) → 0 với mọi ε > 0. Luật mạnh: X̄ₜ → μ với xác suất 1.",
+          "Dải trên hình dùng xấp xỉ chuẩn cho từng t riêng lẻ. Nó không bảo đảm cả đường nằm trong dải ở mọi t cùng lúc; đường vẫn có thể chạm ra ngoài vài lần.",
+          "Luật số lớn cần kỳ vọng hữu hạn. Với phân phối Cauchy, trung bình mẫu không hội tụ dù t lớn đến đâu.",
+          "Ngụy biện con bạc (gambler’s fallacy): tin rằng sau nhiều lần sấp thì lần sau dễ ngửa hơn. Với các lần độc lập, P(ngửa) luôn là p."
+        ],
+        "use": [
+          "Monte Carlo: ước lượng xác suất hoặc kỳ vọng bằng trung bình của nhiều lần mô phỏng độc lập; sai số giảm theo 1/√(số lần).",
+          "A/B test và mọi tỷ lệ chuyển đổi: cần đủ lượt để tỷ lệ quan sát ổn định; √(p(1 − p)/n) cho biết cần bao nhiêu.",
+          "Mini-batch gradient khi huấn luyện mô hình là trung bình trên một mẫu; batch lớn hơn cho gradient ít nhiễu hơn theo cùng quy luật 1/√n."
+        ],
+        "question": "20 lần tung đầu chỉ có 5 mặt ngửa. Lần thứ 21 có dễ ra mặt ngửa hơn không? Sau 1.000 lần, tỷ lệ mặt ngửa kỳ vọng là bao nhiêu?",
+        "answer": [
+          "Không. Các lần tung độc lập, xác suất lần thứ 21 vẫn là 0,5.",
+          "Kỳ vọng số mặt ngửa = 5 + 0,5 × 980 = 495, tỷ lệ 49,5%. Phần lệch ban đầu bị pha loãng, không bị bù."
+        ],
+        "focus": false,
+        "problem": [
+          "Tung một đồng xu cân đối 250 lần và theo dõi tỷ lệ mặt ngửa sau mỗi lần. Sau 10 lần đầu chỉ có 3 mặt ngửa: 30%.",
+          "Tỷ lệ này có tiến về 50% không, nhanh tới đâu? Và nếu có, có phải vì đồng xu \"bù lại\" sau một chuỗi mặt sấp?",
+          "Các lần tung độc lập, đồng xu không nhớ gì. Tỷ lệ tiến về 50% vì phần lệch ban đầu bị pha loãng bởi rất nhiều lần tung sau, không phải vì có lần bù."
+        ],
+        "read": [
+          "Trục ngang là số lần tung t, từ 1 tới n. Trục dọc là tỷ lệ mặt ngửa sau t lần đầu.",
+          "Đường xanh lá là tỷ lệ tích lũy của lần mô phỏng này; chấm cuối là tỷ lệ sau n lần.",
+          "Nét đứt xám nằm ngang là xác suất thật p.",
+          "Hai nét đứt xanh dương là dải p ± 2·√(p(1 − p)/t). Ở mỗi t, khoảng 95% các lần mô phỏng có tỷ lệ nằm trong dải. Dải hẹp dần theo 1/√t."
+        ],
+        "try": [
+          "Mặc định (p = 50%, 250 lần): 129 mặt ngửa, tỷ lệ 51,6%, lệch 1,6 điểm %. Dải ở t = 250 rộng ±6,3 điểm %.",
+          "Kéo \"Số lần tung\" về 10: 3/10 = 30,0%, lệch 20 điểm %, vẫn trong dải ±31,6 điểm %. Mẫu nhỏ lệch nhiều là bình thường.",
+          "Kéo lên 1200: 600/1200 = 50,0%, dải còn ±2,9 điểm %. Muốn dải hẹp một nửa cần gấp 4 lần số lần tung.",
+          "Bấm \"Lấy mẫu mới\" vài lần: đoạn đầu của đường thay đổi nhiều, nhưng khi t lớn đường luôn bị dải ép về p. Đổi \"Xác suất p\" thành 20%: đường hội tụ về 20%."
+        ],
+        "explain": [
+          "Tỷ lệ mặt ngửa sau t lần là trung bình của t biến Bernoulli (1 nếu ngửa, 0 nếu sấp). Trung bình này có kỳ vọng p và độ lệch chuẩn √(p(1 − p)/t).",
+          "Độ lệch chuẩn giảm theo √t, nên tỷ lệ bị ép dần về p. Đó là luật số lớn: trung bình mẫu của các biến độc lập cùng phân phối tiến về kỳ vọng khi số quan sát tăng.",
+          "Tỷ lệ hội tụ, nhưng hiệu \"số mặt ngửa − t·p\" thì không: độ lệch chuẩn của nó là √(t·p(1 − p)), tăng theo √t. Ở 250 lần, số mặt ngửa chênh 4 so với 125 kỳ vọng; không có cơ chế nào kéo con số này về 0."
+        ],
+        "example": [
+          "p = 0,5, t = 100: độ lệch chuẩn của tỷ lệ = √(0,25/100) = 0,05. Dải ±2 SD là 40% tới 60%.",
+          "t = 400: √(0,25/400) = 0,025, dải 45% tới 55%. Gấp 4 số lần tung, dải hẹp một nửa.",
+          "Biết 10 lần đầu có 3 mặt ngửa, kỳ vọng số mặt ngửa sau 250 lần là 3 + 0,5 × 240 = 123, tức 49,2%. 10 lần đầu vẫn được tính, chỉ bị pha loãng."
+        ],
+        "tags": "coin monte carlo"
       },
       {
         "id": "sampling-distribution",
         "name": "Sampling Distribution, SD & Standard Error",
         "vi": "Phân phối lấy mẫu, độ lệch chuẩn và sai số chuẩn",
-        "line": "SD đo dao động giữa quan sát, còn Standard Error đo dao động của ước lượng giữa các mẫu.",
-        "detail": "Mẫu được sinh từ N(0,1). Đổi giữa histogram của từng quan sát và histogram của các trung bình mẫu. Với n quan sát độc lập và σ hữu hạn, SE của x̄ bằng σ/√n. Khi σ chưa biết, dùng s/√n làm SE ước lượng.",
-        "use": "KPI có thể biến động mạnh giữa người dùng nhưng mean vẫn chính xác khi đủ đơn vị độc lập.",
-        "question": "Muốn giảm SE một nửa, n tăng mấy lần?",
-        "answer": "Bốn nếu σ và cơ chế lấy mẫu giữ nguyên.",
-        "tags": "sample sd se std errors",
-        "focus": true
+        "line": "SD đo các học sinh khác nhau bao nhiêu; standard error đo trung bình của một nhóm học sinh thay đổi bao nhiêu từ nhóm này sang nhóm khác.",
+        "detail": [
+          "Với X₁, …, Xₙ độc lập cùng phương sai σ²: Var(X̄) = σ²/n, SE(X̄) = σ/√n. Công thức này không cần dữ liệu chuẩn.",
+          "Dữ liệu gốc chuẩn thì X̄ chuẩn chính xác. Dữ liệu không chuẩn thì X̄ gần chuẩn khi n đủ lớn (bài Central Limit Theorem).",
+          "SE ước lượng: s/√n, với s = √[Σ(xᵢ − x̄)²/(n − 1)].",
+          "Quan sát không độc lập (học sinh cùng lớp, cùng gia đình) thì SE thật lớn hơn σ/√n; công thức đơn giản sẽ quá lạc quan.",
+          "Lấy mẫu không hoàn lại từ tổng thể hữu hạn N thì nhân thêm √((N − n)/(N − 1)); bỏ qua được khi n nhỏ so với N."
+        ],
+        "use": [
+          "Báo kết quả kèm SE, ví dụ \"điểm trung bình 7,2 ± 0,1 (SE)\". Thanh sai số trên biểu đồ phải ghi rõ là SD hay SE, vì hai thứ khác nhau tới √n lần.",
+          "Tính cỡ mẫu: muốn SE nhỏ cỡ nào thì n = (σ/SE)². A/B test dùng đúng phép tính này.",
+          "Một chỉ số trung bình (thời gian xem, giá trị đơn hàng) có thể biến động mạnh giữa người dùng (SD lớn) mà mean vẫn chính xác khi đủ người (SE nhỏ)."
+        ],
+        "question": "SE của trung bình nhóm đang là 2 cm. Muốn giảm còn 1 cm thì số học sinh mỗi nhóm phải tăng mấy lần?",
+        "answer": [
+          "4 lần. SE = σ/√n; muốn SE giảm một nửa thì √n gấp đôi, tức n gấp 4.",
+          "Điều này đúng khi σ giữ nguyên và các học sinh vẫn được chọn độc lập."
+        ],
+        "focus": true,
+        "problem": [
+          "Chiều cao học sinh một trường có trung bình 160 cm và độ lệch chuẩn (SD) 8 cm. Chọn ngẫu nhiên 9 học sinh, tính chiều cao trung bình của nhóm. Làm lại với 9 em khác thì được một trung bình khác.",
+          "Trung bình nhóm dao động bao nhiêu quanh 160 cm? Câu trả lời hay gặp là 8 cm, vì đó là SD. Đáp án đúng là 8/√9 ≈ 2,67 cm, gọi là standard error (SE, sai số chuẩn) của trung bình.",
+          "Phân phối của trung bình qua rất nhiều nhóm như vậy là phân phối lấy mẫu (sampling distribution). Hình mô phỏng 660 nhóm."
+        ],
+        "read": [
+          "Trục ngang là chiều cao (cm). Trục dọc là mật độ, để hai histogram cùng thang.",
+          "Cột xám là chiều cao của 660 học sinh riêng lẻ. Cột xanh lá là trung bình của 660 nhóm, mỗi nhóm n học sinh.",
+          "Nét đứt xám là phân phối chuẩn N(160, 8), độ rộng là SD 8 cm. Nét đứt xanh lá là N(160, 8/√n), độ rộng là SE.",
+          "Dòng số ghi SE lý thuyết và SD đo được trên hai histogram."
+        ],
+        "try": [
+          "Mặc định n = 9: SE = 8/√9 = 2,67 cm; SD đo được của 660 trung bình là 2,73 cm. Cột xanh hẹp hơn cột xám khoảng 3 lần.",
+          "Kéo \"Số học sinh mỗi nhóm n\" về 1: trung bình của 1 em là chính em đó, SE = 8,00 cm, hai histogram gần trùng nhau.",
+          "Kéo n = 4: SE = 4,00 cm. Kéo n = 36: SE = 1,33 cm. Gấp 4 lần n thì SE giảm một nửa; gấp 9 lần thì giảm ba lần.",
+          "Cột xám không đổi khi kéo n: SD giữa các học sinh (đo được 8,25 cm) là đặc điểm của trường, không phụ thuộc cách lấy mẫu."
+        ],
+        "explain": [
+          "SD mô tả dữ liệu: học sinh này khác học sinh kia bao nhiêu. SE mô tả một ước lượng: nếu lặp lại việc chọn nhóm và tính trung bình, kết quả dao động bao nhiêu.",
+          "Lấy trung bình n số độc lập làm phần lệch lên và lệch xuống bù nhau một phần. Phương sai của tổng là nσ²; chia tổng cho n thì phương sai chia n², còn σ²/n; căn lên được σ/√n.",
+          "Thực tế chỉ có một nhóm và không biết σ. Khi đó ước lượng SE bằng s/√n, với s là SD tính từ chính nhóm ấy."
+        ],
+        "example": [
+          "σ = 8 cm, n = 9: SE = 8/√9 = 8/3 ≈ 2,67 cm.",
+          "Khoảng ±2 SE quanh 160 là 154,7 tới 165,3 cm: khoảng 95% trung bình nhóm 9 em rơi vào đây. Học sinh riêng lẻ cần khoảng rộng hơn nhiều, 144 tới 176 cm, để chứa 95%.",
+          "Muốn SE = 1 cm: 8/√n = 1, nên n = 64 học sinh.",
+          "Một nhóm thật 9 em có s = 7,5 cm: SE ước lượng = 7,5/3 = 2,5 cm."
+        ],
+        "tags": "sample sd se std errors height"
       },
       {
         "id": "central-limit-theorem",
         "name": "Central Limit Theorem",
         "vi": "Định lý giới hạn trung tâm",
-        "line": "Trung bình của nhiều quan sát i.i.d. hữu hạn phương sai có dạng ngày càng gần chuẩn sau khi chuẩn hóa.",
-        "detail": "Histogram biểu diễn mật độ trung bình mẫu của 900 mẫu độc lập. Mỗi quan sát có phân phối mũ, kỳ vọng 1 và độ lệch chuẩn 1. Với n quan sát độc lập cùng phân phối, độ lệch chuẩn của x̄ bằng 1/√n và phân phối của √n × (x̄−1) tiến tới chuẩn tắc. Từng quan sát gốc vẫn có phân phối mũ.",
-        "use": "Dùng xấp xỉ chuẩn để suy luận về trung bình khi cỡ mẫu và giả định phù hợp. Đuôi dày hoặc phụ thuộc theo thời gian có thể làm xấp xỉ kém.",
-        "question": "Cỡ mẫu từ 4 lên 16 thì standard error của trung bình đổi thế nào?",
-        "answer": "Giảm còn một nửa vì SE = σ/√n. Độ phân tán của quan sát gốc giữ nguyên.",
-        "focus": true
+        "line": "Lấy trung bình nhiều quan sát độc lập thì phân phối của trung bình gần chuẩn, dù từng quan sát lệch tới đâu.",
+        "detail": [
+          "Phát biểu Lindeberg–Lévy: X₁, X₂, … i.i.d. với E[X] = μ và 0 < Var(X) = σ² < ∞ thì √n(X̄ − μ)/σ hội tụ theo phân phối tới N(0, 1).",
+          "Phân phối mũ có skewness 2. Trung bình n lần chờ có phân phối Gamma với shape n, skewness 2/√n.",
+          "Không có ngưỡng chung kiểu \"n ≥ 30\": dữ liệu đối xứng chỉ cần vài quan sát, dữ liệu lệch mạnh hoặc đuôi dày cần nhiều hơn nhiều. Phương sai vô hạn (như Cauchy) thì CLT không áp dụng.",
+          "Có các phiên bản cho biến không cùng phân phối hoặc phụ thuộc yếu. Phụ thuộc mạnh, như chuỗi thời gian tự tương quan, làm SE thật lớn hơn σ/√n.",
+          "Histogram dùng 900 mẫu độc lập; các trung bình rơi ngoài khung vẽ được đếm riêng ở dòng số."
+        ],
+        "use": [
+          "Khoảng tin cậy và kiểm định cho trung bình, tỷ lệ, chênh lệch A/B dùng xấp xỉ chuẩn nhờ CLT, kể cả khi dữ liệu từng người dùng lệch mạnh như doanh thu mỗi người hay thời gian xem.",
+          "Chỉ số đuôi rất dài (vài khách chi rất lớn) cần nhiều mẫu hơn, hoặc dùng bootstrap, biến đổi log, cắt đuôi."
+        ],
+        "question": "Thời gian chờ trung bình 5 phút, SD 5 phút. Lấy trung bình của 100 lần chờ. SE là bao nhiêu? Khoảng nào chứa trung bình này khoảng 95% số lần?",
+        "answer": [
+          "SE = 5/√100 = 0,5 phút.",
+          "Theo CLT: 5 ± 1,96 × 0,5, tức 4,02 tới 5,98 phút. Từng lần chờ riêng lẻ vẫn lệch phải; khoảng 5% số lần chờ vượt 15 phút."
+        ],
+        "focus": true,
+        "problem": [
+          "Thời gian chờ ở tuyến xe buýt đến ngẫu nhiên có phân phối mũ, trung bình 5 phút: đa số chờ ngắn, thỉnh thoảng chờ rất lâu. Hình lệch phải mạnh, khác xa đường chuông.",
+          "Một học sinh ghi thời gian chờ của n lần đi học rồi lấy trung bình. Trung bình đó phân phối ra sao? Có dùng được phân phối chuẩn để tính xác suất cho nó không, khi dữ liệu gốc rõ ràng không chuẩn?",
+          "Định lý giới hạn trung tâm (Central Limit Theorem, CLT) trả lời: với n đủ lớn thì dùng được. Mô phỏng cho thấy \"đủ lớn\" là bao nhiêu với dữ liệu này."
+        ],
+        "read": [
+          "Mỗi mẫu là n lần chờ. Hình lặp 900 mẫu độc lập và lấy trung bình mỗi mẫu.",
+          "Cột xanh nhạt là histogram (mật độ) của 900 trung bình đó.",
+          "Nét đứt xám là phân phối chuẩn mà CLT dự đoán: N(5, 5/√n) trên trục phút, hoặc N(0, 1) trên trục chuẩn hóa.",
+          "Trục \"Phút chờ trung bình\" giữ cùng thang phút cho mọi n, nên thấy histogram hẹp lại. Trục \"Trung bình chuẩn hoá\" trừ 5 rồi chia 5/√n, chỉ còn hình dạng để so."
+        ],
+        "try": [
+          "Mặc định n = 1: histogram chính là phân phối mũ, cao nhất ở 0 và kéo dài sang phải; đường chuẩn khớp rất kém. Độ lệch (skewness) lý thuyết 2,00; 15 mẫu vượt 20 phút, nằm ngoài khung.",
+          "Kéo \"Số lần chờ mỗi mẫu n\" lên 4: SE = 2,50 phút, skewness 1,00, histogram bớt lệch. Lên 30: SE = 0,91 phút, skewness 0,37, histogram gần đường chuông.",
+          "Chọn trục \"Trung bình chuẩn hoá\" với n = 30: histogram gần trùng N(0, 1). Về n = 1: lệch rõ, đỉnh nằm bên trái 0."
+        ],
+        "explain": [
+          "Lấy trung bình n giá trị độc lập làm giá trị lớn và nhỏ bù trừ nhau: một lần chờ 20 phút bị pha với các lần chờ ngắn khác. Càng nhiều số, hình dạng riêng của từng lần càng bị mài đi, chỉ còn tâm và độ rộng.",
+          "CLT phát biểu: nếu X₁, …, Xₙ độc lập cùng phân phối, có mean μ và SD σ hữu hạn, thì (X̄ − μ)/(σ/√n) tiến tới phân phối chuẩn tắc khi n tăng, bất kể phân phối gốc có dạng gì.",
+          "Tốc độ phụ thuộc độ lệch của dữ liệu gốc. Với phân phối mũ, skewness của trung bình là 2/√n: n = 4 còn 1, n = 30 còn 0,37. Dữ liệu gần đối xứng hội tụ nhanh hơn nhiều; dữ liệu đuôi rất dài cần n lớn hơn.",
+          "CLT nói về trung bình, không về từng quan sát: từng lần chờ vẫn có phân phối mũ dù n lớn đến đâu."
+        ],
+        "example": [
+          "Một lần chờ: μ = 5 phút, σ = 5 phút (phân phối mũ có SD bằng mean).",
+          "Trung bình của n = 25 lần: SE = 5/√25 = 1 phút. Theo CLT, x̄ xấp xỉ N(5, 1).",
+          "Xác suất trung bình 25 lần vượt 7 phút: z = (7 − 5)/1 = 2, P ≈ 1 − 0,9772 = 0,023.",
+          "Giá trị chính xác (tổng 25 lần chờ có phân phối Gamma) là khoảng 0,032. Xấp xỉ chuẩn đánh giá thấp đuôi phải vì trung bình vẫn còn lệch phải một chút (skewness 0,4)."
+        ],
+        "tags": "bus exponential skewness"
       },
       {
         "id": "estimator-properties",
         "name": "Point Estimation, Bias & Variance",
         "vi": "Ước lượng điểm, độ chệch và phương sai",
-        "line": "So ước lượng không chệch với ước lượng co về 0 để thấy Bias, Variance và MSE khác nhau.",
-        "detail": "Mẫu từ N(1,1). So θ̂=x̄ và θ̂=0,6x̄. Bias=E[θ̂]−θ. Variance là độ phân tán giữa các lần lấy mẫu. MSE=Variance+Bias². Tăng n làm cả hai ít dao động hơn, nhưng hệ số co cố định khiến θ̂ thứ hai tiến về 0,6. Method of Moments tìm tham số sao cho moment mô hình khớp moment mẫu.",
-        "use": "Regularization có thể chấp nhận bias để giảm variance. Đánh giá trên dữ liệu riêng.",
-        "question": "Variance nhỏ hơn có luôn cho MSE nhỏ hơn không?",
-        "answer": "Không vì phần Bias² có thể tăng nhiều hơn.",
-        "tags": "MSE consistency method of moments",
-        "focus": false
+        "line": "Một ước lượng tốt cần tâm đúng (bias nhỏ) lẫn ít dao động (variance nhỏ); MSE gộp hai thứ, và đôi khi chấp nhận lệch một chút lại cho sai số nhỏ hơn.",
+        "detail": [
+          "Bias(θ̂) = E[θ̂] − θ. Var(θ̂) = E[(θ̂ − E[θ̂])²]. MSE(θ̂) = E[(θ̂ − θ)²] = Var(θ̂) + Bias(θ̂)².",
+          "Nhất quán (consistent): θ̂ tiến về θ khi n → ∞. x̄ nhất quán; 0,6·x̄ thì không. Ước lượng co có hệ số tiến về 1 khi n tăng thì vẫn nhất quán.",
+          "Cách co thắng hay thua phụ thuộc θ thật, ở đây θ = 1. Nếu θ = 3 thì bias² = (0,4 × 3)² = 1,44 và cách co thua ở mọi n.",
+          "Method of Moments: chọn tham số sao cho moment của mô hình bằng moment của mẫu; với trung bình, ước lượng là x̄. Maximum Likelihood ở bài sau là cách tổng quát hơn.",
+          "MSE trên 700 mẫu là ước lượng Monte Carlo; nó dao động quanh MSE lý thuyết."
+        ],
+        "use": [
+          "Regularization (ridge, lasso, weight decay) và shrinkage cho các nhóm ít dữ liệu đều đổi bias lấy variance; mức co chọn bằng cross-validation.",
+          "So mô hình bằng lỗi trên dữ liệu chưa thấy, vì lỗi ấy gồm cả bias lẫn variance; độ khớp trên train chỉ cho thấy một phần."
+        ],
+        "question": "Variance nhỏ hơn có luôn cho MSE nhỏ hơn không? Dùng số của bài: n = 12, θ = 1.",
+        "answer": [
+          "Không. 0,6·x̄ có variance 0,030, nhỏ hơn 0,083 của x̄, nhưng MSE 0,190 lớn hơn 0,083 vì bias² = 0,16.",
+          "MSE = Variance + Bias²: giảm một phần mà tăng phần kia nhiều hơn thì tổng tăng."
+        ],
+        "focus": false,
+        "problem": [
+          "Một trung tâm mở khóa ôn thi. Mỗi học sinh tăng θ điểm cộng thêm nhiễu với độ lệch chuẩn 1 điểm. Thật ra θ = 1 điểm, nhưng trung tâm không biết và phải ước lượng từ n học sinh.",
+          "Cách thứ nhất: lấy trung bình mức tăng của n em, x̄. Cách thứ hai, thận trọng hơn: lấy 0,6 × x̄, tức kéo ước lượng về 0, kiểu \"coi như khóa học ít hiệu quả cho tới khi có thêm bằng chứng\".",
+          "Cách nào sai ít hơn? Cách thứ hai lệch có hệ thống nhưng dao động ít hơn. Đáp án phụ thuộc n: với 2 học sinh cách thứ hai tốt hơn, với 12 học sinh cách thứ nhất tốt hơn."
+        ],
+        "read": [
+          "Trục ngang là giá trị ước lượng (điểm tăng). Mỗi lần mô phỏng lấy n học sinh mới và tính ước lượng; hình lặp 700 lần.",
+          "Cột xanh nhạt là histogram của 700 ước lượng theo cách đang chọn. Nét đứt xám là phân phối của cách còn lại, để so.",
+          "Đường đen đứng là giá trị thật θ = 1. Với cách co, nét đứt cam là tâm của ước lượng, E[θ̂] = 0,6; khoảng giữa đen và cam là bias.",
+          "Dòng số ghi bias, variance, MSE lý thuyết, MSE đo trên 700 lần, và MSE của cả hai cách để so."
+        ],
+        "try": [
+          "Mặc định (x̄, n = 12): bias 0,000, variance 0,083, MSE 0,083. Histogram nằm quanh đường đen.",
+          "Chọn \"Co về 0: 0,6 × x̄\": histogram hẹp hơn (variance 0,030) nhưng tâm lệch về 0,6 (bias −0,400). MSE = 0,030 + 0,16 = 0,190, tệ hơn x̄.",
+          "Kéo \"Số học sinh mỗi mẫu n\" về 2: MSE x̄ = 0,500, MSE 0,6·x̄ = 0,340. Ít dữ liệu thì cách co thắng. Ở n = 4 hai cách bằng nhau (0,250).",
+          "Kéo n lên 80 với cách co: variance còn 0,004 nhưng MSE vẫn 0,165, vì bias −0,4 không giảm theo n. Ước lượng co với hệ số cố định không nhất quán (inconsistent)."
+        ],
+        "explain": [
+          "Ước lượng θ̂ là một con số tính từ mẫu, nên nó ngẫu nhiên: mẫu khác cho θ̂ khác. Histogram là phân phối của θ̂ qua nhiều lần lấy mẫu.",
+          "Bias = E[θ̂] − θ: tâm histogram lệch khỏi giá trị thật bao nhiêu. Variance: histogram rộng bao nhiêu. Hai thứ tách rời: có thể đúng tâm mà rộng, hoặc hẹp mà lệch tâm.",
+          "MSE = E[(θ̂ − θ)²] = Variance + Bias². Co về 0 làm variance nhân với 0,6² = 0,36 nhưng thêm bias² = 0,16. Khi n nhỏ, variance của x̄ lớn, nên đổi lấy bias là có lời.",
+          "Ý tưởng này là nền của regularization: ridge regression co hệ số về 0, chấp nhận bias để giảm variance."
+        ],
+        "example": [
+          "x̄ của n học sinh: E[x̄] = θ = 1, bias = 0. Var(x̄) = σ²/n = 1/n. MSE = 1/n.",
+          "0,6·x̄: E = 0,6, bias = −0,4, bias² = 0,16. Variance = 0,6² × 1/n = 0,36/n. MSE = 0,36/n + 0,16.",
+          "n = 2: MSE(x̄) = 0,5; MSE(0,6·x̄) = 0,18 + 0,16 = 0,34. Cách co tốt hơn.",
+          "n = 12: MSE(x̄) ≈ 0,083; MSE(0,6·x̄) = 0,03 + 0,16 = 0,19. x̄ tốt hơn.",
+          "Điểm hòa: 1/n = 0,36/n + 0,16 ⇒ 0,64/n = 0,16 ⇒ n = 4."
+        ],
+        "tags": "MSE consistency method of moments shrinkage regularization"
       },
       {
         "id": "likelihood",
