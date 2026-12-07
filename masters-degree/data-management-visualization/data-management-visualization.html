@@ -5184,7 +5184,7 @@ input[type=range]{accent-color:var(--green-hi)}
 <text x="40" y="242" class="t-b">số điểm mỗi thùng: 5 · 5 · 5 · 5</text>
           </svg>
         </div><figcaption>Số liệu tự đặt, 20 giá trị.</figcaption></figure>
-        <p>Số đếm tăng không giới hạn thì nhị phân hoá thành 0/1 hoặc chia thùng: thùng cùng độ rộng chênh số lượng khi dữ liệu lệch, còn thùng theo phân vị (quantile) có số điểm như nhau.</p>
+        <p>Số đếm trải nhiều bậc độ lớn (1 tới 5 000) buộc một hệ số tuyến tính phục vụ cả hai đầu và để vài giá trị cực lớn lấn át khoảng cách, nên nhị phân hoá thành 0/1 hoặc chia thùng: thùng cùng độ rộng chênh số lượng khi dữ liệu lệch, còn thùng theo phân vị (quantile) có số điểm gần như nhau (giá trị trùng nhiều thì vài biên trùng nhau, phải gộp thùng).</p>
         <details class="more">
           <summary>Dãy số trong hình, mốc thùng quen dùng, tên các loại phân vị</summary>
           <div class="more-body">
@@ -5196,7 +5196,7 @@ input[type=range]{accent-color:var(--green-hi)}
             </dl>
           </div>
         </details>
-        <p>Phân phối lệch thì nén đuôi dài bằng log (chỉ cho x &gt; 0) hay Box-Cox, một họ biến đổi lũy thừa chứa log.</p>
+        <p>Phân phối lệch thì nén đuôi dài bằng log (chỉ cho x &gt; 0; số đếm có 0 thì dùng log(1 + x)) hay Box-Cox, một họ biến đổi lũy thừa chứa log.</p>
         <details class="more">
           <summary>Log và Box-Cox biến đổi một phân phối lệch ra sao?</summary>
           <div class="more-body">
@@ -5327,11 +5327,11 @@ input[type=range]{accent-color:var(--green-hi)}
 <text x="520" y="266" class="t-m t-mono">C (0,71; 0,71)</text>
           </svg>
         </div><figcaption>Toạ độ tự đặt. Min-max làm theo cột (đặc trưng); L2 làm theo dòng (mẫu).</figcaption></figure>
-        <p>Hồi quy tuyến tính, hồi quy logistic và các phương pháp dựa trên khoảng cách bị thang đo chi phối: đặc trưng có số lớn sẽ lấn át. Co giãn (feature scaling) đổi thang đo: min-max và chuẩn hoá z (trừ trung bình, chia độ lệch chuẩn) theo cột, L2 theo dòng.</p>
+        <p>Phương pháp dựa trên khoảng cách (k-NN, k-means) và mô hình phạt độ lớn hệ số (regularization: ridge, lasso, hồi quy logistic mặc định của scikit-learn) bị thang đo chi phối: cột số lớn lấn át khoảng cách, hoặc bị phạt nhẹ hơn mức đáng có. Co giãn (feature scaling) đổi thang đo: min-max và chuẩn hoá z (trừ trung bình, chia độ lệch chuẩn) theo cột, L2 theo dòng.</p>
         <details class="more">
           <summary>Tính tay ba cách trên một ma trận, và tên hàm trong scikit-learn</summary>
           <div class="more-body">
-            <p>Hồi quy tuyến tính và logistic nhạy thang đo vì chúng là hàm trơn của đầu vào. Min-max và z-score đã gặp ở <a href="#b3-tien-xu-ly">3.7</a>, có demo; ở đây thêm L2 theo dòng và cách gọi trong scikit-learn. Min-max và z giữ thứ tự trong từng cột; L2 chia mỗi dòng cho độ dài của nó nên không đảm bảo điều này.</p>
+            <p>Hồi quy tuyến tính không phạt thì co giãn không đổi dự đoán: nhân x với 1000 thì hệ số chia 1000. Thang đo chỉ đổi kết quả khi có phạt hệ số (mọi hệ số bị phạt như nhau dù cột to hay nhỏ) hoặc khi huấn luyện bằng gradient descent (bề mặt mất mát dẹt nên hội tụ chậm). Min-max và z-score đã gặp ở <a href="#b3-tien-xu-ly">3.7</a>, có demo; ở đây thêm L2 theo dòng và cách gọi trong scikit-learn. Min-max và z giữ thứ tự trong từng cột; L2 chia mỗi dòng cho độ dài của nó nên không đảm bảo điều này.</p>
             <div class="tbl-wrap"><table class="tbl">
               <tr><th>Cách</th><th>Công thức</th><th>Với X = [[1, −1, 2], [2, 0, 0], [0, 1, −1]]</th></tr>
               <tr><td>Min-max</td><td><code>(x − min)/(max − min)</code> theo cột</td><td>[[0,5; 0; 1], [1; 0,5; 0,33], [0; 1; 0]]</td></tr>
@@ -5384,11 +5384,11 @@ input[type=range]{accent-color:var(--green-hi)}
             <p class="slide-note">Slide mã hoá tần suất bằng số đếm thô (red 5, green 3, blue 4); trang chia cho số dòng ra tỉ lệ, cùng thứ tự với số đếm. Ví dụ ordinal trong slide có [male, female], một biến định danh không có thứ bậc; còn ví dụ label encoding lại có các khoảng tuổi vốn có thứ tự.</p>
           </div>
         </details>
-        <p>Target mean thay hạng mục bằng trung bình target của nó: mạnh nhưng dễ rò rỉ nhãn (dùng nhãn của chính dòng đang dự đoán), nên phải tính trên tập huấn luyện.</p>
+        <p>Target mean thay hạng mục bằng trung bình target của nó. Mạnh nhưng dễ rò rỉ nhãn: tính trên tập huấn luyện mới chỉ chặn rò từ tập kiểm tra, vì mã của mỗi dòng huấn luyện vẫn chứa nhãn của chính nó (hạng mục chỉ có một dòng thì mã bằng đúng nhãn). Vì vậy tính ngoài fold: chia tập huấn luyện thành k phần, mã cho mỗi phần lấy từ k − 1 phần còn lại.</p>
         <details class="more">
           <summary>Target mean tính ra sao; bấm thử năm cách mã hoá một cột màu</summary>
           <div class="more-body">
-            <p>Với mỗi hạng mục: a = tổng target, b = số dòng, mã = a/b. Rò rỉ làm điểm trên tập huấn luyện đẹp giả; vì thế thường tính theo từng fold (phần chia của kiểm định chéo).</p>
+            <p>Với mỗi hạng mục: a = tổng target, b = số dòng, mã = a/b. Rò rỉ làm điểm trên tập huấn luyện đẹp giả, rồi mô hình kém hẳn trên dữ liệu mới.</p>
             <div class="demo" id="b5-enc">
               <p class="try"><b>Thử:</b> với Label, mô hình tuyến tính nghĩ red lớn hơn blue. Bấm One-hot để xem cách sửa, rồi đoán trước màu nào có target mean cao nhất.</p>
               <div class="seg" role="group" aria-label="Chọn cách mã hoá">
@@ -5481,14 +5481,14 @@ input[type=range]{accent-color:var(--green-hi)}
             <p class="slide-note">Slide có bước bỏ dấu (convert accented characters) vì viết cho tiếng Anh. Tiếng Việt thì đừng bỏ dấu: ma, má, mà là ba từ khác nhau. Chỉ đưa văn bản về một dạng Unicode (NFC) và một kiểu đặt dấu (hoà hay hòa).</p>
           </div>
         </details>
-        <p>Bag-of-words (BoW) biến mỗi văn bản thành véc tơ đếm, mỗi vị trí một từ, nên mất mọi thứ tự; tf-idf nhân số lần từ xuất hiện trong văn bản (tf) với độ hiếm của nó trong kho (idf).</p>
+        <p>Bag-of-words (BoW) biến mỗi văn bản thành véc tơ đếm, mỗi vị trí một từ, nên mất mọi thứ tự; tf-idf nhân số lần từ xuất hiện trong văn bản (tf) với độ hiếm của nó trong kho, idf = log(N/df) (N số văn bản, df số văn bản chứa từ).</p>
         <details class="more">
           <summary>BoW mất gì, n-gram giữ được gì? Tính tay tf-idf</summary>
           <div class="more-body">
             <dl class="terms">
               <dt>Bag-of-words</dt><dd>Mất mọi cấu trúc: “John is quicker than Mary” và “Mary is quicker than John” có cùng véc tơ.</dd>
               <dt>Bag-of-n-grams</dt><dd>Đếm cụm n từ liền nhau; giữ được một phần thứ tự nên giàu thông tin hơn, nhưng không gian đặc trưng lớn và thưa hơn nhiều.</dd>
-              <dt>tf-idf</dt><dd>tf(t, d): số lần t xuất hiện trong d. df(t): số văn bản chứa t. <code>idf = log(N/df)</code>; lấy log để làm dịu. Trọng số = tf × idf: tăng theo số lần xuất hiện trong văn bản và theo độ hiếm trong kho. Từ hiếm như “arachnocentric” nhiều thông tin hơn từ phổ biến.</dd>
+              <dt>tf-idf</dt><dd>tf(t, d): số lần t xuất hiện trong d. Trong idf, lấy log để làm dịu. Trọng số = tf × idf: tăng theo số lần xuất hiện trong văn bản và theo độ hiếm trong kho. Từ hiếm như “arachnocentric” nhiều thông tin hơn từ phổ biến.</dd>
             </dl>
             <figure class="dg"><div class="dg-scroll">
               <svg viewBox="0 0 700 220" role="img" aria-label="Ba văn bản ngắn đã tách từ và bảng tf-idf của văn bản thứ nhất: từ dữ liệu xuất hiện trong cả ba văn bản nên idf bằng không; từ lớn và cần chỉ có trong một văn bản nên trọng số cao nhất">
@@ -5634,8 +5634,8 @@ input[type=range]{accent-color:var(--green-hi)}
     <li>Tạo thêm đặc trưng tương tác rồi chọn lọc bằng filter, wrapper hoặc embedded.</li>
   </ul></div>
   <div class="quiz-list">
-    <details class="quiz"><summary>Cột “tỉnh/thành” có 34 giá trị, dùng cho hồi quy tuyến tính. Vì sao label encoding là lựa chọn kém? Nên dùng gì?</summary><div>Label encoding gán 0…33 theo thứ tự tuỳ ý; mô hình tuyến tính sẽ coi tỉnh 32 “lớn gấp đôi” tỉnh 16, một quan hệ không có thật. Dùng one-hot (33 cột 0/1, bỏ một tỉnh làm mốc để tránh cộng tuyến với hệ số chặn) hoặc target mean encoding tính trên tập huấn luyện nếu muốn gọn.</div></details>
-    <details class="quiz"><summary>Biến số lượt mua có vài khách mua hàng nghìn lần, đa số mua 1–5 lần. Chia thùng đều độ rộng hay đều tần suất? Có cách nào khác?</summary><div>Đều độ rộng sẽ dồn gần hết khách vào thùng đầu, các thùng sau gần rỗng. Đều tần suất (theo phân vị) cho mỗi thùng số khách như nhau. Cách khác: lấy log để nén đuôi dài, hoặc nhị phân hoá nếu chỉ cần biết có mua hay không.</div></details>
+    <details class="quiz"><summary>Cột “tỉnh/thành” có 34 giá trị, dùng cho hồi quy tuyến tính. Vì sao label encoding là lựa chọn kém? Nên dùng gì?</summary><div>Label encoding gán 0…33 theo thứ tự tuỳ ý; mô hình tuyến tính sẽ coi tỉnh 32 “lớn gấp đôi” tỉnh 16, một quan hệ không có thật. Dùng one-hot (33 cột 0/1, bỏ một tỉnh làm mốc để tránh cộng tuyến với hệ số chặn) hoặc target mean encoding tính ngoài fold nếu muốn gọn.</div></details>
+    <details class="quiz"><summary>Biến số lượt mua có vài khách mua hàng nghìn lần, đa số mua 1–5 lần. Chia thùng đều độ rộng hay đều tần suất? Có cách nào khác?</summary><div>Đều độ rộng sẽ dồn gần hết khách vào thùng đầu, các thùng sau gần rỗng. Đều tần suất (theo phân vị) cho mỗi thùng số khách gần như nhau; vì nhiều khách cùng mua 1, 2 lần, các biên đầu trùng nhau nên phải gộp thùng. Cách khác: lấy log để nén đuôi dài, hoặc nhị phân hoá nếu chỉ cần biết có mua hay không.</div></details>
     <details class="quiz"><summary>Trong tf-idf, vì sao từ xuất hiện ở mọi văn bản có trọng số 0 dù nó xuất hiện nhiều lần?</summary><div>Theo công thức sách, idf = log(N/df); df = N nên idf = log 1 = 0, kéo tf × idf về 0. (idf làm trơn mặc định của scikit-learn cho từ ấy idf = 1, vẫn nhỏ nhất trong kho.) Từ có mặt ở mọi văn bản không giúp phân biệt văn bản này với văn bản khác, giống stopword.</div></details>
   </div>
 </section>
@@ -5745,7 +5745,7 @@ input[type=range]{accent-color:var(--green-hi)}
             <dl class="terms">
               <dt>McCormick và cộng sự, 1987</dt><dd>Chuyển cái ký hiệu thành cái hình học: con số trừu tượng thành hình khối.</dd>
               <dt>Bertin, 1967</dt><dd>Tìm "bộ nhớ nhân tạo" hợp nhất với cách tri giác tự nhiên của người: thiết kế theo cách mắt vốn đọc.</dd>
-              <dt>Card, Mackinlay &amp; Shneiderman, 1999</dt><dd>Dùng biểu diễn trực quan của dữ liệu, có máy tính hỗ trợ và tương tác được, để khuếch đại nhận thức (amplify cognition).</dd>
+              <dt>Card, Mackinlay &amp; Shneiderman, 1999</dt><dd>Dùng biểu diễn trực quan của dữ liệu trừu tượng, có máy tính hỗ trợ và tương tác được, để khuếch đại nhận thức (amplify cognition).</dd>
             </dl>
             <p class="slide-note">Slide trích định nghĩa của Card và cộng sự thiếu cụm "computer-supported, interactive"; dòng trên dịch đủ.</p>
           </div>
@@ -5824,7 +5824,7 @@ input[type=range]{accent-color:var(--green-hi)}
         <details class="more">
           <summary>Bốn bộ khác nhau ra sao, số chung là bao nhiêu; Datasaurus là gì?</summary>
           <div class="more-body">
-            <p>Vẽ ra mới thấy: một quan hệ tuyến tính có nhiễu, một đường cong, một đường thẳng bị một điểm kéo lệch, và một bộ mà độ dốc do đúng một điểm quyết định. Các con số chung: trung bình x = 9, trung bình y ≈ 7,50, độ lệch chuẩn σx ≈ 3,32, σy ≈ 2,03, hệ số tương quan ≈ 0,82, R² ≈ 0,67.</p>
+            <p>Vẽ ra mới thấy: một quan hệ tuyến tính có nhiễu, một đường cong, một đường thẳng bị một điểm kéo lệch, và một bộ mà độ dốc do đúng một điểm quyết định. Các con số chung: trung bình x = 9, trung bình y ≈ 7,50, độ lệch chuẩn mẫu (chia n − 1) sx ≈ 3,32, sy ≈ 2,03, hệ số tương quan ≈ 0,82, R² ≈ 0,67.</p>
             <div class="demo" id="b6-ans-demo">
               <p class="try"><b>Thử:</b> nhìn bốn hình rồi đoán: bộ nào có tương quan mạnh nhất? Bấm qua bốn bộ và xem các con số có đổi không.</p>
               <div class="seg" role="group" aria-label="Chọn bộ dữ liệu">
@@ -5832,7 +5832,7 @@ input[type=range]{accent-color:var(--green-hi)}
               </div>
               <div class="demo-out" id="b6-ans-out" aria-live="polite">Chọn một bộ để tính lại thống kê từ 11 điểm của nó.</div>
             </div>
-            <p>Matejka &amp; Fitzmaurice (2017) đẩy ý này xa hơn với Datasaurus Dozen: mười ba bộ dữ liệu (một con khủng long, vòng tròn, ngôi sao, sọc…) cùng trung bình x ≈ 54,26, y ≈ 47,83, σx ≈ 16,76, σy ≈ 26,93 và tương quan ≈ −0,06.</p>
+            <p>Matejka &amp; Fitzmaurice (2017) đẩy ý này xa hơn với Datasaurus Dozen: mười ba bộ dữ liệu (một con khủng long, vòng tròn, ngôi sao, sọc…) cùng trung bình x ≈ 54,26, y ≈ 47,83, sx ≈ 16,76, sy ≈ 26,93 và tương quan ≈ −0,06.</p>
           </div>
         </details>
       </div>
@@ -5863,7 +5863,7 @@ input[type=range]{accent-color:var(--green-hi)}
           <g class="t-m t-c"><text x="120" y="190">trục là hai biến của bảng</text><text x="360" y="190">vị trí cho sẵn: kinh độ, vĩ độ</text><text x="600" y="190">vị trí do người thiết kế chọn</text></g>
           <g class="t-m t-c"><text x="120" y="208">biểu đồ thống kê</text><text x="360" y="208">mô phỏng khí hậu</text><text x="600" y="208">treemap hàng xuất khẩu</text></g>
         </svg></div><figcaption>Sơ đồ minh hoạ, không theo số liệu thật.</figcaption></figure>
-        <p>Scientific visualization vẽ dữ liệu đã có sẵn vị trí trong không gian (mô phỏng khí hậu), còn information visualization phải tự chọn cách đặt dữ liệu lên mặt phẳng (treemap hàng xuất khẩu); data visualization là tên gọi rộng.</p>
+        <p>Scientific visualization vẽ dữ liệu đã có sẵn vị trí trong không gian (mô phỏng khí hậu), còn information visualization phải tự chọn cách đặt dữ liệu lên mặt phẳng (treemap hàng xuất khẩu); data visualization là tên gọi rộng, hay dùng cho biểu đồ thống kê vẽ từ bảng, và ranh giới giữa nó với information visualization không rạch ròi.</p>
         <details class="more">
           <summary>So ba nhánh theo dữ liệu, mục đích và ví dụ</summary>
           <div class="more-body">
@@ -6043,7 +6043,7 @@ input[type=range]{accent-color:var(--green-hi)}
     <article class="node" id="b6-big-data">
       <header class="node-h"><span class="node-k">6.7</span><h3 class="node-t">Trực quan hoá thời big data</h3></header>
       <div class="node-body">
-        <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 600 220" role="img" aria-label="Biểu đồ cột dung lượng dữ liệu toàn cầu: 4,4 zettabyte năm 2013; hai cột nhạt là dự báo, 44 zettabyte cho năm 2020 và 175 zettabyte cho năm 2025; vạch đứt ở cột 2020 là ước tính sau này khoảng 64 zettabyte">
+        <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 600 220" role="img" aria-label="Biểu đồ cột lượng dữ liệu tạo ra và sao chép mỗi năm trên toàn cầu: 4,4 zettabyte năm 2013; hai cột nhạt là dự báo, 44 zettabyte cho năm 2020 và 175 zettabyte cho năm 2025; vạch đứt ở cột 2020 là ước tính sau này khoảng 64 zettabyte">
           <line x1="60" y1="180" x2="560" y2="180" class="s-ink" stroke-width="1"/>
           <rect x="110" y="176" width="80" height="4" class="f-acc"/>
           <rect x="260" y="140" width="80" height="40" class="f-acc s-acc dash" fill-opacity="0.3" stroke-width="1.5"/>
@@ -6054,7 +6054,7 @@ input[type=range]{accent-color:var(--green-hi)}
           <text x="300" y="112" class="t-b t-c">44 ZB (dự báo)</text>
           <text x="450" y="14" class="t-b t-c" dy="0">175 ZB (dự báo)</text>
           <text x="150" y="198" class="t-m t-c">2013</text><text x="300" y="198" class="t-m t-c">2020</text><text x="450" y="198" class="t-m t-c">2025</text>
-          <text x="310" y="216" class="t-m t-c">dung lượng dữ liệu toàn cầu, zettabyte (1 ZB = 10²¹ byte)</text>
+          <text x="310" y="216" class="t-m t-c">dữ liệu tạo ra và sao chép mỗi năm, zettabyte (1 ZB = 10²¹ byte)</text>
         </svg></div><figcaption>Cột đặc là số đo, cột nhạt là dự báo.</figcaption></figure>
         <p>Dữ liệu toàn cầu tăng theo cấp số nhân, còn sự chú ý thì có hạn: thừa thông tin sinh ra nghèo sự chú ý (Herbert Simon).</p>
         <details class="more">
@@ -6079,10 +6079,10 @@ input[type=range]{accent-color:var(--green-hi)}
 
   </div>
   <div class="recap"><h3>Mang theo</h3><ul>
-    <li>Trực quan hoá chuyển ký hiệu thành hình để khuếch đại nhận thức; mắt thấy mẫu hình trong hình nhanh hơn rõ rệt so với đọc ra từ chữ.</li>
+    <li>Trực quan hoá chuyển ký hiệu thành hình để khuếch đại nhận thức; mắt nắm mẫu hình, ngoại lai trong một hình gần như tức thì, trong khi đọc bảng số phải dò từng dòng.</li>
     <li>Số tóm tắt có thể giống hệt nhau trong khi dữ liệu khác hẳn: luôn tính và luôn vẽ.</li>
     <li>Ba chức năng: ghi lại, hỗ trợ suy luận, truyền đạt.</li>
-    <li>Hình sai (Challenger) có thể che rủi ro; hình đúng (John Snow) chỉ ra nguyên nhân.</li>
+    <li>Hình sai (Challenger) có thể che rủi ro; hình đúng (John Snow) cho thấy ca bệnh dồn quanh một giếng, củng cố giả thuyết lây qua nước.</li>
   </ul></div>
   <div class="quiz-list">
     <details class="quiz"><summary>Bộ tứ Anscombe chứng minh điều gì về thống kê mô tả?</summary><div>Trung bình, phương sai, tương quan và đường hồi quy có thể trùng nhau ở những bộ dữ liệu có hình dạng hoàn toàn khác (tuyến tính, cong, có ngoại lai, một điểm đòn bẩy). Số tóm tắt nén mất cấu trúc; phải vẽ ra mới phát hiện được, nên phân tích cần cả hai.</div></details>
@@ -6357,7 +6357,7 @@ input[type=range]{accent-color:var(--green-hi)}
             <p class="slide-note">Slide (theo bảng của Heer) đánh dấu kích thước và độ sáng dùng được cho cả N, O, Q, riêng ô độ sáng × Q in chữ nhỏ. Bertin gốc coi kích thước là biến làm nhóm khó nhìn ra (dissociative), còn Mackinlay xếp độ dài, diện tích ở hạng 9 – 13 với N, nên ở đây hai ô ấy ghi là được nhưng kém. Bertin gốc cũng chỉ cho kích thước mang được Q trong sáu biến võng mạc; độ sáng và kết cấu có thứ tự nhưng không đo được tỉ lệ (trắng không làm đơn vị đo xám).</p>
           </div>
         </details>
-        <p>Dữ liệu Q cũng là O và N (slide ghi Q ⊂ O ⊂ N), nên kênh hiển thị được Q thì hiển thị được cả O và N, không có chiều ngược lại.</p>
+        <p>Dữ liệu Q cũng có tính chất của O và N (slide ghi Q ⊂ O ⊂ N), nên kênh mang được Q về nguyên tắc cũng phân biệt được giá trị O và N. Mang được không có nghĩa là hợp: dùng độ dài hay kích thước cho N, mắt sẽ đọc ra một thứ tự không có thật (<a href="#b7-xep-hang">7.6</a>).</p>
       </div>
     </article>
 
@@ -6452,7 +6452,7 @@ input[type=range]{accent-color:var(--green-hi)}
 <text x="524" y="260" class="t-b">13. Thể tích</text>
           <text x="350" y="284" class="t-m t-c">tô màu: vị trí · độ dài · màu sắc (hue) — theo dõi ba kênh đổi hạng giữa ba cột</text>
         </svg></div><figcaption>Theo Mackinlay (1986), mở rộng từ các biến của Bertin. "Độ sáng" là kênh Mackinlay gọi là density.</figcaption></figure>
-        <p>Mackinlay xếp độ hiệu quả của kênh theo từng kiểu dữ liệu; vị trí luôn đứng đầu, với Q theo sau là độ dài, góc. Với N, hue nhảy lên hạng hai, còn độ dài, diện tích tụt xuống cuối vì chúng gợi ra thứ tự không có thật.</p>
+        <p>Hiệu quả (effectiveness) ở đây là người xem đọc ra giá trị chính xác tới đâu: kênh hạng cao cho ước lượng tỉ số giữa hai giá trị sát hơn. Mackinlay xếp độ hiệu quả của kênh theo từng kiểu dữ liệu; vị trí luôn đứng đầu, với Q theo sau là độ dài, góc. Với N, hue nhảy lên hạng hai, còn độ dài, diện tích tụt xuống cuối vì chúng gợi ra thứ tự không có thật.</p>
         <details class="more">
           <summary>Tự thử: kênh nào cho bạn ước lượng sát nhất?</summary>
           <div class="more-body">
@@ -6472,11 +6472,11 @@ input[type=range]{accent-color:var(--green-hi)}
             <ul>
               <li>Với Q: vị trí &gt; độ dài &gt; góc &gt; độ dốc &gt; diện tích &gt; thể tích &gt; độ sáng &gt; độ bão hoà &gt; hue, rồi kết cấu, nối, chứa, hình dạng.</li>
               <li>Density của Mackinlay là value (độ sáng) của Bertin: hạng 7 với Q, hạng 2 với O, hạng 6 với N.</li>
-              <li>Munzner gọi hai nhóm này là kênh độ lớn (magnitude: vị trí, độ dài, góc, diện tích, độ sáng, độ bão hoà, độ cong, thể tích) và kênh định danh (identity: vùng không gian, hue, chuyển động, hình dạng).</li>
+              <li>Munzner chia kênh thành hai nhóm: kênh độ lớn (magnitude: vị trí, độ dài, góc, diện tích, độ sáng, độ bão hoà, độ cong, thể tích) và kênh định danh (identity: vùng không gian, hue, chuyển động, hình dạng).</li>
             </ul>
           </div>
         </details>
-        <p>Thứ tự cho Q lấy từ Cleveland và McGill (1984); Mackinlay tự suy thêm cho O và N, không kiểm bằng thí nghiệm.</p>
+        <p>Thứ tự cho Q của các kênh từ vị trí tới độ bão hoà lấy từ Cleveland và McGill (1984); phần còn lại của cột Q và toàn bộ cột O, N do Mackinlay tự suy, không kiểm bằng thí nghiệm.</p>
         <details class="more">
           <summary>Cleveland và McGill xếp sáu bậc nào, và thực sự kiểm những gì?</summary>
           <div class="more-body">
@@ -6546,7 +6546,7 @@ input[type=range]{accent-color:var(--green-hi)}
           </g>
         </svg></div><figcaption>Hai ví dụ vi phạm tính biểu đạt, và luồng thuật toán APT.</figcaption></figure>
         <p>Expressiveness: hình nói ra mọi sự kiện và chỉ những sự kiện có trong dữ liệu, không nói dối, kể cả bằng cách bỏ sót. Effectiveness: hình A hiệu quả hơn hình B nếu người xem giải mã thông tin của A nhanh hơn, chính xác hơn.</p>
-        <p>Số cách gán thuộc tính vào kênh tăng theo hàm mũ; hai nguyên tắc cắt bớt: kênh khớp tính chất của dữ liệu, như kênh có thứ tự cho dữ liệu có thứ tự (nhất quán), thông tin quan trọng nhất lấy kênh hiệu quả nhất (ưu tiên).</p>
+        <p>Số cách gán thuộc tính vào kênh tăng theo hàm mũ; hai nguyên tắc cắt bớt: kênh khớp tính chất của dữ liệu, như kênh có thứ tự cho dữ liệu có thứ tự (nhất quán, tức phép kiểm expressiveness); thông tin quan trọng nhất lấy kênh hiệu quả nhất theo bảng <a href="#b7-xep-hang">7.6</a> (ưu tiên, tức effectiveness).</p>
         <details class="more">
           <summary>Có bao nhiêu cách gán, và APT tự chọn thế nào?</summary>
           <div class="more-body">
@@ -11310,7 +11310,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     count: { head: ['hạng theo số đếm'], row: function(c){ return [String(byCount.indexOf(c) + 1)]; },
       t: function(){ return 'Đếm: ' + byCount.map(function(c){ return c + ' ' + cnt[c]; }).join(', ') + '; hạng 1 là hạng mục xuất hiện nhiều nhất.'; } },
     target: { head: ['a/b', 'target mean'], row: function(c){ return [frac(sum[c], cnt[c]), num(sum[c] / cnt[c], 2)]; },
-      t: function(){ return cats.map(function(c){ return c + ': a = ' + sum[c] + ', b = ' + cnt[c] + ' → ' + num(sum[c] / cnt[c], 2); }).join(' · ') + '. Phải tính trên tập huấn luyện để tránh rò rỉ nhãn.'; } }
+      t: function(){ return cats.map(function(c){ return c + ': a = ' + sum[c] + ', b = ' + cnt[c] + ' → ' + num(sum[c] / cnt[c], 2); }).join(' · ') + '. Ở đây tính trên cả 12 dòng cho dễ thấy; khi huấn luyện, mã của mỗi dòng phải lấy từ các dòng khác (ngoài fold).'; } }
   };
   function cell(tag, text){ var e = document.createElement(tag); e.textContent = text; return e; }
   function show(k){
@@ -11353,8 +11353,8 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
   var frames = g.querySelectorAll('rect');
   function show(k){
     var d = DATA[k], s = stats(d[0], d[1]);
-    out.textContent = 'Bộ ' + k + ': x̄ = ' + vi(s.mx, 2) + ' · ȳ = ' + vi(s.my, 2) + ' · σx = ' + vi(s.sx, 2) +
-      ' · σy = ' + vi(s.sy, 2) + ' · r = ' + vi(s.r, 3) + ' · hồi quy y = ' + vi(s.a, 2) + ' + ' + vi(s.b, 3) + 'x · R² = ' + vi(s.r * s.r, 2);
+    out.textContent = 'Bộ ' + k + ': x̄ = ' + vi(s.mx, 2) + ' · ȳ = ' + vi(s.my, 2) + ' · sx = ' + vi(s.sx, 2) +
+      ' · sy = ' + vi(s.sy, 2) + ' · r = ' + vi(s.r, 3) + ' · hồi quy y = ' + vi(s.a, 2) + ' + ' + vi(s.b, 3) + 'x · R² = ' + vi(s.r * s.r, 2);
     KEYS.forEach(function(key, i){
       if (frames[i]) frames[i].setAttribute('class', key === k ? 'f-acc-soft s-acc' : 'f-surface s-line');
     });
