@@ -731,12 +731,12 @@ input[type=range]{accent-color:var(--green-hi)}
             </g>
           </svg>
         </div><figcaption>Dải dưới cùng: vòng đời đầu-cuối mà cả hai tầng phủ lên.</figcaption></figure>
-        <p>Data governance (quản trị dữ liệu) là tập hợp quy trình, vai trò, chính sách, tiêu chuẩn và chỉ số bảo đảm thông tin được dùng hiệu quả trong toàn bộ vòng đời dữ liệu. Governance quyết định cái gì phải đúng, ai chịu trách nhiệm; data management (quản lý dữ liệu) thực thi bằng kỹ thuật, và governance không có triển khai thì chỉ là tài liệu. Slide gọi management là “triển khai kỹ thuật” của governance; DAMA-DMBOK2 định nghĩa rộng hơn, gồm cả kế hoạch, chính sách và thực hành.</p>
+        <p>Data governance (quản trị dữ liệu) là tập hợp quy trình, vai trò, chính sách, tiêu chuẩn và chỉ số bảo đảm thông tin được dùng hiệu quả trong toàn bộ vòng đời dữ liệu. Governance quyết định cái gì phải đúng, ai chịu trách nhiệm; data management (quản lý dữ liệu) thực thi bằng kỹ thuật, và governance không có triển khai thì chỉ là tài liệu. DAMA-DMBOK2 (bộ tri thức quản lý dữ liệu do hiệp hội DAMA International soạn, bản 2; gọi tắt DMBOK) định nghĩa management rộng hơn, gồm cả kế hoạch, chính sách và thực hành.</p>
         <details class="more">
           <summary>Mỗi tầng lo gì, và DAMA-DMBOK2 định nghĩa rộng hơn slide ra sao?</summary>
           <div class="more-body">
             <p>Nói gọn, governance là bộ hướng dẫn cho cách con người hành xử và ra quyết định về dữ liệu, gồm cả việc đo bằng gì. Management là phần kỹ thuật đáp ứng nhu cầu vòng đời dữ liệu của tổ chức; quản lý dữ liệu doanh nghiệp giúp thực thi và cưỡng chế chính sách.</p>
-            <p class="slide-note">Định nghĩa đầy đủ của DAMA-DMBOK2: management là phát triển, thực thi và giám sát kế hoạch, chính sách, chương trình và thực hành để giao, kiểm soát, bảo vệ và nâng giá trị dữ liệu suốt vòng đời; governance là thực thi quyền hạn và kiểm soát (lập kế hoạch, giám sát, cưỡng chế) đối với việc quản lý tài sản dữ liệu. DMBOK2 đặt governance ở tâm, giữa mười lĩnh vực còn lại của management: kiến trúc, mô hình hoá và thiết kế, lưu trữ và vận hành, bảo mật, tích hợp, tài liệu và nội dung, dữ liệu tham chiếu và dữ liệu gốc, kho dữ liệu và BI, metadata, chất lượng dữ liệu.</p>
+            <p class="slide-note">Slide gọi management là “triển khai kỹ thuật” của governance. Định nghĩa đầy đủ của DAMA-DMBOK2: management là phát triển, thực thi và giám sát kế hoạch, chính sách, chương trình và thực hành để giao, kiểm soát, bảo vệ và nâng giá trị dữ liệu suốt vòng đời; governance là thực thi quyền hạn và kiểm soát (lập kế hoạch, giám sát, cưỡng chế) đối với việc quản lý tài sản dữ liệu. DMBOK2 đặt governance ở tâm, giữa mười lĩnh vực còn lại của management: kiến trúc, mô hình hoá và thiết kế, lưu trữ và vận hành, bảo mật, tích hợp, tài liệu và nội dung, dữ liệu tham chiếu và dữ liệu gốc, kho dữ liệu và BI, metadata, chất lượng dữ liệu.</p>
           </div>
         </details>
         <details class="more">
@@ -836,7 +836,7 @@ input[type=range]{accent-color:var(--green-hi)}
             <p>Các câu hỏi “ai”: ai đặt chỉ số thành công, ai sở hữu dữ liệu, ai giữ bảng thuật ngữ nghiệp vụ, ai lo quyền riêng tư theo GDPR (EU) hay CCPA (luật bảo vệ dữ liệu người tiêu dùng của bang California), ai bảo đảm dữ liệu khách hàng nhất quán giữa các hệ thống, ai giám sát người dùng đặc quyền như quản trị viên CSDL (DBA) và nhà khoa học dữ liệu.</p>
           </div>
         </details>
-        <p>Data owner (tầng chiến lược) quyết mục tiêu và ai được dùng dữ liệu; data steward (tầng chiến thuật) giữ chất lượng, quy tắc, ngữ nghĩa dữ liệu; custodian, producer, consumer (tầng vận hành) giữ, tạo và dùng dữ liệu.</p>
+        <p>Data owner (tầng chiến lược) quyết mục tiêu và ai được dùng dữ liệu; data steward (tầng chiến thuật, thường là người nghiệp vụ) chịu trách nhiệm chất lượng, quy tắc, ngữ nghĩa dữ liệu; ở tầng vận hành, custodian (thường là IT hay DBA) vận hành nơi lưu: sao lưu, cấp quyền, bảo mật theo chính sách, nhưng không quyết nội dung; producer tạo, consumer dùng dữ liệu.</p>
       </div>
     </article>
 
@@ -935,7 +935,7 @@ input[type=range]{accent-color:var(--green-hi)}
             <text x="355" y="244" class="t-m t-c">trục ngang: mức áp dụng con người, quy trình, công nghệ</text>
           </svg>
         </div><figcaption>Phần thưởng tăng và rủi ro giảm khi lên bậc.</figcaption></figure>
-        <p>Bốn bậc theo DataFlux: Undisciplined (ít quy tắc), Reactive (dữ liệu theo silo, mỗi phòng ban giữ riêng), Proactive (lãnh đạo coi dữ liệu là tài sản chiến lược), Governed (chiến lược quản trị thống nhất).</p>
+        <p>Bốn bậc theo DataFlux (hãng phần mềm chất lượng dữ liệu, thuộc SAS): Undisciplined (ít quy tắc), Reactive (dữ liệu theo silo, mỗi phòng ban giữ riêng), Proactive (lãnh đạo coi dữ liệu là tài sản chiến lược), Governed (chiến lược quản trị thống nhất).</p>
         <p>Hai bậc cao nhất có MDM (master data management): một bản đúng duy nhất cho dữ liệu gốc như khách hàng, sản phẩm, dùng chung mọi hệ thống.</p>
         <details class="more">
           <summary>Mỗi bậc trông thế nào về đặc điểm, công nghệ và năng lực?</summary>
@@ -1003,7 +1003,7 @@ input[type=range]{accent-color:var(--green-hi)}
 <text x="360" y="140" class="t-m t-c">quay lại Plan cho vòng sau</text>
           </svg>
         </div><figcaption>Vòng khép kín: kết quả phân tích sinh câu hỏi mới cho lần lập kế hoạch sau.</figcaption></figure>
-        <p>Tám chặng đi từ lập kế hoạch tới phân tích; chặng mô tả (Describe) ghi metadata, những gì phải biết để hiểu dữ liệu. Quản trị trả lời câu hỏi ở từng chặng.</p>
+        <p>Tám chặng đi từ lập kế hoạch tới phân tích; chặng mô tả (Describe) ghi metadata, những gì phải biết để hiểu dữ liệu, còn Discover là người dùng tìm ra dữ liệu (khác bước Discover của quy trình 1.5). Quản trị trả lời câu hỏi ở từng chặng. Vòng này nhìn từ người làm dữ liệu; dải sáu chặng ở <a href="#b1-dinh-nghia">1.2</a> nhìn từ người quản trị nên có thêm bảo vệ và xoá.</p>
         <details class="more">
           <summary>Mỗi chặng làm gì, và hay quên gì?</summary>
           <div class="more-body">
@@ -1022,7 +1022,7 @@ input[type=range]{accent-color:var(--green-hi)}
         <details class="more">
           <summary>Tám chặng này lấy từ đâu, và sao không có chặng xoá?</summary>
           <div class="more-body">
-            <p class="slide-note">Tám chặng này là vòng đời dữ liệu nghiên cứu của DataONE; slide không ghi nguồn. Dải sáu chặng ở <a href="#b1-dinh-nghia">1.2</a> (thu thập tới xoá) là vòng đời theo góc nhìn quản trị. Vòng DataONE không có chặng xoá; DMBOK2 có chặng Dispose (lưu kho, xoá theo chính sách lưu giữ), chỗ GDPR đòi hỏi ở <a href="#b1-vi-sao">1.3</a>.</p>
+            <p class="slide-note">Tám chặng này là vòng đời dữ liệu nghiên cứu của DataONE; slide không ghi nguồn. Vòng DataONE không có chặng xoá; DMBOK2 có chặng Dispose (lưu kho, xoá theo chính sách lưu giữ), chỗ GDPR đòi hỏi ở <a href="#b1-vi-sao">1.3</a>.</p>
           </div>
         </details>
       </div>
@@ -1048,7 +1048,7 @@ input[type=range]{accent-color:var(--green-hi)}
     <div class="eyebrow">Bài 2.1 · File systems</div>
     <h2>Hệ thống file: từ ổ cục bộ tới phân tán</h2>
     <p class="chap-q">Khi file nằm rải trên nhiều máy, làm sao người dùng vẫn đọc ghi như trên ổ của mình?</p>
-    <p class="chap-links">Dùng lại ở: <a href="#b2-2">Bài 2.2</a> (HDFS là một hệ thống file phân tán kiểu client–server), <a href="#b3-kho">3.10</a> (data lake đặt trên HDFS hay kho đối tượng)</p>
+    <p class="chap-links">Dùng lại ở: <a href="#b2-2">Bài 2.2</a> (HDFS là một hệ thống file phân tán kiểu client–server, tách máy giữ metadata khỏi máy giữ dữ liệu), <a href="#b3-kho">3.10</a> (data lake đặt trên HDFS hay kho đối tượng)</p>
   </div>
   <figure class="skel">
     <div class="lbl">Bản đồ bài</div>
@@ -1172,7 +1172,7 @@ input[type=range]{accent-color:var(--green-hi)}
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll">
           <svg viewBox="0 0 680 220" role="img" aria-label="So sánh hai kiến trúc: bên trái nhiều client gửi yêu cầu tới một máy chủ file giữ đĩa; bên phải các nút ngang hàng (P2P) xếp thành vòng, mỗi nút giữ một phần dữ liệu">
-            <text x="20" y="22" class="t-b t-acc">Client–server · NFS, GFS</text>
+            <text x="20" y="22" class="t-b t-acc">Client–server · NFS</text>
             <rect x="20" y="40" width="80" height="34" rx="8" class="f-surface s-line"/><text x="60" y="62" class="t-m t-c">client</text>
             <rect x="20" y="90" width="80" height="34" rx="8" class="f-surface s-line"/><text x="60" y="112" class="t-m t-c">client</text>
             <rect x="20" y="140" width="80" height="34" rx="8" class="f-surface s-line"/><text x="60" y="162" class="t-m t-c">client</text>
@@ -1191,7 +1191,7 @@ input[type=range]{accent-color:var(--green-hi)}
             <text x="520" y="111" class="t-m t-c">mỗi nút vừa là</text><text x="520" y="127" class="t-m t-c">client vừa là server</text>
           </svg>
         </div><figcaption>DHT (bảng băm phân tán): băm khoá để biết nút nào giữ dữ liệu.</figcaption></figure>
-        <p>Client–server: file nằm trên đĩa của một hoặc vài file server, client gửi yêu cầu thao tác file tới đó. Ngang hàng (P2P): phân tán hoàn toàn, không có điểm trung tâm.</p>
+        <p>Client–server: file nằm trên đĩa của một hoặc vài file server, client gửi yêu cầu thao tác file tới đó; NFS dùng một server cho cả tên lẫn dữ liệu, còn GFS, HDFS tách hai vai: một máy giữ metadata, nhiều máy giữ dữ liệu, client đọc ghi dữ liệu thẳng với máy giữ dữ liệu (như OSD ở <a href="#b2-1-osd">2.1.5</a>). Ngang hàng (P2P): phân tán hoàn toàn, không có điểm trung tâm.</p>
         <details class="more">
           <summary>Hệ thống file ngang hàng thật trông thế nào?</summary>
           <div class="more-body">
@@ -1265,6 +1265,7 @@ input[type=range]{accent-color:var(--green-hi)}
                 <path d="M630 68 L630 204" class="s-ink" stroke-width="1.6" marker-end="url(#arr)"/><text x="620" y="100" class="t-m t-e">management</text>
               </svg>
             </div><figcaption>Bên trái mọi byte đi qua máy chủ file; bên phải máy chủ chỉ trả lời metadata.</figcaption></figure>
+            <p>SAN chỉ chở khối: hai máy chủ cùng gắn một đĩa SAN mà mỗi máy chạy hệ thống file cục bộ riêng thì mỗi máy cấp phát khối theo bảng của mình và ghi đè lên nhau. Muốn nhiều client dùng chung kho khối thì cần một máy chủ metadata điều phối.</p>
             <p>Hệ thống file kiểu NAS: client gửi file I/O qua mạng IP tới file server, file server đọc kho khối qua SAN. Hệ thống file kiểu SAN: client chỉ hỏi máy chủ metadata, rồi tự đọc ghi dữ liệu thẳng trên thiết bị khối qua SAN; máy chủ lo quản lý.</p>
           </div>
         </details>
@@ -1296,7 +1297,7 @@ input[type=range]{accent-color:var(--green-hi)}
             <text x="350" y="150" class="t-m t-c">chuyển xuống</text>
           </svg>
         </div><figcaption>Thiết bị tự cấp phát chỗ cho đối tượng; hệ thống file không còn quản lý từng khối.</figcaption></figure>
-        <p>Thiết bị lưu đối tượng (OSD) nhận phần lưu trữ của hệ thống file: máy chủ chỉ còn giữ metadata, client đọc ghi thẳng thiết bị, như SAN nhưng thao tác theo đối tượng chứ không theo khối.</p>
+        <p>Thiết bị lưu đối tượng (OSD) nhận phần lưu trữ của hệ thống file: thiết bị tự quản khối và chỉ cho thấy đối tượng (dãy byte dài tuỳ ý, có ID và thuộc tính). Máy chủ chỉ còn giữ metadata (file nằm ở đối tượng nào); client hỏi máy chủ rồi đọc ghi thẳng thiết bị, nên dữ liệu không đi qua máy chủ như ở NAS.</p>
         <details class="more">
           <summary>OSD khác đĩa thường ra sao, và vì sao đọc thẳng vẫn an toàn?</summary>
           <div class="more-body">
@@ -1481,7 +1482,7 @@ input[type=range]{accent-color:var(--green-hi)}
             <text x="40" y="204" class="t-m">càng gần client: ít lưu lượng mạng hơn, nhưng bài toán nhất quán cache càng khó</text>
           </svg>
         </div><figcaption>Ba vị trí cache và đánh đổi của từng chỗ.</figcaption></figure>
-        <p>Cache bớt truy cập xa, nhưng phải giữ các bản cache khớp nhau, ghi càng nhiều càng tốn; bản sao (replication) tăng tin cậy, sẵn sàng, chia tải, và cũng phải giữ nhất quán.</p>
+        <p>Cache bớt truy cập xa, nhưng phải giữ các bản cache khớp nhau, ghi càng nhiều càng tốn; bản sao (replication) tăng tin cậy, sẵn sàng, chia tải, và cũng phải giữ nhất quán. Cache là bản tạm phía client, bỏ lúc nào cũng được vì server vẫn giữ bản gốc; bản sao là bản đầy đủ, bền, nằm trên server khác, nên một server hỏng vẫn phục vụ được.</p>
         <details class="more">
           <summary>Cache còn được gì, và bản sao vướng câu hỏi khó nào?</summary>
           <div class="more-body">
@@ -1645,7 +1646,7 @@ input[type=range]{accent-color:var(--green-hi)}
           </div>
           <p class="demo-out" id="b2-2-calc-out">—</p>
         </div>
-        <p>HDFS dành cho file rất lớn (100 MB tới vài TB), ghi một lần đọc nhiều lần (chỉ cho nối thêm), trên phần cứng phổ thông. Khối mặc định 128 MB, mỗi khối thường 3 bản trên 3 máy khác nhau, nên một máy hỏng vẫn còn bản khác. Namenode giữ danh mục mọi file và khối trong RAM; khối lớn thì danh mục nhỏ, còn hàng triệu file nhỏ thì mỗi file chiếm một mục, làm đầy RAM dù tổng dung lượng chẳng bao nhiêu.</p>
+        <p>HDFS dành cho file rất lớn (100 MB tới vài TB), ghi một lần đọc nhiều lần (chỉ cho nối thêm), trên phần cứng phổ thông. Khối mặc định 128 MB, mỗi khối thường 3 bản trên 3 máy khác nhau, nên một máy hỏng vẫn còn bản khác. Khối lớn vì hai lẽ: một lần dò đầu đọc (seek) cỡ 10 ms chỉ chiếm dưới 1% thời gian đọc liền 128 MB (1,28 s ở 100 MB/s); và Namenode giữ danh mục mọi file, khối trong RAM, khối lớn thì danh mục nhỏ, còn hàng triệu file nhỏ thì mỗi file chiếm một mục, làm đầy RAM dù tổng dung lượng chẳng bao nhiêu.</p>
         <details class="more">
           <summary>Vì sao chỉ nối thêm, khối cuối ra sao, và slide ghi 64 MB là sao?</summary>
           <div class="more-body">
@@ -1709,7 +1710,7 @@ input[type=range]{accent-color:var(--green-hi)}
             <text x="350" y="252" class="t-m t-c">④</text>
           </svg>
         </div><figcaption>① Client hỏi Namenode. ② Dữ liệu đi thẳng giữa client và Datanode, không qua Namenode. ③ Datanode báo cáo lên; Namenode gửi lệnh kèm câu trả lời. ④ Datanode chép khối cho nhau, kể cả sang rack khác. Mỗi màu ô vuông là một khối; ba bản của nó nằm trên ba máy khác nhau, trải trên hai rack.</figcaption></figure>
-        <p>Client chỉ hỏi Namenode “ở đâu” (①), rồi tự đọc ghi dữ liệu thẳng với Datanode (②), nên dữ liệu không bao giờ đi qua Namenode. Namenode không tự gọi Datanode: Datanode gửi heartbeat (“tôi còn sống”) 3 giây một lần và block report (danh sách khối mình giữ) định kỳ, Namenode gửi lệnh chép hay xoá khối kèm câu trả lời (③); Datanode chép khối cho nhau (④).</p>
+        <p>Client chỉ hỏi Namenode “ở đâu” (①), rồi tự đọc ghi dữ liệu thẳng với Datanode (②), nên dữ liệu không bao giờ đi qua Namenode. Namenode không tự gọi Datanode: Datanode gửi heartbeat (“tôi còn sống”) 3 giây một lần và block report (danh sách khối mình giữ) định kỳ, Namenode gửi lệnh chép hay xoá khối kèm câu trả lời (③); Datanode chép khối cho nhau (④). Namenode đóng vai máy chủ metadata ở <a href="#b2-1-osd">2.1.5</a>: đĩa của nó chỉ giữ phần file → khối, còn vị trí khối chỉ nằm trong RAM, dựng lại từ block report mỗi lần khởi động.</p>
         <details class="more">
           <summary>Namenode và Datanode còn giữ, còn làm những gì?</summary>
           <div class="more-body">
@@ -1722,7 +1723,7 @@ input[type=range]{accent-color:var(--green-hi)}
         <details class="more">
           <summary>Vì sao Namenode cần block report, và khi nào Datanode bị coi là chết?</summary>
           <div class="more-body">
-            <p>Đĩa của Namenode chỉ lưu phần tên file → danh sách khối (FsImage và EditLog, <a href="#b2-2-chiu-loi">2.2.6</a>). Phần khối → Datanode chỉ nằm trong RAM: mỗi lần khởi động, Namenode dựng lại nó từ block report. Trong lúc chờ đủ báo cáo, cụm ở safemode: đọc được, chưa ghi được.</p>
+            <p>Phần file → khối trên đĩa nằm trong FsImage và EditLog (<a href="#b2-2-chiu-loi">2.2.6</a>). Trong lúc chờ đủ block report, cụm ở safemode: đọc được, chưa ghi được.</p>
             <p>Heartbeat mặc định 3 giây (<code>dfs.heartbeat.interval</code>), block report đầy đủ mặc định 6 giờ (<code>dfs.blockreport.intervalMsec</code>); giữa hai lần, Datanode báo ngay từng khối vừa nhận hay vừa xoá. Mất heartbeat khoảng 10 phút rưỡi thì Namenode coi Datanode là chết và ra lệnh chép bù các khối thiếu bản (<a href="#b2-2-ban-sao">2.2.4</a>).</p>
           </div>
         </details>
@@ -1818,7 +1819,7 @@ input[type=range]{accent-color:var(--green-hi)}
             <text x="142.5" y="326" class="t-m t-c">7 đóng file</text>
           </svg>
         </div><figcaption>Đọc từ trên xuống. Nét liền là yêu cầu hoặc dữ liệu, nét đứt là trả lời hoặc xác nhận. Namenode chỉ có mặt ở bước 1, 2, 3 và 7.</figcaption></figure>
-        <p>Ghi: với mỗi khối, client xin Namenode ba Datanode, gửi dữ liệu cho máy thứ nhất; máy này chuyền cho máy thứ hai, máy thứ hai chuyền cho máy thứ ba, rồi xác nhận (ack) chạy ngược về client. Đọc: client hỏi Namenode vị trí các khối, lấy từng khối từ bản gần nhất và kiểm checksum CRC32C (mã kiểm tổng, một mã cho mỗi 512 byte); sai thì đọc bản khác và báo Namenode.</p>
+        <p>Ghi: với mỗi khối, client xin Namenode ba Datanode rồi gửi từng gói khoảng 64 KB cho máy thứ nhất; máy này vừa lưu vừa chuyền gói cho máy thứ hai, máy thứ hai chuyền cho máy thứ ba, xác nhận (ack) chạy ngược về client. Gói chạy nối đuôi nên client chỉ đẩy dữ liệu ra một lần, và ghi ba bản chỉ chậm hơn ghi một bản chút ít khi mạng giữa các máy đủ nhanh. Đọc: client hỏi Namenode vị trí các khối, lấy từng khối từ bản gần nhất và kiểm checksum CRC32C (mã kiểm tổng, một mã cho mỗi 512 byte); sai thì đọc bản khác và báo Namenode.</p>
         <details class="more">
           <summary>Gói tin, máy hỏng giữa đường ống và lúc đóng file thì sao?</summary>
           <div class="more-body">
@@ -1913,7 +1914,7 @@ input[type=range]{accent-color:var(--green-hi)}
             <path d="M530 224 L444 204.9" class="s-ink" marker-end="url(#arr)"/><path d="M530 224 L616 204.9" class="s-ink" marker-end="url(#arr)"/>
           </svg>
         </div><figcaption>Datanode gửi block report và heartbeat cho cả hai Namenode, vì vị trí khối chỉ nằm trong RAM; nhờ vậy Namenode dự phòng (Standby) luôn biết khối ở đâu.</figcaption></figure>
-        <p>Namenode là điểm hỏng duy nhất. Secondary Namenode chỉ định kỳ gộp FsImage (ảnh chụp không gian tên) với EditLog (nhật ký thay đổi sau ảnh chụp), việc gộp gọi là checkpoint, để Namenode khởi động lại nhanh.</p>
+        <p>Trong cụm không bật HA, Namenode là điểm hỏng duy nhất: nó chết thì không ai biết khối nằm đâu, cả cụm dừng dù Datanode còn sống. Secondary Namenode chỉ định kỳ gộp FsImage (ảnh chụp không gian tên) với EditLog (nhật ký thay đổi sau ảnh chụp), việc gộp gọi là checkpoint, để Namenode khởi động lại nhanh.</p>
         <details class="more">
           <summary>Checkpoint chạy khi nào, và slide nói sai ở đâu?</summary>
           <div class="more-body">
@@ -2025,7 +2026,7 @@ input[type=range]{accent-color:var(--green-hi)}
             <text x="220" y="210" class="t-m">mỗi đoạn là một “encoded chunk”</text>
           </svg>
         </div><figcaption>Mỗi màu một cột. Khung đậm: phần phải đọc khi truy vấn chỉ cột Y.</figcaption></figure>
-        <p>Định dạng theo dòng (Text, SequenceFile, Avro) ghi liền một bản ghi; theo cột (Parquet, ORC) ghi liền một cột, nên truy vấn vài cột chỉ đọc vài đoạn. Lược đồ đổi dần thì chọn Avro, vì schema đi kèm file.</p>
+        <p>Định dạng theo dòng (Text, SequenceFile, Avro) ghi liền một bản ghi; theo cột (Parquet, ORC) ghi liền một cột, nên truy vấn vài cột chỉ đọc vài đoạn. Lược đồ đổi dần thì chọn Avro: người đọc đưa schema của mình, Avro khớp từng trường theo tên với schema lúc ghi đi kèm file, trường mới mà file thiếu thì lấy giá trị mặc định (Parquet, ORC cũng ghi schema trong file, nhưng luật đổi lược đồ hẹp hơn).</p>
         <details class="more">
           <summary>Năm định dạng khác nhau ra sao về nén, chia nhỏ, điểm mạnh?</summary>
           <div class="more-body">
@@ -2053,7 +2054,7 @@ input[type=range]{accent-color:var(--green-hi)}
     <li>Truy vấn vài cột trên bảng rộng: chọn Parquet hoặc ORC; trao đổi dữ liệu có lược đồ đổi dần: Avro.</li>
   </ul></div>
   <div class="quiz-list">
-    <details class="quiz"><summary>Vì sao HDFS chọn khối 64–128 MB thay vì vài KB như hệ thống file cục bộ?</summary><div>Namenode giữ metadata của mọi khối trong RAM; khối lớn thì số khối ít, metadata nhỏ. Mỗi khối là một lần hỏi Namenode và một lần mở kết nối, nên khối lớn cũng giảm trao đổi mạng và cho đọc tuần tự dài, hợp với file lớn ghi một lần đọc nhiều.</div></details>
+    <details class="quiz"><summary>Vì sao HDFS chọn khối 64–128 MB thay vì vài KB như hệ thống file cục bộ?</summary><div>Hai lẽ. Mỗi khối tốn một lần dò đầu đọc (seek) cỡ 10 ms: khối 128 MB đọc mất 1,28 s nên phần dò dưới 1%, còn khối 4 KB đọc chỉ 0,04 ms nên phần dò chiếm gần hết thời gian. Namenode giữ metadata của mọi khối trong RAM; khối lớn thì số khối ít, metadata nhỏ.</div></details>
     <details class="quiz"><summary>Hệ số nhân bản 3, một file 300 MB, khối 128 MB. Có bao nhiêu khối, tốn bao nhiêu dung lượng thô, chịu được mấy Datanode hỏng?</summary><div>3 khối (128 + 128 + 44 MB, khối cuối chỉ chiếm 44 MB). 9 bản khối, tổng 900 MB thô. Ba bản của mỗi khối nằm trên ba node khác nhau nên hỏng bất kỳ 2 Datanode cùng lúc vẫn còn ít nhất một bản mỗi khối.</div></details>
     <details class="quiz"><summary>Một triệu file, mỗi file 1 KB, đặt lên HDFS. Phần nào của cụm chịu tải nặng, và vì sao?</summary><div>Namenode. Mỗi file và mỗi khối là một đối tượng trong RAM, khoảng 150 byte mỗi đối tượng: hai triệu đối tượng, cỡ 300 MB RAM, cho chỉ khoảng 1 GB dữ liệu. Đọc cả bộ cũng là một triệu lần hỏi Namenode và một triệu lần mở kết nối tới Datanode, thay cho vài lần đọc tuần tự dài. Datanode gần như rảnh.</div></details>
     <details class="quiz"><summary>Secondary Namenode có thay được Namenode khi Namenode chết không? Cần gì để có dự phòng thật?</summary><div>Không. Nó chỉ định kỳ gộp FsImage với EditLog để rút ngắn thời gian khởi động lại. Dự phòng thật là HA: Standby Namenode đọc cùng nhật ký qua Quorum Journal Node (hoặc thư mục NFS chung), nhận block report từ mọi Datanode, và được ZooKeeper chuyển lên khi Active hỏng.</div></details>
@@ -10548,7 +10549,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     <li>Report of the Presidential Commission on the Space Shuttle Challenger Accident (Ủy ban Rogers), 1986, tập 1 — nhiệt độ lúc phóng ở bài 6.</li>
     <li>Mackinlay, J. Automating the design of graphical presentations of relational information. <i>ACM Transactions on Graphics</i> 5(2), 1986 — xếp hạng kênh ở bài 7.</li>
     <li>Byron, L., Wattenberg, M. Stacked Graphs – Geometry &amp; Aesthetics. <i>IEEE Transactions on Visualization and Computer Graphics</i> 14(6), 2008 — miền chồng và ThemeRiver ở bài 8, bài 11. Bản PDF ở <a href="https://leebyron.com/streamgraph/stackedgraphs_byron_wattenberg.pdf">leebyron.com/streamgraph</a>.</li>
-    <li>White, T. <a href="https://www.cloudera.com/blog/technical/the-small-files-problem.html">The Small Files Problem</a>. Cloudera Blog, 2009 — con số ~150 byte mỗi đối tượng trong RAM Namenode ở 2.2.1.</li>
+    <li>White, T. <a href="https://www.cloudera.com/blog/technical/the-small-files-problem.html">The Small Files Problem</a>. Cloudera Blog, 2009 — con số ~150 byte mỗi đối tượng trong RAM Namenode ở 2.2.2.</li>
     <li>scikit-learn User Guide: <a href="https://scikit-learn.org/stable/modules/clustering.html">Clustering</a> và <a href="https://scikit-learn.org/stable/modules/feature_selection.html">Feature selection</a> — giả định cụm của k-means, chi phí AHC, chọn đặc trưng bằng L1 và bằng cây (mục 4.7, 5.8).</li>
     <li>Wikipedia: <a href="https://en.wikipedia.org/wiki/Hierarchical_clustering">Hierarchical clustering</a> (độ phức tạp AHC), <a href="https://en.wikipedia.org/wiki/Lasso_(statistics)">Lasso (statistics)</a> (Ridge không đưa hệ số về 0), <a href="https://en.wikipedia.org/wiki/K-vertex-connected_graph">k-vertex-connected graph</a> (song liên thông cần ít nhất 3 đỉnh, bài 10).</li>
   </ul>
