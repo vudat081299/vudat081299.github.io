@@ -6668,7 +6668,7 @@ input[type=range]{accent-color:var(--green-hi)}
 <text x="496" y="134" class="t-m t-c">Th10</text>
           <text x="590" y="250" class="t-m t-c">tháng 12 nối liền tháng 1</text>
         </svg></div><figcaption>Đường trong hình cực là nhiệt độ minh hoạ theo tháng; bán kính lớn là nóng.</figcaption></figure>
-        <p>Thang đo quyết định một khoảng trên hình ứng với khoảng nào trên dữ liệu: tỉ số dùng thang log, dữ liệu kiểu diện tích dùng thang căn bậc hai, dữ liệu tuần hoàn như tháng trong năm dùng toạ độ cực (vị trí là góc và khoảng cách tới tâm).</p>
+        <p>Thang đo quyết định một khoảng trên hình ứng với khoảng nào trên dữ liệu: tỉ số dùng thang log, dữ liệu kiểu diện tích dùng thang căn bậc hai (căn của diện tích là một độ dài, cạnh hình vuông cùng diện tích; thang này giãn giá trị nhỏ như log nhưng vẫn có số 0), dữ liệu tuần hoàn như tháng trong năm dùng toạ độ cực (vị trí là góc và khoảng cách tới tâm).</p>
         <details class="more">
           <summary>Khung hình, tỉ số và nhãn trục log: quy tắc nào?</summary>
           <div class="more-body">
@@ -6766,7 +6766,7 @@ input[type=range]{accent-color:var(--green-hi)}
         <details class="more">
           <summary>Cắt trục cột sai tới mức nào?</summary>
           <div class="more-body">
-            <p>Cắt trục làm 39,6% trông gấp mấy lần 35%. Với dot plot, nhớ sắp xếp các chấm.</p>
+            <p>Trục bắt đầu từ 34% thì cột 39,6% cao 5,6 phần, cột 35% cao 1 phần, nên trông gấp 5,6 lần, trong khi thực tế 39,6/35 ≈ 1,13 lần (<a href="#b12">bài 12</a> vẽ đúng ca này). Với dot plot, nhớ sắp xếp các chấm.</p>
           </div>
         </details>
         <p>Loại không có thứ tự tự nhiên thì sắp theo giá trị; bảng lớn thì heatmap đổi giá trị thành màu.</p>
@@ -6826,8 +6826,8 @@ input[type=range]{accent-color:var(--green-hi)}
 <rect x="372" y="30" width="28" height="150" class="f-bad-soft" fill-opacity="0.7"/>
 <text x="386" y="45" class="t-m t-c t-bad">&lt;0</text>
 <text x="360" y="214" class="t-m t-c">tuổi (năm) · số liệu minh hoạ, 380 người</text>
-        </svg></div><figcaption>Vùng đỏ nhạt: KDE (đường mật độ liên tục ước lượng phân phối) kéo đuôi sang tuổi âm, nơi dữ liệu không thể tồn tại.</figcaption></figure>
-        <p>Histogram đếm số quan sát trong các bin bằng nhau; density plot vẽ một đường liên tục ước lượng phân phối, thường bằng kernel density estimation (KDE). Hình dạng thấy được phụ thuộc bề rộng bin hay băng thông: quá hẹp thì răng cưa nhiễu, quá rộng thì mất chi tiết như đỉnh nhỏ ở trẻ em.</p>
+        </svg></div><figcaption>Vùng đỏ nhạt: bướu đặt trên những người gần 0 tuổi tràn sang tuổi âm, nơi dữ liệu không thể tồn tại.</figcaption></figure>
+        <p>Histogram đếm số quan sát trong các bin bằng nhau. Density plot ước lượng phân phối bằng kernel density estimation (KDE): đặt một bướu nhỏ hình chuông (kernel) lên mỗi quan sát rồi cộng các bướu thành một đường liên tục; bề rộng bướu gọi là băng thông (bandwidth). Hình dạng thấy được phụ thuộc bề rộng bin hay băng thông: quá hẹp thì răng cưa nhiễu, quá rộng thì mất chi tiết như đỉnh nhỏ ở trẻ em.</p>
         <details class="more">
           <summary>Thử kéo bề rộng bin</summary>
           <div class="more-body">
@@ -7122,7 +7122,7 @@ input[type=range]{accent-color:var(--green-hi)}
 <circle cx="669.6" cy="108.9" r="2" class="f-acc" fill-opacity="0.7"/>
 <circle cx="652.8" cy="75" r="2" class="f-acc" fill-opacity="0.7"/>
         </svg></div><figcaption>Cùng dữ liệu nhiệt độ bốn tháng, ba cách vẽ.</figcaption></figure>
-        <p>Điểm kèm thanh sai số mất phần lớn thông tin về phân phối. Boxplot (trung vị, hộp tứ phân vị Q1–Q3, râu, ngoại lai) gọn nhưng giấu phân phối hai đỉnh; violin (density dựng dọc, lấy đối xứng) và strip chart (từng điểm, xê dịch ngẫu nhiên để khỏi chồng) cho thấy hình dạng.</p>
+        <p>Điểm kèm thanh sai số mất phần lớn thông tin về phân phối. Boxplot (trung vị, hộp tứ phân vị Q1–Q3, râu, ngoại lai) gọn nhưng giấu phân phối hai đỉnh; violin (density dựng dọc, lấy đối xứng) và strip chart (từng điểm, xê dịch ngẫu nhiên để khỏi chồng) cho thấy hình dạng; mẫu nhỏ thì violin dễ vẽ ra hình dạng không có thật, nên dùng strip.</p>
         <details class="more">
           <summary>Râu boxplot kéo tới đâu?</summary>
           <div class="more-body">
@@ -7298,7 +7298,7 @@ input[type=range]{accent-color:var(--green-hi)}
               <tr><td>Thu nhập theo nhóm tuổi và giới</td><td>Cột nhóm hoặc small multiples</td><td>Giữ thứ tự nhóm tuổi</td></tr>
               <tr><td>Thời gian phản hồi của 2.000 yêu cầu</td><td>Histogram hoặc density</td><td>Thử vài bề rộng bin</td></tr>
               <tr><td>Điểm thi của 30 lớp</td><td>Boxplot, violin; ridgeline nếu rất nhiều</td><td>Mẫu nhỏ thì strip/sina</td></tr>
-              <tr><td>Thị phần 4 hãng</td><td>Tròn hoặc cột chồng 100%</td><td>Nhiều phần, cần so chính xác: cột cạnh nhau</td></tr>
+              <tr><td>Thị phần 4 hãng</td><td>Tròn hoặc cột chồng 100%</td><td>Tròn hợp khi muốn nhấn phần của tổng, ít phần, tỉ lệ gần 1/2, 1/4. Cần so từng phần với nhau thì cột cạnh nhau, vì góc đọc kém độ dài (<a href="#b7-xep-hang">7.6</a>). So tỉ lệ qua nhiều năm: cột chồng 100% hoặc cột cạnh nhau, không vẽ nhiều bánh.</td></tr>
               <tr><td>Chiều cao và cân nặng</td><td>Phân tán; thêm biến Q thì bubble</td><td>Nhiều biến: ma trận tương quan</td></tr>
               <tr><td>Giá cổ phiếu theo ngày</td><td>Đường</td><td>Nhiều chuỗi: chỉ số hoá về 100 hoặc small multiples</td></tr>
               <tr><td>Ước lượng trung bình kèm sai số</td><td>Thanh sai số, dải tin cậy</td><td>Ghi rõ thanh là SE, SD hay CI 95%</td></tr>
@@ -7338,7 +7338,7 @@ input[type=range]{accent-color:var(--green-hi)}
               <li>Cách dùng theo Wilke, chương 13. Nhãn ở đầu đường giúp người xem khỏi dò màu.</li>
               <li>Hơn chừng bốn chuỗi thì tách small multiples, hoặc chỉ số hoá về 100 (bảng ở <a href="#b8-chon-bieu-do">8.7</a>).</li>
               <li>Tô miền dưới đường thì trục y phải bắt đầu từ 0, như cột (<a href="#b9-muc-ti-le">9.1</a>). Đường không tô mã hoá bằng vị trí nên không bị luật ấy ràng buộc, nhưng chọn dải trục vẫn đổi ấn tượng người xem nhận, và tỉ lệ khung hình đổi độ dốc (<a href="#b8-he-truc">8.1</a>).</li>
-              <li id="b8-mien-chong">Miền chồng (stacked area): mỗi chuỗi là một lớp tô đặt lên lớp trước, nên mép trên cùng là tổng và độ dày mỗi lớp là giá trị của chuỗi ấy. Tổng dễ đọc, nhưng các lớp trên không có đáy phẳng, trôi theo lớp dưới, nên khó so từng chuỗi. ThemeRiver ở <a href="#b11-chu-de">bài 11</a> là miền chồng đặt đối xứng quanh trục giữa thay vì xếp từ trục x lên (Byron và Wattenberg, 2008).</li>
+              <li id="b8-mien-chong">Miền chồng (stacked area): mỗi chuỗi là một lớp tô đặt lên lớp trước, nên mép trên cùng là tổng và độ dày mỗi lớp là giá trị của chuỗi ấy. Tổng dễ đọc, nhưng các lớp trên không có đáy phẳng, trôi theo lớp dưới, nên khó so từng chuỗi. ThemeRiver ở <a href="#b11-chu-de">bài 11</a> là miền chồng đặt đối xứng quanh trục giữa thay vì xếp từ trục x lên (Havre và cộng sự, 2000; phân tích hình học của đường đáy ở Byron và Wattenberg, 2008).</li>
             </ul>
           </div>
         </details>
@@ -7542,6 +7542,8 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
           <div class="more-body">
             <ul>
               <li>Biểu đồ miền giá cổ phiếu cũng vậy: trục y cắt ở 110 khiến một cú giảm nhẹ trông như sụp đổ.</li>
+              <li>Bubble cũng theo luật này: diện tích chấm tỉ lệ với giá trị, tức bán kính tỉ lệ với căn giá trị (D3: <code>d3.scaleSqrt</code>). Cho bán kính tỉ lệ với giá trị thì giá trị gấp đôi trông gấp bốn.</li>
+              <li>Tỉ số “phóng đại khác biệt” mà demo trên in ra là lie factor (Tufte): độ lớn khác biệt trên hình chia độ lớn khác biệt trong dữ liệu; bằng 1 là trung thực.</li>
               <li>Hiệu số vẽ thẳng: cột "thay đổi thu nhập 2010–2015", miền "mức giảm so với ngày 22/10". Cột có thể âm, miễn nói rõ đang vẽ hiệu.</li>
               <li>Trên trục log, độ dài cột phụ thuộc điểm gốc tuỳ ý nên vô nghĩa với lượng. Nếu dữ liệu là tỉ số (gấp mấy lần) thì cột trên trục log hợp lệ, bắt đầu từ 1.</li>
             </ul>
@@ -8078,7 +8080,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <rect x="536" y="48" width="14" height="13" class="f-acc" fill-opacity="0.21"/>
 <text x="611.0" y="192" class="t-m t-c">dung tích động cơ (l)</text>
         </svg></div><figcaption>Cùng 160 xe có giá trị làm tròn, vẽ bốn cách.</figcaption></figure>
-        <p>Điểm chồng lấp khi dữ liệu rất lớn, hoặc bị làm tròn nên nhiều quan sát trùng giá trị. Hàng trăm điểm thì tô trong suốt và jitter (dịch mỗi điểm một chút ngẫu nhiên); hàng nghìn trở lên thì 2D histogram (đếm điểm theo ô, tô màu) hoặc đường đồng mức mật độ.</p>
+        <p>Điểm chồng lấp khi dữ liệu rất lớn, hoặc bị làm tròn nên nhiều quan sát trùng giá trị. Vài trăm điểm thì tô trong suốt, chỗ đậm là chỗ trùng; điểm trùng đúng giá trị do làm tròn thì thêm jitter (dịch mỗi điểm một chút ngẫu nhiên) để tách ra. Hàng nghìn trở lên thì 2D histogram (đếm điểm theo ô, tô màu) hoặc đường đồng mức mật độ (đường nối các chỗ có cùng mật độ điểm, như đường đồng mức trên bản đồ địa hình).</p>
         <details class="more">
           <summary>Jitter quá tay thì sao? 100.000 điểm thì sao?</summary>
           <div class="more-body">
@@ -8662,13 +8664,13 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <circle cx="506.1" cy="95.4" r="3.5" class="f-acc"/>
 <circle cx="504.7" cy="41" r="3.5" class="f-acc"/>
         </svg></div><figcaption>Số liệu minh hoạ: tỉ lệ mỡ theo chiều cao.</figcaption></figure>
-        <p>Tăng tỉ lệ mực dành cho dữ liệu (data–ink ratio, Tufte) trong chừng mực: trục, lưới, nhãn không biểu diễn dữ liệu, song bỏ hết thì hình mất ngữ cảnh. Lưới nhạt, nhãn trục đủ to để đọc ở kích thước hiển thị thật.</p>
+        <p>Tăng tỉ lệ mực dành cho dữ liệu (data–ink ratio = mực vẽ dữ liệu ÷ tổng mực của hình, Tufte) trong chừng mực: trục, lưới, nhãn không biểu diễn dữ liệu, song bỏ hết thì hình mất ngữ cảnh. Lưới nhạt, nhãn trục đủ to để đọc ở kích thước hiển thị thật.</p>
         <details class="more">
           <summary>Data–ink là gì? Giữ lưới nào?</summary>
           <div class="more-body">
             <ul>
               <li>Phần tử biểu diễn dữ liệu là điểm, cột, ô màu; phần tử không biểu diễn dữ liệu còn gồm vạch, chú giải, chú thích.</li>
-              <li>Tufte định nghĩa data–ink ratio là tỉ lệ mực dành cho hiển thị dữ liệu không trùng lặp.</li>
+              <li>Tufte chỉ tính mực vẽ dữ liệu không trùng lặp: vẽ cùng một số hai lần không làm tỉ lệ tăng.</li>
               <li>Lưới nền giúp đọc giá trị và so sánh hai vùng, nhưng lưới đậm hay dày thành nhiễu. Chỉ giữ lưới theo hướng cần đọc (đường giá cổ phiếu: lưới ngang). Dữ liệu cặp (mức biểu hiện gen ở thể đột biến so với thể dại): vẽ đường chéo x = y thay cho lưới.</li>
               <li>Nhãn trục, số trên trục và chú giải thường quá nhỏ so với dữ liệu, nhất là khi hình bị thu nhỏ trên slide. Phóng to tới khi đọc thoải mái.</li>
             </ul>
@@ -8729,6 +8731,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
   <div class="quiz-list">
     <details class="quiz"><summary>Biểu đồ cột thu nhập năm hạt có trục y bắt đầu từ 50.000 USD. Sai ở đâu, chữa thế nào?</summary><div>Vi phạm nguyên tắc mực tỉ lệ: chiều cao cột không còn tỉ lệ với giá trị, nên hạt 52 nghìn trông chỉ bằng 1/11 hạt 72 nghìn trong khi thực tế bằng 72%. Chữa: trục từ 0; nếu muốn nhấn khác biệt thì vẽ hiệu so với một mốc, hoặc dùng dot plot.</div></details>
     <details class="quiz"><summary>Biểu đồ phân tán hơn 100.000 chuyến bay thành một mảng đen. Nên làm gì?</summary><div>Trong suốt và jitter không đủ với số điểm cỡ này: vùng dày thành khối đặc, vùng thưa gần như biến mất. Dùng 2D histogram (ô chữ nhật hoặc lục giác tô theo số đếm) hoặc đường đồng mức mật độ.</div></details>
+    <details class="quiz"><summary>Biểu đồ đường giá cổ phiếu có trục y bắt đầu từ 110. Có vi phạm nguyên tắc mực tỉ lệ không? Nếu tô miền dưới đường thì sao?</summary><div>Đường không tô mã hoá bằng vị trí, không có vùng tô nên không vi phạm, dù dải trục vẫn đổi ấn tượng về độ dốc. Tô miền thì diện tích phải tỉ lệ với giá trị, nên trục phải bắt đầu từ 0.</div></details>
     <details class="quiz"><summary>Vì sao nên mã hoá dư (màu + hình dạng) và ghi nhãn trực tiếp?</summary><div>Khoảng 8% nam giới thiếu sắc giác, bản in đen trắng mất màu, điểm nhỏ khó phân biệt màu; thêm hình dạng giữ được thông tin khi màu thất bại. Nhãn trực tiếp bỏ bước dò chú giải, giảm tải trí nhớ của người xem.</div></details>
   </div>
 </section>
