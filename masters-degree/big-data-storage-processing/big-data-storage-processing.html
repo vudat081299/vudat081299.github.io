@@ -2941,8 +2941,8 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
 
   <h3 class="sec">Khái niệm cốt lõi</h3>
   <div class="keys two">
-    <article class="key"><h3><span class="ix">01</span>Không phải CSDL</h3><p>Presto không có kho lưu riêng. Nó đem SQL (ANSI) tới các kho đã có.</p></article>
-    <article class="key"><h3><span class="ix">02</span>Coordinator</h3><p>Nhận SQL qua HTTP + JSON, phân tích, lập kế hoạch, chia việc cho worker, kéo kết quả từ worker rồi trả client (slide vẽ client lấy thẳng từ worker). Bản gốc (và Trino ngày nay) chỉ có một coordinator nên nó là điểm hỏng duy nhất; slide vẽ thêm phương án HA (high availability) với hai coordinator.</p></article>
+    <article class="key"><h3><span class="ix">01</span>Không phải CSDL</h3><p>Presto không có kho lưu riêng. Nó đem SQL (ANSI) tới các kho đã có, theo lối MPP (xử lý song song quy mô lớn): một truy vấn chia ra nhiều worker chạy cùng lúc, cùng họ với Redshift, Impala.</p></article>
+    <article class="key"><h3><span class="ix">02</span>Coordinator</h3><p>Nhận SQL qua HTTP + JSON, phân tích, lập kế hoạch, chia việc cho worker, kéo kết quả từ worker rồi trả client. Bản gốc (và Trino ngày nay) chỉ có một coordinator nên nó là điểm hỏng duy nhất.</p></article>
     <article class="key"><h3><span class="ix">03</span>Worker</h3><p>Chạy task trong bộ nhớ, đọc dữ liệu qua connector, trao đổi kết quả trung gian với worker khác.</p></article>
     <article class="key"><h3><span class="ix">04</span>Discovery service</h3><p>Danh bạ của cụm: worker khởi động thì đăng ký và báo còn sống. Coordinator hỏi nó để biết worker nào giao task được.</p></article>
     <article class="key"><h3><span class="ix">05</span>Connector</h3><p>Plugin viết bằng Java: đưa schema bảng cho coordinator, đưa hàng dữ liệu cho worker.</p></article>
@@ -2978,7 +2978,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
         <rect class="bxa" x="600" y="170" width="100" height="36" rx="8"/><text class="tc" x="650" y="193">Cassandra</text>
       </g>
     </svg></div>
-    <figcaption>Đường cũ theo minh hoạ của slide: dữ liệu nằm ba nơi và bị chép ở hai chỗ, nên dashboard chỉ thấy bản chép theo ngày. Ghi chú của Facebook (2013) chỉ nói Hive và MapReduce tối ưu cho thông lượng chứ không cho truy vấn tương tác độ trễ thấp; tên PostgreSQL, Redshift không có trong ghi chú ấy.</figcaption>
+    <figcaption>Đường cũ theo minh hoạ của slide: dữ liệu nằm ba nơi và bị chép ở hai chỗ, nên dashboard chỉ thấy bản chép theo ngày.</figcaption>
   </figure>
 
   <details class="deep">
@@ -3003,6 +3003,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       </ul>
     </div>
   </div>
+  <p>Tên PostgreSQL, Redshift trong hình chỉ có ở minh hoạ của slide. Ghi chú của Facebook (2013) không nêu tên ấy, chỉ nói Hive và MapReduce tối ưu cho thông lượng chứ không cho truy vấn tương tác độ trễ thấp.</p>
     </div>
   </details>
 
@@ -3025,7 +3026,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
   </details>
 
   <h3 class="sec">Mô hình thực thi: query → stage → task → split</h3>
-  <p>Presto không phải MapReduce: kế hoạch là một DAG (đồ thị có hướng không chu trình: các bước nối một chiều, không quay vòng).</p>
+  <p>Kế hoạch của Presto là một DAG (đồ thị có hướng không chu trình: các bước nối một chiều, không quay vòng). Khác MapReduce (<a href="#b6">bài 6</a>) ghi kết quả trung gian ra đĩa sau mỗi bước, các stage của Presto chạy cùng lúc và đẩy dữ liệu cho nhau qua RAM.</p>
   <figure class="fig stepper" id="b4-6-exec">
     <p class="fig-t">Một câu GROUP BY đi qua bốn tầng</p>
     <div class="canvas"><svg class="dg" viewBox="0 0 720 340" role="img" aria-label="Câu SELECT orderstatus, SUM(totalprice) FROM orders GROUP BY orderstatus thành logical plan ba bước, chia thành ba stage, mỗi stage thành task trên worker, stage lá nhận split, dữ liệu chảy qua shuffle lên stage trên">
@@ -3084,8 +3085,8 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       <li><b>Logical plan.</b> Coordinator phân tích SQL thành cây toán tử: Scan → Aggregate → Output.</li>
       <li><b>Stage.</b> Planner cắt cây ở những chỗ cần trao đổi dữ liệu giữa máy (shuffle). Mỗi stage là một phần kế hoạch chạy song song trên nhiều worker: cùng phép tính, khác dữ liệu đầu vào.</li>
       <li><b>Task.</b> Coordinator giao mỗi stage cho worker dưới dạng task: một task thuộc một stage, chạy trên một worker.</li>
-      <li><b>Split.</b> Stage lá (stage đọc dữ liệu qua connector) đọc theo split: tay cầm mờ trỏ tới một đoạn dữ liệu, như đường dẫn file HDFS cộng offset.</li>
-      <li><b>Chảy liên tục.</b> Task stage 2 gộp sơ bộ rồi băm theo orderstatus gửi lên stage 1; Exchange của stage 1 (toán tử nhận dữ liệu từ stage khác) gộp cuối rồi gom về stage 0 để trả client. Dữ liệu đi qua bộ đệm trong RAM, các stage chạy cùng lúc.</li>
+      <li><b>Split.</b> Stage lá (stage đọc dữ liệu qua connector) đọc theo split: mô tả một đoạn dữ liệu mà chỉ connector hiểu, như đường dẫn file HDFS cộng offset.</li>
+      <li><b>Chảy liên tục.</b> Task stage 2 gộp sơ bộ rồi băm theo orderstatus gửi lên stage 1; stage 1 nhận qua Exchange (toán tử nhận dữ liệu từ stage khác), gộp cuối rồi gom về stage 0 để trả client. Dữ liệu đi qua bộ đệm trong RAM, các stage chạy cùng lúc.</li>
     </ol>
   </figure>
   <div class="callout trap"><p><b>Shuffle có giá.</b> Mỗi lần trao đổi giữa stage thêm độ trễ, chiếm bộ đệm và tốn CPU. Planner cố giảm số stage.</p></div>
@@ -3101,7 +3102,8 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
   </ol>
   <p>Ở bước 5 của hình, stage 2 gộp sơ bộ (partial aggregation), rồi toán tử Sink băm theo orderstatus và phân lại theo key (REPARTITION) sang các task stage 1. Stage 1 gộp cuối (final aggregation) rồi gom về một chỗ (GATHER) ở stage 0.</p>
   <p>Trong mỗi task là các pipeline, mỗi pipeline là một chuỗi toán tử. Trên worker, bộ lập lịch chạy task bằng nhiều luồng: mỗi split do một luồng xử lý, nên một task ở stage lá chạy nhiều split song song.</p>
-  <p>So với hệ khác, mô hình DAG của Presto gần với Apache Tez hay CSDL MPP (xử lý song song quy mô lớn) truyền thống.</p>
+  <p>So với hệ khác, mô hình DAG của Presto gần với Apache Tez hay CSDL MPP truyền thống.</p>
+  <p>Slide vẽ client lấy kết quả thẳng từ worker, và vẽ thêm phương án HA (high availability) với hai coordinator.</p>
     </div>
   </details>
 
@@ -3117,7 +3119,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
   <p>Ví dụ dưới là một hash join: stage <b>build</b> quét bảng nhỏ và gửi dòng sang stage <b>join</b>, nơi task join dựng bảng băm trong RAM; stage <b>probe</b> quét bảng lớn và gửi dòng sang để join dò vào bảng băm. Join chỉ dò được khi bảng băm đã dựng xong.</p>
   <figure class="fig">
     <p class="fig-t">Hai chính sách lập lịch stage cho cùng một hash join, chung trục thời gian</p>
-    <div class="canvas"><svg class="dg" viewBox="0 0 720 312" role="img" aria-label="Hai biểu đồ thời gian cùng trục. All-at-once: mọi stage được lập lịch ngay; probe đọc trước vào bộ đệm trong lúc build chạy, join và output giữ chỗ chờ; truy vấn xong ở mốc sớm hơn. Phased: probe, join, output chỉ được lập lịch sau khi build xong nên không giữ bộ nhớ khi chờ, nhưng truy vấn xong muộn hơn">
+    <div class="canvas"><svg class="dg" viewBox="0 0 720 312" role="img" aria-label="Hai biểu đồ thời gian cùng trục. All-at-once: mọi stage được lập lịch ngay; join dựng bảng băm trong lúc build chạy, probe đọc trước vào bộ đệm, output giữ chỗ chờ; truy vấn xong ở mốc sớm hơn. Phased: build và join chạy trước để dựng bảng băm; probe và output chỉ được lập lịch khi bảng băm xong nên không giữ bộ nhớ khi chờ, nhưng truy vấn xong muộn hơn">
       <rect class="bxa" x="430" y="6" width="22" height="12" rx="3"/><text class="t3" x="458" y="16">đang chạy</text>
       <rect class="grpa" x="530" y="6" width="22" height="12" rx="3"/><text class="t3" x="558" y="16">đã lên lịch, chờ, giữ RAM</text>
       <text class="tb" x="10" y="22">All-at-once</text><text class="t3" x="100" y="22">mọi stage lập lịch ngay từ đầu</text>
@@ -3129,18 +3131,17 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       <rect class="bxa" x="240" y="58" width="140" height="18" rx="4"/>
       <text class="t3" x="146" y="90">đọc trước, đệm đầy thì chờ</text>
       <text class="t2 te" x="132" y="113">S1 · join</text>
-      <rect class="grpa" x="140" y="100" width="100" height="18" rx="4"/>
-      <rect class="bxa" x="240" y="100" width="140" height="18" rx="4"/>
+      <rect class="bxa" x="140" y="100" width="240" height="18" rx="4"/>
       <text class="t2 te" x="132" y="139">S0 · output</text>
       <rect class="grpa" x="140" y="126" width="100" height="18" rx="4"/>
       <rect class="bxa" x="240" y="126" width="140" height="18" rx="4"/>
-      <text class="tb" x="10" y="176">Phased</text><text class="t3" x="66" y="176">lập lịch khi stage trước xong</text>
+      <text class="tb" x="10" y="176">Phased</text><text class="t3" x="66" y="176">probe, output lập lịch khi bảng băm xong</text>
       <text class="t2 te" x="132" y="199">S3 · build (nhỏ)</text>
       <rect class="bxa" x="140" y="186" width="100" height="18" rx="4"/>
       <text class="t2 te" x="132" y="225">S2 · probe (lớn)</text>
       <rect class="bxa" x="255" y="212" width="200" height="18" rx="4"/>
       <text class="t2 te" x="132" y="251">S1 · join</text>
-      <rect class="bxa" x="255" y="238" width="200" height="18" rx="4"/>
+      <rect class="bxa" x="140" y="238" width="315" height="18" rx="4"/>
       <text class="t2 te" x="132" y="277">S0 · output</text>
       <rect class="bxa" x="255" y="264" width="200" height="18" rx="4"/>
       <path class="lna dash" d="M380 28 V286"/><text class="t2 ta tb" x="386" y="44">all-at-once xong</text>
@@ -3148,7 +3149,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       <path class="ln dash" d="M240 28 V80 M240 96 V286" style="stroke-width:1"/><text class="t3" x="244" y="162">build xong</text>
       <path class="ln" d="M140 298 H704" marker-end="url(#ah)"/><text class="t3 te" x="704" y="310">thời gian</text>
     </svg></div>
-    <figcaption><b>All-at-once</b> lập lịch mọi stage ngay: probe đọc trước trong lúc build chạy, nên truy vấn xong sớm hơn; hợp truy vấn tương tác. <b>Phased</b> lập lịch probe, join, output chỉ sau khi build xong: không task nào ngồi giữ bộ nhớ (khung đứt), đổi lại xong muộn hơn; hợp phân tích batch.</figcaption>
+    <figcaption>Ở cả hai chính sách, join chạy ngay từ đầu để dựng bảng băm từ dòng build gửi sang. <b>All-at-once</b> lập lịch mọi stage ngay: probe đọc trước vào bộ đệm, output giữ chỗ chờ, nên truy vấn xong sớm hơn; hợp truy vấn tương tác. <b>Phased</b> chỉ lập lịch probe và output khi bảng băm xong: không task nào ngồi chờ giữ bộ nhớ (khung đứt), đổi lại xong muộn hơn; hợp phân tích batch.</figcaption>
   </figure>
 
   <h3 class="sec" id="b4-6-split">Lập lịch split</h3>
@@ -3248,7 +3249,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     <div>
       <h4>Cái giá (theo slide)</h4>
       <ul>
-        <li>Một task lỗi thì cả truy vấn lỗi, không chạy lại từng phần như MapReduce</li>
+        <li>Không lưu kết quả trung gian nên không có gì để chạy lại riêng task hỏng: một task lỗi thì cả truy vấn lỗi (MapReduce ghi đĩa sau mỗi bước nên chạy lại được từng task)</li>
         <li>Job ETL dài (Extract, Transform, Load: trích, biến đổi, nạp vào kho) vẫn để MapReduce và Hive chạy</li>
         <li>Dữ liệu gộp không vừa RAM thì truy vấn lỗi</li>
       </ul>
@@ -3279,7 +3280,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
   <div class="quiz">
     <h3>Tự kiểm tra</h3>
     <details><summary>Presto có thay được Hive cho các job ETL hằng đêm không?</summary><p>Theo slide thì không: MapReduce và Hive vẫn dùng cho ETL. Presto thời đó nhắm truy vấn tương tác, và một task lỗi là cả truy vấn lỗi, không hợp job dài. Bản sau có chế độ chịu lỗi cho ETL (xem ghi chú “Sau thời điểm slide”).</p></details>
-    <details><summary>Một task thuộc bao nhiêu stage và chạy trên bao nhiêu worker?</summary><p>Một stage, một worker. Một stage có nhiều task trên nhiều worker.</p></details>
+    <details><summary>Một dashboard cần trả lời trong 2 giây, và một job batch join hai bảng 10 TB. Chọn all-at-once hay phased cho từng cái, vì sao?</summary><p>Dashboard: all-at-once, mọi stage chạy ngay nên xong sớm nhất. Job 10 TB: phased, probe và output chỉ chiếm bộ nhớ khi bảng băm đã xong, nên cụm không bị nhiều task ngồi chờ giữ RAM; chậm hơn một chút không đáng kể với batch.</p></details>
     <details><summary>Vì sao split được giao lười thay vì liệt kê hết từ đầu?</summary><p>Truy vấn bắt đầu trả kết quả sớm, coordinator đỡ tốn bộ nhớ metadata, và split đi tới worker đang rảnh nhất.</p></details>
     <details><summary>Bảng phân vùng theo ngày, truy vấn một ngày. Pushdown đổi lượng đọc thế nào?</summary><p>Từ 365 phân vùng xuống 1: connector nhận domain của cột ngày và bỏ qua mọi phân vùng không khớp trước khi đọc.</p></details>
   </div>
