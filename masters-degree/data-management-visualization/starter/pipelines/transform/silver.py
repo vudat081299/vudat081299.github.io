@@ -42,8 +42,6 @@ def build_fact_match(raw: pd.DataFrame) -> pd.DataFrame:
     hhmm = raw_time.str.extract(r"^\s*(\d{1,2}):(\d{2})")          # one row reads '18:30:' -> repaired (DQ-108)
     out["kickoff_local"] = hhmm[0].str.zfill(2) + ":" + hhmm[1]
     out["kickoff_repaired"] = out.kickoff_local.notna() & ~raw_time.str.fullmatch(r"\d{2}:\d{2}")
-    # the file's WeekDay against the date (DQ-109); from 2019-20 WeekDay and Time belong to other matches
-    out["weekday_mismatch"] = df["WeekDay"].astype(str).str.strip().ne(out.match_date.dt.strftime("%a"))
     local = pd.to_datetime(out.match_date.dt.strftime("%Y-%m-%d") + " " + out.kickoff_local, errors="coerce")
     out["kickoff_ts"] = (local.dt.tz_localize("Europe/London", ambiguous="NaT", nonexistent="shift_forward")
                          .dt.tz_convert("UTC"))

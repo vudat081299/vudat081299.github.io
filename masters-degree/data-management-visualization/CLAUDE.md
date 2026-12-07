@@ -135,7 +135,7 @@
 - `starter/`: README (ánh xạ module → asset Dagster / model dbt, kế hoạch đã khoá), `pipelines/`, `tests/`,
   `samples/` (chỉ dữ liệu tự bịa), `docs/`, `Makefile`, `infra/` (compose, Polaris, smoke, Superset; README tiếng Việt),
   `orchestration/` (asset Dagster, đọc ghi Iceberg), `dbt/`, `report/`, `slides/` (báo cáo, slide mẫu). Không kèm `data/`, `results/`, `.venv`, `infra/.env`. Luật DQ: DQ-001…010 chặn,
-  DQ-101…109 và DQ-201, DQ-202 gắn cờ, DQ-301 cách ly cột (chạy tiếp, phân tích bỏ cột ở mùa trượt).
+  DQ-101…108 và DQ-201, DQ-202 gắn cờ, DQ-301 cách ly cột (chạy tiếp, phân tích bỏ cột ở mùa trượt).
 
 ## Khung bước của trang đồ án
 

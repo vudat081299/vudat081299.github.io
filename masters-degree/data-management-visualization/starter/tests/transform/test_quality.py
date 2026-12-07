@@ -14,7 +14,6 @@ def test_planted_problems_are_found(mini_fact):
     assert v["DQ-101"] == 1          # SOT > shots
     assert v["DQ-104"] == 1          # crowd recorded behind closed doors
     assert v["DQ-108"] == 1          # '17:30:'
-    assert v["DQ-109"] == 1          # WeekDay 'Sat' on Sunday 2020-07-26
     assert v["DQ-002"] == 24 and v["DQ-003"] == 24     # a 4-team mini league is not 380 matches: expected
     for rule in ("DQ-001", "DQ-004", "DQ-005", "DQ-006", "DQ-007", "DQ-008", "DQ-009", "DQ-010", "DQ-105"):
         assert v[rule] == 0, rule

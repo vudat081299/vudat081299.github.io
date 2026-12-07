@@ -26,7 +26,7 @@ select
     season_id,
     case when season_id >= '2019-20' then 'var' else 'pre_var' end as era,
     match_date, kickoff_ts, round, home_team, away_team,
-    kickoff_local, kickoff_repaired, weekday_mismatch, result, ht_result, referee, home_manager_src, away_manager_src,
+    kickoff_local, kickoff_repaired, result, ht_result, referee, home_manager_src, away_manager_src,
     home_team_id, away_team_id,
     home_goals, away_goals, ht_home_goals, ht_away_goals, home_shots, away_shots, home_sot, away_sot,
     home_fouls, away_fouls, home_corners, away_corners, home_yellow, away_yellow, home_red, away_red,

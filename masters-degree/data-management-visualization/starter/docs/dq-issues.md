@@ -62,14 +62,14 @@ Handling words: block (stop before gold), flag (keep rows, count), quarantine co
 - Cause: typing error in the source (confirmed: trailing colon).
 - Handling: fix in silver (`18:30`, `kickoff_repaired = true`) and count.
 
-## DQ-109 · WeekDay disagrees with the date
+## WeekDay and Time belong to other matches from 2019-20 (no rule)
 
 - Symptom: `WeekDay` is not the weekday of Year/Month/Day; the offset is spread over 1..6 days, so it is not a time-zone slip.
 - Count: 1,849 matches: 1,843 from 2019-20 (229..300 per season), 6 before.
 - Second source, checked once (football-data.co.uk `E0.csv`, 2019-20..2025-26): dates and scores agree for all 2,660 matches; `Time` agrees for only 10-24 % of the matches of a season (2022-23: 37 of 380), with no common offset.
 - Cause: from 2019-20 `WeekDay` and `Time` belong to other matches, like xG (DQ-301); why is unknown.
-- Impact: no BQ reads `WeekDay` or the order of matches within a date. BQ-4 checks its boundaries after each match date; a team plays at most once a day, so BQ-3 needs only the date. `kickoff_ts` stays in silver for display.
-- Handling: flag (`weekday_mismatch`) and count; not repaired, since football-data.co.uk is not a pipeline source.
+- Impact: no BQ reads `WeekDay` or the order of matches within a date. BQ-4 checks its boundaries after each match date; a team plays at most once a day, so BQ-3 needs only the date.
+- Handling: none in the pipeline; no BQ reads the two columns, and football-data.co.uk is not a pipeline source. Silver keeps `kickoff_ts` only for display.
 
 ## DQ-201 · manager change in season: Zenodo disagrees with Wikipedia
 
@@ -97,5 +97,5 @@ Handling words: block (stop before gold), flag (keep rows, count), quarantine co
 - Cause: change of definition or supplier in the source (hypothesis).
 - Handling: none yet; candidate warn rule on the season mean of shots on target / shots.
 
-- `Round` is not a matchweek from 2019-20 (24..35 distinct values per season, a team up to 5 times in one Round): ordering uses kickoff, never Round.
+- `Round` is not a matchweek from 2019-20 (24..35 distinct values per season, a team up to 5 times in one Round): ordering uses the date, never Round.
 - Season* columns of 2024-25 hold the 2023-24 final table; end-of-season columns disagree with the file's own results in 21 club-seasons: silver drops them (leakage and wrong).

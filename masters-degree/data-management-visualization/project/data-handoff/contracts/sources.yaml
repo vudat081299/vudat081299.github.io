@@ -29,7 +29,7 @@ sources:
     known_gaps:
       - xG present from 2018-19 (197/380) and every match from 2019-20, but attached to the wrong match from 2019-20 (DQ-301)
       - Attendance > 0 for 86 closed-doors matches (DQ-104); 521 rows copy the previous row's crowd (DQ-106)
-      - WeekDay disagrees with the date in 1,849 rows, 1,843 from 2019-20; Round is not a matchweek from 2019-20
+      - WeekDay disagrees with the date in 1,849 rows, 1,843 from 2019-20; from 2019-20 Time agrees with football-data.co.uk for only 10-24 % of matches (both belong to other matches); Round is not a matchweek from 2019-20
       - Season*/Qualification* columns are end-of-season values (leak the future); 2024-25 holds the 2023-24 table
       - no manager appointment dates (manager columns change only at the first match of a calendar year)
       - planning documents name columns the file does not have (FTHG, HY, xGH, HomeAdvantageIndex)

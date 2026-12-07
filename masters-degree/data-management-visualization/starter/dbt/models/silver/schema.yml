@@ -115,11 +115,6 @@ models:
           arguments:
             violation: "kickoff_repaired"
           config: {severity: warn, meta: {rule_id: DQ-108}}
-      - dq_rule:
-          name: dq_109_weekday_mismatch
-          arguments:
-            violation: "weekday_mismatch"
-          config: {severity: warn, meta: {rule_id: DQ-109}}
 
   - name: fact_team_match
     description: One row per (match, team); UNION ALL of the home and the away view.

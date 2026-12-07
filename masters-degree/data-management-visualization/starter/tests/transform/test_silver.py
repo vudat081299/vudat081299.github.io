@@ -30,11 +30,6 @@ def test_malformed_kickoff_is_repaired_and_flagged(mini_fact):
     assert len(r) == 1 and r.kickoff_local.iloc[0] == "17:30" and r.kickoff_ts.notna().all()
 
 
-def test_weekday_checked_against_the_date(mini_fact):
-    r = mini_fact[mini_fact.weekday_mismatch]
-    assert r.match_date.dt.strftime("%Y-%m-%d").tolist() == ["2020-07-26"]
-
-
 def test_crowd_regime_by_date_not_attendance(mini_fact):
     def regime(day):
         return set(mini_fact.loc[mini_fact.match_date == pd.Timestamp(day), "crowd_regime"])

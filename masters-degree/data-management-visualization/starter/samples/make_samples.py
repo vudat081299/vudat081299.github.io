@@ -9,13 +9,11 @@ Planted problems (the tests expect exactly these):
 - row 2:  home shots on target (9) > home shots (7)                      -> DQ-101
 - row 9:  attendance 30,000 on 2020-06-20, behind closed doors           -> DQ-104
 - row 10: kickoff written '17:30:'                                       -> DQ-108
-- row 11: WeekDay 'Sat' on Sunday 2020-07-26                             -> DQ-109
 - managers change at the first match of the calendar year (Zenodo pattern, DQ-201 context)
 """
 from __future__ import annotations
 
 import csv
-import datetime as dt
 from pathlib import Path
 
 TEAMS = ["Alpha", "Bravo", "Charlie", "Delta"]
@@ -26,12 +24,6 @@ DATES = {
     "2021": ["2020-09-12", "2020-09-12", "2020-10-17", "2020-10-17", "2020-12-05", "2020-12-05",
              "2021-01-16", "2021-01-16", "2021-03-13", "2021-04-10", "2021-05-23", "2021-05-23"],
 }
-def weekday(season: str, i: int, d: str) -> str:
-    if season == "1920" and i == 11:
-        return "Sat"                                            # planted DQ-109 (2020-07-26 is a Sunday)
-    return dt.date.fromisoformat(d).strftime("%a")
-
-
 SCORES = [(2, 1), (0, 0), (3, 1), (1, 2), (1, 1), (2, 0), (0, 1), (4, 2), (1, 0), (2, 2), (0, 3), (1, 1)]
 FIELDS = ["Season", "Year", "Month", "Day", "WeekDay", "Time", "Round", "HomeTeam", "AwayTeam", "HomeGoal",
           "AwayGoal", "Result", "HomeGoal-HalfTime", "AwayGoal-HalfTime", "Result-HalfTime", "Attendance",
@@ -60,7 +52,7 @@ def rows() -> list[dict]:
             if season == "1920" and i == 2:
                 hs, hst = 7, 9                                   # planted DQ-101
             out.append({
-                "Season": season, "Year": int(y), "Month": int(m), "Day": int(dd), "WeekDay": weekday(season, i, d),
+                "Season": season, "Year": int(y), "Month": int(m), "Day": int(dd), "WeekDay": "Sat",
                 "Time": "17:30:" if (season == "1920" and i == 10) else "15:00", "Round": float(i // 2 + 1),
                 "HomeTeam": TEAMS[h], "AwayTeam": TEAMS[a], "HomeGoal": hg, "AwayGoal": ag,
                 "Result": "H" if hg > ag else "A" if hg < ag else "D",

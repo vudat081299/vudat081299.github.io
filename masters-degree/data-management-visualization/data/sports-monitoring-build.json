@@ -512,7 +512,7 @@
           "title": "Chặn, gắn cờ hay sửa",
           "core_html": "Lỗi làm sai mọi phép tính (trùng trận, thiếu tỉ số) thì chặn. Lỗi có giải thích, hoặc chỉ ảnh hưởng một BQ, thì gắn cờ, giữ dòng, để phương pháp xử lý. Lỗi làm hỏng một cột ở vài mùa thì cách ly cột ấy ở các mùa đó: chạy tiếp, phân tích bỏ cột. Không sửa tay file gốc: sửa trong code Silver và đếm.",
           "more_label": "Ba ví dụ thật",
-          "more_html": "<p>Ví dụ sửa: giờ bóng lăn ghi <code>18:30:</code> (Southampton–QPR, 02/03/2013) làm DQ-004 chặn; Silver sửa thành 18:30, đặt cờ <code>kickoff_repaired</code>, DQ-108 đếm 1 dòng. Ví dụ gắn cờ: DQ-101, sút trúng đích nhiều hơn tổng cú sút ở 3 trận; giữ dòng vì không biết số nào sai.</p><p>Ví dụ cách ly: DQ-301 tính tương quan của xG với bàn thắng và với sút trúng đích trong từng mùa. 2018/19: 0,56 và 0,65; từ 2019/20: 0,01–0,09, dù mùa nào cũng đủ xG. 2.660 trận ấy chỉ có 777 cặp (xG nhà, xG khách) khác nhau: cặp xG lặp hay đảo giữa các trận. Điều chắc chắn là xG không khớp trận; vì sao thì chưa biết (dời thứ tự trận vài vị trí không làm tương quan quay lại). Bảy mùa ấy bị cách ly cột xG; lượt chạy vẫn đi tiếp tới Gold. Ảnh hưởng: BQ-1 bộ B và BQ-3 hiệu số xG bỏ; nhóm cần được báo (<a href=\"#hoi-nhom\">Hỏi nhóm</a>).</p><p>Ví dụ gắn cờ kèm đối chiếu nguồn thứ hai: DQ-109, cột <code>WeekDay</code> lệch ngày trận ở 1.849 dòng, 1.843 dòng từ 2019/20. Đối chiếu một lần với lịch thi đấu của football-data.co.uk: ngày và tỉ số khớp cả 2.660 trận, nhưng giờ bóng lăn chỉ khớp 10–24% số trận mỗi mùa, lệch không theo một múi giờ nào, nên <code>WeekDay</code> và <code>Time</code> từ 2019/20 thuộc trận khác. Không BQ nào đọc hai cột ấy: BQ-4 kiểm ngưỡng sau mỗi ngày thi đấu, CUSUM theo đội chỉ cần ngày vì một đội không đá hai trận một ngày.</p>"
+          "more_html": "<p>Ví dụ sửa: giờ bóng lăn ghi <code>18:30:</code> (Southampton–QPR, 02/03/2013) làm DQ-004 chặn; Silver sửa thành 18:30, đặt cờ <code>kickoff_repaired</code>, DQ-108 đếm 1 dòng. Ví dụ gắn cờ: DQ-101, sút trúng đích nhiều hơn tổng cú sút ở 3 trận; giữ dòng vì không biết số nào sai.</p><p>Ví dụ cách ly: DQ-301 tính tương quan của xG với bàn thắng và với sút trúng đích trong từng mùa. 2018/19: 0,56 và 0,65; từ 2019/20: 0,01–0,09, dù mùa nào cũng đủ xG. 2.660 trận ấy chỉ có 777 cặp (xG nhà, xG khách) khác nhau: cặp xG lặp hay đảo giữa các trận. Điều chắc chắn là xG không khớp trận; vì sao thì chưa biết (dời thứ tự trận vài vị trí không làm tương quan quay lại). Bảy mùa ấy bị cách ly cột xG; lượt chạy vẫn đi tiếp tới Gold. Ảnh hưởng: BQ-1 bộ B và BQ-3 hiệu số xG bỏ; nhóm cần được báo (<a href=\"#hoi-nhom\">Hỏi nhóm</a>).</p><p>Không phải lỗi nào cũng cần thành luật: cột <code>WeekDay</code> lệch ngày trận ở 1.849 dòng, 1.843 dòng từ 2019/20. Đối chiếu một lần với lịch thi đấu của football-data.co.uk: ngày và tỉ số khớp cả 2.660 trận, nhưng giờ bóng lăn chỉ khớp 10–24% số trận mỗi mùa, lệch không theo một múi giờ nào, nên <code>WeekDay</code> và <code>Time</code> từ 2019/20 thuộc trận khác. Không BQ nào đọc hai cột ấy: BQ-4 kiểm ngưỡng sau mỗi ngày thi đấu, CUSUM theo đội chỉ cần ngày vì một đội không đá hai trận một ngày. Vì thế starter chỉ ghi chuyện này vào <code>docs/dq-issues.md</code>, không thêm luật.</p>"
         }
       ],
       "do_html": [
@@ -1593,7 +1593,7 @@
           "title": "SPRT: cộng bằng chứng tới khi đủ",
           "core_html": "SPRT (Wald, 1945) cộng log tỉ số hợp lý (LLR) sau mỗi trận: chủ nhà thắng cộng ln(p1 / 0,5) = +0,2182; khách thắng cộng ln((1 − p1) / 0,5) = −0,2794. Chạm ngưỡng trên ln((1 − β)/α) = 2,8904 thì chấp nhận H1; chạm ngưỡng dưới ln(β/(1 − α)) = −2,2513 thì chấp nhận H0; ở giữa thì xem tiếp. α = 0,05, β = 0,10.",
           "more_label": "Mùa 2020/21 dừng ở đâu? Tính lại bằng tay",
-          "more_html": "<p>Dừng ở trận phân thắng bại thứ 21 (trận thứ 22 kể cả hoà), ngày 26/09/2020, LLR = −2,385. Gọi x là số trận chủ nhà thắng trong 21 trận ấy: 0,2182x − 0,2794(21 − x) = −2,385, nên x = 7. Bảy trận chủ nhà thắng, mười bốn trận khách thắng: đủ để chấp nhận “hết lợi thế” khi vòng 3 chưa đá xong. Ngược lại, một chuỗi toàn chủ nhà thắng cần ⌈2,8904 / 0,2182⌉ = 14 trận để chấp nhận H1.</p><p>Các trận cùng ngày không có thứ tự tin được, vì giờ bóng lăn trong file sai từ 2019/20 (DQ-109, <a href=\"#lam-sach\">Làm sạch</a>): starter cộng cả ngày rồi mới so ngưỡng, nên điểm dừng không phụ thuộc thứ tự dòng hay giờ ghi trong file.</p>"
+          "more_html": "<p>Dừng ở trận phân thắng bại thứ 21 (trận thứ 22 kể cả hoà), ngày 26/09/2020, LLR = −2,385. Gọi x là số trận chủ nhà thắng trong 21 trận ấy: 0,2182x − 0,2794(21 − x) = −2,385, nên x = 7. Bảy trận chủ nhà thắng, mười bốn trận khách thắng: đủ để chấp nhận “hết lợi thế” khi vòng 3 chưa đá xong. Ngược lại, một chuỗi toàn chủ nhà thắng cần ⌈2,8904 / 0,2182⌉ = 14 trận để chấp nhận H1.</p><p>Các trận cùng ngày không có thứ tự tin được, vì giờ bóng lăn trong file sai từ 2019/20 (<a href=\"#lam-sach\">Làm sạch</a>): starter cộng cả ngày rồi mới so ngưỡng, nên điểm dừng không phụ thuộc thứ tự dòng hay giờ ghi trong file.</p>"
         },
         {
           "title": "OC và ASN",
@@ -1780,7 +1780,7 @@
       "278 dòng, 26/26 mùa (đổi khi trang Wikipedia được sửa: so revision trong manifest_wiki.csv); 195 lần thay giữa mùa"
     ],
     ["Cổng DQ", "Luật chặn vi phạm", "0 / 10 luật"],
-    ["Cổng DQ", "DQ-103 / DQ-104 / DQ-106 / DQ-109 / DQ-201", "7.023 / 86 / 521 / 1.849 / 137"],
+    ["Cổng DQ", "DQ-103 / DQ-104 / DQ-106 / DQ-201", "7.023 / 86 / 521 / 137"],
     ["Cổng DQ", "DQ-301 cách ly xG", "7 mùa, 2.660 trận (2019/20–2025/26)"],
     ["BQ-1", "Trận bị cờ, bộ A / bộ B", "7 / 0 (bộ B không chạy: DQ-301)"],
     ["BQ-2", "Thẻ vàng trước VAR: nghiêm / dễ dãi", "3 / 5 (40 trọng tài trên biểu đồ)"],
@@ -1800,15 +1800,15 @@
       "gửi lại 2020/21: bronze.match_events; gold.match_live",
       "760 dòng, 380 trận; 20 đội, 760 lượt đá"
     ],
-    ["Silver", "dbt build trên dữ liệu thật (asset silver_matches)", "PASS=47 WARN=9 ERROR=0"],
+    ["Silver", "dbt build trên dữ liệu thật (asset silver_matches)", "PASS=47 WARN=8 ERROR=0"],
     [
       "Test",
       "make test sau make run: pytest; dbt build trên samples/",
-      "118 passed, 6 skipped (6 test dữ liệu thật đọc Parquet); PASS=49 WARN=7 ERROR=0"
+      "117 passed, 6 skipped (6 test dữ liệu thật đọc Parquet); PASS=49 WARN=6 ERROR=0"
     ],
-    ["Test", "pytest khi có Parquet (sau run_local hay make run-lite), đủ dbt, Dagster", "124 passed"],
-    ["Test", "pytest sau run_local, venv chỉ có requirements.txt", "118 passed, 6 skipped (6 test cần dbt, Dagster)"],
-    ["Test", "pytest trên clone trống, chưa có dữ liệu", "112 passed, 12 skipped"],
+    ["Test", "pytest khi có Parquet (sau run_local hay make run-lite), đủ dbt, Dagster", "123 passed"],
+    ["Test", "pytest sau run_local, venv chỉ có requirements.txt", "117 passed, 6 skipped (6 test cần dbt, Dagster)"],
+    ["Test", "pytest trên clone trống, chưa có dữ liệu, venv chỉ có requirements.txt", "111 passed, 12 skipped"],
     ["Thời gian", "Cả lô, không tải", "24,99 giây"]
   ],
   "plan": [
@@ -2077,7 +2077,7 @@
     "DQ-105": "khán giả = 0 ngoài cửa sổ COVID",
     "DQ-106": "số khán giả chép từ dòng trên, khác sân",
     "DQ-107": "một đội từ 3 thẻ đỏ trở lên trong một trận",
-    "DQ-108": "giờ bóng lăn không đúng dạng HH:MM (Silver đã sửa)", "DQ-109": "thứ trong tuần (WeekDay) lệch ngày trận; từ 2019/20 WeekDay và giờ bóng lăn thuộc trận khác, không BQ nào đọc",
+    "DQ-108": "giờ bóng lăn không đúng dạng HH:MM (Silver đã sửa)",
     "DQ-201": "thay HLV giữa mùa: cột HLV của Zenodo lệch Wikipedia (đội–mùa)",
     "DQ-202": "tên trọng tài gần giống nhau (difflib ≥ 0,85)",
     "DQ-301": "xG hợp lý theo mùa: r(xG, bàn) và r(xG, sút trúng đích) ≥ 0,3; mùa trượt bị cách ly cột xG"
@@ -2096,7 +2096,7 @@
         "lxml": "6.2.0",
         "matplotlib": "3.11.2"
       },
-      "total_s": 24.99,
+      "total_s": 26.37,
       "params": {
         "bq1": {
           "fdr_q": 0.05,
@@ -2694,14 +2694,6 @@
         "2012/13:1"
       ],
       [
-        "DQ-109",
-        "warn",
-        "consistency",
-        "WeekDay disagrees with the date (from 2019-20 WeekDay and Time belong to other matches; no BQ reads them)",
-        1849,
-        "2005/06:2; 2006/07:1; 2015/16:1; 2016/17:2; 2019/20:229; 2020/21:284; 2021/22:275; 2022/23:300; 2023/24:244; 2024/25:260; 2025/26:251"
-      ],
-      [
         "DQ-301",
         "quarantine",
         "validity",
@@ -2755,17 +2747,17 @@
       ["2025/26", 11, 0, 0, 0, 13, 20]
     ],
     "timings": [
-      ["Bronze: CSV Zenodo (kiểm SHA)", 0.467],
-      ["Bronze: bảng HLV Wikipedia", 4.062],
-      ["Silver: fact_match, fact_team_match", 0.178],
-      ["Silver: thay HLV, đối chiếu", 0.456],
-      ["Cổng chất lượng", 0.186],
-      ["Gold: BQ-1", 5.214],
-      ["Gold: BQ-2", 0.919],
-      ["Gold: BQ-3", 5.292],
-      ["Gold: BQ-4", 7.237],
-      ["Hình", 0.576],
-      ["Xuất DuckDB", 0.402]
+      ["Bronze: CSV Zenodo (kiểm SHA)", 0.45],
+      ["Bronze: bảng HLV Wikipedia", 3.857],
+      ["Silver: fact_match, fact_team_match", 0.194],
+      ["Silver: thay HLV, đối chiếu", 0.501],
+      ["Cổng chất lượng", 0.178],
+      ["Gold: BQ-1", 5.973],
+      ["Gold: BQ-2", 0.949],
+      ["Gold: BQ-3", 5.028],
+      ["Gold: BQ-4", 8.216],
+      ["Hình", 0.607],
+      ["Xuất DuckDB", 0.415]
     ]
   },
   "glossary": [

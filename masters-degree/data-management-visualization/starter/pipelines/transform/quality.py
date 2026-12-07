@@ -135,9 +135,6 @@ RULES: list[Rule] = [
          lambda d: ((d.home_red >= 3) | (d.away_red >= 3)).fillna(False)),
     Rule("DQ-108", "warn", "validity", "kickoff time not in HH:MM form in the file (repaired in silver)",
          lambda d: d.kickoff_repaired),
-    Rule("DQ-109", "warn", "consistency",
-         "WeekDay disagrees with the date (from 2019-20 WeekDay and Time belong to other matches; no BQ reads them)",
-         lambda d: d.weekday_mismatch),
     Rule("DQ-301", "quarantine", "validity",
          "xG plausible per season: corr(xG, goals) and corr(xG, shots on target) >= 0.3; failing seasons: "
          "xG unusable, BQ-1 variant B and BQ-3 xGD skip them", _xg_quarantined),
