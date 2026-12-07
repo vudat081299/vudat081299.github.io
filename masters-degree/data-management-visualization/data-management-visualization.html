@@ -562,10 +562,10 @@ input[type=range]{accent-color:var(--green-hi)}
 
   <div class="block">
     <h2>Bản đồ cả môn</h2>
-    <p class="sub">Bài 1 đặt luật cho cả hai tuyến. Tuyến B rẽ ra từ bài 4; bài 8, 10, 11 là ba nhánh song song theo loại dữ liệu. Bấm một ga để tới bài đó.</p>
+    <p class="sub">Bài 1 đặt luật cho cả hai tuyến. Tuyến B rẽ ra từ bài 4 và đi 6 → 7 → 8 → 9 → 12 cho dữ liệu bảng; bài 10 (đồ thị) và 11 (văn bản) là nhánh rẽ sau bài 7, bài 9 và 12 không cần đến. Bấm một ga để tới bài đó.</p>
     <figure class="map">
       <div class="dg-scroll">
-      <svg viewBox="0 0 900 436" role="img" aria-label="Bản đồ môn học: bài 1 quản trị dữ liệu bao trùm cả môn; tuyến quản lý dữ liệu đi qua bài 2.1, 2.2, 3, 4, 5; từ bài 4 rẽ sang tuyến trực quan hoá gồm bài 6, 7, rồi ba nhánh theo loại dữ liệu là bài 8 dữ liệu bảng, bài 10 đồ thị, bài 11 văn bản, gộp lại ở bài 9 và kết thúc ở bài 12">
+      <svg viewBox="0 0 900 400" role="img" aria-label="Bản đồ môn học: bài 1 quản trị dữ liệu bao trùm cả môn; tuyến quản lý dữ liệu đi qua bài 2.1, 2.2, 3, 4, 5; từ bài 4 rẽ sang tuyến trực quan hoá đi qua bài 6, 7, 8 dữ liệu bảng, 9 thiết kế, 12 kể chuyện; từ bài 7 có nhánh rẽ sang bài 10 đồ thị rồi bài 11 văn bản, nhánh này không nhập lại tuyến chính">
         <!-- ô dù quản trị: bài 1 -->
         <a href="#b1" aria-label="Bài 1: Quản trị dữ liệu">
           <rect x="20" y="14" width="860" height="52" rx="10" class="f-a-soft s-a map-gov-r" stroke-width="1.5"/>
@@ -586,12 +586,12 @@ input[type=range]{accent-color:var(--green-hi)}
         <!-- bài 4 → tuyến B -->
         <path d="M560 156 L560 195 Q560 205 550 205 L110 205 Q100 205 100 215 L100 260 Q100 270 110 270 L115.6 270" class="f-none s-ink dash" stroke-width="2" marker-end="url(#arr)"/>
         <text x="335" y="198" class="t-m t-c">dữ liệu đã sạch, đã hiểu từ bài 4 · Phần B không cần bài 5</text>
-        <!-- tuyến B: 6 → 7 → {8, 10, 11} → 9 → 12 -->
+        <!-- tuyến B: 6 → 7 → 8 → 9 → 12; nhánh rẽ 7 → 10 → 11 -->
         <text x="880" y="226" class="t-m t-mono t-e" style="fill:var(--b)">TUYẾN B · TRỰC QUAN HOÁ</text>
         <path d="M140 270 H860" class="f-none s-b" stroke-width="8" stroke-linecap="round"/>
-        <path d="M280 270 H330 Q350 270 350 290 V310 Q350 330 370 330 H450 M350 310 V370 Q350 390 370 390 H450" class="f-none s-b" stroke-width="6" stroke-linecap="round"/>
-        <path d="M450 330 H530 Q550 330 550 310 V290 Q550 270 570 270 M450 390 H530 Q550 390 550 370 V310" class="f-none s-b" stroke-width="6" stroke-linecap="round"/>
-        <text x="340" y="362" class="t-m t-e">theo loại dữ liệu</text>
+        <path d="M280 270 H330 Q350 270 350 290 V320 Q350 340 370 340 H640" class="f-none s-b" stroke-width="6" stroke-linecap="round"/>
+        <text x="338" y="345" class="t-m t-e">nhánh rẽ: đồ thị, văn bản</text>
+        <text x="545" y="328" class="t-m t-c">đồ thị từ</text>
         <text x="380" y="258" class="t-m t-c">kênh</text>
         <text x="545" y="258" class="t-m t-c">biểu đồ</text>
         <text x="710" y="258" class="t-m t-c">hình chuẩn</text>
@@ -600,7 +600,7 @@ input[type=range]{accent-color:var(--green-hi)}
         <g id="mapB"></g>
       </svg>
       </div>
-      <svg class="map-v" id="mapV" viewBox="0 0 320 720" role="img" aria-label="Bản đồ môn học dạng dọc: bài 1 quản trị dữ liệu bao trùm; tuyến quản lý dữ liệu gồm bài 2.1 tới 5; từ bài 4 rẽ sang tuyến trực quan hoá: bài 6, 7, ba nhánh 8, 10, 11 theo loại dữ liệu, rồi bài 9 và 12"></svg>
+      <svg class="map-v" id="mapV" viewBox="0 0 320 720" role="img" aria-label="Bản đồ môn học dạng dọc: bài 1 quản trị dữ liệu bao trùm; tuyến quản lý dữ liệu gồm bài 2.1 tới 5; từ bài 4 rẽ sang tuyến trực quan hoá: bài 6, 7, 8, 9, 12; nhánh rẽ sau bài 7 sang bài 10 rồi 11, không nhập lại"></svg>
       <div class="legend"><span><i style="background:var(--a)"></i>Tuyến A: lưu, gom, làm sạch, khám phá, tạo đặc trưng</span><span><i style="background:var(--b)"></i>Tuyến B: mã hoá thành hình, chọn biểu đồ, thiết kế, kể chuyện</span><span><i class="dash-i"></i>Phần B dùng dữ liệu đã sạch từ bài 4</span></div>
     </figure>
   </div>
@@ -10684,7 +10684,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
   /* ── Bản đồ ngang. Toạ độ ga theo id bài; nhãn: up = trên ga, down = dưới ga. ── */
   var POS = {
     'b2-1':[140,140,'up'], 'b2-2':[280,140,'up'], 'b3':[420,140,'up'], 'b4':[560,140,'up'], 'b5':[700,140,'up'],
-    'b6':[140,270,'down'], 'b7':[280,270,'down'], 'b8':[450,270,'down'], 'b10':[450,330,'down'], 'b11':[450,390,'down'],
+    'b6':[140,270,'down'], 'b7':[280,270,'down'], 'b8':[450,270,'down'], 'b10':[450,340,'down'], 'b11':[640,340,'down'],
     'b9':[640,270,'down'], 'b12':[780,270,'down']
   };
   function stationLink(sec){ return svgEl('a', { href: '#' + sec.id, 'aria-label': 'Bài ' + sec.dataset.no + ': ' + sec.dataset.short }); }
@@ -10730,14 +10730,15 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     lbl(24, 360, 'Phần B rẽ ra từ bài 4, không cần bài 5');
     add(svgEl('text', { x: 20, y: 388, 'class': 't-m t-mono', style: 'fill:var(--b)' }, 'TUYẾN B · TRỰC QUAN HOÁ'));
     add(svgEl('path', { d: 'M' + X + ' 410 V686', 'class': 'f-none s-b', 'stroke-width': 7, 'stroke-linecap': 'round' }));
-    add(svgEl('path', { d: 'M34 484 Q34 496 46 496 H138 Q150 496 150 508 V516 M138 496 H254 Q266 496 266 508 V516', 'class': 'f-none s-b', 'stroke-width': 5, 'stroke-linecap': 'round' }));
-    add(svgEl('path', { d: 'M150 572 V578 Q150 590 138 590 H46 Q34 590 34 602 M266 572 V578 Q266 590 254 590 H138', 'class': 'f-none s-b', 'stroke-width': 5, 'stroke-linecap': 'round' }));
+    /* nhánh rẽ sau bài 7: 10 → 11, không nhập lại tuyến chính */
+    add(svgEl('path', { d: 'M34 484 Q34 496 46 496 H138 Q150 496 150 508 V590', 'class': 'f-none s-b', 'stroke-width': 5, 'stroke-linecap': 'round' }));
     stn('b6', X, 410, 's-b', null, 62, 415);
     stn('b7', X, 460, 's-b', null, 62, 465);
-    lbl(62, 489, 'kênh'); lbl(266, 489, 'theo loại dữ liệu', 't-e');
+    lbl(62, 489, 'kênh'); lbl(300, 489, 'nhánh rẽ: đồ thị, văn bản', 't-e');
     stn('b8', X, 530, 's-b', 'Bảng', 56, 535);
-    stn('b10', 150, 530, 's-b', byId.b10 && byId.b10.dataset.map, 150, 564, 't-c');
-    stn('b11', 266, 530, 's-b', byId.b11 && byId.b11.dataset.map, 266, 564, 't-c');
+    stn('b10', 150, 530, 's-b', byId.b10 && byId.b10.dataset.map, 178, 535);
+    stn('b11', 150, 590, 's-b', byId.b11 && byId.b11.dataset.map, 178, 595);
+    lbl(178, 563, 'đồ thị từ');
     lbl(62, 610, 'biểu đồ');
     stn('b9', X, 630, 's-b', null, 62, 635);
     stn('b12', X, 680, 's-b', null, 62, 685);

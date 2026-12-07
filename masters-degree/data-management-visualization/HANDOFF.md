@@ -20,9 +20,6 @@ Giới hạn còn lại của `starter/`; trang đồ án và `starter/report/li
 
 ## CHỜ CHỦ TRANG
 
-- Trang môn, bản đồ môn (`#tong-quan`, `POS` trong JS, `mapV`): vẽ bài 8, 10, 11 là ba nhánh song song nhập lại ở bài 9,
-  trong khi thứ tự trang là 9 → 10 → 11 → 12, bài 9 chỉ dựa vào 7, 8 và bài 11 dựa vào bài 10. Giữ ý "nhánh theo loại dữ liệu"
-  hay vẽ 10, 11 thành nhánh rẽ sau bài 7 không nhập lại?
 - Trang đồ án: phần hiện mặc định khoảng 13.600 chữ, đích của review là 7.500. Ý lõi các khái niệm, “Làm gì”, “Xong khi”
   và bốn BQ đã chừng ấy; muốn gần đích phải gập cả “Làm gì” hay phần kết quả của BQ. Chủ trang chọn giữ hay gập.
 - Hỏi nhóm (trang đồ án, `#hoi-nhom`): tài liệu nhóm (README, `architecture.md`, `contracts/`) còn mô tả phần cầu thủ FPL
