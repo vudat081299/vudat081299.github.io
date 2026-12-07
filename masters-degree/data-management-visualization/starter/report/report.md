@@ -139,9 +139,10 @@ Question (verbatim): "At what exact point in the season or multi-season arc did 
   "coincides" = change point within ±3 matches; base rate from 5,000 permutations of the event position.
 - Changed from the team document: no `ManagerStartDate` column exists, so a second source and a cross-check rule
   (DQ-201); CUSUM on each match instead of a rolling mean (which blurs the break); baseline taken before the
-  monitored period; h simulated, not copied from a table for normal data; matches ordered by kickoff time.
+  monitored period; h simulated, not copied from a table for normal data; matches ordered by date (a team plays once a day).
 - Result: 520 team-seasons (baseline from the previous season for 425, from the first 10 matches for 95);
-  155 alarms (86 down, 69 up) in 24.0 % of team-seasons.
+  155 alarms (86 down, 69 up) in 24.0 % of team-seasons. With the match order shuffled inside each team-season
+  the share is still 25.6 %: most alarms come from the level gap to the baseline, not from a break in time.
 - Manager changes: 11 of 150 coincide with a change point (7.3 %); the permutation base rate is 5.1 % (95th
   percentile 8.0 %); p = 0.115. Change points do not line up with manager changes more often than chance.
 - Limits: L-03 (sackings follow bad runs, so improvement afterwards may be regression to the mean), L-04, L-08.

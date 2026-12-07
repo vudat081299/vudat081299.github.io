@@ -95,7 +95,7 @@ Product wording:
   (`bq3_cusum_path`), one alarm (`bq3_alarms`), one manager event (`bq3_manager_vs_change`), one signal
   (`bq3_summary`).
 - Columns DS-01: `HomeTeam`, `AwayTeam`, `HomeGoal`, `AwayGoal`, `Season`, `Year`, `Month`, `Day`, `Time`
-  (match order by kickoff, not `Round`).
+  (match order by date, not `Round`; a team plays once a day).
 - Columns DS-02 (Wikipedia "Managerial changes"): team, outgoing manager, manner of departure, date of vacancy,
   incoming manager, date of appointment. The file has no appointment date.
 - `HomeManager`, `AwayManager` are used only for the cross-check DQ-201 (they change only at New Year).
