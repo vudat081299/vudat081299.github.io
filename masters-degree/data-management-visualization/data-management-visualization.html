@@ -836,7 +836,7 @@ input[type=range]{accent-color:var(--green-hi)}
             <p>Các câu hỏi “ai”: ai đặt chỉ số thành công, ai sở hữu dữ liệu, ai giữ bảng thuật ngữ nghiệp vụ, ai lo quyền riêng tư theo GDPR (EU) hay CCPA (luật bảo vệ dữ liệu người tiêu dùng của bang California), ai bảo đảm dữ liệu khách hàng nhất quán giữa các hệ thống, ai giám sát người dùng đặc quyền như quản trị viên CSDL (DBA) và nhà khoa học dữ liệu.</p>
           </div>
         </details>
-        <p>Data owner (tầng chiến lược) quyết mục tiêu và ai được dùng dữ liệu; data steward (tầng chiến thuật, thường là người nghiệp vụ) chịu trách nhiệm chất lượng, quy tắc, ngữ nghĩa dữ liệu; ở tầng vận hành, custodian (thường là IT hay DBA) vận hành nơi lưu: sao lưu, cấp quyền, bảo mật theo chính sách, nhưng không quyết nội dung; producer tạo, consumer dùng dữ liệu.</p>
+        <p>Data owner (tầng chiến lược) quyết mục tiêu và ai được dùng dữ liệu; data steward (tầng chiến thuật, thường là người nghiệp vụ) chịu trách nhiệm chất lượng, quy tắc, ngữ nghĩa dữ liệu; ở tầng vận hành, custodian (thường là bộ phận IT, quản trị viên CSDL) vận hành nơi lưu: sao lưu, cấp quyền, bảo mật theo chính sách, nhưng không quyết nội dung; producer tạo, consumer dùng dữ liệu.</p>
       </div>
     </article>
 
@@ -1191,7 +1191,7 @@ input[type=range]{accent-color:var(--green-hi)}
             <text x="520" y="111" class="t-m t-c">mỗi nút vừa là</text><text x="520" y="127" class="t-m t-c">client vừa là server</text>
           </svg>
         </div><figcaption>DHT (bảng băm phân tán): băm khoá để biết nút nào giữ dữ liệu.</figcaption></figure>
-        <p>Client–server: file nằm trên đĩa của một hoặc vài file server, client gửi yêu cầu thao tác file tới đó; NFS dùng một server cho cả tên lẫn dữ liệu, còn GFS, HDFS tách hai vai: một máy giữ metadata, nhiều máy giữ dữ liệu, client đọc ghi dữ liệu thẳng với máy giữ dữ liệu (như OSD ở <a href="#b2-1-osd">2.1.5</a>). Ngang hàng (P2P): phân tán hoàn toàn, không có điểm trung tâm.</p>
+        <p>Client–server: file nằm trên đĩa của một hoặc vài file server, client gửi yêu cầu thao tác file tới đó; NFS dùng một server cho cả tên lẫn dữ liệu. GFS (Google File System) và HDFS (<a href="#b2-2">bài 2.2</a>) tách hai vai: một máy giữ metadata, nhiều máy giữ dữ liệu, client đọc ghi dữ liệu thẳng với máy giữ dữ liệu (như OSD ở <a href="#b2-1-osd">2.1.5</a>). Ngang hàng (P2P): phân tán hoàn toàn, không có điểm trung tâm.</p>
         <details class="more">
           <summary>Hệ thống file ngang hàng thật trông thế nào?</summary>
           <div class="more-body">
@@ -1265,7 +1265,7 @@ input[type=range]{accent-color:var(--green-hi)}
                 <path d="M630 68 L630 204" class="s-ink" stroke-width="1.6" marker-end="url(#arr)"/><text x="620" y="100" class="t-m t-e">management</text>
               </svg>
             </div><figcaption>Bên trái mọi byte đi qua máy chủ file; bên phải máy chủ chỉ trả lời metadata.</figcaption></figure>
-            <p>SAN chỉ chở khối: hai máy chủ cùng gắn một đĩa SAN mà mỗi máy chạy hệ thống file cục bộ riêng thì mỗi máy cấp phát khối theo bảng của mình và ghi đè lên nhau. Muốn nhiều client dùng chung kho khối thì cần một máy chủ metadata điều phối.</p>
+            <p>SAN chỉ chở khối: hai máy chủ cùng gắn một đĩa SAN mà mỗi máy chạy hệ thống file cục bộ riêng thì mỗi máy cấp phát khối theo bảng của mình và ghi đè lên nhau. Muốn nhiều client dùng chung kho khối thì cần một tầng điều phối việc cấp phát, thường là máy chủ metadata như hình.</p>
             <p>Hệ thống file kiểu NAS: client gửi file I/O qua mạng IP tới file server, file server đọc kho khối qua SAN. Hệ thống file kiểu SAN: client chỉ hỏi máy chủ metadata, rồi tự đọc ghi dữ liệu thẳng trên thiết bị khối qua SAN; máy chủ lo quản lý.</p>
           </div>
         </details>
@@ -1297,7 +1297,7 @@ input[type=range]{accent-color:var(--green-hi)}
             <text x="350" y="150" class="t-m t-c">chuyển xuống</text>
           </svg>
         </div><figcaption>Thiết bị tự cấp phát chỗ cho đối tượng; hệ thống file không còn quản lý từng khối.</figcaption></figure>
-        <p>Thiết bị lưu đối tượng (OSD) nhận phần lưu trữ của hệ thống file: thiết bị tự quản khối và chỉ cho thấy đối tượng (dãy byte dài tuỳ ý, có ID và thuộc tính). Máy chủ chỉ còn giữ metadata (file nằm ở đối tượng nào); client hỏi máy chủ rồi đọc ghi thẳng thiết bị, nên dữ liệu không đi qua máy chủ như ở NAS.</p>
+        <p>Thiết bị lưu đối tượng (OSD) nhận phần lưu trữ của hệ thống file: thiết bị tự quản khối và chỉ cho thấy đối tượng (dãy byte dài tuỳ ý, có ID và thuộc tính). Máy chủ chỉ còn giữ metadata (file nằm ở đối tượng nào); client hỏi máy chủ rồi đọc ghi thẳng thiết bị, nên dữ liệu không đi qua máy chủ, khác NAS.</p>
         <details class="more">
           <summary>OSD khác đĩa thường ra sao, và vì sao đọc thẳng vẫn an toàn?</summary>
           <div class="more-body">
@@ -1327,7 +1327,6 @@ input[type=range]{accent-color:var(--green-hi)}
               <li>Client truy cập thẳng thiết bị để đọc ghi dữ liệu file một cách an toàn, nhờ capability: vé có chữ ký do máy chủ metadata cấp, ghi rõ client được làm gì trên đối tượng nào; OSD kiểm vé rồi mới phục vụ.</li>
               <li>Máy chủ file đổi tên thành máy chủ metadata (MDS): chỉ trả lời “file ở đối tượng nào”.</li>
               <li>Một hệ thống file trải trên nhiều OSD (mở rộng tốt); nhiều hệ thống file dùng chung OSD (gộp kho thật sự).</li>
-              <li>So với NAS: dữ liệu không phải đi qua máy chủ file.</li>
             </ul>
           </div>
         </details>
@@ -1482,7 +1481,7 @@ input[type=range]{accent-color:var(--green-hi)}
             <text x="40" y="204" class="t-m">càng gần client: ít lưu lượng mạng hơn, nhưng bài toán nhất quán cache càng khó</text>
           </svg>
         </div><figcaption>Ba vị trí cache và đánh đổi của từng chỗ.</figcaption></figure>
-        <p>Cache bớt truy cập xa, nhưng phải giữ các bản cache khớp nhau, ghi càng nhiều càng tốn; bản sao (replication) tăng tin cậy, sẵn sàng, chia tải, và cũng phải giữ nhất quán. Cache là bản tạm phía client, bỏ lúc nào cũng được vì server vẫn giữ bản gốc; bản sao là bản đầy đủ, bền, nằm trên server khác, nên một server hỏng vẫn phục vụ được.</p>
+        <p>Cache bớt truy cập xa, nhưng phải giữ các bản cache khớp nhau, ghi càng nhiều càng tốn; bản sao (replication) tăng tin cậy, sẵn sàng, chia tải, và cũng phải giữ nhất quán. Cache là bản tạm (ở bộ nhớ server, bộ nhớ hay đĩa client); khi đã khớp với bản gốc trên đĩa server thì bỏ được bất cứ lúc nào; bản sao là bản đầy đủ, bền, nằm trên server khác, nên một server hỏng vẫn phục vụ được.</p>
         <details class="more">
           <summary>Cache còn được gì, và bản sao vướng câu hỏi khó nào?</summary>
           <div class="more-body">
@@ -1823,7 +1822,7 @@ input[type=range]{accent-color:var(--green-hi)}
         <details class="more">
           <summary>Gói tin, máy hỏng giữa đường ống và lúc đóng file thì sao?</summary>
           <div class="more-body">
-            <p>Client cắt khối thành gói khoảng 64 KB và tính checksum cho từng 512 byte; Datanode lưu checksum cạnh khối. Gói nào chưa có ack thì client còn giữ, để gửi lại khi cần. Một Datanode hỏng giữa chừng thì client gỡ nó khỏi đường ống và ghi tiếp với các máy còn lại; Namenode sau đó ra lệnh chép bù bản thiếu.</p>
+            <p>Client tính checksum cho từng phần 512 byte của gói; Datanode lưu checksum cạnh khối. Gói nào chưa có ack thì client còn giữ, để gửi lại khi cần. Một Datanode hỏng giữa chừng thì client gỡ nó khỏi đường ống và ghi tiếp với các máy còn lại; Namenode sau đó ra lệnh chép bù bản thiếu.</p>
             <p>Đóng file là báo Namenode “complete”. Namenode chốt file khi mỗi khối đã có ít nhất số bản tối thiểu (mặc định 1); các bản còn thiếu được chép bù sau.</p>
           </div>
         </details>
@@ -1914,7 +1913,7 @@ input[type=range]{accent-color:var(--green-hi)}
             <path d="M530 224 L444 204.9" class="s-ink" marker-end="url(#arr)"/><path d="M530 224 L616 204.9" class="s-ink" marker-end="url(#arr)"/>
           </svg>
         </div><figcaption>Datanode gửi block report và heartbeat cho cả hai Namenode, vì vị trí khối chỉ nằm trong RAM; nhờ vậy Namenode dự phòng (Standby) luôn biết khối ở đâu.</figcaption></figure>
-        <p>Trong cụm không bật HA, Namenode là điểm hỏng duy nhất: nó chết thì không ai biết khối nằm đâu, cả cụm dừng dù Datanode còn sống. Secondary Namenode chỉ định kỳ gộp FsImage (ảnh chụp không gian tên) với EditLog (nhật ký thay đổi sau ảnh chụp), việc gộp gọi là checkpoint, để Namenode khởi động lại nhanh.</p>
+        <p>Trong cụm không bật HA (sẵn sàng cao, xem dưới), Namenode là điểm hỏng duy nhất: nó chết thì không ai biết khối nằm đâu, cả cụm dừng dù Datanode còn sống. Secondary Namenode chỉ định kỳ gộp FsImage (ảnh chụp không gian tên) với EditLog (nhật ký thay đổi sau ảnh chụp), việc gộp gọi là checkpoint, để Namenode khởi động lại nhanh.</p>
         <details class="more">
           <summary>Checkpoint chạy khi nào, và slide nói sai ở đâu?</summary>
           <div class="more-body">
@@ -2403,12 +2402,12 @@ input[type=range]{accent-color:var(--green-hi)}
             <text x="20" y="194" class="t-m">Trung bình thùng 1: (4+8+15)/3 = 9. Theo biên: 8 gần 4 hơn 15 nên thành 4; 28 gần 25 hơn 34 nên thành 25.</text>
           </svg>
         </div><figcaption>Số liệu minh hoạ. Chia thùng đều tần suất (equi-depth).</figcaption></figure>
-        <p>Giá trị thiếu có thể bỏ dòng, điền hằng số, trung bình, trung bình của các mẫu cùng lớp (cùng nhãn cần dự đoán; chỉ dùng khi nhãn đã biết lúc dùng dữ liệu), hoặc điền giá trị đoán từ mô hình; nhiễu được làm trơn bằng chia thùng (như hình), phân cụm hay hồi quy; mâu thuẫn được sửa theo nguồn tham chiếu ngoài.</p>
+        <p>Giá trị thiếu có thể bỏ dòng, điền hằng số, trung bình, trung bình của các mẫu cùng lớp (cùng nhãn; không dùng khi huấn luyện mô hình đoán chính nhãn ấy), hoặc điền giá trị đoán từ mô hình. Nhiễu được làm trơn bằng chia thùng (như hình), phân cụm hay hồi quy; mâu thuẫn được sửa theo nguồn tham chiếu ngoài.</p>
         <details class="more">
           <summary>Mỗi cách được, mất gì, và chọn cách điền tuỳ vào đâu?</summary>
           <div class="more-body">
             <div class="cols">
-              <div class="card"><b>Giá trị thiếu</b><ul><li>Bỏ dòng (khi thiếu nhãn lớp; kém nếu thiếu nhiều).</li><li>Điền tay: tẻ nhạt, thường không khả thi.</li><li>Hằng số chung “unknown” (dễ thành một lớp giả).</li><li>Trung bình của thuộc tính.</li><li>Trung bình của các mẫu cùng lớp: khôn hơn, nhưng dùng chính nhãn, nên cột ấy không được đưa vào mô hình đoán nhãn đó (rò rỉ nhãn, target leakage).</li><li>Giá trị khả dĩ nhất: hồi quy, Bayes, cây quyết định.</li></ul></div>
+              <div class="card"><b>Giá trị thiếu</b><ul><li>Bỏ dòng (khi thiếu nhãn lớp; kém nếu thiếu nhiều).</li><li>Điền tay: tẻ nhạt, thường không khả thi.</li><li>Hằng số chung “unknown” (dễ thành một lớp giả).</li><li>Trung bình của thuộc tính.</li><li>Trung bình của các mẫu cùng lớp: khôn hơn, nhưng dùng chính nhãn: huấn luyện mô hình đoán nhãn ấy trên giá trị điền như vậy là rò rỉ nhãn (target leakage), và lúc dự đoán không điền được vì chưa biết nhãn.</li><li>Giá trị khả dĩ nhất: hồi quy, Bayes, cây quyết định.</li></ul></div>
               <div class="card"><b>Nhiễu</b><ul><li>Chia thùng rồi làm trơn theo trung bình, trung vị hay biên.</li><li>Phân cụm: điểm nằm ngoài mọi cụm là ngoại lai.</li><li>Hồi quy: khớp hàm rồi thay bằng giá trị trên hàm.</li><li>Bán tự động: máy phát hiện, người kiểm.</li></ul></div>
               <div class="card"><b>Mâu thuẫn</b><ul><li>Sửa tay theo nguồn tham chiếu ngoài.</li><li>Công cụ bán tự động phát hiện vi phạm phụ thuộc hàm, ràng buộc; xử lý dữ liệu dư thừa.</li></ul></div>
             </div>
@@ -2421,7 +2420,7 @@ input[type=range]{accent-color:var(--green-hi)}
             </dl>
           </div>
         </details>
-        <p>Sửa theo thứ tự năm mức lỗi ở <a href="#b3-chat-luong">3.5</a>, từ giá trị lên nhiều bảng, vì lỗi mức thấp tạo lỗi giả ở mức cao: chưa sửa “Lsiboa” thì ZIP 1000 trông như ứng với hai nơi; chưa thống nhất cách viết tên thì không bắt được hai dòng trùng. Đo hiệu quả trên một mẫu.</p>
+        <p>Sửa theo thứ tự năm mức lỗi ở <a href="#b3-chat-luong">3.5</a>, từ giá trị lên nhiều bảng, vì lỗi mức thấp tạo lỗi giả hoặc che lỗi thật ở mức cao: chưa sửa “Lsiboa” thì ZIP 1000 trông như ứng với hai nơi; chưa thống nhất cách viết tên thì không bắt được hai dòng trùng. Đo hiệu quả trên một mẫu.</p>
         <details class="more">
           <summary>Từng bước làm sạch, và dùng công cụ gì?</summary>
           <div class="more-body">
@@ -2464,12 +2463,12 @@ input[type=range]{accent-color:var(--green-hi)}
           </div>
           <p class="demo-out" id="b3-norm-out">—</p>
         </div>
-        <p>Chuẩn hoá đưa thuộc tính về thang chung: min-max (thường về [0, 1]), z-score (trung bình 0, độ lệch chuẩn 1), decimal scaling (chia cho lũy thừa của 10). Cả ba là biến đổi tuyến tính: giữ thứ tự và hình dạng phân phối, không biến dữ liệu lệch thành phân phối chuẩn, và đều bị ngoại lai kéo theo (min-max qua max, z-score qua μ và σ).</p>
+        <p>Chuẩn hoá đưa thuộc tính về thang chung: min-max (thường về [0, 1]), z-score (trung bình 0, độ lệch chuẩn 1), decimal scaling (chia cho lũy thừa của 10). Cả ba là biến đổi tuyến tính: giữ thứ tự và hình dạng phân phối, không biến dữ liệu lệch thành phân phối chuẩn, và đều bị ngoại lai kéo theo (min-max qua min, max; z-score qua μ, σ; decimal scaling qua max|v|).</p>
         <details class="more">
           <summary>Công thức của từng cách, và bài 5 dùng lại ra sao?</summary>
           <div class="more-body">
             <dl class="terms">
-              <dt>Min-max</dt><dd><code>v' = (v − min)/(max − min) · (newMax − newMin) + newMin</code>. Giữ nguyên hình dạng phân phối.</dd>
+              <dt>Min-max</dt><dd><code>v' = (v − min)/(max − min) · (newMax − newMin) + newMin</code>.</dd>
               <dt>Z-score</dt><dd><code>v' = (v − μ)/σ</code>, μ là trung bình, σ là độ lệch chuẩn.</dd>
               <dt>Decimal scaling</dt><dd><code>v' = v / 10^j</code>, j là số nguyên nhỏ nhất để max|v'| &lt; 1 (với số nguyên, j là số chữ số của max|v|).</dd>
             </dl>
@@ -2519,7 +2518,7 @@ input[type=range]{accent-color:var(--green-hi)}
                 <text x="20" y="208" class="t-m">Ô 250 so với kỳ vọng 90 đóng góp nhiều nhất: người thích viễn tưởng chơi cờ nhiều hơn hẳn mức “độc lập”.</text>
               </svg>
             </div><figcaption>Số trong ngoặc: số đếm kỳ vọng nếu hai biến độc lập.</figcaption></figure>
-            <p>Với 1 bậc tự do, 507,93 vượt xa ngưỡng 10,83 (mức 0,001), nên hai biến không độc lập. χ² lớn chưa nói liên hệ mạnh: nhân đôi mọi ô thì χ² gấp đôi dù quan hệ y hệt. Độ mạnh đo bằng Cramér's V = √(χ²/(N·(min(số hàng, số cột) − 1))) = √(507,93/1500) ≈ 0,58: liên hệ vừa, chưa tới mức một cột thay được cột kia (trong 450 người thích viễn tưởng, chỉ 250 người, 56%, chơi cờ).</p>
+            <p>Với 1 bậc tự do, 507,93 vượt xa ngưỡng 10,83 (mức 0,001), nên hai biến không độc lập. χ² lớn chưa nói liên hệ mạnh: nhân đôi mọi ô thì χ² gấp đôi dù quan hệ y hệt. Độ mạnh đo bằng Cramér's V = √(χ²/(N·(min(số hàng, số cột) − 1))) = √(507,93/1500) ≈ 0,58: liên hệ khá mạnh (với bảng 2×2, trên 0,5 thường coi là mạnh), nhưng chưa tới mức một cột thay được cột kia (trong 450 người thích viễn tưởng, chỉ 250 người, 56%, chơi cờ).</p>
           </div>
         </details>
         <p>r = 0 chỉ là không có tương quan tuyến tính, chưa phải độc lập; và tương quan không phải nhân quả.</p>
@@ -2658,13 +2657,13 @@ input[type=range]{accent-color:var(--green-hi)}
             <text x="433" y="204" class="t-m">lọc, làm sạch, nạp tiếp</text>
           </svg>
         </div><figcaption>Lát tô đậm, xuyên hết chiều sâu khối, là một slice: cố định thời gian = quý 1, còn lại hai chiều. Nét đứt dọc: Data Lake thường làm vùng chứa thô, phần đã sạch được nạp tiếp vào kho.</figcaption></figure>
-        <p>OLTP chuẩn hoá lược đồ (normalization, khác chuẩn hoá thang đo ở <a href="#b3-tien-xu-ly">3.7</a>): tách bảng để mỗi thông tin lưu một chỗ, ghi nhanh và sửa không mâu thuẫn. Phần phục vụ OLAP thường phi chuẩn hoá theo lược đồ sao: bảng fact giữ số đo ở giữa, các bảng chiều (dimension) quanh nó.</p>
+        <p>OLTP chuẩn hoá lược đồ (normalization, khác chuẩn hoá thang đo ở <a href="#b3-tien-xu-ly">3.7</a>): tách bảng để mỗi thông tin lưu một chỗ, ghi nhanh và sửa không mâu thuẫn. Kho dữ liệu cho OLAP thường phi chuẩn hoá theo lược đồ sao: bảng fact giữ số đo ở giữa, các bảng chiều (dimension) quanh nó.</p>
         <details class="more">
           <summary>Mô hình dữ liệu đi qua mấy mức, và OLTP khác OLAP ở từng mặt nào?</summary>
           <div class="more-body">
             <dl class="terms">
               <dt>Ba mức mô hình</dt><dd>Khái niệm (thực thể và quan hệ, vẽ bằng sơ đồ ER) → logic (bảng, khoá chính, khoá ngoại) → vật lý (kiểu cột, chỉ mục, phân vùng trên một hệ quản trị CSDL cụ thể).</dd>
-              <dt>Chuẩn hoá (3NF)</dt><dd>Tách bảng để mỗi thông tin chỉ lưu một chỗ: ghi nhanh, không mâu thuẫn khi sửa. Hợp với OLTP.</dd>
+              <dt>Chuẩn hoá (3NF)</dt><dd>Dạng chuẩn thường dùng cho OLTP.</dd>
               <dt>Mô hình chiều</dt><dd>Phi chuẩn hoá có chủ đích (dimensional model): ít phép nối, đọc và tổng hợp nhanh. Hợp với OLAP.</dd>
             </dl>
             <div class="tbl-wrap"><table class="tbl">
@@ -2758,13 +2757,13 @@ input[type=range]{accent-color:var(--green-hi)}
     <li>Tích hợp: kho dữ liệu chép dữ liệu về qua ETL (nhanh hỏi, tốn làm sạch, chậm tươi); tích hợp ảo để dữ liệu tại nguồn qua mediator và wrapper (tươi, khó tối ưu).</li>
     <li>NiFi: processor nối qua connection-hàng đợi, FlowFile đi qua, provenance ghi lại từng bước.</li>
     <li>Chất lượng dữ liệu có sáu chiều; lỗi xếp theo năm mức từ giá trị tới nhiều bảng, và sửa theo đúng thứ tự ấy.</li>
-    <li>Thiếu: điền trung bình, theo lớp (chỉ khi biết nhãn lúc dùng) hay bằng mô hình; nhiễu: chia thùng, phân cụm, hồi quy.</li>
+    <li>Thiếu: điền trung bình, theo lớp (không dùng khi huấn luyện mô hình đoán chính nhãn ấy) hay bằng mô hình; nhiễu: chia thùng, phân cụm, hồi quy.</li>
     <li>Chuẩn hoá min-max, z-score, decimal scaling, đều tuyến tính nên giữ hình dạng phân phối và bị ngoại lai kéo; rút gọn bằng giảm chiều, nén, phân cụm, rời rạc hoá.</li>
     <li>Theo đề cương: ER đổi ra bảng nối nhau bằng khoá chính, khoá ngoại, liên kết N–N thành bảng trung gian; giao dịch OLTP phải đạt ACID. OLTP chuẩn hoá cho giao dịch, OLAP phi chuẩn hoá cho phân tích; kho dùng lược đồ sao và khối (roll-up, drill-down, slice, dice), schema-on-write; data lake giữ dữ liệu thô, schema-on-read.</li>
   </ul></div>
   <div class="quiz-list">
     <details class="quiz"><summary>Công ty có năm hệ thống nguồn đổi dữ liệu liên tục, người dùng cần số liệu tươi theo giờ và ít câu hỏi lặp lại. Chọn kho dữ liệu hay tích hợp ảo? Vì sao?</summary><div>Tích hợp ảo: dữ liệu để tại nguồn nên câu trả lời luôn tươi, không phải nạp lại theo chu kỳ, không tốn chỗ chứa mọi thứ. Đổi lại phải chịu tốc độ của nguồn chậm nhất và chi phí viết lại câu hỏi. Nếu câu hỏi phân tích nặng và lặp nhiều, kho dữ liệu sẽ hợp hơn.</div></details>
-    <details class="quiz"><summary>Cột lương có một giá trị 1 tỷ giữa hàng nghìn giá trị cỡ chục triệu. Chuẩn hoá min-max cho ra gì, z-score có cứu được không?</summary><div>Min-max dựa vào đúng hai điểm cực trị: max = 1 tỷ nên mọi giá trị khác dồn vào khoảng [0; 0,1], gần như không phân biệt được. Z-score cũng là biến đổi tuyến tính, μ và σ cũng bị ngoại lai kéo lên, nên không xoá được ảnh hưởng ấy. Phải xử lý ngoại lai trước: kiểm tra và sửa, hoặc cắt ngưỡng (giá trị vượt một mức thì đặt bằng mức ấy). Bài 4 có thêm cách co giãn theo trung vị và IQR, ít bị ngoại lai kéo hơn (<a href="#b4-mot-bien">4.5</a>).</div></details>
+    <details class="quiz"><summary>Cột lương có một giá trị 1 tỷ giữa hàng nghìn giá trị cỡ chục triệu. Chuẩn hoá min-max cho ra gì, z-score có cứu được không?</summary><div>Min-max dựa vào đúng hai điểm cực trị: max = 1 tỷ nên mọi giá trị khác dồn vào khoảng [0; 0,1], gần như không phân biệt được. Z-score cũng là biến đổi tuyến tính, μ và σ cũng bị ngoại lai kéo lên, nên không xoá được ảnh hưởng ấy. Phải xử lý ngoại lai trước: kiểm tra và sửa, hoặc cắt ngưỡng (giá trị vượt một mức thì đặt bằng mức ấy). Cũng có thể co giãn theo trung vị và IQR, (v − trung vị)/IQR, ít bị ngoại lai kéo hơn (IQR = Q3 − Q1, khoảng tứ phân vị, xem <a href="#b4-mot-bien">4.5</a>).</div></details>
     <details class="quiz"><summary>Chuỗi bán lẻ muốn xem doanh thu theo quý, vùng và nhóm hàng. Vì sao không chạy thẳng trên CSDL bán hàng? Nên thiết kế gì?</summary><div>CSDL bán hàng là OLTP, chuẩn hoá cho giao dịch ngắn; truy vấn tổng hợp hàng triệu dòng qua nhiều phép nối sẽ chậm và tranh tài nguyên với giao dịch. Dựng kho dữ liệu nạp bằng ETL theo lược đồ sao: fact Sales (qty, revenue) nối Dim_Date, Dim_Store, Dim_Product; roll-up từ tháng lên quý, từ cửa hàng lên vùng.</div></details>
     <details class="quiz"><summary>Vì sao chuyển khoản cần ACID, còn báo cáo doanh thu quý trên kho dữ liệu thì không đòi hỏi như vậy?</summary><div>Chuyển khoản ghi hai chỗ: dừng giữa chừng thì tiền mất hoặc tự sinh (cần atomicity), nhiều giao dịch cùng chạm một tài khoản (cần isolation), đã báo thành công thì không được mất (cần durability). Báo cáo quý chỉ đọc dữ liệu lịch sử đã nạp vào kho, không ghi gì, nên không có trạng thái dở dang phải bảo vệ; lỗi thì chạy lại.</div></details>
     <details class="quiz"><summary>Bản ghi (2765-175, Estoril) và (2765-175, Oeiras) là lỗi ở mức nào? Cách phát hiện?</summary><div>Mức quan hệ: vi phạm phụ thuộc hàm zip → place (một mã bưu chính phải ứng với một nơi). Phát hiện bằng cách gom theo zip và đếm số place khác nhau; sửa theo nguồn tham chiếu ngoài như danh mục bưu chính.</div></details>
@@ -2994,7 +2993,7 @@ input[type=range]{accent-color:var(--green-hi)}
             <text x="60" y="220" class="t-m">Q1, Q3 lấy bằng trung vị của nửa dưới (17 19 21 22) và nửa trên (23 23 23 38).</text>
           </svg>
         </div><figcaption>Dùng lại tám tuổi của demo 4.3. Phần mềm khác nhau có thể tính tứ phân vị hơi khác.</figcaption></figure>
-        <p>Box plot gói một biến số vào trung vị, tứ phân vị Q1, Q3 và rào 1,5·IQR (IQR = Q3 − Q1); điểm ngoài rào được vẽ riêng như ứng viên ngoại lai: cần kiểm tra, chưa chắc là lỗi, vì dữ liệu chuẩn vẫn có khoảng 0,7% điểm ngoài rào, dữ liệu lệch thì nhiều hơn.</p>
+        <p>Box plot gói một biến số vào trung vị, tứ phân vị Q1, Q3 và rào 1,5·IQR (IQR = Q3 − Q1); điểm ngoài rào được vẽ riêng như ứng viên ngoại lai: cần kiểm tra, chưa chắc là lỗi, vì dữ liệu phân phối chuẩn vẫn có khoảng 0,7% điểm ngoài rào, dữ liệu lệch hay đuôi nặng thường nhiều hơn.</p>
         <details class="more">
           <summary>Slide nói box plot hiện min và max: theo quy ước nào thì đúng?</summary>
           <div class="more-body">
@@ -4626,7 +4625,7 @@ input[type=range]{accent-color:var(--green-hi)}
             </div><figcaption>Chọn khoảng cách hợp với bài toán: Euclid hay tương quan cho biến liên tục, Manhattan cho biến nhị phân (trên dữ liệu 0/1, Manhattan = Hamming: số vị trí khác nhau). Cosine chỉ xét hướng, không xét độ dài: hợp cho véc tơ đếm từ của văn bản.</figcaption></figure>
           </div>
         </details>
-        <p>Phân cấp gộp dần (AHC) gộp dần hai cụm gần nhất cho tới khi còn một, cho ra dendrogram như hình trên; cắt ở độ cao nào thì được bấy nhiêu cụm. AHC cần thước đo khoảng cách và luật liên kết (linkage), tức cách đo khoảng cách giữa hai cụm.</p>
+        <p>Phân cấp gộp dần (AHC) gộp dần hai cụm gần nhất cho tới khi còn một, cho ra dendrogram như hình trên; cắt ở độ cao nào thì được bấy nhiêu cụm. AHC cần thước đo khoảng cách và luật liên kết (linkage), tức cách đo khoảng cách giữa hai cụm, vd liên kết đơn (single) lấy cặp điểm gần nhất.</p>
         <details class="more">
           <summary>AHC chạy từng bước ra sao, khoảng cách giữa hai cụm đo thế nào, tốn bao nhiêu tính toán?</summary>
           <div class="more-body">
@@ -4691,7 +4690,7 @@ input[type=range]{accent-color:var(--green-hi)}
     <path d="M661.7 74 l8 8 m0 -8 l-8 8" class="s-bad" stroke-width="2.4"/>
               </svg>
             </div><figcaption>Cùng hai cụm, bốn cách đo khoảng cách giữa cụm. Toạ độ tự đặt.</figcaption></figure>
-            <p>Cái giá của AHC là tính toán: bản cài chuẩn giữ khoảng cách của mọi cặp điểm (bộ nhớ cỡ O(n²)) và mỗi bước xét mọi cặp cụm có thể gộp, nên thời gian cỡ O(n³) với n điểm. Dùng hàng đợi ưu tiên (heap) thì còn O(n² log n); riêng liên kết single và complete có thuật toán O(n²) (SLINK, CLINK). Vì vậy AHC hợp tập nhỏ và vừa, còn với dữ liệu lớn thì tốn bộ nhớ và chạy chậm.</p>
+            <p>Cái giá của AHC là tính toán: bản cài chuẩn giữ khoảng cách của mọi cặp điểm (bộ nhớ cỡ O(n²)) và mỗi bước xét mọi cặp cụm có thể gộp, nên thời gian cỡ O(n³) với n điểm. Dùng hàng đợi ưu tiên (heap) thì còn O(n² log n); riêng liên kết single và complete có thuật toán O(n²) (SLINK, CLINK).</p>
           </div>
         </details>
         <p>K-means chọn k tâm ban đầu, gán mỗi điểm vào tâm gần nhất, cập nhật tâm rồi lặp tới khi hội tụ. Nó cần biết trước k, kết quả tuỳ tâm khởi đầu và hợp với cụm gần tròn; AHC không cần k nhưng giữ khoảng cách mọi cặp điểm (bộ nhớ cỡ O(n²)), nên hợp tập nhỏ và vừa.</p>
@@ -4849,7 +4848,7 @@ input[type=range]{accent-color:var(--green-hi)}
     <line x1="655.2" y1="70.8" x2="629.5" y2="163.5" class="s-ink dash" marker-end="url(#arr)"/>
               </svg>
             </div><figcaption>Dấu × là tâm. Bảng ③ là kết quả sau khi hội tụ; mũi tên nối tâm ban đầu với tâm cuối. Số liệu tự sinh.</figcaption></figure>
-            <p>K-means cần: thước đo khoảng cách, số cụm k, và tâm khởi đầu. Kết quả là tâm cuối cùng và nhãn cụm của từng điểm. Tâm khởi đầu khác nhau có thể cho kết quả khác nhau, nên thường chạy nhiều lần.</p>
+            <p>K-means cần: thước đo khoảng cách, số cụm k, và tâm khởi đầu. Kết quả là tâm cuối cùng và nhãn cụm của từng điểm; thường chạy nhiều lần với tâm khởi đầu khác nhau.</p>
             <p>K-means chọn tâm sao cho tổng bình phương khoảng cách Euclid từ mỗi điểm tới tâm cụm của nó (inertia) nhỏ nhất; thuật toán luôn hội tụ nhưng có thể chỉ tới một cực tiểu cục bộ. Chọn k: vẽ inertia theo k rồi tìm chỗ gãy (elbow), hoặc dùng hệ số silhouette. Co giãn các biến trước khi chạy, vì khoảng cách Euclid nhạy thang đo (xem <a href="#b5-co-gian">5.3</a>).</p>
             <p>K-means chạy tốt trên số mẫu rất lớn, nhưng tiêu chí inertia giả định các cụm lồi, đẳng hướng (trải đều mọi hướng, gần tròn) và có độ phân tán tương đương. Cụm dài, cong hay lồng vào nhau thì k-means cắt sai; khi đó AHC liên kết single thường tách đúng hơn.</p>
             <p class="slide-note">Hình luật liên kết ở slide 59 vẽ khoảng cách giữa hai tâm nhưng gọi là average; đó là centroid linkage. Slide ghi k-means cần một “thước đo khoảng cách”, nhưng k-means chuẩn (tâm là trung bình) gắn với bình phương khoảng cách Euclid; dùng thước đo khác thì cần biến thể như k-medoids.</p>
@@ -4981,7 +4980,7 @@ input[type=range]{accent-color:var(--green-hi)}
 <text x="380" y="216" class="t-b">các đoạn đỏ nhỏ nhất</text>
           </svg>
         </div><figcaption>Hai cột đo cùng một đại lượng theo hai đơn vị gần như dư thừa nhau. Số liệu tự sinh.</figcaption></figure>
-        <p>Muốn phủ không gian với cùng mật độ điểm, mỗi trục 10 mức, thì cần 10, 100, rồi 10<sup>d</sup> mẫu cho d biến (lời nguyền số chiều); giảm chiều giúp trực quan hoá (chiếu xuống 2D, 3D), nén dữ liệu, khử nhiễu.</p>
+        <p>Muốn phủ không gian với cùng mật độ điểm, mỗi trục 10 mức, thì 1 biến cần 10 mẫu, 2 biến cần 100, d biến cần 10<sup>d</sup> (lời nguyền số chiều); giảm chiều giúp trực quan hoá (chiếu xuống 2D, 3D), nén dữ liệu, khử nhiễu.</p>
         <details class="more">
           <summary>Vì sao thêm đặc trưng có thể làm mô hình kém đi?</summary>
           <div class="more-body">
@@ -5015,7 +5014,7 @@ input[type=range]{accent-color:var(--green-hi)}
     <details class="quiz"><summary>Thu nhập hộ gia đình của một tỉnh lệch phải mạnh. Báo cáo “thu nhập tiêu biểu” bằng trung bình hay trung vị? Vẽ biểu đồ gì để thấy điều đó?</summary><div>Trung vị: vài hộ thu nhập rất cao kéo trung bình lên trên mức đa số hộ đạt được. Histogram cho thấy đuôi phải dài; box plot cho thấy nhiều điểm ngoài rào ở phía trên.</div></details>
     <details class="quiz"><summary>Muốn so phân phối điểm thi của 5 lớp cùng lúc. Chọn histogram hay box plot? Vì sao?</summary><div>Box plot đặt cạnh nhau: mỗi hộp gói trung vị, IQR, râu, ngoại lai trong một cột hẹp, nên năm nhóm so được vị trí và độ phân tán trên cùng trục. Năm histogram chồng nhau sẽ rối; tách riêng thì khó so.</div></details>
     <details class="quiz"><summary>So sánh phân cụm phân cấp gộp dần với k-means: cần đầu vào gì, cho ra gì?</summary><div>AHC cần khoảng cách và luật liên kết, không cần biết trước số cụm; cho ra dendrogram, cắt ở độ cao nào thì được bấy nhiêu cụm, nhưng tốn tính toán với dữ liệu lớn. K-means cần khoảng cách, số k và tâm khởi đầu; cho ra k tâm và nhãn từng điểm, nhanh nhưng phụ thuộc khởi tạo và hợp với cụm lồi, gần tròn, độ phân tán tương đương.</div></details>
-    <details class="quiz"><summary>Hai cụm hình lưỡi liềm lồng vào nhau, 500 điểm. K-means với k = 2 có tách đúng không? Thử cách nào khác?</summary><div>Không: k-means gán mỗi điểm vào tâm gần nhất, nên ranh giới là đường thẳng giữa hai tâm, cắt ngang cả hai lưỡi liềm; nó hợp với cụm gần tròn. AHC gộp dần những cụm gần nhau nên có thể đi theo được cụm cong (với luật liên kết lấy cặp điểm gần nhất giữa hai cụm); 500 điểm thì bộ nhớ O(n²) vẫn nhỏ.</div></details>
+    <details class="quiz"><summary>Hai cụm hình lưỡi liềm lồng vào nhau, 500 điểm. K-means với k = 2 có tách đúng không? Thử cách nào khác?</summary><div>Không: k-means gán mỗi điểm vào tâm gần nhất, nên ranh giới là đường trung trực của đoạn nối hai tâm, cắt ngang cả hai lưỡi liềm; nó hợp với cụm gần tròn. AHC gộp dần những cụm gần nhau nên có thể đi theo được cụm cong (với luật liên kết lấy cặp điểm gần nhất giữa hai cụm); 500 điểm thì bộ nhớ O(n²) vẫn nhỏ.</div></details>
   </div>
 </section>
 
@@ -7126,7 +7125,7 @@ input[type=range]{accent-color:var(--green-hi)}
         <details class="more">
           <summary>Râu boxplot kéo tới đâu?</summary>
           <div class="more-body">
-            <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 600 140" role="img" aria-label="Giải phẫu boxplot: hộp từ tứ phân vị thứ nhất tới thứ ba, vạch giữa là trung vị; hai đường đứt là hàng rào Q1 trừ 1,5 IQR và Q3 cộng 1,5 IQR; râu kéo tới giá trị xa nhất còn nằm trong hàng rào; điểm nằm ngoài hàng rào trên là ngoại lai">
+            <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 600 140" role="img" aria-label="Giải phẫu boxplot: hộp từ tứ phân vị thứ nhất tới thứ ba, vạch giữa là trung vị; hai đường đứt là hàng rào Q1 trừ 1,5 IQR và Q3 cộng 1,5 IQR; râu kéo tới giá trị xa nhất còn nằm trong hàng rào; điểm nằm ngoài hàng rào trên là ứng viên ngoại lai">
               <line x1="100" y1="36" x2="100" y2="84" class="s-line dash" stroke-width="1.5"/><line x1="420" y1="36" x2="420" y2="84" class="s-line dash" stroke-width="1.5"/>
               <line x1="130" y1="60" x2="220" y2="60" class="s-ink" stroke-width="1.5"/><line x1="300" y1="60" x2="400" y2="60" class="s-ink" stroke-width="1.5"/>
               <line x1="130" y1="48" x2="130" y2="72" class="s-ink" stroke-width="1.5"/><line x1="400" y1="48" x2="400" y2="72" class="s-ink" stroke-width="1.5"/>
