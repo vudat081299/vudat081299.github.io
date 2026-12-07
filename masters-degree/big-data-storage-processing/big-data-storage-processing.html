@@ -451,7 +451,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
         <div class="stage" data-stage="ingest">
           <span class="st-n">Chặng 1 · Thu nạp</span>
           <h2>Nhận dữ liệu đổ về</h2>
-          <p>Hàng triệu sự kiện mỗi giây từ log, cảm biến, ứng dụng. Cần một hàng đợi bền, chia được ra nhiều máy.</p>
+          <p>Hàng triệu sự kiện mỗi giây từ log, cảm biến, ứng dụng. Cần một log bền, chia được ra nhiều máy, đọc lại được.</p>
           <div class="chips" data-chips="ingest"></div>
         </div>
         <div class="stage" data-stage="store">
@@ -3288,7 +3288,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
 
 <section class="chap" id="b5" data-stage="ingest" data-lec="5" data-short="Kafka">
   <header class="chap-head">
-    <h2>Kafka — hàng đợi thông điệp phân tán</h2>
+    <h2>Kafka — log sự kiện phân tán</h2>
     <p class="lede">Kafka tách bên gửi khỏi bên nhận bằng một log chỉ ghi nối đuôi, chia thành partition trên nhiều broker và nhân bản để chịu lỗi; consumer tự quyết vị trí đọc (offset) nên đọc lại được, và nhiều nhóm đọc cùng một dữ liệu mà không ảnh hưởng nhau.</p>
   </header>
 
@@ -3348,7 +3348,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     <article class="key"><h3><span class="ix">03</span>Producer</h3><p>Tiến trình đẩy (push) bản ghi vào topic. Producer chọn partition.</p></article>
     <article class="key"><h3><span class="ix">04</span>Consumer, group</h3><p>Consumer kéo (pull) bản ghi theo offset. Nhóm consumer là một subscriber trong mô hình publish–subscribe (bên gửi đăng lên topic, mọi bên đăng ký topic đều nhận); mỗi bản ghi tới đúng một consumer trong nhóm.</p></article>
     <article class="key"><h3><span class="ix">05</span>Broker</h3><p>Một máy chủ Kafka, có ID số, giữ một phần partition. Nối tới một broker là biết cả cụm (bootstrap).</p></article>
-    <article class="key"><h3><span class="ix">06</span>Controller: ZooKeeper / KRaft</h3><p>Một node làm controller: theo dõi broker vào ra và chọn leader cho từng partition. Bản cũ bầu controller qua ZooKeeper; bản mới dùng KRaft (quorum Raft của các node controller), Kafka 4.0 bỏ hẳn ZooKeeper. Mọi thành phần nói chuyện bằng API nhị phân trên TCP.</p></article>
+    <article class="key"><h3><span class="ix">06</span>Controller: ZooKeeper / KRaft</h3><p>Một node làm controller: theo dõi broker vào ra, chọn leader cho từng partition và giữ metadata cụm (topic, ISR, cấu hình). Bản cũ để metadata và việc bầu controller trong ZooKeeper; từ Kafka 4.0, metadata nằm trong một log nhân bản giữa vài node controller (KRaft, dùng giao thức đồng thuận Raft: đa số đồng ý). Mọi thành phần nói chuyện bằng API nhị phân trên TCP.</p></article>
   </div>
 
   <h3 class="sec" id="b5-why">Vì sao cần một hàng đợi ở giữa</h3>
@@ -3483,7 +3483,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     </svg></div>
     <figcaption>Thứ tự chỉ được giữ <b>trong một partition</b>. Đọc không xoá bản ghi: mỗi nhóm consumer chỉ dời offset của riêng mình (ở đây nhóm A đọc offset 9 trong khi producer ghi offset 12).</figcaption>
   </figure>
-  <p>Partition là đơn vị mở rộng: các partition của một topic nằm trên nhiều máy, nên nhiều producer ghi và nhiều nhóm consumer đọc song song.</p>
+  <p>Partition là đơn vị mở rộng: các partition của một topic nằm trên nhiều máy, nên tải ghi, đọc chia ra nhiều broker, và nhiều consumer trong cùng một nhóm đọc song song. Số partition là trần song song của một nhóm; số nhóm thì không bị giới hạn, vì mọi nhóm đọc chung các partition ấy.</p>
 
   <h3 class="sec">Nhân bản: leader, follower, ISR</h3>
   <figure class="fig stepper" id="b5-isr">
@@ -3528,8 +3528,8 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       <li><b>Chạy tiếp.</b> Producer ghi offset 6 vào Broker 2; Broker 3 bắt kịp 4, 5, 6 và vào lại ISR. Không mất bản ghi committed nào.</li>
     </ol>
   </figure>
-  <div class="callout idea"><p><b>Đảm bảo.</b> Bản ghi từ một producer vào một partition giữ đúng thứ tự gửi; consumer thấy đúng thứ tự trong log. Bản ghi committed không mất <b>chừng nào còn ít nhất một ISR sống</b>.</p></div>
-  <div class="callout trap"><p><b>ISR có thể co lại.</b> Bản ghi committed chỉ nằm trên các ISR lúc ghi, nên ISR co còn một thì một lần hỏng nữa là mất. Muốn đảm bảo thật: producer dùng <code>acks=all</code> (chờ mọi ISR nhận) và topic đặt <code>min.insync.replicas=2</code> (với hệ số nhân bản N = 3).</p></div>
+  <div class="callout idea"><p><b>Đảm bảo.</b> Bản ghi từ một producer vào một partition giữ đúng thứ tự gửi (producer idempotent, mặc định từ Kafka 3.0; nếu không, gửi lại khi lỗi có thể đảo thứ tự); consumer thấy đúng thứ tự trong log. Bản ghi committed không mất <b>chừng nào còn ít nhất một ISR sống</b>.</p></div>
+  <div class="callout trap"><p><b>ISR có thể co lại.</b> Bản ghi committed chỉ nằm trên các ISR lúc ghi, nên ISR co còn một thì một lần hỏng nữa là mất. Muốn đảm bảo thật: producer dùng <code>acks=all</code> (chờ mọi ISR nhận) và topic đặt <code>min.insync.replicas=2</code> (với hệ số nhân bản N = 3); bản sao ngoài ISR không được lên làm leader (<code>unclean.leader.election.enable=false</code>, mặc định).</p></div>
   <details class="deep">
     <summary>Hệ số nhân bản N chịu được bao nhiêu broker hỏng?<span class="hint">N − 1, và khi ISR co lại</span></summary>
     <div class="deep-body">
@@ -3582,7 +3582,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
   </details>
 
   <h3 class="sec">Consumer group</h3>
-  <p>Trong một nhóm, mỗi partition thuộc đúng một consumer; consumer nhiều hơn partition thì phần thừa ngồi rỗi. Consumer báo đã xử lý tới đâu bằng cách commit offset. Consumer chết thì consumer khác trong nhóm chạy tiếp từ offset đã commit.</p>
+  <p>Trong một consumer group, mỗi partition thuộc đúng một consumer; consumer nhiều hơn partition thì phần thừa ngồi rỗi. Consumer báo đã xử lý tới đâu bằng cách commit offset. Consumer chết thì consumer khác trong nhóm chạy tiếp từ offset đã commit.</p>
   <figure class="fig small" id="b5-cg">
     <p class="fig-t">Đổi số consumer trong nhóm: topic có 4 partition</p>
     <div class="canvas"><svg class="dg" id="b5-cg-svg" viewBox="120 0 480 240" role="img" aria-label="Bốn partition bên trái gán cho các consumer trong một nhóm bên phải; mỗi partition chỉ một consumer; consumer thừa thì rỗi"></svg></div>
@@ -3608,6 +3608,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
   <ul>
     <li><b>Offset lưu ở đâu:</b> topic <code>__consumer_offsets</code>, nên consumer thay chỗ biết chạy tiếp từ đâu. Bản ghi đã xử lý mà chưa kịp commit thì bị xử lý lại.</li>
     <li><b>Đọc được tới đâu:</b> log end offset là chỗ producer ghi tiếp. Phần từ high watermark tới đó chưa chép đủ cho ISR, nên consumer chưa đọc được.</li>
+    <li><b>Sau thời điểm slide:</b> Kafka 4.2 (2026) thêm share group, kiểu hàng đợi thật: nhiều consumer chia nhau bản ghi của cùng một partition, ack từng bản ghi thay vì commit offset.</li>
   </ul>
     </div>
   </details>
@@ -3624,7 +3625,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
   <h3 class="sec" id="b5-fast">Vì sao Kafka nhanh</h3>
   <div class="keys two">
     <article class="key"><h3><span class="ix">01</span>Ghi tuần tự</h3><p>Chỉ nối đuôi log; ghi tuần tự xuống hệ thống file rất nhanh: tài liệu Kafka đo khoảng 600 MB/s trên mảng 6 ổ HDD RAID-5, trong khi ghi ngẫu nhiên chỉ khoảng 100 kB/s.</p></article>
-    <article class="key"><h3><span class="ix">02</span>Page cache</h3><p>Dựa vào page cache của Linux: tự dùng hết RAM rảnh; bộ lập lịch I/O gộp các lần ghi nhỏ và sắp lại để đầu đĩa ít di chuyển.</p></article>
+    <article class="key"><h3><span class="ix">02</span>Page cache</h3><p>Dựa vào page cache của Linux (vùng RAM hệ điều hành dùng giữ các trang đĩa vừa đọc, ghi): tự dùng hết RAM rảnh; bộ lập lịch I/O gộp các lần ghi nhỏ và sắp lại để đầu đĩa ít di chuyển.</p></article>
     <article class="key"><h3><span class="ix">03</span>Zero-copy</h3><p>Gửi dữ liệu từ page cache thẳng ra socket bằng <code>sendfile()</code> (Java <code>FileChannel.transferTo</code>).</p></article>
     <article class="key"><h3><span class="ix">04</span>Batch, nén</h3><p>Gom nhiều bản ghi thành lô từ producer tới đĩa tới consumer; nén cả lô hiệu quả hơn nén từng bản.</p></article>
   </div>
@@ -3690,16 +3691,16 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     <tbody>
       <tr><td>At most once</td><td>Có thể mất, không bao giờ lặp</td><td>Commit trước, xử lý sau; producer acks=0, không gửi lại</td></tr>
       <tr><td>At least once</td><td>Không mất, có thể lặp</td><td>Xử lý trước, commit sau; producer gửi lại khi lỗi</td></tr>
-      <tr><td>Exactly once</td><td>Đúng một lần</td><td>Khó nhất: phải lo cả phía ghi lẫn phía đọc</td></tr>
+      <tr><td>Exactly once</td><td>Đúng một lần</td><td>Producer idempotent + giao dịch (từ Kafka 0.11), chỉ trong luồng đọc Kafka → xử lý → ghi Kafka; ghi ra hệ ngoài cần sink idempotent hoặc lưu offset cùng giao dịch với kết quả</td></tr>
     </tbody>
   </table></div>
   <details class="deep">
-    <summary>Làm sao tiến tới exactly-once?<span class="hint">Phía producer, phía consumer, và cách Kafka làm từ 0.11</span></summary>
+    <summary>Exactly-once khó ở đâu, Kafka làm thế nào?<span class="hint">Phía producer, phía consumer, và cơ chế từ 0.11</span></summary>
     <div class="deep-body">
       <ul>
         <li><b>Producer:</b> gửi rồi mất kết nối trước khi nhận ack thì không biết bản ghi đã vào chưa. Slide: dùng một writer cho mỗi partition, sau lỗi mạng đọc lại bản ghi committed cuối cùng rồi mới gửi tiếp.</li>
         <li><b>Consumer:</b> gắn ID duy nhất (UUID) vào mỗi bản ghi và lọc trùng, hoặc lưu offset cùng chỗ và cùng giao dịch với kết quả xử lý.</li>
-        <li>Từ Kafka 0.11 (2017): producer idempotent (broker bỏ bản gửi trùng theo số thứ tự) và giao dịch ghi nhiều partition cùng offset nguyên tử, cho exactly-once trong luồng đọc–xử lý–ghi trên Kafka. Từ Kafka 3.0 producer idempotent bật sẵn, nên gửi lại khi lỗi không còn tạo bản trùng trong log.</li>
+        <li>Từ Kafka 0.11 (2017): producer idempotent (broker bỏ bản gửi trùng theo số thứ tự) và giao dịch ghi nhiều partition cùng offset nguyên tử. Từ Kafka 3.0 producer idempotent bật sẵn, nên gửi lại khi lỗi không còn tạo bản trùng trong log.</li>
       </ul>
     </div>
   </details>
