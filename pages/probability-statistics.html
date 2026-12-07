@@ -1,0 +1,1327 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" id="theme-color" content="#f5f6f3">
+  <title>Probability &amp; Statistics — Visual Lab</title>
+  <meta name="description" content="Học xác suất thống kê từ mô phỏng và biểu đồ, từ xác suất cơ bản tới EDA, suy luận và đánh giá mô hình.">
+  <script>
+    function applyTheme(theme) {
+      document.documentElement.classList.toggle('dark', theme === 'dark');
+      document.getElementById('theme-color').content = theme === 'dark' ? '#090b0a' : '#f5f6f3';
+    }
+    const themePreference = matchMedia('(prefers-color-scheme: dark)');
+    function savedTheme() {
+      try { return localStorage.getItem('hub-theme'); } catch { return null; }
+    }
+    applyTheme(savedTheme() || (themePreference.matches ? 'dark' : 'light'));
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Be+Vietnam+Pro:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    /* Theme tokens shared with the index */
+    :root {
+      color-scheme: light;
+      --bg: #f5f6f3; --surface: #fff; --surface-2: #eceee9;
+      --ink: #0b0f0c; --ink-2: #464e48; --ink-3: #5b645e;
+      --line: #d6dad4; --line-2: #e6e9e4;
+      --green: #0a7a3c; --green-hi: #16a34a; --green-soft: rgba(22, 163, 74, .09);
+      --green-line: rgba(10, 122, 60, .32); --on-green: #fff;
+      --scrim: rgba(11, 15, 12, .38);
+      --shadow: 0 24px 60px -18px rgba(11, 15, 12, .35), 0 2px 6px rgba(11, 15, 12, .06);
+      --display: 'Space Grotesk', system-ui, sans-serif;
+      --sans: 'Be Vietnam Pro', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --wrap: 1240px; --pad: clamp(14px, 3vw, 32px);
+      --round: 14px; --round-sm: 8px; --bar: 64px; --target: 44px; --gap: clamp(14px, 2vw, 24px);
+    }
+    html.dark {
+      color-scheme: dark;
+      --bg: #090b0a; --surface: #101412; --surface-2: #171c19;
+      --ink: #eef2ed; --ink-2: #a9b3ac; --ink-3: #8d9891;
+      --line: #262d29; --line-2: #1a201c;
+      --green: #5be08f; --green-hi: #5be08f; --green-soft: rgba(91, 224, 143, .09);
+      --green-line: rgba(91, 224, 143, .30); --on-green: #04130a;
+      --scrim: rgba(0, 0, 0, .62); --shadow: 0 30px 80px -20px rgba(0, 0, 0, .9);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-padding-top: calc(var(--bar) + 12px); }
+    html:has(dialog[open]) { overflow: hidden; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.55 var(--sans); }
+    button, select, input { font: inherit; }
+    button, select, a { color: inherit; }
+    button, select, summary, input[type=range] { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 4px; }
+    ::selection { color: var(--on-green); background: var(--green); }
+    .wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--pad); }
+    .mono { font: 500 12px/1.4 var(--mono); }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--target);
+      padding: 0 13px; border-radius: var(--round-sm); border: 1px solid var(--line);
+      background: var(--surface); font-weight: 600; font-size: 13px; text-decoration: none;
+    }
+    .button:hover { border-color: var(--green-line); color: var(--green); }
+    .button.primary { background: var(--green); color: var(--on-green); border-color: var(--green); }
+    .button.primary:hover { box-shadow: 0 0 0 3px var(--green-soft); }
+
+    /* Header and introduction */
+    .bar { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line); background: var(--bg); }
+    @supports (background: color-mix(in srgb, black, white)) {
+      .bar { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(14px); }
+    }
+    .bar .wrap { min-height: var(--bar); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: inline-flex; gap: 10px; align-items: center; min-height: var(--target); text-decoration: none; }
+    .brand:hover { color: var(--green); }
+    .mark { position: relative; width: 24px; height: 24px; background: var(--ink); border-radius: 7px; flex: none; }
+    .mark::after { content: ''; position: absolute; width: 9px; height: 3px; left: 6px; bottom: 6px; border-radius: 1px; background: var(--green-hi); }
+    .theme { min-width: var(--target); font: 500 18px/1 var(--mono); }
+    .hero { padding-block: clamp(23px, 4.2vw, 54px) clamp(22px, 3vw, 36px); }
+    .hero p { margin: 9px 0 0; color: var(--ink-2); }
+    .hero .eyebrow { margin: 0 0 6px; color: var(--green); }
+    h1, h2 { font: 600 1em/1.1 var(--display); margin: 0; letter-spacing: -.038em; }
+    h1 { font-size: clamp(32px, 6vw, 64px); }
+
+    /* Course and lesson navigation */
+    .workspace { display: grid; grid-template-columns: minmax(200px, 252px) minmax(0, 1fr); gap: var(--gap); align-items: start; padding-bottom: 32px; }
+    .path { border: 1px solid var(--line); border-radius: var(--round); background: var(--surface); min-width: 0; }
+    .path > summary, .desktop-label { padding: 14px; margin: 0; color: var(--ink-2); }
+    .path > summary, .chapter summary { list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    .path > summary { display: none; }
+    .path nav { padding: 0 8px 8px; }
+    .chapter { border-top: 1px solid var(--line-2); }
+    .chapter summary {
+      display: grid; grid-template-columns: 24px minmax(0, 1fr) 13px; gap: 5px; align-items: center;
+      min-height: var(--target); padding: 7px 6px; font: 600 14px/1.3 var(--display);
+    }
+    .chapter summary::after, .path > summary::after { content: '+'; color: var(--ink-3); }
+    .chapter[open] summary::after, .path[open] > summary::after { content: '−'; }
+    .chapter.active summary, .chapter .number { color: var(--green); }
+    .chapter ol { margin: 0 0 5px; padding: 0; list-style: none; }
+    .chapter a {
+      display: flex; min-height: var(--target); align-items: center; padding: 6px 8px 6px 30px;
+      border-radius: var(--round-sm); text-decoration: none; color: var(--ink-2);
+      font-size: 12px; overflow-wrap: anywhere;
+    }
+    .chapter a:hover, .chapter a[aria-current] { background: var(--green-soft); color: var(--green); }
+    .chapter a[aria-current] { box-shadow: inset 3px 0 var(--green); font-weight: 600; }
+
+    /* Lab, chart and controls */
+    .lab { min-width: 0; padding: var(--gap); border: 1px solid var(--line); border-radius: var(--round); background: var(--surface); }
+    .lab-header { margin-bottom: 12px; }
+    .lab-header .mono { color: var(--green); margin: 0 0 7px; }
+    .lab-header h2 { font-size: clamp(22px, 3.3vw, 35px); }
+    .term {
+      display: inline; text-align: start; padding: 0; font: inherit; color: inherit; background: none; border: 0;
+      text-decoration: underline dotted var(--green-line); text-underline-offset: .2em; overflow-wrap: anywhere;
+    }
+    .term:hover, .term[aria-expanded=true] { text-decoration-color: var(--green); }
+    .synopsis { margin: 8px 0 0; color: var(--ink-2); }
+    .stage { margin: 0; border: 1px solid var(--line); border-radius: var(--round); background: var(--bg); overflow: hidden; }
+    canvas { display: block; width: 100%; height: clamp(280px, 33vw, 350px); }
+    .readouts {
+      display: flex; flex-wrap: wrap; gap: 7px 20px; border-top: 1px solid var(--line);
+      padding: 9px 12px; margin: 0; background: var(--surface); color: var(--ink-2); font-size: 12px; min-height: 40px;
+    }
+    .readouts div { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
+    .readouts dd { margin: 0; font: 500 12px/1.5 var(--mono); color: var(--green); overflow-wrap: anywhere; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 5px 15px; padding-top: 12px; align-items: end; }
+    .control { display: grid; min-width: 0; align-items: center; align-content: start; gap: 1px; }
+    .control label { display: flex; justify-content: space-between; gap: 5px; color: var(--ink-2); font-size: 12px; }
+    .control output { flex: none; color: var(--green); }
+    .control input { accent-color: var(--green); width: 100%; height: var(--target); padding: 0; margin: 0; }
+    .control select {
+      min-width: 0; width: 100%; background: var(--bg); min-height: var(--target); padding: 0 7px;
+      border: 1px solid var(--line); border-radius: var(--round-sm); font-size: 13px;
+    }
+    .lab-footer { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+    .lesson-links { margin-left: auto; display: flex; gap: 7px; }
+    .notice { color: var(--ink-2); padding-bottom: 48px; }
+
+    /* Tooltip, detail drawer and references */
+    .tooltip {
+      position: fixed; z-index: 9; max-width: min(300px, calc(100vw - 24px)); padding: 8px 12px;
+      border: 1px solid var(--green-line); border-radius: var(--round-sm); color: var(--ink);
+      background: var(--surface); box-shadow: var(--shadow); font-size: 13px; pointer-events: none;
+    }
+    dialog {
+      position: fixed; inset: 0 0 0 auto; width: min(100%, 480px); max-width: 100%; height: 100dvh;
+      max-height: 100dvh; margin: 0; padding: var(--gap); border: 0; border-left: 1px solid var(--line);
+      background: var(--surface); color: var(--ink); box-shadow: var(--shadow); overscroll-behavior: contain;
+    }
+    dialog::backdrop { background: var(--scrim); }
+    .drawer-header { display: flex; align-items: start; justify-content: space-between; gap: 7px; }
+    .drawer-header h2 { font-size: 26px; }
+    .drawer-header .mono { margin: 0 0 7px; color: var(--green); }
+    .drawer-header .button { min-width: var(--target); }
+    .drawer-section { padding-top: 15px; margin-top: 16px; border-top: 1px solid var(--line); }
+    .drawer-section h3 { font-size: 16px; margin: 0 0 6px; }
+    .drawer-section p { margin: 0; color: var(--ink-2); }
+    .drawer-section summary, .sources summary { min-height: var(--target); padding-block: 10px; color: var(--green); font-weight: 600; }
+    .sources { padding-bottom: 24px; color: var(--ink-2); font-size: 13px; }
+    .sources ul { margin: 0; padding-left: 20px; }
+
+    @media (max-width: 760px) {
+      .workspace { grid-template-columns: minmax(0, 1fr); }
+      .bar { position: static; }
+      html { scroll-padding-top: 12px; }
+      .path > summary { display: flex; justify-content: space-between; align-items: center; min-height: var(--target); }
+      .desktop-label { display: none; }
+    }
+    @media (max-width: 420px) {
+      .lab-footer .lesson-links { margin-left: 0; width: 100%; justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand mono" href="../index.html"><span class="mark" aria-hidden="true"></span>vudat081299 / index</a>
+      <button class="button theme" id="theme" type="button" aria-label="Đổi giao diện sáng tối">◐</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <p class="mono eyebrow" lang="en">Data &amp; AI / Visual Lab</p>
+      <h1 lang="en">Probability &amp; Statistics</h1>
+      <p>Thay tham số, nhìn biểu đồ và nối kết quả với bài toán dữ liệu.</p>
+    </div>
+
+    <p class="wrap notice" id="notice" role="status">Đang tải bài học…</p>
+    <noscript><p class="wrap notice">Cần bật JavaScript để thử các mô phỏng.</p></noscript>
+    <div class="wrap workspace" id="workspace" hidden>
+      <details class="path" id="path">
+        <summary class="mono">Lộ trình</summary>
+        <p class="mono desktop-label">Lộ trình</p>
+        <nav id="chapters" aria-label="Lộ trình bài học"></nav>
+      </details>
+      <article class="lab" id="lab" aria-labelledby="lesson-title">
+        <header class="lab-header">
+          <p class="mono" id="lesson-chapter"></p>
+          <h2 id="lesson-title" tabindex="-1"><button class="term" id="term" type="button" aria-expanded="false" lang="en"></button></h2>
+          <p class="synopsis" id="synopsis"></p>
+        </header>
+        <figure class="stage">
+          <canvas id="plot" role="img" aria-label="Biểu đồ mô phỏng" aria-describedby="synopsis"></canvas>
+          <figcaption aria-live="polite"><dl class="readouts" id="metrics"></dl></figcaption>
+        </figure>
+        <div class="controls" id="controls"></div>
+        <footer class="lab-footer">
+          <button class="button primary" id="learn" type="button">Tìm hiểu thêm <span aria-hidden="true">↗</span></button>
+          <button class="button" id="reset" type="button">Đặt lại</button>
+          <nav class="lesson-links" aria-label="Chuyển bài học">
+            <a class="button" id="previous">← Trước</a>
+            <a class="button" id="next">Tiếp →</a>
+          </nav>
+        </footer>
+      </article>
+    </div>
+
+    <div class="wrap">
+      <details class="sources">
+        <summary>Tài liệu tham khảo</summary>
+        <ul>
+          <li><a href="https://openstax.org/books/introductory-statistics-2e/pages/1-introduction" lang="en">OpenStax — Introductory Statistics</a></li>
+          <li><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda33.htm" lang="en">NIST — Exploratory Data Analysis</a></li>
+          <li><a href="https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html" lang="en">scikit-learn — Precision–Recall</a></li>
+          <li><a href="https://scikit-learn.org/stable/modules/calibration.html" lang="en">scikit-learn — Probability calibration</a></li>
+        </ul>
+      </details>
+    </div>
+  </main>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <header class="drawer-header">
+      <div>
+        <p class="mono" id="detail-vi"></p>
+        <h2 id="detail-title" lang="en"></h2>
+      </div>
+      <form method="dialog"><button class="button" aria-label="Đóng phần giải thích" autofocus>×</button></form>
+    </header>
+    <section class="drawer-section"><h3>Cách đọc biểu đồ</h3><p id="detail-body"></p></section>
+    <section class="drawer-section"><h3>Ứng dụng trong Data Science và ML</h3><p id="detail-use"></p></section>
+    <section class="drawer-section">
+      <h3>Thử dự đoán</h3>
+      <p id="detail-question"></p>
+      <details id="answer"><summary>Xem đáp án</summary><p id="detail-answer"></p></details>
+    </section>
+  </dialog>
+  <script>
+
+    'use strict';
+
+    const range = (n, make) => Array.from({ length: n }, (_, i) => make(i));
+    const sum = xs => xs.reduce((total, x) => total + x, 0);
+    const mean = xs => sum(xs) / xs.length;
+    const clamp = (v, low, high) => Math.max(low, Math.min(high, v));
+    const number = (v, digits = 2) => (Math.abs(v) < .5 * 10 ** -digits ? 0 : v).toFixed(digits).replace('.', ',');
+    const percentage = v => number(100 * v, 1) + '%';
+    const tick = v => String(+v.toFixed(2)).replace('.', ',');
+    const sortNumbers = xs => [...xs].sort((a, b) => a - b);
+    const countText = value => new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1 }).format(value);
+    function quantile(sorted, q) {
+      const position = (sorted.length - 1) * q;
+      const low = Math.floor(position);
+      return sorted[low] + (sorted[Math.ceil(position)] - sorted[low]) * (position - low);
+    }
+    function rng(seed) {
+      let value = seed;
+      return () => {
+        value = (value + 0x6D2B79F5) | 0;
+        let mixed = Math.imul(value ^ (value >>> 15), 1 | value);
+        mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
+        return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function normal(random) {
+      return Math.sqrt(-2 * Math.log(1 - random())) * Math.cos(2 * Math.PI * random());
+    }
+    function pdf(x, mu = 0, sigma = 1) {
+      return Math.exp(-.5 * ((x - mu) / sigma) ** 2) / (sigma * Math.sqrt(2 * Math.PI));
+    }
+    function cdf(z) {
+      // Standard normal CDF, absolute approximation error below 8e-8.
+      if (z === 0) return .5;
+      const t = 1 / (1 + .2316419 * Math.abs(z));
+      const tail = pdf(z) * t * (.319381530 + t * (-.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+      return z > 0 ? 1 - tail : tail;
+    }
+    function inverseNormal(p) {
+      let low = -9;
+      let high = 9;
+      for (let i = 0; i < 42; i++) {
+        const mid = (low + high) / 2;
+        if (cdf(mid) < p) low = mid;
+        else high = mid;
+      }
+      return (low + high) / 2;
+    }
+    function binomial(n, p) {
+      if (p === 0 || p === 1) return range(n + 1, k => +(k === n * p));
+      let probability = (1 - p) ** n;
+      return range(n + 1, k => {
+        const current = probability;
+        probability *= (n - k) * p / ((k + 1) * (1 - p));
+        return current;
+      });
+    }
+    function pearson(pairs) {
+      const avgX = mean(pairs.map(([x]) => x));
+      const avgY = mean(pairs.map(([, y]) => y));
+      const centered = pairs.map(([x, y]) => [x - avgX, y - avgY]);
+      const numerator = sum(centered.map(([x, y]) => x * y));
+      const denominator = Math.sqrt(sum(centered.map(([x]) => x ** 2)) * sum(centered.map(([, y]) => y ** 2)));
+      return denominator ? clamp(numerator / denominator, -1, 1) : NaN;
+    }
+    function acf(xs, lag) {
+      const avg = mean(xs);
+      const deviations = xs.map(x => x - avg);
+      return sum(deviations.slice(lag).map((x, i) => x * deviations[i])) / sum(deviations.map(x => x ** 2));
+    }
+    function histogram(xs, low, high, bins, density = false) {
+      const step = (high - low) / bins;
+      const counts = range(bins, () => 0);
+      for (const x of xs) {
+        if (x >= low && x <= high) counts[Math.min(bins - 1, Math.floor((x - low) / step))]++;
+      }
+      return counts.map((count, i) => [low + i * step, low + (i + 1) * step, density ? count / (xs.length * step) : count]);
+    }
+    function boxSummary(xs) {
+      const sorted = sortNumbers(xs);
+      const [q1, median, q3] = [.25, .5, .75].map(q => quantile(sorted, q));
+      const iqr = q3 - q1;
+      const lower = q1 - 1.5 * iqr;
+      const upper = q3 + 1.5 * iqr;
+      const inside = sorted.filter(x => x >= lower && x <= upper);
+      return { q1, median, q3, iqr, low: inside[0], high: inside.at(-1), out: sorted.filter(x => x < lower || x > upper) };
+    }
+    function bayesCounts(prevalence, falseRate, count = 100000) {
+      const fraud = count * prevalence;
+      const legitimate = count - fraud;
+      const tp = fraud * .9;
+      const fp = legitimate * falseRate;
+      return { fraud, legitimate, tp, fp, precision: tp / (tp + fp) };
+    }
+    const twoSidedP = z => 2 * cdf(-Math.abs(z));
+    const critical95 = inverseNormal(.975);
+    function testPower(delta, n) {
+      const shift = delta * Math.sqrt(n);
+      return cdf(-critical95 - shift) + cdf(shift - critical95);
+    }
+    function relativeLikelihood(k, n, p) {
+      const estimate = k / n;
+      const yes = k ? (p / estimate) ** k : 1;
+      const no = n - k ? ((1 - p) / (1 - estimate)) ** (n - k) : 1;
+      return yes * no;
+    }
+    function confusion(rows, threshold) {
+      const counts = { tp: 0, fp: 0, fn: 0, tn: 0 };
+      for (const [score, label, weight = 1] of rows) {
+        counts[score >= threshold ? (label ? 'tp' : 'fp') : (label ? 'fn' : 'tn')] += weight;
+      }
+      const { tp, fp, fn, tn } = counts;
+      return { ...counts, recall: tp / (tp + fn), fpr: fp / (fp + tn), precision: tp / (tp + fp) };
+    }
+    function abInterval(n, deltaPoints) {
+      const conversionsA = n / 10;
+      const conversionsB = Math.round(n * (.1 + deltaPoints / 100));
+      const a = conversionsA / n;
+      const b = conversionsB / n;
+      const delta = b - a;
+      const radius = critical95 * Math.sqrt((a * (1 - a) + b * (1 - b)) / n);
+      return { a, b, delta, low: delta - radius, high: delta + radius, conversionsA, conversionsB };
+    }
+
+    function ticks([low, high], target = 5) {
+      const rough = (high - low) / target;
+      const magnitude = 10 ** Math.floor(Math.log10(rough));
+      const step = [1, 2, 2.5, 5, 10].find(value => value * magnitude >= rough) * magnitude;
+      const first = Math.ceil(low / step - 1e-9);
+      const last = Math.floor(high / step + 1e-9);
+      return range(last - first + 1, i => (first + i) * step);
+    }
+    const curve = (fn, low, high, count = 160) => range(count + 1, i => {
+      const x = low + (high - low) * i / count;
+      return [x, fn(x)];
+    });
+    const dashed = { dash: [5, 4], lineWidth: 1.5 };
+    const shade = (plot, fn, low, high) => {
+      if (low < high) plot.area([[low, 0], ...curve(fn, low, high, 90), [high, 0]]);
+    };
+    const vertical = (plot, x, low, high, color = 'green') => plot.line([[x, low], [x, high]], color, dashed);
+    const horizontal = (plot, y, low, high, color = 'ink-2') => plot.line([[low, y], [high, y]], color, dashed);
+
+    function graphics(canvas) {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      const scale = window.devicePixelRatio || 1;
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+      const css = getComputedStyle(canvas);
+      const colors = Object.fromEntries(['ink', 'ink-2', 'green', 'green-hi', 'line', 'surface'].map(key => [key, css.getPropertyValue('--' + key).trim()]));
+      function rect(x, y, w, h, color, alpha = 1) {
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = colors[color];
+        ctx.fillRect(x, y, w, h);
+        ctx.globalAlpha = 1;
+      }
+      function text(value, x, y, { color = 'ink-2', size = 11, align = 'left' } = {}) {
+        ctx.font = '500 ' + size + 'px ' + css.getPropertyValue('--mono').trim();
+        ctx.fillStyle = colors[color];
+        ctx.textAlign = align;
+        ctx.textBaseline = 'middle';
+        ctx.fillText(value, x, y);
+      }
+      function path(points, color = 'green', { dash = [], lineWidth = 2, fill = false, alpha = 1 } = {}) {
+        if (!points.length) return;
+        ctx.beginPath();
+        ctx.moveTo(...points[0]);
+        for (const point of points.slice(1)) ctx.lineTo(...point);
+        ctx.globalAlpha = alpha;
+        if (fill) {
+          ctx.closePath();
+          ctx.fillStyle = colors[color];
+          ctx.fill();
+        } else {
+          ctx.strokeStyle = colors[color];
+          ctx.lineWidth = lineWidth;
+          ctx.setLineDash(dash);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        ctx.globalAlpha = 1;
+      }
+      function dot(x, y, radius = 3, color = 'green', alpha = 1) {
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, 2 * Math.PI);
+        ctx.fillStyle = colors[color];
+        ctx.globalAlpha = alpha;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+      const plotBounds = [width < 400 ? 43 : 58, 30, width - 15, height - 47];
+      function axes({ x: domainX, y: domainY, xLabel, yLabel, xTicks, yTicks, bounds = plotBounds }) {
+        const [left, top, right, bottom] = bounds;
+        const x = value => left + (value - domainX[0]) * (right - left) / (domainX[1] - domainX[0]);
+        const y = value => bottom - (value - domainY[0]) * (bottom - top) / (domainY[1] - domainY[0]);
+        for (const value of yTicks ?? ticks(domainY)) {
+          path([[left, y(value)], [right, y(value)]], 'line', { lineWidth: 1 });
+          text(tick(value), left - 6, y(value), { align: 'right', size: 10 });
+        }
+        for (const value of xTicks ?? ticks(domainX, width < 420 ? 4 : 6)) {
+          path([[x(value), top], [x(value), bottom]], 'line', { lineWidth: 1 });
+          text(tick(value), x(value), bottom + 13, { align: 'center', size: 10 });
+        }
+        path([[left, top], [left, bottom], [right, bottom]], 'ink-2', { lineWidth: 1 });
+        if (yLabel) text(yLabel, left, top - 13);
+        if (xLabel) text(xLabel, (left + right) / 2, bottom + 32, { align: 'center' });
+        const project = points => points.map(([px, py]) => [x(px), y(py)]);
+        function clip(draw) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(left, top, right - left, bottom - top);
+          ctx.clip();
+          draw();
+          ctx.restore();
+        }
+        return {
+          x, y,
+          line: (points, color, style) => clip(() => path(project(points), color, style)),
+          area: (points, color = 'green') => clip(() => path(project(points), color, { fill: true, alpha: .19 })),
+          dot: (px, py, radius, color, alpha) => clip(() => dot(x(px), y(py), radius, color, alpha)),
+          bars: (bars, color = 'green', alpha = .66) => clip(() => {
+            for (const [x0, x1, value] of bars) {
+              rect(x(x0) + .7, Math.min(y(0), y(value)), Math.max(.5, x(x1) - x(x0) - 1.4), Math.abs(y(0) - y(value)), color, alpha);
+            }
+          })
+        };
+      }
+      return { width, height, rect, text, path, dot, axes, plotBounds };
+    }
+
+    const slider = (key, label, value, min, max, step = 1, format = tick) => ({ key, label, value, min, max, step, format, type: 'slider' });
+    const select = (key, label, value, choices) => ({ key, label, value, choices, type: 'select' });
+    const reroll = { key: 'seed', label: 'Lấy mẫu mới', value: 1837, type: 'action' };
+
+
+    function coinPlot(g, { p, n, seed }) {
+      const random = rng(seed);
+      let heads = 0;
+      const points = range(n, i => {
+        heads += +(random() < p);
+        return [i + 1, heads / (i + 1)];
+      });
+      const step = Math.ceil(n / (g.width < 420 ? 4 : 5));
+      const xTicks = range(Math.floor(n / step) + 1, i => i * step);
+      const plot = g.axes({ x: [0, n], y: [0, 1], xLabel: 'Số lần tung', yLabel: 'Tỷ lệ mặt ngửa', xTicks });
+      plot.area([[1, 0], ...points, [n, 0]]);
+      horizontal(plot, p, 0, n);
+      plot.line(points);
+      plot.dot(n, heads / n, 4);
+      return [['Mặt ngửa', heads + ' / ' + n], ['Tỷ lệ quan sát', percentage(heads / n)], ['Xác suất p (nét đứt)', percentage(p)]];
+    }
+
+    function conditionalPlot(g, { mode }) {
+      const groups = [
+        { count: 12, flagged: true, fraud: true }, { count: 12, flagged: true, fraud: false },
+        { count: 4, flagged: false, fraud: true }, { count: 72, flagged: false, fraud: false }
+      ];
+      const columns = 12;
+      const cell = Math.min(26, (g.width - 24) / columns, (g.height - 70) / 9);
+      const startX = (g.width - cell * columns) / 2;
+      const startY = 28;
+      let index = 0;
+      for (const group of groups) {
+        for (let i = 0; i < group.count; i++, index++) {
+          const x = startX + index % columns * cell;
+          const y = startY + Math.floor(index / columns) * cell;
+          const alpha = mode === 'flagged' && !group.flagged ? .18 : 1;
+          g.rect(x + 1, y + 1, cell - 3, cell - 3, group.flagged ? 'green-hi' : 'line', alpha * .38);
+          if (group.fraud) g.dot(x + cell / 2 - .5, y + cell / 2 - .5, cell * .2, 'ink', alpha);
+        }
+      }
+      g.text('Chấm = gian lận  /  Ô xanh = gắn cờ', g.width / 2, startY + 9 * cell + 16, { align: 'center', size: 10 });
+      const visible = groups.filter(group => mode === 'all' || group.flagged);
+      const total = sum(visible.map(group => group.count));
+      const fraud = sum(visible.filter(group => group.fraud).map(group => group.count));
+      return [['Gian lận trong nhóm đang xem', fraud + ' / ' + total], ['Xác suất', percentage(fraud / total)]];
+    }
+
+    function bayesPlot(g, { prevalence, falseRate }) {
+      const { fraud, legitimate, tp, fp, precision } = bayesCounts(prevalence / 100, falseRate / 100);
+      const left = 16;
+      const right = g.width - 16;
+      const width = right - left;
+      function split(title, first, second, y, firstLabel, secondLabel) {
+        const fraction = first / (first + second);
+        g.text(title, left, y);
+        g.rect(left, y + 15, width, 24, 'line');
+        g.rect(left, y + 15, width * fraction, 24, 'green-hi');
+        g.text(firstLabel + ' ' + countText(first), left, y + 56, { size: 10, color: 'green' });
+        g.text(secondLabel + ' ' + countText(second), right, y + 56, { size: 10, align: 'right' });
+      }
+      split('Tất cả giao dịch', fraud, legitimate, 50, 'Gian lận', 'Hợp lệ');
+      split('Chỉ xét giao dịch bị gắn cờ', tp, fp, 148, 'Cờ đúng', 'Cờ nhầm');
+      return [['Recall cố định', '90%'], ['Precision P(gian lận | cờ)', percentage(precision)]];
+    }
+
+    function binomialPlot(g, { n, p }, moments = false) {
+      const masses = binomial(n, p);
+      const plot = g.axes({ x: [-.6, n + .6], y: [0, 1], xLabel: 'Số thành công k', yLabel: 'P(K = k)',
+        xTicks: n <= 6 ? range(n + 1, i => i) : ticks([0, n], 5).filter(Number.isInteger) });
+      const mu = n * p;
+      const variance = n * p * (1 - p);
+      const sigma = Math.sqrt(variance);
+      if (moments) plot.area([[mu - sigma, 0], [mu - sigma, 1], [mu + sigma, 1], [mu + sigma, 0]]);
+      plot.bars(masses.map((mass, k) => [k - .36, k + .36, mass]));
+      if (moments) {
+        vertical(plot, mu, 0, 1, 'ink');
+        return [['Kỳ vọng E[K]', number(mu)], ['Phương sai Var(K)', number(variance)], ['Độ lệch chuẩn', number(sigma)]];
+      }
+      const peak = Math.max(...masses);
+      const modes = masses.flatMap((mass, k) => Math.abs(mass - peak) < 1e-12 ? [k] : []);
+      return [['Cột cao nhất', 'k = ' + modes.join(' và ') + ' · ' + percentage(peak)], ['Tổng xác suất', percentage(sum(masses))]];
+    }
+
+    function normalPlot(g, { mu, sigma }) {
+      const density = x => pdf(x, mu, sigma);
+      const plot = g.axes({ x: [-9, 9], y: [0, .65], xLabel: 'Giá trị x', yLabel: 'Mật độ', yTicks: [0, .2, .4, .6] });
+      shade(plot, density, mu - sigma, mu + sigma);
+      plot.line(curve(density, -9, 9));
+      vertical(plot, mu, 0, density(mu), 'ink-2');
+      return [['Tâm μ', number(mu, 1)], ['Bề rộng dải μ ± σ', number(2 * sigma, 1)], ['Diện tích tô', number(100 * (cdf(1) - cdf(-1))) + '%']];
+    }
+
+    function cdfPlot(g, { cutoff }) {
+      const low = -5;
+      const high = 5;
+      const [left, top, right, bottom] = g.plotBounds;
+      const mid = (top + bottom) / 2;
+      const density = g.axes({ x: [low, high], y: [0, .45], yTicks: [0, .2, .4], xTicks: [], yLabel: 'PDF · mật độ', bounds: [left, top, right, mid - 13] });
+      const cumulative = g.axes({ x: [low, high], y: [0, 1], yTicks: [0, .5, 1], xLabel: 'Ngưỡng x', yLabel: 'CDF · xác suất', bounds: [left, mid + 20, right, bottom] });
+      const probability = cdf(cutoff);
+      shade(density, pdf, low, cutoff);
+      density.line(curve(pdf, low, high));
+      vertical(density, cutoff, 0, pdf(cutoff), 'ink-2');
+      cumulative.line(curve(cdf, low, high));
+      vertical(cumulative, cutoff, 0, probability);
+      horizontal(cumulative, probability, low, cutoff, 'green');
+      cumulative.dot(cutoff, probability, 4);
+      return [['Mật độ f(x)', number(pdf(cutoff), 4)], ['Xác suất P(X ≤ x)', number(probability, 5)]];
+    }
+
+    function histogramPlot(g, { bins, bandwidth, shape }) {
+      const random = rng(5483);
+      const xs = range(260, i => shape === 'skew' ? 1 + 9 * (1 - (1 - random()) ** .25) : clamp((i < 140 ? 3.6 : 6.5) + .65 * normal(random), 0, 10));
+      const bars = histogram(xs, 0, 10, bins, true);
+      const kde = curve(x => mean(xs.map(value => pdf(x, value, bandwidth))), 0, 10);
+      const top = Math.max(.50, ...bars.map(([, , value]) => value * 1.06), ...kde.map(([, y]) => y * 1.06));
+      const plot = g.axes({ x: [0, 10], y: [0, top], xLabel: 'Giá trị quan sát', yLabel: 'Mật độ' });
+      plot.bars(bars, 'green-hi', .35);
+      plot.line(kde);
+      return [['Quan sát', xs.length], ['Cột', 'Histogram'], ['Đường', 'KDE']];
+    }
+
+    function boxPlot(g, { extreme }) {
+      const groups = [[5, 8, 9, 11, 12, 12, 14, 16, 17, 18, 19, 22, extreme], [7, 10, 12, 14, 14, 16, 19, 20, 21, 25, 26, 29, 30]];
+      const plot = g.axes({ x: [0, 65], y: [0, 3], yTicks: [], xLabel: 'Độ trễ (ms)' });
+      const summaries = groups.map(boxSummary);
+      summaries.forEach(({ q1, median, q3, low, high, out }, i) => {
+        const y = 2 - i;
+        const color = i === 0 ? 'green' : 'ink-2';
+        const outline = [[q1, y - .18], [q1, y + .18], [q3, y + .18], [q3, y - .18], [q1, y - .18]];
+        plot.area(outline, color);
+        plot.line(outline, color);
+        plot.line([[low, y], [q1, y]], color);
+        plot.line([[q3, y], [high, y]], color);
+        for (const value of [low, median, high]) plot.line([[value, y - .18], [value, y + .18]], color);
+        for (const x of out) plot.dot(x, y, 4, color);
+        groups[i].forEach((x, j) => plot.dot(x, y - .31 - j % 2 * .06, 2, color, .57));
+        g.text(i === 0 ? 'A' : 'B', plot.x(0) - 12, plot.y(y), { align: 'right', color });
+      });
+      const a = summaries[0];
+      return [['Mean A', number(mean(groups[0]), 1) + ' ms'], ['Median A', number(a.median, 1) + ' ms'],
+        ['IQR A', number(a.iqr, 1) + ' ms'], ['Ngoài hàng rào A', a.out.length]];
+    }
+
+    function scatterPlot(g, { shape, strength }) {
+      const random = rng(819);
+      const pairs = range(53, i => {
+        const x = (i - 26) / 9;
+        const noise = clamp(normal(random), -2.7, 2.7);
+        return [x, shape === 'curve' ? x ** 2 : (shape === 'negative' ? -1 : 1) * x * strength + noise];
+      });
+      const plot = g.axes({ x: [-3.2, 3.2], y: [-9, 10], xLabel: 'Đặc trưng x', yLabel: 'Giá trị y' });
+      for (const [x, y] of pairs) plot.dot(x, y, 3, 'green', .7);
+      return [['Pearson r', number(pearson(pairs))], ['Số cặp', pairs.length]];
+    }
+
+    function heatmapPlot(g, { strength }) {
+      const random = rng(2087);
+      const names = ['x₁', 'x₂', 'x₃', 'x₄'];
+      const rows = range(180, () => {
+        const x = normal(random);
+        return [x, strength * x + Math.sqrt(1 - strength ** 2) * normal(random), -.8 * x + .6 * normal(random), normal(random)];
+      });
+      const matrix = names.map((_, i) => names.map((_, j) => pearson(rows.map(row => [row[i], row[j]]))));
+      const cell = Math.min((g.width - 52) / 4, (g.height - 57) / 4);
+      const left = (g.width - 4 * cell) / 2 + 6;
+      const top = 24;
+      matrix.forEach((row, i) => {
+        g.text(names[i], left - 9, top + (i + .5) * cell, { align: 'right' });
+        g.text(names[i], left + (i + .5) * cell, top - 11, { align: 'center' });
+        row.forEach((value, j) => {
+          const x = left + j * cell;
+          const y = top + i * cell;
+          g.rect(x + 1, y + 1, cell - 2, cell - 2, value < 0 ? 'ink' : 'green-hi', .27 * Math.abs(value));
+          g.text(number(value), x + cell / 2, y + cell / 2, { align: 'center', color: 'ink' });
+        });
+      });
+      g.text('− Xám      0 Nhạt      + Xanh', g.width / 2, top + 4 * cell + 17, { align: 'center', size: 10 });
+      return [['Pearson r(x₁, x₂)', number(matrix[0][1])], ['Quan sát', rows.length]];
+    }
+
+    function lagPlot(g, { shape, lag, view, seed }) {
+      const random = rng(seed);
+      let last = 0;
+      const values = range(180, i => {
+        const noise = normal(random);
+        if (shape === 'seasonal') return 1.65 * Math.sin(2 * Math.PI * i / 12) + .38 * noise;
+        if (shape === 'ar') {
+          last = .78 * last + .55 * noise;
+          return last;
+        }
+        return noise;
+      });
+      const pairs = values.slice(lag).map((y, i) => [values[i], y]);
+      if (view === 'pairs') {
+        const bound = Math.max(3, Math.ceil(Math.max(...values.map(Math.abs))));
+        const plot = g.axes({ x: [-bound, bound], y: [-bound, bound], xLabel: 'yₜ₋ₖ (giá trị trước)', yLabel: 'yₜ (giá trị hiện tại)' });
+        for (const [x, y] of pairs) plot.dot(x, y, 2.5, 'green', .54);
+      } else {
+        const plot = g.axes({ x: [.4, 24.6], y: [-1, 1], xLabel: 'Lag k', yLabel: 'ACF mẫu', xTicks: [1, 6, 12, 18, 24] });
+        plot.bars(range(24, i => [i + .7, i + 1.3, acf(values, i + 1)]), 'ink-2', .50);
+        plot.bars([[lag - .3, lag + .3, acf(values, lag)]]);
+        horizontal(plot, 0, .4, 24.6);
+      }
+      return [['Cặp ở lag ' + lag, pairs.length], ['Pearson r của các cặp', number(pearson(pairs))], ['ACF mẫu (' + lag + ')', number(acf(values, lag))]];
+    }
+
+    function qqPlot(g, { shape, seed }) {
+      const random = rng(seed);
+      const ys = sortNumbers(range(100, () => {
+        if (shape === 'skew') return -Math.log(1 - random()) - 1;
+        if (shape === 'tails') return normal(random) / Math.sqrt(Math.max(1e-12, sum(range(3, () => normal(random) ** 2))));
+        return normal(random);
+      }));
+      const xs = range(ys.length, i => inverseNormal((i + .5) / ys.length));
+      const q1 = quantile(ys, .25);
+      const q3 = quantile(ys, .75);
+      const slope = (q3 - q1) / (2 * inverseNormal(.75));
+      const center = (q1 + q3) / 2;
+      const plot = g.axes({ x: [-3, 3], y: [Math.min(-3, Math.floor(ys[0])), Math.max(3, Math.ceil(ys.at(-1)))],
+        xLabel: 'Phân vị chuẩn tắc', yLabel: 'Phân vị mẫu' });
+      plot.line([[-3, center - 3 * slope], [3, center + 3 * slope]], 'ink-2', dashed);
+      ys.forEach((y, i) => plot.dot(xs[i], y, 3, 'green', .67));
+      return [['Quan sát', ys.length], ['Đường tham chiếu', 'Q1 → Q3']];
+    }
+
+    function contourPlot(g, { rho }) {
+      const [left, top, right, bottom] = g.plotBounds;
+      const edge = Math.min(right - left - 8, bottom - top);
+      const center = (left + right) / 2;
+      const plot = g.axes({ x: [-8, 8], y: [-8, 8], xLabel: 'Tham số x', yLabel: 'Tham số y',
+        bounds: [center - edge / 2, top, center + edge / 2, bottom], xTicks: [-8, -4, 0, 4, 8], yTicks: [-8, -4, 0, 4, 8] });
+      const levels = [1, 2, 4, 8, 12];
+      levels.forEach((level, i) => {
+        const points = range(161, j => {
+          const theta = 2 * Math.PI * j / 160;
+          const u = Math.sqrt(level / (1 + rho)) * Math.cos(theta);
+          const v = Math.sqrt(level / (1 - rho)) * Math.sin(theta);
+          return [(u + v) / Math.SQRT2, (u - v) / Math.SQRT2];
+        });
+        plot.line(points, 'green', { alpha: 1 - i * .1, lineWidth: 1.8 });
+        plot.dot(Math.sqrt(level), 0, 2.3, 'green');
+      });
+      plot.dot(0, 0, 3.8, 'ink');
+      return [['Mức J, từ trong ra', levels.join(' · ')], ['Tỷ lệ độ cong lớn/nhỏ', number((1 + Math.abs(rho)) / (1 - Math.abs(rho)), 1) + '×']];
+    }
+
+
+    function cltPlot(g, { n, scale, seed }) {
+      const random = rng(seed);
+      const standardized = scale === 'standard';
+      const values = range(900, () => {
+        const average = mean(range(n, () => -Math.log(1 - random())));
+        return standardized ? (average - 1) * Math.sqrt(n) : average;
+      });
+      const [low, high] = standardized ? [-4, 5] : [0, 5];
+      const bars = histogram(values, low, high, 30, true);
+      const sigma = 1 / Math.sqrt(n);
+      const density = standardized ? pdf : x => pdf(x, 1, sigma);
+      const top = 1.10 * Math.max(density(standardized ? 0 : 1), ...bars.map(([, , h]) => h));
+      const plot = g.axes({ x: [low, high], y: [0, top], xLabel: standardized ? 'Trung bình mẫu chuẩn hóa' : 'Trung bình mẫu x̄', yLabel: 'Mật độ' });
+      plot.bars(bars, 'green-hi', .5);
+      plot.line(curve(density, low, high), 'ink-2', dashed);
+      const outside = values.filter(x => x < low || x > high).length;
+      return [['Số mẫu độc lập', values.length], ['SE lý thuyết của x̄', number(sigma, 3)], ['Nét đứt', 'Đường chuẩn'], ['Ngoài vùng vẽ', outside]];
+    }
+
+    function confidencePlot(g, { n, level, seed }) {
+      const random = rng(seed);
+      const radius = inverseNormal((1 + level / 100) / 2) / Math.sqrt(n);
+      const means = range(32, () => mean(range(n, () => normal(random))));
+      const domain = Math.ceil(2 * Math.max(2, ...means.map(avg => Math.abs(avg) + radius))) / 2;
+      const plot = g.axes({ x: [-domain, domain], y: [0, 33], yTicks: [], xLabel: 'Giá trị μ', yLabel: '32 mẫu độc lập' });
+      vertical(plot, 0, 0, 33, 'ink');
+      let covered = 0;
+      means.forEach((avg, i) => {
+        const hit = Math.abs(avg) <= radius;
+        covered += +hit;
+        const y = 32 - i;
+        plot.line([[avg - radius, y], [avg + radius, y]], hit ? 'green' : 'ink-2', hit ? { alpha: .8, lineWidth: 1.5 } : { dash: [3, 3], lineWidth: 1.7 });
+        plot.dot(avg, y, 2.1, hit ? 'green' : 'ink');
+      });
+      return [['Chứa μ = 0', covered + ' / ' + means.length], ['Phủ quan sát', percentage(covered / means.length)], ['Nửa độ rộng', number(radius, 3)], ['Nét đứt ngang', 'Khoảng hụt']];
+    }
+
+    const bootstrapData = [40, 45, 49, 55, 59, 61, 64, 67, 70, 75, 78, 82, 93, 99, 112, 142, 186, 230];
+    function bootstrapPlot(g, { statistic, seed }) {
+      const random = rng(seed);
+      const n = bootstrapData.length;
+      const compute = statistic === 'mean' ? mean : xs => quantile(sortNumbers(xs), .5);
+      const resamples = sortNumbers(range(800, () => compute(range(n, () => bootstrapData[Math.floor(random() * n)]))));
+      const original = compute(bootstrapData);
+      const low = quantile(resamples, .025);
+      const high = quantile(resamples, .975);
+      const bars = histogram(resamples, 35, 240, 40);
+      const top = 1.12 * Math.max(...bars.map(([, , count]) => count));
+      const plot = g.axes({ x: [35, 240], y: [0, top], xLabel: 'Thống kê lấy mẫu lại (ms)', yLabel: 'Số lần' });
+      plot.area([[low, 0], [low, top], [high, top], [high, 0]]);
+      plot.bars(bars);
+      vertical(plot, original, 0, top, 'ink');
+      return [['Thống kê mẫu gốc (nét đứt)', number(original, 1) + ' ms'],
+        ['Khoảng percentile 95%', number(low, 1) + ' đến ' + number(high, 1) + ' ms'], ['Mẫu lấy lại', resamples.length]];
+    }
+
+    function hypothesisPlot(g, { z, alpha }) {
+      const p = twoSidedP(z);
+      const absZ = Math.abs(z);
+      const plot = g.axes({ x: [-5, 5], y: [0, .45], xLabel: 'Thống kê Z', yLabel: 'Mật độ dưới H₀' });
+      shade(plot, pdf, -5, -absZ);
+      shade(plot, pdf, absZ, 5);
+      plot.line(curve(pdf, -5, 5));
+      vertical(plot, z, 0, pdf(z), 'ink');
+      return [['p-value hai phía', number(p, 5)], ['Mức α', percentage(alpha / 100)], ['Quyết định', p <= alpha / 100 ? 'Bác bỏ H₀' : 'Chưa bác bỏ H₀']];
+    }
+
+    function powerPlot(g, { delta, n }) {
+      const low = -5;
+      const high = 12;
+      const shift = delta * Math.sqrt(n);
+      const alternative = x => pdf(x, shift);
+      const plot = g.axes({ x: [low, high], y: [0, .45], xLabel: 'Thống kê Z', yLabel: 'Mật độ' });
+      shade(plot, alternative, low, -critical95);
+      shade(plot, alternative, critical95, high);
+      plot.line(curve(alternative, low, high));
+      plot.line(curve(pdf, low, high), 'ink-2', dashed);
+      vertical(plot, -critical95, 0, .42, 'ink-2');
+      vertical(plot, critical95, 0, .42, 'ink-2');
+      const power = testPower(delta, n);
+      return [['Power', power > .999 ? '>99,9%' : percentage(power)], ['Trung bình Z khi có hiệu ứng', number(shift)],
+        ['Mức α cố định', '5%'], ['Đường chuông nét đứt', 'H₀']];
+    }
+
+    function likelihoodPlot(g, { successes }) {
+      const n = 20;
+      const estimate = successes / n;
+      const likelihood = p => relativeLikelihood(successes, n, p);
+      const plot = g.axes({ x: [0, 1], y: [0, 1.08], xLabel: 'Xác suất chuyển đổi p', yLabel: 'L(p) / L(p̂)' });
+      shade(plot, likelihood, 0, 1);
+      plot.line(curve(likelihood, 0, 1));
+      vertical(plot, estimate, 0, 1, 'ink');
+      plot.dot(estimate, 1, 4.5);
+      return [['Chuyển đổi', successes + ' / ' + n], ['MLE p̂', percentage(estimate)]];
+    }
+
+    function regressionPlot(g, { curvature, view }) {
+      const random = rng(1490);
+      const rows = range(48, i => {
+        const x = (i - 23.5) / 8;
+        return [x, 2 + 1.2 * x + curvature * x ** 2 + .55 * clamp(normal(random), -2.6, 2.6)];
+      });
+      const avgX = mean(rows.map(([x]) => x));
+      const avgY = mean(rows.map(([, y]) => y));
+      const slope = sum(rows.map(([x, y]) => (x - avgX) * (y - avgY))) / sum(rows.map(([x]) => (x - avgX) ** 2));
+      const intercept = avgY - slope * avgX;
+      const predict = x => intercept + slope * x;
+      const errors = rows.map(([x, y]) => [predict(x), y - predict(x)]);
+      if (view === 'residual') {
+        const plot = g.axes({ x: [-2, 10], y: [-6, 9], xLabel: 'Giá trị dự đoán ŷ', yLabel: 'Phần dư y − ŷ' });
+        horizontal(plot, 0, -2, 10);
+        errors.forEach(([x, e]) => plot.dot(x, e, 3, 'green', .7));
+      } else {
+        const plot = g.axes({ x: [-3.2, 3.2], y: [-3, 17], xLabel: 'Đặc trưng x', yLabel: 'Giá trị quan sát y' });
+        plot.line([[-3.2, predict(-3.2)], [3.2, predict(3.2)]], 'ink-2', dashed);
+        rows.forEach(([x, y]) => plot.dot(x, y, 3, 'green', .73));
+      }
+      return [['RMSE trên mẫu fit', number(Math.sqrt(mean(errors.map(([, e]) => e ** 2))))], ['Độ dốc OLS', number(slope)], ['Quan sát', rows.length]];
+    }
+
+    const logistic = x => 1 / (1 + Math.exp(-x));
+    const scores = range(200, i => {
+      const label = i >= 100;
+      const z = inverseNormal(((i % 100) + .5) / 100);
+      return [logistic((label ? .9 : -.9) + z), label];
+    });
+    const scoreThresholds = [1, ...new Set(scores.map(([score]) => score).sort((a, b) => b - a)), 0];
+
+    function drawMatrix(g, counts) {
+      const width = Math.min(430, g.width - 22);
+      const left = (g.width - width) / 2;
+      const column = (width - 66) / 2;
+      const height = 67;
+      const entries = [['TP', counts.tp], ['FN', counts.fn], ['FP', counts.fp], ['TN', counts.tn]];
+      g.text('Dự đoán có', left + 66 + column / 2, 40, { align: 'center', size: 10 });
+      g.text('Dự đoán không', left + 66 + column * 1.5, 40, { align: 'center', size: 10 });
+      g.text('Thật: có', left, 57 + height / 2, { size: 10 });
+      g.text('Thật: không', left, 57 + height * 1.5, { size: 10 });
+      entries.forEach(([label, count], i) => {
+        const x = left + 66 + i % 2 * column;
+        const y = 57 + Math.floor(i / 2) * height;
+        const correct = label === 'TP' || label === 'TN';
+        g.rect(x + 1, y + 1, column - 2, height - 2, correct ? 'green-hi' : 'ink-2', .14);
+        g.text(label, x + column / 2, y + 19, { align: 'center', size: 10 });
+        g.text(countText(count), x + column / 2, y + 43, { size: 19, color: correct ? 'green' : 'ink', align: 'center' });
+      });
+    }
+    function classificationPlot(g, { threshold, balance, view }) {
+      const multiplier = Number(balance);
+      const rows = scores.map(([score, label]) => [score, label, label ? 1 : multiplier]);
+      const current = confusion(rows, threshold);
+      const baseRate = 1 / (multiplier + 1);
+      if (view === 'matrix') {
+        drawMatrix(g, current);
+      } else {
+        const pr = view === 'pr';
+        const plot = g.axes({ x: [0, 1], y: [0, 1], xLabel: pr ? 'Recall (TPR)' : 'False positive rate', yLabel: pr ? 'Precision' : 'True positive rate' });
+        const point = ({ recall, fpr, precision }) => pr ? [recall, precision] : [fpr, recall];
+        const points = scoreThresholds.map(value => point(confusion(rows, value))).filter(([, y]) => Number.isFinite(y));
+        plot.line(pr ? [[0, baseRate], [1, baseRate]] : [[0, 0], [1, 1]], 'ink-2', dashed);
+        plot.line(points);
+        const [x, y] = point(current);
+        if (Number.isFinite(y)) {
+          plot.dot(x, y, 6, 'surface');
+          plot.dot(x, y, 4.5);
+        }
+      }
+      return [['TP / FP / FN / TN', [current.tp, current.fp, current.fn, current.tn].map(countText).join(' / ')],
+        ['Recall', percentage(current.recall)], ['Precision', Number.isFinite(current.precision) ? percentage(current.precision) : 'Không xác định'],
+        ['FPR', percentage(current.fpr)], ['Tỷ lệ dương tính', percentage(baseRate)]];
+    }
+
+    function calibrationPlot(g, { mode, seed }) {
+      const random = rng(seed);
+      const bins = range(10, () => ({ predictions: 0, positives: 0, count: 0 }));
+      let squaredError = 0;
+      let total = 0;
+      for (let i = 0; i < 10; i++) {
+        const truth = (i + .5) / 10;
+        const factor = mode === 'over' ? 2.5 : mode === 'under' ? .42 : 1;
+        const forecast = logistic(factor * Math.log(truth / (1 - truth)));
+        const bin = bins[Math.min(9, Math.floor(forecast * 10))];
+        const count = 65 + (5 - Math.abs(i - 4)) * 20;
+        for (let j = 0; j < count; j++) {
+          const label = +(random() < truth);
+          bin.count++;
+          bin.predictions += forecast;
+          bin.positives += label;
+          squaredError += (forecast - label) ** 2;
+          total++;
+        }
+      }
+      const plot = g.axes({ x: [0, 1], y: [0, 1], xLabel: 'Xác suất dự đoán trung bình', yLabel: 'Tỷ lệ dương tính quan sát' });
+      plot.line([[0, 0], [1, 1]], 'ink-2', dashed);
+      const nonempty = bins.filter(bin => bin.count);
+      for (const { count, predictions, positives } of nonempty) plot.dot(predictions / count, positives / count, 2 + .37 * Math.sqrt(count), 'green', .78);
+      return [['Brier score', number(squaredError / total, 3)], ['Nhóm có dữ liệu', nonempty.length], ['Quan sát', total]];
+    }
+
+    function abPlot(g, { n, delta }) {
+      const result = abInterval(n, delta);
+      const plot = g.axes({ x: [-8, 11], y: [0, 1], yTicks: [], xTicks: [-8, -4, 0, 4, 8], xLabel: 'Chênh lệch B − A (điểm phần trăm)' });
+      vertical(plot, 0, 0, 1, 'ink-2');
+      vertical(plot, 1, 0, 1);
+      const [low, effect, high] = [result.low, result.delta, result.high].map(value => 100 * value);
+      plot.line([[low, .47], [high, .47]], 'green', { lineWidth: 4 });
+      for (const endpoint of [low, high]) plot.line([[endpoint, .42], [endpoint, .52]], 'green');
+      plot.dot(effect, .47, 6);
+      g.text('0 · Không đổi', plot.x(0) - 6, plot.y(.88), { align: 'right', size: 10 });
+      g.text('+1 · Mức đáng làm', plot.x(1) + 6, plot.y(.88), { size: 10, color: 'green' });
+      return [['A', percentage(result.a) + ' (' + countText(result.conversionsA) + ')'], ['B', percentage(result.b) + ' (' + countText(result.conversionsB) + ')'],
+        ['Hiệu ứng', number(effect) + ' đpt'], ['Khoảng 95%', number(low) + ' đến ' + number(high) + ' đpt']];
+    }
+
+
+    const labs = {
+      'law-of-large-numbers': {
+        controls: [slider('p', 'Xác suất p', .5, 0, 1, .01, percentage), slider('n', 'Số lần tung', 250, 10, 1200), reroll],
+        render: coinPlot
+      },
+      'conditional-probability': {
+        controls: [select('mode', 'Tổng thể đang xét', 'all', { all: 'Tất cả giao dịch', flagged: 'Chỉ nhóm gắn cờ' })],
+        render: conditionalPlot
+      },
+      bayes: {
+        controls: [slider('prevalence', 'Tỷ lệ gian lận (%)', .1, .1, 20, .1), slider('falseRate', 'Tỷ lệ gắn cờ nhầm (%)', 5, .1, 25, .1)],
+        render: bayesPlot
+      },
+      binomial: {
+        controls: [slider('n', 'Số phép thử n', 12, 1, 32), slider('p', 'Xác suất p', .35, 0, 1, .01, percentage)],
+        render: binomialPlot
+      },
+      'expectation-variance': {
+        controls: [slider('n', 'Số phép thử n', 14, 1, 32), slider('p', 'Xác suất p', .5, 0, 1, .01, percentage)],
+        render: (graphics, state) => binomialPlot(graphics, state, true)
+      },
+      'normal-distribution': {
+        controls: [slider('mu', 'Kỳ vọng μ', 0, -3, 3, .1), slider('sigma', 'Độ lệch chuẩn σ', 1, .65, 2.5, .05)],
+        render: normalPlot
+      },
+      'pdf-cdf': {
+        controls: [slider('cutoff', 'Ngưỡng x', .7, -3.5, 3.5, .05)],
+        render: cdfPlot
+      },
+      'histogram-kde': {
+        controls: [select('shape', 'Dữ liệu', 'bimodal', { bimodal: 'Hai nhóm', skew: 'Lệch phải' }),
+          slider('bins', 'Số khoảng', 18, 5, 36), slider('bandwidth', 'Bandwidth', .45, .15, 2, .05)],
+        render: histogramPlot
+      },
+      'box-plot': {
+        controls: [slider('extreme', 'Điểm điều chỉnh ở nhóm A (ms)', 38, 14, 62)],
+        render: boxPlot
+      },
+      'scatter-correlation': {
+        controls: [select('shape', 'Quan hệ', 'curve', { curve: 'Chữ U', positive: 'Tuyến tính dương', negative: 'Tuyến tính âm' }),
+          slider('strength', 'Độ dốc', 1.3, 0, 2.1, .05)],
+        render: scatterPlot
+      },
+      'correlation-heatmap': {
+        controls: [slider('strength', 'Hệ số nối x₁ với x₂', .7, -.99, .99, .01)],
+        render: heatmapPlot
+      },
+      'lag-plot': {
+        controls: [select('shape', 'Loại chuỗi', 'seasonal', { seasonal: 'Mùa vụ 12 bước', ar: 'AR(1) dương', noise: 'Nhiễu trắng' }),
+          slider('lag', 'Độ trễ k', 12, 1, 24), select('view', 'Biểu đồ', 'pairs', { pairs: 'Lag Plot', acf: 'Autocorrelation (ACF)' }), reroll],
+        render: lagPlot
+      },
+      'qq-plot': {
+        controls: [select('shape', 'Phân phối sinh dữ liệu', 'normal', { normal: 'Chuẩn', skew: 'Lệch phải', tails: 'Đuôi dày (Student t, df = 3)' }), reroll],
+        render: qqPlot
+      },
+      'contour-plot': {
+        controls: [slider('rho', 'Hệ số chéo ρ', .7, -.88, .88, .01)],
+        render: contourPlot
+      },
+      'central-limit-theorem': {
+        controls: [slider('n', 'Cỡ mỗi mẫu n', 1, 1, 80),
+          select('scale', 'Trục ngang', 'standard', { standard: 'Trung bình chuẩn hóa', raw: 'Trung bình gốc' }), reroll],
+        render: cltPlot
+      },
+      'confidence-interval': {
+        controls: [slider('n', 'Cỡ mỗi mẫu n', 16, 4, 80), select('level', 'Mức tin cậy', '95', { 80: '80%', 90: '90%', 95: '95%', 99: '99%' }), reroll],
+        render: confidencePlot
+      },
+      bootstrap: {
+        controls: [select('statistic', 'Thống kê cần tính', 'mean', { mean: 'Mean', median: 'Median' }), { ...reroll, label: 'Chạy lại bootstrap' }],
+        render: bootstrapPlot
+      },
+      'hypothesis-test': {
+        controls: [slider('z', 'Giá trị Z quan sát', 2, -4, 4, .05), select('alpha', 'Mức ý nghĩa α', '5', { 1: '1%', 5: '5%', 10: '10%' })],
+        render: hypothesisPlot
+      },
+      'statistical-power': {
+        controls: [slider('delta', 'Hiệu ứng thật Δ', .35, 0, .7, .01), slider('n', 'Cỡ mẫu n', 40, 4, 100)],
+        render: powerPlot
+      },
+      likelihood: {
+        controls: [slider('successes', 'Số chuyển đổi trong 20 lượt', 6, 0, 20)],
+        render: likelihoodPlot
+      },
+      'regression-residuals': {
+        controls: [slider('curvature', 'Mức cong', .7, 0, 1.1, .05),
+          select('view', 'Biểu đồ', 'residual', { residual: 'Residual Plot', fit: 'Regression Fit' })],
+        render: regressionPlot
+      },
+      'roc-pr': {
+        controls: [slider('threshold', 'Ngưỡng gắn cờ', .50, 0, 1, .01),
+          select('balance', 'Tỷ lệ dương tính', '9', { 1: '50%', 9: '10%', 49: '2%' }),
+          select('view', 'Biểu đồ', 'pr', { matrix: 'Confusion Matrix', roc: 'ROC', pr: 'Precision–Recall' })],
+        render: classificationPlot
+      },
+      calibration: {
+        controls: [select('mode', 'Biến đổi xác suất', 'over', { over: 'Quá tự tin', balanced: 'Gần hiệu chỉnh đúng', under: 'Thiếu tự tin' }), reroll],
+        render: calibrationPlot
+      },
+      'ab-test': {
+        controls: [slider('n', 'Cỡ mẫu mỗi nhóm', 3000, 500, 10000, 500, countText),
+          slider('delta', 'Chênh lệch B − A (đpt)', 1.4, -3, 5, .2, value => number(value, 1))],
+        render: abPlot
+      }
+    };
+
+    // Navigation, language tooltips and the detail drawer.
+    const byId = id => document.getElementById(id);
+    const canvas = byId('plot');
+    const tooltip = byId('tooltip');
+    const drawer = byId('detail');
+    const mobile = matchMedia('(max-width: 760px)');
+    const catalogue = [];
+    const chapterNodes = [];
+    let activeIndex = -1;
+    let state = {};
+    let frame = 0;
+    let tooltipTarget = null;
+    let tooltipPinned = false;
+
+    function node(tag, label, attributes = {}) {
+      const element = document.createElement(tag);
+      if (label != null) element.textContent = label;
+      for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+      return element;
+    }
+    function frameRender() {
+      if (activeIndex < 0 || frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (!canvas.clientWidth) return;
+        const { lesson } = catalogue[activeIndex];
+        const metrics = labs[lesson.id].render(graphics(canvas), state);
+        const items = metrics.map(([label, value]) => {
+          const item = node('div');
+          item.append(node('dt', label), node('dd', value));
+          return item;
+        });
+        byId('metrics').replaceChildren(...items);
+      });
+    }
+    function updateAvailableControls() {
+      if (catalogue[activeIndex].lesson.id !== 'scatter-correlation') return;
+      const strength = byId('parameter-strength');
+      strength.disabled = state.shape === 'curve';
+      strength.parentElement.hidden = strength.disabled;
+    }
+    function buildControls(lab) {
+      state = Object.fromEntries(lab.controls.map(spec => [spec.key, spec.value]));
+      const controls = lab.controls.map(spec => {
+        if (spec.type === 'action') {
+          const button = node('button', spec.label, { class: 'button', type: 'button' });
+          button.addEventListener('click', () => {
+            state[spec.key] = (state[spec.key] + 2789) >>> 0;
+            frameRender();
+          });
+          return button;
+        }
+        const wrapper = node('div', null, { class: 'control' });
+        const id = 'parameter-' + spec.key;
+        const label = node('label', spec.label, { for: id });
+        const input = node(spec.type === 'slider' ? 'input' : 'select', null, { id });
+        let output;
+        if (spec.type === 'slider') {
+          input.type = 'range';
+          input.min = spec.min;
+          input.max = spec.max;
+          input.step = spec.step;
+          output = node('output', spec.format(spec.value), { for: id, class: 'mono', 'aria-hidden': 'true' });
+          label.append(output);
+          input.setAttribute('aria-valuetext', output.textContent);
+        } else {
+          input.append(...Object.entries(spec.choices).map(([value, text]) => node('option', text, { value })));
+        }
+        input.value = spec.value;
+        input.addEventListener(spec.type === 'slider' ? 'input' : 'change', () => {
+          state[spec.key] = spec.type === 'slider' ? input.valueAsNumber : input.value;
+          if (output) {
+            output.value = spec.format(state[spec.key]);
+            input.setAttribute('aria-valuetext', output.value);
+          }
+          updateAvailableControls();
+          frameRender();
+        });
+        wrapper.append(label, input);
+        return wrapper;
+      });
+      byId('controls').replaceChildren(...controls);
+      updateAvailableControls();
+    }
+    function setLink(element, lesson) {
+      element.hidden = !lesson;
+      if (lesson) element.href = '#' + lesson.id;
+      else element.removeAttribute('href');
+    }
+    function buildNavigation(chapters) {
+      for (const [i, chapter] of chapters.entries()) {
+        const group = node('details', null, { class: 'chapter' });
+        const title = node('summary', null, { 'data-translation': chapter.vi });
+        title.append(node('span', String(i + 1).padStart(2, '0'), { class: 'mono number' }), node('span', chapter.name, { lang: 'en' }));
+        const list = node('ol', null, { 'aria-label': chapter.goal });
+        for (const lesson of chapter.lessons) {
+          const link = node('a', lesson.name, { href: '#' + lesson.id, lang: 'en', 'data-translation': lesson.vi });
+          const item = node('li');
+          item.append(link);
+          list.append(item);
+          catalogue.push({ chapter, lesson, link, group });
+        }
+        group.append(title, list);
+        chapterNodes.push(group);
+        byId('chapters').append(group);
+      }
+    }
+    function focusLesson() {
+      if (mobile.matches) byId('path').open = false;
+      byId('lesson-title').focus({ preventScroll: true });
+      byId('lab').scrollIntoView({ block: 'start' });
+    }
+    function showLesson(index, focus = false) {
+      if (index !== activeIndex) {
+        hideTooltip();
+        if (drawer.open) drawer.close();
+        catalogue[activeIndex]?.link.removeAttribute('aria-current');
+        activeIndex = index;
+        const { lesson, chapter, link, group } = catalogue[index];
+        for (const entry of chapterNodes) {
+          entry.classList.toggle('active', entry === group);
+          entry.open = entry === group;
+        }
+        link.setAttribute('aria-current', 'step');
+        byId('path').querySelector('summary').textContent = 'Lộ trình · ' + (index + 1) + ' / ' + catalogue.length;
+        const label = node('button', chapter.name, { type: 'button', class: 'term', 'data-translation': chapter.vi, 'aria-expanded': 'false', lang: 'en' });
+        byId('lesson-chapter').replaceChildren(node('span', String(chapterNodes.indexOf(group) + 1).padStart(2, '0') + ' / '), label);
+        byId('term').textContent = lesson.name;
+        byId('term').dataset.translation = lesson.vi;
+        byId('synopsis').textContent = lesson.line;
+        canvas.setAttribute('aria-label', 'Biểu đồ mô phỏng ' + lesson.vi);
+        setLink(byId('previous'), catalogue[index - 1]?.lesson);
+        setLink(byId('next'), catalogue[index + 1]?.lesson);
+        buildControls(labs[lesson.id]);
+        frameRender();
+      }
+      if (focus) focusLesson();
+    }
+    const indexForHash = hash => catalogue.findIndex(({ lesson }) => '#' + lesson.id === hash);
+    function selectFromLink(event) {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const hash = link.getAttribute('href');
+      const index = indexForHash(hash);
+      if (index < 0) return;
+      event.preventDefault();
+      if (location.hash !== hash) history.pushState(null, '', hash);
+      showLesson(index, true);
+    }
+    function openDrawer() {
+      hideTooltip();
+      const { lesson } = catalogue[activeIndex];
+      const fields = { 'detail-title': 'name', 'detail-vi': 'vi', 'detail-body': 'detail', 'detail-use': 'use', 'detail-question': 'question', 'detail-answer': 'answer' };
+      for (const [id, key] of Object.entries(fields)) byId(id).textContent = lesson[key];
+      byId('answer').open = false;
+      drawer.showModal();
+      drawer.scrollTop = 0;
+    }
+    function hideTooltip() {
+      if (tooltipTarget) {
+        tooltipTarget.removeAttribute('aria-describedby');
+        if (tooltipTarget.matches('.term')) tooltipTarget.setAttribute('aria-expanded', 'false');
+      }
+      tooltipTarget = null;
+      tooltipPinned = false;
+      tooltip.hidden = true;
+    }
+    function showTooltip(target, pinned = false) {
+      hideTooltip();
+      tooltipTarget = target;
+      tooltipPinned = pinned;
+      tooltip.textContent = target.dataset.translation;
+      tooltip.hidden = false;
+      target.setAttribute('aria-describedby', 'tooltip');
+      if (target.matches('.term')) target.setAttribute('aria-expanded', 'true');
+      const rect = target.getBoundingClientRect();
+      const x = clamp(rect.left, 12, innerWidth - tooltip.offsetWidth - 12);
+      const y = rect.bottom + 8 + tooltip.offsetHeight > innerHeight ? Math.max(8, rect.top - tooltip.offsetHeight - 8) : rect.bottom + 8;
+      tooltip.style.left = x + 'px';
+      tooltip.style.top = y + 'px';
+    }
+
+    const themeButton = byId('theme');
+    function syncThemeButton() {
+      const dark = document.documentElement.classList.contains('dark');
+      themeButton.setAttribute('aria-pressed', String(dark));
+      themeButton.textContent = dark ? '☼' : '◐';
+      frameRender();
+    }
+    function applyPreference() {
+      applyTheme(savedTheme() || (themePreference.matches ? 'dark' : 'light'));
+      syncThemeButton();
+    }
+    themeButton.addEventListener('click', () => {
+      const theme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      try { localStorage.setItem('hub-theme', theme); } catch {}
+      applyTheme(theme);
+      syncThemeButton();
+    });
+    themePreference.addEventListener('change', () => { if (!savedTheme()) applyPreference(); });
+    addEventListener('storage', event => { if (event.key === 'hub-theme' || event.key === null) applyPreference(); });
+    syncThemeButton();
+
+    mobile.addEventListener('change', () => { byId('path').open = !mobile.matches; });
+    addEventListener('hashchange', () => { if (catalogue.length) showLesson(Math.max(0, indexForHash(location.hash))); });
+    document.addEventListener('click', event => {
+      selectFromLink(event);
+      const target = event.target.closest('.term[data-translation]');
+      if (target) {
+        if (tooltipTarget === target && tooltipPinned) hideTooltip();
+        else showTooltip(target, true);
+      } else {
+        hideTooltip();
+      }
+    });
+    document.addEventListener('pointerover', event => {
+      const target = event.target.closest('[data-translation]');
+      if (target && event.pointerType === 'mouse' && !tooltipPinned && tooltipTarget !== target) showTooltip(target);
+    });
+    document.addEventListener('pointerout', event => {
+      if (tooltipTarget && !tooltipPinned && tooltipTarget.contains(event.target) && !tooltipTarget.contains(event.relatedTarget)) hideTooltip();
+    });
+    document.addEventListener('focusin', event => {
+      const target = event.target.closest('[data-translation]');
+      if (target && target.matches(':focus-visible')) showTooltip(target);
+    });
+    document.addEventListener('focusout', event => { if (tooltipTarget === event.target) hideTooltip(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') hideTooltip(); });
+    addEventListener('scroll', hideTooltip, { passive: true });
+    addEventListener('resize', hideTooltip);
+    byId('learn').addEventListener('click', openDrawer);
+    drawer.addEventListener('click', event => {
+      if (event.target !== drawer) return;
+      const bounds = drawer.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right) drawer.close();
+    });
+    byId('reset').addEventListener('click', () => {
+      buildControls(labs[catalogue[activeIndex].lesson.id]);
+      frameRender();
+    });
+    new ResizeObserver(frameRender).observe(canvas);
+    if (document.fonts) document.fonts.ready.then(frameRender);
+
+    async function initialize() {
+      const notice = byId('notice');
+      if (location.protocol === 'file:') {
+        notice.textContent = 'Mở trang qua HTTP. Tại thư mục gốc của repo, chạy python3 -m http.server rồi mở localhost:8000/pages/probability-statistics.html.';
+        return;
+      }
+      try {
+        const response = await fetch('data/probability-statistics.json');
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        buildNavigation(await response.json());
+        byId('path').open = !mobile.matches;
+        byId('workspace').hidden = false;
+        showLesson(Math.max(0, indexForHash(location.hash)));
+        notice.hidden = true;
+      } catch (error) {
+        byId('workspace').hidden = true;
+        notice.textContent = 'Chưa tải được bài học. Vui lòng tải lại trang.';
+        console.error(error);
+      }
+    }
+    initialize();
+  </script>
+</body>
+</html>

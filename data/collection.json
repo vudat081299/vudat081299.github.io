@@ -168,6 +168,13 @@
               "tags": "Luis Serrano's 3 courses, retold in Vietnamese — determinants & eigenvectors, gradients & gradient descent, Bayes & distributions, maximum likelihood, confidence intervals & p-values"
             },
             {
+              "icon": "query_stats",
+              "name": "Probability & Statistics",
+              "desc": "Từ xác suất, phân phối và suy luận đến EDA, đánh giá mô hình và A/B test",
+              "href": "pages/probability-statistics.html",
+              "tags": "xác suất thống kê Bayes · PMF PDF CDF · histogram KDE · box plot · scatter · correlation heatmap · lag plot · ACF · Q–Q plot · contour · CLT · bootstrap · p-value · ROC · precision–recall · calibration"
+            },
+            {
               "key": "n",
               "icon": "model_training",
               "name": "Machine Learning & Deep Learning",
