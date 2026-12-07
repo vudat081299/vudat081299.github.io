@@ -2269,12 +2269,12 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
 <section class="chap" id="b4-2" data-stage="store" data-lec="4.2" data-short="Định lý CAP">
   <header class="chap-head">
     <h2>Định lý CAP — nhất quán, sẵn sàng, chịu phân hoạch</h2>
-    <p class="lede">Khi dữ liệu nằm trên nhiều máy và mạng giữa chúng có thể đứt, hệ phải chọn giữa trả lời ngay (A) và trả lời đúng (C); BASE và nhất quán cuối cùng là cách các hệ web chọn A.</p>
+    <p class="lede">Khi dữ liệu nằm trên nhiều máy và mạng giữa chúng có thể đứt, hệ phải chọn giữa trả lời ngay (A) và trả lời đúng (C); BASE và nhất quán cuối cùng là cách nhiều hệ web chọn A.</p>
   </header>
 
   <figure class="fig map">
     <p class="fig-t">Bản đồ bài · tam giác CAP</p>
-    <div class="canvas"><svg class="dg" viewBox="0 0 720 380" role="img" aria-label="Tam giác CAP: đỉnh C, A, P; cạnh CA là RDBMS một máy, cạnh CP là HBase, Bigtable, MongoDB, ZooKeeper, cạnh AP là Dynamo, Cassandra, Riak, CouchDB">
+    <div class="canvas"><svg class="dg" viewBox="0 0 720 380" role="img" aria-label="Tam giác CAP: đỉnh C, A, P; cạnh CA là RDBMS một máy, cạnh CP là HBase, Bigtable, MongoDB, ZooKeeper và cụm commit hai pha, cạnh AP là Dynamo, Cassandra, Riak, CouchDB">
       <path class="ln" d="M360 40 L130 300 L590 300 Z" style="stroke-width:2"/>
       <text class="t2 tc" x="360" y="196">Mạng đứt (P xảy ra)</text>
       <text class="t2 tc" x="360" y="214">→ chọn C hoặc A</text>
@@ -2285,33 +2285,34 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       <circle class="bxh" cx="130" cy="300" r="26"/><text class="ton tl tc" x="130" y="306">A</text>
       <circle class="bxh" cx="590" cy="300" r="26"/><text class="ton tl tc" x="590" y="306">P</text>
       <text class="tb" x="398" y="36">Consistency</text>
-      <text class="t2" x="398" y="54">mọi node thấy cùng dữ liệu</text>
+      <text class="t2" x="398" y="54">mọi lần đọc thấy bản mới nhất</text>
       <text class="tb tc" x="130" y="350">Availability</text>
       <text class="t3 tc" x="130" y="366">luôn trả lời</text>
       <text class="tb tc" x="590" y="350">Partition tolerance</text>
       <text class="t3 tc" x="590" y="366">chạy tiếp khi mạng đứt</text>
       <rect class="bx2" x="12" y="122" width="198" height="84" rx="8"/>
-      <text class="ta tb" x="24" y="143">CA · không chịu P</text>
-      <text class="t2" x="24" y="162">RDBMS một máy,</text>
-      <text class="t2" x="24" y="179">cụm commit hai pha (2PC)</text>
-      <text class="t3" x="24" y="196">(đứt mạng: 2PC chờ, mất A)</text>
-      <rect class="bxa" x="510" y="135" width="190" height="70" rx="8"/>
-      <text class="ta tb" x="522" y="156">CP · đứt mạng thì bỏ A</text>
-      <text class="t2" x="522" y="175">HBase, Bigtable,</text>
-      <text class="t2" x="522" y="192">MongoDB, ZooKeeper</text>
+      <text class="ta tb" x="24" y="143">CA · không có phân hoạch</text>
+      <text class="t2" x="24" y="162">RDBMS một máy</text>
+      <text class="t3" x="24" y="179">(không có mạng giữa</text>
+      <text class="t3" x="24" y="196">các bản sao để đứt)</text>
+      <rect class="bxa" x="510" y="126" width="190" height="88" rx="8"/>
+      <text class="ta tb" x="522" y="147">CP · đứt mạng thì bỏ A</text>
+      <text class="t2" x="522" y="166">HBase, Bigtable,</text>
+      <text class="t2" x="522" y="183">MongoDB, ZooKeeper,</text>
+      <text class="t2" x="522" y="200">cụm commit 2PC</text>
       <rect class="bxa" x="240" y="318" width="240" height="52" rx="8"/>
       <text class="ta tb tc" x="360" y="338">AP · đứt mạng thì bỏ C</text>
       <text class="t2 tc" x="360" y="358">Dynamo, Cassandra, Riak, CouchDB</text>
     </svg></div>
-    <figcaption>Hệ phân tán chia sẻ dữ liệu có tối đa hai trong ba tính chất. Commit hai pha (2PC): một máy điều phối cho mọi node cùng commit hoặc cùng huỷ; cụm 2PC nằm ở CA vì chỉ giữ được C và A khi mạng lành. Mạng ở quy mô lớn chắc chắn có lúc đứt, nên lựa chọn thực tế nằm trên hai cạnh <b>CP</b> và <b>AP</b>.</figcaption>
+    <figcaption>Khi mạng bị phân hoạch, hệ phân tán chia sẻ dữ liệu phải chọn giữa C và A; mạng lành thì có thể có cả hai. Commit hai pha (2PC): một máy điều phối cho mọi node cùng commit hoặc cùng huỷ; đứt mạng thì nó chờ, tức giữ C bỏ A, nên cụm 2PC nằm ở CP. Ô CA chỉ còn nghĩa với hệ không có phân hoạch như RDBMS một máy; mạng ở quy mô lớn chắc chắn có lúc đứt, nên lựa chọn thực tế nằm trên hai cạnh <b>CP</b> và <b>AP</b>.</figcaption>
   </figure>
 
   <h3 class="sec">Khái niệm cốt lõi</h3>
   <div class="keys two">
-    <article class="key"><h3><span class="ix">C</span>Consistency</h3><p>Mọi node thấy cùng dữ liệu (nhất quán chặt): mọi lần đọc thấy lần ghi đã xong gần nhất.</p></article>
-    <article class="key"><h3><span class="ix">A</span>Availability</h3><p>Hệ vẫn trả lời mọi yêu cầu khi có node sập, hay phần cứng, phần mềm đang nâng cấp. Trong chứng minh CAP: mọi node còn sống nhận yêu cầu đều phải trả lời, và trả lời lỗi không tính.</p></article>
+    <article class="key"><h3><span class="ix">C</span>Consistency</h3><p>Nhất quán chặt (linearizability): mọi lần đọc thấy lần ghi đã xong gần nhất, như thể chỉ có một bản dữ liệu.</p></article>
+    <article class="key"><h3><span class="ix">A</span>Availability</h3><p>Mọi node còn sống nhận yêu cầu đều phải trả lời (trả lời lỗi không tính), kể cả khi mạng đứt. Khác “sẵn sàng cao” theo % thời gian chạy: ZooKeeper, HBase sẵn sàng cao mà vẫn là CP.</p></article>
     <article class="key"><h3><span class="ix">P</span>Partition tolerance</h3><p>Hệ vẫn chạy khi mạng chia cụm thành các nhóm không liên lạc được với nhau.</p></article>
-    <article class="key"><h3><span class="ix">∴</span>Định lý</h3><p>Eric Brewer nêu ở PODC 2000; Gilbert và Lynch chứng minh năm 2002. Tối đa hai trong ba.</p></article>
+    <article class="key"><h3><span class="ix">∴</span>Định lý</h3><p>Eric Brewer nêu ở PODC 2000; Gilbert và Lynch chứng minh năm 2002. Khi có phân hoạch, không giữ được cả C lẫn A.</p></article>
   </div>
 
   <h3 class="sec">Vì sao nhất quán thành vấn đề</h3>
@@ -2426,10 +2427,11 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     </ol>
   </figure>
   <details class="deep">
-    <summary>Slide gọi ba kết cục là gì, và xếp sai hệ nào?<span class="hint">Tên ba kết cục; đồng thuận, Redis, MongoDB, ZooKeeper</span></summary>
+    <summary>Slide gọi ba kết cục là gì, và xếp sai hệ nào?<span class="hint">Tên ba kết cục; đồng thuận, 2PC, Redis, MongoDB, ZooKeeper</span></summary>
     <div class="deep-body">
       <p>Slide gọi ba kết cục trên là “Not Consistent”, “Not Available” và “Not Partition Tolerant”.</p>
       <p>Slide xếp “consensus protocols” vào CA và Redis vào CP. Thực ra giao thức đồng thuận (Paxos, Raft: đa số node thống nhất một giá trị) là CP, còn Redis nhân bản bất đồng bộ nên không CP. MongoDB chỉ CP tuỳ cấu hình, ZooKeeper chỉ CP khi đọc kèm sync.</p>
+      <p>Slide cũng theo cách xếp năm 2000 của Brewer, đặt cụm commit hai pha vào CA. Đứt mạng thì 2PC chờ, tức bỏ A, nên nay nó được xếp vào CP như bản đồ bài.</p>
     </div>
   </details>
   <div class="callout trap"><p><b>“Chọn 2 trong 3” chỉ có nghĩa khi đang có phân hoạch.</b> Không bỏ được P trong một hệ phân tán thật, vì mạng hỏng không do mình chọn. Khi mạng lành, hệ có thể vừa C vừa A.</p></div>
@@ -2441,13 +2443,13 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
   </details>
 
   <h3 class="sec">Từ ACID sang BASE</h3>
-  <p>RDBMS dựa trên ACID (trọn vẹn, nhất quán, cô lập, bền), nên một RDBMS phân tán thật sự sẽ cần cả C, A và P: điều CAP nói là không thể. Các hệ web lớn chọn A, hy sinh nhất quán chặt, và theo mô hình BASE: <b>B</b>asically <b>A</b>vailable (luôn ưu tiên trả lời), <b>S</b>oft state (trạng thái có thể tự đổi theo thời gian), <b>E</b>ventual consistency (rồi sẽ nhất quán).</p>
+  <p>RDBMS dựa trên ACID (trọn vẹn, nhất quán theo ràng buộc, cô lập, bền). Trải ACID ra nhiều bản sao thì cần thêm nhất quán chặt (C của CAP), nên khi mạng đứt phải bỏ A: đó là lựa chọn CP của Spanner, CockroachDB. Nhiều hệ web chọn ngược lại, bỏ nhất quán chặt để luôn trả lời, và theo mô hình BASE: <b>B</b>asically <b>A</b>vailable (luôn ưu tiên trả lời), <b>S</b>oft state (trạng thái có thể tự đổi theo thời gian), <b>E</b>ventual consistency (rồi sẽ nhất quán).</p>
   <details class="deep">
-    <summary>Vì sao các hệ web chịu bỏ ACID, và BASE đổi được gì?<span class="hint">Sẵn sàng 24/7; bốn tính chất ACID; chặt so với lỏng</span></summary>
+    <summary>Vì sao nhiều hệ web chịu bỏ ACID, và BASE đổi được gì?<span class="hint">Sẵn sàng 24/7; bốn tính chất ACID; chặt so với lỏng</span></summary>
     <div class="deep-body">
       <p>Google, Amazon cần sẵn sàng 24/7: vài phút ngừng là mất doanh thu. Hệ của họ chạy trên hàng nghìn máy, nơi lỗi mạng là chuyện thường.</p>
       <ul><li><b>A</b>tomicity: giao dịch làm trọn hoặc không</li><li><b>C</b>onsistency: luôn thoả ràng buộc toàn vẹn</li><li><b>I</b>solation: giao dịch không thấy nhau</li><li><b>D</b>urability: đã commit là không mất</li></ul>
-      <p>ACID trải ra nhiều bản sao thì cần thêm nhất quán chặt (C của CAP): khó làm, chậm. BASE (NoSQL kiểu AP) chấp nhận nhất quán lỏng: dễ làm, hiệu quả.</p>
+      <p>Giữ nhất quán chặt giữa các bản sao đòi phối hợp qua mạng ở mỗi lần ghi: khó làm, chậm. BASE (NoSQL kiểu AP) chấp nhận nhất quán lỏng: dễ làm, hiệu quả.</p>
       <div class="callout idea"><p><b>Nhất quán vừa đủ tuỳ ứng dụng.</b> Giỏ hàng chịu được vài giây lệch; số dư tài khoản thì không.</p></div>
     </div>
   </details>
@@ -2455,7 +2457,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
 
   <h3 class="sec">Nhất quán cuối cùng và đọc bản mình ghi</h3>
   <figure class="fig" id="b4-2-ec">
-    <div class="canvas"><svg class="dg" viewBox="0 0 720 250" role="img" aria-label="Bốn bản sao R1 đến R4. Bản cập nhật A phẩy tới R1 lúc t0 rồi lan dần tới R2, R3, R4; từ t3 mọi bản giống nhau. Client đọc ở R4 trước t3 nhận bản cũ; giao thức đọc-bản-mình-ghi chuyển việc đọc sang R1">
+    <div class="canvas"><svg class="dg" viewBox="0 0 720 250" role="img" aria-label="Bốn bản sao R1 đến R4. Bản cập nhật A phẩy tới R1 lúc t0 rồi lan dần tới R2, R3, R4; từ t3 mọi bản giống nhau. Client đọc ở R4 trước t3 nhận bản cũ; đảm bảo đọc-bản-mình-ghi chuyển việc đọc sang R1">
       <text class="t2 tc" x="180" y="22">client ghi A′</text>
       <path class="lna" d="M 180 28 V 45.7" marker-end="url(#ah-store)"/>
       <text class="tb" x="20" y="64">R1</text><text class="tb" x="20" y="109">R2</text><text class="tb" x="20" y="154">R3</text><text class="tb" x="20" y="199">R4</text>
@@ -2480,7 +2482,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       <text class="tm tc" x="180" y="242">t0</text><text class="tm tc" x="300" y="242">t1</text><text class="tm tc" x="420" y="242">t2</text><text class="tm tc" x="520" y="242">t3</text>
       <text class="t3 te" x="700" y="242">thời gian</text>
     </svg></div>
-    <figcaption><b>Nhất quán cuối cùng:</b> khi không còn cập nhật mới, mọi bản sao dần giống nhau, nhưng không hứa sau bao lâu. Trong lúc lan truyền, client vừa ghi A′ có thể đọc ở R4 và thấy lại A: giao thức <b>Read Your Own Writes</b> đưa lần đọc ấy tới bản sao đã có bản ghi của nó.</figcaption>
+    <figcaption><b>Nhất quán cuối cùng:</b> khi không còn cập nhật mới, mọi bản sao dần giống nhau, nhưng không hứa sau bao lâu. Trong lúc lan truyền, client vừa ghi A′ có thể đọc ở R4 và thấy lại A: đảm bảo <b>Read Your Own Writes</b> (đọc bản mình ghi) gỡ chỗ này, chẳng hạn bằng cách đưa lần đọc ấy tới bản sao đã có bản ghi của nó.</figcaption>
   </figure>
   <details class="deep">
     <summary>Giữa “chặt” và “cuối cùng” còn những mức nào, và S3 hứa mức nào?<span class="hint">Causal, read your own writes, monotonic reads; S3 từ 12/2020</span></summary>
@@ -2496,11 +2498,11 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
         </tbody>
       </table></div>
       <p>Chặt mạnh hơn nhân quả; nhân quả bao hàm cả read your own writes lẫn monotonic reads, còn hai mức này không so được với nhau; cuối cùng là yếu nhất. Mức càng yếu càng dễ làm, nhanh và sẵn sàng hơn; đổi lại ứng dụng phải chịu nhiều kiểu bất thường hơn.</p>
-      <p>Slide lấy S3 làm ví dụ read-after-write (đọc-sau-ghi), một hứa hẹn mạnh hơn read your own writes: ghi xong thì mọi lần đọc sau đó, từ bất kỳ client nào, đều thấy bản mới. Trước đây S3 chỉ đảm bảo đọc-sau-ghi cho object mới tạo, còn ghi đè thì nhất quán cuối cùng. Từ 12/2020, S3 nhất quán chặt đọc-sau-ghi cho mọi thao tác.</p>
+      <p>Slide lấy S3 làm ví dụ read-after-write (đọc-sau-ghi), một hứa hẹn mạnh hơn read your own writes: ghi xong thì mọi lần đọc sau đó, từ bất kỳ client nào, đều thấy bản mới. Trước đây S3 chỉ đảm bảo đọc-sau-ghi cho object mới tạo, còn ghi đè thì nhất quán cuối cùng. Từ 12/2020, S3 nhất quán chặt đọc-sau-ghi cho mọi thao tác ghi, ghi đè, xoá và liệt kê object; riêng cấu hình bucket vẫn nhất quán cuối cùng.</p>
     </div>
   </details>
 
-  <section class="recap"><h3>Nhớ</h3><ul><li>Hệ phân tán chia sẻ dữ liệu có tối đa hai trong C, A, P.</li><li>Mạng đứt không do mình chọn, nên thực tế là chọn CP hay AP.</li><li>Đứt mạng: trả lời ngay bằng dữ liệu cũ (mất C) hoặc chờ, báo lỗi (mất A).</li><li>C của ACID (thoả ràng buộc) khác C của CAP (mọi bản sao như một).</li><li>BASE: luôn trả lời, trạng thái mềm, rồi sẽ nhất quán.</li><li>Eventual consistency chỉ hứa hội tụ khi ngừng ghi, không hứa lúc nào.</li><li>Read your own writes: client luôn thấy bản mình vừa ghi.</li></ul></section>
+  <section class="recap"><h3>Nhớ</h3><ul><li>Khi mạng bị phân hoạch, hệ phân tán chia sẻ dữ liệu phải chọn C hoặc A; mạng lành thì có thể có cả hai.</li><li>Mạng đứt không do mình chọn, nên thực tế là chọn CP hay AP.</li><li>Đứt mạng: trả lời ngay bằng dữ liệu cũ (mất C) hoặc chờ, báo lỗi (mất A).</li><li>C của ACID (thoả ràng buộc) khác C của CAP (mọi bản sao như một).</li><li>BASE: luôn trả lời, trạng thái mềm, rồi sẽ nhất quán.</li><li>Eventual consistency chỉ hứa hội tụ khi ngừng ghi, không hứa lúc nào.</li><li>Read your own writes: client luôn thấy bản mình vừa ghi.</li></ul></section>
 
   <div class="quiz">
     <h3>Tự kiểm tra</h3>
