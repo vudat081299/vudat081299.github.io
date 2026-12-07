@@ -23,6 +23,9 @@
   --green:#0a7a3c; --green-hi:#16a34a;
   --good:#0a7a3c; --good-soft:#e4f2e8; --bad:#b42318; --bad-soft:#fbe6e3; --warn:#7a5f00; --warn-soft:#f2f0e8;
   --c1:#2f7a52; --c2:#3b4a63; --c3:#8f6516; --c4:#8c4a6b; --c5:#6b756f; --c6:#376f7b;
+  /* Thang cầu vồng (jet) và xám cùng độ sáng cho hình ở `#b9-loi-mau`: màu của dữ liệu minh hoạ, giữ nguyên ở mọi theme. */
+  --rb1:#000080; --rb2:#002aff; --rb3:#00d4ff; --rb4:#80ff80; --rb5:#ffd500; --rb6:#ff2a00; --rb7:#800000;
+  --rbg1:#212121; --rbg2:#545454; --rbg3:#c3c3c3; --rbg4:#e4e4e4; --rbg5:#d8d8d8; --rbg6:#848484; --rbg7:#3c3c3c;
   --shadow:0 1px 2px rgba(11,15,12,.05),0 12px 32px -14px rgba(11,15,12,.18); --scrim:rgba(0,0,0,.35);
   --display:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
   --font:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -239,6 +242,8 @@ svg text{font-family:var(--font)}
 .f-acc{fill:var(--acc)} .f-acc-soft{fill:var(--acc-soft)} .f-a{fill:var(--a)} .f-a-soft{fill:var(--a-soft)} .f-b{fill:var(--b)} .f-b-soft{fill:var(--b-soft)}
 .f-good{fill:var(--good)} .f-good-soft{fill:var(--good-soft)} .f-bad{fill:var(--bad)} .f-bad-soft{fill:var(--bad-soft)} .f-warn{fill:var(--warn)} .f-warn-soft{fill:var(--warn-soft)}
 .f-c1{fill:var(--c1)} .f-c2{fill:var(--c2)} .f-c3{fill:var(--c3)} .f-c4{fill:var(--c4)} .f-c5{fill:var(--c5)} .f-c6{fill:var(--c6)}
+.f-rb1{fill:var(--rb1)} .f-rb2{fill:var(--rb2)} .f-rb3{fill:var(--rb3)} .f-rb4{fill:var(--rb4)} .f-rb5{fill:var(--rb5)} .f-rb6{fill:var(--rb6)} .f-rb7{fill:var(--rb7)}
+.f-rbg1{fill:var(--rbg1)} .f-rbg2{fill:var(--rbg2)} .f-rbg3{fill:var(--rbg3)} .f-rbg4{fill:var(--rbg4)} .f-rbg5{fill:var(--rbg5)} .f-rbg6{fill:var(--rbg6)} .f-rbg7{fill:var(--rbg7)}
 .s-line{stroke:var(--line-2)} .s-ink{stroke:var(--ink-3)} .s-ink1{stroke:var(--ink)} .s-acc{stroke:var(--acc)} .s-a{stroke:var(--a)} .s-b{stroke:var(--b)}
 /* Viền hộp cần đạt 3:1 với nền; đường lưới (path, line) giữ --line-2. */
 rect.s-line,circle.s-line,ellipse.s-line,polygon.s-line{stroke:var(--stroke)}
@@ -8262,7 +8267,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     <article class="node" id="b9-loi-mau">
       <header class="node-h"><span class="node-k">9.3</span><h3 class="node-t">Lỗi thường gặp khi dùng màu</h3></header>
       <div class="node-body">
-        <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 220" role="img" aria-label="Trái: mười điểm mười màu buộc người xem dò chú giải, so với tô theo bốn vùng và ghi nhãn trực tiếp. Phải trên: thang cầu vồng nhảy độ sáng lung tung so với thang tuần tự. Phải dưới: cặp đỏ lục trông gần như nhau với người mù màu đỏ lục">
+        <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 220" role="img" aria-label="Trái: mười điểm mười màu buộc người xem dò chú giải, so với tô theo bốn vùng và ghi nhãn trực tiếp. Phải trên: thang cầu vồng (jet) từ lam đậm qua lục, vàng tới đỏ đậm, kèm hàng xám cùng độ sáng: xám đi từ gần đen lên gần trắng ở giữa rồi tối lại, nên độ sáng không tăng theo giá trị; dưới là thang tuần tự một màu sáng dần đều. Phải dưới: cặp đỏ lục trông gần như nhau với người mù màu đỏ lục">
           <text x="110" y="20" class="t-b t-c t-bad">10 bang, 10 màu</text>
           <circle cx="86.3" cy="95.4" r="5" class="f-c1"/>
 <circle cx="156" cy="40" r="3.5" class="f-c1"/><text x="163" y="44" class="t-m">bang 1</text>
@@ -8297,8 +8302,10 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <circle cx="248.8" cy="60" r="5" class="f-c1"/><text x="256.8" y="64" class="t-m">AZ</text>
 <circle cx="275.6" cy="169.7" r="5" class="f-c2"/><text x="283.6" y="173.7" class="t-m">MA</text>
           <text x="300" y="206" class="t-m t-c">3 – 5 nhóm là vừa</text>
-          <text x="410" y="40" class="t-b">Cầu vồng</text>
-          <g><rect x="490" y="26" width="28" height="22" class="f-c4"/><rect x="518" y="26" width="28" height="22" class="f-c1"/><rect x="546" y="26" width="28" height="22" class="f-c6"/><rect x="574" y="26" width="28" height="22" class="f-c3"/><rect x="602" y="26" width="28" height="22" class="f-warn"/><rect x="630" y="26" width="28" height="22" class="f-c2"/><rect x="658" y="26" width="28" height="22" class="f-bad"/></g>
+          <text x="410" y="34" class="t-b">Cầu vồng</text>
+          <g><rect x="490" y="22" width="28" height="18" class="f-rb1"/><rect x="518" y="22" width="28" height="18" class="f-rb2"/><rect x="546" y="22" width="28" height="18" class="f-rb3"/><rect x="574" y="22" width="28" height="18" class="f-rb4"/><rect x="602" y="22" width="28" height="18" class="f-rb5"/><rect x="630" y="22" width="28" height="18" class="f-rb6"/><rect x="658" y="22" width="28" height="18" class="f-rb7"/></g>
+          <g><rect x="490" y="41" width="28" height="10" class="f-rbg1"/><rect x="518" y="41" width="28" height="10" class="f-rbg2"/><rect x="546" y="41" width="28" height="10" class="f-rbg3"/><rect x="574" y="41" width="28" height="10" class="f-rbg4"/><rect x="602" y="41" width="28" height="10" class="f-rbg5"/><rect x="630" y="41" width="28" height="10" class="f-rbg6"/><rect x="658" y="41" width="28" height="10" class="f-rbg7"/></g>
+          <text x="410" y="51" class="t-m">độ sáng</text>
           <text x="410" y="78" class="t-b">Tuần tự</text>
           <g><rect x="490" y="64" width="28" height="22" class="f-acc" fill-opacity="0.1"/><rect x="518" y="64" width="28" height="22" class="f-acc" fill-opacity="0.25"/><rect x="546" y="64" width="28" height="22" class="f-acc" fill-opacity="0.4"/><rect x="574" y="64" width="28" height="22" class="f-acc" fill-opacity="0.55"/><rect x="602" y="64" width="28" height="22" class="f-acc" fill-opacity="0.7"/><rect x="630" y="64" width="28" height="22" class="f-acc" fill-opacity="0.85"/><rect x="658" y="64" width="28" height="22" class="f-acc"/></g>
           <text x="410" y="106" class="t-m">cầu vồng: độ sáng nhảy lên xuống</text>
@@ -8308,7 +8315,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
           <text x="410" y="182" class="t-b">Mù màu đỏ – lục</text>
           <rect x="560" y="168" width="50" height="22" class="f-warn" fill-opacity="0.75"/><rect x="616" y="168" width="50" height="22" class="f-warn" fill-opacity="0.68"/>
           <text x="410" y="210" class="t-m">mô phỏng gần đúng: gần như trùng</text>
-        </svg></div><figcaption>Trái: quá nhiều màu; phải trên: cầu vồng so với thang tuần tự; phải dưới: cặp đỏ–lục với người mù màu.</figcaption></figure>
+        </svg></div><figcaption>Trái: quá nhiều màu; phải trên: cầu vồng, kèm hàng xám cùng độ sáng (lên rồi xuống), so với thang tuần tự; phải dưới: cặp đỏ–lục với người mù màu.</figcaption></figure>
         <p>Ba lỗi hay gặp: mã hoá quá nhiều nhóm (thang định tính chỉ hợp 3 – 5 nhóm), dùng thang không đơn điệu như cầu vồng (độ sáng nhảy lên xuống nên không thấy giá trị nào lớn hơn), và quên người thiếu sắc giác (CVD), với họ cặp đỏ–lục có thể trông như nhau.</p>
         <details class="more">
           <summary>Mỗi lỗi chữa thế nào?</summary>
