@@ -1218,11 +1218,11 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
 
       <text x="240" y="202" class="t2 tb">Bốn vấn đề thiết kế</text>
       <rect class="bx" x="240" y="212" width="110" height="88" rx="8"/><text x="295" y="236" class="tb tc">Đặt tên</text><text x="295" y="258" class="t2 tc">tên tệp →</text><text x="295" y="276" class="t2 tc">máy, vị trí</text>
-      <rect class="bx" x="360" y="212" width="110" height="88" rx="8"/><text x="415" y="236" class="tb tc">Ngữ nghĩa</text><text x="415" y="258" class="t2 tc">hai client</text><text x="415" y="276" class="t2 tc">cùng ghi</text>
+      <rect class="bx" x="360" y="212" width="110" height="88" rx="8"/><text x="415" y="236" class="tb tc">Ngữ nghĩa</text><text x="415" y="258" class="t2 tc">một ghi,</text><text x="415" y="276" class="t2 tc">một đọc</text>
       <rect class="bx" x="480" y="212" width="110" height="88" rx="8"/><text x="535" y="236" class="tb tc">Cache</text><text x="535" y="258" class="t2 tc">nhanh hơn,</text><text x="535" y="276" class="t2 tc">khó nhất quán</text>
       <rect class="bx" x="600" y="212" width="110" height="88" rx="8"/><text x="655" y="236" class="tb tc">Nhân bản</text><text x="655" y="258" class="t2 tc">tin cậy,</text><text x="655" y="276" class="t2 tc">sẵn sàng hơn</text>
     </svg></div>
-    <figcaption>Trong suốt đạt được chủ yếu nhờ <b>đặt tên và mount</b>; sẵn sàng đạt được chủ yếu nhờ <b>nhân bản</b>. Cache và nhân bản cùng đẻ ra một hệ quả: nhiều bản của một tệp phải giữ nhất quán.</figcaption>
+    <figcaption>Trong suốt đạt được chủ yếu nhờ <b>đặt tên và mount</b> (gắn thư mục máy xa vào cây thư mục cục bộ); sẵn sàng đạt được chủ yếu nhờ <b>nhân bản</b>. Cache và nhân bản cùng đẻ ra một hệ quả: nhiều bản của một tệp phải giữ nhất quán.</figcaption>
   </figure>
 
   <h3 class="sec">Khái niệm cốt lõi</h3>
@@ -1314,7 +1314,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
 
   <h3 class="sec">Vấn đề 2 · Ngữ nghĩa chia sẻ tệp</h3>
   <p>Hai tiến trình cùng mở một tệp, một bên ghi, bên kia đọc: bên đọc thấy gì? Ngữ nghĩa chia sẻ là lời hứa của hệ thống về thứ tự đọc ghi đồng thời, tức là mức nhất quán. Giả định mỗi phiên là open, đọc ghi, close.</p>
-  <p>Có bốn kiểu: UNIX (bản ghi hiện ra ngay với mọi người đang mở tệp), session (chỉ phiên mở sau khi người ghi close mới thấy), immutable shared files (tệp chia sẻ không sửa được) và transaction (tất cả hoặc không gì cả). Immutable dễ cài đặt nhất: tệp không bao giờ bị sửa nên mọi bản sao và cache luôn đúng, không có gì phải đồng bộ.</p>
+  <p>Có bốn kiểu: UNIX (bản ghi hiện ra ngay với mọi người đang mở tệp), session (chỉ phiên mở sau khi người ghi close mới thấy), immutable shared files (tệp chia sẻ không sửa được) và transaction (thay đổi của một giao dịch hiện ra với người khác trọn vẹn hoặc không chút nào, như thể các giao dịch chạy lần lượt). Immutable dễ cài đặt nhất: tệp không bao giờ bị sửa nên mọi bản sao và cache luôn đúng, không có gì phải đồng bộ.</p>
   <figure class="fig" id="b3-1-fig-sem">
     <p class="fig-t">Cùng một kịch bản, hai ngữ nghĩa</p>
     <div class="canvas"><svg class="dg" viewBox="0 0 720 236" role="img" aria-label="Dòng thời gian hai client. Tệp ban đầu x bằng 1. B mở tệp, A mở tệp, A ghi x bằng 2, B đọc, A đóng tệp, B mở lại và đọc. Với ngữ nghĩa UNIX, B đọc được 2 ở cả hai lần. Với ngữ nghĩa session, lần đọc đầu B được 1 vì A chưa đóng tệp, lần đọc sau khi mở lại B được 2.">
@@ -1440,10 +1440,10 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     <article class="key"><h3><span class="ix">01</span>Vì sao nhân bản</h3><p>Dữ liệu tệp được sao lên nhiều server để tăng độ tin cậy, tăng tính sẵn sàng, và chia tải đọc cho nhiều máy.</p></article>
     <article class="key"><h3><span class="ix">02</span>Hai câu hỏi khó</h3><ul><li>Làm sao để client không phải biết có bao nhiêu bản (trong suốt nhân bản)?</li><li>Làm sao giữ các bản nhất quán khi một server sập lúc đang cập nhật, hoặc mạng bị chia cắt?</li></ul></article>
   </div>
+  <p>Câu thứ nhất giải bằng tầng đặt tên: client hỏi theo tên tệp, máy giữ metadata (như NameNode của HDFS ở <a href="#b3-3">bài 3.3</a>) trả về danh sách bản sao, client tự đọc bản gần nhất. Câu thứ hai dẫn tới cả một bài: khi mạng bị chia cắt, hệ thống phải chọn giữa trả lời ngay (có thể trả bản cũ) và từ chối hoặc chờ cho tới khi nhất quán. Đó là định lý CAP ở <a href="#b4-2">bài 4.2</a>.</p>
   <details class="deep">
-    <summary>Câu hỏi thứ hai khó tới đâu, HDFS né nó thế nào?<span class="hint">Định lý CAP; một người ghi, pipeline xác nhận, số phiên bản block</span></summary>
+    <summary>HDFS né câu hỏi thứ hai thế nào?<span class="hint">Một người ghi, pipeline xác nhận, số phiên bản block</span></summary>
     <div class="deep-body">
-      <p>Câu hỏi thứ hai dẫn tới cả một bài. Khi mạng bị chia cắt, hệ thống phải chọn giữa trả lời ngay (có thể sai) và chờ cho tới khi nhất quán: đó là định lý CAP ở <a href="#b4-2">bài 4.2</a>.</p>
       <p>HDFS thu hẹp bài toán: mỗi tệp chỉ một người ghi, một lần ghi chỉ xong khi mọi bản sao trong pipeline xác nhận, và bản sao lỡ cập nhật bị nhận ra là lỗi thời nhờ số phiên bản của block (<a href="#b3-3">bài 3.3</a>).</p>
     </div>
   </details>
