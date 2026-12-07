@@ -51,15 +51,19 @@ def test_simulated_asn_is_a_bit_above_wald():
     assert asn_w < asn_s < 1.15 * asn_w                  # Wald ignores the overshoot at the boundary
 
 
-def test_result_does_not_depend_on_order_inside_a_kickoff_slot():
+def test_result_does_not_depend_on_order_or_kickoff_time_inside_a_date():
+    # one look per match date: the file's Time is wrong from 2019-20 (docs/dq-issues.md), so neither the row
+    # order nor the kickoff time of the matches of one day may move the stop point
     rng = np.random.default_rng(4)
     n = 300
-    ts = pd.to_datetime("2020-09-12 14:00", utc=True) + pd.to_timedelta(np.repeat(np.arange(n // 5), 5), unit="D")
-    m = pd.DataFrame({"match_id": range(n), "kickoff_ts": ts, "match_date": ts.tz_localize(None).normalize(),
+    day = pd.to_datetime("2020-09-12") + pd.to_timedelta(np.repeat(np.arange(n // 5), 5), unit="D")
+    slot = pd.to_timedelta(np.tile([12.5, 15, 15, 17.5, 20], n // 5), unit="h")
+    m = pd.DataFrame({"match_id": range(n), "kickoff_ts": (day + slot).tz_localize("UTC"), "match_date": day,
                       "result": rng.choice(["H", "D", "A"], size=n, p=[0.40, 0.25, 0.35])})
     a = sprt.run_sequence(m, 0.62)
     b = sprt.run_sequence(m.sample(frac=1, random_state=5), 0.62)
-    assert repr(a) == repr(b)
+    c = sprt.run_sequence(m.assign(kickoff_ts=m.kickoff_ts.sample(frac=1, random_state=6).to_numpy()), 0.62)
+    assert repr(a) == repr(b) == repr(c)
 
 
 def test_p1_does_not_peek_at_the_tested_seasons(mini_fact):

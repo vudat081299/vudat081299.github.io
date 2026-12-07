@@ -97,7 +97,7 @@ MinIO + Iceberg + Polaris (PostgreSQL) → dbt-duckdb → Dagster → Superset, 
 ![w:900](../results/fig/bq4_sprt_paths.png)
 
 - SPRT on decisive matches, H0 p = 0.5 vs H1 p = 0.622: 22 of 26 seasons accept H1
-- Fanless 2020-21 period: H0 after 140 decisive matches, p̂ = 0.497
+- Fanless 2020-21 period: H0 after 142 decisive matches, p̂ = 0.497
 - Stopping at H0 ≠ no advantage: 3 seasons with crowds did, 4.97 expected by chance (L-10)
 
 ---

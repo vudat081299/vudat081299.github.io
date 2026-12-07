@@ -119,7 +119,7 @@ departures of a permanent manager, first per team-season; event match = first ma
 "Coincides" = change point within +/- 3 matches; base rate by 5,000 permutations of the event position.
 
 BQ-4 · decisive matches only; H0 p = 0.5, H1 p = share of home wins among decisive matches 2000-01..2018-19;
-alpha 0.05, beta 0.10; boundaries checked after each kickoff slot. Runs: each season; the closed-doors period
+alpha 0.05, beta 0.10; boundaries checked after each match date (the file's Time is wrong from 2019-20, DQ-109). Runs: each season; the closed-doors period
 2020-06-17..2021-05-16 without the capped windows; the whole restricted window as a sensitivity. OC/ASN by
 20,000 simulations next to Wald's formulas. Each run also reports its full-run p_hat, a binomial test against
 0.5 and OC(p_hat): an H0 stop is "fits 0.5 better than p1 so far", not "no home advantage".

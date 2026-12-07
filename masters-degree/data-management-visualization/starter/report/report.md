@@ -153,17 +153,17 @@ Question (verbatim): "Is home advantage a statistically real effect—and did it
 
 - Method: Wald SPRT on home wins among decisive matches (draws removed); H0 p = 0.5 against H1 p = p1 = 0.622,
   the share of home wins among decisive matches 2000-01..2018-19; α = 0.05, β = 0.10; boundaries checked after
-  each kickoff slot. One run per season and one for the fanless period 2020-06-17..2021-05-16 (crowd calendar,
+  each match date (the file's kickoff time is wrong from 2019-20, DQ-109). One run per season and one for the fanless period 2020-06-17..2021-05-16 (crowd calendar,
   capped windows removed); the whole restricted window as a sensitivity run. OC and ASN by Wald and by 20,000 simulations.
 - Changed from the team document: H1 p = 0.46 over all matches is below 0.5 only because of draws, so the test
   is on decisive matches; fanless matches by date, not `Attendance = 0` (wrong for 86 matches); Wald's SPRT is a
   frequentist test, not a Bayesian one; `Result` (H/D/A) instead of the missing FTR / HomeAdvantageIndex.
-- Result: 22 of 26 seasons accept H1 (home advantage), fastest 2006-07 after 18 decisive matches, slowest
-  2011-12 after 235. Four stop at H0: 2015-16 (after 19), 2020-21 (21), 2021-22 (69), 2024-25 (163).
+- Result: 22 of 26 seasons accept H1 (home advantage), fastest 2006-07 after 28 decisive matches, slowest
+  2011-12 after 235. Four stop at H0: 2015-16 (after 19), 2020-21 (21), 2021-22 (71), 2024-25 (168).
 - Stopping at H0 is not "no advantage": over the whole season only 2020-21 has p̂ below 0.5 (0.485); 2015-16
   has 0.575 (binomial p against 0.5 = 0.015). With p̂ as the true rate, 4.97 of the 25 seasons with crowds are
   expected to stop at H0 by type II error alone; 3 did.
-- Fanless period: H0 after 140 decisive matches (match 176, 2020-11-22), p̂ = 0.497; including the capped
+- Fanless period: H0 after 142 decisive matches (match 178, 2020-11-22), p̂ = 0.497; including the capped
   windows gives the same decision. The 92 restart matches of 2019-20 alone reach no decision.
 - Limits: L-05 (the 19 seasons used to estimate p1 are also tested: in-sample), L-06, L-10, L-11 (30 runs).
 - Gold: `gold.bq4_sprt_runs`, `gold.bq4_home_table`, `gold.bq4_oc_asn`, `gold.bq4_summary`. Figures: `results/fig/bq4_home_share.png`, `bq4_sprt_paths.png`.

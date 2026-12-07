@@ -48,11 +48,13 @@ MEANING: dict[str, tuple[str, str]] = {
     "Month": ("Month of the match date.", ""),
     "Day": ("Day of the month of the match date.", ""),
     "WeekDay": ("Day of the week as written in the file.",
-                "Disagrees with Year/Month/Day in 1,849 rows, 1,843 of them from 2019-20; which side is wrong is "
-                "not known. Silver ignores it."),
+                "Disagrees with Year/Month/Day in 1,849 rows, 1,843 of them from 2019-20 (DQ-109). The date is right: "
+                "dates and scores agree with football-data.co.uk for all 2,660 matches 2019-20..2025-26. Silver keeps "
+                "only the flag weekday_mismatch."),
     "Time": ("Kickoff time, UK clock (HH:MM).",
              "One row reads '18:30:' (DQ-108, repaired in silver). Silver reads it as Europe/London time and "
-             "stores kickoff_ts in UTC."),
+             "stores kickoff_ts in UTC. From 2019-20 it agrees with football-data.co.uk for only 10-24 % of the "
+             "matches of a season (it belongs to other matches, like WeekDay): no BQ orders matches within a date by it."),
     "Round": ("Round number as recorded (1-38); the dataset README calls it the matchweek.",
               "Not a matchweek: 24-35 distinct values per season from 2019-20, and a team can appear up to 5 times "
               "in one Round. Silver keeps it only inside match_id; match order comes from kickoff_ts."),
@@ -155,7 +157,7 @@ for _cup, _name in _CUPS.items():
 # silver columns that silver.RENAME does not cover (Season, dates, ids, flags)
 SILVER_EXTRA = {
     "Season": "season_id ('2000-01')", "Year": "match_date", "Month": "match_date", "Day": "match_date",
-    "Time": "kickoff_local, kickoff_ts (UTC)", "Round": "round (in match_id)",
+    "WeekDay": "weekday_mismatch (DQ-109)", "Time": "kickoff_local, kickoff_ts (UTC)", "Round": "round (in match_id)",
     "HomeTeam": "home_team, home_team_id", "AwayTeam": "away_team, away_team_id",
     "IsDerby": "is_derby", "VAR": "var_flag",
 }

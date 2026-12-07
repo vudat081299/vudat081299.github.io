@@ -116,7 +116,7 @@ Product wording:
 > Thay vì đợi hết cả mùa giải 380 trận mới tổng kết, SPRT kiểm định tuần tự qua từng trận đấu: cộng dồn bằng chứng sau mỗi trận cho đến khi chạm ngưỡng kết luận (chấp nhận hay bác bỏ giả thuyết). Ta chạy thử nghiệm này tách biệt cho mùa COVID (Attendance = 0) và các mùa bình thường để xem mất khán giả thì đội chủ nhà mất lợi thế nhanh đến mức nào.
 
 - Method: Wald SPRT on y = 1 home win, 0 away win, decisive matches only; H0 p = 0.5, H1 p = p1 (share of home
-  wins among decisive matches 2000-01..2018-19); alpha 0.05, beta 0.10; boundaries checked after each kickoff slot;
+  wins among decisive matches 2000-01..2018-19); alpha 0.05, beta 0.10; boundaries checked after each match date;
   runs per season, for the closed-doors period, and for the whole restricted window. Module
   `pipelines/analytics/sprt.py`.
 - Grain: input one decisive match; outputs one run (`bq4_sprt_runs`), one season (`bq4_home_table`), one value of p

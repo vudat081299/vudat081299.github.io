@@ -40,9 +40,9 @@ Source of truth for every value below: the `Params` dataclass of each module, wr
 | BQ-3 | change point | match after the last zero of the alarming side | `cusum.cusum_path` |
 | BQ-3 | manager event | Wikipedia in-season departure of a permanent manager, first per team-season; event = first match after the vacancy | `managers.py` |
 | BQ-3 | coincides | change point within +/- 3 matches; base rate by 5,000 permutations of the event position; seed 20260103 | `window`, `n_perm`, `seed` |
-| BQ-4 | data | decisive matches only (draws dropped), kickoff order | `sprt.py` |
+| BQ-4 | data | decisive matches only (draws dropped), date order (one look per match date) | `sprt.py` |
 | BQ-4 | hypotheses | p0 = 0.5; p1 = share of home wins among decisive matches 2000-01..2018-19 | `p0`, `p1_from`, `p1_to` |
-| BQ-4 | errors | alpha = 0.05, beta = 0.10; boundaries checked after each kickoff slot | `alpha`, `beta` |
+| BQ-4 | errors | alpha = 0.05, beta = 0.10; boundaries checked after each match date | `alpha`, `beta` |
 | BQ-4 | runs | each season; closed doors 2020-06-17..2021-05-16 without capped windows; whole restricted window as sensitivity | `sprt.py` |
 | BQ-4 | per run | full-run p_hat, binomial test against 0.5, OC(p_hat) | `sprt.py` |
 | BQ-4 | OC, ASN | Wald formulas + 20,000 simulations per p, p = 0.40..0.70 step 0.025; seed 20260104 | `n_sim`, `seed`; grid in code |

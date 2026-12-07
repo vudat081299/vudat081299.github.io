@@ -25,6 +25,7 @@ rules:
   - {id: DQ-106, dataset: silver.fact_match, dimension: validity, severity: warn, action: flag, check: "same non-zero attendance as the previous file row, other ground", violations: 521, handling: "no BQ reads Attendance"}
   - {id: DQ-107, dataset: silver.fact_match, dimension: validity, severity: warn, action: flag, check: ">= 3 red cards for one team", violations: 1, handling: "check against a match report"}
   - {id: DQ-108, dataset: silver.fact_match, dimension: validity, severity: warn, action: repair, check: "kickoff time not HH:MM in the file (repaired in silver)", violations: 1}
+  - {id: DQ-109, dataset: silver.fact_match, dimension: consistency, severity: warn, action: flag, check: "WeekDay disagrees with the date (from 2019-20 WeekDay and Time belong to other matches)", violations: 1849, handling: "no BQ reads WeekDay or the order within a date"}
   - {id: DQ-201, dataset: silver.manager_events, dimension: consistency, severity: warn, action: flag, check: "team-season 'changed manager in season': DS-01 manager columns disagree with DS-02", violations: 137, handling: "BQ-3 uses DS-02 dates"}
   - {id: DQ-202, dataset: silver.dim_referee, dimension: uniqueness, severity: warn, action: flag, check: "referee spellings similar at difflib >= 0.85", violations: 0, handling: "merge before ANOM if any appear"}
 

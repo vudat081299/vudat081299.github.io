@@ -22,6 +22,10 @@ select
     lpad(hh, 2, '0') || ':' || mm                                                     as kickoff_local,
     coalesce(hh is not null and not regexp_full_match(cast("Time" as varchar), '\d{2}:\d{2}'), false)
                                                                                       as kickoff_repaired,
+    -- the file's WeekDay against the date (DQ-109)
+    coalesce(cast("WeekDay" as varchar), '')
+        <> strftime(make_date(cast("Year" as bigint), cast("Month" as bigint), cast("Day" as bigint)), '%a')
+                                                                                      as weekday_mismatch,
     cast("Round" as bigint)                         as round,
     "HomeTeam"                                      as home_team,
     "AwayTeam"                                      as away_team,

@@ -10,9 +10,10 @@ No advantage means a home win is as likely as an away win. Use decisive matches 
 p1 is estimated from 2000-01..2018-19 (fixed before any test is run). alpha = 0.05, beta = 0.10.
 Log-likelihood ratio after each decisive match; stop at ln((1 - beta) / alpha) -> accept H1 (advantage)
 or at ln(beta / (1 - alpha)) -> accept H0 (50-50). A run that ends before a boundary = "no decision".
-Matches with the same kickoff time are one look: the boundary is checked after the whole slot, so the
-result does not depend on how simultaneous matches happen to be ordered in the file.
-Runs, each in kickoff order: every season from its first match; the closed-doors period
+Matches of one date are one look: the boundary is checked after the whole date, so the result does not
+depend on how the matches of a day are ordered. The file's kickoff Time cannot order them: from 2019-20 it
+agrees with football-data.co.uk for only 10-24 % of matches per season (docs/dq-issues.md, WeekDay and Time).
+Runs, each in date order: every season from its first match; the closed-doors period
 (2020-06-17 .. 2021-05-16 without the capped windows); the whole restricted window as a sensitivity.
 Operating characteristic (OC) and average sample number (ASN) by simulation, next to Wald's formulas.
 Accepting H0 means "the data so far fit 0.5 better than p1", not "no home advantage": every run also
@@ -85,13 +86,13 @@ def estimate_p1(fact: pd.DataFrame, params: Params = Params()) -> float:
 
 
 def block_path(matches: pd.DataFrame, p1: float, p0: float = 0.5) -> pd.DataFrame:
-    """LLR after each kickoff slot. Matches that kick off at the same time have no order between them,
-    so the boundary is checked only after the whole slot (a group-sequential look). This makes the stop
-    point independent of how ties are sorted in the file."""
+    """LLR after each match date. The matches of one date have no trusted order between them, so the
+    boundary is checked only after the whole date (a group-sequential look). This makes the stop point
+    independent of how the matches of a day are sorted."""
     m = matches.assign(y=matches.result.map({"H": 1, "A": 0}))
     m["step"] = np.where(m.y == 1, np.log(p1 / p0), np.where(m.y == 0, np.log((1 - p1) / (1 - p0)), 0.0))
-    g = m.groupby("kickoff_ts").agg(matches=("match_id", "size"), decisive=("y", "count"), step=("step", "sum"),
-                                    match_date=("match_date", "first")).sort_index()
+    g = m.groupby("match_date").agg(matches=("match_id", "size"), decisive=("y", "count"),
+                                    step=("step", "sum")).sort_index()
     g["matches_cum"] = g.matches.cumsum()
     g["decisive_cum"] = g.decisive.cumsum()
     g["llr"] = g.step.cumsum()
@@ -212,7 +213,7 @@ def draw_sprt_paths(fact: pd.DataFrame, p1: float, ax) -> None:
     ax.annotate("accept H0: 50-50", (1, lo), xytext=(0, -12), textcoords="offset points", fontsize=8)
     ax.set_xlabel("decisive matches (draws skipped)")
     ax.set_ylabel("log-likelihood ratio")
-    ax.set_title("BQ-4 · SPRT paths until a boundary (checked after each kickoff slot)", loc="left")
+    ax.set_title("BQ-4 · SPRT paths until a boundary (checked after each match date)", loc="left")
     ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3)
 
 

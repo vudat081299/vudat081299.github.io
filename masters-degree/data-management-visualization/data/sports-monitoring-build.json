@@ -29,7 +29,7 @@
         },
         {
           "title": "Đáp án tham chiếu",
-          "core_html": "Một phân tích thống kê có nhiều chỗ lệch nhỏ: cách xếp các trận cùng giờ, cách tính MAD khi bằng 0, seed của mô phỏng. Số của starter trên dữ liệu thật ở bảng <a href=\"#so-phai-ra\">Số phải ra</a>. Số của bạn lệch thì một trong hai bên có lỗi: tìm ra, ghi lại. Số đếm phải trùng hẳn; số từ mô phỏng được lệch ở chữ số thứ ba nếu seed hay thứ tự rút khác.",
+          "core_html": "Một phân tích thống kê có nhiều chỗ lệch nhỏ: cách xếp các trận cùng ngày, cách tính MAD khi bằng 0, seed của mô phỏng. Số của starter trên dữ liệu thật ở bảng <a href=\"#so-phai-ra\">Số phải ra</a>. Số của bạn lệch thì một trong hai bên có lỗi: tìm ra, ghi lại. Số đếm phải trùng hẳn; số từ mô phỏng được lệch ở chữ số thứ ba nếu seed hay thứ tự rút khác.",
           "more_label": "Chạy starter ngay bây giờ có làm hỏng việc khoá kế hoạch không?",
           "more_html": "<p>Không. Lượt chạy ở mục này là để xem đáp án chạy và để có số mà so. Kế hoạch của bạn vẫn khoá ở mục <a href=\"#ke-hoach-phan-tich\">Kế hoạch phân tích</a>, trước khi bạn chạy phương pháp của mình trên dữ liệu thật; báo cáo ghi rõ tham số lấy từ starter.</p>"
         }
@@ -512,7 +512,7 @@
           "title": "Chặn, gắn cờ hay sửa",
           "core_html": "Lỗi làm sai mọi phép tính (trùng trận, thiếu tỉ số) thì chặn. Lỗi có giải thích, hoặc chỉ ảnh hưởng một BQ, thì gắn cờ, giữ dòng, để phương pháp xử lý. Lỗi làm hỏng một cột ở vài mùa thì cách ly cột ấy ở các mùa đó: chạy tiếp, phân tích bỏ cột. Không sửa tay file gốc: sửa trong code Silver và đếm.",
           "more_label": "Ba ví dụ thật",
-          "more_html": "<p>Ví dụ sửa: giờ bóng lăn ghi <code>18:30:</code> (Southampton–QPR, 02/03/2013) làm DQ-004 chặn; Silver sửa thành 18:30, đặt cờ <code>kickoff_repaired</code>, DQ-108 đếm 1 dòng. Ví dụ gắn cờ: DQ-101, sút trúng đích nhiều hơn tổng cú sút ở 3 trận; giữ dòng vì không biết số nào sai.</p><p>Ví dụ cách ly: DQ-301 tính tương quan của xG với bàn thắng và với sút trúng đích trong từng mùa. 2018/19: 0,56 và 0,65; từ 2019/20: 0,01–0,09, dù mùa nào cũng đủ xG. 2.660 trận ấy chỉ có 777 cặp (xG nhà, xG khách) khác nhau: cặp xG lặp hay đảo giữa các trận. Điều chắc chắn là xG không khớp trận; vì sao thì chưa biết (dời thứ tự trận vài vị trí không làm tương quan quay lại). Bảy mùa ấy bị cách ly cột xG; lượt chạy vẫn đi tiếp tới Gold. Ảnh hưởng: BQ-1 bộ B và BQ-3 hiệu số xG bỏ; nhóm cần được báo (<a href=\"#hoi-nhom\">Hỏi nhóm</a>).</p>"
+          "more_html": "<p>Ví dụ sửa: giờ bóng lăn ghi <code>18:30:</code> (Southampton–QPR, 02/03/2013) làm DQ-004 chặn; Silver sửa thành 18:30, đặt cờ <code>kickoff_repaired</code>, DQ-108 đếm 1 dòng. Ví dụ gắn cờ: DQ-101, sút trúng đích nhiều hơn tổng cú sút ở 3 trận; giữ dòng vì không biết số nào sai.</p><p>Ví dụ cách ly: DQ-301 tính tương quan của xG với bàn thắng và với sút trúng đích trong từng mùa. 2018/19: 0,56 và 0,65; từ 2019/20: 0,01–0,09, dù mùa nào cũng đủ xG. 2.660 trận ấy chỉ có 777 cặp (xG nhà, xG khách) khác nhau: cặp xG lặp hay đảo giữa các trận. Điều chắc chắn là xG không khớp trận; vì sao thì chưa biết (dời thứ tự trận vài vị trí không làm tương quan quay lại). Bảy mùa ấy bị cách ly cột xG; lượt chạy vẫn đi tiếp tới Gold. Ảnh hưởng: BQ-1 bộ B và BQ-3 hiệu số xG bỏ; nhóm cần được báo (<a href=\"#hoi-nhom\">Hỏi nhóm</a>).</p><p>Ví dụ gắn cờ kèm đối chiếu nguồn thứ hai: DQ-109, cột <code>WeekDay</code> lệch ngày trận ở 1.849 dòng, 1.843 dòng từ 2019/20. Đối chiếu một lần với lịch thi đấu của football-data.co.uk: ngày và tỉ số khớp cả 2.660 trận, nhưng giờ bóng lăn chỉ khớp 10–24% số trận mỗi mùa, lệch không theo một múi giờ nào, nên <code>WeekDay</code> và <code>Time</code> từ 2019/20 thuộc trận khác. Không BQ nào đọc hai cột ấy: BQ-4 kiểm ngưỡng sau mỗi ngày thi đấu, CUSUM theo đội chỉ cần ngày vì một đội không đá hai trận một ngày.</p>"
         }
       ],
       "do_html": [
@@ -1593,11 +1593,11 @@
           "title": "SPRT: cộng bằng chứng tới khi đủ",
           "core_html": "SPRT (Wald, 1945) cộng log tỉ số hợp lý (LLR) sau mỗi trận: chủ nhà thắng cộng ln(p1 / 0,5) = +0,2182; khách thắng cộng ln((1 − p1) / 0,5) = −0,2794. Chạm ngưỡng trên ln((1 − β)/α) = 2,8904 thì chấp nhận H1; chạm ngưỡng dưới ln(β/(1 − α)) = −2,2513 thì chấp nhận H0; ở giữa thì xem tiếp. α = 0,05, β = 0,10.",
           "more_label": "Mùa 2020/21 dừng ở đâu? Tính lại bằng tay",
-          "more_html": "<p>Dừng ở trận phân thắng bại thứ 21 (trận thứ 22 kể cả hoà), ngày 26/09/2020, LLR = −2,385. Gọi x là số trận chủ nhà thắng trong 21 trận ấy: 0,2182x − 0,2794(21 − x) = −2,385, nên x = 7. Bảy trận chủ nhà thắng, mười bốn trận khách thắng: đủ để chấp nhận “hết lợi thế” khi vòng 3 chưa đá xong. Ngược lại, một chuỗi toàn chủ nhà thắng cần ⌈2,8904 / 0,2182⌉ = 14 trận để chấp nhận H1.</p><p>Các trận cùng giờ bóng lăn không có thứ tự với nhau: starter cộng cả khung giờ rồi mới so ngưỡng, nên điểm dừng không phụ thuộc thứ tự dòng trong file.</p>"
+          "more_html": "<p>Dừng ở trận phân thắng bại thứ 21 (trận thứ 22 kể cả hoà), ngày 26/09/2020, LLR = −2,385. Gọi x là số trận chủ nhà thắng trong 21 trận ấy: 0,2182x − 0,2794(21 − x) = −2,385, nên x = 7. Bảy trận chủ nhà thắng, mười bốn trận khách thắng: đủ để chấp nhận “hết lợi thế” khi vòng 3 chưa đá xong. Ngược lại, một chuỗi toàn chủ nhà thắng cần ⌈2,8904 / 0,2182⌉ = 14 trận để chấp nhận H1.</p><p>Các trận cùng ngày không có thứ tự tin được, vì giờ bóng lăn trong file sai từ 2019/20 (DQ-109, <a href=\"#lam-sach\">Làm sạch</a>): starter cộng cả ngày rồi mới so ngưỡng, nên điểm dừng không phụ thuộc thứ tự dòng hay giờ ghi trong file.</p>"
         },
         {
           "title": "OC và ASN",
-          "core_html": "OC(p) là xác suất chấp nhận H0 khi tỉ lệ thật là p; ASN(p) là số trận phân thắng bại trung bình tới khi kết luận. Đúng thiết kế thì OC(0,5) ≈ 1 − α = 0,95 và OC(p1) ≈ β = 0,10. Starter mô phỏng OC, ASN với kiểm ngưỡng sau từng trận; quy tắc thật kiểm sau cả khung giờ, nên ASN thật dài hơn khoảng 5–7%, OC gần như không đổi.",
+          "core_html": "OC(p) là xác suất chấp nhận H0 khi tỉ lệ thật là p; ASN(p) là số trận phân thắng bại trung bình tới khi kết luận. Đúng thiết kế thì OC(0,5) ≈ 1 − α = 0,95 và OC(p1) ≈ β = 0,10. Starter mô phỏng OC, ASN với kiểm ngưỡng sau từng trận; quy tắc thật kiểm sau cả ngày thi đấu, nên ASN thật dài hơn khoảng 8–9%, OC gần như không đổi.",
           "more_label": "Vùng lưng chừng giữa 0,5 và p1",
           "more_html": "<p>Khi p thật nằm giữa 0,5 và 0,62, phép thử lưỡng lự. ASN lớn nhất ở p ≈ 0,562, nơi bước LLR trung bình bằng 0: 106,7 trận theo Wald; tại 0,575, OC ≈ 0,42: gần một nửa số lần SPRT chấp nhận H0 dù có lợi thế. Cắt ở 286 trận phân thắng bại (trung vị một mùa), xác suất không kết luận lớn nhất là 6,1%, cũng tại p = 0,575.</p>"
         }
@@ -1608,16 +1608,16 @@
         "<code>Attendance = 0</code> sai ở 86 trận không khán giả: lịch theo ngày, cả cửa sổ hạn chế làm kiểm độ nhạy.",
         "SPRT của Wald là kiểm định tần suất, không phải Bayes.",
         "Không có <code>HomeAdvantageIndex</code>, <code>FTR</code>: dùng <code>Result</code> (H/D/A).",
-        "Các trận cùng giờ không có thứ tự: kiểm ngưỡng sau cả khung giờ."
+        "Các trận cùng ngày không có thứ tự tin được: kiểm ngưỡng sau cả ngày."
       ],
       "method_html": [
         "Chỉ trận phân thắng bại; y = 1 nếu chủ nhà thắng, 0 nếu khách thắng.",
         "p1 = tỉ lệ chủ nhà thắng trong trận phân thắng bại 2000/01–2018/19, khoá trước khi chạy.",
-        "α = 0,05, β = 0,10; LLR cộng theo khung giờ bóng lăn.",
+        "α = 0,05, β = 0,10; LLR cộng theo ngày thi đấu.",
         "Lượt chạy: từng mùa từ trận đầu; đợt không khán giả 17/06/2020–16/05/2021 (bỏ cửa sổ có giới hạn); cả cửa sổ hạn chế làm kiểm độ nhạy.",
         "OC, ASN: công thức Wald và 20.000 lần mô phỏng mỗi p."
       ],
-      "result_html": "22/26 mùa chấp nhận H1 (có lợi thế): nhanh nhất 2006/07 sau 18 trận phân thắng bại, chậm nhất 2011/12 sau 235. Bốn mùa dừng ở H0: 2015/16 (sau 19), 2020/21 (21), 2021/22 (69), 2024/25 (163). Dừng ở H0 không có nghĩa là hết lợi thế: tính cả mùa, chỉ 2020/21 có p̂ dưới 0,5 (0,485); 2015/16 có 0,575 (p nhị thức so với 0,5 là 0,015), 2021/22 có 0,558, 2024/25 có 0,540. Nếu p thật mỗi mùa bằng p̂ cả mùa, số mùa có khán giả kỳ vọng dừng ở H0 chỉ do sai lầm loại II là 4,97 trên 25; thực tế là 3. Đợt không khán giả: H0 sau 140 trận phân thắng bại (trận thứ 176, ngày 22/11/2020), p̂ cả đợt 0,497; tính cả hai cửa sổ có giới hạn cho kết quả y hệt. 92 trận đá lại của 2019/20: không kết luận. 19 mùa 2000/01–2018/19 vừa dùng để ước lượng p1 vừa được kiểm: 18 mùa H1 trong số đó là kết quả trong mẫu (L-05).",
+      "result_html": "22/26 mùa chấp nhận H1 (có lợi thế): nhanh nhất 2006/07 sau 28 trận phân thắng bại, chậm nhất 2011/12 sau 235. Bốn mùa dừng ở H0: 2015/16 (sau 19), 2020/21 (21), 2021/22 (71), 2024/25 (168). Dừng ở H0 không có nghĩa là hết lợi thế: tính cả mùa, chỉ 2020/21 có p̂ dưới 0,5 (0,485); 2015/16 có 0,575 (p nhị thức so với 0,5 là 0,015), 2021/22 có 0,558, 2024/25 có 0,540. Nếu p thật mỗi mùa bằng p̂ cả mùa, số mùa có khán giả kỳ vọng dừng ở H0 chỉ do sai lầm loại II là 4,97 trên 25; thực tế là 3. Đợt không khán giả: H0 sau 142 trận phân thắng bại (trận thứ 178, ngày 22/11/2020), p̂ cả đợt 0,497; tính cả hai cửa sổ có giới hạn cho kết quả y hệt. 92 trận đá lại của 2019/20: không kết luận. 19 mùa 2000/01–2018/19 vừa dùng để ước lượng p1 vừa được kiểm: 18 mùa H1 trong số đó là kết quả trong mẫu (L-05).",
       "res": ["bq4fan"],
       "charts": [
         {
@@ -1637,8 +1637,8 @@
       "traps": [
         {"trap_html": "Tính p1 gộp cả mùa COVID.", "fix_html": "p1 khoá từ 2000/01–2018/19, trước khi chạy."},
         {
-          "trap_html": "Xếp các trận cùng giờ tuỳ ý.",
-          "fix_html": "Thứ tự khác cho điểm dừng khác: đợt không khán giả dừng ở trận phân thắng bại thứ 123, 124, 126 hay 140 tuỳ cách xếp. Cộng cả khung giờ rồi mới so ngưỡng: luôn là 140."
+          "trap_html": "Xếp tuỳ ý các trận cùng ngày, hay tin giờ bóng lăn của file.",
+          "fix_html": "Thứ tự khác cho điểm dừng khác: đợt không khán giả dừng ở trận phân thắng bại thứ 123, 124, 126, 137, 140 hay 142 tuỳ cách xếp. Cộng cả ngày rồi mới so ngưỡng: luôn là 142."
         },
         {
           "trap_html": "Đọc H0 của 2015/16, 2021/22, 2024/25 là “mất lợi thế”.",
@@ -1649,12 +1649,12 @@
         {
           "file": "pipelines/analytics/sprt.py",
           "fn": "bounds,block_path,wald_oc_asn",
-          "src": "def bounds(alpha: float, beta: float) -> tuple[float, float]:\n    \"\"\"(lower, upper) on the log-likelihood-ratio scale.\"\"\"\n    return float(np.log(beta / (1 - alpha))), float(np.log((1 - beta) / alpha))\n\n\ndef block_path(matches: pd.DataFrame, p1: float, p0: float = 0.5) -> pd.DataFrame:\n    \"\"\"LLR after each kickoff slot. Matches that kick off at the same time have no order between them,\n    so the boundary is checked only after the whole slot (a group-sequential look). This makes the stop\n    point independent of how ties are sorted in the file.\"\"\"\n    m = matches.assign(y=matches.result.map({\"H\": 1, \"A\": 0}))\n    m[\"step\"] = np.where(m.y == 1, np.log(p1 / p0), np.where(m.y == 0, np.log((1 - p1) / (1 - p0)), 0.0))\n    g = m.groupby(\"kickoff_ts\").agg(matches=(\"match_id\", \"size\"), decisive=(\"y\", \"count\"), step=(\"step\", \"sum\"),\n                                    match_date=(\"match_date\", \"first\")).sort_index()\n    g[\"matches_cum\"] = g.matches.cumsum()\n    g[\"decisive_cum\"] = g.decisive.cumsum()\n    g[\"llr\"] = g.step.cumsum()\n    return g.reset_index()\n\n\ndef wald_oc_asn(p: float, p0: float, p1: float, alpha: float, beta: float) -> tuple[float, float]:\n    \"\"\"Wald approximations: OC(p) = P(accept H0), ASN(p) = expected decisive matches to a decision.\"\"\"\n    a, b = np.log((1 - beta) / alpha), np.log(beta / (1 - alpha))\n    u, v = np.log(p1 / p0), np.log((1 - p1) / (1 - p0))\n    ez = p * u + (1 - p) * v\n    f = lambda hh: p * (p1 / p0) ** hh + (1 - p) * ((1 - p1) / (1 - p0)) ** hh - 1    # noqa: E731\n    if abs(ez) < 1e-12:\n        oc = a / (a - b)\n        asn = -a * b / (p * u * u + (1 - p) * v * v)\n        return oc, asn\n    hh = optimize.brentq(f, 1e-6, 50) if ez < 0 else optimize.brentq(f, -50, -1e-6)\n    A, B = np.exp(a), np.exp(b)\n    oc = (A ** hh - 1) / (A ** hh - B ** hh)\n    asn = (oc * b + (1 - oc) * a) / ez\n    return float(oc), float(asn)"
+          "src": "def bounds(alpha: float, beta: float) -> tuple[float, float]:\n    \"\"\"(lower, upper) on the log-likelihood-ratio scale.\"\"\"\n    return float(np.log(beta / (1 - alpha))), float(np.log((1 - beta) / alpha))\n\n\ndef block_path(matches: pd.DataFrame, p1: float, p0: float = 0.5) -> pd.DataFrame:\n    \"\"\"LLR after each match date. The matches of one date have no trusted order between them, so the\n    boundary is checked only after the whole date (a group-sequential look). This makes the stop point\n    independent of how the matches of a day are sorted.\"\"\"\n    m = matches.assign(y=matches.result.map({\"H\": 1, \"A\": 0}))\n    m[\"step\"] = np.where(m.y == 1, np.log(p1 / p0), np.where(m.y == 0, np.log((1 - p1) / (1 - p0)), 0.0))\n    g = m.groupby(\"match_date\").agg(matches=(\"match_id\", \"size\"), decisive=(\"y\", \"count\"),\n                                    step=(\"step\", \"sum\")).sort_index()\n    g[\"matches_cum\"] = g.matches.cumsum()\n    g[\"decisive_cum\"] = g.decisive.cumsum()\n    g[\"llr\"] = g.step.cumsum()\n    return g.reset_index()\n\n\ndef wald_oc_asn(p: float, p0: float, p1: float, alpha: float, beta: float) -> tuple[float, float]:\n    \"\"\"Wald approximations: OC(p) = P(accept H0), ASN(p) = expected decisive matches to a decision.\"\"\"\n    a, b = np.log((1 - beta) / alpha), np.log(beta / (1 - alpha))\n    u, v = np.log(p1 / p0), np.log((1 - p1) / (1 - p0))\n    ez = p * u + (1 - p) * v\n    f = lambda hh: p * (p1 / p0) ** hh + (1 - p) * ((1 - p1) / (1 - p0)) ** hh - 1    # noqa: E731\n    if abs(ez) < 1e-12:\n        oc = a / (a - b)\n        asn = -a * b / (p * u * u + (1 - p) * v * v)\n        return oc, asn\n    hh = optimize.brentq(f, 1e-6, 50) if ez < 0 else optimize.brentq(f, -50, -1e-6)\n    A, B = np.exp(a), np.exp(b)\n    oc = (A ** hh - 1) / (A ** hh - B ** hh)\n    asn = (oc * b + (1 - oc) * a) / ez\n    return float(oc), float(asn)"
         },
         {
           "file": "tests/analytics/test_sprt.py",
-          "fn": "test_result_does_not_depend_on_order_inside_a_kickoff_slot,test_p1_does_not_peek_at_the_tested_seasons",
-          "src": "def test_result_does_not_depend_on_order_inside_a_kickoff_slot():\n    rng = np.random.default_rng(4)\n    n = 300\n    ts = pd.to_datetime(\"2020-09-12 14:00\", utc=True) + pd.to_timedelta(np.repeat(np.arange(n // 5), 5), unit=\"D\")\n    m = pd.DataFrame({\"match_id\": range(n), \"kickoff_ts\": ts, \"match_date\": ts.tz_localize(None).normalize(),\n                      \"result\": rng.choice([\"H\", \"D\", \"A\"], size=n, p=[0.40, 0.25, 0.35])})\n    a = sprt.run_sequence(m, 0.62)\n    b = sprt.run_sequence(m.sample(frac=1, random_state=5), 0.62)\n    assert repr(a) == repr(b)\n\n\ndef test_p1_does_not_peek_at_the_tested_seasons(mini_fact):\n    # anti-leakage: p1 is fixed from p1_from..p1_to; results of later seasons (the ones tested) cannot move it\n    p = sprt.Params(p1_from=\"2019-20\", p1_to=\"2019-20\")\n    p1 = sprt.estimate_p1(mini_fact, p)\n    mutated = mini_fact.copy()\n    later = mutated.season_id > p.p1_to\n    mutated.loc[later, \"result\"] = \"H\"\n    assert sprt.estimate_p1(mutated, p) == p1\n    mutated.loc[~later, \"result\"] = \"A\"                  # the estimation window itself must move it\n    assert sprt.estimate_p1(mutated, p) != p1"
+          "fn": "test_result_does_not_depend_on_order_or_kickoff_time_inside_a_date,test_p1_does_not_peek_at_the_tested_seasons",
+          "src": "def test_result_does_not_depend_on_order_or_kickoff_time_inside_a_date():\n    # one look per match date: the file's Time is wrong from 2019-20 (docs/dq-issues.md), so neither the row\n    # order nor the kickoff time of the matches of one day may move the stop point\n    rng = np.random.default_rng(4)\n    n = 300\n    day = pd.to_datetime(\"2020-09-12\") + pd.to_timedelta(np.repeat(np.arange(n // 5), 5), unit=\"D\")\n    slot = pd.to_timedelta(np.tile([12.5, 15, 15, 17.5, 20], n // 5), unit=\"h\")\n    m = pd.DataFrame({\"match_id\": range(n), \"kickoff_ts\": (day + slot).tz_localize(\"UTC\"), \"match_date\": day,\n                      \"result\": rng.choice([\"H\", \"D\", \"A\"], size=n, p=[0.40, 0.25, 0.35])})\n    a = sprt.run_sequence(m, 0.62)\n    b = sprt.run_sequence(m.sample(frac=1, random_state=5), 0.62)\n    c = sprt.run_sequence(m.assign(kickoff_ts=m.kickoff_ts.sample(frac=1, random_state=6).to_numpy()), 0.62)\n    assert repr(a) == repr(b) == repr(c)\n\n\ndef test_p1_does_not_peek_at_the_tested_seasons(mini_fact):\n    # anti-leakage: p1 is fixed from p1_from..p1_to; results of later seasons (the ones tested) cannot move it\n    p = sprt.Params(p1_from=\"2019-20\", p1_to=\"2019-20\")\n    p1 = sprt.estimate_p1(mini_fact, p)\n    mutated = mini_fact.copy()\n    later = mutated.season_id > p.p1_to\n    mutated.loc[later, \"result\"] = \"H\"\n    assert sprt.estimate_p1(mutated, p) == p1\n    mutated.loc[~later, \"result\"] = \"A\"                  # the estimation window itself must move it\n    assert sprt.estimate_p1(mutated, p) != p1"
         }
       ],
       "done_html": "<code>gold.bq4_sprt_runs</code> có một dòng mỗi lượt chạy: quyết định, điểm dừng, p̂ cả lượt, p nhị thức, OC(p̂); <code>gold.bq4_oc_asn</code> có OC, ASN theo Wald và mô phỏng; <code>gold.bq4_home_table</code> một dòng mỗi mùa; số khớp bảng."
@@ -1780,7 +1780,7 @@
       "278 dòng, 26/26 mùa (đổi khi trang Wikipedia được sửa: so revision trong manifest_wiki.csv); 195 lần thay giữa mùa"
     ],
     ["Cổng DQ", "Luật chặn vi phạm", "0 / 10 luật"],
-    ["Cổng DQ", "DQ-103 / DQ-104 / DQ-106 / DQ-201", "7.023 / 86 / 521 / 137"],
+    ["Cổng DQ", "DQ-103 / DQ-104 / DQ-106 / DQ-109 / DQ-201", "7.023 / 86 / 521 / 1.849 / 137"],
     ["Cổng DQ", "DQ-301 cách ly xG", "7 mùa, 2.660 trận (2019/20–2025/26)"],
     ["BQ-1", "Trận bị cờ, bộ A / bộ B", "7 / 0 (bộ B không chạy: DQ-301)"],
     ["BQ-2", "Thẻ vàng trước VAR: nghiêm / dễ dãi", "3 / 5 (40 trọng tài trên biểu đồ)"],
@@ -1789,7 +1789,7 @@
     [
       "BQ-4",
       "p1; mùa 2020/21; đợt không khán giả; mùa có khán giả dừng ở H0 (thật / kỳ vọng)",
-      "0,6219; H0 sau 21; H0 sau 140; 3 / 4,97"
+      "0,6219; H0 sau 21; H0 sau 142; 3 / 4,97"
     ],
     ["Hạ tầng", "make smoke", "17/17 PASS"],
     ["Hạ tầng", "make run: 13 asset; bảng gold.*; tự kiểm Superset", "RUN_SUCCESS; 21 bảng; 14 dòng PASS superset"],
@@ -1800,16 +1800,16 @@
       "gửi lại 2020/21: bronze.match_events; gold.match_live",
       "760 dòng, 380 trận; 20 đội, 760 lượt đá"
     ],
-    ["Silver", "dbt build trên dữ liệu thật (asset silver_matches)", "PASS=47 WARN=8 ERROR=0"],
+    ["Silver", "dbt build trên dữ liệu thật (asset silver_matches)", "PASS=47 WARN=9 ERROR=0"],
     [
       "Test",
       "make test sau make run: pytest; dbt build trên samples/",
-      "117 passed, 6 skipped (6 test dữ liệu thật đọc Parquet); PASS=49 WARN=6 ERROR=0"
+      "118 passed, 6 skipped (6 test dữ liệu thật đọc Parquet); PASS=49 WARN=7 ERROR=0"
     ],
-    ["Test", "pytest khi có Parquet (sau run_local hay make run-lite), đủ dbt, Dagster", "123 passed"],
-    ["Test", "pytest sau run_local, venv chỉ có requirements.txt", "117 passed, 6 skipped (6 test cần dbt, Dagster)"],
-    ["Test", "pytest trên clone trống, chưa có dữ liệu", "111 passed, 12 skipped"],
-    ["Thời gian", "Cả lô, không tải", "34,53 giây"]
+    ["Test", "pytest khi có Parquet (sau run_local hay make run-lite), đủ dbt, Dagster", "124 passed"],
+    ["Test", "pytest sau run_local, venv chỉ có requirements.txt", "118 passed, 6 skipped (6 test cần dbt, Dagster)"],
+    ["Test", "pytest trên clone trống, chưa có dữ liệu", "112 passed, 12 skipped"],
+    ["Thời gian", "Cả lô, không tải", "24,99 giây"]
   ],
   "plan": [
     [
@@ -1878,7 +1878,7 @@
       "BQ-4",
       "Sai lầm",
       "báo sai 5% khi hết lợi thế, bỏ sót 10% khi còn",
-      "α = 0,05, β = 0,10; kiểm ngưỡng sau mỗi khung giờ bóng lăn"
+      "α = 0,05, β = 0,10; kiểm ngưỡng sau mỗi ngày thi đấu"
     ],
     [
       "BQ-4",
@@ -2077,7 +2077,7 @@
     "DQ-105": "khán giả = 0 ngoài cửa sổ COVID",
     "DQ-106": "số khán giả chép từ dòng trên, khác sân",
     "DQ-107": "một đội từ 3 thẻ đỏ trở lên trong một trận",
-    "DQ-108": "giờ bóng lăn không đúng dạng HH:MM (Silver đã sửa)",
+    "DQ-108": "giờ bóng lăn không đúng dạng HH:MM (Silver đã sửa)", "DQ-109": "thứ trong tuần (WeekDay) lệch ngày trận; từ 2019/20 WeekDay và giờ bóng lăn thuộc trận khác, không BQ nào đọc",
     "DQ-201": "thay HLV giữa mùa: cột HLV của Zenodo lệch Wikipedia (đội–mùa)",
     "DQ-202": "tên trọng tài gần giống nhau (difflib ≥ 0,85)",
     "DQ-301": "xG hợp lý theo mùa: r(xG, bàn) và r(xG, sút trúng đích) ≥ 0,3; mùa trượt bị cách ly cột xG"
@@ -2096,7 +2096,7 @@
         "lxml": "6.2.0",
         "matplotlib": "3.11.2"
       },
-      "total_s": 34.53,
+      "total_s": 24.99,
       "params": {
         "bq1": {
           "fdr_q": 0.05,
@@ -2543,28 +2543,28 @@
         ["2001/02", "season", 279, 165, 0.5914, "H1", 208, 288, "06/03/2002", 3.082, 0.00269, 0.273],
         ["2002/03", "season", 290, 187, 0.6448, "H1", 51, 67, "22/09/2002", 3.165, 9.26e-07, 0.043],
         ["2003/04", "season", 272, 167, 0.614, "H1", 158, 215, "17/01/2004", 3.121, 0.000205, 0.132],
-        ["2004/05", "season", 270, 173, 0.6407, "H1", 57, 86, "16/10/2004", 2.981, 4.37e-06, 0.05],
+        ["2004/05", "season", 270, 173, 0.6407, "H1", 58, 87, "16/10/2004", 3.199, 4.37e-06, 0.05],
         ["2005/06", "season", 303, 192, 0.6337, "H1", 155, 194, "31/12/2005", 2.964, 3.8e-06, 0.065],
-        ["2006/07", "season", 282, 182, 0.6454, "H1", 18, 24, "26/08/2006", 2.932, 1.2e-06, 0.042],
-        ["2007/08", "season", 280, 176, 0.6286, "H1", 46, 63, "23/09/2007", 3.069, 2e-05, 0.079],
+        ["2006/07", "season", 282, 182, 0.6454, "H1", 28, 36, "09/09/2006", 3.123, 1.2e-06, 0.042],
+        ["2007/08", "season", 280, 176, 0.6286, "H1", 49, 67, "23/09/2007", 3.226, 2e-05, 0.079],
         ["2008/09", "season", 283, 173, 0.6113, "H1", 173, 235, "31/01/2009", 2.91, 0.000216, 0.145],
         ["2009/10", "season", 284, 193, 0.6796, "H1", 75, 86, "19/10/2009", 2.927, 1.38e-09, 0.011],
         ["2010/11", "season", 269, 179, 0.6654, "H1", 64, 96, "30/10/2010", 3.015, 6.18e-08, 0.019],
         ["2011/12", "season", 287, 171, 0.5958, "H1", 235, 308, "01/04/2012", 3.001, 0.00139, 0.239],
         ["2012/13", "season", 272, 166, 0.6103, "H1", 57, 85, "27/10/2012", 2.981, 0.00033, 0.15],
-        ["2013/14", "season", 302, 179, 0.5927, "H1", 98, 128, "01/12/2013", 2.969, 0.00151, 0.263],
-        ["2014/15", "season", 287, 172, 0.5993, "H1", 116, 161, "20/12/2014", 2.915, 0.000916, 0.215],
+        ["2013/14", "season", 302, 179, 0.5927, "H1", 100, 130, "01/12/2013", 3.405, 0.00151, 0.263],
+        ["2014/15", "season", 287, 172, 0.5993, "H1", 121, 167, "20/12/2014", 3.508, 0.000916, 0.215],
         ["2015/16", "season", 273, 157, 0.5751, "H0", 19, 29, "23/08/2015", -2.324, 0.0153, 0.423],
-        ["2016/17", "season", 296, 187, 0.6318, "H1", 110, 147, "11/12/2016", 3.099, 6.79e-06, 0.07],
+        ["2016/17", "season", 296, 187, 0.6318, "H1", 112, 150, "11/12/2016", 3.535, 6.79e-06, 0.07],
         ["2017/18", "season", 281, 173, 0.6157, "H1", 120, 157, "09/12/2017", 3.29, 0.000126, 0.125],
-        ["2018/19", "season", 309, 181, 0.5858, "H1", 230, 285, "02/03/2019", 2.906, 0.00303, 0.321],
+        ["2018/19", "season", 309, 181, 0.5858, "H1", 231, 286, "02/03/2019", 3.124, 0.00303, 0.321],
         ["2019/20", "season", 288, 172, 0.5972, "H1", 213, 285, "07/03/2020", 3.178, 0.00115, 0.229],
         ["2020/21", "season", 297, 144, 0.4848, "H0", 21, 22, "26/09/2020", -2.385, 0.643, 0.974],
-        ["2021/22", "season", 292, 163, 0.5582, "H0", 69, 94, "30/10/2021", -2.363, 0.0533, 0.596],
+        ["2021/22", "season", 292, 163, 0.5582, "H0", 71, 97, "30/10/2021", -2.424, 0.0533, 0.596],
         ["2022/23", "season", 293, 184, 0.628, "H1", 42, 60, "04/09/2022", 3.192, 1.39e-05, 0.08],
         ["2023/24", "season", 298, 175, 0.5872, "H1", 173, 216, "31/01/2024", 2.91, 0.00307, 0.308],
-        ["2024/25", "season", 287, 155, 0.5401, "H0", 163, 223, "25/01/2025", -2.257, 0.194, 0.762],
-        ["2025/26", "season", 276, 162, 0.587, "H1", 68, 87, "26/10/2025", 2.893, 0.00458, 0.311],
+        ["2024/25", "season", 287, 155, 0.5401, "H0", 168, 229, "26/01/2025", -2.659, 0.194, 0.762],
+        ["2025/26", "season", 276, 162, 0.587, "H1", 79, 99, "02/11/2025", 3.302, 0.00458, 0.311],
         [
           "Không khán giả 17/06/2020–16/05/2021",
           "fanless",
@@ -2572,10 +2572,10 @@
           152,
           0.4967,
           "H0",
-          140,
-          176,
+          142,
+          178,
           "22/11/2020",
-          -2.299,
+          -2.36,
           0.954,
           0.957
         ],
@@ -2586,10 +2586,10 @@
           187,
           0.5068,
           "H0",
-          140,
-          176,
+          142,
+          178,
           "22/11/2020",
-          -2.299,
+          -2.36,
           0.835,
           0.933
         ],
@@ -2694,6 +2694,14 @@
         "2012/13:1"
       ],
       [
+        "DQ-109",
+        "warn",
+        "consistency",
+        "WeekDay disagrees with the date (from 2019-20 WeekDay and Time belong to other matches; no BQ reads them)",
+        1849,
+        "2005/06:2; 2006/07:1; 2015/16:1; 2016/17:2; 2019/20:229; 2020/21:284; 2021/22:275; 2022/23:300; 2023/24:244; 2024/25:260; 2025/26:251"
+      ],
+      [
         "DQ-301",
         "quarantine",
         "validity",
@@ -2747,17 +2755,17 @@
       ["2025/26", 11, 0, 0, 0, 13, 20]
     ],
     "timings": [
-      ["Bronze: CSV Zenodo (kiểm SHA)", 0.728],
-      ["Bronze: bảng HLV Wikipedia", 5.595],
-      ["Silver: fact_match, fact_team_match", 0.216],
-      ["Silver: thay HLV, đối chiếu", 0.737],
-      ["Cổng chất lượng", 0.272],
-      ["Gold: BQ-1", 7.591],
-      ["Gold: BQ-2", 1.375],
-      ["Gold: BQ-3", 7.574],
-      ["Gold: BQ-4", 8.957],
-      ["Hình", 0.92],
-      ["Xuất DuckDB", 0.561]
+      ["Bronze: CSV Zenodo (kiểm SHA)", 0.467],
+      ["Bronze: bảng HLV Wikipedia", 4.062],
+      ["Silver: fact_match, fact_team_match", 0.178],
+      ["Silver: thay HLV, đối chiếu", 0.456],
+      ["Cổng chất lượng", 0.186],
+      ["Gold: BQ-1", 5.214],
+      ["Gold: BQ-2", 0.919],
+      ["Gold: BQ-3", 5.292],
+      ["Gold: BQ-4", 7.237],
+      ["Hình", 0.576],
+      ["Xuất DuckDB", 0.402]
     ]
   },
   "glossary": [
@@ -3336,7 +3344,10 @@
       "name": "Benjamini & Hochberg (1995), Controlling the false discovery rate, JRSS B 57(1)",
       "url": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x"
     },
-    {"name": "Nelson, Wludyka & Copeland (2005), The Analysis of Means, SIAM, mục 3.3 (dữ liệu Poisson, một nhân tố không cân bằng)", "url": "https://doi.org/10.1137/1.9780898718362"},
+    {
+      "name": "Nelson, Wludyka & Copeland (2005), The Analysis of Means, SIAM, mục 3.3 (dữ liệu Poisson, một nhân tố không cân bằng)",
+      "url": "https://doi.org/10.1137/1.9780898718362"
+    },
     {"name": "Montgomery, Introduction to Statistical Quality Control, mục 9.1, bảng 9.3 (ARL của CUSUM)", "url": ""},
     {
       "name": "NIST/SEMATECH e-Handbook 6.3.2.3, CUSUM",
