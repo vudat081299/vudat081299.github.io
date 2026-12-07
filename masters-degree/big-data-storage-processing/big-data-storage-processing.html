@@ -4320,7 +4320,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
 <section class="chap" id="b7" data-stage="process" data-lec="7" data-short="Apache Spark">
   <header class="chap-head">
     <h2>Apache Spark — xử lý theo lô trong bộ nhớ</h2>
-    <p class="lede">MapReduce ghi đĩa sau mỗi bước nên chậm với việc lặp; Spark giữ dữ liệu trung gian trong RAM dưới dạng RDD bất biến, chỉ chạy khi gặp action, và khi mất dữ liệu thì tính lại theo lineage.</p>
+    <p class="lede">MapReduce ghi HDFS sau mỗi job nên chậm với việc lặp; Spark chạy nối đuôi các bước trên RDD bất biến trong RAM, giữ lại dữ liệu dùng nhiều lần khi được cache(), chỉ chạy khi gặp action, và khi mất dữ liệu thì tính lại theo lineage.</p>
   </header>
 
   <figure class="fig map">
@@ -4380,7 +4380,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
   <h3 class="sec">Khái niệm cốt lõi</h3>
   <div class="keys">
     <article class="key"><h3><span class="ix">01</span>RDD</h3><p>Resilient Distributed Dataset: tập phần tử phân tán, bất biến, chịu lỗi. Người dùng chủ động giữ kết quả trung gian trong RAM và điều khiển cách chia partition.</p></article>
-    <article class="key"><h3><span class="ix">02</span>Partition</h3><p>RDD chia thành nhiều partition rải trên executor. Mỗi partition của RDD cuối một stage là một task; nhiều partition hơn thì song song nhiều hơn.</p></article>
+    <article class="key"><h3><span class="ix">02</span>Partition</h3><p>RDD chia thành nhiều partition rải trên executor. Mỗi partition của RDD cuối một stage là một task; nhiều partition hơn thì song song nhiều hơn, tới trần là tổng số lõi của các executor.</p></article>
     <article class="key"><h3><span class="ix">03</span>Transformation thô</h3><p>map, filter, join áp một phép cho mọi phần tử cùng lúc (coarse-grained), không sửa lẻ từng ô (fine-grained). Nhờ vậy chỉ cần nhớ phép, không cần ghi log từng thay đổi.</p></article>
     <article class="key"><h3><span class="ix">04</span>Lười đến khi có action</h3><p>Transformation chỉ ghi công thức vào DAG. Action (collect, count, save) mới bắt Spark tính.</p></article>
     <article class="key"><h3><span class="ix">05</span>Lineage</h3><p>Mỗi RDD nhớ nó sinh ra từ RDD nào bằng phép gì. RDD gốc đọc từ đĩa (HDFS); các transformation chạy nối đuôi, RDD chỉ nằm lại trong RAM khi được <code>cache()</code>. Mất partition thì tính lại theo lineage.</p></article>
@@ -4624,7 +4624,7 @@ linesRDD = sc.<span class="f">textFile</span>(<span class="s">"/path/to/README.m
       <rect class="bx" x="610" y="232" width="90" height="30" rx="6"/><text class="tm tc" x="655" y="252">collect</text>
       <line class="ln" x1="590" y1="247" x2="606.7" y2="247" marker-end="url(#ah)"/>
     </svg></div>
-    <figcaption>Narrow nghĩa là mỗi partition cha được dùng bởi tối đa một partition con; con có thể đọc nhiều cha, như coalesce. Wide nghĩa là một partition cha bị chia cho nhiều con, phải shuffle. Stage sau chỉ chạy khi stage trước đã ghi xong output shuffle.</figcaption>
+    <figcaption>Narrow nghĩa là mỗi partition cha được dùng bởi tối đa một partition con; con có thể đọc nhiều cha, như coalesce. Wide nghĩa là một partition cha bị chia cho nhiều con, phải shuffle. Output shuffle được ghi ra đĩa cục bộ như ở MapReduce, chỉ không lên HDFS ba bản sao, và stage sau chỉ chạy khi stage trước đã ghi xong nó.</figcaption>
   </figure>
   <details class="deep">
     <summary>Join là narrow hay wide? Sao slide vẽ chuỗi log với 4 task?<span class="hint">Ngoại lệ của join; slide 23 đếm task thế nào</span></summary>
@@ -4670,7 +4670,7 @@ linesRDD = sc.<span class="f">textFile</span>(<span class="s">"/path/to/README.m
       <text class="t3" x="577" y="134">đủ để dựng lại</text>
     </svg></div>
     <ol class="steps">
-      <li><b>Bước 1 · Bình thường.</b> Ví dụ gọn, khác ví dụ log ở trên: errorsRDD chỉ có ba partition. Sau <code>cache()</code>, ba partition nằm trong RAM của ba worker. Spark không giữ bản sao dữ liệu này, chỉ giữ lineage: textFile rồi filter.</li>
+      <li><b>Bước 1 · Bình thường.</b> Ví dụ gọn, khác ví dụ log ở trên: errorsRDD chỉ có ba partition. Sau <code>cache()</code>, ba partition nằm trong RAM của ba worker. Mặc định Spark không giữ bản sao dữ liệu này, chỉ giữ lineage: textFile rồi filter.</li>
       <li><b>Bước 2 · Hỏng.</b> Worker 3 chết, partition 3 mất. Partition 1 và 2 không bị ảnh hưởng.</li>
       <li><b>Bước 3 · Tính lại.</b> Theo lineage, partition 3 = filter(block 3). Spark đọc block 3 từ một bản sao HDFS và chạy lại filter cho riêng partition ấy trên worker còn sống.</li>
     </ol>
@@ -4706,7 +4706,7 @@ commentsDF = linesDF.<span class="f">filter</span>(isComment)
     <div><h4>RDD</h4>
       <ul><li>Phần tử là object bất kỳ, Spark không biết cấu trúc.</li><li>Hàm lambda là hộp đen, không tối ưu được.</li><li>Kiểm soát chi tiết partition và phép toán.</li></ul></div>
     <div><h4>DataFrame</h4>
-      <ul><li>Có schema: cột có tên, có kiểu.</li><li>Bộ tối ưu sắp lại phép toán và sinh code, nên nhanh hơn, kể cả trong Python.</li><li>API quen với người dùng pandas, R; viết ít code hơn.</li></ul></div>
+      <ul><li>Có schema: cột có tên, có kiểu.</li><li>Bộ tối ưu sắp lại phép toán và sinh code, nên nhanh hơn, kể cả trong Python (trừ hàm Python tự viết, UDF: Spark không nhìn vào được và phải chuyển dữ liệu qua tiến trình Python).</li><li>API quen với người dùng pandas, R; viết ít code hơn.</li></ul></div>
   </div>
   <details class="deep">
     <summary>Code: tính trung bình theo key, bản RDD và bản DataFrame<span class="hint">So với job MapReduce vài chục dòng Java trong slide</span></summary>
@@ -4769,7 +4769,7 @@ df.write.<span class="f">format</span>(<span class="s">"parquet"</span>).<span c
 
   <div class="quiz">
     <h3>Tự kiểm tra</h3>
-    <details><summary>Một thuật toán lặp 10 vòng trên cùng tập dữ liệu. MapReduce và Spark khác nhau ở đâu về I/O?</summary><p>MapReduce chạy 10 job, mỗi job đọc input từ HDFS và ghi output (3 bản sao) xuống HDFS. Spark đọc HDFS ở vòng đầu, <code>cache()</code> dữ liệu làm việc trong RAM, các vòng sau đọc từ RAM. Riêng phần đọc nhanh hơn khoảng hai bậc độ lớn; cả vòng nhanh hơn ít hơn vì còn tốn CPU (bài 10, từ vòng thứ hai, 100 GB: K-means 2–3 lần, logistic regression 12–25 lần; vòng đầu chỉ nhanh hơn vừa phải).</p></details>
+    <details><summary>Một thuật toán lặp 10 vòng trên cùng tập dữ liệu. MapReduce và Spark khác nhau ở đâu về I/O?</summary><p>MapReduce chạy 10 job, mỗi job đọc input từ HDFS và ghi output (3 bản sao) xuống HDFS. Spark đọc HDFS ở vòng đầu, <code>cache()</code> dữ liệu làm việc trong RAM, các vòng sau đọc từ RAM. Riêng phần đọc nhanh hơn khoảng hai bậc độ lớn; cả vòng nhanh hơn ít hơn vì còn tốn CPU (bài 10, từ vòng thứ hai, 100 GB: K-means 2–3 lần, logistic regression 12–22 lần; vòng đầu chỉ nhanh hơn vừa phải).</p></details>
     <details><summary>Gọi <code>errors = logs.filter(isError)</code> trên file 1 TB. Bao lâu thì xong?</summary><p>Gần như tức thì: filter là transformation, chỉ ghi vào DAG. Việc đọc và lọc 1 TB chỉ xảy ra khi có action như <code>errors.count()</code>.</p></details>
     <details><summary>Vì sao RDD bất biến lại giúp chịu lỗi rẻ?</summary><p>Bất biến và tạo bằng phép thô nên mỗi partition hoàn toàn xác định bởi lineage. Mất partition nào chạy lại phép trên partition cha tương ứng, không cần giữ bản sao dữ liệu hay log từng thay đổi.</p></details>
     <details><summary><code>textFile → map → reduceByKey → map → collect</code> có mấy stage?</summary><p>Hai. textFile và map đầu là narrow, chạy chung stage 1; reduceByKey cần shuffle nên mở stage 2, map sau và collect nằm trong stage 2.</p></details>
