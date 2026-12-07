@@ -955,7 +955,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       <rect class="bxh" x="560" y="152" width="150" height="44" rx="8"/><text x="635" y="179" class="tm ton tc">(Chi, 30)</text>
       </g>
     </svg></div>
-    <figcaption>Map đọc từng đơn hàng, phát cặp (tên, số tiền). Shuffle &amp; sort gom mọi giá trị cùng khoá về một reducer. Reduce cộng: An = 20 + 10 + 5 = 35; cơ chế đầy đủ ở <a href="#b6">bài 6</a>.</figcaption>
+    <figcaption>Input được cắt thành nhiều phần (input split), mỗi phần vào một map task; map đọc từng đơn hàng, phát cặp (tên, số tiền). Shuffle &amp; sort gom mọi giá trị cùng khoá về một reducer. Reduce cộng: An = 20 + 10 + 5 = 35; cơ chế đầy đủ ở <a href="#b6">bài 6</a>.</figcaption>
   </figure>
   <details class="deep">
     <summary>MapReduce chia việc ra sao, và vì sao task chạy cô lập?<span class="hint">Mô hình chứ không phải ngôn ngữ; số map task, partition, task cô lập; word count</span></summary>
@@ -1037,7 +1037,8 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
   </details>
 
   <h3 class="sec">Đồng thuận: Paxos</h3>
-  <p>ZooKeeper và các hệ phân tán cần nhiều máy thống nhất một giá trị (ai là leader, cấu hình nào đang dùng) dù có máy chậm hay chết. Paxos (Leslie Lamport) giải bài này: proposer đề xuất giá trị, acceptor bỏ phiếu chấp nhận, learner ghi nhận kết quả; một giá trị được chọn khi <b>đa số</b> acceptor chấp nhận nó.</p>
+  <p>ZooKeeper và các hệ phân tán cần nhiều máy thống nhất một giá trị (ai là leader, cấu hình nào đang dùng) dù có máy chậm hay chết. Cách ngây thơ là mỗi máy nhận giá trị đầu tiên tới tay; nhưng khi nhiều máy cùng đề xuất, phiếu có thể chia đều (ba proposer, ba acceptor: 1–1–1), không giá trị nào được đa số và không ai biết phải nhường.</p>
+  <p>Paxos (Leslie Lamport) giải bài này: proposer đề xuất giá trị, acceptor bỏ phiếu chấp nhận, learner ghi nhận kết quả; một giá trị được chọn khi <b>đa số</b> acceptor chấp nhận nó. Số đề xuất cho biết đề xuất nào mới hơn, và pha Prepare dò xem đã có giá trị nào được chấp nhận chưa trước khi đề xuất. ZooKeeper không dùng đúng Paxos mà dùng giao thức ZAB, Kafka KRaft dùng Raft; cả hai cùng dựa trên ý đa số ấy.</p>
   <figure class="fig stepper" id="b2-fig-paxos">
     <p class="fig-t">Một vòng Paxos với ba acceptor</p>
     <div class="canvas"><svg class="dg" viewBox="0 0 720 250" role="img" aria-label="Paxos: proposer P1 gửi Prepare số 5 tới ba acceptor; A1 và A2 hứa, A3 không trả lời; P1 gửi Accept số 5 giá trị X; cả ba chấp nhận và báo learner, X được chọn; proposer P2 gửi Prepare số 4 thì bị từ chối.">
@@ -1082,9 +1083,9 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       </g>
     </svg></div>
     <ol class="steps">
-      <li><b>Prepare.</b> P1 chọn số đề xuất n = 5 (lớn hơn mọi số nó từng dùng) và gửi <code>Prepare(5)</code> tới các acceptor.</li>
-      <li><b>Promise.</b> Acceptor chưa hứa với số nào lớn hơn thì hứa: từ nay bỏ qua mọi đề xuất có n &lt; 5. A3 không trả lời, nhưng A1, A2 đã là đa số 2/3.</li>
-      <li><b>Accept.</b> Có đa số hứa, P1 gửi <code>Accept(5, X)</code>. X là giá trị P1 muốn, vì chưa acceptor nào chấp nhận giá trị khác.</li>
+      <li><b>Prepare.</b> P1 chọn số đề xuất n = 5 (duy nhất giữa các proposer, thường ghép số vòng với mã máy, và lớn hơn mọi số nó từng dùng) và gửi <code>Prepare(5)</code> tới các acceptor.</li>
+      <li><b>Promise.</b> Acceptor chưa hứa với số nào lớn hơn thì hứa: từ nay bỏ qua mọi đề xuất có n &lt; 5. Lời hứa gửi kèm giá trị acceptor ấy đã chấp nhận, nếu có (ở đây chưa có). A3 không trả lời, nhưng A1, A2 đã là đa số 2/3.</li>
+      <li><b>Accept.</b> Có đa số hứa, P1 gửi <code>Accept(5, X)</code>. X là giá trị P1 muốn, vì không lời hứa nào báo về giá trị đã chấp nhận. Nếu có, P1 phải đề xuất giá trị được báo về thay cho X.</li>
       <li><b>Accepted.</b> Acceptor chấp nhận vì chưa hứa với số nào lớn hơn 5, rồi báo learner. Đa số đã chấp nhận (5, X): X được chọn và không bao giờ đổi.</li>
       <li><b>Đề xuất cũ bị chặn.</b> P2 đến muộn với n = 4. Cả ba đã chấp nhận đề xuất số 5, tức đã cam kết bỏ qua mọi n &lt; 5, nên cả ba từ chối n = 4. Đề xuất sau có số lớn hơn cũng không đổi được X: hai đa số bất kỳ luôn có ít nhất một acceptor chung, acceptor ấy báo lại (5, X) ở bước Promise, và proposer buộc phải đề xuất lại X.</li>
     </ol>
@@ -1092,7 +1093,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
   <details class="deep">
     <summary>Nếu các acceptor báo về những giá trị khác nhau thì sao?<span class="hint">Promise gửi kèm giá trị đã chấp nhận; lấy giá trị có số n lớn nhất</span></summary>
     <div class="deep-body">
-      <p>Mỗi Promise gửi kèm giá trị acceptor ấy đã chấp nhận, nếu có, cùng số đề xuất đi với giá trị đó. Nếu các Promise báo về nhiều giá trị khác nhau, proposer lấy giá trị kèm số n lớn nhất trong các báo cáo, thay cho giá trị của mình.</p>
+      <p>Giá trị gửi kèm Promise đi cùng số đề xuất mà acceptor đã chấp nhận nó. Nếu các Promise báo về nhiều giá trị khác nhau, proposer lấy giá trị kèm số n lớn nhất trong các báo cáo, thay cho giá trị của mình.</p>
     </div>
   </details>
 
