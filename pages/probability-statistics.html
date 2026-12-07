@@ -1142,11 +1142,12 @@
         ['P(dữ liệu | p = ' + tick(guess) + '%)', number(100 * chance(guess), 2) + '%'], ['Tỷ số hai xác suất', number(ratio, 3)]];
     }
 
+    // An ice-drink stall: 48 days, temperature (°C) against glasses sold (tens). The true curve bends upward.
     function regressionPlot(g, { curvature, view }) {
       const random = rng(1490);
       const rows = range(48, i => {
-        const x = (i - 23.5) / 8;
-        return [x, 2 + 1.2 * x + curvature * x ** 2 + .55 * clamp(normal(random), -2.6, 2.6)];
+        const u = (i - 23.5) / 8;
+        return [25 + 4 * u, 5 + 1.2 * u + curvature * u ** 2 + .55 * clamp(normal(random), -2.6, 2.6)];
       });
       const avgX = mean(rows.map(([x]) => x));
       const avgY = mean(rows.map(([, y]) => y));
@@ -1154,70 +1155,115 @@
       const intercept = avgY - slope * avgX;
       const predict = x => intercept + slope * x;
       const errors = rows.map(([x, y]) => [predict(x), y - predict(x)]);
+      const rss = sum(errors.map(([, e]) => e ** 2));
+      const tss = sum(rows.map(([, y]) => (y - avgY) ** 2));
+      // Mean residual in six groups of eight days, ordered by prediction: a pattern here means the line misses structure.
+      const sorted = [...errors].sort((a, b) => a[0] - b[0]);
+      const groups = range(6, i => sorted.slice(8 * i, 8 * i + 8)).map(part => [mean(part.map(([x]) => x)), mean(part.map(([, e]) => e))]);
       if (view === 'residual') {
-        const plot = g.axes({ x: [-2, 10], y: [-6, 9], xLabel: 'Giá trị dự đoán ŷ', yLabel: 'Phần dư y − ŷ' });
-        horizontal(plot, 0, -2, 10);
-        errors.forEach(([x, e]) => plot.dot(x, e, 3, 'green', .7));
+        const fits = errors.map(([x]) => x);
+        const pad = .06 * (Math.max(...fits) - Math.min(...fits));
+        const reach = 1.12 * Math.max(...errors.map(([, e]) => Math.abs(e)));
+        const plot = g.axes({ x: [Math.min(...fits) - pad, Math.max(...fits) + pad], y: [-reach, reach], xLabel: 'Số ly dự đoán ŷ (chục ly)', yLabel: 'Phần dư y − ŷ' });
+        horizontal(plot, 0, Math.min(...fits) - pad, Math.max(...fits) + pad);
+        errors.forEach(([x, e]) => plot.dot(x, e, 3.2, 'green', .72));
+        plot.line(groups, 'accent', { lineWidth: 2.5 });
+        groups.forEach(([x, e]) => plot.dot(x, e, 4.5, 'accent'));
+        g.legend([['green', 'Một ngày', 'dot'], ['ink-2', 'Phần dư = 0: dự đoán đúng', 'dash'], ['accent', 'Trung bình phần dư theo nhóm 8 ngày', 'line']]);
       } else {
-        const plot = g.axes({ x: [-3.2, 3.2], y: [-3, 17], xLabel: 'Đặc trưng x', yLabel: 'Giá trị quan sát y' });
-        plot.line([[-3.2, predict(-3.2)], [3.2, predict(3.2)]], 'ink-2', dashed);
-        rows.forEach(([x, y]) => plot.dot(x, y, 3, 'green', .73));
+        const ys = rows.map(([, y]) => y);
+        const low = Math.min(0, ...ys);
+        const plot = g.axes({ x: [12, 38], y: [low, 1.08 * Math.max(...ys)], xLabel: 'Nhiệt độ trong ngày (°C)', yLabel: 'Số ly đá bán (chục ly)' });
+        rows.forEach(([x, y]) => plot.line([[x, predict(x)], [x, y]], 'accent', { lineWidth: 1.5, alpha: .7 }));
+        plot.line([[12, predict(12)], [38, predict(38)]], 'ink');
+        rows.forEach(([x, y]) => plot.dot(x, y, 3.2, 'green', .85));
+        g.legend([['green', 'Một ngày', 'dot'], ['ink', 'Đường thẳng OLS', 'line'], ['accent', 'Phần dư: khoảng cách dọc từ điểm tới đường', 'line']]);
       }
-      return [['RMSE trên mẫu fit', number(Math.sqrt(mean(errors.map(([, e]) => e ** 2))))], ['Độ dốc OLS', number(slope)], ['Quan sát', rows.length]];
+      return [['Độ dốc OLS', number(slope) + ' chục ly / °C'], ['RMSE', number(Math.sqrt(rss / rows.length)) + ' chục ly'], ['R²', number(1 - rss / tss, 3)],
+        ['Phần dư TB: lạnh nhất / giữa / nóng nhất', [groups[0], groups[2], groups[5]].map(([, e]) => number(e)).join(' / ')]];
     }
 
     const logistic = x => 1 / (1 + Math.exp(-x));
+    // Screening model: 100 people with the disease and 100 without (weighted later to set the disease rate).
+    // Risk scores come from logistic(±0,9 + z) with z on evenly spaced normal quantiles.
     const scores = range(200, i => {
       const label = i >= 100;
       const z = inverseNormal(((i % 100) + .5) / 100);
       return [logistic((label ? .9 : -.9) + z), label];
     });
     const scoreThresholds = [1, ...new Set(scores.map(([score]) => score).sort((a, b) => b - a)), 0];
+    const screeningRows = balance => scores.map(([score, label]) => [score, label, label ? 1 : +balance]);
 
     function drawMatrix(g, counts) {
-      const width = Math.min(430, g.width - 22);
+      const narrow = g.width < 480;
+      const width = Math.min(600, g.width - 20);
       const left = (g.width - width) / 2;
-      const column = (width - 66) / 2;
-      const height = 67;
-      const entries = [['TP', counts.tp], ['FN', counts.fn], ['FP', counts.fp], ['TN', counts.tn]];
-      g.text('Dự đoán có', left + 66 + column / 2, 40, { align: 'center', size: 10 });
-      g.text('Dự đoán không', left + 66 + column * 1.5, 40, { align: 'center', size: 10 });
-      g.text('Thật: có', left, 57 + height / 2, { size: 10 });
-      g.text('Thật: không', left, 57 + height * 1.5, { size: 10 });
-      entries.forEach(([label, count], i) => {
-        const x = left + 66 + i % 2 * column;
-        const y = 57 + Math.floor(i / 2) * height;
-        const correct = label === 'TP' || label === 'TN';
-        g.rect(x + 1, y + 1, column - 2, height - 2, correct ? 'green-hi' : 'ink-2', .14);
-        g.text(label, x + column / 2, y + 19, { align: 'center', size: 10 });
-        g.text(countText(count), x + column / 2, y + 43, { size: 19, color: correct ? 'green' : 'ink', align: 'center' });
+      const head = narrow ? 82 : 118;
+      const column = (width - head) / 2;
+      const top = 58;
+      const height = Math.min(140, (g.height - top - 12) / 2);
+      const { tp, fp, fn, tn } = counts;
+      const columns = [['Mời khám thêm', tp + fp], ['Bỏ qua', fn + tn]];
+      const rows = [['Có bệnh', tp + fn], ['Không bệnh', fp + tn]];
+      columns.forEach(([label, total], i) => {
+        const x = left + head + column * (i + .5);
+        g.text((narrow ? '' : 'Mô hình: ') + label, x, top - 34, { align: 'center', size: narrow ? 11 : 12, color: 'ink', weight: 600 });
+        g.text(countText(total) + ' người', x, top - 16, { align: 'center', size: 11 });
       });
+      rows.forEach(([label, total], i) => {
+        const y = top + height * (i + .5);
+        g.text(label, left, y - 9, { color: 'ink', weight: 600, size: narrow ? 11 : 12 });
+        g.text(countText(total) + ' người', left, y + 9, { size: 11 });
+      });
+      const cells = [['TP', 'bắt đúng', tp], ['FN', 'bỏ sót', fn], ['FP', 'báo nhầm', fp], ['TN', 'bỏ qua đúng', tn]];
+      cells.forEach(([code, meaning, count], i) => {
+        const x = left + head + i % 2 * column;
+        const y = top + Math.floor(i / 2) * height;
+        const correct = code === 'TP' || code === 'TN';
+        g.rect(x + 2, y + 2, column - 4, height - 4, correct ? 'green-hi' : 'accent', correct ? .3 : .26);
+        g.text(code + ' · ' + meaning, x + column / 2, y + height / 2 - 16, { align: 'center', size: narrow ? 11 : 12 });
+        g.text(countText(count), x + column / 2, y + height / 2 + 10, { size: narrow ? 20 : 24, color: correct ? 'green' : 'accent', align: 'center', weight: 600 });
+      });
+      g.legend([['green-hi', 'Mô hình đúng (TP, TN)', 'soft'], ['accent', 'Mô hình sai (FP, FN)', 'soft']]);
+    }
+    // Area under the ROC curve by the trapezoid rule over every distinct threshold.
+    function rocArea(rows) {
+      const points = scoreThresholds.map(value => confusion(rows, value)).map(({ fpr, recall }) => [fpr, recall]);
+      return sum(points.slice(1).map(([x, y], i) => (x - points[i][0]) * (y + points[i][1]) / 2));
     }
     function classificationPlot(g, { threshold, balance, view }) {
-      const multiplier = Number(balance);
-      const rows = scores.map(([score, label]) => [score, label, label ? 1 : multiplier]);
+      const rows = screeningRows(balance);
       const current = confusion(rows, threshold);
-      const baseRate = 1 / (multiplier + 1);
+      const baseRate = 1 / (+balance + 1);
       if (view === 'matrix') {
         drawMatrix(g, current);
       } else {
         const pr = view === 'pr';
-        const plot = g.axes({ x: [0, 1], y: [0, 1], xLabel: pr ? 'Recall (TPR)' : 'False positive rate', yLabel: pr ? 'Precision' : 'True positive rate' });
+        const wide = g.width >= 560;
+        const plot = g.axes({ x: [0, 1], y: [0, 1], xLabel: pr ? (wide ? 'Recall: phần người bệnh được mời' : 'Recall') : (wide ? 'FPR: phần người khỏe bị mời nhầm' : 'FPR'),
+          yLabel: pr ? (wide ? 'Precision: phần có bệnh trong số được mời' : 'Precision') : (wide ? 'Recall (TPR): phần người bệnh được mời' : 'Recall (TPR)') });
         const point = ({ recall, fpr, precision }) => pr ? [recall, precision] : [fpr, recall];
         const points = scoreThresholds.map(value => point(confusion(rows, value))).filter(([, y]) => Number.isFinite(y));
         plot.line(pr ? [[0, baseRate], [1, baseRate]] : [[0, 0], [1, 1]], 'ink-2', dashed);
-        plot.line(points);
+        plot.line(points, 'green', { lineWidth: 2.5 });
         const [x, y] = point(current);
         if (Number.isFinite(y)) {
-          plot.dot(x, y, 6, 'surface');
-          plot.dot(x, y, 4.5);
+          plot.dot(x, y, 8, 'surface');
+          plot.dot(x, y, 6, 'accent');
+          // The curve runs down-right (PR) or up-right (ROC): put the label in the empty corner beside the dot.
+          const flip = plot.x(x) > g.width * .7;
+          const up = pr !== flip;
+          const dy = clamp(plot.y(y) + (up ? -16 : 16), 40, g.plotBounds[3] - 10) - plot.y(y);
+          g.text('ngưỡng ' + number(threshold), plot.x(x) + (flip ? -12 : 12), plot.y(y) + dy, { align: flip ? 'right' : 'left', color: 'accent', weight: 600 });
         }
+        g.legend([['green', 'Mô hình ở mọi ngưỡng', 'line'], ['ink-2', pr ? 'Mời ngẫu nhiên: precision = tỷ lệ có bệnh' : 'Mời ngẫu nhiên: Recall = FPR', 'dash'], ['accent', 'Ngưỡng đang chọn', 'dot']]);
       }
-      return [['TP / FP / FN / TN', [current.tp, current.fp, current.fn, current.tn].map(countText).join(' / ')],
+      return [['TP / FP / TN / FN', [current.tp, current.fp, current.tn, current.fn].map(countText).join(' / ')],
         ['Recall', percentage(current.recall)], ['Precision', Number.isFinite(current.precision) ? percentage(current.precision) : 'Không xác định'],
-        ['FPR', percentage(current.fpr)], ['Tỷ lệ dương tính', percentage(baseRate)]];
+        ['FPR', percentage(current.fpr)], ['Tỷ lệ có bệnh', percentage(baseRate)], ['AUC ROC', number(rocArea(rows), 3)]];
     }
 
+    // 1.150 screened people in ten true-risk groups; the model reports logistic(factor × logit(true risk)).
     function calibrationPlot(g, { mode, seed }) {
       const random = rng(seed);
       const bins = range(10, () => ({ predictions: 0, positives: 0, count: 0 }));
@@ -1238,11 +1284,18 @@
           total++;
         }
       }
-      const plot = g.axes({ x: [0, 1], y: [0, 1], xLabel: 'Xác suất dự đoán trung bình', yLabel: 'Tỷ lệ dương tính quan sát' });
+      const plot = g.axes({ x: [0, 1], y: [0, 1], xLabel: 'Nguy cơ mô hình báo (trung bình nhóm)', yLabel: 'Tỷ lệ thật sự có bệnh trong nhóm' });
       plot.line([[0, 0], [1, 1]], 'ink-2', dashed);
       const nonempty = bins.filter(bin => bin.count);
-      for (const { count, predictions, positives } of nonempty) plot.dot(predictions / count, positives / count, 2 + .37 * Math.sqrt(count), 'green', .78);
-      return [['Brier score', number(squaredError / total, 3)], ['Nhóm có dữ liệu', nonempty.length], ['Quan sát', total]];
+      const groups = nonempty.map(({ count, predictions, positives }) => [predictions / count, positives / count, count]);
+      for (const [x, y] of groups) plot.line([[x, x], [x, y]], 'accent', { lineWidth: 2.5 });
+      for (const [x, y, count] of groups) plot.dot(x, y, 2 + .37 * Math.sqrt(count), 'green', .85);
+      const narrow = g.width < 420;
+      g.text(narrow ? 'trên: báo thấp' : 'trên đường chéo: báo thấp hơn thực tế', plot.x(.03), plot.y(.94), { size: 11 });
+      g.text(narrow ? 'dưới: báo cao' : 'dưới đường chéo: báo cao hơn thực tế', plot.x(.97), plot.y(.05), { size: 11, align: 'right' });
+      g.legend([['green', 'Một nhóm người (cỡ chấm = số người)', 'dot'], ['ink-2', 'Hiệu chỉnh đúng: báo bao nhiêu, thật bấy nhiêu', 'dash'], ['accent', 'Độ lệch của nhóm', 'line']]);
+      const gap = sum(groups.map(([x, y, count]) => count * Math.abs(x - y))) / total;
+      return [['Brier score', number(squaredError / total, 3)], ['Độ lệch TB theo cỡ nhóm (ECE)', percentage(gap)], ['Nhóm có dữ liệu', nonempty.length], ['Số người', countText(total)]];
     }
 
     function abPlot(g, { n, delta }) {
@@ -2401,32 +2454,43 @@
       const k = Math.round(n * rate / 100);
       const aa = a + k;
       const bb = b + n - k;
-      const posterior = p => betaDensity(p, aa, bb);
       const prior = p => betaDensity(p, a, b);
+      // Likelihood of k in n, scaled to area 1: Beta(k + 1, n − k + 1).
+      const data = p => betaDensity(p, k + 1, n - k + 1);
+      const posterior = p => betaDensity(p, aa, bb);
       const low = betaQuantile(.025, aa, bb);
       const high = betaQuantile(.975, aa, bb);
       const p1 = curve(prior, 0, 1, 220);
+      const pd = n ? curve(data, 0, 1, 220) : [];
       const p2 = curve(posterior, 0, 1, 220);
-      const plot = g.axes({ x: [0, 1], y: [0, 1.12 * Math.max(...p1.map(x => x[1]), ...p2.map(x => x[1]))], xLabel: 'Xác suất p', yLabel: 'Mật độ' });
+      const plot = g.axes({ x: [0, 1], y: [0, 1.12 * Math.max(...[...p1, ...pd, ...p2].map(x => x[1]))], xLabel: 'Tỷ lệ khách thích món p', yLabel: 'Mật độ (độ tin)' });
       shade(plot, posterior, low, high);
       plot.line(p1, 'ink-2', dashed);
-      plot.line(p2);
-      return [['Thành công', k + ' / ' + n], ['Posterior Beta', aa + ', ' + bb], ['Posterior mean', number(aa / (aa + bb), 3)],
-        ['Credible interval 95%', number(low, 3) + ' → ' + number(high, 3)]];
+      if (n) plot.line(pd, 'accent', { lineWidth: 1.5 });
+      plot.line(p2, 'green', { lineWidth: 2.5 });
+      g.legend([['ink-2', 'Prior: tin trước khi thử, Beta(' + a + ', ' + b + ')', 'dash'], ...(n ? [['accent', 'Chỉ dữ liệu: ' + k + ' / ' + n + ' khách thích', 'line']] : []),
+        ['green', 'Posterior: Beta(' + aa + ', ' + bb + ')', 'line'], ['green', 'Khoảng tin cậy 95% của posterior', 'soft']]);
+      return [['Khách thích', k + ' / ' + n], ['Posterior', 'Beta(' + aa + ', ' + bb + ')'], ['Posterior mean', number(aa / (aa + bb), 3)],
+        ['Tỷ lệ thô k / n', n ? number(k / n, 3) : 'Chưa có'], ['Credible interval 95%', number(low, 3) + ' → ' + number(high, 3)]];
     }
-    function predictivePlot(g, { strength, n }) {
-      const a = 2 * strength;
-      const b = 3 * strength;
+    // Prior Beta(2, 3) ("about 40 %, as sure as five answers"); every surveyed group of five has two who like the drink.
+    function predictivePlot(g, { seen, n }) {
+      const a = 2 + .4 * seen;
+      const b = 3 + .6 * seen;
       const values = range(n + 1, k => choose(n, k) * Math.exp(logBeta(k + a, n - k + b) - logBeta(a, b)));
-      pmfChart(g, values, { reference: binomial(n, .4), label: 'Số lần thành công trong ' + n + ' lượt mới' });
-      return [['Mean chung', number(n * .4)], ['Variance Beta–Binomial (cột)', number(n * .4 * .6 * (a + b + n) / (a + b + 1))],
-        ['Variance Binomial (nét đứt)', number(n * .4 * .6)]];
+      const plain = binomial(n, .4);
+      pmfChart(g, values, { reference: plain, label: 'Số khách thích món trong ' + n + ' khách tới' });
+      g.legend([['green', 'Beta–Binomial: tính cả việc chưa chắc p', 'soft'], ['ink-2', 'Binomial: coi p đúng bằng 40%', 'dash']]);
+      const atLeast = (masses, from) => sum(masses.slice(from));
+      const high = Math.ceil(.65 * n);
+      return [['Posterior của p', 'Beta(' + number(a, 0) + ', ' + number(b, 0) + ')'], ['Kỳ vọng (cả hai)', number(n * .4, 1) + ' khách'],
+        ['SD Beta–Binomial / Binomial', number(Math.sqrt(n * .4 * .6 * (a + b + n) / (a + b + 1))) + ' / ' + number(Math.sqrt(n * .24))],
+        ['P(≥ ' + high + ' khách thích): Beta–Binomial / Binomial', percentage(atLeast(values, high)) + ' / ' + percentage(atLeast(plain, high))]];
     }
 
 
     function matrixLabPlot(g, { threshold, balance }) {
-      const rows = scores.map(([score, label]) => [score, label, label ? 1 : +balance]);
-      const c = confusion(rows, threshold);
+      const c = confusion(screeningRows(balance), threshold);
       const { tp, tn, fp, fn } = c;
       const specificity = tn / (tn + fp);
       drawMatrix(g, c);
@@ -2435,109 +2499,203 @@
         ['Recall', pctDefined(c.recall)], ['Specificity', pctDefined(specificity)], ['FPR / FNR', pctDefined(c.fpr) + ' / ' + pctDefined(1 - c.recall)],
         ['NPV', pctDefined(tn / (tn + fn))], ['F1', pctDefined(2 * tp / (2 * tp + fp + fn))], ['Balanced Accuracy', pctDefined((c.recall + specificity) / 2)]];
     }
-    function logitPlot(g, { slope, intercept }) {
+    // 62 students: hours of revision (0–12) and pass (1) or fail (0); true model logit = −4,6 + 0,7 × hours.
+    const studyRows = (() => {
       const random = rng(8903);
-      const fn = x => logistic(intercept + slope * x);
-      const rows = range(62, i => {
-        const x = -3 + 6 * i / 61;
-        return [x, +(random() < logistic(-.4 + 1.4 * x))];
+      return range(62, i => {
+        const hours = 12 * i / 61;
+        return [hours, +(random() < logistic(-4.6 + .7 * hours))];
       });
-      const plot = g.axes({ x: [-3.3, 3.3], y: [-.06, 1.06], xLabel: 'Đặc trưng x', yLabel: 'Nhãn / xác suất dự đoán', yTicks: [0, .25, .5, .75, 1] });
-      rows.forEach(([x, y]) => plot.dot(x, y, 2.8, 'ink-2', .68));
-      plot.line(curve(fn, -3.3, 3.3));
-      const loss = mean(rows.map(([x, y]) => -Math.log(y ? fn(x) : 1 - fn(x))));
-      return [['Log loss trên dữ liệu vẽ', number(loss, 3)], ['P(Y = 1 | x = 0)', percentage(fn(0))]];
+    })();
+    const logLoss = (rows, b, w) => mean(rows.map(([x, y]) => -Math.log(y ? logistic(b + w * x) : 1 - logistic(b + w * x))));
+    // Maximum likelihood by Newton's method on (b, w).
+    function logisticFit(rows) {
+      let b = 0;
+      let w = 0;
+      for (let step = 0; step < 40; step++) {
+        let gb = 0, gw = 0, hbb = 0, hbw = 0, hww = 0;
+        for (const [x, y] of rows) {
+          const p = logistic(b + w * x);
+          const weight = p * (1 - p);
+          gb += y - p;
+          gw += (y - p) * x;
+          hbb += weight;
+          hbw += weight * x;
+          hww += weight * x * x;
+        }
+        const det = hbb * hww - hbw * hbw;
+        b += (hww * gb - hbw * gw) / det;
+        w += (hbb * gw - hbw * gb) / det;
+      }
+      return { b, w };
     }
+    const studyFit = logisticFit(studyRows);
+    function logitPlot(g, { slope, intercept }) {
+      const fn = x => logistic(intercept + slope * x);
+      const plot = g.axes({ x: [-.4, 12.4], y: [-.08, 1.08], xLabel: 'Số giờ ôn thi', yLabel: 'P(đậu)', yTicks: [0, .25, .5, .75, 1], xTicks: [0, 2, 4, 6, 8, 10, 12] });
+      plot.line(curve(x => logistic(studyFit.b + studyFit.w * x), -.4, 12.4), 'ink-2', dashed);
+      plot.line(curve(fn, -.4, 12.4), 'green', { lineWidth: 2.5 });
+      // A point costs more than ln 5 ≈ 1,61 when the curve gives its real outcome less than 20 %.
+      let heavy = 0;
+      for (const [x, y] of studyRows) {
+        const cost = -Math.log(y ? fn(x) : 1 - fn(x));
+        heavy += +(cost > Math.log(5));
+        plot.dot(x, y, cost > Math.log(5) ? 4.5 : 3.2, cost > Math.log(5) ? 'accent' : 'ink-2', cost > Math.log(5) ? 1 : .6);
+      }
+      g.legend([['ink-2', 'Một học sinh (1 = đậu, 0 = rớt)', 'dot'], ['accent', 'Bị phạt nặng: đường cong cho kết quả thật dưới 20%', 'dot'],
+        ['green', 'Đường đang chỉnh: p = 1 / (1 + e^−(b + w·x))', 'line'], ['ink-2', 'Đường tốt nhất (MLE)', 'dash']]);
+      return [['Log loss đường đang chỉnh', number(logLoss(studyRows, intercept, slope), 3)], ['Log loss nhỏ nhất (MLE)', number(logLoss(studyRows, studyFit.b, studyFit.w), 3)],
+        ['MLE: b / w', number(studyFit.b) + ' / ' + number(studyFit.w)], ['P(đậu | ôn 6 giờ)', percentage(fn(6))], ['Điểm bị phạt nặng', heavy + ' / ' + studyRows.length]];
+    }
+    // Rain on a share p of days; a weather app always says q.
     function entropyPlot(g, { truth, prediction }) {
       const entropy = p => -p * Math.log(p) - (1 - p) * Math.log1p(-p);
       const cross = q => -truth * Math.log(q) - (1 - truth) * Math.log1p(-q);
       const h = entropy(truth);
-      const plot = g.axes({ x: [.01, .99], y: [0, 4.7], xLabel: 'Xác suất dự đoán q', yLabel: 'Giá trị (nat)' });
-      plot.line(curve(cross, .01, .99));
-      horizontal(plot, h, .01, .99);
-      vertical(plot, truth, 0, h, 'ink-2');
-      plot.dot(prediction, cross(prediction), 4.5);
-      return [['Entropy H(P)', number(h, 3)], ['Cross-entropy', number(cross(prediction), 3)], ['KL(P‖Q)', number(Math.max(0, cross(prediction) - h), 3)]];
+      const c = cross(prediction);
+      const top = 1.1 * Math.max(cross(.02), cross(.98), c);
+      const plot = g.axes({ x: [0, 1], y: [0, top], xLabel: 'Xác suất mưa app báo q', yLabel: 'Độ bất ngờ trung bình mỗi ngày (nat)' });
+      horizontal(plot, h, 0, 1);
+      plot.line(curve(cross, .01, .99), 'green', { lineWidth: 2.5 });
+      plot.line([[prediction, h], [prediction, c]], 'accent', { lineWidth: 4 });
+      plot.dot(truth, h, 4.5, 'ink');
+      plot.dot(prediction, c, 5.5, 'green');
+      if (c - h > .04 * top) g.text('KL', plot.x(prediction) + (prediction > .85 ? -8 : 8), plot.y((h + c) / 2), { color: 'accent', weight: 600, align: prediction > .85 ? 'right' : 'left' });
+      g.legend([['green', 'Cross-entropy H(P, Q): độ bất ngờ khi tin app', 'line'], ['ink-2', 'Entropy H(P): mức thấp nhất', 'dash'],
+        ['accent', 'KL(P‖Q): phần bất ngờ thêm vì app báo lệch', 'line'], ['green', 'App báo q đang chọn', 'dot'], ['ink', 'App báo đúng q = p', 'dot']]);
+      return [['Entropy H(P)', number(h, 3)], ['Cross-entropy H(P, Q)', number(c, 3)], ['KL(P‖Q)', number(Math.max(0, c - h), 3)]];
     }
+    // 36 rows: weeks of sales (time order) or 12 customers × 3 visits. One strip per validation round.
     function validationPlot(g, { mode, fold }) {
-      const columns = 12;
-      const cell = Math.min(33, (g.width - 22) / columns);
-      const left = (g.width - columns * cell) / 2;
-      const groups = range(36, i => {
+      const rounds = mode === 'kfold' ? 4 : 3;
+      const roleOf = (round, i) => {
         const block = Math.floor(i / 9);
-        if (mode === 'time') return block === fold ? 'validation' : block < fold ? 'train' : 'future';
-        const isValidation = mode === 'group' ? Math.floor(i / 3) % 3 === fold - 1 : block === fold - 1;
-        return isValidation ? 'validation' : 'train';
-      });
-      groups.forEach((part, i) => {
-        const x = left + i % columns * cell;
-        const y = 34 + Math.floor(i / columns) * cell;
-        g.rect(x + 1, y + 1, cell - 2, cell - 2, part === 'validation' ? 'green-hi' : part === 'train' ? 'ink-2' : 'line', part === 'future' ? .3 : .62);
-        g.text(mode === 'group' ? Math.floor(i / 3) + 1 : i + 1, x + cell / 2, y + cell / 2, { align: 'center', size: 9, color: 'ink' });
-      });
-      g.text(mode === 'group' ? 'Cùng số = cùng người' : 'Thứ tự hàng theo thời gian →', g.width / 2, 54 + 3 * cell, { align: 'center', size: 10 });
-      return [['Train (xám)', groups.filter(x => x === 'train').length], ['Validation (xanh)', groups.filter(x => x === 'validation').length],
-        ['Chưa đến (nhạt)', groups.filter(x => x === 'future').length]];
+        if (mode === 'time') return block === round ? 'validation' : block < round ? 'train' : 'future';
+        if (mode === 'group') return Math.floor(i / 3) % 3 === round - 1 ? 'validation' : 'train';
+        return block === round - 1 ? 'validation' : block > round - 1 ? 'leak' : 'train';
+      };
+      const colors = { train: 'ink-2', validation: 'green', future: 'line', leak: 'accent' };
+      const narrow = g.width < 480;
+      const head = narrow ? 50 : 66;
+      const left = 10 + head;
+      const right = g.width - 12;
+      const cell = (right - left) / 36;
+      // Each round: a strip, then a one-line caption; the block is centred in the canvas height.
+      const pitch = Math.min(84, (g.height - 70) / rounds);
+      const tall = Math.min(34, pitch - 30);
+      const top = Math.max(18, (g.height - rounds * pitch - 36) / 2);
+      const weeks = (from, to) => 'tuần ' + (9 * from + 1) + '–' + 9 * to;
+      const caption = round => mode === 'time' ? 'fit ' + weeks(0, round) + ', chấm ' + weeks(round, round + 1)
+        : mode === 'kfold' ? 'chấm ' + weeks(round - 1, round) + (round < 4 ? ', fit có ' + 9 * (4 - round) + ' tuần sau đó' : ', fit toàn tuần trước đó')
+        : 'chấm khách ' + [0, 1, 2, 3].map(j => round + 3 * j).join(', ');
+      for (let round = 1; round <= rounds; round++) {
+        const active = round === fold;
+        const y = top + (round - 1) * pitch;
+        g.text('Lượt ' + round, 10, y + tall / 2, { color: active ? 'ink' : 'ink-2', weight: active ? 700 : 500 });
+        for (let i = 0; i < 36; i++) {
+          const part = roleOf(round, i);
+          const gap = mode === 'group' && i % 3 === 0 ? 2.5 : .8;
+          g.rect(left + i * cell + gap, y, cell - gap - .8, tall, colors[part], (part === 'future' ? .9 : .78) * (active ? 1 : .32));
+        }
+        if (active) g.path([[left - 3, y - 3], [right + 2, y - 3], [right + 2, y + tall + 3], [left - 3, y + tall + 3], [left - 3, y - 3]], 'ink', { lineWidth: 1.5 });
+        g.text(caption(round), left, y + tall + 14, { size: 11, color: active ? 'ink' : 'ink-2' });
+      }
+      const base = top + (rounds - 1) * pitch + tall + 36;
+      if (mode === 'group') {
+        for (let person = 0; person < 12; person++) g.text(String(person + 1), left + (person * 3 + 1.5) * cell, base, { align: 'center', size: 11 });
+        g.text(narrow ? 'Khách hàng số' : 'Khách hàng số (mỗi khách 3 hàng liền nhau)', (left + right) / 2, base + 20, { align: 'center' });
+      } else {
+        for (const week of [1, 10, 19, 28, 36]) g.text(String(week), left + (week - .5) * cell, base, { align: 'center', size: 11 });
+        g.text('Tuần bán hàng, cũ → mới', (left + right) / 2, base + 20, { align: 'center' });
+      }
+      const legend = [['ink-2', 'Train: dùng để fit'], ['green', 'Validation: dùng để chấm']];
+      if (mode === 'time') legend.push(['line', 'Chưa dùng: tuần sau validation']);
+      if (mode === 'kfold') legend.push(['accent', 'Train lấy từ tương lai (rò rỉ)']);
+      g.legend(legend);
+      const parts = range(36, i => roleOf(fold, i));
+      const count = part => parts.filter(x => x === part).length;
+      return [['Lượt', fold + ' / ' + rounds], ['Train', count('train') + count('leak')], ['Validation', count('validation')],
+        ['Không dùng', count('future')], ['Train lấy từ tương lai', count('leak')]];
     }
+    // Temperature through a day: 45 training days of 20 noisy readings each, fitted by k-nearest-neighbour averaging.
+    const dayTemperature = hour => 26 + 4 * Math.sin(2 * Math.PI * (hour - 9) / 24);
     function biasVariancePlot(g, { k, seed }) {
       const random = rng(seed);
-      const xs = range(70, i => -3.2 + 6.4 * i / 69);
-      const predictions = range(45, () => {
-        const rows = range(20, () => {
-          const x = -3.2 + 6.4 * random();
-          return [x, Math.sin(x) + .45 * normal(random)];
-        });
-        return xs.map(x => mean([...rows].sort(([a], [b]) => Math.abs(x - a) - Math.abs(x - b)).slice(0, k).map(([, y]) => y)));
-      });
-      const averages = xs.map((_, i) => mean(predictions.map(values => values[i])));
-      const plot = g.axes({ x: [-3.2, 3.2], y: [-3, 3], xLabel: 'Đặc trưng x', yLabel: 'Dự đoán' });
-      predictions.forEach(values => plot.line(values.map((value, i) => [xs[i], value]), 'ink-2', { alpha: .13, lineWidth: 1 }));
-      plot.line(xs.map(x => [x, Math.sin(x)]), 'green', dashed);
-      plot.line(averages.map((value, i) => [xs[i], value]));
-      return [['Bias² trung bình', number(mean(xs.map((x, i) => (averages[i] - Math.sin(x)) ** 2)), 3)],
-        ['Variance trung bình', number(mean(xs.map((_, i) => varianceOf(predictions.map(values => values[i]), 0))), 3)], ['Số mô hình fit', predictions.length]];
+      const hours = range(73, i => i / 3);
+      const sets = range(45, () => range(20, () => {
+        const hour = 24 * random();
+        return [hour, dayTemperature(hour) + 1.5 * normal(random)];
+      }));
+      const predictions = sets.map(rows => hours.map(h => mean([...rows].sort(([a], [b]) => Math.abs(h - a) - Math.abs(h - b)).slice(0, k).map(([, y]) => y))));
+      const averages = hours.map((_, i) => mean(predictions.map(values => values[i])));
+      const plot = g.axes({ x: [0, 24], y: [16, 36], xLabel: 'Giờ trong ngày', yLabel: 'Nhiệt độ (°C)', xTicks: [0, 6, 12, 18, 24] });
+      predictions.slice(1).forEach(values => plot.line(values.map((value, i) => [hours[i], value]), 'green', { alpha: .16, lineWidth: 1 }));
+      sets[0].forEach(([x, y]) => plot.dot(x, y, 3.5, 'ink-2', .85));
+      plot.line(predictions[0].map((value, i) => [hours[i], value]), 'green', { lineWidth: 2 });
+      plot.line(hours.map(h => [h, dayTemperature(h)]), 'ink', dashed);
+      plot.line(averages.map((value, i) => [hours[i], value]), 'accent', { lineWidth: 2.5 });
+      g.legend([['ink', 'Nhiệt độ thật', 'dash'], ['ink-2', '20 lần đo của ngày 1', 'dot'], ['green', 'Mô hình học từ ngày 1', 'line'],
+        ['green', '44 mô hình của 44 ngày khác', 'soft'], ['accent', 'Trung bình của 45 mô hình', 'line']]);
+      const bias = mean(hours.map((h, i) => (averages[i] - dayTemperature(h)) ** 2));
+      const variance = mean(hours.map((_, i) => varianceOf(predictions.map(values => values[i]), 0)));
+      return [['Bias²', number(bias, 2)], ['Variance', number(variance, 2)], ['Nhiễu σ²', '2,25'], ['Sai số kỳ vọng ≈ tổng ba phần', number(bias + variance + 2.25, 2)]];
     }
+    // 85 days: morning (X) and afternoon (Y) temperature anomalies in °C; Y is multiplied by a unit factor (1,8 = °F).
     function pcaPlot(g, { scale, standard }) {
       const random = rng(5817);
       const raw = range(85, () => {
-        const x = normal(random);
-        return [x, scale * (.76 * x + .65 * normal(random))];
+        const x = 2 * normal(random);
+        return [x, scale * (.76 * x + 1.3 * normal(random))];
       });
       const center = raw[0].map((_, i) => mean(raw.map(row => row[i])));
       const sd = raw[0].map((_, i) => Math.sqrt(varianceOf(raw.map(row => row[i]))));
-      const rows = raw.map(row => row.map((value, i) => (value - center[i]) / (standard === 'yes' ? sd[i] : 1)));
+      const scaled = standard === 'yes';
+      const rows = raw.map(row => row.map((value, i) => (value - center[i]) / (scaled ? sd[i] : 1)));
       const vx = varianceOf(rows.map(([x]) => x));
       const vy = varianceOf(rows.map(([, y]) => y));
       const cov = sum(rows.map(([x, y]) => x * y)) / (rows.length - 1);
       const theta = .5 * Math.atan2(2 * cov, vx - vy);
-      const extent = Math.max(4, Math.ceil(Math.max(...rows.flat().map(Math.abs))));
+      const extent = Math.max(scaled ? 3 : 4, Math.ceil(Math.max(...rows.flat().map(Math.abs))));
       const [left, top, right, bottom] = g.plotBounds;
       const size = Math.min(right - left - 5, bottom - top);
       const centerX = (left + right) / 2;
-      const plot = g.axes({ x: [-extent, extent], y: [-extent, extent], xLabel: 'X đã trừ tâm', yLabel: 'Y đã trừ tâm',
-        bounds: [centerX - size / 2, top, centerX + size / 2, top + size] });
-      rows.forEach(([x, y]) => plot.dot(x, y, 3, 'ink-2', .47));
-      const x = extent * Math.cos(theta);
-      const y = extent * Math.sin(theta);
-      plot.line([[-x, -y], [x, y]]);
+      const plot = g.axes({ x: [-extent, extent], y: [-extent, extent], xLabel: scaled ? 'X sáng (đơn vị SD)' : 'X sáng (°C, đã trừ TB)',
+        yLabel: scaled ? 'Y chiều (đơn vị SD)' : 'Y chiều (đã trừ TB, nhân hệ số)', bounds: [centerX - size / 2, top, centerX + size / 2, top + size] });
+      rows.forEach(([x, y]) => plot.dot(x, y, 3.2, 'ink-2', .55));
+      const reach = 2 * extent;
+      const [cx, cy] = [Math.cos(theta), Math.sin(theta)];
+      plot.line([[-reach * -cy, -reach * cx], [reach * -cy, reach * cx]], 'blue', dashed);
+      plot.line([[-reach * cx, -reach * cy], [reach * cx, reach * cy]], 'green', { lineWidth: 2.5 });
       const lambda = (vx + vy + Math.hypot(vx - vy, 2 * cov)) / 2;
-      return [['Góc PC1', number(theta * 180 / Math.PI, 1) + '°'], ['Phương sai giải thích bởi PC1', percentage(lambda / (vx + vy))]];
+      g.legend([['ink-2', 'Một ngày', 'dot'], ['green', 'PC1: hướng dữ liệu trải rộng nhất', 'line'], ['blue', 'PC2: vuông góc với PC1', 'dash']]);
+      return [['Góc PC1 so với trục X', number(theta * 180 / Math.PI, 1) + '°'], ['Phương sai giải thích bởi PC1', percentage(lambda / (vx + vy))],
+        ['SD của X / SD của Y', number(Math.sqrt(vx)) + ' / ' + number(Math.sqrt(vy))]];
     }
+    // Screening at a 10 % disease rate: an unneeded follow-up (FP) costs 1, a missed patient (FN) costs c.
     function classificationCostPlot(g, { falseNegativeCost, threshold }) {
-      const rows = scores.map(([score, label]) => [score, label, label ? 1 : 9]);
-      const cost = t => {
+      const rows = screeningRows(9);
+      const parts = t => {
         const { fp, fn } = confusion(rows, t);
-        return fp + falseNegativeCost * fn;
+        return { fp, fn, total: fp + falseNegativeCost * fn };
       };
-      const points = range(101, i => [i / 100, cost(i / 100)]);
-      const minimum = Math.min(...points.map(([, y]) => y));
-      const optima = points.filter(([, y]) => y === minimum);
-      const plot = g.axes({ x: [0, 1], y: [0, Math.max(...points.map(([, y]) => y)) * 1.1], xLabel: 'Ngưỡng cảnh báo', yLabel: 'Tổng chi phí' });
-      plot.line(points);
-      plot.dot(threshold, cost(threshold), 5, 'ink');
-      optima.forEach(([x]) => plot.dot(x, minimum, 3, 'green'));
-      return [['FP có chi phí', 1], ['Chi phí tại ngưỡng chọn', countText(cost(threshold))], ['Chi phí thấp nhất trên lưới', countText(minimum)],
-        ['Mốc min–max đạt tối ưu', number(optima[0][0]) + ' → ' + number(optima.at(-1)[0])]];
+      const grid = range(101, i => [i / 100, parts(i / 100)]);
+      const minimum = Math.min(...grid.map(([, p]) => p.total));
+      const optima = grid.filter(([, p]) => p.total === minimum).map(([t]) => t);
+      const top = 1.1 * Math.max(...grid.map(([, p]) => Math.max(p.total, p.fp, falseNegativeCost * p.fn)));
+      const plot = g.axes({ x: [0, 1], y: [0, top], xLabel: 'Ngưỡng mời khám thêm', yLabel: 'Chi phí (đơn vị: một lần khám thêm)' });
+      plot.line(grid.map(([t, p]) => [t, p.fp]), 'blue', dashed);
+      plot.line(grid.map(([t, p]) => [t, falseNegativeCost * p.fn]), 'accent', dashed);
+      plot.line(grid.map(([t, p]) => [t, p.total]), 'green', { lineWidth: 2.5 });
+      const now = parts(threshold);
+      vertical(plot, threshold, 0, top, 'ink');
+      plot.dot(threshold, now.total, 6, 'ink');
+      const best = optima[Math.floor((optima.length - 1) / 2)];
+      plot.dot(best, minimum, 8, 'surface');
+      plot.dot(best, minimum, 6, 'green');
+      g.legend([['green', 'Tổng chi phí', 'line'], ['blue', 'Chi phí FP: người khỏe khám thêm', 'dash'], ['accent', 'Chi phí FN: bỏ sót người bệnh', 'dash'],
+        ['ink', 'Ngưỡng đang thử', 'dot'], ['green', 'Ngưỡng rẻ nhất: ' + number(best) + ', chi phí ' + countText(minimum), 'dot']]);
+      return [['FP / FN tại ngưỡng thử', countText(now.fp) + ' / ' + countText(now.fn)], ['Chi phí tại ngưỡng thử', countText(now.total)],
+        ['Chi phí thấp nhất', countText(minimum)], ['Ngưỡng rẻ nhất', optima.length > 1 ? number(optima[0]) + ' → ' + number(optima.at(-1)) : number(optima[0])]];
     }
     function confoundingPlot(g, { share }) {
       // Buy rates by customer type: regular customers buy easily, ad visitors rarely. B beats A by 5 points in both.
@@ -2640,61 +2798,123 @@
       return [['Báo động sai khi xem ' + looks + ' lần', percentage(ever.at(-1) / runs)], ['Chỉ kiểm ở lần cuối', percentage(single.at(-1) / runs)],
         ['Số thử nghiệm A/A mô phỏng', countText(runs)]];
     }
-    function inequalityPlot(g, { k }) {
-      const upper = 1 / (k * k);
-      const normalTail = twoSidedP(k);
-      categoryPlot(g, [['Cận Chebyshev', upper], ['Đuôi chuẩn', normalTail]], 'Xác suất', Math.min(1, upper * 1.14));
-      return [['Cận Chebyshev', percentage(upper)], ['Hai đuôi chuẩn', pctDefined(normalTail)], ['Ngưỡng', k + 'σ']];
+    // Bus wait X with mean 10 minutes (and SD 10 for Chebyshev). The real curve assumes an exponential wait.
+    function inequalityPlot(g, { kind, k }) {
+      const markov = kind === 'markov';
+      const bound = x => Math.min(1, markov ? 1 / x : 1 / (x * x));
+      const actual = x => markov ? Math.exp(-x) : Math.exp(-(1 + x)) + (x < 1 ? 1 - Math.exp(-(1 - x)) : 0);
+      const minutes = fn => m => fn(m / 10);
+      const plot = g.axes({ x: [10, 60], y: [0, 1.05], xTicks: [10, 20, 30, 40, 50, 60], yTicks: [0, .25, .5, .75, 1],
+        xLabel: markov ? 'Ngưỡng a (phút chờ)' : 'Độ lệch d khỏi 10 phút', yLabel: markov ? 'P(chờ ≥ a)' : 'P(|chờ − 10| ≥ d)' });
+      shade(plot, minutes(bound), 10, 60);
+      plot.line(curve(minutes(bound), 10, 60), 'green', { lineWidth: 2.5 });
+      plot.line(curve(minutes(actual), 10, 60), 'accent', { lineWidth: 2.5 });
+      vertical(plot, 10 * k, 0, 1.05, 'ink');
+      plot.dot(10 * k, bound(k), 5.5, 'green');
+      plot.dot(10 * k, actual(k), 5.5, 'accent');
+      // Both labels sit above-right of their dots; the lower one is pushed down when the curves are close.
+      const flip = k > 4.6;
+      let boundY = Math.max(plot.y(bound(k)) - 12, plot.y(1.05) + 8);
+      let actualY = Math.max(plot.y(actual(k)) - 12, boundY + 18);
+      const floor = plot.y(0) - 10;
+      if (actualY > floor) {
+        boundY -= actualY - floor;
+        actualY = floor;
+      }
+      g.text('cận ' + percentage(bound(k)), plot.x(10 * k) + (flip ? -9 : 9), boundY, { color: 'green', weight: 600, align: flip ? 'right' : 'left' });
+      g.text('thật ' + percentage(actual(k)), plot.x(10 * k) + (flip ? -9 : 9), actualY, { color: 'accent', weight: 600, align: flip ? 'right' : 'left' });
+      g.legend([['green', markov ? 'Cận Markov: E[X] / a = 10 / a' : 'Cận Chebyshev: σ² / d² = 100 / d²', 'line'],
+        ['green', 'Mọi phân phối cùng ' + (markov ? 'trung bình' : 'trung bình và SD') + ' có xác suất trong vùng này', 'soft'],
+        ['accent', 'Xác suất thật nếu thời gian chờ theo phân phối mũ', 'line']]);
+      return [['Ngưỡng', markov ? 'a = ' + number(10 * k, 1) + ' phút' : 'd = ' + number(10 * k, 1) + ' phút'], ['Cận trên', percentage(bound(k))],
+        ['Phân phối mũ', percentage(actual(k))], ['Cận gấp xác suất thật', number(bound(k) / actual(k), 1) + ' lần']];
     }
+    // X = how many of n customers buy, each independently with probability p: a sum of n Bernoulli variables.
     function mgfPlot(g, { p, n, t }) {
       const one = x => 1 - p + p * Math.exp(x);
       const total = x => one(x) ** n;
-      const plot = g.axes({ x: [-1.1, 1.1], y: [0, Math.max(2, total(1.1) * 1.07)], xLabel: 'Tham số t', yLabel: 'Giá trị MGF' });
-      plot.line(curve(one, -1.1, 1.1), 'ink-2', dashed);
-      plot.line(curve(total, -1.1, 1.1));
-      plot.dot(t, total(t), 4);
-      return [['MGF một Bernoulli', number(one(t), 3)], ['MGF của tổng n biến', number(total(t), 3)], ['E[tổng] = M′(0)', number(n * p, 3)]];
+      const top = Math.max(2, 1.08 * total(1));
+      const plot = g.axes({ x: [-1, 1], y: [0, top], xLabel: 'Tham số t', yLabel: 'Giá trị MGF M(t)' });
+      plot.line(curve(x => 1 + n * p * x, -1, 1), 'accent', dashed);
+      plot.line(curve(one, -1, 1), 'ink-2', { lineWidth: 1.5 });
+      plot.line(curve(total, -1, 1), 'green', { lineWidth: 2.5 });
+      plot.dot(0, 1, 5, 'ink');
+      g.text('M(0) = 1', plot.x(0) + 8, plot.y(1) + 14, { color: 'ink', size: 11 });
+      plot.dot(t, total(t), 5.5, 'green');
+      g.legend([['ink-2', 'MGF một khách: 1 − p + p·eᵗ', 'line'], ['green', 'MGF của X (tổng ' + n + ' khách) = (1 − p + p·eᵗ)^' + n, 'line'],
+        ['accent', 'Tiếp tuyến tại t = 0, độ dốc = E[X]', 'dash'], ['green', 'Điểm t đang chọn', 'dot']]);
+      return [['M một khách (t)', number(one(t), 3)], ['M của X (t) = M một khách (t)^n', number(total(t), 3)], ['Độ dốc tại 0 = E[X] = np', number(n * p, 2)]];
     }
+    // Darts thrown uniformly at a 1 × 1 board holding a quarter circle of radius 1.
     function monteCarloPlot(g, { n, seed }) {
       const random = rng(seed);
       const [left, top, right, bottom] = g.plotBounds;
       const size = Math.min(right - left - 6, bottom - top);
       const center = (left + right) / 2;
       const plot = g.axes({ x: [0, 1], y: [0, 1], xLabel: 'x', yLabel: 'y', bounds: [center - size / 2, top, center + size / 2, top + size] });
-      plot.line(curve(x => Math.sqrt(1 - x * x), 0, 1), 'ink-2');
       let hits = 0;
       for (let i = 0; i < n; i++) {
         const x = random();
         const y = random();
         const inside = x * x + y * y <= 1;
         hits += +inside;
-        plot.dot(x, y, n < 450 ? 2.2 : 1.5, inside ? 'green' : 'ink-2', .62);
+        plot.dot(x, y, n < 450 ? 2.6 : 1.8, inside ? 'green' : 'accent', .7);
       }
-      return [['Trong cung', hits + ' / ' + n], ['π mô phỏng', number(4 * hits / n, 4)], ['π lý thuyết', number(Math.PI, 4)]];
+      plot.line(curve(x => Math.sqrt(1 - x * x), 0, 1, 240), 'ink', { lineWidth: 2 });
+      g.legend([['green', 'Phi tiêu trong cung: x² + y² ≤ 1', 'dot'], ['accent', 'Phi tiêu ngoài cung', 'dot'], ['ink', 'Cung tròn bán kính 1 (diện tích π/4)', 'line']]);
+      const share = hits / n;
+      return [['Trong cung', hits + ' / ' + n], ['π ước lượng = 4 × tỷ lệ', number(4 * share, 4)], ['Sai số thật', number(Math.abs(4 * share - Math.PI), 4)],
+        ['Sai số chuẩn ước tính', number(4 * Math.sqrt(share * (1 - share) / n), 4)]];
     }
+    // Monthly ice-cream sales (million đồng) over 7 years: level 10, linear trend, 12-month season, noise.
     function timeseriesPlot(g, { trend, seasonal, mode, seed }) {
       const random = rng(seed);
-      const xs = range(84, i => trend * i / 10 + seasonal * Math.sin(2 * Math.PI * i / 12) + .45 * normal(random));
+      const xs = range(84, i => 10 + trend * i / 10 + seasonal * Math.sin(2 * Math.PI * i / 12) + .45 * normal(random));
       const lag = mode === 'raw' ? 0 : +mode;
       const values = lag ? xs.slice(lag).map((x, i) => x - xs[i]) : xs;
-      const magnitude = Math.max(3, Math.ceil(Math.max(...values.map(Math.abs))) + .5);
-      const plot = g.axes({ x: [0, 84], y: [-magnitude, magnitude], xLabel: 'Thời điểm t', yLabel: lag ? 'Sai phân độ trễ ' + lag : 'Giá trị gốc' });
-      horizontal(plot, 0, 0, 84);
-      plot.line(values.map((value, i) => [i + lag, value]));
-      return [['Độ trễ sai phân', lag], ['Mean chuỗi vẽ', number(mean(values))], ['SD chuỗi vẽ', number(Math.sqrt(varianceOf(values)))]];
+      const points = values.map((value, i) => [i + lag, value]);
+      const low = Math.min(...values);
+      const high = Math.max(...values);
+      const reach = Math.max(3, Math.abs(low), Math.abs(high)) + .5;
+      const domain = lag ? [-reach, reach] : [Math.floor(low - .5), Math.ceil(high + .5)];
+      const plot = g.axes({ x: [0, 84], y: domain, xTicks: range(8, i => 12 * i), xLabel: 'Tháng (vạch dọc cách nhau 12 tháng)',
+        yLabel: lag ? 'Doanh số tháng này − ' + lag + ' tháng trước' : 'Doanh số kem (triệu đồng)' });
+      if (lag) horizontal(plot, 0, 0, 84);
+      plot.line(points, 'green', { lineWidth: 1.8 });
+      // Centred 12-month moving average: the seasonal wave cancels and the trend remains.
+      const smooth = range(points.length - 11, i => [points[i][0] + 5.5, mean(values.slice(i, i + 12))]);
+      plot.line(smooth, 'accent', { lineWidth: 2.5 });
+      const legend = [['green', lag ? 'Sai phân độ trễ ' + lag : 'Doanh số từng tháng', 'line'], ['accent', 'Trung bình 12 tháng liền nhau', 'line']];
+      if (lag) legend.push(['ink-2', 'Mức 0', 'dash']);
+      g.legend(legend);
+      const half = Math.floor(values.length / 2);
+      return [['Biến đổi', lag ? 'Sai phân độ trễ ' + lag : 'Chuỗi gốc'], ['Mean nửa đầu / nửa sau', number(mean(values.slice(0, half))) + ' / ' + number(mean(values.slice(half)))],
+        ['SD chuỗi vẽ', number(Math.sqrt(varianceOf(values)))]];
     }
+    // Weather as a two-state chain: a = P(sunny → rainy), b = P(rainy → sunny); p is P(rain) on a day.
     function markovPlot(g, { a, b, start }) {
-      let p = start;
-      const points = [[0, p], ...range(24, i => {
-        p = a * (1 - p) + (1 - b) * p;
-        return [i + 1, p];
-      })];
+      const path = from => {
+        let p = from;
+        return [[0, p], ...range(24, i => {
+          p = a * (1 - p) + (1 - b) * p;
+          return [i + 1, p];
+        })];
+      };
+      const main = path(start);
+      const other = path(1 - start);
       const stationary = a / (a + b);
-      const plot = g.axes({ x: [0, 24], y: [0, 1], xLabel: 'Số bước', yLabel: 'P(ở trạng thái B)' });
+      const plot = g.axes({ x: [0, 24], y: [0, 1], xLabel: 'Số ngày kể từ hôm nay', yLabel: 'P(trời mưa)', xTicks: [0, 4, 8, 12, 16, 20, 24] });
       horizontal(plot, stationary, 0, 24);
-      plot.line(points);
-      return [['P(B) ở bước 24', percentage(p)], ['P(B) dừng (nét đứt)', percentage(stationary)], ['P(A) dừng', percentage(1 - stationary)]];
+      plot.line(other, 'accent', { lineWidth: 1.8 });
+      other.forEach(([x, y]) => plot.dot(x, y, 2.6, 'accent'));
+      plot.line(main, 'green', { lineWidth: 2.5 });
+      main.forEach(([x, y]) => plot.dot(x, y, 3.2, 'green'));
+      g.legend([['green', 'Hôm nay P(mưa) = ' + percentage(start), 'line'], ['accent', 'Nếu hôm nay P(mưa) = ' + percentage(1 - start), 'line'],
+        ['ink-2', 'Phân phối dừng: a / (a + b) = ' + percentage(stationary), 'dash']]);
+      return [['P(mưa) sau 24 ngày', percentage(main.at(-1)[1])], ['P(mưa) dừng', percentage(stationary)], ['P(nắng) dừng', percentage(1 - stationary)],
+        ['Hệ số hội tụ mỗi ngày 1 − a − b', number(1 - a - b)]];
     }
+    // 12 gym members, month each one cancels; the study stops at the cutoff, so later cancellations are censored.
     const failureTimes = [1, 3, 4, 4, 6, 7, 9, 11, 12, 15, 18, 20];
     function kaplanMeier(times, cutoff) {
       const events = [...new Set(times.filter(t => t <= cutoff))].sort((a, b) => a - b);
@@ -2712,14 +2932,36 @@
     }
     function survivalPlot(g, { cutoff }) {
       const result = kaplanMeier(failureTimes, cutoff);
-      const plot = g.axes({ x: [0, 21], y: [0, 1], xLabel: 'Thời gian theo dõi', yLabel: 'Xác suất sống S(t)' });
-      plot.line(result.points);
-      if (result.censored) {
-        const value = result.survival;
-        plot.line([[cutoff - .25, value], [cutoff + .25, value]], 'ink', { lineWidth: 2 });
-        plot.line([[cutoff, value - .025], [cutoff, value + .025]], 'ink', { lineWidth: 2 });
-      }
-      return [['S tại mốc dừng', percentage(result.survival)], ['Bị censor tại mốc dừng', result.censored], ['Đã thấy biến cố', failureTimes.length - result.censored]];
+      const [left, top, right, bottom] = g.plotBounds;
+      const row = g.height < 360 ? 7 : 9;
+      const lanes = top + 4;
+      const plot = g.axes({ x: [0, 21], y: [0, 1], xLabel: 'Tháng kể từ khi đăng ký', yLabel: 'S(t): xác suất còn giữ gói', yTicks: [0, .5, 1],
+        bounds: [left, lanes + 12 * row + 30, right, bottom] });
+      // One lane per member: a line while followed, then a dot (cancelled) or a bar (still a member when the study stops).
+      failureTimes.forEach((time, i) => {
+        const y = lanes + i * row + row / 2;
+        const end = Math.min(time, cutoff);
+        g.path([[plot.x(0), y], [plot.x(end), y]], 'ink-2', { lineWidth: 1.5, alpha: .6 });
+        if (time <= cutoff) g.dot(plot.x(end), y, Math.min(3.4, row / 2), 'accent');
+        else g.rect(plot.x(end) - 1.5, y - row / 2 + .5, 3, row - 1, 'blue');
+      });
+      g.path([[plot.x(cutoff), lanes - 2], [plot.x(cutoff), lanes + 12 * row + 2]], 'ink', { dash: [4, 3], lineWidth: 1 });
+      g.text('12 khách, mỗi dòng một người', left, 16, { size: 11 });
+      // Wrong shortcut: drop everyone not yet cancelled and use only the observed cancellations.
+      const seen = failureTimes.filter(t => t <= cutoff);
+      const naive = seen.length ? [[0, 1], ...seen.flatMap((t, i) => [[t, 1 - i / seen.length], [t, 1 - (i + 1) / seen.length]]), [cutoff, 0]] : [];
+      if (seen.length) plot.line(naive, 'accent', dashed);
+      // Median: the first month at which the step curve reaches 50 % or less.
+      const median = points => {
+        const hit = points.find(([, y]) => y <= .5 + 1e-12);
+        return hit ? hit[0] + ' tháng' : 'chưa tới (> ' + cutoff + ')';
+      };
+      plot.line(result.points, 'green', { lineWidth: 2.5 });
+      if (result.censored) plot.line([[cutoff, result.survival - .07], [cutoff, result.survival + .07]], 'blue', { lineWidth: 3 });
+      g.legend([['accent', 'Khách hủy gói (biến cố)', 'dot'], ['blue', 'Còn tập khi dừng theo dõi (bị kiểm duyệt)'],
+        ['ink', 'Mốc dừng theo dõi', 'dash'], ['green', 'Kaplan–Meier', 'line'], ['accent', 'Sai: bỏ hẳn người còn tập', 'dash']]);
+      return [['S tại mốc dừng (Kaplan–Meier)', percentage(result.survival)], ['Trung vị giữ gói: Kaplan–Meier / cách sai', median(result.points) + ' / ' + median(naive)],
+        ['Bị kiểm duyệt (còn tập)', result.censored], ['Đã hủy', failureTimes.length - result.censored]];
     }
 
     const labs = {
@@ -2758,21 +3000,21 @@
       'experiment-design': { controls: [slider('looks','Số lần xem kết quả',8,1,20),{...reroll,label:'Mô phỏng lại'}], render: peekingPlot },
       confounding: { controls: [slider('share','Tỷ lệ khách quảng cáo ở nhóm nút B',.9,0,1,.01,percentage)], render: confoundingPlot },
       'test-selection': { controls: [select('scenario','Tình huống','independent',{independent:'Giá trị đơn · nút A với nút B',paired:'Giá trị đơn · cùng khách trước và sau',many:'Giá trị đơn · ba mẫu trang A, B, C',rate:'Tỷ lệ mua · 800 khách mỗi nút',small:'Tỷ lệ mua · 10 khách mỗi nút'})], render: selectionPlot },
-      'posterior-beta': { controls: [slider('a','Prior a',2,1,14),slider('b','Prior b',2,1,14),slider('n','Số quan sát n',10,0,100),slider('rate','Tỷ lệ thành công (%)',70,0,100)], render: betaUpdatingPlot },
-      'bayes-prediction': { controls: [slider('strength','Độ tập trung của posterior',1,1,18),slider('n','Số lượt mới',12,1,26)], render: predictivePlot },
-      'confusion-matrix': { controls: [slider('threshold','Ngưỡng cảnh báo',.5,0,1,.01),select('balance','Tỷ lệ gian lận','9',{1:'50%',9:'10%',49:'2%'})], render: matrixLabPlot },
-      'logistic-regression': { controls: [slider('slope','Hệ số w',1.2,-3,3,.05),slider('intercept','Hệ số chặn b',-.4,-3,3,.05)], render: logitPlot },
-      'information-measures': { controls: [slider('truth','Xác suất thật p',.3,.01,.99,.01,percentage),slider('prediction','Mô hình dự đoán q',.55,.01,.99,.01,percentage)], render: entropyPlot },
-      'validation-resampling': { controls: [select('mode','Cách chia dữ liệu','time',{time:'Theo thời gian',kfold:'K-fold',group:'Theo người dùng'}),slider('fold','Chọn lượt validation',2,1,4)], render: validationPlot },
+      'posterior-beta': { controls: [slider('a','Prior a: số khách thích giả định',2,1,14),slider('b','Prior b: số khách không thích giả định',2,1,14),slider('n','Số khách đã thử n',10,0,100),slider('rate','Tỷ lệ khách thích (%)',70,0,100)], render: betaUpdatingPlot },
+      'bayes-prediction': { controls: [slider('seen','Số khách đã khảo sát',10,0,200,5),slider('n','Số khách sắp tới',12,1,26)], render: predictivePlot },
+      'confusion-matrix': { controls: [slider('threshold','Ngưỡng mời khám thêm',.5,0,1,.01),select('balance','Tỷ lệ có bệnh','9',{1:'50%',9:'10%',49:'2%'})], render: matrixLabPlot },
+      'logistic-regression': { controls: [slider('slope','Hệ số w (mỗi giờ ôn)',.6,-1.5,1.5,.05),slider('intercept','Hệ số chặn b',-4,-8,4,.1)], render: logitPlot },
+      'information-measures': { controls: [slider('truth','Tỷ lệ ngày mưa thật p',.3,.01,.99,.01,percentage),slider('prediction','App báo khả năng mưa q',.7,.01,.99,.01,percentage)], render: entropyPlot },
+      'validation-resampling': { controls: [select('mode','Cách chia dữ liệu','time',{time:'Theo thời gian',kfold:'K-fold (4 khối)',group:'Theo khách hàng'}),slider('fold','Lượt đang xem',2,1,4)], render: validationPlot },
       'bias-variance-ml': { controls: [slider('k','Số láng giềng k',3,1,20),reroll], render: biasVariancePlot },
-      pca: { controls: [slider('scale','Hệ số đơn vị Y',1.7,.3,3,.1), select('standard','Chuẩn hóa dữ liệu','no',{no:'Chỉ trừ mean',yes:'Trừ mean và chia SD'})], render: pcaPlot },
-      'good-exercise': { controls: [slider('falseNegativeCost','Chi phí FN (FP = 1)',5,1,45),slider('threshold','Ngưỡng đang thử',.5,0,1,.01)], render: classificationCostPlot },
-      'probability-inequalities': { controls: [slider('k','Số độ lệch chuẩn k',2,1,5,.25)], render: inequalityPlot },
-      'moment-generating-functions': { controls: [slider('p','Xác suất p',.4,.05,.95,.05,percentage),slider('n','Số biến độc lập n',3,1,6),slider('t','Điểm t',.5,-1,1,.05)], render: mgfPlot },
-      'monte-carlo': { controls: [slider('n','Số điểm mô phỏng',500,50,2000,10),reroll], render: monteCarloPlot },
-      'time-series': { controls: [select('mode','Biến đổi','raw',{raw:'Gốc',1:'Sai phân lag 1',12:'Sai phân lag 12'}),slider('trend','Hệ số xu hướng',.5,0,1.5,.05),slider('seasonal','Biên độ mùa vụ',1.5,0,4,.1),reroll], render: timeseriesPlot },
-      'markov-chain': { controls: [slider('a','P(A → B)',.25,.02,.95,.01,percentage),slider('b','P(B → A)',.35,.02,.95,.01,percentage),slider('start','P(B) ban đầu',.05,0,1,.01,percentage)], render: markovPlot },
-      'survival-analysis': { controls: [slider('cutoff','Thời gian dừng theo dõi',10,2,20)], render: survivalPlot },
+      pca: { controls: [slider('scale','Hệ số đơn vị Y (1 = °C, 1,8 = °F)',1.8,.3,3,.1), select('standard','Chuẩn hóa','no',{no:'Chỉ trừ trung bình',yes:'Trừ trung bình, chia SD'})], render: pcaPlot },
+      'good-exercise': { controls: [slider('falseNegativeCost','Chi phí bỏ sót 1 người bệnh (FP = 1)',5,1,45),slider('threshold','Ngưỡng đang thử',.5,0,1,.01)], render: classificationCostPlot },
+      'probability-inequalities': { controls: [select('kind','Bất đẳng thức','markov',{markov:'Markov: chỉ biết trung bình',chebyshev:'Chebyshev: biết thêm SD'}),slider('k','Ngưỡng k (bội của 10 phút)',2,1,6,.25)], render: inequalityPlot },
+      'moment-generating-functions': { controls: [slider('p','Xác suất mua p',.4,.05,.95,.05,percentage),slider('n','Số khách n',3,1,6),slider('t','Điểm t',.5,-1,1,.05)], render: mgfPlot },
+      'monte-carlo': { controls: [slider('n','Số phi tiêu',500,50,2000,10),reroll], render: monteCarloPlot },
+      'time-series': { controls: [select('mode','Biến đổi','raw',{raw:'Chuỗi gốc',1:'Sai phân lag 1',12:'Sai phân lag 12'}),slider('trend','Xu hướng (tăng mỗi 10 tháng)',.5,0,1.5,.05),slider('seasonal','Biên độ mùa vụ',1.5,0,4,.1),reroll], render: timeseriesPlot },
+      'markov-chain': { controls: [slider('a','P(nắng → mưa) = a',.1,.02,.95,.01,percentage),slider('b','P(mưa → nắng) = b',.15,.02,.95,.01,percentage),slider('start','P(mưa) hôm nay',.05,0,1,.01,percentage)], render: markovPlot },
+      'survival-analysis': { controls: [slider('cutoff','Tháng dừng theo dõi',10,2,20)], render: survivalPlot },
       'law-of-large-numbers': {
         controls: [slider('p', 'Xác suất p', .5, 0, 1, .01, percentage), slider('n', 'Số lần tung', 250, 10, 1200), reroll],
         render: coinPlot
@@ -2858,18 +3100,18 @@
         render: likelihoodPlot
       },
       'regression-residuals': {
-        controls: [slider('curvature', 'Mức cong', .7, 0, 1.1, .05),
-          select('view', 'Biểu đồ', 'residual', { residual: 'Residual Plot', fit: 'Regression Fit' })],
+        controls: [slider('curvature', 'Mức cong của quan hệ thật', .7, 0, 1.1, .05),
+          select('view', 'Biểu đồ', 'fit', { fit: 'Đường hồi quy', residual: 'Biểu đồ phần dư' })],
         render: regressionPlot
       },
       'roc-pr': {
-        controls: [slider('threshold', 'Ngưỡng gắn cờ', .50, 0, 1, .01),
-          select('balance', 'Tỷ lệ dương tính', '9', { 1: '50%', 9: '10%', 49: '2%' }),
+        controls: [slider('threshold', 'Ngưỡng mời khám thêm', .50, 0, 1, .01),
+          select('balance', 'Tỷ lệ có bệnh', '9', { 1: '50%', 9: '10%', 49: '2%' }),
           select('view', 'Biểu đồ', 'pr', { matrix: 'Confusion Matrix', roc: 'ROC', pr: 'Precision–Recall' })],
         render: classificationPlot
       },
       calibration: {
-        controls: [select('mode', 'Biến đổi xác suất', 'over', { over: 'Quá tự tin', balanced: 'Gần hiệu chỉnh đúng', under: 'Thiếu tự tin' }), reroll],
+        controls: [select('mode', 'Kiểu mô hình', 'over', { over: 'Quá tự tin', balanced: 'Gần hiệu chỉnh đúng', under: 'Thiếu tự tin' }), reroll],
         render: calibrationPlot
       },
       'ab-test': {

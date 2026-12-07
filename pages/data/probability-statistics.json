@@ -2971,24 +2971,110 @@
         "id": "posterior-beta",
         "name": "Bayesian Updating, Prior & Posterior",
         "vi": "Cập nhật Bayes, tiên nghiệm và hậu nghiệm",
-        "line": "Với Beta prior, thêm thành công và thất bại vào hai tham số tạo posterior.",
-        "detail": "Beta(a,b) kết hợp likelihood của k thành công trong n lượt Bernoulli độc lập cho Beta(a+k,b+n−k). Nét đứt là prior, nét liền là posterior. Vùng tô có xác suất hậu nghiệm 95% theo mô hình và prior đã chọn.",
-        "use": "Ước lượng conversion ở phân khúc ít dữ liệu. Thử prior hợp lý khác để xem kết luận nhạy đến đâu.",
-        "question": "Beta(2,2) và 7 thành công trong 10 lượt cho posterior gì?",
-        "answer": "Beta(9,5).",
-        "tags": "Bayesian inference MAP prior credible interval",
+        "line": "Suy luận Bayes cập nhật niềm tin bằng dữ liệu: với prior Beta, chỉ cần cộng số lần thành công và thất bại vào hai tham số.",
+        "problem": [
+          "Một quán cà phê ra món bánh mới. Trước khi bán, chủ quán đoán khoảng một nửa số khách sẽ thích, nhưng không chắc. Sau đó 10 khách ăn thử, 7 khách nói thích.",
+          "Câu hỏi: tỷ lệ khách thích món này, gọi là p, nhiều khả năng nằm trong khoảng nào? Lấy luôn 7/10 = 70% là quên rằng 10 khách còn quá ít. Bỏ qua dữ liệu thì phí 10 câu trả lời. Suy luận Bayes gộp cả hai theo một quy tắc rõ ràng.",
+          "Prior (tiên nghiệm) là niềm tin về p trước khi thấy dữ liệu. Posterior (hậu nghiệm) là niềm tin sau khi thấy dữ liệu. Cả hai được vẽ thành đường mật độ: đường cao ở đâu thì p dễ nằm ở đó."
+        ],
+        "read": [
+          "Trục ngang là tỷ lệ khách thích món p, từ 0 đến 1. Trục dọc là mật độ (độ tin): đường càng cao ở đâu, p càng dễ nằm ở đó. Diện tích dưới mỗi đường bằng 1.",
+          "Nét đứt xám là prior Beta(2, 2): đỉnh ở 0,5 và trải rộng, vì chủ quán chưa chắc.",
+          "Đường cam là dữ liệu một mình (likelihood, chia lại cho diện tích bằng 1): đỉnh ở 7/10 = 0,7.",
+          "Đường xanh đậm là posterior Beta(9, 5): nằm giữa prior và dữ liệu, gần dữ liệu hơn.",
+          "Vùng tô xanh là khoảng tin cậy 95% của posterior (credible interval), từ 0,386 đến 0,861: theo mô hình và prior này, p nằm trong khoảng đó với xác suất 95%."
+        ],
+        "try": [
+          "Kéo “Số khách đã thử n” về 0: chưa có dữ liệu, đường cam biến mất, posterior trùng prior Beta(2, 2), khoảng 95% rộng từ 0,094 đến 0,906.",
+          "Kéo n lên 100 (vẫn 70% thích): posterior Beta(72, 32) hẹp lại, mean 0,692, khoảng 95% còn 0,601 đến 0,777. Dữ liệu nhiều thì prior gần như hết tác dụng.",
+          "Đặt “Prior a: số khách thích giả định” = 14, giữ b = 2 (chủ quán rất lạc quan, tin trước p khoảng 88%): với 10 khách, posterior mean là 0,808; với 100 khách, còn 0,724. Prior mạnh kéo kết quả khi dữ liệu ít."
+        ],
+        "explain": [
+          "Beta(a, b) là một họ phân phối trên đoạn [0, 1], hợp để mô tả một tỷ lệ. Có thể hiểu a và b là số khách “thích” và “không thích” mà ta tưởng tượng đã gặp trước khi khảo sát. Beta(2, 2) giống như đã nghe 2 người thích, 2 người không: đoán 50% nhưng rất lỏng.",
+          "Mỗi khách thật là một phép thử có hai kết quả (Bernoulli). Thấy k khách thích trong n khách thì posterior là Beta(a + k, b + n − k): chỉ việc cộng số đếm thật vào số đếm tưởng tượng. Khi prior và posterior cùng một họ như vậy, prior được gọi là conjugate prior (prior liên hợp).",
+          "Vì thế posterior mean (a + k) / (a + b + n) là trung bình có trọng số của prior mean a / (a + b) và tỷ lệ thô k / n. Dữ liệu có trọng số n / (a + b + n): càng nhiều khách, posterior càng nghe theo dữ liệu.",
+          "Trên hình, đường xanh nằm giữa nét đứt và đường cam. Khi n lớn, đường xanh dính vào đường cam và hẹp lại: bất định về p giảm dần."
+        ],
+        "example": [
+          "Prior Beta(2, 2). Dữ liệu: n = 10 khách, k = 7 thích, n − k = 3 không thích.",
+          "Posterior: Beta(2 + 7, 2 + 3) = Beta(9, 5).",
+          "Posterior mean = 9 / (9 + 5) = 9 / 14 ≈ 0,643. Tỷ lệ thô là 0,7; prior mean là 0,5.",
+          "Kiểm bằng trọng số: dữ liệu nặng 10 / 14, prior nặng 4 / 14. 10/14 × 0,7 + 4/14 × 0,5 = 0,5 + 0,143 = 0,643.",
+          "Khoảng 95% lấy phân vị 2,5% và 97,5% của Beta(9, 5): 0,386 đến 0,861, khớp dòng số dưới hình."
+        ],
+        "detail": [
+          "Prior Beta(a, b), a, b > 0, có mật độ tỷ lệ với p^(a − 1) · (1 − p)^(b − 1) trên (0, 1). Mean = a / (a + b).",
+          "Likelihood của k thành công trong n lượt Bernoulli độc lập cùng xác suất p tỷ lệ với p^k · (1 − p)^(n − k). Nhân với prior được posterior Beta(a + k, b + n − k).",
+          "MAP (mode của posterior) = (a + k − 1) / (a + b + n − 2) khi cả hai tham số posterior lớn hơn 1. Với Beta(9, 5): 8 / 12 ≈ 0,667.",
+          "Credible interval 95% ở đây lấy hai đuôi bằng nhau, mỗi bên 2,5%. Nó nói về p theo mô hình và prior đã chọn; khác confidence interval của thống kê tần suất.",
+          "Đường cam là likelihood chia cho tích phân của nó, tức Beta(k + 1, n − k + 1). Đó cũng là posterior khi prior là Beta(1, 1), phân phối đều.",
+          "Khi n nhỏ, kết quả nhạy với prior. Nên thử vài prior hợp lý và báo nếu kết luận đổi."
+        ],
+        "use": [
+          "Ước lượng conversion rate hay tỷ lệ bấm (CTR) cho nhóm ít dữ liệu: prior lấy từ các nhóm tương tự kéo ước lượng về mức hợp lý thay vì tin 3/3 = 100%.",
+          "A/B test kiểu Bayes: mỗi phương án một posterior Beta, rồi ước lượng P(p_B > p_A) bằng mô phỏng.",
+          "Thompson sampling cho bài toán multi-armed bandit: mỗi lượt rút một giá trị p từ posterior của từng phương án và chọn phương án có giá trị lớn nhất."
+        ],
+        "question": "Prior Beta(1, 1) (mọi tỷ lệ như nhau). 20 khách thử, 15 khách thích. Posterior là gì, posterior mean bằng bao nhiêu?",
+        "answer": [
+          "Posterior Beta(1 + 15, 1 + 5) = Beta(16, 6).",
+          "Posterior mean = 16 / 22 ≈ 0,727, hơi thấp hơn tỷ lệ thô 15/20 = 0,75 vì prior kéo về 0,5."
+        ],
+        "tags": "Bayesian inference MAP prior credible interval posterior conjugate Beta",
         "focus": true
       },
       {
         "id": "bayes-prediction",
         "name": "Posterior Predictive Distribution",
         "vi": "Phân phối dự đoán hậu nghiệm",
-        "line": "Dự báo dữ liệu mới tính cả bất định của tham số và nhiễu của dữ liệu tương lai.",
-        "detail": "Tích phân Binomial(m,p) theo posterior Beta cho Beta–Binomial. Demo so với Binomial dùng posterior mean cố định. Kỳ vọng giống nhau. Beta–Binomial rộng hơn khi m>1 và p còn bất định.",
-        "use": "Dự báo số chuyển đổi hoặc sự cố trong nhóm ít dữ liệu. Dùng posterior predictive checks để xem mô hình có tái hiện dữ liệu.",
-        "question": "Nếu chỉ dự báo một sự kiện, P(K=1) có khác không?",
-        "answer": "Không. Cả hai bằng posterior mean của p.",
-        "tags": "posterior predictive beta binomial",
+        "line": "Dự báo dữ liệu mới phải tính cả hai nguồn bất định: chưa chắc tham số p, và may rủi của từng lần quan sát.",
+        "problem": [
+          "Quán ra một đồ uống mới. Chủ quán đoán khoảng 40% khách sẽ thích, chắc chắn ngang như đã hỏi 5 người: prior Beta(2, 3). Sau đó hỏi thêm 10 khách, 4 người thích. Posterior của tỷ lệ thích p là Beta(6, 9), mean vẫn 40%.",
+          "Cuối tuần có 12 khách đặt trước. Cần dự báo bao nhiêu người trong số đó sẽ thích, để chuẩn bị nguyên liệu. Cách nhanh là coi p = 40% là chắc chắn rồi dùng Binomial(12; 0,4). Cách đó quên rằng p mới chỉ ước lượng từ 15 câu trả lời (kể cả 5 câu tưởng tượng), nên tự tin quá mức.",
+          "Posterior predictive distribution (phân phối dự đoán hậu nghiệm) là phân phối của dữ liệu tương lai, sau khi đã lấy trung bình trên mọi giá trị p có thể theo posterior."
+        ],
+        "read": [
+          "Trục ngang là số khách thích món trong 12 khách tới, từ 0 đến 12. Trục dọc là xác suất của từng số đó.",
+          "Cột xanh là dự báo Beta–Binomial: tính cả việc chưa chắc p.",
+          "Nét đứt xám nối các xác suất của Binomial với p cố định 40%.",
+          "Hai dự báo có cùng trung tâm 4,8 khách. Cột xanh thấp hơn nét đứt ở giữa và cao hơn ở hai đầu: dự báo rộng hơn."
+        ],
+        "try": [
+          "Mặc định (đã khảo sát 10 khách): độ lệch chuẩn (SD) của dự báo là 2,20 khách, so với 1,70 của Binomial. P(≥ 8 khách thích) là 11,9%, gấp đôi 5,7% của Binomial.",
+          "Kéo “Số khách đã khảo sát” về 0 (chỉ còn prior Beta(2, 3)): SD lên 2,86, P(≥ 8) lên 19,2%. Biết ít về p thì dự báo phải rộng.",
+          "Kéo lên 200 (posterior Beta(82, 123)): SD còn 1,74, sát Binomial. Khi p đã rõ, chỉ còn may rủi của từng khách.",
+          "Đặt “Số khách sắp tới” = 1: hai cách cho cùng P(khách thích) = 40%. Khác biệt chỉ lộ ra khi dự báo nhiều khách cùng lúc."
+        ],
+        "explain": [
+          "Có hai lớp bất định. Lớp thứ nhất: p thật chưa biết, posterior cho thấy p có thể là 25% hay 55%. Lớp thứ hai: dù biết p, mỗi khách vẫn thích hay không một cách ngẫu nhiên.",
+          "Binomial với p = 40% chỉ tính lớp thứ hai. Beta–Binomial tính cả hai: nó là trung bình của nhiều phân phối Binomial, mỗi cái ứng với một giá trị p, trọng số theo posterior.",
+          "Khi p thật cao hơn ước lượng, nhiều khách cùng thích; khi p thấp hơn, ít khách thích. 12 khách dùng chung một p nên kết quả của họ đi cùng nhau, làm hai đuôi dày hơn.",
+          "Công thức: P(K = k) = C(n, k) · B(k + a, n − k + b) / B(a, b), trong đó B là hàm Beta, a và b là tham số posterior. Kỳ vọng n · a / (a + b) giống Binomial; phương sai lớn hơn theo hệ số (a + b + n) / (a + b + 1)."
+        ],
+        "example": [
+          "Posterior Beta(6, 9), dự báo cho n = 2 khách (đặt “Số khách sắp tới” = 2 để đối chiếu).",
+          "P(cả 2 thích) = E[p²] = a(a + 1) / ((a + b)(a + b + 1)) = 6 × 7 / (15 × 16) = 42 / 240 = 0,175.",
+          "Binomial với p = 0,4: P(cả 2 thích) = 0,4² = 0,16. Beta–Binomial cao hơn vì khi p lớn thì cả hai cùng dễ thích.",
+          "P(không ai thích) = b(b + 1) / ((a + b)(a + b + 1)) = 9 × 10 / 240 = 0,375, so với 0,6² = 0,36. P(đúng 1 người) = 1 − 0,175 − 0,375 = 0,45, so với 0,48.",
+          "Với 12 khách: phương sai Binomial = 12 × 0,4 × 0,6 = 2,88; Beta–Binomial = 2,88 × (15 + 12) / (15 + 1) = 4,86. Căn bậc hai: 1,70 và 2,20 khách."
+        ],
+        "detail": [
+          "Posterior predictive: p(ỹ | dữ liệu) = ∫ p(ỹ | p) · p(p | dữ liệu) dp. Với likelihood Binomial(n, p) và posterior Beta(a, b), tích phân cho Beta–Binomial(n, a, b).",
+          "Kỳ vọng = n · μ với μ = a / (a + b). Phương sai = n · μ(1 − μ) · (a + b + n) / (a + b + 1).",
+          "Khi n = 1, Beta–Binomial là Bernoulli với xác suất bằng posterior mean: hai cách cho cùng một số. Khi a + b → ∞ (p đã biết chắc), Beta–Binomial tiến về Binomial.",
+          "Lab dùng prior Beta(2, 3) và giả sử đúng 40% số khách khảo sát thích, nên posterior luôn có mean 40%: Beta(2 + 0,4N, 3 + 0,6N), với N là số khách đã khảo sát.",
+          "Mô hình giả định các khách độc lập khi đã biết p, và cùng một p. Nếu khách cuối tuần khác hẳn khách ngày thường thì cần mô hình theo nhóm."
+        ],
+        "use": [
+          "Dự báo số đơn, số lượt chuyển đổi hay số sự cố cho một nhóm ít dữ liệu, kèm khoảng dự báo trung thực hơn cách cắm thẳng ước lượng điểm vào Binomial.",
+          "Posterior predictive check: sinh dữ liệu giả từ posterior predictive rồi so với dữ liệu thật. Dữ liệu thật trông bất thường so với dữ liệu giả là dấu hiệu mô hình thiếu gì đó."
+        ],
+        "question": "Posterior Beta(6, 9). Dự báo cho đúng 1 khách tới: Beta–Binomial và Binomial với p = 40% cho P(khách thích) bao nhiêu?",
+        "answer": [
+          "Cả hai đều 40%.",
+          "Với 1 khách, P(thích) = E[p] = 6 / 15 = 0,4, đúng bằng posterior mean. Bất định của p chỉ làm dự báo rộng ra khi nhiều khách dùng chung một p."
+        ],
+        "tags": "posterior predictive beta binomial Beta-Binomial overdispersion",
         "focus": false
       }
     ]
@@ -3002,118 +3088,547 @@
         "id": "regression-residuals",
         "name": "Linear Regression & Residual Plot",
         "vi": "Hồi quy tuyến tính và biểu đồ phần dư",
-        "line": "Hình dạng có hệ thống của residuals gợi ý đường hồi quy bỏ sót cấu trúc.",
-        "detail": "Ordinary least squares chọn hệ số chặn và độ dốc để giảm tổng (y − ŷ)² xuống thấp nhất. Tăng độ cong để sinh thêm thành phần bậc hai rồi xem phần dư e = y − ŷ theo ŷ. Mẫu cong gợi ý thiếu thành phần phi tuyến. Hình quạt có thể gợi ý phương sai thay đổi.",
-        "use": "Dò tín hiệu bỏ sót, độ nhiễu khác nhau giữa các nhóm hoặc điểm ảnh hưởng mạnh. Xem phần dư trên tập đánh giá khi mục tiêu là lỗi ngoài mẫu.",
-        "question": "Residual plot chữ U nói gì về đường thẳng đã fit?",
-        "answer": "Mô hình thường dự đoán thấp ở hai đầu và cao ở giữa. Có thể thử đặc trưng phi tuyến rồi kiểm trên dữ liệu riêng.",
+        "line": "Phần dư là phần đường hồi quy chưa giải thích được; phần dư có hình dạng rõ ràng nghĩa là mô hình đang bỏ sót cấu trúc.",
+        "problem": [
+          "Một quầy nước đá ghi 48 ngày: nhiệt độ trong ngày (từ 13 đến 37 °C) và số ly bán được, tính bằng chục ly. Trời càng nóng thì bán càng nhiều, và tăng nhanh dần khi trời rất nóng.",
+          "Ta vẽ một đường thẳng qua đám điểm bằng hồi quy tuyến tính (linear regression): ŷ = b₀ + b₁ · x, trong đó x là nhiệt độ, ŷ (đọc là “y mũ”) là số ly dự đoán. Đường thẳng có R² = 0,513, trông cũng tạm. Câu hỏi: đường thẳng đã đủ chưa, hay nó sai một cách có hệ thống?",
+          "Phần dư (residual) của một ngày là số thật trừ số dự đoán: e = y − ŷ. Biểu đồ phần dư (residual plot) vẽ e theo ŷ. Nếu đường thẳng đủ tốt, các điểm chỉ rải ngẫu nhiên quanh 0."
+        ],
+        "read": [
+          "Chế độ “Đường hồi quy” (mặc định): trục ngang là nhiệt độ (°C), trục dọc là số ly bán (chục ly). Mỗi chấm xanh là một ngày; đường đen là đường thẳng OLS.",
+          "Đoạn dọc màu cam nối mỗi chấm với đường thẳng; độ dài của nó là phần dư của ngày đó. Chấm trên đường có phần dư dương, chấm dưới đường có phần dư âm.",
+          "Chế độ “Biểu đồ phần dư”: trục ngang là số ly dự đoán ŷ, trục dọc là phần dư y − ŷ. Nét đứt là mức 0, nơi dự đoán đúng.",
+          "Đường cam (chế độ phần dư) nối trung bình phần dư của 6 nhóm, mỗi nhóm 8 ngày liền nhau theo ŷ. Đường này phẳng quanh 0 thì không có quy luật nào bị bỏ sót."
+        ],
+        "try": [
+          "Mặc định: các đoạn cam dài và hướng lên ở hai đầu, hướng xuống ở giữa. Chuyển “Biểu đồ” sang “Biểu đồ phần dư”: đường cam thành chữ U. Phần dư trung bình của nhóm lạnh nhất là +2,53, nhóm giữa −2,31, nhóm nóng nhất +2,40 chục ly.",
+          "Kéo “Mức cong của quan hệ thật” về 0: dữ liệu thật sự thẳng. RMSE giảm từ 2,02 xuống 0,46 chục ly, R² lên 0,953, phần dư rải đều quanh 0 và đường cam gần phẳng.",
+          "Kéo lên 1,1: chữ U sâu hơn, R² còn 0,313. Độ dốc OLS vẫn là 0,30 ở cả ba mức: đường thẳng không tự sửa được độ cong."
+        ],
+        "explain": [
+          "OLS (ordinary least squares, bình phương tối thiểu) chọn b₀ và b₁ để tổng bình phương phần dư Σ(y − ŷ)² nhỏ nhất. Nó luôn tìm được đường thẳng tốt nhất, kể cả khi quan hệ thật không thẳng.",
+          "Khi quan hệ thật cong lên, đường thẳng buộc phải đi “trung bình”: nằm dưới dữ liệu ở hai đầu, trên dữ liệu ở giữa. Đó là chữ U trên biểu đồ phần dư. Một con số như R² không cho thấy hình dạng này; phần dư thì có.",
+          "Các hình hay gặp trên residual plot: chữ U hoặc chữ ∩ (thiếu thành phần phi tuyến, ví dụ x²); hình quạt rộng dần (phương sai thay đổi, heteroscedasticity); vài điểm rất xa (ngoại lai hoặc điểm có ảnh hưởng mạnh).",
+          "Vẽ phần dư theo ŷ thay vì theo x vì cách này dùng được cả khi mô hình có nhiều biến đầu vào."
+        ],
+        "example": [
+          "Đường OLS từ dữ liệu mặc định: ŷ = −0,534 + 0,2991 · T, với T là nhiệt độ (°C).",
+          "Ngày lạnh nhất, T = 13,25 °C: ŷ = −0,534 + 0,2991 × 13,25 ≈ 3,43 chục ly. Thực tế bán 7,37. Phần dư e = 7,37 − 3,43 = +3,94: đường thẳng đoán thấp.",
+          "Một ngày ở giữa, T = 24,75 °C: ŷ ≈ 6,87, thực tế 4,80, e ≈ −2,07: đường thẳng đoán cao.",
+          "Ngày nóng nhất, T = 36,75 °C: ŷ ≈ 10,46, thực tế 14,40, e ≈ +3,94: lại đoán thấp.",
+          "Dương ở hai đầu, âm ở giữa: chữ U. Cách sửa tự nhiên là thêm biến T² vào mô hình, rồi kiểm lại trên dữ liệu chưa dùng để fit."
+        ],
+        "detail": [
+          "Mô hình: y = β₀ + β₁x + ε. OLS cho b₁ = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)² và b₀ = ȳ − b₁x̄.",
+          "Phần dư eᵢ = yᵢ − ŷᵢ. Khi mô hình có hệ số chặn, tổng phần dư bằng 0 và phần dư không tương quan với x trên mẫu fit.",
+          "RMSE = √(Σe² / n), cùng đơn vị với y. R² = 1 − Σe² / Σ(y − ȳ)²: tỷ lệ biến động của y mà mô hình giải thích.",
+          "Trong lab, độ dốc không đổi khi tăng độ cong vì nhiệt độ đặt đối xứng quanh 25 °C, nên thành phần (T − 25)² không tương quan với T.",
+          "Hình quạt gợi ý phương sai thay đổi: hệ số OLS vẫn không chệch nhưng sai số chuẩn thông thường sai. Dùng sai số chuẩn robust hoặc biến đổi y (ví dụ log).",
+          "Phần dư trên tập fit luôn lạc quan. Khi mục tiêu là dự đoán, xem thêm phần dư trên tập validation."
+        ],
+        "use": [
+          "Kiểm tra mô hình hồi quy sau khi fit: thiếu biến phi tuyến, phương sai không đều giữa các nhóm, điểm ảnh hưởng mạnh.",
+          "Gợi ý feature engineering: phần dư cong theo một biến là tín hiệu nên thêm x², log x hoặc chia khoảng cho biến đó.",
+          "Với dữ liệu theo thời gian, vẽ phần dư theo thời gian để thấy mùa vụ hoặc xu hướng còn sót."
+        ],
+        "question": "Một mô hình dự đoán giá nhà có residual plot hình quạt: nhà giá thấp có phần dư trong khoảng ±50 triệu, nhà giá cao có phần dư trong khoảng ±800 triệu. Điều gì đang xảy ra, và nên thử gì?",
+        "answer": [
+          "Sai số tăng theo mức giá: phương sai thay đổi (heteroscedasticity).",
+          "Có thể fit trên log(giá) để sai số thành tỷ lệ phần trăm, hoặc giữ mô hình nhưng dùng sai số chuẩn robust. Sau đó vẽ lại phần dư để kiểm."
+        ],
+        "tags": "OLS residual plot heteroscedasticity R squared RMSE",
         "focus": true
       },
       {
         "id": "logistic-regression",
         "name": "Logistic Regression & Log Loss",
         "vi": "Hồi quy logistic và mất mát log",
-        "line": "Đường sigmoid biến điểm tuyến tính thành xác suất và log loss phạt mạnh dự đoán sai mà quá chắc chắn.",
-        "detail": "p(x)=1/(1+exp[−(b+wx)]). b dịch log-odds, w đổi độ dốc. Log loss trung bình là −[y log(p)+(1−y)log(1−p)]. Tối thiểu hóa log loss tương đương tối đa hóa likelihood Bernoulli khi không có regularization. Demo dùng dữ liệu cố định và thay hệ số bằng tay.",
-        "use": "Dùng làm baseline phân loại. Xem threshold và calibration trên dữ liệu chưa fit.",
-        "question": "Với y=1, khi p giảm từ 0,6 xuống 0,01 thì mất mát đổi thế nào?",
-        "answer": "Tăng mạnh vì mất mát bằng −log(p).",
-        "tags": "logit sigmoid log odds binary cross entropy",
+        "line": "Hồi quy logistic biến một điểm tuyến tính thành xác suất bằng đường sigmoid; log loss phạt nặng những dự đoán sai mà quá chắc.",
+        "problem": [
+          "Một lớp có 62 học sinh. Mỗi em ghi số giờ ôn thi (từ 0 đến 12 giờ) và kết quả: đậu hoặc rớt. Em ôn nhiều thường đậu, nhưng không phải luôn luôn: có em ôn 9 giờ vẫn rớt.",
+          "Câu hỏi: với số giờ ôn x, xác suất đậu là bao nhiêu? Một đường thẳng không dùng được, vì nó có thể cho xác suất âm hoặc lớn hơn 1. Cần một đường cong luôn nằm giữa 0 và 1, và một cách chấm điểm để biết đường cong nào khớp dữ liệu nhất."
+        ],
+        "read": [
+          "Trục ngang là số giờ ôn. Trục dọc là xác suất đậu. Mỗi chấm xám là một học sinh: nằm ở mức 1 nếu đậu, mức 0 nếu rớt.",
+          "Đường xanh là mô hình đang chỉnh bằng hai thanh trượt: p = 1 / (1 + e^−(b + w·x)).",
+          "Nét đứt xám là đường tốt nhất (MLE), do máy tìm: log loss nhỏ nhất có thể trên 62 học sinh này.",
+          "Chấm cam là học sinh bị phạt nặng: đường xanh cho kết quả thật của em đó xác suất dưới 20%, tức mất mát lớn hơn ln 5 ≈ 1,61."
+        ],
+        "try": [
+          "Mặc định w = 0,6, b = −4: log loss 0,305, có 1 chấm cam (em ôn khoảng 9 giờ mà rớt). Đường tốt nhất có log loss 0,277.",
+          "Đặt “Hệ số w (mỗi giờ ôn)” = 0,95 và “Hệ số chặn b” = −6,7: đường xanh trùng nét đứt, log loss 0,277.",
+          "Đặt w = 0, b = 0: mô hình đoán 50% cho mọi người, log loss = ln 2 ≈ 0,693. Đó là mức của người không biết gì.",
+          "Đặt w = −0,6, b = 4 (ôn nhiều lại dễ rớt): 38 chấm cam, log loss 1,980. Sai mà chắc chắn thì bị phạt rất nặng."
+        ],
+        "explain": [
+          "Đầu tiên tính một điểm tuyến tính z = b + w·x, gọi là log-odds. z có thể là bất kỳ số nào. Hàm sigmoid σ(z) = 1 / (1 + e^−z) ép z vào khoảng (0, 1): z = 0 cho 50%, z dương lớn cho gần 100%, z âm cho gần 0%.",
+          "w là độ dốc: mỗi giờ ôn thêm cộng w vào log-odds, tức nhân odds (tỷ số khả năng đậu trên khả năng rớt) với e^w. b dịch cả đường sang trái hay phải. Điểm 50% nằm ở x = −b / w.",
+          "Log loss của một học sinh là −ln(xác suất mô hình gán cho kết quả thật). Đậu mà mô hình nói 90% thì mất 0,105; rớt mà mô hình nói đậu 90% thì mất −ln 0,1 = 2,30. Log loss của cả lớp là trung bình.",
+          "Tìm w, b cho log loss nhỏ nhất chính là maximum likelihood (MLE) cho dữ liệu Bernoulli. Không có công thức đóng; máy giải bằng vòng lặp (ở đây là phương pháp Newton)."
+        ],
+        "example": [
+          "Lấy w = 0,6, b = −4 (mặc định). Một học sinh ôn 10 giờ: z = −4 + 0,6 × 10 = 2, p = 1 / (1 + e^−2) ≈ 0,881.",
+          "Nếu em này đậu, mất mát −ln 0,881 ≈ 0,127. Nhỏ, vì mô hình đoán đúng và khá chắc.",
+          "Học sinh ôn 9,05 giờ: z = −4 + 0,6 × 9,05 = 1,43, p ≈ 0,807. Em này rớt, nên xác suất mô hình gán cho kết quả thật là 1 − 0,807 = 0,193.",
+          "Mất mát −ln 0,193 ≈ 1,64, lớn hơn ln 5 ≈ 1,61: đây là chấm cam trên hình.",
+          "Ôn 6 giờ: z = −0,4, p ≈ 0,401, khớp dòng “P(đậu | ôn 6 giờ)” = 40,1%."
+        ],
+        "detail": [
+          "Mô hình: P(Y = 1 | x) = σ(b + w·x), σ(z) = 1 / (1 + e^−z). Tương đương: ln(p / (1 − p)) = b + w·x.",
+          "Log loss trung bình (binary cross-entropy): −(1/n) Σ [yᵢ ln pᵢ + (1 − yᵢ) ln(1 − pᵢ)]. Cực tiểu hóa nó tương đương cực đại hóa likelihood Bernoulli khi không có regularization.",
+          "Log loss là hàm lồi theo (b, w), nên Newton hay gradient descent tìm được cực tiểu toàn cục. Nếu hai lớp tách rời hoàn toàn, MLE không tồn tại (w → ∞); regularization L2 khắc phục điều này.",
+          "e^w là odds ratio: x tăng một đơn vị thì odds nhân với e^w. Với MLE w ≈ 0,96, mỗi giờ ôn nhân odds đậu khoảng 2,6 lần.",
+          "Lab dùng 62 học sinh cố định (sinh từ log-odds −4,6 + 0,7x) và một biến đầu vào. Log loss hiện ra tính trên chính dữ liệu fit."
+        ],
+        "use": [
+          "Baseline cho mọi bài phân loại nhị phân: fit nhanh, hệ số đọc được dưới dạng odds ratio.",
+          "Log loss là hàm mất mát mặc định khi huấn luyện mô hình phân loại (kể cả mạng nơ-ron) và là chỉ số đánh giá phổ biến.",
+          "Đầu ra là xác suất: chọn ngưỡng theo chi phí, rồi kiểm calibration trên dữ liệu chưa dùng để fit."
+        ],
+        "question": "Một học sinh đậu. Mô hình A nói P(đậu) = 0,6; mô hình B nói 0,01. Mất mát log của mỗi mô hình là bao nhiêu?",
+        "answer": [
+          "A: −ln 0,6 ≈ 0,51. B: −ln 0,01 ≈ 4,61.",
+          "B mất gấp khoảng 9 lần, dù cả hai cùng chỉ chấm một học sinh. Log loss phạt rất nặng dự đoán sai mà quá chắc chắn."
+        ],
+        "tags": "logit sigmoid log odds binary cross entropy ratio MLE",
         "focus": true
       },
       {
         "id": "information-measures",
         "name": "Entropy, Cross-Entropy & KL Divergence",
         "vi": "Entropy, entropy chéo và độ phân kỳ KL",
-        "line": "Cross-entropy tăng khi mô hình gán xác suất thấp cho những kết quả thực sự thường gặp.",
-        "detail": "H(P)=−ΣP log P. H(P,Q)=−ΣP log Q. KL(P‖Q)=H(P,Q)−H(P), đơn vị nat khi log tự nhiên. Demo dùng hai Bernoulli và q trong (0,1). Mutual information là KL giữa phân phối chung và tích hai biên.",
-        "use": "Log loss mẫu ước lượng cross-entropy. KL mô tả mức khác nhau giữa hai mô hình xác suất.",
-        "question": "Nếu P=Q, đại lượng nào bằng 0?",
-        "answer": "KL bằng 0. Cross-entropy bằng entropy của P.",
-        "tags": "entropy mutual information cross entropy",
+        "line": "Cross-entropy đo độ bất ngờ trung bình khi tin một dự báo; phần vượt quá entropy là KL divergence, cái giá của việc dự báo lệch.",
+        "problem": [
+          "Ở một thành phố, 30% số ngày có mưa. Một app thời tiết lười, ngày nào cũng báo “khả năng mưa 70%”.",
+          "Câu hỏi: app này tệ đến mức nào, đo bằng một con số? Đếm số ngày đoán đúng không đủ, vì app đưa ra xác suất chứ không đưa ra câu trả lời có hay không. Cần một thước đo phạt app khi nó gán xác suất thấp cho điều thật sự xảy ra.",
+          "Thước đo đó là độ bất ngờ: một sự kiện được gán xác suất q mà xảy ra thì độ bất ngờ là −ln q. Sự kiện được báo 90% xảy ra: bất ngờ 0,11. Sự kiện được báo 10% xảy ra: bất ngờ 2,30."
+        ],
+        "read": [
+          "Trục ngang là xác suất mưa q mà app báo. Trục dọc là độ bất ngờ trung bình mỗi ngày, đơn vị nat (dùng logarit tự nhiên).",
+          "Đường xanh là cross-entropy H(P, Q): độ bất ngờ trung bình nếu app báo q trong khi trời mưa thật 30% số ngày.",
+          "Nét đứt xám là entropy H(P) = 0,611: mức thấp nhất, đạt khi app báo đúng q = 30% (chấm đen).",
+          "Chấm xanh là mức app đang báo. Đoạn cam từ nét đứt lên chấm xanh là KL(P‖Q): phần bất ngờ thêm chỉ vì app báo lệch."
+        ],
+        "try": [
+          "Mặc định q = 70%: cross-entropy 0,950, KL 0,339 nat mỗi ngày.",
+          "Kéo “App báo khả năng mưa q” về 30%: chấm xanh trùng chấm đen, KL = 0.",
+          "Kéo q về 50%: KL còn 0,082. Báo 50% lệch ít hơn báo 70%.",
+          "Kéo q lên 99%: cross-entropy 3,227. Mỗi ngày nắng (70% số ngày) app bị bất ngờ −ln 0,01 ≈ 4,6. Đường cong dựng đứng ở hai đầu: tự tin quá mức bị phạt rất nặng."
+        ],
+        "explain": [
+          "Entropy H(P) đo độ bất định có sẵn của thời tiết. Với mưa 30%: H = −(0,3 ln 0,3 + 0,7 ln 0,7) ≈ 0,611. Dù dự báo hoàn hảo, mỗi ngày vẫn còn chừng ấy bất ngờ, vì không ai biết chắc mai có mưa.",
+          "Cross-entropy H(P, Q) = −Σ P(x) ln Q(x) là độ bất ngờ trung bình khi sự kiện xảy ra theo P nhưng ta tin theo Q. Nó luôn ≥ H(P), bằng nhau chỉ khi Q = P.",
+          "KL(P‖Q) = H(P, Q) − H(P) ≥ 0 là phần trả thêm. KL không đối xứng: KL(P‖Q) thường khác KL(Q‖P), nên nó không phải khoảng cách theo nghĩa hình học.",
+          "Log loss của bài hồi quy logistic chính là cross-entropy đo trên mẫu: mỗi mẫu đóng góp −ln của xác suất gán cho kết quả thật."
+        ],
+        "example": [
+          "P: mưa 0,3, nắng 0,7. Q: app báo mưa 0,7, nắng 0,3.",
+          "Ngày mưa: bất ngờ −ln 0,7 ≈ 0,357. Ngày nắng: bất ngờ −ln 0,3 ≈ 1,204.",
+          "Cross-entropy = 0,3 × 0,357 + 0,7 × 1,204 = 0,107 + 0,843 = 0,950.",
+          "Entropy = 0,3 × (−ln 0,3) + 0,7 × (−ln 0,7) = 0,3 × 1,204 + 0,7 × 0,357 = 0,361 + 0,250 = 0,611.",
+          "KL = 0,950 − 0,611 = 0,339 nat mỗi ngày, khớp dòng số dưới hình."
+        ],
+        "detail": [
+          "Phân phối rời rạc: H(P) = −Σ P(x) log P(x); H(P, Q) = −Σ P(x) log Q(x); KL(P‖Q) = Σ P(x) log(P(x) / Q(x)) = H(P, Q) − H(P).",
+          "Đơn vị là nat khi dùng ln, bit khi dùng log₂. 1 nat ≈ 1,443 bit.",
+          "KL(P‖Q) ≥ 0 (bất đẳng thức Gibbs), bằng 0 khi và chỉ khi P = Q. KL vô hạn nếu Q(x) = 0 tại một x có P(x) > 0; vì thế lab giới hạn q trong [0,01; 0,99].",
+          "Lab dùng hai phân phối Bernoulli: P = (p, 1 − p), Q = (q, 1 − q).",
+          "Mutual information I(X; Y) = KL(P(X, Y) ‖ P(X)P(Y)): hai biến chia sẻ bao nhiêu thông tin; bằng 0 khi chúng độc lập."
+        ],
+        "use": [
+          "Hàm mất mát cross-entropy (log loss) để huấn luyện mô hình phân loại, từ logistic regression tới mạng nơ-ron.",
+          "KL divergence trong VAE, knowledge distillation, và để đo data drift giữa phân phối lúc train và lúc chạy thật.",
+          "Mutual information để chọn đặc trưng: giữ các biến chia sẻ nhiều thông tin với nhãn."
+        ],
+        "question": "Mưa thật 30% số ngày. App A báo 50% mỗi ngày, app B báo 10% mỗi ngày. App nào có KL nhỏ hơn?",
+        "answer": [
+          "A: cross-entropy ≈ 0,693, KL ≈ 0,082. B: cross-entropy ≈ 0,765, KL ≈ 0,154. A tốt hơn.",
+          "Cả hai cùng lệch 20 điểm phần trăm, nhưng B gán xác suất thấp cho mưa, nên mỗi ngày mưa bị bất ngờ −ln 0,1 ≈ 2,30."
+        ],
+        "tags": "entropy mutual information cross entropy KL divergence log loss",
         "focus": false
       },
       {
         "id": "validation-resampling",
         "name": "Train/Test Split & Cross-validation",
         "vi": "Chia tập train/test và kiểm định chéo",
-        "line": "Tách dữ liệu dùng để fit và dữ liệu dùng để đánh giá trong từng lượt.",
-        "detail": "Mỗi ô là một hàng theo thời gian. K-fold vẽ bốn lượt dùng từng khối làm validation, dùng phần còn lại làm train kể cả khi có khối tương lai. Time-series split chỉ dùng quá khứ. Khi một người có nhiều hàng, Group split giữ toàn bộ người đó về cùng một phía. Giữ test cuối riêng khi dùng validation để chọn siêu tham số.",
-        "use": "Fit scaler, imputation, feature selection và ngưỡng trong đúng tập train hoặc validation.",
-        "question": "Nếu dự báo tuần sau, train chứa ngày sau validation tạo vấn đề gì?",
-        "answer": "Rò rỉ thông tin tương lai và đánh giá không giống lúc triển khai.",
-        "tags": "data leakage CV validation group split",
+        "line": "Dữ liệu dùng để chấm mô hình không được lọt vào lúc fit; cách chia phải giống cách mô hình sẽ được dùng thật.",
+        "problem": [
+          "Một cửa hàng có số liệu bán hàng 36 tuần và muốn một mô hình dự báo doanh số tuần sau. Để biết mô hình tốt đến đâu, phải chấm nó trên những tuần nó chưa thấy lúc học.",
+          "Train là phần dữ liệu dùng để fit (huấn luyện) mô hình. Validation là phần giữ lại để chấm điểm. Kiểm định chéo (cross-validation) lặp việc này nhiều lượt, mỗi lượt giữ lại một phần khác, rồi lấy trung bình điểm.",
+          "Câu hỏi: chia thế nào cho đúng? K-fold thông thường cho mô hình học cả những tuần nằm sau tuần được chấm, tức học từ tương lai, nên điểm validation đẹp hơn thực tế. Với dữ liệu theo khách hàng, lỗi tương tự xảy ra khi một khách có hàng ở cả hai phía."
+        ],
+        "read": [
+          "Mỗi dải ngang là một lượt; dải có khung đen là lượt đang xem (chọn bằng thanh “Lượt đang xem”). Mỗi ô là một tuần, cũ bên trái, mới bên phải.",
+          "Ô xám đậm là train, ô xanh là validation. Ô nhạt (chế độ “Theo thời gian”) là các tuần sau validation, chưa được dùng.",
+          "Ô cam (chế độ “K-fold (4 khối)”) là tuần train nằm sau tuần được chấm: rò rỉ tương lai (data leakage).",
+          "Chế độ “Theo khách hàng”: 36 hàng là 12 khách, mỗi khách 3 hàng liền nhau, ngăn bằng khe hở. Số dưới dải là số thứ tự khách.",
+          "Dòng chữ dưới mỗi dải ghi lượt đó fit trên đâu và chấm trên đâu."
+        ],
+        "try": [
+          "Mặc định “Theo thời gian”, lượt 2: fit tuần 1–18, chấm tuần 19–27, chưa dùng tuần 28–36. Đây là cách dự báo thật: chỉ học quá khứ.",
+          "Chọn “Cách chia dữ liệu” là “K-fold (4 khối)” và lượt 1: chấm tuần 1–9 nhưng fit trên tuần 10–36. Cả 27 tuần train đều nằm sau validation; ô cam phủ kín.",
+          "Kéo “Lượt đang xem” từ 1 đến 4 ở chế độ K-fold: số tuần train lấy từ tương lai giảm 27, 18, 9, 0. Chỉ lượt cuối không rò rỉ.",
+          "Chọn “Theo khách hàng”: mỗi lượt chấm trọn 4 khách (12 hàng), 8 khách còn lại để fit. Không khách nào nằm ở cả hai phía."
+        ],
+        "explain": [
+          "Điểm validation là ước lượng cho hiệu năng khi dùng thật. Nó chỉ đúng nếu lúc chấm, mô hình biết đúng những gì nó sẽ biết khi dùng thật, không hơn.",
+          "Dự báo tuần sau thì lúc dùng thật chưa có tương lai. K-fold thông thường cho mô hình thấy các tuần sau tuần được chấm (xu hướng, mùa vụ, đợt khuyến mãi), nên điểm validation lạc quan. Cách chia theo thời gian (expanding window) chỉ cho học quá khứ.",
+          "Khi một khách có nhiều hàng, các hàng của cùng một người giống nhau. Nếu khách đó có hàng ở cả train và validation, mô hình có thể “nhận ra người quen” thay vì học quy luật. Group split (chia theo nhóm) giữ trọn mỗi khách ở một phía.",
+          "Mọi bước học từ dữ liệu (chuẩn hóa, điền giá trị thiếu, chọn đặc trưng, chọn ngưỡng) cũng phải fit trên phần train của từng lượt. Làm các bước ấy trên toàn bộ dữ liệu trước khi chia cũng là rò rỉ."
+        ],
+        "example": [
+          "36 tuần, chia 4 khối 9 tuần: A (tuần 1–9), B (10–18), C (19–27), D (28–36).",
+          "K-fold 4 lượt: chấm A fit BCD; chấm B fit ACD; chấm C fit ABD; chấm D fit ABC. Mỗi lượt train 27 tuần, validation 9 tuần.",
+          "Số tuần train nằm sau validation ở bốn lượt: 27, 18, 9, 0. Trung bình 13,5 trong 27 tuần train, tức một nửa, là dữ liệu tương lai.",
+          "Theo thời gian, 3 lượt: fit A chấm B; fit AB chấm C; fit ABC chấm D. Train lớn dần 9, 18, 27 tuần; không lượt nào thấy tương lai.",
+          "Cái giá: lượt đầu chỉ có 9 tuần để học, và chỉ có 3 lượt thay vì 4. Đổi lại, điểm số giống tình huống dùng thật."
+        ],
+        "detail": [
+          "K-fold: chia dữ liệu thành K phần; mỗi lượt giữ một phần làm validation, fit trên K − 1 phần còn lại; điểm CV là trung bình K điểm. Hợp khi các hàng độc lập và cùng phân phối.",
+          "Time-series split (expanding window): lượt thứ i fit trên mọi khối trước khối i và chấm trên khối i. Có thể chừa một khoảng trống (gap) giữa train và validation khi nhãn dùng thông tin của vài tuần tới.",
+          "Group K-fold: mọi hàng cùng nhóm (cùng khách, cùng bệnh nhân, cùng thiết bị) nằm chung một phía.",
+          "Khi dùng validation để chọn siêu tham số (hyperparameter), điểm validation tốt nhất đã được chọn lọc nên lạc quan. Giữ riêng một tập test cuối và chỉ chấm trên nó một lần.",
+          "Lab chỉ minh họa cách chia: 36 hàng, khối 9 hàng; chế độ theo khách dùng 12 khách × 3 hàng, lượt i chấm các khách i, i + 3, i + 6, i + 9."
+        ],
+        "use": [
+          "scikit-learn: KFold, TimeSeriesSplit, GroupKFold. Đặt mọi bước tiền xử lý trong Pipeline để chúng được fit lại trong từng lượt.",
+          "Dự báo nhu cầu, doanh thu, churn theo thời gian: luôn backtest theo thời gian.",
+          "Dữ liệu y tế hay hành vi người dùng có nhiều bản ghi mỗi người: chia theo người."
+        ],
+        "question": "Một mô hình dự báo doanh số tuần sau có sai số 5% khi chấm bằng K-fold, nhưng sai 12% khi chạy thật. Nguyên nhân khả dĩ nhất là gì, và kiểm thế nào?",
+        "answer": [
+          "K-fold cho mô hình học từ các tuần nằm sau tuần được chấm, nên điểm validation lạc quan.",
+          "Chấm lại bằng cách chia theo thời gian: mỗi lượt chỉ fit trên quá khứ. Sai số khi đó sẽ gần mức 12% của lúc chạy thật hơn."
+        ],
+        "tags": "data leakage CV validation group split time series K-fold",
         "focus": true
       },
       {
         "id": "bias-variance-ml",
         "name": "Bias–Variance Trade-off",
         "vi": "Đánh đổi độ chệch và phương sai",
-        "line": "Mô hình linh hoạt có thể học được nhiều hình dạng hơn nhưng dao động nhiều giữa các mẫu train.",
-        "detail": "Vẽ nhiều mô hình k-NN Regression fit trên các mẫu độc lập của sin(x) cộng nhiễu. Nét đứt là sin(x), nét xanh liền là dự đoán trung bình, nét xám là từng mô hình. Bias đo độ lệch giữa dự đoán trung bình và hàm thật. Variance đo dao động của dự đoán. Sai số kỳ vọng cho y mới còn có nhiễu của y.",
-        "use": "Dùng validation hoặc CV chọn độ linh hoạt. Training error thấp có thể đến từ fit nhiễu.",
-        "question": "Giảm k về 1 thường làm variance thay đổi thế nào?",
-        "answer": "Thường tăng, do dự đoán lệ thuộc một quan sát gần nhất.",
-        "tags": "overfitting underfit kNN model complexity",
+        "line": "Mô hình quá đơn giản sai đều đều (bias); mô hình quá linh hoạt đổi hình theo từng tập train (variance); sai số nhỏ nhất nằm ở giữa.",
+        "problem": [
+          "Nhiệt độ trong ngày theo một đường cong quen thuộc: thấp nhất 22 °C lúc 3 giờ sáng, cao nhất 30 °C lúc 15 giờ. Mỗi ngày có 20 lần đo ở các giờ ngẫu nhiên, và nhiệt kế có sai số với độ lệch chuẩn 1,5 °C.",
+          "Mô hình k láng giềng gần nhất (k-NN regression) đoán nhiệt độ lúc h giờ bằng trung bình k lần đo gần giờ h nhất. Câu hỏi: chọn k bao nhiêu? k = 1 bám từng lần đo; k = 20 lấy trung bình cả ngày.",
+          "Để tách lỗi của cách học khỏi lỗi của một ngày xui, lab lặp lại 45 ngày, mỗi ngày một tập train 20 điểm mới, rồi xem 45 mô hình khác nhau thế nào."
+        ],
+        "read": [
+          "Trục ngang là giờ trong ngày (0–24), trục dọc là nhiệt độ (°C).",
+          "Nét đứt đen là nhiệt độ thật. Chấm xám là 20 lần đo của ngày 1; đường xanh đậm là mô hình học từ 20 điểm đó.",
+          "Các đường xanh nhạt là 44 mô hình học từ 44 ngày khác. Chúng càng xòe rộng thì variance càng lớn.",
+          "Đường cam là trung bình của 45 mô hình. Khoảng cách giữa đường cam và nét đứt là bias."
+        ],
+        "try": [
+          "Mặc định k = 3: Bias² 0,25, Variance 1,18, nhiễu σ² 2,25. Sai số kỳ vọng ≈ 0,25 + 1,18 + 2,25 = 3,68.",
+          "Kéo “Số láng giềng k” về 1: đường cam gần như trùng đường thật (Bias² 0,06) nhưng các đường nhạt xòe rộng (Variance 2,65). Tổng 4,96.",
+          "Kéo k lên 20: mọi mô hình thành đường ngang ở mức trung bình ngày, sát nhau (Variance 0,39) nhưng sai hẳn hình dạng (Bias² 8,00). Tổng 10,64.",
+          "Thử k từ 1 tới 10: tổng thấp nhất ở k = 3. Bấm “Lấy mẫu mới”: các con số đổi nhẹ theo mẫu, nhưng hình dạng đánh đổi giữ nguyên."
+        ],
+        "explain": [
+          "Sai số khi đoán một lần đo mới chia được thành ba phần. Bias (độ chệch) là mô hình trung bình lệch khỏi sự thật bao xa: lỗi của cách học. Variance (phương sai) là mô hình đổi bao nhiêu khi đổi tập train: lỗi do tập train cụ thể. Nhiễu σ² là sai số của chính nhiệt kế: không mô hình nào bỏ được.",
+          "k nhỏ: mô hình linh hoạt, bám theo từng lần đo, kể cả nhiễu. Trung bình nhiều ngày thì đúng hình (bias thấp), nhưng mỗi ngày một kiểu (variance cao). Đó là overfitting.",
+          "k lớn: mô hình cứng, gần như đường ngang. Ngày nào cũng giống nhau (variance thấp), nhưng luôn sai hình dạng (bias cao). Đó là underfitting.",
+          "Tổng Bias² + Variance + σ² có dạng chữ U theo độ linh hoạt. Thực tế không có 45 ngày để đo bias và variance riêng, nên chọn k bằng validation hoặc cross-validation."
+        ],
+        "example": [
+          "Tại giờ h, gọi f(h) là nhiệt độ thật, f̂(h) là dự đoán của một mô hình, E[f̂(h)] là trung bình dự đoán qua nhiều tập train.",
+          "Bias²(h) = (E[f̂(h)] − f(h))². Variance(h) = trung bình của (f̂(h) − E[f̂(h)])².",
+          "Lab lấy trung bình hai đại lượng này trên 73 mốc giờ từ 0 đến 24 (cách nhau 20 phút), với 45 tập train.",
+          "Với k = 3: Bias² = 0,25, Variance = 1,18, nhiễu σ² = 1,5² = 2,25. Sai số bình phương kỳ vọng cho một lần đo mới ≈ 0,25 + 1,18 + 2,25 = 3,68 (°C²).",
+          "Căn bậc hai: khoảng 1,92 °C. Riêng nhiễu đã là 1,5 °C, nên mô hình k = 3 chỉ thêm khoảng 0,4 °C sai số."
+        ],
+        "detail": [
+          "Với y = f(x) + ε, E[ε] = 0, Var(ε) = σ², và f̂ học từ một tập train ngẫu nhiên: E[(y − f̂(x))²] = (E[f̂(x)] − f(x))² + Var(f̂(x)) + σ². Kỳ vọng lấy qua cả tập train lẫn nhiễu của điểm mới.",
+          "Phân tích này đúng cho mất mát bình phương. Với mất mát khác (ví dụ 0–1 trong phân loại) không có phép tách cộng gọn như vậy.",
+          "Với k = 1, mỗi dự đoán là đúng một lần đo có nhiễu, nên variance ít nhất cỡ σ² (lab: 2,65 so với σ² = 2,25).",
+          "Lab: nhiệt độ thật 26 + 4 · sin(2π(h − 9)/24), nhiễu σ = 1,5 °C, 20 lần đo mỗi ngày ở giờ phân phối đều, 45 ngày.",
+          "Với mô hình rất lớn (mạng nơ-ron hiện đại), sai số test có thể giảm lại khi vượt qua điểm nội suy (double descent); chữ U cổ điển không phải lúc nào cũng đúng."
+        ],
+        "use": [
+          "Chọn độ phức tạp: k của k-NN, độ sâu cây, bậc đa thức, mức regularization. Vẽ sai số train và validation theo độ phức tạp.",
+          "Sai số train thấp mà validation cao: variance cao, cần thêm dữ liệu, regularization hoặc mô hình đơn giản hơn. Cả hai cùng cao: bias cao, cần mô hình linh hoạt hơn hoặc đặc trưng tốt hơn.",
+          "Bagging (random forest) giảm variance bằng cách lấy trung bình nhiều mô hình; boosting giảm bias bằng cách cộng dần các mô hình yếu."
+        ],
+        "question": "Mô hình A có sai số train 1% và sai số validation 15%. Mô hình B có 12% và 13%. Mỗi mô hình gặp vấn đề nào là chính?",
+        "answer": [
+          "A: variance cao (overfitting), học thuộc cả nhiễu của tập train.",
+          "B: bias cao (underfitting): train và validation gần nhau nhưng cùng cao. Với A, thử regularization hoặc thêm dữ liệu; với B, thử mô hình linh hoạt hơn hoặc thêm đặc trưng."
+        ],
+        "tags": "overfitting underfit kNN model complexity underfitting bias variance decomposition",
         "focus": false
       },
       {
         "id": "confusion-matrix",
         "name": "Confusion Matrix & Classification Metrics",
         "vi": "Ma trận nhầm lẫn và chỉ số phân loại",
-        "line": "Đổi ngưỡng và tỷ lệ lớp dương để thấy TP, FP, TN, FN cùng các chỉ số thay đổi.",
-        "detail": "Positive là lớp đang quan tâm, ở đây là gian lận. True Positive (TP, dương tính thật) là gắn cờ đúng giao dịch gian lận. False Positive (FP, dương tính giả) là gắn cờ nhầm giao dịch hợp lệ. True Negative (TN, âm tính thật) là bỏ qua đúng giao dịch hợp lệ. False Negative (FN, âm tính giả) là bỏ sót giao dịch gian lận. Precision=TP/(TP+FP), Recall=TP/(TP+FN), Specificity=TN/(TN+FP), FPR=1−Specificity, NPV=TN/(TN+FN), Accuracy=(TP+TN)/N, F1=2TP/(2TP+FP+FN). Balanced Accuracy là trung bình Recall và Specificity. FNR=FN/(TP+FN). Chỉ số có mẫu số 0 không xác định.",
-        "use": "FP làm tốn công rà soát, FN để gian lận lọt lưới. Chọn ngưỡng theo chi phí và năng lực xử lý. Với lớp hiếm, Accuracy cao có thể đi cùng Recall bằng 0.",
-        "question": "10 gian lận và 990 hợp lệ. Nếu luôn dự báo hợp lệ, TP, FP, TN, FN lần lượt là gì?",
-        "answer": "0, 0, 990, 10. Accuracy 99%, Recall 0% và Precision không xác định.",
-        "tags": "TP FP TN FN true positive false positive true negative false negative sensitivity specificity recall precision accuracy F1 NPV FPR FNR dương tính thật dương tính giả âm tính thật âm tính giả bỏ sót",
+        "line": "Ma trận nhầm lẫn đếm bốn loại kết quả khi so dự đoán với sự thật; mọi chỉ số phân loại là tỷ lệ giữa các ô ấy.",
+        "problem": [
+          "Một đợt khám sức khỏe định kỳ có 1.000 người, trong đó 100 người có bệnh (10%). Một mô hình đọc kết quả khám và cho mỗi người một điểm nguy cơ từ 0 đến 1. Ai có điểm từ ngưỡng 0,5 trở lên được mời đi xét nghiệm chuyên sâu.",
+          "Mô hình mời 244 người. Câu hỏi: mô hình này tốt không? Accuracy (tỷ lệ quyết định đúng) là 82%, nghe ổn. Nhưng trong 244 người được mời chỉ 82 người có bệnh, và 18 người bệnh bị bỏ qua. Một con số không kể hết; cần đếm riêng từng loại đúng và sai.",
+          "Positive (dương tính) là lớp đang quan tâm: có bệnh. TP (true positive, dương tính thật): có bệnh và được mời. FN (false negative, âm tính giả): có bệnh mà bị bỏ qua. FP (false positive, dương tính giả): khỏe mà bị mời. TN (true negative, âm tính thật): khỏe và không bị mời."
+        ],
+        "read": [
+          "Hai hàng là sự thật: có bệnh (100 người), không bệnh (900 người).",
+          "Hai cột là quyết định của mô hình: mời khám thêm (244 người), bỏ qua (756 người).",
+          "Ô xanh là mô hình đúng (TP, TN); ô cam là mô hình sai (FP, FN). Số lớn trong ô là số người.",
+          "Dòng số dưới hình là các chỉ số tính từ bốn ô."
+        ],
+        "try": [
+          "Mặc định ngưỡng 0,5: TP 82, FN 18, FP 162, TN 738. Recall 82%, precision 33,6%.",
+          "Kéo “Ngưỡng mời khám thêm” lên 0,7: mời ít người hơn. FP giảm còn 36, precision lên 59,1%; nhưng FN tăng lên 48, recall còn 52%.",
+          "Kéo ngưỡng xuống 0,3: FN chỉ còn 4 (recall 96%), nhưng FP lên 432 và accuracy rơi xuống 56,4%.",
+          "Giữ ngưỡng 0,5, đổi “Tỷ lệ có bệnh” sang 2% (5.000 người): recall và specificity vẫn 82%, nhưng FP thành 882 và precision chỉ còn 8,5%."
+        ],
+        "explain": [
+          "Mỗi chỉ số là một tỷ lệ, và câu cần hỏi trước tiên là mẫu số là nhóm nào. Recall (độ nhạy, sensitivity) = TP / (TP + FN): mẫu số là người có bệnh; đo mô hình bắt được bao nhiêu phần người bệnh. Specificity (độ đặc hiệu) = TN / (TN + FP): mẫu số là người khỏe.",
+          "Precision = TP / (TP + FP): mẫu số là người được mời; đo trong số người bị gọi đi khám, bao nhiêu phần thật sự có bệnh. NPV = TN / (TN + FN) hỏi câu tương tự cho người không được mời.",
+          "Recall và specificity chỉ phụ thuộc mô hình và ngưỡng. Precision và accuracy còn phụ thuộc tỷ lệ có bệnh: bệnh càng hiếm, người khỏe càng đông, FP càng nhiều so với TP. Đây đúng là bài định lý Bayes của chương xác suất.",
+          "Hạ ngưỡng thì mời nhiều hơn: TP và FP cùng tăng, FN và TN cùng giảm. Khi điểm của hai nhóm chồng lên nhau, không ngưỡng nào làm cả hai loại sai bằng 0."
+        ],
+        "example": [
+          "Ngưỡng 0,5, tỷ lệ bệnh 10%: TP = 82, FP = 162, TN = 738, FN = 18, tổng 1.000.",
+          "Accuracy = (82 + 738) / 1.000 = 82,0%. Recall = 82 / (82 + 18) = 82,0%. Specificity = 738 / (738 + 162) = 82,0%.",
+          "Precision = 82 / (82 + 162) = 82 / 244 ≈ 33,6%. NPV = 738 / (738 + 18) = 738 / 756 ≈ 97,6%.",
+          "F1 = 2TP / (2TP + FP + FN) = 164 / (164 + 162 + 18) = 164 / 344 ≈ 47,7%.",
+          "Một mô hình lười luôn trả lời “không bệnh” có accuracy 90% (900 / 1.000) nhưng recall 0%. Accuracy cao chưa chắc có ích."
+        ],
+        "detail": [
+          "Precision (còn gọi PPV) = TP / (TP + FP). Recall (TPR, sensitivity) = TP / (TP + FN). Specificity (TNR) = TN / (TN + FP). FPR = FP / (FP + TN) = 1 − specificity. FNR = FN / (TP + FN) = 1 − recall. NPV = TN / (TN + FN).",
+          "Accuracy = (TP + TN) / N. F1 = 2TP / (2TP + FP + FN), trung bình điều hòa của precision và recall. Balanced accuracy = (recall + specificity) / 2, không bị tỷ lệ lớp kéo lệch.",
+          "Chỉ số có mẫu số bằng 0 thì không xác định. Ví dụ ngưỡng 1: không ai được mời, TP + FP = 0, precision không xác định.",
+          "Lab: 100 người bệnh và 100 người khỏe có điểm cố định; nhóm khỏe được nhân trọng số 1, 9 hoặc 49 để có tỷ lệ bệnh 50%, 10% hoặc 2%. Người có điểm ≥ ngưỡng được mời."
+        ],
+        "use": [
+          "Báo cáo mô hình phân loại bằng cả ma trận và vài chỉ số chọn theo bài toán, không chỉ accuracy. Với lớp hiếm (gian lận, bệnh hiếm, lỗi máy), xem precision, recall và PR-AUC.",
+          "FP tốn công xử lý (xét nghiệm lại, rà soát thủ công); FN để lọt ca cần bắt. Ước tính giá của hai loại sai rồi chọn ngưỡng (bài tổng hợp cuối chương)."
+        ],
+        "question": "1.000 người, 10 người bệnh. Một mô hình luôn trả lời “không bệnh”. TP, FP, TN, FN, accuracy, recall và precision là bao nhiêu?",
+        "answer": [
+          "TP = 0, FP = 0, TN = 990, FN = 10.",
+          "Accuracy = 990 / 1.000 = 99%. Recall = 0 / 10 = 0%. Precision không xác định vì mẫu số TP + FP = 0. Accuracy 99% mà không phát hiện được ai."
+        ],
+        "tags": "TP FP TN FN true positive false positive true negative false negative sensitivity specificity recall precision accuracy F1 NPV FPR FNR dương tính thật dương tính giả âm tính thật âm tính giả bỏ sót sàng lọc",
         "focus": true
       },
       {
         "id": "roc-pr",
         "name": "ROC & Precision–Recall Curves",
         "vi": "Đường ROC và Precision–Recall",
-        "line": "Đổi ngưỡng để thấy số cảnh báo sai và số gian lận được phát hiện thay đổi cùng nhau.",
-        "detail": "Dự đoán gian lận nếu score ≥ ngưỡng. TP và FP là cảnh báo đúng và sai, FN là gian lận bỏ sót, TN là giao dịch hợp lệ không bị gắn cờ. ROC ghép FPR = FP/(FP+TN) với recall = TP/(TP+FN). PR ghép recall với precision = TP/(TP+FP). Đường ngang PR là tỷ lệ dương tính. Khi không có cảnh báo, precision không xác định và demo bỏ điểm PR tương ứng.",
-        "use": "ROC cho biết đánh đổi theo tỷ lệ trong từng lớp. PR cho biết chất lượng cảnh báo khi lớp dương hiếm. Chọn ngưỡng theo chi phí lỗi và năng lực điều tra, trên dữ liệu riêng với tập test cuối.",
-        "question": "Tăng ngưỡng tác động thế nào đến số cảnh báo và recall?",
-        "answer": "Cả hai đều không tăng. Ngưỡng cao loại bớt cảnh báo và có thể loại cả cảnh báo đúng.",
-        "focus": true,
-        "tags": "AUC ROC PR thresholds recall FPR precision"
+        "line": "Mỗi ngưỡng cho một điểm; đi qua mọi ngưỡng được đường ROC và đường Precision–Recall, cho thấy cái giá của việc bắt thêm người bệnh.",
+        "problem": [
+          "Vẫn mô hình sàng lọc ở bài trước: 1.000 người, 100 người bệnh, ai có điểm nguy cơ ≥ ngưỡng thì được mời đi xét nghiệm. Ngưỡng 0,5 cho recall 82% và precision 33,6%.",
+          "Câu hỏi: đổi ngưỡng thì được gì, mất gì? Và làm sao chấm bản thân mô hình mà không phụ thuộc một ngưỡng cụ thể? Hai đường cong trả lời việc này: ROC và Precision–Recall (PR).",
+          "Recall là phần người bệnh được mời. FPR (false positive rate) là phần người khỏe bị mời nhầm. Precision là phần có bệnh trong số người được mời."
+        ],
+        "read": [
+          "Chế độ “Precision–Recall” (mặc định): trục ngang là recall, trục dọc là precision. Chế độ “ROC”: trục ngang là FPR, trục dọc là recall.",
+          "Đường xanh là mô hình ở mọi ngưỡng, từ ngưỡng 1 (không mời ai) tới ngưỡng 0 (mời tất cả).",
+          "Chấm cam là ngưỡng đang chọn, giá trị ngưỡng ghi ngay bên cạnh.",
+          "Nét đứt là mức của việc mời ngẫu nhiên: trên PR là đường ngang ở tỷ lệ có bệnh (10%); trên ROC là đường chéo recall = FPR.",
+          "Chế độ “Confusion Matrix” hiện bốn ô của ngưỡng đang chọn, như bài trước."
+        ],
+        "try": [
+          "Ở chế độ PR, kéo “Ngưỡng mời khám thêm” từ 0,5 lên 0,7: chấm cam trượt sang trái và lên trên. Recall giảm từ 82% xuống 52%, precision tăng từ 33,6% lên 59,1%.",
+          "Kéo ngưỡng lên 0,9: precision 100% nhưng recall chỉ 10%: chỉ mời 10 người có điểm cao nhất.",
+          "Chuyển “Biểu đồ” sang “ROC”: đường cong vồng cao trên đường chéo, AUC ROC = 0,899. Ngưỡng 0,5 nằm ở FPR 18%, recall 82%.",
+          "Đổi “Tỷ lệ có bệnh” giữa 50%, 10%, 2%: đường ROC và AUC 0,899 không đổi. Đường PR tụt xuống: ở ngưỡng 0,5, precision từ 82% còn 33,6% rồi 8,5%."
+        ],
+        "explain": [
+          "Mô hình cho điểm; ngưỡng biến điểm thành quyết định. Đổi ngưỡng là đổi chỗ đứng trên cùng một đường cong, không đổi mô hình. Muốn cả đường cong tốt hơn thì phải cải thiện mô hình.",
+          "ROC dùng hai tỷ lệ tính trong từng lớp riêng: recall trong người bệnh, FPR trong người khỏe. Vì thế ROC không đổi khi tỷ lệ bệnh đổi. AUC ROC (diện tích dưới đường) là xác suất một người bệnh chọn ngẫu nhiên có điểm cao hơn một người khỏe chọn ngẫu nhiên: 0,5 là đoán bừa, 1 là tách hoàn hảo.",
+          "PR dùng precision, có mẫu số trộn cả hai lớp. Khi bệnh hiếm, người khỏe áp đảo về số lượng, nên FPR nhỏ vẫn sinh nhiều FP và precision thấp. PR cho thấy điều người dùng thật sự gặp: trong số người bị gọi, bao nhiêu người đáng gọi.",
+          "Đường PR có răng cưa: hạ ngưỡng qua một người khỏe thì precision tụt; qua một người bệnh thì precision nhích lên."
+        ],
+        "example": [
+          "Ngưỡng 0,5, tỷ lệ bệnh 10%: TP 82, FP 162, FN 18, TN 738.",
+          "Recall = 82 / 100 = 0,82. FPR = 162 / 900 = 0,18. Đó là tọa độ (0,18; 0,82) trên ROC.",
+          "Precision = 82 / 244 ≈ 0,336. Tọa độ (0,82; 0,336) trên PR.",
+          "Đổi sang tỷ lệ bệnh 2% (100 người bệnh, 4.900 người khỏe): recall vẫn 0,82, FPR vẫn 0,18, nên điểm ROC giữ nguyên. Nhưng FP = 0,18 × 4.900 = 882 và precision = 82 / (82 + 882) ≈ 0,085."
+        ],
+        "detail": [
+          "Dự đoán dương nếu điểm ≥ ngưỡng. ROC: (FPR, TPR) với FPR = FP / (FP + TN), TPR = recall = TP / (TP + FN). PR: (recall, precision) với precision = TP / (TP + FP).",
+          "Ngưỡng 1 không mời ai: precision không xác định, nên lab bỏ điểm PR tương ứng. Ngưỡng 0 mời tất cả: recall 1, precision bằng tỷ lệ có bệnh.",
+          "AUC ROC tính bằng quy tắc hình thang qua mọi ngưỡng. Nó bằng P(điểm người bệnh > điểm người khỏe), tính ½ cho trường hợp bằng nhau. Lab: điểm hai nhóm cách nhau 1,8 trên thang log-odds, lý thuyết cho Φ(1,8 / √2) ≈ 0,898.",
+          "Average precision (AP) tóm tắt đường PR; mức nền của nó là tỷ lệ dương tính, không phải 0,5.",
+          "Chọn ngưỡng trên validation, theo giá của từng loại lỗi và năng lực xử lý (ví dụ số ca xét nghiệm mỗi ngày), rồi báo hiệu năng trên tập test riêng."
+        ],
+        "use": [
+          "So sánh mô hình không phụ thuộc ngưỡng: ROC-AUC khi hai lớp không quá lệch; PR-AUC hoặc AP khi lớp dương hiếm (gian lận, bệnh hiếm, click quảng cáo).",
+          "Chọn điểm vận hành: với năng lực xét nghiệm 100 người mỗi đợt, tìm ngưỡng cho đúng số người được mời, rồi đọc recall và precision tại đó."
+        ],
+        "question": "Tăng ngưỡng từ 0,5 lên 0,7. Số người được mời, recall và FPR đổi thế nào? Precision có chắc chắn tăng không?",
+        "answer": [
+          "Số người được mời không tăng (ở đây giảm từ 244 xuống 88). Recall và FPR cũng không tăng (82% → 52%, 18% → 4%).",
+          "Precision thường tăng nhưng không chắc chắn: đường PR có răng cưa, nên có những đoạn tăng ngưỡng lại làm precision giảm nhẹ."
+        ],
+        "tags": "AUC ROC PR thresholds recall FPR precision average",
+        "focus": true
       },
       {
         "id": "calibration",
         "name": "Probability Calibration",
         "vi": "Hiệu chỉnh xác suất dự đoán",
-        "line": "Nhóm được dự đoán khoảng 20% nên có tỷ lệ dương tính xấp xỉ 20% nếu xác suất được hiệu chỉnh tốt.",
-        "detail": "Mỗi điểm là một nhóm dự đoán. Trục x là xác suất trung bình, trục y là tỷ lệ dương tính quan sát. Điểm dưới đường chéo biểu thị dự đoán quá cao ở nhóm đó. Demo giữ nguyên nhãn và biến đổi điểm bằng hàm đơn điệu. Kích cỡ điểm biểu diễn số quan sát. Brier score đo sai số bình phương trung bình và phản ánh cả khả năng phân biệt cùng độ hiệu chỉnh.",
-        "use": "Calibration quan trọng khi lấy xác suất để tính chi phí và phân bổ nguồn lực. Fit bộ hiệu chỉnh trên dữ liệu riêng hoặc qua cross-validation.",
-        "question": "Có thể đổi calibration trong khi giữ nguyên thứ tự điểm không?",
-        "answer": "Có. Phép biến đổi tăng nghiêm ngặt giữ thứ tự và đường ROC dựa trên thứ tự, trong khi xác suất cụ thể thay đổi.",
+        "line": "Mô hình được hiệu chỉnh tốt khi nó nói 30% thì điều đó xảy ra khoảng 30% số lần; xếp hạng đúng chưa đủ để xác suất đúng.",
+        "problem": [
+          "Mô hình sàng lọc báo cho 1.150 người, mỗi người một con số nguy cơ, ví dụ “nguy cơ có bệnh 3%” hay “97%”. Bác sĩ dùng con số này để quyết định và để tư vấn, nên con số phải đúng theo nghĩa đen.",
+          "Câu hỏi: trong nhóm người được báo khoảng 3%, có thật khoảng 3% bị bệnh không? Ở mô hình mặc định, nhóm ấy có 315 người và thật ra 18,7% có bệnh. Mô hình xếp người đúng thứ tự (nguy cơ cao vẫn được điểm cao), nhưng con số thì sai.",
+          "Calibration (hiệu chỉnh xác suất) là mức khớp giữa xác suất mô hình báo và tần suất thật. Mô hình quá tự tin (over-confident) đẩy xác suất về sát 0% và 100% quá mức; mô hình thiếu tự tin dồn xác suất về quanh 50%."
+        ],
+        "read": [
+          "Mỗi chấm xanh là một nhóm người có nguy cơ báo gần nhau (chia theo mười khoảng 0–10%, 10–20%, …). Chấm càng to, nhóm càng đông.",
+          "Trục ngang là nguy cơ mô hình báo, lấy trung bình trong nhóm. Trục dọc là tỷ lệ thật sự có bệnh trong nhóm.",
+          "Nét đứt chéo là hiệu chỉnh đúng: báo bao nhiêu, thật bấy nhiêu.",
+          "Đoạn cam nối mỗi chấm với đường chéo: độ lệch của nhóm. Chấm trên đường chéo là nhóm bị báo thấp hơn thực tế; chấm dưới là bị báo cao hơn."
+        ],
+        "try": [
+          "Mặc định “Quá tự tin”: nhóm được báo 2,8% thật có 18,7% bệnh; nhóm được báo 97,1% thật chỉ 80,8%. Các chấm đi thoải hơn đường chéo. ECE 15,8%, Brier 0,221.",
+          "Chọn “Kiểu mô hình” là “Gần hiệu chỉnh đúng”: mười chấm bám đường chéo, ECE còn 3,4%, Brier 0,195.",
+          "Chọn “Thiếu tự tin”: mọi dự đoán dồn vào khoảng 22–78%, các chấm đi dốc hơn đường chéo. ECE 7,7%.",
+          "Bấm “Lấy mẫu mới”: nhãn bệnh được rút lại ngẫu nhiên, chấm rung nhẹ quanh vị trí cũ. Nhóm nhỏ rung nhiều hơn nhóm to."
+        ],
+        "explain": [
+          "Một mô hình có thể xếp hạng hoàn hảo mà xác suất vẫn sai. Ba chế độ của lab dùng cùng một thứ tự nguy cơ, chỉ đổi con số báo bằng một hàm tăng. Thứ tự không đổi nên đường ROC và AUC giống hệt nhau ở ba chế độ.",
+          "Biểu đồ reliability (reliability diagram) chia người theo khoảng xác suất báo, rồi so trung bình xác suất báo với tỷ lệ thật trong mỗi khoảng. Chấm lệch khỏi đường chéo cho biết mô hình nói quá hay nói thiếu ở vùng nào.",
+          "ECE (expected calibration error) là trung bình độ lệch |báo − thật| của các nhóm, trọng số theo cỡ nhóm. Brier score là trung bình (xác suất báo − nhãn)², với nhãn 1 là có bệnh, 0 là không; nó phạt cả xếp hạng kém lẫn hiệu chỉnh kém.",
+          "Sửa calibration mà không đổi thứ tự: học một hàm tăng từ điểm sang xác suất trên dữ liệu riêng. Platt scaling dùng một đường logistic; isotonic regression dùng một hàm bậc thang không giảm."
+        ],
+        "example": [
+          "Nhóm được báo thấp nhất ở chế độ “Quá tự tin”: 315 người, nguy cơ báo trung bình 2,8%. Trong đó 59 người có bệnh: 59 / 315 ≈ 18,7%.",
+          "Độ lệch của nhóm: |2,8% − 18,7%| = 15,9 điểm phần trăm. Mô hình báo thấp hơn thực tế ở nhóm này.",
+          "Nhóm được báo cao nhất: 255 người, báo trung bình 97,1%, có 206 người bệnh: 206 / 255 ≈ 80,8%. Báo cao hơn thực tế 16,3 điểm.",
+          "ECE cộng độ lệch của sáu nhóm, nhân với số người mỗi nhóm, rồi chia cho 1.150: được 15,8%.",
+          "Brier của một người được báo 97,1% mà không có bệnh: (0,971 − 0)² ≈ 0,943. Được báo 97,1% và có bệnh: (0,971 − 1)² ≈ 0,0008."
+        ],
+        "detail": [
+          "Hiệu chỉnh hoàn hảo: P(Y = 1 | mô hình báo p) = p với mọi p.",
+          "Reliability diagram: chia [0, 1] thành B khoảng; mỗi khoảng vẽ (trung bình xác suất báo, tỷ lệ dương tính quan sát). Lab dùng 10 khoảng đều và chỉ vẽ khoảng có người.",
+          "ECE = Σ_b (n_b / N) · |tỷ lệ thật_b − xác suất báo trung bình_b|. Kết quả phụ thuộc cách chia khoảng; nhóm ít người thì ồn.",
+          "Brier = (1/N) Σ (pᵢ − yᵢ)². Nó tách được thành ba phần: độ tin cậy (calibration), độ phân giải (resolution) và độ bất định của dữ liệu.",
+          "Một phép biến đổi tăng nghiêm ngặt giữ thứ tự điểm nên giữ nguyên đường ROC, trong khi xác suất cụ thể thay đổi. Lab: nguy cơ thật (i + 0,5) / 10 với i = 0…9; xác suất báo = σ(c · logit(nguy cơ thật)), c = 2,5 (quá tự tin), 1 (đúng) hoặc 0,42 (thiếu tự tin).",
+          "Fit bộ hiệu chỉnh trên dữ liệu không dùng để train mô hình: một tập calibration riêng, hoặc qua cross-validation."
+        ],
+        "use": [
+          "Khi xác suất được dùng để tính tiền: chi phí kỳ vọng, giá bảo hiểm, phân bổ nguồn lực theo nguy cơ.",
+          "Nhiều mô hình mạnh (gradient boosting, mạng nơ-ron sâu) xếp hạng tốt nhưng hay quá tự tin. scikit-learn có CalibratedClassifierCV và calibration_curve."
+        ],
+        "question": "Có thể cải thiện calibration mà giữ nguyên thứ tự điểm không? Khi đó AUC ROC đổi thế nào?",
+        "answer": [
+          "Có. Dùng một hàm tăng nghiêm ngặt từ điểm sang xác suất, ví dụ Platt scaling, học trên dữ liệu riêng.",
+          "Thứ tự không đổi nên đường ROC và AUC không đổi. Brier score và ECE thì có thể giảm."
+        ],
+        "tags": "calibration reliability diagram Brier ECE Platt isotonic",
         "focus": true
       },
       {
         "id": "pca",
         "name": "Covariance Matrix & Principal Component Analysis",
         "vi": "Ma trận hiệp phương sai và phân tích thành phần chính",
-        "line": "PC1 là hướng có phương sai hình chiếu lớn nhất, và hướng có thể đổi theo đơn vị đo.",
-        "detail": "Trừ mean rồi tìm eigenvector của sample covariance matrix. PC1 ứng với eigenvalue lớn hơn. Hình dùng cùng tỷ lệ x và y. Thử tăng thang đo Y và bật Standardization để so với PCA trên dữ liệu chuẩn hóa.",
-        "use": "Giảm chiều để khám phá cấu trúc. Fit PCA trên train. Một hướng có nhiều phương sai chưa chắc dự báo nhãn tốt.",
-        "question": "Chỉ đổi Y từ m sang mm có thể làm PC1 quay không?",
-        "answer": "Có khi dùng covariance PCA với dữ liệu chưa scale.",
-        "tags": "PCA dimensionality reduction eigenvector",
+        "line": "PC1 là hướng mà dữ liệu trải rộng nhất; vì đo bằng phương sai, hướng đó đổi khi đổi đơn vị của một cột.",
+        "problem": [
+          "Một trạm khí tượng có số liệu 85 ngày, mỗi ngày hai số: nhiệt độ buổi sáng X và nhiệt độ buổi chiều Y, đều tính bằng độ lệch khỏi trung bình mùa. Hai số đi cùng nhau: sáng ấm hơn thường thì chiều cũng ấm hơn.",
+          "Phân tích thành phần chính (PCA, principal component analysis) tìm một trục mới, gọi là PC1, sao cho khi chiếu các điểm lên trục ấy, chúng trải rộng nhất. Một số trên PC1 có thể tóm tắt cả hai cột: giảm từ hai chiều còn một.",
+          "Câu hỏi bẫy: ghi Y bằng °F (nhân 1,8) thay vì °C thì PC1 có đổi không? Dữ liệu vẫn vậy, chỉ đổi đơn vị. Trực giác nói không; phép tính nói có."
+        ],
+        "read": [
+          "Mỗi chấm xám là một ngày. Hai trục cùng tỷ lệ (một đơn vị ngang dài bằng một đơn vị dọc), nên góc trên hình là góc thật.",
+          "Đường xanh là PC1: hướng các chấm trải rộng nhất.",
+          "Nét đứt xanh dương là PC2: vuông góc với PC1, chứa phần trải còn lại.",
+          "Dòng số: góc của PC1 so với trục X, phần phương sai mà PC1 giữ được, và độ lệch chuẩn (SD) của từng cột."
+        ],
+        "try": [
+          "Mặc định hệ số 1,8 (Y theo °F): SD của Y là 3,54, gấp đôi SD của X (1,69). PC1 nghiêng 69,0°, gần trục Y, giữ 92,2% phương sai.",
+          "Kéo “Hệ số đơn vị Y (1 = °C, 1,8 = °F)” về 1: PC1 còn nghiêng 50,9°, giữ 86,6%.",
+          "Kéo về 0,3: PC1 nằm gần trục X (14,9°). Cột nào có số to hơn thì kéo PC1 về phía nó.",
+          "Chọn “Chuẩn hóa” là “Trừ trung bình, chia SD”: mỗi cột có SD = 1. PC1 nằm ở 45,0° và giữ 86,2%, với mọi hệ số đơn vị."
+        ],
+        "explain": [
+          "Trước hết trừ trung bình của từng cột để đám điểm có tâm ở gốc. Với mỗi hướng (một đường qua gốc), chiếu các điểm lên hướng ấy và tính phương sai của các hình chiếu. PC1 là hướng có phương sai lớn nhất; PC2 vuông góc với PC1.",
+          "Về đại số, các hướng ấy là eigenvector của ma trận hiệp phương sai (covariance matrix). Eigenvalue tương ứng là phương sai dọc theo hướng đó. Phần phương sai giải thích bởi PC1 = λ₁ / (λ₁ + λ₂).",
+          "Nhân Y với 1,8 làm phương sai của Y gấp 1,8² = 3,24 lần, còn X giữ nguyên. Hướng “trải rộng nhất” bị kéo về phía Y. PCA không biết đơn vị; nó chỉ thấy con số.",
+          "Chuẩn hóa (chia mỗi cột cho SD của nó) đưa các cột về cùng thang. Khi đó PCA làm việc trên ma trận tương quan, và kết quả không còn phụ thuộc đơn vị. Với hai cột đã chuẩn hóa và tương quan dương, PC1 luôn ở 45°."
+        ],
+        "example": [
+          "Ma trận hiệp phương sai 2 × 2 là [[Var X, Cov], [Cov, Var Y]]. Góc của PC1: θ = ½ · atan2(2 · Cov, Var X − Var Y).",
+          "Sau khi chuẩn hóa: Var X = Var Y = 1, Cov = r (hệ số tương quan). Var X − Var Y = 0 nên θ = ½ × 90° = 45°.",
+          "Hai eigenvalue khi đó là 1 + r và 1 − r, nên PC1 giữ (1 + r) / 2. Lab báo 86,2%, suy ra r = 2 × 0,862 − 1 ≈ 0,72.",
+          "Chưa chuẩn hóa, hệ số 1,8: SD là 1,69 và 3,54, tức Var X ≈ 2,86 và Var Y ≈ 12,5. Var Y lớn hơn nhiều nên θ tiến về 90°; lab báo 69,0°."
+        ],
+        "detail": [
+          "Cho ma trận dữ liệu X (n hàng, p cột) đã trừ trung bình cột, ma trận hiệp phương sai mẫu là S = XᵀX / (n − 1). Các thành phần chính là eigenvector của S, xếp theo eigenvalue giảm dần.",
+          "Tổng các eigenvalue bằng tổng phương sai các cột. Tỷ lệ phương sai giải thích của PCk = λₖ / Σλ.",
+          "Covariance PCA (chỉ trừ trung bình) phụ thuộc đơn vị. Correlation PCA (chuẩn hóa) thì không. Chuẩn hóa khi các cột có đơn vị khác nhau.",
+          "Dấu của eigenvector tùy ý: PC1 và −PC1 là cùng một trục.",
+          "PCA là phép biến đổi tuyến tính và không dùng nhãn. Hướng có nhiều phương sai chưa chắc là hướng giúp dự đoán nhãn.",
+          "Lab: X = 2Z₁, Y = hệ số × (0,76X + 1,3Z₂), với Z₁, Z₂ chuẩn tắc độc lập; 85 điểm cố định."
+        ],
+        "use": [
+          "Giảm chiều trước khi vẽ hoặc phân cụm; nén dữ liệu nhiều cột tương quan cao (số đo cảm biến, pixel ảnh).",
+          "Fit PCA (và scaler) trên tập train rồi áp lên validation và test, như mọi bước tiền xử lý khác.",
+          "scikit-learn: StandardScaler rồi PCA; xem explained_variance_ratio_ để chọn số thành phần."
+        ],
+        "question": "Bảng có hai cột: chiều cao (m, SD 0,07) và cân nặng (kg, SD 12). Không chuẩn hóa, PC1 gần trục nào? Đổi chiều cao sang cm thì sao?",
+        "answer": [
+          "Theo mét, phương sai chiều cao là 0,0049, rất nhỏ so với 144 của cân nặng, nên PC1 gần như trùng trục cân nặng.",
+          "Đổi sang cm, SD chiều cao thành 7, phương sai 49: PC1 quay về phía chiều cao. Chuẩn hóa trước thì kết quả không phụ thuộc đơn vị."
+        ],
+        "tags": "PCA dimensionality reduction eigenvector eigenvalue covariance matrix standardization",
         "focus": true
       },
       {
         "id": "good-exercise",
         "name": "Integrated Classification Case",
         "vi": "Bài tổng hợp về phân loại",
-        "line": "Chọn ngưỡng dựa trên chi phí của False Positive và False Negative.",
-        "detail": "Giữ tập đánh giá cố định. Cost = FP×c_FP + FN×c_FN. Demo quét ngưỡng 0 đến 1 theo bước 0,01, vẽ đường cost và báo khoảng giá trị min và max của các ngưỡng đạt chi phí thấp nhất trong lưới. Không giả định mọi giá trị giữa hai mốc bằng nhau. Dùng ngưỡng tay để kiểm phỏng đoán.",
-        "use": "Chọn ngưỡng trên validation, rồi báo hiệu năng và chi phí trên test riêng. Khi tỷ lệ lớp và chi phí đổi, tính lại trên dữ liệu đúng bối cảnh.",
-        "question": "Tăng chi phí bỏ sót, ngưỡng có xu hướng đổi thế nào?",
-        "answer": "Giảm hoặc giữ nguyên để ưu tiên tránh FN trên cùng dữ liệu.",
-        "tags": "fraud capstone cost threshold",
+        "line": "Ngưỡng tốt nhất là ngưỡng có tổng chi phí sai thấp nhất; nó dịch chuyển khi giá của mỗi loại sai thay đổi.",
+        "problem": [
+          "Bài này ghép các bài của chương. Mô hình sàng lọc cho 1.000 người (100 người bệnh) mỗi người một điểm nguy cơ. Ai có điểm ≥ ngưỡng được mời xét nghiệm chuyên sâu.",
+          "Hai loại sai có giá khác nhau. Mời nhầm một người khỏe (FP) tốn một lần xét nghiệm: tính là 1 đơn vị. Bỏ sót một người bệnh (FN) để bệnh nặng thêm: tốn gấp nhiều lần, mặc định 5 đơn vị.",
+          "Câu hỏi: đặt ngưỡng bao nhiêu để tổng chi phí FP × 1 + FN × 5 nhỏ nhất? Ngưỡng 0,5 nghe tự nhiên, nhưng không có lý do gì để nó là ngưỡng tốt nhất."
+        ],
+        "read": [
+          "Trục ngang là ngưỡng mời khám thêm, từ 0 đến 1. Trục dọc là chi phí, đơn vị là một lần khám thêm.",
+          "Nét đứt xanh dương là chi phí FP: giảm khi ngưỡng tăng (mời ít người khỏe hơn). Nét đứt cam là chi phí FN: tăng khi ngưỡng tăng (bỏ sót nhiều người bệnh hơn).",
+          "Đường xanh đậm là tổng hai phần. Chấm xanh là ngưỡng rẻ nhất trên lưới 0,00; 0,01; …; 1,00, giá trị ghi ở chú giải.",
+          "Vạch đứt đen và chấm đen là ngưỡng đang thử, chỉnh bằng thanh “Ngưỡng đang thử”."
+        ],
+        "try": [
+          "Mặc định (FN = 5): ngưỡng 0,5 tốn 162 + 5 × 18 = 252. Ngưỡng rẻ nhất là 0,58, chi phí 239.",
+          "Kéo “Ngưỡng đang thử” tới 0,58: FP 99, FN 28, chi phí 99 + 140 = 239. Kéo tới 0,8: FP chỉ còn 9 nhưng FN là 69, chi phí 354.",
+          "Kéo “Chi phí bỏ sót 1 người bệnh (FP = 1)” về 1 (hai loại sai ngang giá): ngưỡng rẻ nhất lên 0,79. Kéo lên 20: xuống 0,38. Lên 45: xuống 0,31.",
+          "Đặt chi phí FN = 9: chi phí thấp nhất 324 đạt ở cả đoạn 0,49 → 0,51. Ngưỡng tối ưu có thể không duy nhất."
+        ],
+        "explain": [
+          "Tăng ngưỡng là đổi FP lấy FN: bớt mời người khỏe, nhưng bỏ sót thêm người bệnh. Đường xanh dương đi xuống, đường cam đi lên, nên tổng của chúng có đáy.",
+          "Vị trí đáy phụ thuộc tỷ giá giữa hai loại sai. FN càng đắt thì càng đáng mời rộng tay, nên ngưỡng tối ưu dịch sang trái. FN càng rẻ so với FP thì ngưỡng dịch sang phải.",
+          "Nếu điểm là xác suất đã hiệu chỉnh tốt (bài Calibration) thì có công thức: mời khi P(bệnh) > c_FP / (c_FP + c_FN). Với giá 1 và 5, ngưỡng là 1/6 ≈ 0,17. Điểm của mô hình này chưa phải xác suất bệnh ở tỷ lệ 10%, nên lab quét lưới ngưỡng trên dữ liệu; kết quả 0,58 trên thang điểm ứng với xác suất bệnh thật khoảng 1/6.",
+          "Quy trình đúng: chọn ngưỡng trên validation, rồi báo chi phí và các chỉ số trên tập test riêng. Khi giá hoặc tỷ lệ bệnh đổi, chọn lại."
+        ],
+        "example": [
+          "Giá: c_FP = 1, c_FN = 5. Chi phí(t) = FP(t) × 1 + FN(t) × 5.",
+          "Ngưỡng 0,5: FP = 162, FN = 18. Chi phí = 162 + 90 = 252.",
+          "Ngưỡng 0,58: FP = 99, FN = 28. Chi phí = 99 + 140 = 239. So với ngưỡng 0,5: bỏ sót thêm 10 người bệnh (tốn thêm 50) nhưng bớt 63 lần mời nhầm (tiết kiệm 63).",
+          "Ngưỡng 0,3: FP = 432, FN = 4. Chi phí = 432 + 20 = 452: mời quá rộng tay.",
+          "Lab quét 101 ngưỡng từ 0,00 tới 1,00 và chọn chi phí nhỏ nhất: 239 tại 0,58."
+        ],
+        "detail": [
+          "Chi phí(t) = c_FP · FP(t) + c_FN · FN(t), tính trên một tập đánh giá cố định. Có thể cộng thêm chi phí của TP (giá xét nghiệm cho người bệnh) nếu cần; ở đây coi bằng 0.",
+          "Với xác suất đã hiệu chỉnh p, quyết định tối ưu cho từng người: mời khi p · c_FN > (1 − p) · c_FP, tức p > c_FP / (c_FP + c_FN).",
+          "Điểm nguy cơ s trong lab được sinh để hai nhóm cách nhau 1,8 trên thang log-odds. Với tỷ lệ bệnh 10%, xác suất bệnh thật là σ(ln(1/9) + 1,8 · logit s). Tại s = 0,58: σ(−2,197 + 0,581) ≈ 0,166, gần đúng 1/6. Phép quét lưới tìm lại được ngưỡng lý thuyết.",
+          "Lab báo khoảng min → max khi nhiều ngưỡng trên lưới cùng đạt chi phí thấp nhất; không giả định mọi giá trị nằm giữa hai mốc lưới cũng đạt mức đó.",
+          "Lab cố định tỷ lệ bệnh 10% (100 người bệnh, 900 người khỏe). Đổi tỷ lệ thì ngưỡng tối ưu cũng đổi."
+        ],
+        "use": [
+          "Bài phân loại thật (sàng lọc y tế, phát hiện gian lận, lọc spam) đều có giá khác nhau cho hai loại sai. Hỏi người làm nghiệp vụ về giá trước khi chọn ngưỡng.",
+          "Khi năng lực xử lý có hạn (chỉ xét nghiệm được 150 người mỗi đợt), ràng buộc đó thay cho giá: chọn ngưỡng cho đúng 150 người rồi đọc recall.",
+          "Chọn ngưỡng trên validation, báo kết quả trên test, và giám sát khi chạy thật vì tỷ lệ bệnh và giá có thể thay đổi."
+        ],
+        "question": "Giữ nguyên mô hình và dữ liệu. Tăng chi phí bỏ sót một người bệnh thì ngưỡng tối ưu đổi theo hướng nào? Vì sao?",
+        "answer": [
+          "Giảm, hoặc giữ nguyên. Trong lab, chi phí FN = 1, 5, 20, 45 cho ngưỡng rẻ nhất 0,79, 0,58, 0,38, 0,31.",
+          "FN càng đắt thì mỗi người bệnh bị bỏ sót càng tốn, nên đáng mời thêm người dù phải nhận thêm FP."
+        ],
+        "tags": "fraud capstone cost threshold screening decision expected",
         "focus": true
       }
     ]
@@ -3127,72 +3642,329 @@
         "id": "probability-inequalities",
         "name": "Markov & Chebyshev Inequalities",
         "vi": "Bất đẳng thức Markov và Chebyshev",
-        "line": "Một vài moment vẫn đủ để đặt cận trên cho xác suất ở đuôi.",
-        "detail": "Với X không âm và a>0, Markov cho P(X≥a)≤E[X]/a. Áp dụng Markov cho (X−μ)² cho Chebyshev P(∣X−μ∣≥kσ)≤1/k² khi σ>0 hữu hạn. Hình so cận với hai đuôi chuẩn tắc ở cùng k. Cận Chebyshev thông tin hơn 1 khi k>1.",
-        "use": "Dùng cận bảo đảm khi thiếu phân phối. Cận tổng quát có thể lỏng hơn kết quả của mô hình phù hợp.",
-        "question": "k tăng từ 2 lên 4 thì cận giảm mấy lần?",
-        "answer": "Bốn lần.",
-        "tags": "concentration tail bound",
+        "line": "Chỉ biết trung bình (hoặc thêm độ lệch chuẩn) vẫn chặn được xác suất của một giá trị lớn; cận ấy đúng cho mọi phân phối nên thường lỏng.",
+        "problem": [
+          "Thời gian chờ xe buýt ở một trạm trung bình là 10 phút. Ngoài con số ấy, không biết gì thêm về phân phối. Câu hỏi: xác suất phải chờ từ 20 phút trở lên có thể lớn tới đâu?",
+          "Bất đẳng thức Markov trả lời: không quá 10 / 20 = 50%. Nếu biết thêm độ lệch chuẩn (SD) là 10 phút, bất đẳng thức Chebyshev chặn xác suất thời gian chờ lệch khỏi 10 phút từ 20 phút trở lên: không quá 10² / 20² = 25%.",
+          "Cận trên (upper bound) là một con số mà xác suất thật chắc chắn không vượt qua. Đổi lại sự chắc chắn ấy, cận thường lớn hơn xác suất thật nhiều lần. Lab so cận với trường hợp thời gian chờ theo phân phối mũ (exponential), cũng có trung bình 10 và SD 10."
+        ],
+        "read": [
+          "Chế độ Markov: trục ngang là ngưỡng a (phút chờ), trục dọc là P(chờ ≥ a). Chế độ Chebyshev: trục ngang là độ lệch d khỏi 10 phút, trục dọc là P(|chờ − 10| ≥ d).",
+          "Đường xanh là cận trên. Vùng tô xanh nhạt bên dưới nó là chỗ xác suất của mọi phân phối cùng trung bình (và SD) phải nằm trong.",
+          "Đường cam là xác suất thật khi thời gian chờ theo phân phối mũ. Nó luôn nằm dưới đường xanh.",
+          "Vạch đứng là ngưỡng đang chọn; hai chấm ghi cận và xác suất thật tại đó."
+        ],
+        "try": [
+          "Mặc định Markov, “Ngưỡng k (bội của 10 phút)” = 2 (a = 20 phút): cận 50%, phân phối mũ cho 13,5%. Cận gấp 3,7 lần xác suất thật.",
+          "Kéo k lên 4 (a = 40 phút): cận còn 25%, xác suất thật 1,8%. Cận giảm như 1 / k, xác suất thật giảm nhanh hơn nhiều.",
+          "Chọn “Bất đẳng thức” là “Chebyshev: biết thêm SD”, k = 2 (d = 20 phút): cận 25%, xác suất thật 5,0%. Biết thêm SD thì cận chặt hơn Markov ở cùng ngưỡng.",
+          "Kéo k về 1: cả hai cận đều bằng 100%, không nói được gì. Bất đẳng thức chỉ có ích khi ngưỡng vượt hẳn trung bình (hoặc SD)."
+        ],
+        "explain": [
+          "Markov: thời gian chờ không âm và trung bình 10 phút. Nếu hơn một nửa số lần phải chờ từ 20 phút trở lên, riêng phần ấy đã kéo trung bình vượt 10. Tổng quát, với X ≥ 0 và a > 0: P(X ≥ a) ≤ E[X] / a.",
+          "Chebyshev là Markov áp lên (X − μ)², một biến không âm có trung bình σ²: P(|X − μ| ≥ d) = P((X − μ)² ≥ d²) ≤ σ² / d². Viết theo bội của SD: P(|X − μ| ≥ kσ) ≤ 1 / k².",
+          "Cận phải đúng cho mọi phân phối có cùng trung bình (và SD), kể cả phân phối kỳ quặc nhất. Vì vậy nó lỏng với các phân phối thường gặp. Bù lại, nó không cần giả định gì về hình dạng phân phối.",
+          "Biết thêm thông tin thì cận chặt hơn: Markov chỉ dùng trung bình, giảm như 1 / k; Chebyshev dùng thêm phương sai, giảm như 1 / k²."
+        ],
+        "example": [
+          "Markov, a = 20: P(X ≥ 20) ≤ 10 / 20 = 0,5.",
+          "Phân phối mũ trung bình 10: P(X ≥ 20) = e^(−20/10) = e^(−2) ≈ 0,135. Cận gấp 0,5 / 0,135 ≈ 3,7 lần.",
+          "Chebyshev, d = 20 = 2σ: P(|X − 10| ≥ 20) ≤ 1 / 2² = 0,25.",
+          "Phân phối mũ: thời gian chờ không âm nên không thể thấp hơn 10 − 20; chỉ còn P(X ≥ 30) = e^(−3) ≈ 0,050.",
+          "So sánh: nếu X theo phân phối chuẩn, P(|X − μ| ≥ 2σ) ≈ 4,6%, cũng thấp hơn nhiều so với cận 25%."
+        ],
+        "detail": [
+          "Markov: X ≥ 0, a > 0 thì P(X ≥ a) ≤ E[X] / a. Chebyshev: Var(X) = σ² hữu hạn, d > 0 thì P(|X − μ| ≥ d) ≤ σ² / d².",
+          "Cận chỉ có ích khi nhỏ hơn 1: Markov cần a > E[X]; Chebyshev cần d > σ (k > 1).",
+          "Hai cận không thể cải thiện nếu chỉ biết chừng ấy thông tin: có phân phối đạt đúng dấu bằng. Ví dụ với Markov: X = a với xác suất E[X] / a, còn lại X = 0.",
+          "Với phân phối chuẩn, P(|X − μ| ≥ 2σ) ≈ 4,6% và P(|X − μ| ≥ 3σ) ≈ 0,27%, so với cận Chebyshev 25% và 11,1%.",
+          "Lab: thời gian chờ theo phân phối mũ với trung bình 10 và SD 10. Markov so 1 / k với e^(−k); Chebyshev so 1 / k² với e^(−(1 + k)), cộng thêm P(X ≤ 10 − d) khi d < 10."
+        ],
+        "use": [
+          "Chứng minh luật số lớn yếu: áp Chebyshev cho trung bình mẫu, phương sai σ² / n tiến về 0.",
+          "Nền cho các cận chặt hơn khi biết thêm cấu trúc: Hoeffding, Chernoff (dùng hàm sinh moment, bài sau).",
+          "Ước lượng thô, không cần giả định phân phối: một giá trị cách trung bình 5 SD có xác suất không quá 1 / 25 = 4%, với mọi phân phối."
+        ],
+        "question": "Với Chebyshev, tăng ngưỡng từ 2 SD lên 4 SD thì cận giảm bao nhiêu lần? Cận Markov thì sao khi k tăng từ 2 lên 4?",
+        "answer": [
+          "Chebyshev giảm 4 lần: từ 1 / 4 = 25% còn 1 / 16 = 6,25%.",
+          "Markov chỉ giảm 2 lần: từ 50% còn 25%."
+        ],
+        "tags": "concentration tail bound Markov inequality Chebyshev inequality cận trên",
         "focus": false
       },
       {
         "id": "moment-generating-functions",
         "name": "Moment-generating Functions",
         "vi": "Hàm sinh moment",
-        "line": "MGF của tổng các biến độc lập bằng tích của các MGF ở nơi chúng tồn tại.",
-        "detail": "M_X(t)=E[eᵗˣ]. Bernoulli có M(t)=(1−p)+peᵗ. Tổng n Bernoulli độc lập cho lũy thừa n. M(0)=1, đạo hàm tại 0 cho kỳ vọng khi MGF tồn tại quanh 0. Có phân phối không có MGF hữu hạn quanh 0. Khi tồn tại trên một lân cận mở của 0, MGF xác định duy nhất phân phối.",
-        "use": "Suy ra phân phối tổng, moment và cận xác suất trong một số mô hình.",
-        "question": "Đạo hàm MGF của Bernoulli tại 0 là gì?",
-        "answer": "p, chính là E[X].",
-        "tags": "MGF transform",
+        "line": "Hàm sinh moment M(t) = E[e^(tX)] gói mọi moment vào một hàm; tổng các biến độc lập có MGF bằng tích các MGF.",
+        "problem": [
+          "Một quầy hàng có 3 khách ghé vào. Mỗi khách mua với xác suất p = 40%, độc lập với nhau. X là số khách mua, từ 0 tới 3. X là tổng của ba biến Bernoulli: mỗi biến bằng 1 nếu khách đó mua, 0 nếu không.",
+          "Câu hỏi: không liệt kê từng trường hợp, làm sao tìm phân phối, trung bình và phương sai của X? Cộng biến ngẫu nhiên thì khó; nhân hàm số thì dễ.",
+          "Hàm sinh moment (MGF, moment generating function) của X là M(t) = E[e^(tX)], một hàm của tham số t. Moment là các kỳ vọng E[X], E[X²], …. MGF chứa đủ thông tin về các moment, và nếu tồn tại quanh t = 0 thì xác định phân phối."
+        ],
+        "read": [
+          "Trục ngang là tham số t, từ −1 đến 1. Trục dọc là giá trị M(t).",
+          "Đường xám là MGF của một khách. Đường xanh là MGF của X, tổng n khách.",
+          "Mọi MGF đi qua chấm đen M(0) = 1.",
+          "Nét đứt cam là tiếp tuyến của đường xanh tại t = 0; độ dốc của nó là E[X] = np.",
+          "Chấm xanh là điểm t đang chọn."
+        ],
+        "try": [
+          "Mặc định p = 40%, n = 3, t = 0,5: một khách có M = 1,259; X có M = 1,998 = 1,259³.",
+          "Kéo “Số khách n” lên 6: M của X tại 0,5 thành 3,992 = 1,259⁶. Tiếp tuyến dốc hơn: E[X] = 2,4.",
+          "Kéo n về 1: đường xanh trùng đường xám.",
+          "Kéo “Điểm t” về 0: cả hai MGF bằng 1,000. Kéo về −1: M một khách 0,747, M của X 0,417."
+        ],
+        "explain": [
+          "Một khách: e^(tX₁) bằng e^t nếu mua (xác suất p), bằng 1 nếu không. Nên M₁(t) = (1 − p) + p·e^t.",
+          "Khi X = X₁ + X₂ + X₃ độc lập: E[e^(tX)] = E[e^(tX₁)] · E[e^(tX₂)] · E[e^(tX₃)]. MGF của tổng bằng tích các MGF: M_X(t) = M₁(t)³.",
+          "Đạo hàm tại 0 cho moment: M′(0) = E[X], M″(0) = E[X²]. Vì vậy tiếp tuyến tại t = 0 có độ dốc đúng bằng trung bình.",
+          "MGF (khi tồn tại quanh 0) xác định duy nhất phân phối. (1 − p + p·e^t)ⁿ là MGF của Binomial(n, p), nên X ~ Binomial(3; 0,4) mà không cần đếm trường hợp."
+        ],
+        "example": [
+          "Một khách, t = 0,5: M₁ = 0,6 + 0,4 × e^0,5 = 0,6 + 0,4 × 1,6487 ≈ 1,259.",
+          "Ba khách: M_X(0,5) = 1,259³ ≈ 1,998.",
+          "Đạo hàm: M_X′(t) = 3 · (0,6 + 0,4e^t)² · 0,4e^t. Tại t = 0: 3 × 1 × 0,4 = 1,2 = E[X].",
+          "Phương sai một khách: p(1 − p) = 0,24. Các khách độc lập nên Var(X) = 3 × 0,24 = 0,72."
+        ],
+        "detail": [
+          "Định nghĩa: M_X(t) = E[e^(tX)], với các t mà kỳ vọng hữu hạn. Luôn có M_X(0) = 1.",
+          "M^(k)(0) = E[X^k]. Phương sai = M″(0) − M′(0)².",
+          "X, Y độc lập thì M_(X+Y)(t) = M_X(t) · M_Y(t). Biến đổi tuyến tính: M_(aX+b)(t) = e^(bt) · M_X(at).",
+          "Nếu hai MGF bằng nhau trên một khoảng quanh 0 thì hai phân phối giống nhau.",
+          "Một số phân phối không có MGF (Cauchy, log-normal, t với ít bậc tự do). Khi đó dùng hàm đặc trưng E[e^(itX)], luôn tồn tại.",
+          "MGF thường gặp: Bernoulli 1 − p + pe^t; Binomial (1 − p + pe^t)ⁿ; Poisson exp(λ(e^t − 1)); chuẩn exp(μt + σ²t²/2)."
+        ],
+        "use": [
+          "Tìm phân phối của tổng biến độc lập: tổng Poisson là Poisson, tổng chuẩn là chuẩn.",
+          "Chứng minh định lý giới hạn trung tâm: MGF của trung bình chuẩn hóa tiến về e^(t²/2).",
+          "Cận Chernoff: P(X ≥ a) ≤ e^(−ta) · M(t) với mọi t > 0, chặt hơn nhiều so với Markov."
+        ],
+        "question": "Một khách có M₁(t) = 0,6 + 0,4e^t. Tính M₁′(0). Nó bằng đại lượng nào?",
+        "answer": [
+          "M₁′(t) = 0,4e^t, nên M₁′(0) = 0,4.",
+          "Đó là E[X₁], xác suất một khách mua."
+        ],
+        "tags": "MGF transform moment generating function Bernoulli Binomial moments Chernoff",
         "focus": false
       },
       {
         "id": "monte-carlo",
         "name": "Monte Carlo Integration",
         "vi": "Tích phân Monte Carlo",
-        "line": "Tỷ lệ điểm rơi trong một vùng xấp xỉ diện tích khi lấy mẫu đều trong hình vuông đơn vị.",
-        "detail": "Điểm độc lập đều trong [0,1]². P(x²+y²≤1)=π/4. Nhân tỷ lệ điểm trong cung với 4 để ước lượng π. Sai số chuẩn giảm theo 1/√n.",
-        "use": "Mô phỏng xác suất và kỳ vọng khi tích phân khó tính trực tiếp. Tách sai số Monte Carlo và sai lệch của mô hình.",
-        "question": "Muốn giảm sai số chuẩn khoảng một nửa, n tăng bao nhiêu lần?",
-        "answer": "Khoảng bốn lần.",
-        "tags": "Monte Carlo integration",
+        "line": "Monte Carlo ước lượng một con số bằng trung bình của nhiều lần mô phỏng ngẫu nhiên; sai số giảm như 1 / √n.",
+        "problem": [
+          "Ném phi tiêu ngẫu nhiên, đều khắp một tấm bảng vuông cạnh 1 m. Một góc bảng có cung tròn bán kính 1 m, tâm ở góc ấy. Phần trong cung chiếm π/4 ≈ 0,785 diện tích bảng.",
+          "Vậy tỷ lệ phi tiêu rơi trong cung xấp xỉ π/4, và 4 × tỷ lệ ấy xấp xỉ π. Câu hỏi: ném 500 phi tiêu thì ước lượng chính xác tới đâu? Muốn chính xác gấp đôi thì cần bao nhiêu phi tiêu?",
+          "Monte Carlo là cách tính một đại lượng bằng mô phỏng ngẫu nhiên nhiều lần rồi lấy trung bình. Sai số chuẩn (SE, standard error) đo độ dao động của ước lượng giữa các lần chạy."
+        ],
+        "read": [
+          "Hình vuông là tấm bảng, hai trục x, y từ 0 đến 1, cùng tỷ lệ.",
+          "Đường đen là cung tròn x² + y² = 1.",
+          "Chấm xanh là phi tiêu trong cung; chấm cam là phi tiêu ngoài cung.",
+          "Dòng số: số phi tiêu trong cung, π ước lượng, sai số thật so với π, và SE ước tính từ chính mẫu."
+        ],
+        "try": [
+          "Mặc định 500 phi tiêu: 393 trong cung, π ≈ 3,1440, sai thật 0,0024, SE 0,073. Lần chạy này may: sai thật nhỏ hơn nhiều so với SE.",
+          "Kéo “Số phi tiêu” xuống 50: π ≈ 3,04, SE 0,24.",
+          "Kéo lên 2.000: π ≈ 3,1340, SE 0,037. Gấp 4 lần số phi tiêu, SE chỉ giảm một nửa.",
+          "Bấm “Lấy mẫu mới” vài lần ở 500 phi tiêu: π ước lượng nhảy quanh 3,14, thường lệch không quá khoảng 0,15 (hai lần SE)."
+        ],
+        "explain": [
+          "Mỗi phi tiêu là một phép thử Bernoulli: trúng cung với xác suất p = π/4. Tỷ lệ trúng p̂ là trung bình của n phép thử. Theo luật số lớn, p̂ tiến về p khi n tăng.",
+          "Phương sai của p̂ là p(1 − p) / n. Ước lượng π là 4p̂, nên SE = 4√(p(1 − p) / n). SE giảm như 1 / √n: muốn sai số giảm 10 lần, cần gấp 100 lần số mẫu.",
+          "Tổng quát: muốn tính E[g(U)], rút U ngẫu nhiên nhiều lần và lấy trung bình g(U). Tốc độ 1 / √n không phụ thuộc số chiều, nên Monte Carlo có lợi khi tích phân nhiều chiều, nơi chia lưới không khả thi.",
+          "Monte Carlo chỉ giảm sai số do ngẫu nhiên. Nếu mô hình mô phỏng sai (rút từ phân phối sai), thêm mẫu không sửa được."
+        ],
+        "example": [
+          "393 / 500 = 0,786.",
+          "π ≈ 4 × 0,786 = 3,144. Sai thật |3,144 − 3,1416| ≈ 0,0024.",
+          "SE = 4 × √(0,786 × 0,214 / 500) = 4 × 0,0183 ≈ 0,073.",
+          "Khoảng tin cậy 95% xấp xỉ 3,144 ± 1,96 × 0,073, tức khoảng 3,00 đến 3,29.",
+          "Muốn SE = 0,01: n ≈ 16 × 0,786 × 0,214 / 0,01² ≈ 26.900 phi tiêu."
+        ],
+        "detail": [
+          "Ước lượng Monte Carlo: θ = E[g(X)] ≈ (1/n) Σ g(Xᵢ), với Xᵢ rút độc lập từ phân phối của X.",
+          "Ở đây X = (x, y) đều trên hình vuông đơn vị, g = 4 · 1{x² + y² ≤ 1}, nên θ = π.",
+          "SE ước tính thay p bằng p̂: 4√(p̂(1 − p̂) / n). Nó là ước lượng, nên chính nó cũng dao động.",
+          "Lab dùng bộ sinh số ngẫu nhiên có seed: cùng seed cho cùng các phi tiêu. Nút “Lấy mẫu mới” đổi seed.",
+          "Có cách giảm phương sai mà không cần thêm mẫu: biến đối (antithetic), biến điều khiển (control variates), lấy mẫu phân tầng, lấy mẫu theo trọng số (importance sampling)."
+        ],
+        "use": [
+          "Định giá và đo rủi ro tài chính, dự báo thời gian dự án: mô phỏng nhiều kịch bản rồi đọc phân phối kết quả.",
+          "Thống kê dùng mô phỏng: bootstrap, MCMC (bài xích Markov), mô phỏng power của một thiết kế thí nghiệm.",
+          "Kiểm tra một công thức: tính tay một xác suất, rồi mô phỏng để đối chiếu."
+        ],
+        "question": "Với 500 phi tiêu SE ≈ 0,073. Muốn SE còn khoảng 0,037 thì cần bao nhiêu phi tiêu?",
+        "answer": [
+          "SE tỷ lệ với 1 / √n. Giảm SE một nửa cần gấp 4 lần số mẫu: khoảng 2.000 phi tiêu.",
+          "Lab với 2.000 phi tiêu cho SE 0,037."
+        ],
+        "tags": "Monte Carlo integration simulation pi standard error law of large numbers",
         "focus": false
       },
       {
         "id": "time-series",
         "name": "Time Series, Trend & Stationarity",
         "vi": "Chuỗi thời gian, xu hướng và tính dừng",
-        "line": "Xu hướng và mùa vụ có thể tạo cấu trúc phụ thuộc ngay cả khi nhiễu gốc độc lập.",
-        "detail": "Chuỗi tổng hợp có nhiễu, xu hướng và mùa vụ 12. Sai phân lag 1 khử xu hướng tuyến tính khỏi trung bình theo thời gian. Sai phân lag 12 khử thành phần mùa vụ cố định. Tính dừng yếu cần mean và variance không đổi theo thời gian, covariance chỉ phụ thuộc lag. Sai phân cũng có thể tạo tự tương quan.",
-        "use": "Kiểm tra lag, mùa vụ và xu hướng trước forecast. Backtest tôn trọng thời gian.",
-        "question": "Sai phân lag 1 có triệt mùa vụ 12 ở đây không?",
-        "answer": "Thông thường không. Sai phân lag 12 khử thành phần lặp đúng chu kỳ 12.",
-        "tags": "time series forecast differencing",
+        "line": "Chuỗi thời gian có xu hướng hay mùa vụ thì trung bình thay đổi theo thời gian; sai phân đúng độ trễ đưa nó về gần dừng.",
+        "problem": [
+          "Một tiệm kem ghi doanh số từng tháng trong 7 năm (84 tháng), tính bằng triệu đồng. Doanh số tăng dần qua các năm (xu hướng, trend) và lên xuống theo mùa: cao vào hè, thấp vào đông (mùa vụ, seasonality).",
+          "Nhiều mô hình dự báo đòi hỏi chuỗi dừng (stationary): trung bình và độ dao động không đổi theo thời gian. Chuỗi kem không dừng: trung bình 42 tháng đầu là 11,19, của 42 tháng sau là 13,03.",
+          "Sai phân (differencing) là lấy giá trị tháng này trừ giá trị của một tháng trước đó. Độ trễ (lag) là khoảng cách giữa hai tháng: lag 1 là tháng liền trước, lag 12 là cùng tháng năm trước. Câu hỏi: dùng lag nào?"
+        ],
+        "read": [
+          "Trục ngang là tháng, vạch dọc cách nhau 12 tháng (một năm).",
+          "Đường xanh là chuỗi đang xem: doanh số gốc, hoặc chuỗi sau sai phân.",
+          "Đường cam là trung bình của 12 tháng liền nhau. Một năm trọn vẹn triệt tiêu sóng mùa vụ, nên đường cam cho thấy xu hướng còn lại.",
+          "Khi xem sai phân, nét đứt là mức 0. Dòng số cho trung bình nửa đầu và nửa sau của chuỗi đang vẽ."
+        ],
+        "try": [
+          "Mặc định “Chuỗi gốc”: đường cam đi lên; mean nửa đầu 11,19, nửa sau 13,03.",
+          "Chọn “Biến đổi” là “Sai phân lag 1”: mean hai nửa 0,08 và 0,02, xu hướng đã mất. Nhưng đường xanh vẫn lượn sóng theo năm: mùa vụ còn nguyên.",
+          "Chọn “Sai phân lag 12”: sóng biến mất, chuỗi dao động quanh một mức không đổi. Mean hai nửa 0,68 và 0,59, đều gần 0,6; SD 0,64.",
+          "Về “Chuỗi gốc”, kéo “Xu hướng (tăng mỗi 10 tháng)” về 0: mean hai nửa 10,17 và 9,90, gần bằng nhau. Chuỗi vẫn chưa dừng: trung bình từng tháng lên xuống theo mùa."
+        ],
+        "explain": [
+          "Xu hướng tuyến tính tăng 0,05 mỗi tháng. Sai phân lag 1 trừ đi phần ấy: chỉ còn 0,05 cộng với chênh lệch mùa vụ giữa hai tháng liền nhau. Xu hướng mất, nhưng mùa vụ thì không.",
+          "Sóng mùa vụ lặp lại sau 12 tháng, nên tháng này và cùng tháng năm trước có cùng phần mùa vụ. Sai phân lag 12 trừ hết phần ấy, còn lại 12 × 0,05 = 0,6 cộng nhiễu: một chuỗi dao động quanh mức cố định.",
+          "Chuỗi dừng yếu (weakly stationary): trung bình không đổi, và hiệp phương sai giữa hai thời điểm chỉ phụ thuộc khoảng cách giữa chúng. Kiểm tra bằng mắt: chia đôi chuỗi và so trung bình, độ dao động.",
+          "Sai phân có giá: chuỗi ngắn đi (lag 12 mất 12 tháng đầu), và nhiễu bị cộng dồn (phương sai nhiễu gấp đôi). Dự báo xong phải cộng ngược lại để về đơn vị gốc."
+        ],
+        "example": [
+          "Lab sinh doanh số: yₜ = 10 + 0,05t + 1,5 sin(2πt / 12) + εₜ, với εₜ có SD 0,45.",
+          "Sai phân lag 12: yₜ − yₜ₋₁₂ = 0,05 × 12 + (hai số hạng sin bằng nhau nên triệt tiêu) + εₜ − εₜ₋₁₂ = 0,6 + nhiễu.",
+          "Nhiễu là hiệu của hai nhiễu độc lập: SD = 0,45 × √2 ≈ 0,64, khớp với SD lab báo.",
+          "Sai phân lag 1: yₜ − yₜ₋₁ = 0,05 + 1,5[sin(2πt/12) − sin(2π(t − 1)/12)] + nhiễu. Phần trong ngoặc vẫn là một sóng chu kỳ 12 tháng."
+        ],
+        "detail": [
+          "Ký hiệu: ∇yₜ = yₜ − yₜ₋₁ (lag 1); ∇₁₂yₜ = yₜ − yₜ₋₁₂ (lag 12). Có thể kết hợp ∇∇₁₂.",
+          "Dừng yếu: E[yₜ] = μ với mọi t, và Cov(yₜ, yₜ₊ₕ) chỉ phụ thuộc h.",
+          "Kiểm định chính thức: ADF (giả thuyết không là có nghiệm đơn vị, tức chưa dừng); KPSS (giả thuyết không là dừng). Dùng cả hai để đối chiếu.",
+          "Lab: 84 tháng, mức nền 10, xu hướng là giá trị thanh trượt chia 10 mỗi tháng, mùa vụ hình sin chu kỳ 12, nhiễu chuẩn SD 0,45. Nút “Lấy mẫu mới” rút lại nhiễu."
+        ],
+        "use": [
+          "Mô hình ARIMA / SARIMA: chữ I là số lần sai phân, phần S là sai phân mùa vụ.",
+          "Đặc trưng cho mô hình học máy: giá trị trễ (lag features), chênh lệch so với cùng kỳ năm trước.",
+          "Đánh giá dự báo bằng backtest theo thời gian (bài Validation). Tách xu hướng và mùa vụ bằng STL để xem từng phần."
+        ],
+        "question": "Doanh số có mùa vụ chu kỳ 12 tháng. Sai phân lag 1 có khử được mùa vụ không? Nên làm gì?",
+        "answer": [
+          "Không. Lag 1 khử xu hướng tuyến tính nhưng phần mùa vụ của hai tháng liền nhau khác nhau, nên sóng vẫn còn.",
+          "Dùng sai phân lag 12. Nếu sau đó vẫn còn xu hướng, sai phân thêm lag 1."
+        ],
+        "tags": "time series forecast differencing stationarity lag trend seasonality ARIMA",
         "focus": true
       },
       {
         "id": "markov-chain",
         "name": "Markov Chains & Stationary Distribution",
         "vi": "Chuỗi Markov và phân phối dừng",
-        "line": "Ma trận chuyển trạng thái từ một bước cho phép tính tỷ lệ ở các bước sau.",
-        "detail": "Gọi a=P(A→B), b=P(B→A). Giá trị mới p'=a(1−p)+(1−b)p. Với a,b trong (0,1), chuỗi hội tụ về p*=a/(a+b), giá trị cân bằng luồng chuyển hai chiều.",
-        "use": "Mô tả hành vi theo trạng thái. MCMC thiết kế chuỗi theo phân phối dừng mong muốn để lấy mẫu.",
-        "question": "Giữ b, tăng a làm p* đổi thế nào?",
-        "answer": "p* tăng.",
-        "tags": "Markov chain transition MCMC stochastic process",
+        "line": "Xích Markov đoán ngày mai chỉ từ hôm nay; lặp lại nhiều ngày, xác suất quên điểm xuất phát và về một phân phối dừng.",
+        "problem": [
+          "Một mô hình thời tiết đơn giản chỉ có hai trạng thái: nắng và mưa. Hôm nay nắng thì ngày mai mưa với xác suất a = 10%. Hôm nay mưa thì ngày mai nắng với xác suất b = 15%.",
+          "Tính Markov (Markov property): xác suất của ngày mai chỉ phụ thuộc hôm nay, không phụ thuộc những ngày trước nữa. Một chuỗi trạng thái có tính chất này gọi là xích Markov (Markov chain).",
+          "Hôm nay trời quang, khả năng mưa chỉ 5%. Câu hỏi: xác suất mưa sau 1 ngày, 5 ngày là bao nhiêu? Về lâu dài, bao nhiêu phần số ngày có mưa?"
+        ],
+        "read": [
+          "Trục ngang là số ngày kể từ hôm nay (0 đến 24). Trục dọc là xác suất trời mưa vào ngày đó.",
+          "Đường xanh xuất phát từ P(mưa) hôm nay (mặc định 5%).",
+          "Đường cam xuất phát từ mức ngược lại (mặc định 95%), để so: hai điểm xuất phát rất khác nhau.",
+          "Nét đứt ngang là phân phối dừng a / (a + b), mức mà cả hai đường cùng tiến tới."
+        ],
+        "try": [
+          "Mặc định: P(mưa) đi 5% → 13,75% → 20,3% → … → 31,7% sau 5 ngày, và tới 40,0% sau 24 ngày. Đường cam từ 95% cũng về 40%.",
+          "Kéo “P(mưa) hôm nay” tới 100%: đường xanh đi xuống, vẫn về 40%. Điểm xuất phát chỉ ảnh hưởng vài tuần đầu.",
+          "Kéo “P(nắng → mưa) = a” lên 20%: phân phối dừng thành 57,1%.",
+          "Đặt a = 90%, b = 80%: thời tiết gần như đổi mỗi ngày. Hệ số hội tụ 1 − a − b = −0,70, hai đường dao động răng cưa quanh 52,9% rồi mới lắng."
+        ],
+        "explain": [
+          "Gọi pₙ là P(mưa) ở ngày n. Ngày mai mưa nếu hôm nay nắng rồi chuyển sang mưa, hoặc hôm nay mưa và vẫn mưa: pₙ₊₁ = a(1 − pₙ) + (1 − b)pₙ. Đây là luật xác suất toàn phần.",
+          "Viết gọn bằng ma trận chuyển (transition matrix) P, hàng là hôm nay, cột là ngày mai: hàng nắng (1 − a, a), hàng mưa (b, 1 − b). Phân phối sau n ngày bằng phân phối hôm nay nhân Pⁿ.",
+          "Phân phối dừng p* không đổi sau một bước: luồng nắng → mưa bằng luồng mưa → nắng, tức a(1 − p*) = b·p*. Giải ra p* = a / (a + b).",
+          "Khoảng cách tới p* nhân với (1 − a − b) mỗi ngày: pₙ − p* = (1 − a − b)ⁿ (p₀ − p*). Hệ số càng gần 0, hội tụ càng nhanh; hệ số âm thì dao động."
+        ],
+        "example": [
+          "p₀ = 0,05. p₁ = 0,1 × 0,95 + 0,85 × 0,05 = 0,095 + 0,0425 = 0,1375.",
+          "p₂ = 0,1 × 0,8625 + 0,85 × 0,1375 ≈ 0,0863 + 0,1169 = 0,2031.",
+          "p* = 0,1 / (0,1 + 0,15) = 0,4. Kiểm tra: 0,1 × 0,6 = 0,06 = 0,15 × 0,4.",
+          "p₅ = 0,4 + 0,75⁵ × (0,05 − 0,4) = 0,4 − 0,2373 × 0,35 ≈ 0,317."
+        ],
+        "detail": [
+          "Tính Markov: P(Xₙ₊₁ | Xₙ, Xₙ₋₁, …, X₀) = P(Xₙ₊₁ | Xₙ).",
+          "Phân phối dừng π thỏa π = πP. Với hai trạng thái: π(mưa) = a / (a + b), π(nắng) = b / (a + b).",
+          "Hội tụ về π từ mọi điểm xuất phát khi xích bất khả quy (đi được giữa mọi cặp trạng thái) và không tuần hoàn. Ví dụ a = b = 1: thời tiết đổi chắc chắn mỗi ngày, xích tuần hoàn, không hội tụ.",
+          "Định lý ergodic: về lâu dài, tỷ lệ số ngày mưa trên một chuỗi rất dài tiến về π(mưa).",
+          "Lab: hai trạng thái, vẽ 24 ngày từ hai điểm xuất phát p₀ và 1 − p₀."
+        ],
+        "use": [
+          "PageRank: phân phối dừng của một người lướt web ngẫu nhiên.",
+          "MCMC (Stan, PyMC): dựng xích Markov có phân phối dừng là posterior, rồi lấy mẫu từ xích.",
+          "Mô hình ngôn ngữ n-gram, mô hình Markov ẩn (HMM) cho nhận dạng tiếng nói, chuỗi trạng thái khách hàng."
+        ],
+        "question": "Giữ b = 15%, tăng a từ 10% lên 20%. Tỷ lệ ngày mưa về lâu dài đổi từ bao nhiêu thành bao nhiêu?",
+        "answer": [
+          "Từ 0,1 / 0,25 = 40% lên 0,2 / 0,35 ≈ 57,1%.",
+          "Nắng chuyển sang mưa dễ hơn, trong khi mưa chuyển sang nắng không đổi, nên mưa chiếm nhiều ngày hơn."
+        ],
+        "tags": "Markov chain transition MCMC stochastic process matrix stationary distribution weather convergence ergodic",
         "focus": false
       },
       {
         "id": "survival-analysis",
         "name": "Survival Analysis & Kaplan–Meier",
         "vi": "Phân tích sống sót và Kaplan–Meier",
-        "line": "Một quan sát bị kiểm duyệt làm giảm số còn theo dõi cho lần sau và giữ nguyên xác suất sống tại mốc đó.",
-        "detail": "Kaplan–Meier nhân S đang có với 1−d/r tại lúc có d biến cố trong r còn nguy cơ. Censoring không phải biến cố. Demo cắt theo dõi ở một mốc chung. Diễn giải cần giả định kiểm duyệt độc lập phù hợp. Nếu biến cố và thời điểm censor trùng nhau trong demo, biến cố được tính trước khi bỏ các trường hợp censor tại mốc đó.",
-        "use": "Ước lượng thời gian đến churn, lỗi hay chuyển đổi khi một phần đối tượng chưa theo dõi đủ lâu.",
-        "question": "Khi chỉ có censoring, đường S có nhảy xuống không?",
-        "answer": "Không. Tập nguy cơ ở các mốc sau nhỏ đi.",
-        "tags": "right censoring hazard Kaplan Meier",
+        "line": "Kaplan–Meier ước lượng xác suất còn sống qua mỗi mốc thời gian mà vẫn dùng thông tin của người chưa xảy ra biến cố.",
+        "problem": [
+          "Một phòng tập theo dõi 12 khách từ lúc đăng ký. Biến cố (event) là khách hủy gói. Việc theo dõi dừng ở tháng 10. Tới lúc đó 7 người đã hủy, ở các tháng 1, 3, 4, 4, 6, 7, 9; 5 người vẫn còn tập.",
+          "Năm người còn tập bị kiểm duyệt phải (right-censored): chỉ biết họ giữ gói ít nhất 10 tháng, không biết khi nào sẽ hủy. Bỏ họ ra khỏi dữ liệu thì chỉ còn người hủy sớm, kết quả bi quan. Coi như họ hủy ở tháng 10 cũng sai, vì họ chưa hủy.",
+          "Hàm sống (survival function) S(t) là xác suất một khách còn giữ gói sau tháng t. Câu hỏi: ước lượng S(t) thế nào cho đúng, và một nửa số khách giữ gói được bao lâu?"
+        ],
+        "read": [
+          "Phần trên: mỗi dòng là một khách. Chấm cam là tháng khách đó hủy. Vạch xanh dương là khách còn tập khi dừng theo dõi. Vạch đứt đen là mốc dừng theo dõi.",
+          "Phần dưới: trục ngang là tháng kể từ khi đăng ký, trục dọc là S(t).",
+          "Bậc thang xanh là ước lượng Kaplan–Meier; vạch xanh dương ở cuối đánh dấu có người bị kiểm duyệt tại mốc dừng.",
+          "Bậc thang đứt cam là cách sai: bỏ hẳn những người còn tập."
+        ],
+        "try": [
+          "Mặc định dừng ở tháng 10: S(10) = 41,7%. Trung vị (tháng mà S lần đầu xuống tới 50%) là 7 tháng theo Kaplan–Meier, nhưng chỉ 4 tháng theo cách sai.",
+          "Kéo “Tháng dừng theo dõi” về 6: S(6) = 58,3%, trung vị Kaplan–Meier “chưa tới”: chưa đủ dữ liệu để biết. Cách sai vẫn báo 4 tháng.",
+          "Kéo lên 20: mọi khách đã hủy, không ai bị kiểm duyệt. Hai đường trùng nhau, trung vị đều 7 tháng. Bậc thang Kaplan–Meier trước tháng 10 giữ nguyên như lúc dừng ở tháng 10.",
+          "Kéo từ 9 lên 10: S không đổi (41,7%), vì tháng 10 không có ai hủy. Thời gian theo dõi thêm mà không có biến cố thì đường không bước xuống."
+        ],
+        "explain": [
+          "Ở mỗi tháng có người hủy, tính tỷ lệ còn giữ gói trong số người đang có nguy cơ (at risk): những người chưa hủy và vẫn đang được theo dõi. S(t) là tích các tỷ lệ ấy tới tháng t.",
+          "Người bị kiểm duyệt vẫn được tính trong mẫu số cho tới lúc họ rời khỏi theo dõi. Họ góp thông tin “đã giữ gói qua những mốc này”, rồi mới ra khỏi tập nguy cơ.",
+          "Cách sai bỏ người còn tập: chỉ còn 7 người, toàn người đã hủy, nên S rơi về 0 ở tháng 9 và trung vị bị kéo xuống 4 tháng. Lệch luôn theo một hướng: ước lượng thời gian giữ gói quá ngắn.",
+          "Kaplan–Meier giả định kiểm duyệt không mang thông tin (non-informative): người bị kiểm duyệt có nguy cơ hủy giống người cùng thời điểm còn được theo dõi."
+        ],
+        "example": [
+          "Tháng 1: 12 người có nguy cơ, 1 người hủy. S = 11/12 ≈ 0,917.",
+          "Tháng 3: còn 11 người. S = 0,917 × 10/11 ≈ 0,833.",
+          "Tháng 4: còn 10 người, 2 người hủy. S = 0,833 × 8/10 ≈ 0,667.",
+          "Tháng 6: 8 người, S = 0,667 × 7/8 ≈ 0,583. Tháng 7: 7 người, S = 0,583 × 6/7 = 0,5. Trung vị là 7 tháng.",
+          "Tháng 9: 6 người, S = 0,5 × 5/6 ≈ 0,417. Tới tháng 10 không có ai hủy nữa, nên S(10) = 0,417."
+        ],
+        "detail": [
+          "Ước lượng Kaplan–Meier: Ŝ(t) = ∏ qua các thời điểm tᵢ ≤ t của (1 − dᵢ / nᵢ), với dᵢ là số biến cố tại tᵢ và nᵢ là số người có nguy cơ ngay trước tᵢ.",
+          "Quy ước khi biến cố và kiểm duyệt trùng thời điểm: người bị kiểm duyệt vẫn được tính vào nᵢ.",
+          "Trung vị thời gian sống: t nhỏ nhất có Ŝ(t) ≤ 0,5. Nếu đường chưa xuống tới 0,5 thì trung vị chưa ước lượng được.",
+          "Kiểm duyệt phải (chưa thấy biến cố) khác cắt cụt (truncation: có người không bao giờ vào mẫu).",
+          "So sánh hai nhóm: kiểm định log-rank. Thêm biến giải thích: mô hình Cox proportional hazards.",
+          "Lab: 12 khách với tháng hủy 1, 3, 4, 4, 6, 7, 9, 11, 12, 15, 18, 20. Ai hủy sau tháng dừng theo dõi thì bị kiểm duyệt tại tháng đó."
+        ],
+        "use": [
+          "Giữ chân khách hàng (churn): thời gian tới khi hủy gói, ngừng mua, bỏ app.",
+          "Y học: thời gian sống sau điều trị. Kỹ thuật: thời gian tới khi máy hỏng (reliability).",
+          "Thư viện: lifelines (Python), survival (R)."
+        ],
+        "question": "Một tháng chỉ có người bị kiểm duyệt, không có ai hủy. Đường Kaplan–Meier làm gì ở tháng đó? Điều gì đổi với các bước sau?",
+        "answer": [
+          "Không bước xuống, vì dᵢ = 0.",
+          "Tập nguy cơ nhỏ đi, nên mỗi lần hủy sau đó chiếm tỷ lệ lớn hơn và bậc thang bước xuống sâu hơn."
+        ],
+        "tags": "right censoring hazard Kaplan Meier survival analysis Kaplan-Meier churn median log-rank",
         "focus": false
       }
     ]
