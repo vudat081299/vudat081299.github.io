@@ -2,7 +2,6 @@
 """Kiểm phép tính, danh mục và trạng thái biên của các mô phỏng. Cần Node.js trong PATH."""
 
 import json
-import os
 import subprocess
 from pathlib import Path
 
@@ -17,7 +16,8 @@ data = json.loads(CATALOGUE.read_text(encoding='utf-8'))
 CHECKS = r"""
 const assert = require('node:assert/strict');
 
-const chapters = JSON.parse(process.env.PS_LESSONS);
+// The catalogue is pasted into the script: an environment variable is capped at 128 KB.
+const chapters = __PS_LESSONS__;
 const lessons = chapters.flatMap(chapter => chapter.lessons);
 assert.deepEqual(lessons.map(lesson => lesson.id).sort(), Object.keys(labs).sort());
 for (const lesson of lessons) {
@@ -115,7 +115,25 @@ assert.equal(sample('confusion-matrix', {threshold: 0, balance: '49'}).Specifici
 
 assert.equal(sample('waiting-counts', {p: .2, r: 1})['P(K > 50)'], '<0,1%');
 assert.equal(sample('sum-of-variables', {relation: 'independent'})['Cov(X, Y)'], '0,00');
-assert.equal(sample('validation-resampling', {mode: 'kfold', fold: 4})['Validation (xanh)'], 9);
+assert.equal(sample('validation-resampling', {mode: 'kfold', fold: 4}).Validation, 9);
+assert.equal(sample('validation-resampling', {mode: 'kfold', fold: 1})['Train lấy từ tương lai'], 27);
+assert.equal(sample('validation-resampling', {mode: 'time', fold: 1})['Không dùng'], 18);
+assert.equal(sample('validation-resampling', {mode: 'time', fold: 3})['Train lấy từ tương lai'], 0);
+assert.equal(sample('posterior-beta', {}).Posterior, 'Beta(9, 5)');
+assert.equal(sample('logistic-regression', {})['MLE: b / w'], '-6,69 / 0,96');
+assert.equal(sample('roc-pr', {})['AUC ROC'], '0,899');
+assert.equal(sample('roc-pr', {balance: '49'})['AUC ROC'], '0,899');
+assert.equal(sample('roc-pr', {balance: '49'}).Precision, '8,5%');
+assert.equal(sample('calibration', {})['Độ lệch TB theo cỡ nhóm (ECE)'], '15,8%');
+assert.equal(sample('good-exercise', {})['Chi phí thấp nhất'], '239');
+assert.equal(sample('good-exercise', {})['Ngưỡng rẻ nhất'], '0,58');
+assert.equal(sample('good-exercise', {falseNegativeCost: 1})['Ngưỡng rẻ nhất'], '0,79');
+assert.equal(sample('probability-inequalities', {kind: 'markov', k: 2})['Cận trên'], '50,0%');
+assert.equal(sample('probability-inequalities', {kind: 'chebyshev', k: 2})['Cận trên'], '25,0%');
+assert.equal(sample('probability-inequalities', {kind: 'chebyshev', k: 2})['Phân phối mũ'], '5,0%');
+assert.equal(sample('markov-chain', {})['P(mưa) dừng'], '40,0%');
+assert.equal(sample('survival-analysis', {})['Trung vị giữ gói: Kaplan–Meier / cách sai'], '7 tháng / 4 tháng');
+assert.equal(sample('survival-analysis', {cutoff: 6})['S tại mốc dừng (Kaplan–Meier)'], '58,3%');
 assert.ok(lessons.some(lesson => lesson.id === 'confusion-matrix' && lesson.focus));
 assert.ok(lessons.every(lesson => typeof lesson.focus === 'boolean'));
 let variants = 0;
@@ -154,5 +172,5 @@ console.log('verify-probability-statistics: ' + lessons.length + ' bài, ' + var
 """
 
 if __name__ == '__main__':
-    env = {**os.environ, 'PS_LESSONS': json.dumps(data, ensure_ascii=False)}
-    raise SystemExit(subprocess.run(['node', '-'], input=html[start:end] + CHECKS, text=True, env=env).returncode)
+    checks = CHECKS.replace('__PS_LESSONS__', json.dumps(data, ensure_ascii=False))
+    raise SystemExit(subprocess.run(['node', '-'], input=html[start:end] + checks, text=True).returncode)
