@@ -580,7 +580,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     <figcaption>Thang log: mỗi bậc dài thêm một đoạn bằng nhau dù lớn gấp nghìn lần. Big data thường bắt đầu từ hàng terabyte.</figcaption>
   </figure>
   <div class="keys two">
-    <article class="key"><h3><span class="ix">01</span>Mô hình thứ tư của khoa học</h3><p>Khoa học đi qua bốn cách khám phá: thực nghiệm, lý thuyết, mô phỏng, và nay là khai phá dữ liệu (Jim Gray gọi là <i>the fourth paradigm</i>). Data science là cách thứ tư.</p></article>
+    <article class="key"><h3><span class="ix">01</span>Mô hình thứ tư của khoa học</h3><p>Khoa học đi qua bốn cách khám phá: thực nghiệm, lý thuyết, mô phỏng, và nay là khám phá dựa trên khai phá khối dữ liệu lớn (Jim Gray gọi là <i>the fourth paradigm</i>). Data science là bộ công cụ chính của cách thứ tư.</p></article>
     <article class="key"><h3><span class="ix">02</span>Nguồn sinh dữ liệu</h3><ul><li>Thương mại điện tử: đơn hàng, lượt xem, giỏ hàng.</li><li>Mạng xã hội: bài đăng, ảnh, quan hệ bạn bè.</li><li>Internet of Things: cảm biến gửi số đo liên tục.</li><li>Thí nghiệm nặng dữ liệu: tin sinh học, vật lý hạt.</li></ul></article>
   </div>
 
@@ -684,18 +684,18 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       <text x="160" y="226" class="t3 tc">1</text><text x="270" y="226" class="t3 tc">10</text><text x="380" y="226" class="t3 tc">100</text><text x="490" y="226" class="t3 tc">1 000</text><text x="600" y="226" class="t3 tc">10 000 MB/s</text>
       <text x="160" y="244" class="t3">trục log, mỗi vạch × 10 · ms là độ trễ truy cập ngẫu nhiên</text>
     </svg></div>
-    <figcaption>Rack là một giá máy: các node trong đó nối chung một switch. Theo số của slide, RAM nhanh hơn HDD khoảng 100 lần, còn mạng sang rack khác chậm hơn cả đĩa. Vì thế hệ big data <b>đưa tính toán tới chỗ dữ liệu</b> và giữ dữ liệu trong RAM khi được (Spark, bài 7).</figcaption>
+    <figcaption>Rack là một giá máy: các node trong đó nối chung một switch. Theo số của slide, RAM nhanh hơn HDD khoảng 100 lần (nên Spark ở bài 7 giữ dữ liệu trong RAM khi được), còn mạng sang rack khác chậm hơn cả đĩa. Mạng nay đã nhanh hơn một ổ đĩa, nhưng hệ big data vẫn <b>đưa tính toán tới chỗ dữ liệu</b>: 100 máy đọc đĩa cục bộ song song được 100 × 100 MB/s, còn đường mạng sang rack khác phải chia cho mọi máy trong rack.</figcaption>
   </figure>
   <details class="deep">
     <summary>Số trong hình còn đúng không?<span class="hint">Mạng và SSD hôm nay so với slide</span></summary>
     <div class="deep-body">
       <p>Số trong slide là của giữa thập niên 2010. Nay mạng trong trung tâm dữ liệu thường 10–100 Gb/s (1,25–12,5 GB/s), còn một ổ HDD đọc tuần tự chỉ khoảng 0,1–0,25 GB/s, nên mạng đã nhanh hơn một ổ HDD. SSD đời mới đọc vài GB/s, ngang tầm mạng.</p>
-      <p>Đưa tính toán tới chỗ dữ liệu vẫn có lợi: cả cụm đọc đĩa cục bộ song song, còn đường lên giữa các rack thường hẹp hơn tổng băng thông của các máy trong rack.</p>
+      <p>Con số “mạng chậm hơn đĩa” vì thế đã cũ; lập luận tổng băng thông ở hình trên thì vẫn đúng, vì đường lên giữa các rack thường hẹp hơn nhiều lần tổng băng thông đĩa của các máy trong rack.</p>
     </div>
   </details>
 
   <h3 class="sec">Thu nạp và xử lý, phân tích, diễn giải</h3>
-  <p>Ngoài quản lý dữ liệu còn ba bài toán: thu nạp và xử lý kịp lúc, chạy nổi thuật toán phân tích trên khối lượng và số chiều lớn (với số mẫu cố định, thêm đặc trưng quá một ngưỡng thì dữ liệu thưa dần và mô hình kém đi: lời nguyền số chiều), và diễn giải đúng kết quả mà không làm lộ thông tin riêng tư.</p>
+  <p>Ngoài quản lý dữ liệu còn ba bài toán: thu nạp và xử lý kịp lúc, chạy nổi thuật toán phân tích trên khối lượng và số chiều lớn (với số mẫu cố định, mỗi đặc trưng thêm vào làm dữ liệu thưa hơn trong không gian; quá một ngưỡng thì mô hình kém đi: lời nguyền số chiều), và diễn giải đúng kết quả mà không làm lộ thông tin riêng tư.</p>
   <details class="deep">
     <summary>Mỗi bài toán khó ở đâu, giải bằng gì?<span class="hint">Bảng ba bài toán; lời nguyền số chiều: số mẫu cần tăng theo hàm mũ của số chiều</span></summary>
     <div class="deep-body">
@@ -793,15 +793,15 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     </div>
   </details>
 
-  <section class="recap"><h3>Nhớ</h3><ul><li>Big data: lớn, nhanh, nhiều dạng, nhiễu; giá trị là đích đến (5V).</li><li>Đơn vị tăng nghìn lần mỗi bậc; big data thường từ hàng terabyte.</li><li>Hệ co giãn cần bốn thứ: mở rộng, truy cập nhanh, trong suốt, sẵn sàng.</li><li>Nghẽn là tốc độ đọc đĩa: 1 TB ở 100 MB/s mất gần 3 giờ.</li><li>Theo số trong slide, mạng khác rack chậm hơn đĩa, nên hệ big data đưa tính toán tới chỗ dữ liệu.</li><li>Khoảng 80% công sức data science là thu thập và làm sạch dữ liệu.</li></ul></section>
+  <section class="recap"><h3>Nhớ</h3><ul><li>Big data: lớn, nhanh, nhiều dạng, nhiễu; giá trị là đích đến (5V).</li><li>Đơn vị tăng nghìn lần mỗi bậc; big data thường từ hàng terabyte.</li><li>Hệ co giãn cần bốn thứ: mở rộng, truy cập nhanh, trong suốt, sẵn sàng.</li><li>Nghẽn là tốc độ đọc đĩa: 1 TB ở 100 MB/s mất gần 3 giờ.</li><li>Đường mạng sang rack khác hẹp hơn tổng băng thông đĩa của cả rack, nên hệ big data đưa tính toán tới chỗ dữ liệu.</li><li>Khoảng 80% công sức data science là thu thập và làm sạch dữ liệu.</li></ul></section>
 
   <div class="quiz">
     <h3>Tự kiểm tra</h3>
-    <details><summary>Một triệu cảm biến, mỗi cái gửi 1 KB mỗi giây. Một ngày sinh bao nhiêu dữ liệu, và chữ V nào nổi bật?</summary><p>10⁶ × 1 KB/s = 1 GB/s; nhân 86 400 s được khoảng 86,4 TB mỗi ngày. Nổi bật là Velocity (dòng chảy liên tục), kéo theo Volume.</p></details>
+    <details><summary>Một triệu cảm biến, mỗi cái gửi 1 KB mỗi giây. Một ngày sinh bao nhiêu dữ liệu, và mỗi con số ứng với chữ V nào?</summary><p>10⁶ × 1 KB/s = 1 GB/s; nhân 86 400 s được khoảng 86,4 TB mỗi ngày: đó là Volume. Dòng 1 GB/s chảy liên tục, phải xử lý ngay khi tới chứ không đợi gom đủ: đó là Velocity.</p></details>
     <details><summary>Vì sao chia dữ liệu ra nhiều đĩa đọc song song lại cần thiết, dù một ổ cứng 20 TB vẫn chứa được 1 TB?</summary><p>Vì nghẽn là tốc độ đọc: 1 TB ở 100 MB/s mất khoảng 2,8 giờ. 100 đĩa song song rút còn khoảng 100 giây.</p></details>
-    <details><summary>Theo hình Data I/O landscape, đọc dữ liệu từ máy ở rack khác chậm hơn đọc đĩa cục bộ bao nhiêu lần?</summary><p>Đĩa cục bộ 100 MB/s, mạng khác rack 12,5 MB/s: chậm hơn 8 lần. Đó là lý do mang tính toán tới chỗ dữ liệu.</p></details>
-    <details><summary>Thêm đặc trưng cho mô hình có luôn làm nó tốt hơn không?</summary><p>Không. Với số mẫu cố định, quá một ngưỡng thì dữ liệu thưa dần trong không gian nhiều chiều và độ chính xác giảm (lời nguyền số chiều).</p></details>
-    <details><summary>Bước nào trong quy trình data science tốn thời gian nhất?</summary><p>Thu thập và làm sạch dữ liệu, khoảng 80% công sức.</p></details>
+    <details><summary>Theo hình Data I/O landscape, đọc dữ liệu từ máy ở rack khác chậm hơn đọc đĩa cục bộ bao nhiêu lần?</summary><p>Đĩa cục bộ 100 MB/s, mạng khác rack 12,5 MB/s: chậm hơn 8 lần, theo số của slide.</p></details>
+    <details><summary>Thêm đặc trưng cho mô hình có luôn làm nó tốt hơn không?</summary><p>Không. Với số mẫu cố định, mỗi chiều thêm vào làm dữ liệu thưa hơn; quá một ngưỡng thì độ chính xác giảm (lời nguyền số chiều).</p></details>
+    <details><summary>Mạng cùng rack nâng lên 25 Gb/s, nhanh hơn hẳn một ổ HDD. Còn nên đưa tính toán tới chỗ dữ liệu không?</summary><p>Vẫn nên. Một máy đọc từ máy bên cạnh thì không còn thiệt, nhưng khi cả cụm cùng đọc, tổng băng thông đĩa cục bộ (số máy × 100 MB/s) vẫn lớn hơn đường mạng nối các rack. Dữ liệu không phải đi qua mạng thì mạng còn chỗ cho các bước bắt buộc chuyển dữ liệu.</p></details>
   </div>
 </section>
 
