@@ -2342,7 +2342,7 @@ input[type=range]{accent-color:var(--green-hi)}
             <text x="240" y="257" class="t-m"><tspan class="t-acc" font-weight="600">⑨ Incorrect value</tspan>: Portugal là nước, không phải nơi</text>
           </svg>
         </div><figcaption>Dữ liệu ví dụ kiểu bảng khách hàng ở Bồ Đào Nha; vòng tròn đánh dấu chỗ lỗi; chữ đậm là nhãn loại lỗi trong slide, đề thi hay hỏi theo các nhãn này.</figcaption></figure>
-        <p>Dữ liệu thật thường thiếu, nhiễu (lỗi hay ngoại lai), mâu thuẫn (vd vi phạm phụ thuộc hàm: một mã bưu chính ứng với hai nơi) và trùng. Chất lượng đo theo sáu chiều (đủ, hợp lệ, chính xác, nhất quán, toàn vẹn, kịp thời); lỗi xếp theo năm mức, từ giá trị, cột, bản ghi, quan hệ tới nhiều bảng.</p>
+        <p>Dữ liệu thật thường thiếu, nhiễu (lỗi hay ngoại lai), mâu thuẫn (vd vi phạm phụ thuộc hàm: một mã bưu chính ứng với hai nơi) và trùng. Chất lượng đo theo sáu chiều (đủ, hợp lệ, chính xác, nhất quán, toàn vẹn, kịp thời); lỗi xếp theo năm mức, từ giá trị, cột, bản ghi, quan hệ tới nhiều bảng. Mức là phạm vi phải nhìn để thấy lỗi: một giá trị, cả cột, một dòng, nhiều dòng của một bảng, hay nhiều bảng.</p>
         <details class="more">
           <summary>Ví dụ từng loại, và mỗi chiều hỏi câu gì?</summary>
           <div class="more-body">
@@ -2403,12 +2403,12 @@ input[type=range]{accent-color:var(--green-hi)}
             <text x="20" y="194" class="t-m">Trung bình thùng 1: (4+8+15)/3 = 9. Theo biên: 8 gần 4 hơn 15 nên thành 4; 28 gần 25 hơn 34 nên thành 25.</text>
           </svg>
         </div><figcaption>Số liệu minh hoạ. Chia thùng đều tần suất (equi-depth).</figcaption></figure>
-        <p>Giá trị thiếu có thể bỏ dòng, điền hằng số, trung bình hay trung bình theo lớp, hoặc điền giá trị đoán từ mô hình; nhiễu được làm trơn bằng chia thùng (như hình), phân cụm hay hồi quy; mâu thuẫn được sửa theo nguồn tham chiếu ngoài.</p>
+        <p>Giá trị thiếu có thể bỏ dòng, điền hằng số, trung bình, trung bình của các mẫu cùng lớp (cùng nhãn cần dự đoán; chỉ dùng khi nhãn đã biết lúc dùng dữ liệu), hoặc điền giá trị đoán từ mô hình; nhiễu được làm trơn bằng chia thùng (như hình), phân cụm hay hồi quy; mâu thuẫn được sửa theo nguồn tham chiếu ngoài.</p>
         <details class="more">
           <summary>Mỗi cách được, mất gì, và chọn cách điền tuỳ vào đâu?</summary>
           <div class="more-body">
             <div class="cols">
-              <div class="card"><b>Giá trị thiếu</b><ul><li>Bỏ dòng (khi thiếu nhãn lớp; kém nếu thiếu nhiều).</li><li>Điền tay: tẻ nhạt, thường không khả thi.</li><li>Hằng số chung “unknown” (dễ thành một lớp giả).</li><li>Trung bình của thuộc tính.</li><li>Trung bình của các mẫu cùng lớp: khôn hơn.</li><li>Giá trị khả dĩ nhất: hồi quy, Bayes, cây quyết định.</li></ul></div>
+              <div class="card"><b>Giá trị thiếu</b><ul><li>Bỏ dòng (khi thiếu nhãn lớp; kém nếu thiếu nhiều).</li><li>Điền tay: tẻ nhạt, thường không khả thi.</li><li>Hằng số chung “unknown” (dễ thành một lớp giả).</li><li>Trung bình của thuộc tính.</li><li>Trung bình của các mẫu cùng lớp: khôn hơn, nhưng dùng chính nhãn, nên cột ấy không được đưa vào mô hình đoán nhãn đó (rò rỉ nhãn, target leakage).</li><li>Giá trị khả dĩ nhất: hồi quy, Bayes, cây quyết định.</li></ul></div>
               <div class="card"><b>Nhiễu</b><ul><li>Chia thùng rồi làm trơn theo trung bình, trung vị hay biên.</li><li>Phân cụm: điểm nằm ngoài mọi cụm là ngoại lai.</li><li>Hồi quy: khớp hàm rồi thay bằng giá trị trên hàm.</li><li>Bán tự động: máy phát hiện, người kiểm.</li></ul></div>
               <div class="card"><b>Mâu thuẫn</b><ul><li>Sửa tay theo nguồn tham chiếu ngoài.</li><li>Công cụ bán tự động phát hiện vi phạm phụ thuộc hàm, ràng buộc; xử lý dữ liệu dư thừa.</li></ul></div>
             </div>
@@ -2421,7 +2421,7 @@ input[type=range]{accent-color:var(--green-hi)}
             </dl>
           </div>
         </details>
-        <p>Sửa theo thứ tự năm mức lỗi ở <a href="#b3-chat-luong">3.5</a>, từ giá trị lên nhiều bảng, và đo hiệu quả trên một mẫu.</p>
+        <p>Sửa theo thứ tự năm mức lỗi ở <a href="#b3-chat-luong">3.5</a>, từ giá trị lên nhiều bảng, vì lỗi mức thấp tạo lỗi giả ở mức cao: chưa sửa “Lsiboa” thì ZIP 1000 trông như ứng với hai nơi; chưa thống nhất cách viết tên thì không bắt được hai dòng trùng. Đo hiệu quả trên một mẫu.</p>
         <details class="more">
           <summary>Từng bước làm sạch, và dùng công cụ gì?</summary>
           <div class="more-body">
@@ -2464,7 +2464,7 @@ input[type=range]{accent-color:var(--green-hi)}
           </div>
           <p class="demo-out" id="b3-norm-out">—</p>
         </div>
-        <p>Chuẩn hoá đưa thuộc tính về thang chung: min-max (nhạy với ngoại lai), z-score (trung bình 0, độ lệch chuẩn 1), decimal scaling (chia cho lũy thừa của 10).</p>
+        <p>Chuẩn hoá đưa thuộc tính về thang chung: min-max (thường về [0, 1]), z-score (trung bình 0, độ lệch chuẩn 1), decimal scaling (chia cho lũy thừa của 10). Cả ba là biến đổi tuyến tính: giữ thứ tự và hình dạng phân phối, không biến dữ liệu lệch thành phân phối chuẩn, và đều bị ngoại lai kéo theo (min-max qua max, z-score qua μ và σ).</p>
         <details class="more">
           <summary>Công thức của từng cách, và bài 5 dùng lại ra sao?</summary>
           <div class="more-body">
@@ -2494,7 +2494,7 @@ input[type=range]{accent-color:var(--green-hi)}
     <article class="node" id="b3-cong-cu">
       <header class="node-h"><span class="node-k">3.8</span><h3 class="node-t">Phát hiện thuộc tính dư thừa: r và χ²</h3></header>
       <div class="node-body">
-        <p>Hai thuộc tính luôn đi cùng nhau thì một cái có thể thừa: biến số đo bằng hệ số tương quan Pearson r (|r| càng gần 1 càng chặt), biến phân loại đo bằng χ² (càng lớn càng khó tin hai biến độc lập).</p>
+        <p>Hai thuộc tính luôn đi cùng nhau thì một cái có thể thừa: biến số đo bằng hệ số tương quan Pearson r (|r| càng gần 1 càng chặt), biến phân loại đo bằng χ² (càng lớn càng có bằng chứng hai biến không độc lập; χ² tăng theo cỡ mẫu, nên độ mạnh của liên hệ đo bằng Cramér's V).</p>
         <details class="more">
           <summary>Tính tay χ² cho bảng chéo “thích khoa học viễn tưởng × chơi cờ”</summary>
           <div class="more-body">
@@ -2519,7 +2519,7 @@ input[type=range]{accent-color:var(--green-hi)}
                 <text x="20" y="208" class="t-m">Ô 250 so với kỳ vọng 90 đóng góp nhiều nhất: người thích viễn tưởng chơi cờ nhiều hơn hẳn mức “độc lập”.</text>
               </svg>
             </div><figcaption>Số trong ngoặc: số đếm kỳ vọng nếu hai biến độc lập.</figcaption></figure>
-            <p>Với 1 bậc tự do, 507,93 vượt xa ngưỡng 10,83 (mức 0,001), nên hai biến có liên hệ.</p>
+            <p>Với 1 bậc tự do, 507,93 vượt xa ngưỡng 10,83 (mức 0,001), nên hai biến không độc lập. χ² lớn chưa nói liên hệ mạnh: nhân đôi mọi ô thì χ² gấp đôi dù quan hệ y hệt. Độ mạnh đo bằng Cramér's V = √(χ²/(N·(min(số hàng, số cột) − 1))) = √(507,93/1500) ≈ 0,58: liên hệ vừa, chưa tới mức một cột thay được cột kia (trong 450 người thích viễn tưởng, chỉ 250 người, 56%, chơi cờ).</p>
           </div>
         </details>
         <p>r = 0 chỉ là không có tương quan tuyến tính, chưa phải độc lập; và tương quan không phải nhân quả.</p>
@@ -2590,7 +2590,7 @@ input[type=range]{accent-color:var(--green-hi)}
             </dl>
           </div>
         </details>
-        <p>Giao dịch OLTP, như chuyển tiền (trừ A, cộng B), phải đạt ACID: tất cả hoặc không (atomicity), luôn đi từ trạng thái hợp lệ sang hợp lệ (consistency), chạy đồng thời như chạy lần lượt (isolation), đã xác nhận thì còn (durability).</p>
+        <p>Giao dịch OLTP, như chuyển tiền (trừ A, cộng B), phải đạt ACID: tất cả hoặc không (atomicity), luôn đi từ trạng thái hợp lệ sang hợp lệ (consistency), chạy đồng thời mà không giẫm lên nhau, ở mức cao nhất như chạy lần lượt (isolation), đã xác nhận thì còn (durability).</p>
         <details class="more">
           <summary>Mỗi chữ của ACID bảo vệ gì khi chuyển tiền?</summary>
           <div class="more-body">
@@ -2598,6 +2598,7 @@ input[type=range]{accent-color:var(--green-hi)}
             <dl class="terms">
               <dt>Atomicity</dt><dd>Trừ A xong mà lỗi trước khi cộng B thì huỷ cả hai.</dd>
               <dt>Consistency</dt><dd>Mọi ràng buộc (khoá, số dư không âm) vẫn đúng.</dd>
+              <dt>Isolation</dt><dd>Hai lệnh rút 80 từ tài khoản có 100 chạy cùng lúc: nếu cả hai đọc số dư 100 rồi mới ghi thì cả hai đều qua, rút được 160 mà số dư chỉ trừ 80. Mức serializable chặn điều này; nhiều CSDL mặc định mức yếu hơn (read committed), phải chọn mức khi cần.</dd>
               <dt>Durability</dt><dd>Xác nhận là commit; đã commit thì còn kể cả khi mất điện ngay sau đó.</dd>
             </dl>
           </div>
@@ -2657,7 +2658,7 @@ input[type=range]{accent-color:var(--green-hi)}
             <text x="433" y="204" class="t-m">lọc, làm sạch, nạp tiếp</text>
           </svg>
         </div><figcaption>Lát tô đậm, xuyên hết chiều sâu khối, là một slice: cố định thời gian = quý 1, còn lại hai chiều. Nét đứt dọc: Data Lake thường làm vùng chứa thô, phần đã sạch được nạp tiếp vào kho.</figcaption></figure>
-        <p>OLTP chuẩn hoá để ghi nhanh; kho dữ liệu cho OLAP thì phi chuẩn hoá theo lược đồ sao: bảng fact giữ số đo ở giữa, các bảng chiều (dimension) quanh nó.</p>
+        <p>OLTP chuẩn hoá lược đồ (normalization, khác chuẩn hoá thang đo ở <a href="#b3-tien-xu-ly">3.7</a>): tách bảng để mỗi thông tin lưu một chỗ, ghi nhanh và sửa không mâu thuẫn. Phần phục vụ OLAP thường phi chuẩn hoá theo lược đồ sao: bảng fact giữ số đo ở giữa, các bảng chiều (dimension) quanh nó.</p>
         <details class="more">
           <summary>Mô hình dữ liệu đi qua mấy mức, và OLTP khác OLAP ở từng mặt nào?</summary>
           <div class="more-body">
@@ -2757,13 +2758,13 @@ input[type=range]{accent-color:var(--green-hi)}
     <li>Tích hợp: kho dữ liệu chép dữ liệu về qua ETL (nhanh hỏi, tốn làm sạch, chậm tươi); tích hợp ảo để dữ liệu tại nguồn qua mediator và wrapper (tươi, khó tối ưu).</li>
     <li>NiFi: processor nối qua connection-hàng đợi, FlowFile đi qua, provenance ghi lại từng bước.</li>
     <li>Chất lượng dữ liệu có sáu chiều; lỗi xếp theo năm mức từ giá trị tới nhiều bảng, và sửa theo đúng thứ tự ấy.</li>
-    <li>Thiếu: điền thông minh (trung bình theo lớp, mô hình); nhiễu: chia thùng, phân cụm, hồi quy.</li>
-    <li>Chuẩn hoá min-max, z-score, decimal scaling; rút gọn bằng giảm chiều, nén, phân cụm, rời rạc hoá.</li>
+    <li>Thiếu: điền trung bình, theo lớp (chỉ khi biết nhãn lúc dùng) hay bằng mô hình; nhiễu: chia thùng, phân cụm, hồi quy.</li>
+    <li>Chuẩn hoá min-max, z-score, decimal scaling, đều tuyến tính nên giữ hình dạng phân phối và bị ngoại lai kéo; rút gọn bằng giảm chiều, nén, phân cụm, rời rạc hoá.</li>
     <li>Theo đề cương: ER đổi ra bảng nối nhau bằng khoá chính, khoá ngoại, liên kết N–N thành bảng trung gian; giao dịch OLTP phải đạt ACID. OLTP chuẩn hoá cho giao dịch, OLAP phi chuẩn hoá cho phân tích; kho dùng lược đồ sao và khối (roll-up, drill-down, slice, dice), schema-on-write; data lake giữ dữ liệu thô, schema-on-read.</li>
   </ul></div>
   <div class="quiz-list">
     <details class="quiz"><summary>Công ty có năm hệ thống nguồn đổi dữ liệu liên tục, người dùng cần số liệu tươi theo giờ và ít câu hỏi lặp lại. Chọn kho dữ liệu hay tích hợp ảo? Vì sao?</summary><div>Tích hợp ảo: dữ liệu để tại nguồn nên câu trả lời luôn tươi, không phải nạp lại theo chu kỳ, không tốn chỗ chứa mọi thứ. Đổi lại phải chịu tốc độ của nguồn chậm nhất và chi phí viết lại câu hỏi. Nếu câu hỏi phân tích nặng và lặp nhiều, kho dữ liệu sẽ hợp hơn.</div></details>
-    <details class="quiz"><summary>Cột lương có một giá trị 1 tỷ giữa hàng nghìn giá trị cỡ chục triệu. Chuẩn hoá min-max cho ra gì, z-score có cứu được không?</summary><div>Min-max dựa vào đúng hai điểm cực trị: max = 1 tỷ nên mọi giá trị khác dồn vào khoảng [0; 0,1], gần như không phân biệt được. Z-score cũng là biến đổi tuyến tính, μ và σ cũng bị ngoại lai kéo lên, nên không xoá được ảnh hưởng ấy. Phải xử lý ngoại lai trước: kiểm tra và sửa, cắt ngưỡng, lấy log, hoặc co giãn theo trung vị và IQR (khoảng tứ phân vị, xem <a href="#b4-mot-bien">4.5</a>).</div></details>
+    <details class="quiz"><summary>Cột lương có một giá trị 1 tỷ giữa hàng nghìn giá trị cỡ chục triệu. Chuẩn hoá min-max cho ra gì, z-score có cứu được không?</summary><div>Min-max dựa vào đúng hai điểm cực trị: max = 1 tỷ nên mọi giá trị khác dồn vào khoảng [0; 0,1], gần như không phân biệt được. Z-score cũng là biến đổi tuyến tính, μ và σ cũng bị ngoại lai kéo lên, nên không xoá được ảnh hưởng ấy. Phải xử lý ngoại lai trước: kiểm tra và sửa, hoặc cắt ngưỡng (giá trị vượt một mức thì đặt bằng mức ấy). Bài 4 có thêm cách co giãn theo trung vị và IQR, ít bị ngoại lai kéo hơn (<a href="#b4-mot-bien">4.5</a>).</div></details>
     <details class="quiz"><summary>Chuỗi bán lẻ muốn xem doanh thu theo quý, vùng và nhóm hàng. Vì sao không chạy thẳng trên CSDL bán hàng? Nên thiết kế gì?</summary><div>CSDL bán hàng là OLTP, chuẩn hoá cho giao dịch ngắn; truy vấn tổng hợp hàng triệu dòng qua nhiều phép nối sẽ chậm và tranh tài nguyên với giao dịch. Dựng kho dữ liệu nạp bằng ETL theo lược đồ sao: fact Sales (qty, revenue) nối Dim_Date, Dim_Store, Dim_Product; roll-up từ tháng lên quý, từ cửa hàng lên vùng.</div></details>
     <details class="quiz"><summary>Vì sao chuyển khoản cần ACID, còn báo cáo doanh thu quý trên kho dữ liệu thì không đòi hỏi như vậy?</summary><div>Chuyển khoản ghi hai chỗ: dừng giữa chừng thì tiền mất hoặc tự sinh (cần atomicity), nhiều giao dịch cùng chạm một tài khoản (cần isolation), đã báo thành công thì không được mất (cần durability). Báo cáo quý chỉ đọc dữ liệu lịch sử đã nạp vào kho, không ghi gì, nên không có trạng thái dở dang phải bảo vệ; lỗi thì chạy lại.</div></details>
     <details class="quiz"><summary>Bản ghi (2765-175, Estoril) và (2765-175, Oeiras) là lỗi ở mức nào? Cách phát hiện?</summary><div>Mức quan hệ: vi phạm phụ thuộc hàm zip → place (một mã bưu chính phải ứng với một nơi). Phát hiện bằng cách gom theo zip và đếm số place khác nhau; sửa theo nguồn tham chiếu ngoài như danh mục bưu chính.</div></details>
@@ -2903,7 +2904,7 @@ input[type=range]{accent-color:var(--green-hi)}
           <input type="range" id="b4-mean-x" min="23" max="100" step="1" value="38">
           <p class="demo-out" id="b4-mean-out">—</p>
         </div>
-        <p>Mode (yếu vị) là giá trị gặp nhiều nhất. Dữ liệu lệch hay có ngoại lai (giá trị khác hẳn phần còn lại) thì dùng trung vị, vì một giá trị cực lớn kéo trung bình theo mà trung vị đứng yên.</p>
+        <p>Mode (yếu vị) là giá trị gặp nhiều nhất. Muốn giá trị tiêu biểu của dữ liệu lệch hay có ngoại lai (giá trị khác hẳn phần còn lại) thì dùng trung vị, vì một giá trị cực lớn kéo trung bình theo mà trung vị đứng yên; cần tổng hay kỳ vọng thì vẫn dùng trung bình (tổng = n × trung bình).</p>
         <details class="more">
           <summary>Tính tay tám tuổi; công thức; n chẵn hay hai mode thì sao?</summary>
           <div class="more-body">
@@ -2941,7 +2942,7 @@ input[type=range]{accent-color:var(--green-hi)}
           <summary>Công thức cho mẫu và tổng thể; vì sao mẫu chia n − 1?</summary>
           <div class="more-body">
             <dl class="terms">
-              <dt>Phương sai</dt><dd>Tổng thể: trung bình các bình phương độ lệch, <code>σ² = Σ(xᵢ − μ)² / n</code>. Mẫu: chia n − 1 thay cho n, <code>s² = Σ(xᵢ − x̄)² / (n − 1)</code>. Chia n − 1 vì x̄ tính từ chính mẫu nên các độ lệch nhỏ hơn độ lệch so với μ thật; chia n − 1 bù lại, cho ước lượng không chệch của σ² (hiệu chỉnh Bessel). pandas mặc định chia n − 1, numpy mặc định chia n; demo z-score ở <a href="#b3-tien-xu-ly">3.7</a> dùng σ tổng thể.</dd>
+              <dt>Phương sai</dt><dd>Tổng thể: trung bình các bình phương độ lệch, <code>σ² = Σ(xᵢ − μ)² / n</code>. Mẫu: chia n − 1 thay cho n, <code>s² = Σ(xᵢ − x̄)² / (n − 1)</code>. Chia n − 1 vì x̄ tính từ chính mẫu nên tổng bình phương độ lệch quanh x̄ luôn ≤ tổng quanh μ thật (x̄ là điểm làm tổng ấy nhỏ nhất); chia n − 1 bù lại, cho ước lượng không chệch của σ² (hiệu chỉnh Bessel). pandas mặc định chia n − 1, numpy mặc định chia n; demo z-score ở <a href="#b3-tien-xu-ly">3.7</a> dùng σ tổng thể.</dd>
             </dl>
           </div>
         </details>
@@ -2963,7 +2964,7 @@ input[type=range]{accent-color:var(--green-hi)}
       <header class="node-h"><span class="node-k">4.5</span><h3 class="node-t">Biểu đồ một biến</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll">
-          <svg viewBox="0 0 680 230" role="img" aria-label="Giải phẫu box plot cho tám tuổi: tứ phân vị dưới 20, trung vị 22,5, tứ phân vị trên 23, khoảng tứ phân vị 3, rào trên 27,5, giá trị 38 nằm ngoài rào là ngoại lai, râu dưới tới 17, trung bình 23,25">
+          <svg viewBox="0 0 680 230" role="img" aria-label="Giải phẫu box plot cho tám tuổi: tứ phân vị dưới 20, trung vị 22,5, tứ phân vị trên 23, khoảng tứ phân vị 3, rào trên 27,5, giá trị 38 nằm ngoài rào, là ứng viên ngoại lai, râu dưới tới 17, trung bình 23,25">
             <line x1="60" y1="120" x2="640" y2="120" class="s-line"/>
             <g class="t-m">
               <line x1="60" y1="120" x2="60" y2="126" class="s-line"/><text x="60" y="140" class="t-m t-c">15</text>
@@ -2986,14 +2987,14 @@ input[type=range]{accent-color:var(--green-hi)}
             <text x="221" y="106" class="t-m t-e">trung vị 22,5</text>
             <text x="250" y="40" class="t-m">Q3 23</text>
             <text x="351" y="40" class="t-m t-bad">rào trên 27,5</text>
-            <text x="584.4" y="52" class="t-m t-c t-bad">38: ngoại lai</text>
+            <text x="584.4" y="52" class="t-m t-c t-bad">38: ngoài rào</text>
             <text x="256" y="106" class="t-m">◆ mean 23,25</text>
             <text x="60" y="176" class="t-b">IQR = Q3 − Q1 = 3.  Rào trên = Q3 + 1,5·IQR = 27,5.  Rào dưới = Q1 − 1,5·IQR = 15,5.</text>
             <text x="60" y="198" class="t-b">Râu kéo tới giá trị xa nhất còn nằm trong rào (17 và 23); điểm ngoài rào vẽ riêng.</text>
             <text x="60" y="220" class="t-m">Q1, Q3 lấy bằng trung vị của nửa dưới (17 19 21 22) và nửa trên (23 23 23 38).</text>
           </svg>
         </div><figcaption>Dùng lại tám tuổi của demo 4.3. Phần mềm khác nhau có thể tính tứ phân vị hơi khác.</figcaption></figure>
-        <p>Box plot gói một biến số vào trung vị, tứ phân vị Q1, Q3 và rào 1,5·IQR (IQR = Q3 − Q1); điểm ngoài rào vẽ riêng là ngoại lai.</p>
+        <p>Box plot gói một biến số vào trung vị, tứ phân vị Q1, Q3 và rào 1,5·IQR (IQR = Q3 − Q1); điểm ngoài rào được vẽ riêng như ứng viên ngoại lai: cần kiểm tra, chưa chắc là lỗi, vì dữ liệu chuẩn vẫn có khoảng 0,7% điểm ngoài rào, dữ liệu lệch thì nhiều hơn.</p>
         <details class="more">
           <summary>Slide nói box plot hiện min và max: theo quy ước nào thì đúng?</summary>
           <div class="more-body">
@@ -4625,12 +4626,12 @@ input[type=range]{accent-color:var(--green-hi)}
             </div><figcaption>Chọn khoảng cách hợp với bài toán: Euclid hay tương quan cho biến liên tục, Manhattan cho biến nhị phân (trên dữ liệu 0/1, Manhattan = Hamming: số vị trí khác nhau). Cosine chỉ xét hướng, không xét độ dài: hợp cho véc tơ đếm từ của văn bản.</figcaption></figure>
           </div>
         </details>
-        <p>Phân cấp gộp dần (AHC) gộp dần hai cụm gần nhất cho tới khi còn một, cho ra dendrogram như hình trên; cắt ở độ cao nào thì được bấy nhiêu cụm.</p>
+        <p>Phân cấp gộp dần (AHC) gộp dần hai cụm gần nhất cho tới khi còn một, cho ra dendrogram như hình trên; cắt ở độ cao nào thì được bấy nhiêu cụm. AHC cần thước đo khoảng cách và luật liên kết (linkage), tức cách đo khoảng cách giữa hai cụm.</p>
         <details class="more">
           <summary>AHC chạy từng bước ra sao, khoảng cách giữa hai cụm đo thế nào, tốn bao nhiêu tính toán?</summary>
           <div class="more-body">
             <ol><li>Mỗi điểm là một cụm.</li><li>Gộp hai cụm gần nhất.</li><li>Cập nhật khoảng cách, lặp tới khi còn một cụm.</li></ol>
-            <p>AHC cần thước đo khoảng cách và luật liên kết (linkage), tức cách đo khoảng cách giữa hai cụm:</p>
+            <p>Các luật liên kết thường gặp:</p>
             <ul><li>Single: hai điểm gần nhất giữa hai cụm.</li><li>Complete: hai điểm xa nhất.</li><li>Average: trung bình khoảng cách mọi cặp (một điểm cụm này, một điểm cụm kia).</li><li>Centroid: khoảng cách giữa hai tâm.</li></ul>
             <figure class="dg"><div class="dg-scroll">
               <svg viewBox="0 0 700 160" role="img" aria-label="Bốn luật liên kết giữa hai cụm ba điểm: single nối hai điểm gần nhất, complete nối hai điểm xa nhất, average lấy trung bình chín cặp vẽ nét đứt, centroid nối hai tâm đánh dấu chữ thập">
@@ -4693,7 +4694,7 @@ input[type=range]{accent-color:var(--green-hi)}
             <p>Cái giá của AHC là tính toán: bản cài chuẩn giữ khoảng cách của mọi cặp điểm (bộ nhớ cỡ O(n²)) và mỗi bước xét mọi cặp cụm có thể gộp, nên thời gian cỡ O(n³) với n điểm. Dùng hàng đợi ưu tiên (heap) thì còn O(n² log n); riêng liên kết single và complete có thuật toán O(n²) (SLINK, CLINK). Vì vậy AHC hợp tập nhỏ và vừa, còn với dữ liệu lớn thì tốn bộ nhớ và chạy chậm.</p>
           </div>
         </details>
-        <p>K-means chọn k tâm ban đầu, gán mỗi điểm vào tâm gần nhất, cập nhật tâm rồi lặp tới khi hội tụ.</p>
+        <p>K-means chọn k tâm ban đầu, gán mỗi điểm vào tâm gần nhất, cập nhật tâm rồi lặp tới khi hội tụ. Nó cần biết trước k, kết quả tuỳ tâm khởi đầu và hợp với cụm gần tròn; AHC không cần k nhưng giữ khoảng cách mọi cặp điểm (bộ nhớ cỡ O(n²)), nên hợp tập nhỏ và vừa.</p>
         <details class="more">
           <summary>K-means chạy qua từng vòng thế nào, chọn k ra sao, hợp với cụm hình gì?</summary>
           <div class="more-body">
@@ -4980,14 +4981,14 @@ input[type=range]{accent-color:var(--green-hi)}
 <text x="380" y="216" class="t-b">các đoạn đỏ nhỏ nhất</text>
           </svg>
         </div><figcaption>Hai cột đo cùng một đại lượng theo hai đơn vị gần như dư thừa nhau. Số liệu tự sinh.</figcaption></figure>
-        <p>Càng nhiều biến, số mẫu cần để giữ cùng độ chính xác càng tăng theo hàm mũ (lời nguyền số chiều); giảm chiều giúp trực quan hoá (chiếu xuống 2D, 3D), nén dữ liệu, khử nhiễu.</p>
+        <p>Muốn phủ không gian với cùng mật độ điểm, mỗi trục 10 mức, thì cần 10, 100, rồi 10<sup>d</sup> mẫu cho d biến (lời nguyền số chiều); giảm chiều giúp trực quan hoá (chiếu xuống 2D, 3D), nén dữ liệu, khử nhiễu.</p>
         <details class="more">
           <summary>Vì sao thêm đặc trưng có thể làm mô hình kém đi?</summary>
           <div class="more-body">
-            <p>Số mẫu thực tế cố định, nên quá một ngưỡng thì thêm đặc trưng làm bộ phân loại kém đi. Chiều nội tại thường nhỏ; đặc trưng thừa và nhiễu làm mô hình rối.</p>
+            <p>Số mẫu thực tế cố định, nên quá một ngưỡng thì thêm đặc trưng làm bộ phân loại kém đi: mỗi đặc trưng thêm tham số phải ước lượng từ cùng số mẫu nên mô hình dễ học thuộc nhiễu, và điểm thưa dần nên lân cận gần nhất không còn gần. Chiều nội tại thường nhỏ; đặc trưng thừa và nhiễu làm mô hình rối.</p>
           </div>
         </details>
-        <p>PCA chiếu dữ liệu từ n chiều xuống k chiều sao cho sai số chiếu nhỏ nhất; các hướng chiếu ấy cũng là các hướng có phương sai lớn nhất.</p>
+        <p>PCA chiếu dữ liệu từ d chiều (d biến) xuống k chiều (k &lt; d; k ở đây là số thành phần, không phải số cụm) sao cho sai số chiếu nhỏ nhất; các hướng chiếu ấy cũng là các hướng có phương sai lớn nhất. Lý do: sau khi trừ trung bình, mỗi điểm có ‖x‖² = (phần chiếu)² + (sai số)², tổng ‖x‖² cố định, nên làm tổng bình phương sai số nhỏ nhất cũng là làm tổng bình phương phần chiếu, tức phương sai theo hướng ấy, lớn nhất.</p>
         <details class="more">
           <summary>Tính PCA, chọn k và chuẩn bị dữ liệu thế nào?</summary>
           <div class="more-body">
@@ -5011,9 +5012,10 @@ input[type=range]{accent-color:var(--green-hi)}
     <li>Phân cụm (AHC, k-means) tìm nhóm không cần nhãn; PCA giảm chiều bằng cách chiếu lên hướng có phương sai lớn nhất.</li>
   </ul></div>
   <div class="quiz-list">
-    <details class="quiz"><summary>Thu nhập hộ gia đình của một tỉnh lệch phải mạnh. Báo cáo “thu nhập tiêu biểu” bằng trung bình hay trung vị? Vẽ biểu đồ gì để thấy điều đó?</summary><div>Trung vị: vài hộ thu nhập rất cao kéo trung bình lên trên mức đa số hộ đạt được. Histogram cho thấy đuôi phải dài; box plot cho thấy trung vị lệch về phía Q1 và nhiều điểm ngoài rào trên.</div></details>
+    <details class="quiz"><summary>Thu nhập hộ gia đình của một tỉnh lệch phải mạnh. Báo cáo “thu nhập tiêu biểu” bằng trung bình hay trung vị? Vẽ biểu đồ gì để thấy điều đó?</summary><div>Trung vị: vài hộ thu nhập rất cao kéo trung bình lên trên mức đa số hộ đạt được. Histogram cho thấy đuôi phải dài; box plot cho thấy nhiều điểm ngoài rào ở phía trên.</div></details>
     <details class="quiz"><summary>Muốn so phân phối điểm thi của 5 lớp cùng lúc. Chọn histogram hay box plot? Vì sao?</summary><div>Box plot đặt cạnh nhau: mỗi hộp gói trung vị, IQR, râu, ngoại lai trong một cột hẹp, nên năm nhóm so được vị trí và độ phân tán trên cùng trục. Năm histogram chồng nhau sẽ rối; tách riêng thì khó so.</div></details>
     <details class="quiz"><summary>So sánh phân cụm phân cấp gộp dần với k-means: cần đầu vào gì, cho ra gì?</summary><div>AHC cần khoảng cách và luật liên kết, không cần biết trước số cụm; cho ra dendrogram, cắt ở độ cao nào thì được bấy nhiêu cụm, nhưng tốn tính toán với dữ liệu lớn. K-means cần khoảng cách, số k và tâm khởi đầu; cho ra k tâm và nhãn từng điểm, nhanh nhưng phụ thuộc khởi tạo và hợp với cụm lồi, gần tròn, độ phân tán tương đương.</div></details>
+    <details class="quiz"><summary>Hai cụm hình lưỡi liềm lồng vào nhau, 500 điểm. K-means với k = 2 có tách đúng không? Thử cách nào khác?</summary><div>Không: k-means gán mỗi điểm vào tâm gần nhất, nên ranh giới là đường thẳng giữa hai tâm, cắt ngang cả hai lưỡi liềm; nó hợp với cụm gần tròn. AHC gộp dần những cụm gần nhau nên có thể đi theo được cụm cong (với luật liên kết lấy cặp điểm gần nhất giữa hai cụm); 500 điểm thì bộ nhớ O(n²) vẫn nhỏ.</div></details>
   </div>
 </section>
 
@@ -7133,7 +7135,7 @@ input[type=range]{accent-color:var(--green-hi)}
               <g class="t-m t-c"><text x="130" y="30">râu dưới</text><text x="220" y="30">Q1</text><text x="300" y="30">Q3</text><text x="400" y="30">râu trên</text><text x="520" y="50">ngoại lai</text></g>
               <g class="t-m t-c"><text x="100" y="100">Q1 − 1,5·IQR</text><text x="255" y="100">trung vị</text><text x="420" y="100">Q3 + 1,5·IQR</text></g>
               <path d="M220 110 V116 H300 V110" class="f-none s-acc" stroke-width="1"/><text x="260" y="132" class="t-m t-c">IQR = Q3 − Q1</text>
-            </svg></div><figcaption>Râu kéo tới giá trị xa nhất còn nằm trong khoảng Q1 − 1,5·IQR … Q3 + 1,5·IQR (hai đường đứt, quy ước của Tukey); điểm nằm ngoài khoảng ấy được vẽ riêng là ngoại lai. Trong hình: IQR = 80 đơn vị nên hàng rào cách hộp 120 đơn vị mỗi phía.</figcaption></figure>
+            </svg></div><figcaption>Râu kéo tới giá trị xa nhất còn nằm trong khoảng Q1 − 1,5·IQR … Q3 + 1,5·IQR (hai đường đứt, quy ước của Tukey); điểm nằm ngoài khoảng ấy được vẽ riêng như ứng viên ngoại lai. Trong hình: IQR = 80 đơn vị nên hàng rào cách hộp 120 đơn vị mỗi phía.</figcaption></figure>
           </div>
         </details>
         <details class="more">
