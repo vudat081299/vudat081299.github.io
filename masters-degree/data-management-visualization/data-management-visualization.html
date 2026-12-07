@@ -524,7 +524,7 @@ input[type=range]{accent-color:var(--green-hi)}
     <div class="eyebrow">Cao học Khoa học dữ liệu · IT5425</div>
     <h1>Quản lý dữ liệu và trực quan hoá</h1>
     <p class="lede">Một môn, hai nửa: nửa đầu giữ cho dữ liệu đúng, đủ và tìm được; nửa sau biến dữ liệu thành hình mà người xem hiểu ngay.</p>
-    <p class="lede2">Bài 1 (quản trị dữ liệu, data governance) đặt luật; bài 2–5 (quản lý dữ liệu) làm theo luật: lưu, gom, làm sạch và soi dữ liệu; bài 6–12 biến dữ liệu đã sạch thành hình.</p>
+    <p class="lede2">Bài 1 (quản trị dữ liệu, data governance) đặt luật; bài 2–5 (quản lý dữ liệu) làm theo luật: lưu, gom, làm sạch, soi dữ liệu và tạo đặc trưng; bài 6–12 biến dữ liệu đã sạch thành hình.</p>
     <p class="meta" id="meta"></p>
     <div class="hero-act"><a class="btn-start" href="#b1">Bắt đầu: Bài 1 →</a><a class="btn-start alt" id="resume" href="#b1" hidden>Đọc tiếp</a><a class="btn-start alt" href="sports-monitoring-build.html">Đồ án: bốn câu hỏi Premier League →</a></div>
   </div>
@@ -543,7 +543,7 @@ input[type=range]{accent-color:var(--green-hi)}
     <h2>Lộ trình gợi ý</h2>
     <ul class="routes">
       <li><b>Cả môn</b><span class="path"><a href="#b1">1</a> → <a href="#b2-1">2.1</a> → <a href="#b2-2">2.2</a> → <a href="#b3">3</a> → <a href="#b4">4</a> → <a href="#b5">5</a> → <a href="#b6">6</a> → … → <a href="#b12">12</a></span><span class="mins" data-all="1"></span></li>
-      <li><b>Chỉ trực quan hoá</b><span class="path"><a href="#b4">4</a> → <a href="#b6">6</a> → <a href="#b7">7</a> → <a href="#b8">8</a> → <a href="#b9">9</a> → <a href="#b12">12</a></span><span class="mins"></span></li>
+      <li><b>Trực quan hoá dữ liệu bảng</b><span class="path"><a href="#b4">4</a> → <a href="#b6">6</a> → <a href="#b7">7</a> → <a href="#b8">8</a> → <a href="#b9">9</a> → <a href="#b12">12</a></span><span class="mins"></span></li>
       <li><b>Chuẩn bị dữ liệu cho mô hình</b><span class="path"><a href="#b3">3</a> → <a href="#b4">4</a> → <a href="#b5">5</a></span><span class="mins"></span></li>
     </ul>
     <p class="sub">Ôn thi: mỗi bài đọc khung xương, phần Mang theo và các câu tự kiểm; câu nào chưa trả lời được thì mở khối chi tiết của mục ấy.</p>
@@ -9014,7 +9014,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <circle cx="565" cy="230" r="6" class="f-acc"/>
 <circle cx="495" cy="230" r="6" class="f-acc"/>
         </svg></div><figcaption>Hàng trên: ba cách biểu diễn; hàng dưới: cùng đồ thị lập phương vẽ với 28 và 0 chỗ cắt.</figcaption></figure>
-        <p>Đồ thị vẽ được ba cách: tường minh bằng nút và cạnh (node-link), bằng ma trận kề, hoặc ngầm bằng lồng nhau. Vẽ node-link thì cần ít cạnh cắt nhau nhất, cạnh đều, đối xứng; các tiêu chí của một bố cục đẹp xung đột nhau, nên thuật toán bố cục là bài toán tối ưu có thoả hiệp.</p>
+        <p>Đồ thị vẽ được ba cách: tường minh bằng nút và cạnh (node-link), bằng ma trận kề, hoặc ngầm bằng lồng nhau; node-link dùng mark nối, lồng nhau dùng mark chứa ở <a href="#b7-marks-channels">7.3</a>, còn ma trận biến mỗi cạnh thành một ô đặt theo hàng–cột. Vẽ node-link thì cần ít cạnh cắt nhau nhất, cạnh đều, đối xứng; các tiêu chí của một bố cục đẹp xung đột nhau, nên thuật toán bố cục là bài toán tối ưu có thoả hiệp.</p>
         <details class="more">
           <summary>Một bố cục node-link tốt còn cần gì?</summary>
           <div class="more-body">
@@ -9133,7 +9133,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <path d="M480 228 L514 228" class="s-ink" stroke-width="1.5" marker-end="url(#arr)"/>
           </g>
         </svg></div><figcaption>Bố cục lực tính thật trên đồ thị minh hoạ: ba cụm nối qua đỉnh xám.</figcaption></figure>
-        <p>Bố cục lực (force-directed) coi cạnh như lò xo kéo đỉnh kề lại gần, mọi cặp đỉnh đẩy nhau, lặp tới khi cân bằng; cụm tự hiện ra mà không cần biết trước. Đồ thị lớn thì dùng đa mức (gộp đỉnh, bố cục bản thu gọn rồi chiếu về đồ thị gốc), lấy mẫu, hoặc thu gọn cây con.</p>
+        <p>Bố cục lực (force-directed) coi cạnh như lò xo kéo đỉnh kề lại gần, mọi cặp đỉnh đẩy nhau, lặp tới khi cân bằng. Đỉnh trong một nhóm nối dày bị nhiều lò xo kéo về nhau, giữa các nhóm ít cạnh nên lực đẩy thắng, vì thế cụm tự hiện ra; nhưng vị trí không có trục: chạy lại từ khởi đầu ngẫu nhiên khác thì hình xoay, lật hay đổi chỗ cụm, nên chỉ đọc “gần nhau, nối dày”. Đồ thị lớn thì dùng đa mức (gộp đỉnh, bố cục bản thu gọn rồi chiếu về đồ thị gốc), lấy mẫu, hoặc thu gọn cây con.</p>
         <details class="more">
           <summary>Thuật toán trong hình; lấy mẫu và thu gọn</summary>
           <div class="more-body">
@@ -9429,7 +9429,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <text x="557.9" y="52.3" class="t-b t-c">c1</text>
 <text x="590" y="20" class="t-h t-c">Sunburst</text>
         </svg></div><figcaption>Số liệu minh hoạ, tổng 14. Treemap cắt dọc ở cấp 1, cắt ngang ở cấp 2 (slice-and-dice).</figcaption></figure>
-        <p>Treemap (hình chữ nhật lồng nhau, kích thước theo một biến) và sunburst (vòng giữa là gốc, mỗi vòng ngoài một cấp) vẽ quan hệ cha–con mà không vẽ cạnh. Đổi lại sự gọn gàng, chúng chỉ hợp với cây, không vẽ được cạnh tuỳ ý giữa hai nút khác nhánh.</p>
+        <p>Treemap (hình chữ nhật lồng nhau, kích thước theo một biến) và sunburst (vòng giữa là gốc, mỗi vòng ngoài một cấp) vẽ quan hệ cha–con mà không vẽ cạnh. Đổi lại sự gọn gàng, chúng chỉ hợp với cây, không vẽ được cạnh tuỳ ý giữa hai nút khác nhánh, và cây nhiều cấp khó đọc vì ô con nhỏ dần.</p>
         <details class="more">
           <summary>Màu, thứ tự, tương tác trong treemap và sunburst</summary>
           <div class="more-body">
@@ -9463,7 +9463,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     <div class="eyebrow">Bài 11 · Visualization for text data</div>
     <h2>Trực quan hoá văn bản</h2>
     <p class="chap-q">Làm sao nắm được nội dung của hàng nghìn tài liệu mà không phải đọc hết?</p>
-    <p class="chap-links">Dựa vào: <a href="#b5-van-ban">dữ liệu văn bản ở Bài 5</a> (token, túi từ, tf-idf), <a href="#b10">Bài 10</a> (đồ thị), <a href="#b8-mien-chong">Bài 8</a> (miền chồng: các chuỗi tô miền xếp lớp lên nhau theo thời gian, dáng gốc của ThemeRiver)</p>
+    <p class="chap-links">Dựa vào: <a href="#b10">Bài 10</a> (đồ thị), <a href="#b8-mien-chong">Bài 8</a> (miền chồng: các chuỗi tô miền xếp lớp lên nhau theo thời gian, dáng gốc của ThemeRiver) · 11.4 tự nhắc lại đường ống văn bản của <a href="#b5-van-ban">5.6</a> (token, túi từ), không cần đọc Bài 5 trước</p>
   </div>
   <figure class="skel">
     <div class="lbl">Bản đồ bài</div>
@@ -9589,7 +9589,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <circle cx="450" cy="152" r="5" class="f-c4"/><text x="459" y="156" class="t-m">Piano</text>
 <text x="130" y="150" class="t-m t-c">thứ tự</text><text x="335" y="150" class="t-m t-c">thành viên nhóm</text><text x="580" y="160" class="t-m t-c">tương quan</text>
         </svg></div><figcaption>Vị trí minh hoạ.</figcaption></figure>
-        <p>Từ vựng quá lớn để vẽ hết nên phải chọn hoặc gộp từ; từ còn có quan hệ với nhau (thứ tự, cùng nhóm, đồng nghĩa…). Word embedding biến mỗi từ thành một vector; chiếu xuống 2D (như t-SNE) thì từ gần nghĩa nằm gần nhau.</p>
+        <p>Từ vựng quá lớn để vẽ hết nên phải chọn hoặc gộp từ; từ còn có quan hệ với nhau (thứ tự, cùng nhóm, đồng nghĩa…). Word embedding biến mỗi từ thành một vector học từ ngữ cảnh: từ hay đứng trong những câu giống nhau có vector gần nhau. Chiếu xuống 2D (bằng một phép chiếu như t-SNE) thì từ cùng loại gom thành cụm, nhưng “gần” là dùng giống nhau chứ không chắc đồng nghĩa (nóng và lạnh cũng gần), và khoảng cách giữa hai cụm xa trên hình không mang nghĩa.</p>
         <details class="more">
           <summary>Từ có những kiểu quan hệ nào?</summary>
           <div class="more-body">
@@ -9624,7 +9624,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <text x="642" y="110" class="t-m t-c t-mono">{visual: 3}</text>
 <text x="360" y="138" class="t-m t-c">dòng dưới: một mẩu ví dụ đi qua từng bước</text>
         </svg></div><figcaption>Năm bước của đường ống, từ văn bản thô tới ma trận.</figcaption></figure>
-        <p>Đường ống biến chữ thành số: tách văn bản thành token, bỏ stop word (a, the, of…), gộp biến thể (stemming cắt hậu tố, lemmatization đưa về dạng từ điển), rồi đếm thành túi từ (bag of words): mỗi tài liệu một vector, gộp lại thành ma trận tài liệu–từ.</p>
+        <p>Đường ống biến chữ thành số: tách văn bản thành token, bỏ stop word (a, the, of…), gộp biến thể (stemming cắt hậu tố, lemmatization đưa về dạng từ điển, như went → go mà cắt hậu tố không làm được), rồi đếm thành túi từ (bag of words): mỗi tài liệu một vector, gộp lại thành ma trận tài liệu–từ.</p>
         <details class="more">
           <summary>Thử bỏ stop word và gộp hậu tố</summary>
           <div class="more-body">
@@ -9784,7 +9784,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <circle cx="662" cy="195" r="5.9" class="f-c4" fill-opacity="0.8"/>
 <text x="610" y="216" class="t-m t-c">cỡ vòng: trọng số từ trong chủ đề</text>
         </svg></div><figcaption>Số liệu minh hoạ. Termite theo Chuang và cộng sự (2012).</figcaption></figure>
-        <p>Mô hình chủ đề (như LDA) học các chủ đề ẩn: mỗi chủ đề là một tập từ có trọng số, mỗi tài liệu là hỗn hợp các chủ đề. ThemeRiver vẽ chủ đề chảy theo thời gian, độ dày dòng là cường độ; Termite vẽ ma trận từ × chủ đề và lọc từ bằng saliency (tần suất nhân độ đặc trưng của từ).</p>
+        <p>Mô hình chủ đề (topic model, ví dụ LDA, Latent Dirichlet Allocation) nhận ma trận tài liệu–từ ở <a href="#b11-duong-ong">11.4</a> và gom các từ hay cùng xuất hiện trong một tài liệu thành chủ đề: mỗi chủ đề là một tập từ có trọng số, mỗi tài liệu là hỗn hợp các chủ đề. Mô hình không đặt tên: nhãn như “y tế” là người xem các từ nặng nhất rồi tự gán, nên cần kiểm lại. ThemeRiver vẽ chủ đề chảy theo thời gian, độ dày dòng là cường độ; Termite vẽ ma trận từ × chủ đề và lọc từ bằng saliency (tần suất nhân độ đặc trưng của từ).</p>
         <details class="more">
           <summary>Có những nhóm công cụ chủ đề nào?</summary>
           <div class="more-body">
@@ -9876,7 +9876,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     <div class="eyebrow">Bài 12 · Storytelling with data</div>
     <h2>Kể chuyện bằng dữ liệu</h2>
     <p class="chap-q">Từ một phát hiện trong dữ liệu tới một thông điệp người khác hiểu và làm theo, cần đi qua những bước nào?</p>
-    <p class="chap-links">Dựa vào: <a href="#b7-tieu-chi">tiêu chí Mackinlay ở Bài 7</a>, <a href="#b9">Bài 9</a> (thiết kế hình trung thực, dễ đọc)</p>
+    <p class="chap-links">Dựa vào: <a href="#b6">Bài 6</a> (chức năng truyền đạt), <a href="#b7-tieu-chi">tiêu chí Mackinlay ở Bài 7</a>, <a href="#b8">Bài 8</a> (chọn biểu đồ), <a href="#b9">Bài 9</a> (thiết kế hình trung thực, dễ đọc)</p>
   </div>
   <figure class="skel">
     <div class="lbl">Bản đồ bài</div>
@@ -10261,7 +10261,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <line x1="673" y1="146" x2="673" y2="166" class="s-ink" stroke-width="3" stroke-linecap="round"/>
 <line x1="697" y1="146" x2="697" y2="166" class="s-ink" stroke-width="3" stroke-linecap="round"/>
         </svg></div><figcaption>Mỗi ô có đúng một phần tử khác; mắt thấy nó trước khi kịp cố tìm.</figcaption></figure>
-        <p>Thuộc tính tiền chú ý (preattentive), như màu, kích thước, hướng, là thứ mắt nhận ra không cần cố gắng; một màu nhấn trên nền xám dẫn mắt tới điều cần thấy trước khi người xem biết mình đang thấy.</p>
+        <p>Thuộc tính tiền chú ý (preattentive), như màu, kích thước, hướng, là thứ mắt nhận ra không cần cố gắng; một màu nhấn trên nền xám dẫn mắt tới điều cần thấy trước khi người xem biết mình đang thấy. Hiệu ứng này chỉ có khi phần tử cần thấy khác mọi phần tử còn lại ở một thuộc tính; tô nhiều màu nhấn, hay bắt mắt tìm theo hai thuộc tính cùng lúc (vừa đỏ vừa tròn), thì mắt lại phải dò từng cái.</p>
         <details class="more">
           <summary>Tô cầu vồng cả bảng thì sao? Thứ bậc thông tin?</summary>
           <div class="more-body">
@@ -10520,7 +10520,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
             <p class="muted">Hình trên theo ý của cặp hình "Iraq's bloody toll" (South China Morning Post, 2011) và bản lật ngược trong slide.</p>
           </div>
         </details>
-        <p>Kỷ luật khi kể: câu chuyện phải phục vụ dữ liệu, không ngược lại; giữ tiêu chí expressiveness (bài 7) và mực tỉ lệ (bài 9), nói rõ nguồn, đoạn thời gian và điều dữ liệu không cho thấy.</p>
+        <p>Kỷ luật khi kể: câu chuyện phải phục vụ dữ liệu, không ngược lại; giữ tiêu chí expressiveness (bài 7) và mực tỉ lệ (bài 9), nói rõ nguồn, đoạn thời gian và điều dữ liệu không cho thấy. Hai hình ở trên đều đúng mực tỉ lệ; thứ khác nhau là khung kể (hướng cột, màu, tiêu đề). Phép thử: tiêu đề còn đúng không khi người xem thấy đủ cả đoạn thời gian.</p>
       </div>
     </article>
 
@@ -10537,6 +10537,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     <details class="quiz"><summary>Phân biệt phân tích khám phá và giải thích; khi nào cần kể chuyện?</summary><div>Khám phá: lấy dữ liệu làm trung tâm, người làm là chuyên gia, mục đích tìm insight, xem nhiều hình. Giải thích: lấy người xem làm trung tâm, khán giả rộng, đã có một thông điệp cụ thể, chọn ít hình. Kể chuyện cần khi một hình không đủ để giải thích hoặc để lôi người xem theo một mạch lập luận.</div></details>
     <details class="quiz"><summary>Tiêu đề "Tỉ lệ người Mỹ không có bảo hiểm" kém hơn "Tỉ lệ không bảo hiểm xuống dưới 10%" ở đâu?</summary><div>Tiêu đề đầu chỉ là tên biến, bắt người xem tự tìm ý. Tiêu đề sau là câu khẳng định thông điệp (dư thông điệp), dẫn mắt tới điểm cuối 9,2% và người xem nhớ được điều cần nhớ.</div></details>
     <details class="quiz"><summary>Kể do tác giả dẫn và kể do người đọc dẫn khác nhau thế nào? Mỗi kiểu hợp tình huống nào?</summary><div>Tác giả dẫn: thứ tự cảnh cố định, thông điệp nói rõ và dày đặc, không tương tác — hợp bài trình bày, video, báo cáo cho lãnh đạo. Người đọc dẫn: không thứ tự định sẵn, không áp thông điệp, tương tác tự do — hợp công cụ khám phá, dashboard. Nhiều chuyện dữ liệu lai hai kiểu theo dáng martini glass: dẫn trước rồi thả cho người xem tự khám phá.</div></details>
+    <details class="quiz"><summary>Hai hình ở 12.9 (cùng dãy số thương vong, vẽ hai cách) có vi phạm nguyên tắc mực tỉ lệ không? Vậy điều gì làm chúng kể ngược nhau, và kiểm bằng cách nào?</summary><div>Không: chiều cao cột như nhau. Khác ở khung kể: hướng cột, màu, tiêu đề. Kiểm bằng cách hỏi tiêu đề có còn đúng trên cả đoạn thời gian không, và ghi rõ đoạn đã chọn.</div></details>
   </div>
 </section>
 
