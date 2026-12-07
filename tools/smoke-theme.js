@@ -5,6 +5,7 @@
  *
  * Bỏ qua:
  *   · `stuff/`: gác xép, không lên web.
+ *   · file trong thư mục `samples/`: dữ liệu mẫu cho test (vd HTML Wikipedia giả), không phải trang.
  *   · file không có `<html`: mảnh nội dung nạp vào trang khác (`web-builder/pages/`).
  *   · trang chuyển hướng (`http-equiv="refresh"`).
  *   · `cashy/index.html`, `cashy/wb.html`: nguồn Vite, chỉ chạy sau khi build.
@@ -34,7 +35,7 @@ if (!chromium) {
 
 const pages = execFileSync('git', ['-C', ROOT, 'ls-files', '*.html'], { encoding: 'utf8' })
   .split('\n').filter(Boolean)
-  .filter((p) => !p.startsWith('stuff/') && !SKIP.has(p))
+  .filter((p) => !p.startsWith('stuff/') && !p.split('/').includes('samples') && !SKIP.has(p))
   .filter((p) => {
     const src = fs.readFileSync(path.join(ROOT, p), 'utf8');
     return /<html[\s>]/i.test(src) && !/http-equiv=["']?refresh/i.test(src);
