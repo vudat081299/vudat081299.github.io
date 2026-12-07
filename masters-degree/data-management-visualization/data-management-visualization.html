@@ -5183,7 +5183,7 @@ input[type=range]{accent-color:var(--green-hi)}
 <text x="40" y="242" class="t-b">số điểm mỗi thùng: 5 · 5 · 5 · 5</text>
           </svg>
         </div><figcaption>Số liệu tự đặt, 20 giá trị.</figcaption></figure>
-        <p>Số đếm trải nhiều bậc độ lớn (1 tới 5 000) buộc một hệ số tuyến tính phục vụ cả hai đầu và để vài giá trị cực lớn lấn át khoảng cách, nên nhị phân hoá thành 0/1 hoặc chia thùng: thùng cùng độ rộng chênh số lượng khi dữ liệu lệch, còn thùng theo phân vị (quantile) có số điểm gần như nhau (giá trị trùng nhiều thì vài biên trùng nhau, phải gộp thùng).</p>
+        <p>Số đếm trải từ 1 tới 5.000 thì một hệ số tuyến tính phải phục vụ cả hai đầu và vài giá trị cực lớn lấn át khoảng cách, nên nhị phân hoá thành 0/1 hoặc chia thùng: thùng cùng độ rộng chênh số lượng khi dữ liệu lệch, còn thùng theo phân vị (quantile) có số điểm gần như nhau (giá trị trùng nhiều thì vài biên trùng nhau, phải gộp thùng).</p>
         <details class="more">
           <summary>Dãy số trong hình, mốc thùng quen dùng, tên các loại phân vị</summary>
           <div class="more-body">
@@ -5326,11 +5326,11 @@ input[type=range]{accent-color:var(--green-hi)}
 <text x="520" y="266" class="t-m t-mono">C (0,71; 0,71)</text>
           </svg>
         </div><figcaption>Toạ độ tự đặt. Min-max làm theo cột (đặc trưng); L2 làm theo dòng (mẫu).</figcaption></figure>
-        <p>Phương pháp dựa trên khoảng cách (k-NN, k-means) và mô hình phạt độ lớn hệ số (regularization: ridge, lasso, hồi quy logistic mặc định của scikit-learn) bị thang đo chi phối: cột số lớn lấn át khoảng cách, hoặc bị phạt nhẹ hơn mức đáng có. Co giãn (feature scaling) đổi thang đo: min-max và chuẩn hoá z (trừ trung bình, chia độ lệch chuẩn) theo cột, L2 theo dòng.</p>
+        <p>Phương pháp dựa trên khoảng cách (k-NN: xếp lớp theo các điểm gần nhất; k-means) và mô hình phạt độ lớn hệ số (regularization: ridge, lasso, hồi quy logistic mặc định của scikit-learn) bị thang đo chi phối: cột số lớn lấn át khoảng cách, hoặc bị phạt nhẹ hơn mức đáng có. Co giãn (feature scaling) đổi thang đo: min-max và chuẩn hoá z (trừ trung bình, chia độ lệch chuẩn) theo cột, L2 theo dòng.</p>
         <details class="more">
           <summary>Tính tay ba cách trên một ma trận, và tên hàm trong scikit-learn</summary>
           <div class="more-body">
-            <p>Hồi quy tuyến tính không phạt thì co giãn không đổi dự đoán: nhân x với 1000 thì hệ số chia 1000. Thang đo chỉ đổi kết quả khi có phạt hệ số (mọi hệ số bị phạt như nhau dù cột to hay nhỏ) hoặc khi huấn luyện bằng gradient descent (bề mặt mất mát dẹt nên hội tụ chậm). Min-max và z-score đã gặp ở <a href="#b3-tien-xu-ly">3.7</a>, có demo; ở đây thêm L2 theo dòng và cách gọi trong scikit-learn. Min-max và z giữ thứ tự trong từng cột; L2 chia mỗi dòng cho độ dài của nó nên không đảm bảo điều này.</p>
+            <p>Hồi quy tuyến tính không phạt thì co giãn không đổi dự đoán: nhân x với 1000 thì hệ số chia 1000. Thang đo chỉ đổi kết quả khi có phạt hệ số (mọi hệ số bị phạt như nhau dù cột to hay nhỏ) hoặc khi huấn luyện bằng gradient descent và dừng trước khi hội tụ (bề mặt mất mát thuôn dài nên hội tụ chậm). Min-max và z-score đã gặp ở <a href="#b3-tien-xu-ly">3.7</a>, có demo; ở đây thêm L2 theo dòng và cách gọi trong scikit-learn. Min-max và z giữ thứ tự trong từng cột; L2 chia mỗi dòng cho độ dài của nó nên không đảm bảo điều này.</p>
             <div class="tbl-wrap"><table class="tbl">
               <tr><th>Cách</th><th>Công thức</th><th>Với X = [[1, −1, 2], [2, 0, 0], [0, 1, −1]]</th></tr>
               <tr><td>Min-max</td><td><code>(x − min)/(max − min)</code> theo cột</td><td>[[0,5; 0; 1], [1; 0,5; 0,33], [0; 1; 0]]</td></tr>
@@ -5744,7 +5744,7 @@ input[type=range]{accent-color:var(--green-hi)}
             <dl class="terms">
               <dt>McCormick và cộng sự, 1987</dt><dd>Chuyển cái ký hiệu thành cái hình học: con số trừu tượng thành hình khối.</dd>
               <dt>Bertin, 1967</dt><dd>Tìm "bộ nhớ nhân tạo" hợp nhất với cách tri giác tự nhiên của người: thiết kế theo cách mắt vốn đọc.</dd>
-              <dt>Card, Mackinlay &amp; Shneiderman, 1999</dt><dd>Dùng biểu diễn trực quan của dữ liệu trừu tượng, có máy tính hỗ trợ và tương tác được, để khuếch đại nhận thức (amplify cognition).</dd>
+              <dt>Card, Mackinlay &amp; Shneiderman, 1999</dt><dd>Dùng biểu diễn trực quan của dữ liệu, có máy tính hỗ trợ và tương tác được, để khuếch đại nhận thức (amplify cognition).</dd>
             </dl>
             <p class="slide-note">Slide trích định nghĩa của Card và cộng sự thiếu cụm "computer-supported, interactive"; dòng trên dịch đủ.</p>
           </div>
@@ -5866,7 +5866,7 @@ input[type=range]{accent-color:var(--green-hi)}
         <details class="more">
           <summary>So ba nhánh theo dữ liệu, mục đích và ví dụ</summary>
           <div class="more-body">
-            <p>Vị trí có sẵn như toạ độ mỗi điểm trên bản đồ khí hậu. Data visualization phủ phần lớn biểu đồ thống kê dùng trong phân tích.</p>
+            <p>Vị trí có sẵn như toạ độ mỗi điểm trên bản đồ khí hậu.</p>
             <div class="tbl-wrap"><table class="tbl">
               <tr><th></th><th>Data visualization</th><th>Scientific visualization</th><th>Information visualization</th></tr>
               <tr><td><b>Dữ liệu</b></td><td>Tập dữ liệu có cấu trúc (bảng)</td><td>Hiện tượng khoa học, mô phỏng, thường có hình học không gian sẵn</td><td>Dữ liệu trừu tượng, nhiều khi không phải số</td></tr>
@@ -6451,7 +6451,7 @@ input[type=range]{accent-color:var(--green-hi)}
 <text x="524" y="260" class="t-b">13. Thể tích</text>
           <text x="350" y="284" class="t-m t-c">tô màu: vị trí · độ dài · màu sắc (hue) — theo dõi ba kênh đổi hạng giữa ba cột</text>
         </svg></div><figcaption>Theo Mackinlay (1986), mở rộng từ các biến của Bertin. "Độ sáng" là kênh Mackinlay gọi là density.</figcaption></figure>
-        <p>Hiệu quả (effectiveness) ở đây là người xem đọc ra giá trị chính xác tới đâu: kênh hạng cao cho ước lượng tỉ số giữa hai giá trị sát hơn. Mackinlay xếp độ hiệu quả của kênh theo từng kiểu dữ liệu; vị trí luôn đứng đầu, với Q theo sau là độ dài, góc. Với N, hue nhảy lên hạng hai, còn độ dài, diện tích tụt xuống cuối vì chúng gợi ra thứ tự không có thật.</p>
+        <p>Hiệu quả (effectiveness) ở đây là người xem đọc ra giá trị nhanh và chính xác tới đâu; với Q, kênh hạng cao cho ước lượng tỉ số giữa hai giá trị sát hơn. Mackinlay xếp độ hiệu quả của kênh theo từng kiểu dữ liệu; vị trí luôn đứng đầu, với Q theo sau là độ dài, góc. Với N, hue nhảy lên hạng hai, còn độ dài, diện tích tụt xuống cuối vì chúng gợi ra thứ tự không có thật.</p>
         <details class="more">
           <summary>Tự thử: kênh nào cho bạn ước lượng sát nhất?</summary>
           <div class="more-body">
@@ -6475,7 +6475,7 @@ input[type=range]{accent-color:var(--green-hi)}
             </ul>
           </div>
         </details>
-        <p>Thứ tự cho Q của các kênh từ vị trí tới độ bão hoà lấy từ Cleveland và McGill (1984); phần còn lại của cột Q và toàn bộ cột O, N do Mackinlay tự suy, không kiểm bằng thí nghiệm.</p>
+        <p>Thứ tự cho Q của các kênh từ vị trí tới độ bão hoà lấy từ Cleveland và McGill (1984), mà chính họ mới kiểm bằng thí nghiệm vị trí, độ dài, góc; phần còn lại của cột Q và toàn bộ cột O, N do Mackinlay tự suy.</p>
         <details class="more">
           <summary>Cleveland và McGill xếp sáu bậc nào, và thực sự kiểm những gì?</summary>
           <div class="more-body">
@@ -6667,7 +6667,7 @@ input[type=range]{accent-color:var(--green-hi)}
 <text x="496" y="134" class="t-m t-c">Th10</text>
           <text x="590" y="250" class="t-m t-c">tháng 12 nối liền tháng 1</text>
         </svg></div><figcaption>Đường trong hình cực là nhiệt độ minh hoạ theo tháng; bán kính lớn là nóng.</figcaption></figure>
-        <p>Thang đo quyết định một khoảng trên hình ứng với khoảng nào trên dữ liệu: tỉ số dùng thang log, dữ liệu kiểu diện tích dùng thang căn bậc hai (căn của diện tích là một độ dài, cạnh hình vuông cùng diện tích; thang này giãn giá trị nhỏ như log nhưng vẫn có số 0), dữ liệu tuần hoàn như tháng trong năm dùng toạ độ cực (vị trí là góc và khoảng cách tới tâm).</p>
+        <p>Thang đo quyết định một khoảng trên hình ứng với khoảng nào trên dữ liệu: tỉ số dùng thang log, dữ liệu kiểu diện tích dùng thang căn bậc hai (giãn giá trị nhỏ như log nhưng vẫn vẽ được số 0), dữ liệu tuần hoàn như tháng trong năm dùng toạ độ cực (vị trí là góc và khoảng cách tới tâm).</p>
         <details class="more">
           <summary>Khung hình, tỉ số và nhãn trục log: quy tắc nào?</summary>
           <div class="more-body">
@@ -6765,7 +6765,7 @@ input[type=range]{accent-color:var(--green-hi)}
         <details class="more">
           <summary>Cắt trục cột sai tới mức nào?</summary>
           <div class="more-body">
-            <p>Trục bắt đầu từ 34% thì cột 39,6% cao 5,6 phần, cột 35% cao 1 phần, nên trông gấp 5,6 lần, trong khi thực tế 39,6/35 ≈ 1,13 lần (<a href="#b12">bài 12</a> vẽ đúng ca này). Với dot plot, nhớ sắp xếp các chấm.</p>
+            <p>Trục bắt đầu từ 34% thì cột 39,6% cao 5,6 phần, cột 35% cao 1 phần, nên trông gấp 5,6 lần, trong khi thực tế 39,6/35 ≈ 1,13 lần (<a href="#b12-chon-hinh">bài 12</a> vẽ đúng ca này). Với dot plot, nhớ sắp xếp các chấm.</p>
           </div>
         </details>
         <p>Loại không có thứ tự tự nhiên thì sắp theo giá trị; bảng lớn thì heatmap đổi giá trị thành màu.</p>
@@ -6825,7 +6825,7 @@ input[type=range]{accent-color:var(--green-hi)}
 <rect x="372" y="30" width="28" height="150" class="f-bad-soft" fill-opacity="0.7"/>
 <text x="386" y="45" class="t-m t-c t-bad">&lt;0</text>
 <text x="360" y="214" class="t-m t-c">tuổi (năm) · số liệu minh hoạ, 380 người</text>
-        </svg></div><figcaption>Vùng đỏ nhạt: bướu đặt trên những người gần 0 tuổi tràn sang tuổi âm, nơi dữ liệu không thể tồn tại.</figcaption></figure>
+        </svg></div><figcaption>Vùng đỏ nhạt: đường mật độ tràn sang tuổi âm, nơi dữ liệu không thể tồn tại.</figcaption></figure>
         <p>Histogram đếm số quan sát trong các bin bằng nhau. Density plot ước lượng phân phối bằng kernel density estimation (KDE): đặt một bướu nhỏ hình chuông (kernel) lên mỗi quan sát rồi cộng các bướu thành một đường liên tục; bề rộng bướu gọi là băng thông (bandwidth). Hình dạng thấy được phụ thuộc bề rộng bin hay băng thông: quá hẹp thì răng cưa nhiễu, quá rộng thì mất chi tiết như đỉnh nhỏ ở trẻ em.</p>
         <details class="more">
           <summary>Thử kéo bề rộng bin</summary>
@@ -9462,7 +9462,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     <div class="eyebrow">Bài 11 · Visualization for text data</div>
     <h2>Trực quan hoá văn bản</h2>
     <p class="chap-q">Làm sao nắm được nội dung của hàng nghìn tài liệu mà không phải đọc hết?</p>
-    <p class="chap-links">Dựa vào: <a href="#b10">Bài 10</a> (đồ thị), <a href="#b8-mien-chong">Bài 8</a> (miền chồng: các chuỗi tô miền xếp lớp lên nhau theo thời gian, dáng gốc của ThemeRiver) · 11.4 tự nhắc lại đường ống văn bản của <a href="#b5-van-ban">5.6</a> (token, túi từ), không cần đọc Bài 5 trước</p>
+    <p class="chap-links">Dựa vào: <a href="#b10">Bài 10</a> (đồ thị), <a href="#b8-mien-chong">Bài 8</a> (miền chồng: các chuỗi tô miền xếp lớp lên nhau theo thời gian, dáng gốc của ThemeRiver), <a href="#b5-van-ban">5.6</a> (token, túi từ; <a href="#b11-duong-ong">11.4</a> nhắc lại, không bắt buộc đọc trước)</p>
   </div>
   <figure class="skel">
     <div class="lbl">Bản đồ bài</div>
@@ -10260,7 +10260,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <line x1="673" y1="146" x2="673" y2="166" class="s-ink" stroke-width="3" stroke-linecap="round"/>
 <line x1="697" y1="146" x2="697" y2="166" class="s-ink" stroke-width="3" stroke-linecap="round"/>
         </svg></div><figcaption>Mỗi ô có đúng một phần tử khác; mắt thấy nó trước khi kịp cố tìm.</figcaption></figure>
-        <p>Thuộc tính tiền chú ý (preattentive), như màu, kích thước, hướng, là thứ mắt nhận ra không cần cố gắng; một màu nhấn trên nền xám dẫn mắt tới điều cần thấy trước khi người xem biết mình đang thấy. Hiệu ứng này chỉ có khi phần tử cần thấy khác mọi phần tử còn lại ở một thuộc tính; tô nhiều màu nhấn, hay bắt mắt tìm theo hai thuộc tính cùng lúc (vừa đỏ vừa tròn), thì mắt lại phải dò từng cái.</p>
+        <p>Thuộc tính tiền chú ý (preattentive), như màu, kích thước, hướng, là thứ mắt nhận ra không cần cố gắng; một màu nhấn trên nền xám dẫn mắt tới điều cần thấy trước khi người xem biết mình đang thấy. Hiệu ứng này chỉ có khi phần tử cần thấy mang một giá trị riêng mà không phần tử nào khác có (một màu, một hướng); tô nhiều màu nhấn, hay bắt mắt tìm phần tử vừa đỏ vừa tròn giữa đám đỏ vuông và xanh tròn, thì mắt lại phải dò từng cái.</p>
         <details class="more">
           <summary>Tô cầu vồng cả bảng thì sao? Thứ bậc thông tin?</summary>
           <div class="more-body">
@@ -10519,7 +10519,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
             <p class="muted">Hình trên theo ý của cặp hình "Iraq's bloody toll" (South China Morning Post, 2011) và bản lật ngược trong slide.</p>
           </div>
         </details>
-        <p>Kỷ luật khi kể: câu chuyện phải phục vụ dữ liệu, không ngược lại; giữ tiêu chí expressiveness (bài 7) và mực tỉ lệ (bài 9), nói rõ nguồn, đoạn thời gian và điều dữ liệu không cho thấy. Hai hình ở trên đều đúng mực tỉ lệ; thứ khác nhau là khung kể (hướng cột, màu, tiêu đề). Phép thử: tiêu đề còn đúng không khi người xem thấy đủ cả đoạn thời gian.</p>
+        <p>Kỷ luật khi kể: câu chuyện phải phục vụ dữ liệu, không ngược lại; giữ tiêu chí expressiveness (bài 7) và mực tỉ lệ (bài 9), nói rõ nguồn, đoạn thời gian và điều dữ liệu không cho thấy. Hai hình ở trên đều đúng mực tỉ lệ; thứ khác nhau là khung kể (hướng cột, màu, tiêu đề). Phép thử khung kể: vẽ lại trung tính (cột mọc từ đáy, màu trung tính, tiêu đề mô tả) rồi hỏi dữ liệu có đỡ thông điệp của tiêu đề không; tiêu đề nói xu hướng thì ghi rõ đoạn thời gian đã chọn.</p>
       </div>
     </article>
 
@@ -10536,7 +10536,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     <details class="quiz"><summary>Phân biệt phân tích khám phá và giải thích; khi nào cần kể chuyện?</summary><div>Khám phá: lấy dữ liệu làm trung tâm, người làm là chuyên gia, mục đích tìm insight, xem nhiều hình. Giải thích: lấy người xem làm trung tâm, khán giả rộng, đã có một thông điệp cụ thể, chọn ít hình. Kể chuyện cần khi một hình không đủ để giải thích hoặc để lôi người xem theo một mạch lập luận.</div></details>
     <details class="quiz"><summary>Tiêu đề "Tỉ lệ người Mỹ không có bảo hiểm" kém hơn "Tỉ lệ không bảo hiểm xuống dưới 10%" ở đâu?</summary><div>Tiêu đề đầu chỉ là tên biến, bắt người xem tự tìm ý. Tiêu đề sau là câu khẳng định thông điệp (dư thông điệp), dẫn mắt tới điểm cuối 9,2% và người xem nhớ được điều cần nhớ.</div></details>
     <details class="quiz"><summary>Kể do tác giả dẫn và kể do người đọc dẫn khác nhau thế nào? Mỗi kiểu hợp tình huống nào?</summary><div>Tác giả dẫn: thứ tự cảnh cố định, thông điệp nói rõ và dày đặc, không tương tác — hợp bài trình bày, video, báo cáo cho lãnh đạo. Người đọc dẫn: không thứ tự định sẵn, không áp thông điệp, tương tác tự do — hợp công cụ khám phá, dashboard. Nhiều chuyện dữ liệu lai hai kiểu theo dáng martini glass: dẫn trước rồi thả cho người xem tự khám phá.</div></details>
-    <details class="quiz"><summary>Hai hình ở 12.9 (cùng dãy số thương vong, vẽ hai cách) có vi phạm nguyên tắc mực tỉ lệ không? Vậy điều gì làm chúng kể ngược nhau, và kiểm bằng cách nào?</summary><div>Không: chiều cao cột như nhau. Khác ở khung kể: hướng cột, màu, tiêu đề. Kiểm bằng cách hỏi tiêu đề có còn đúng trên cả đoạn thời gian không, và ghi rõ đoạn đã chọn.</div></details>
+    <details class="quiz"><summary>Hai hình ở 12.9 (cùng dãy số thương vong, vẽ hai cách) có vi phạm nguyên tắc mực tỉ lệ không? Vậy điều gì làm chúng kể ngược nhau, và kiểm bằng cách nào?</summary><div>Không: chiều cao cột như nhau. Khác ở khung kể: hướng cột, màu, tiêu đề. Kiểm bằng cách vẽ lại trung tính (cột mọc từ đáy, màu trung tính, tiêu đề mô tả) rồi hỏi dữ liệu có đỡ thông điệp của từng tiêu đề không; tiêu đề nói xu hướng thì ghi rõ đoạn thời gian đã chọn.</div></details>
   </div>
 </section>
 
