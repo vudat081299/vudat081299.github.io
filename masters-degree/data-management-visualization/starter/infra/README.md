@@ -68,7 +68,9 @@ Khi stack đầy đủ không lên kịp, nộp bằng đường này; nó cho c
    Superset lite (http://127.0.0.1:8088). Không cần Polaris, MinIO, Postgres. Thấy gì khi xanh: `RUN_SUCCESS`, 13 dòng
    `PASS  superset: …` và một dòng `SKIP  superset: bronze is refused …` (lite không có principal nào để từ chối).
 2. Không có cả Docker: `pip install -r requirements.txt -r requirements-lake.txt`, rồi
-   `EPL_MODE=lite dagster dev -m orchestration.definitions`; hoặc chỉ `python -m pipelines.run_local`.
+   `EPL_MODE=lite dagster dev -m orchestration.definitions`; hoặc chỉ `python -m pipelines.run_local`. Test không Docker:
+   `python -m pytest && dbt build --project-dir dbt --profiles-dir dbt --target ci`; sau `run_local`, dbt trên dữ liệu
+   thật: `dbt build --project-dir dbt --profiles-dir dbt --target lite`.
 3. Báo cáo dùng `results/*.csv` và `results/fig/*.png`; ghi trong phần giới hạn là phần lakehouse chưa chạy.
 4. Superset lite: kết nối "EPL local (read-only DuckDB)", URI `duckdb:////opt/starter/data/epl_local.duckdb?access_mode=read_only`
    (thư mục `data/` gắn chỉ-đọc vào container), `allow_dml = false`, cùng `CHARTS` của `register.py`. File có cả schema
@@ -83,7 +85,7 @@ Khi stack đầy đủ không lên kịp, nộp bằng đường này; nó cho c
 | `make smoke` còn `FAIL` sau 1 giờ sửa | `make up-lite`; ghi dòng `FAIL` vào báo cáo |
 | Máy có dưới 4 GB RAM trống cho Docker | `make up-lite` (hai container, ~800 MB) |
 | `make run` đỏ ở `silver_matches` (dbt) mà `make test` xanh | sửa model; gấp thì `make up-lite` (silver bằng `silver.py`) |
-| Superset không lên sau 1 giờ | giữ stack, nộp hình `results/fig/` từ `make run-lite` |
+| Superset không lên sau 1 giờ | giữ stack, nộp hình `results/fig/` từ `make run-lite` hay `python -m pipelines.run_local` |
 | `make up-stream` hay `make smoke-stream` chưa xanh sau 2 giờ, hoặc Docker không còn ~1,5 GB RAM trống | bỏ luồng (`make down-stream`): Phase 2 tuỳ chọn, ghi vào giới hạn S-02 |
 
 ## Phiên bản đã chạy thật

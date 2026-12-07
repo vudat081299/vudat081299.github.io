@@ -16,7 +16,7 @@ How each step is built and why: the project's build page
 
     python3 -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
     pip install -r requirements.txt
-    python -m pipelines.run_local                       # whole batch, about 35 s after the first download
+    python -m pipelines.run_local                       # whole batch, about 30 s after the first download
     python -m pytest                                    # offline; real-data checks run once data/ exists
 
 The first run downloads the Zenodo CSV (4.5 MB, SHA-256 checked) and 26 Wikipedia pages (one every 2 s,

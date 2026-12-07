@@ -188,6 +188,8 @@ def main(argv: list[str] | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
         rows = fetch_pages(cache, years, force=a.force)
         write_manifest(rows, paths.layer("bronze") / "manifest_wiki.csv")
     changes, cov = parse_cache(cache, years)
+    if a.offline and not cov.page_cached.all():
+        sys.exit(f"--offline: {(~cov.page_cached).sum()} Wikipedia pages missing from {cache}; run once without --offline")
     io.write(changes, "bronze", "wiki_manager_changes")
     io.write(cov, "bronze", "wiki_manager_coverage")
     print(cov.to_string(index=False))

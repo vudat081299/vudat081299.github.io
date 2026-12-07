@@ -519,7 +519,7 @@
         "Dự án dbt ở <code>dbt/</code>: target <code>dev</code> đọc Bronze từ Iceberg bằng <code>svc_transform</code>, <code>ci</code> đọc <code>samples/</code>, <code>lite</code> đọc Parquet.",
         "<code>stg_zenodo_matches</code>: lấy lần nạp mới nhất (Bronze chỉ thêm), sửa giờ <code>18:30:</code>, đổi tên, ép kiểu; xG trống giữ NULL.",
         "<code>fact_match</code>, <code>fact_team_match</code>, <code>dim_team</code>, <code>dim_referee</code>, <code>dim_season</code>; giờ bóng lăn sang UTC; lịch khán giả và <code>era</code> theo ngày.",
-        "Thử không cần stack: <code>make test</code> chạy pytest rồi <code>dbt build --target ci</code> trên <code>samples/</code>; số như <a href=\"#so-phai-ra\">Số phải ra</a>. <code>tests/infra/test_dbt_parity.py</code> kiểm dbt ra đúng bảng như <code>silver.py</code>, <code>quality.py</code>.",
+        "Thử không cần stack: <code>make test</code> (không Docker: lệnh ở <a href=\"#kiem-chung\">Kiểm chứng</a>) chạy pytest rồi <code>dbt build --target ci</code> trên <code>samples/</code>; số như <a href=\"#so-phai-ra\">Số phải ra</a>. <code>tests/infra/test_dbt_parity.py</code> kiểm dbt ra đúng bảng như <code>silver.py</code>, <code>quality.py</code>.",
         "Trên stack, asset <code>silver_matches</code> chạy <code>dbt build</code> rồi chép bảng sang Iceberg; dòng <code>dbt: PASS=… WARN=… ERROR=0</code> trong log khớp <a href=\"#so-phai-ra\">Số phải ra</a>.",
         "DQ-301 bằng SQL: <code>dq_xg_seasons</code> tính <code>corr()</code> theo mùa; test mức warn; model BQ bỏ xG ở mùa trượt.",
         "<code>silver.manager_events</code> từ Wikipedia: trận đầu tiên không có HLV cũ của mỗi lần thay giữa mùa.",
@@ -928,7 +928,7 @@
       "do_html": [
         "Với mỗi BQ: test tầng 1 và tầng 2 trước khi chạy dữ liệu thật. Ví dụ test của từng phương pháp nằm trong khối gập “Code” của BQ ấy (<a href=\"#bq-1\">BQ-1</a>…<a href=\"#bq-4\">BQ-4</a>).",
         "Test chống rò rỉ: đổi dữ liệu tương lai, số tại hiện tại không đổi (mức nền BQ-3, p1 BQ-4).",
-        "<code>make test</code>: pytest và <code>dbt build --target ci</code> trên <code>samples/</code>, không cần stack, khoảng 40 giây; số như <a href=\"#so-phai-ra\">Số phải ra</a>. CI chạy cùng lệnh.",
+        "<code>make test</code>: pytest và <code>dbt build --target ci</code> trên <code>samples/</code>, không cần stack nhưng chạy trong container <code>tools</code>, khoảng 40 giây. Không Docker: <code>python -m pytest &amp;&amp; dbt build --project-dir dbt --profiles-dir dbt --target ci</code> trong venv có <code>requirements-lake.txt</code>; số như <a href=\"#so-phai-ra\">Số phải ra</a>. CI chạy cùng lệnh.",
         "Đọc cổng lúc chạy: <code>dq_gate</code>, <code>gold_audit</code>, <code>promote_gold</code> và <code>LakeStore.promote</code> (code dưới)."
       ],
       "done_html": "Mỗi phương pháp có test tính tay và test mô phỏng; <code>make test</code> khớp <a href=\"#so-phai-ra\">Số phải ra</a>; chỉ sau đó asset phương pháp mới chạy trên dữ liệu thật.",
@@ -1050,7 +1050,7 @@
         "Mỗi BQ có panel trả lời thẳng câu hỏi: BQ-2 trọng tài ngoài giới hạn theo thời kỳ và loại thẻ, BQ-3 báo động theo đội và ngày (cột <code>near_manager_change</code>), BQ-4 lượt SPRT theo mùa và đợt không khán giả.",
         "Panel là một dòng trong <code>CHARTS</code> của <code>infra/superset/register.py</code>; panel tạo trên giao diện bị <code>make run</code> sau đó bỏ khỏi bố cục. Việc của bạn: tiêu đề là câu trả lời, dòng nguồn, dòng bất định theo luật biểu đồ (viết luật vào <code>docs/</code>).",
         "Xuất: <code>make export-bi</code> ghi <code>bi/superset/epl_dashboards.zip</code>; máy sạch nạp lại bằng <code>make import-bi</code>.",
-        "Superset không lên sau 1 giờ: giữ stack, nộp hình <code>results/fig/</code> từ <code>make run-lite</code> (<a href=\"#khi-nao-lui\">khi nào lùi</a>)."
+        "Superset không lên sau 1 giờ: giữ stack, nộp hình <code>results/fig/</code> từ <code>make run-lite</code> hay <code>python -m pipelines.run_local</code> (<a href=\"#khi-nao-lui\">khi nào lùi</a>)."
       ],
       "done_html": "Số dòng <code>PASS  superset</code> khớp <a href=\"#so-phai-ra\">Số phải ra</a>; mỗi BQ có panel trả lời trực tiếp; hai dashboard mở được trên máy sạch; <code>make import-bi</code> nạp lại bản xuất không lỗi.",
       "traps": [
@@ -1150,7 +1150,7 @@
           "title": "Kịch bản demo theo bốn hồi",
           "core_html": "Mở Dagster: đồ thị asset, một lượt chạy xanh. Cài một lỗi để cổng WAP chặn (cách cài ở <a href=\"#mo-hinh-du-lieu\">Mô hình dữ liệu</a>), cho thấy Gold giữ bản cũ. Mở dashboard sản phẩm: panel của bốn BQ theo bốn hồi. Mở Data Health. Mỗi bước có câu nói và thời lượng.",
           "more_label": "Khi máy hỏng giữa buổi",
-          "more_html": "<p>Video quay sẵn theo đúng kịch bản; ảnh chụp dashboard; starter chạy không mạng bằng <code>python -m pipelines.run_local --offline</code> trong khoảng 35 giây.</p>"
+          "more_html": "<p>Video quay sẵn theo đúng kịch bản; ảnh chụp dashboard; starter chạy không mạng bằng <code>python -m pipelines.run_local --offline</code> (thời gian ở <a href=\"#so-phai-ra\">Số phải ra</a>).</p>"
         }
       ],
       "do_html": [
@@ -1249,7 +1249,7 @@
         },
         {
           "title": "Một lệnh",
-          "core_html": "Stack đầy đủ: <code>make up</code> rồi <code>make run</code>, một lượt <code>epl_batch</code> khoảng 90 giây. Đường lùi: <code>make up-lite</code> rồi <code>make run-lite</code>. Không Docker: <code>python -m pipelines.run_local</code>, khoảng 35 giây khi không tải. Luật chặn sai thì cả ba dừng trước Gold.",
+          "core_html": "Stack đầy đủ: <code>make up</code> rồi <code>make run</code>, một lượt <code>epl_batch</code> khoảng 90 giây. Đường lùi: <code>make up-lite</code> rồi <code>make run-lite</code>. Không Docker: <code>python -m pipelines.run_local</code>, thời gian ở <a href=\"#so-phai-ra\">Số phải ra</a>. Luật chặn sai thì cả ba dừng trước Gold.",
           "more_label": "Bước nào tốn thời gian?",
           "more_html": "<p>Ba bước mô phỏng nặng nhất: BQ-4 (OC, ASN bằng 20.000 lần mô phỏng mỗi p), BQ-3 (chọn h, hoán vị), BQ-1 (200 điểm xuất phát MCD). Đọc Wikipedia từ cache mất khoảng 6 giây. Hình đầu mục.</p>"
         }
@@ -3356,7 +3356,7 @@
   ],
   "min_path_html": [
     "<code>make up-lite</code> rồi <code>make run-lite ZENODO=/đường/dẫn/EPL.csv</code>: Dagster, cùng đồ thị asset, ghi Parquet vào <code>data/</code> và <code>data/epl_local.duckdb</code>, vẽ 6 hình vào <code>results/fig/</code>, rồi đăng ký hai dashboard trên Superset lite (http://127.0.0.1:8088). Không cần Polaris, MinIO, Postgres; hai container khoảng 800 MB; cùng số gold với stack đầy đủ. Xanh: <code>RUN_SUCCESS</code>, 13 dòng <code>PASS  superset</code> và một dòng <code>SKIP</code> (lite không có principal để từ chối đọc bronze).",
-    "Không có cả Docker: <code>pip install -r requirements.txt -r requirements-lake.txt</code>, rồi <code>EPL_MODE=lite dagster dev -m orchestration.definitions</code>; hoặc chỉ <code>python -m pipelines.run_local</code>.",
+    "Không có cả Docker: <code>pip install -r requirements.txt -r requirements-lake.txt</code>, rồi <code>EPL_MODE=lite dagster dev -m orchestration.definitions</code>; hoặc chỉ <code>python -m pipelines.run_local</code>. Test không Docker: <code>python -m pytest &amp;&amp; dbt build --project-dir dbt --profiles-dir dbt --target ci</code>; sau <code>run_local</code>, dbt trên dữ liệu thật: <code>dbt build --project-dir dbt --profiles-dir dbt --target lite</code>.",
     "Báo cáo dùng <code>results/*.csv</code> và <code>results/fig/*.png</code>; mục <a href=\"#gioi-han\">Giới hạn</a> ghi rằng phần lakehouse chưa chạy.",
     "Superset lite: kết nối “EPL local (read-only DuckDB)”, URI <code>duckdb:////opt/starter/data/epl_local.duckdb?access_mode=read_only</code>, thư mục <code>data/</code> gắn chỉ đọc, cùng <code>CHARTS</code> của <code>register.py</code>. File có cả <code>bronze</code>, <code>silver</code>: lite không phân quyền như Polaris."
   ],
@@ -3379,7 +3379,7 @@
     },
     {
       "sign_html": "Superset không lên sau 1 giờ",
-      "to_html": "giữ stack, nộp hình <code>results/fig/</code> từ <code>make run-lite</code>"
+      "to_html": "giữ stack, nộp hình <code>results/fig/</code> từ <code>make run-lite</code> hay <code>python -m pipelines.run_local</code>"
     },
     {
       "sign_html": "<code>make up-stream</code> hay <code>make smoke-stream</code> chưa xanh sau 2 giờ, hoặc Docker không còn khoảng 1,5 GB RAM trống",
