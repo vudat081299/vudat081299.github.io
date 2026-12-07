@@ -1506,14 +1506,14 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
   <h3 class="sec">Khái niệm cốt lõi</h3>
   <div class="keys">
     <article class="key"><h3><span class="ix">01</span>Block</h3><p>Tệp được cắt thành block cỡ cố định. Slide ghi 64 MB (mặc định Hadoop 1); từ Hadoop 2 mặc định là 128 MB. Block cuối chỉ chiếm đúng phần dữ liệu còn lại.</p></article>
-    <article class="key"><h3><span class="ix">02</span>NameNode</h3><p>Master: quản lý không gian tên, ánh xạ tệp → block → DataNode, cấu hình cụm, điều khiển nhân bản. Toàn bộ metadata trong RAM, không phân trang.</p></article>
+    <article class="key"><h3><span class="ix">02</span>NameNode</h3><p>Master: quản lý không gian tên, ánh xạ tệp → block → DataNode, cấu hình cụm, điều khiển nhân bản. Toàn bộ metadata trong RAM, không đẩy ra đĩa.</p></article>
     <article class="key"><h3><span class="ix">03</span>DataNode</h3><p>Slave, "block server": giữ block như tệp thường trên file system cục bộ (ext3, ext4) kèm checksum (mã tính từ nội dung, để phát hiện dữ liệu hỏng); phục vụ đọc ghi cho client.</p></article>
     <article class="key"><h3><span class="ix">04</span>Replication factor</h3><p>Mỗi block mặc định 3 bản trên 3 DataNode khác nhau, đặt theo rack. Chỉnh từng tệp được.</p></article>
     <article class="key"><h3><span class="ix">05</span>Ghi một lần, đọc nhiều</h3><p>Không sửa giữa tệp, chỉ append. Bớt hẳn chuyện đồng bộ giữa các bản sao.</p></article>
   </div>
 
   <h3 class="sec">Nguyên lý thiết kế</h3>
-  <p>HDFS dựa trên năm nguyên lý: ghi một lần đọc nhiều, cắt tệp thành block lớn, nhân bản mỗi block lên nhiều node, coi hỏng hóc trên phần cứng rẻ là chuyện thường, và mang tính toán tới chỗ dữ liệu.</p>
+  <p>HDFS dựa trên năm nguyên lý: ghi một lần đọc nhiều, cắt tệp thành block lớn, nhân bản mỗi block lên nhiều node, coi hỏng hóc trên phần cứng rẻ là chuyện thường, và mang tính toán tới chỗ dữ liệu. Block lớn (128 MB, so với vài KB của hệ tệp một máy) vì một lần seek đĩa mất khoảng 10 ms, còn đọc liền 128 MB ở 100 MB/s mất khoảng 1,28 s: seek chỉ chiếm chưa tới 1% thời gian đọc. Block lớn còn làm NameNode giữ ít metadata hơn: cùng lượng dữ liệu, block 4 KB cho số block gấp 32 768 lần.</p>
   <details class="deep">
     <summary>Mỗi nguyên lý làm thế nào, được gì?<span class="hint">Bảng năm nguyên lý; erasure coding thay ba bản sao (sau thời điểm slide)</span></summary>
     <div class="deep-body">
@@ -1530,13 +1530,13 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
   <div class="callout note"><p><b>Sau thời điểm slide.</b> Từ Hadoop 3, HDFS có thêm erasure coding: thay 3 bản sao bằng 6 khối dữ liệu cộng 3 khối chẵn lẻ Reed–Solomon, mất bất kỳ 3 khối nào vẫn dựng lại được. Phần đĩa tốn thêm giảm từ 200% xuống 50%, đổi lại đọc ghi tốn CPU và mạng hơn, nên hợp với dữ liệu ít đụng tới.</p></div>
     </div>
   </details>
-  <p>Mỗi tệp, thư mục, block là một đối tượng trong RAM của NameNode, nên HDFS hợp với ít tệp lớn, không hợp với nhiều tệp nhỏ.</p>
+  <p>Mỗi tệp, thư mục, block là một đối tượng khoảng 150 byte trong RAM của NameNode, nên HDFS hợp với ít tệp lớn, không hợp với nhiều tệp nhỏ: một triệu tệp nhỏ đã ngốn khoảng 300 MB RAM. Đem xử lý bằng MapReduce, mỗi tệp nhỏ còn thành một map task riêng.</p>
   <details class="deep">
     <summary>Tính tay: tệp 1 GB, và một triệu tệp nhỏ<span class="hint">Số block, dung lượng đĩa thô, RAM NameNode, số map task</span></summary>
     <div class="deep-body">
       <p>Tệp 1 GB, block 128 MB: 1024 / 128 = 8 block; nhân 3 bản là 24 bản block, chiếm 3 GB đĩa thô.</p>
-      <p>Mỗi đối tượng ấy (tệp, thư mục, block) tốn khoảng 150 byte RAM ở NameNode, nên một triệu tệp nhỏ (mỗi tệp một block, tức hai triệu đối tượng) đã ngốn khoảng 300 MB RAM.</p>
-      <p>Đem xử lý bằng MapReduce (<a href="#b6">bài 6</a>) còn thêm một cái giá. Với định dạng đầu vào mặc định, mỗi map task thường đọc một block, nên tệp 1 GB cần 8 map task; nhưng mỗi tệp nhỏ thành một map task riêng, nên một triệu tệp là một triệu task, task nào cũng tốn công quản lý mà chỉ xử lý rất ít dữ liệu.</p>
+      <p>Một triệu tệp nhỏ, mỗi tệp một block, là hai triệu đối tượng; nhân 150 byte được khoảng 300 MB RAM.</p>
+      <p>Về MapReduce (<a href="#b6">bài 6</a>): với định dạng đầu vào mặc định, mỗi map task thường đọc một block, nên tệp 1 GB cần 8 map task; nhưng mỗi tệp nhỏ thành một map task riêng, nên một triệu tệp là một triệu task, task nào cũng tốn công quản lý mà chỉ xử lý rất ít dữ liệu.</p>
     </div>
   </details>
 
@@ -1589,9 +1589,10 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     <figcaption>Bản 1 trên chính node ghi (ghi cục bộ, nhanh). Bản 2 sang rack khác: cả rack 1 mất điện hay hỏng switch thì vẫn còn dữ liệu. Bản 3 cùng rack với bản 2 nhưng khác node, nên đường ghi chỉ băng qua core switch một lần.</figcaption>
   </figure>
   <details class="deep">
-    <summary>Client ngoài cụm, bản thứ 4, và node chết thì đặt ở đâu?<span class="hint">Các trường hợp ngoài luật ba bản</span></summary>
+    <summary>HDFS biết rack từ đâu; client ngoài cụm, bản thứ 4, node chết thì đặt ở đâu?<span class="hint">Script topology; các trường hợp ngoài luật ba bản</span></summary>
     <div class="deep-body">
       <ul>
+        <li>HDFS chỉ biết node nào thuộc rack nào khi admin khai script topology; không khai thì mọi node thuộc một rack mặc định (<code>/default-rack</code>) và luật rack không còn tác dụng.</li>
         <li>Client ở ngoài cụm thì bản 1 đặt ở một node ngẫu nhiên, ưu tiên cùng rack với client.</li>
         <li>Bản thứ 4 trở đi đặt ngẫu nhiên, nhưng mỗi rack chỉ giữ một số bản giới hạn.</li>
         <li>Khi phát hiện DataNode chết, NameNode chọn DataNode mới cho các bản thiếu, cân cả dung lượng đĩa lẫn lưu lượng tới từng node.</li>
@@ -1642,7 +1643,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       <li><b>Tạo tệp.</b> Client gọi <code>create</code>. NameNode kiểm tra quyền và tệp chưa tồn tại, rồi ghi tệp mới vào namespace (và EditLog). Chưa có block nào.</li>
       <li><b>Xin block.</b> Client xin một block. NameNode cấp mã block và danh sách DataNode theo luật rack: DN1 (cục bộ), DN4 (rack khác), DN5 (cùng rack với DN4).</li>
       <li><b>Pipeline.</b> Client cắt dữ liệu thành packet (64 KB), kèm checksum, đẩy tới DN1. DN1 vừa ghi vừa chuyển tiếp tới DN4, DN4 tới DN5. Client chỉ gửi một lần, không gửi ba lần.</li>
-      <li><b>Ack ngược.</b> DN5 báo DN4, DN4 báo DN1, DN1 báo client. Packet chỉ rời hàng đợi ack của client khi cả ba đã ghi.</li>
+      <li><b>Ack ngược.</b> DN5 báo DN4, DN4 báo DN1, DN1 báo client. Packet chỉ rời hàng đợi ack của client khi cả ba đã nhận (vào bộ đệm, chưa chắc đã xuống đĩa).</li>
       <li><b>Block tiếp theo.</b> Block đầy thì client xin block mới, có pipeline mới, vẫn theo luật rack: DN1 (cục bộ) → DN6 → DN4.</li>
     </ol>
   </figure>
@@ -1881,7 +1882,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     <h3>Tự kiểm tra</h3>
     <details><summary>Tệp 300 MB, block 128 MB, hệ số nhân bản 3: bao nhiêu block, chiếm bao nhiêu dung lượng đĩa thô?</summary><p>3 block: 128 + 128 + 44 MB (block cuối không độn cho đủ 128). Dung lượng thô 3 × 300 = 900 MB.</p></details>
     <details><summary>Client chạy trên một DataNode ở rack 1 ghi một block. Ba bản sao nằm ở đâu?</summary><p>Bản 1 trên chính node đó; bản 2 trên một node ở rack khác; bản 3 trên một node khác cùng rack với bản 2.</p></details>
-    <details><summary>NameNode chết. Secondary NameNode có tự lên thay không?</summary><p>Không. Nó chỉ làm checkpoint fsimage. Muốn chuyển đổi tự động phải cấu hình HA: Active, Standby, JournalNode, ZooKeeper.</p></details>
+    <details><summary>NameNode chết. Secondary NameNode có tự lên thay không?</summary><p>Không. Nó chỉ làm checkpoint fsimage. Muốn chuyển đổi tự động phải cấu hình HA: cặp NameNode Active/Standby.</p></details>
     <details><summary>Vì sao một triệu tệp 1 KB làm khổ HDFS hơn một tệp 1 GB?</summary><p>Mỗi tệp và mỗi block là một đối tượng khoảng 150 byte trong RAM NameNode: một triệu tệp nhỏ ngốn khoảng 300 MB RAM, còn tệp 1 GB chỉ có 9 đối tượng (1 tệp, 8 block). Ngoài ra mỗi tệp nhỏ thành một map task riêng.</p></details>
     <details><summary>Bảng 100 cột, truy vấn chỉ tính trung bình 2 cột. Chọn Avro hay Parquet?</summary><p>Parquet (hoặc ORC): lưu theo cột nên chỉ đọc dữ liệu của 2 cột thay vì quét cả 100 cột của mọi dòng.</p></details>
   </div>
