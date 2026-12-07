@@ -17,7 +17,7 @@ Method (Params locked in README.md, "Locked analysis plan"):
   When P(O_i = 0) > a / 2 a referee cannot fall below his lower limit: "lenient" is undetectable for him
   (info column lenient_detectable counts the referees for whom it is). Red cards (E ~ 5-25): few or none.
 - Overdispersion: phi = Pearson chi2 / df of a season x referee multiplicative fit over all matches.
-Reference: Nelson, Wludyka & Copeland (2005), The Analysis of Means, SIAM, ch. 4 (ANOM for count data).
+Reference: Nelson, Wludyka & Copeland (2005), The Analysis of Means, SIAM, ch. 3, sec. 3.3 (Poisson data, unbalanced one-factor studies).
 Dagster later: asset `gold_referee_anom`; the per-match counts can come from a dbt model.
 """
 from __future__ import annotations
