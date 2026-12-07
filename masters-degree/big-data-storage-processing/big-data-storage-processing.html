@@ -4895,7 +4895,7 @@ df.write.<span class="f">format</span>(<span class="s">"parquet"</span>).<span c
   </details>
 
   <h3 class="sec">Phần 1 · DStream: dòng là chuỗi RDD</h3>
-  <p>Spark Streaming cắt dòng thành lô rất nhỏ, coi mỗi lô là một RDD và xử lý bằng phép RDD, rồi đẩy kết quả ra theo lô. Mỗi lô là một job batch tất định trên RDD bất biến, nên mất partition nào thì tính lại theo lineage như bài 7. Đây là API thế hệ cũ: tài liệu Spark hiện ghi Spark Streaming là dự án legacy (chỉ giữ lại, không còn cập nhật), ứng dụng mới dùng Structured Streaming ở Phần 2.</p>
+  <p>Spark Streaming cắt dòng thành lô rất nhỏ, coi mỗi lô là một RDD và xử lý bằng phép RDD, rồi đẩy kết quả ra theo lô. Mỗi lô là một job batch tất định trên RDD bất biến, nên mất partition nào thì tính lại theo lineage như bài 7; dữ liệu nguồn mà lineage cần đọc lại thì còn nhờ receiver nhân bản mỗi block nhận được sang executor khác, hoặc nhờ nguồn phát lại được như Kafka. Đây là API thế hệ cũ: tài liệu Spark hiện ghi Spark Streaming là dự án legacy (chỉ giữ lại, không còn cập nhật), ứng dụng mới dùng Structured Streaming ở Phần 2.</p>
   <figure class="fig">
     <div class="canvas"><svg class="dg" viewBox="0 0 720 180" role="img" aria-label="DStream lines gồm bốn RDD theo thời gian; flatMap áp lên từng RDD sinh ra DStream words gồm bốn RDD tương ứng">
       <text class="tb te" x="110" y="51">lines</text>
@@ -4945,7 +4945,7 @@ context.<span class="f">start</span>()         <span class="c">// từ đây job
     <summary>DStream chạy bên trong thế nào?<span class="hint">Receiver, JobGenerator, cân bằng tải, phục hồi song song</span></summary>
     <div class="deep-body">
       <ol>
-        <li><b>Nhận dữ liệu.</b> Receiver gom dữ liệu nhận được thành block và nhân bản block sang executor khác.</li>
+        <li><b>Nhận dữ liệu.</b> Receiver gom dữ liệu nhận được thành block rồi nhân bản như trên; muốn sống sót cả khi driver chết thì bật thêm write-ahead log cho receiver.</li>
         <li><b>Xử lý.</b> Mỗi batch interval, JobGenerator biến đồ thị DStream thành DAG các RDD (BlockRDD từ block đã nhận) và nộp job cho Spark; DAGScheduler chia stage, TaskScheduler phóng task.</li>
         <li><b>Cân bằng tải động.</b> Task của mỗi lô được xếp lên executor đang rảnh, không gắn cứng một bản ghi với một node như mô hình cũ.</li>
         <li><b>Phục hồi nhanh.</b> Task hỏng hoặc chậm được chạy lại song song trên nhiều node theo lineage, nên phục hồi nhanh hơn dồn lại cho một node dự phòng.</li>
@@ -5168,7 +5168,7 @@ query.<span class="f">stop</span>(); query.<span class="f">awaitTermination</spa
   <figure class="fig">
     <div class="canvas"><svg class="dg" viewBox="0 0 720 220" role="img" aria-label="Nguồn phát lại được cộng WAL offset cộng state có phiên bản cộng sink idempotent bằng exactly-once end-to-end">
       <g class="c-ingest"><rect class="bxa" x="15" y="20" width="155" height="86" rx="8"/>
-      <text class="tb" x="27" y="44">Nguồn phát lại</text><text class="t2" x="27" y="66">Kafka, Kinesis, file:</text><text class="t2" x="27" y="84">đọc lại đúng offset</text>
+      <text class="tb" x="27" y="44">Nguồn phát lại</text><text class="t2" x="27" y="66">Kafka, file:</text><text class="t2" x="27" y="84">đọc lại đúng offset</text>
       </g>
       <rect class="bx" x="195" y="20" width="155" height="86" rx="8"/>
       <text class="tb" x="207" y="44">WAL offset</text><text class="t2" x="207" y="66">khoảng offset của lô</text><text class="t2" x="207" y="84">ghi HDFS trước</text>
@@ -5186,12 +5186,7 @@ query.<span class="f">stop</span>(); query.<span class="f">awaitTermination</spa
     <figcaption>Planner, phần của Spark lập kế hoạch cho mỗi lần chạy của truy vấn, ghi khoảng offset của mỗi lần chạy vào write-ahead log trên HDFS rồi mới chạy. Sau sự cố, nó đọc log, xin nguồn phát lại <b>đúng</b> khoảng offset ấy, dùng <b>đúng</b> phiên bản state, và sink bỏ qua lần ghi lặp.</figcaption>
   </figure>
 
-  <details class="deep">
-    <summary>Sink nào thật sự cho exactly-once?<span class="hint">File sink, Kafka sink, foreach</span></summary>
-    <div class="deep-body">
-      <p>Không phải sink nào cũng idempotent: file sink cho exactly-once, còn Kafka sink và foreach chỉ at-least-once, chạy lại có thể ghi trùng.</p>
-    </div>
-  </details>
+  <p>Exactly-once ở đây nghĩa là kết quả như thể mỗi bản ghi được xử lý đúng một lần: một lô vẫn có thể chạy lại, nhưng phép tính tất định và sink idempotent làm kết quả không đổi. Vì vậy bảo đảm chỉ đứng khi sink thật sự idempotent: file sink có, còn Kafka sink và foreach chỉ at-least-once, chạy lại có thể ghi trùng.</p>
 
   <section class="recap"><h3>Nhớ</h3><ul><li>Spark Streaming cắt dòng thành lô nhỏ; mỗi lô là một job batch tất định.</li><li>DStream là chuỗi RDD; phép trên DStream áp lên RDD của từng lô.</li><li>Cửa sổ trượt gom nhiều lô: window length dài bao lâu, slide interval bao lâu tính.</li><li>Structured Streaming coi dòng là bảng chỉ thêm hàng, truy vấn chạy tăng dần.</li><li>Output mode: complete ghi cả bảng, update hàng đổi, append hàng mới.</li><li>Watermark = event time lớn nhất − ngưỡng; cửa sổ cũ hơn thì chốt, bỏ state.</li><li>Exactly-once cần nguồn phát lại, WAL offset, state checkpoint, sink idempotent.</li></ul></section>
 
