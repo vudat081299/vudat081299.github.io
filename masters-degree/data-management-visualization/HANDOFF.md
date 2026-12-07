@@ -4,8 +4,6 @@ Chỉ việc còn dở. Xong việc nào thì xoá nó khỏi đây.
 
 ## CHƯA LÀM
 
-- Trang môn, hình 8.6 (`b8-nhieu-phan-phoi`): bốn tháng đều một đỉnh nên box, violin, strip kể cùng một chuyện. Cho một
-  tháng hai cụm (ngày lạnh, ngày ấm) để thấy boxplot giấu hai đỉnh; sửa caption theo.
 - Trang môn, hình lỗi màu ở `b9-loi-mau`: hàng "cầu vồng" đang dùng bảng màu định tính của trang, độ sáng gần phẳng, không cho
   thấy độ sáng nhảy. Vẽ thang cầu vồng thật (cần token màu riêng) kèm hàng xám cùng độ sáng.
 - Trang môn, hình density hai giới ở `b8-vai-phan-phoi`: đường bắt đầu ở khoảng −5 tuổi; cắt tại 0 tuổi.
