@@ -30,6 +30,7 @@
       --line: #d6dad4; --line-2: #e6e9e4;
       --green: #0a7a3c; --green-hi: #16a34a; --green-soft: rgba(22, 163, 74, .09);
       --green-line: rgba(10, 122, 60, .32); --on-green: #fff;
+      --accent: #c2410c; --accent-soft: rgba(194, 65, 12, .08); --blue: #2563eb;
       --scrim: rgba(11, 15, 12, .38);
       --shadow: 0 24px 60px -18px rgba(11, 15, 12, .35), 0 2px 6px rgba(11, 15, 12, .06);
       --display: 'Space Grotesk', system-ui, sans-serif;
@@ -45,12 +46,12 @@
       --line: #262d29; --line-2: #1a201c;
       --green: #5be08f; --green-hi: #5be08f; --green-soft: rgba(91, 224, 143, .09);
       --green-line: rgba(91, 224, 143, .30); --on-green: #04130a;
+      --accent: #fb923c; --accent-soft: rgba(251, 146, 60, .10); --blue: #7aa7ff;
       --scrim: rgba(0, 0, 0, .62); --shadow: 0 30px 80px -20px rgba(0, 0, 0, .9);
     }
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
     html { scroll-padding-top: calc(var(--bar) + 12px); }
-    html:has(dialog[open]) { overflow: hidden; }
     body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.55 var(--sans); }
     button, select, input { font: inherit; }
     button, select, a { color: inherit; }
@@ -78,6 +79,7 @@
     .brand:hover { color: var(--green); }
     .mark { position: relative; width: 24px; height: 24px; background: var(--ink); border-radius: 7px; flex: none; }
     .mark::after { content: ''; position: absolute; width: 9px; height: 3px; left: 6px; bottom: 6px; border-radius: 1px; background: var(--green-hi); }
+    .bar-actions { display: flex; gap: 7px; }
     .theme { min-width: var(--target); font: 500 18px/1 var(--mono); }
     .hero { padding-block: clamp(23px, 4.2vw, 54px) clamp(22px, 3vw, 36px); }
     .hero p { margin: 9px 0 0; color: var(--ink-2); }
@@ -137,57 +139,78 @@
 
     /* Lab, chart and controls */
     .lab { min-width: 0; padding: var(--gap); border: 1px solid var(--line); border-radius: var(--round); background: var(--surface); }
-    .lab-header { margin-bottom: 12px; }
+    .lab-header { margin-bottom: 14px; }
     .lab-header .mono { color: var(--green); margin: 0 0 7px; }
-    .lab-header h2 { font-size: clamp(22px, 3.3vw, 35px); }
+    .lab-header h2 { font-size: clamp(24px, 3.3vw, 35px); }
+    .lab-header .vi-name { margin: 4px 0 0; color: var(--ink-3); font-size: 15px; }
     .term {
       display: inline; text-align: start; padding: 0; font: inherit; color: inherit; background: none; border: 0;
       text-decoration: underline dotted var(--green-line); text-underline-offset: .2em; overflow-wrap: anywhere;
     }
     .term:hover, .term[aria-expanded=true] { text-decoration-color: var(--green); }
-    .synopsis { margin: 8px 0 0; color: var(--ink-2); }
+    .synopsis { margin: 10px 0 0; font-weight: 600; font-size: 16px; }
     .stage { margin: 0; border: 1px solid var(--line); border-radius: var(--round); background: var(--bg); overflow: hidden; }
-    canvas { display: block; width: 100%; height: clamp(280px, 33vw, 350px); }
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 10px 12px 0; list-style: none;
+      color: var(--ink-2); font-size: 13px; line-height: 1.35;
+    }
+    .legend:empty { display: none; }
+    .legend li { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+    .swatch { flex: none; width: 18px; height: 12px; border-radius: 3px; background: var(--c); }
+    .swatch.soft { opacity: .45; }
+    .swatch.line { height: 0; border-radius: 0; border-top: 2.5px solid var(--c); background: none; }
+    .swatch.dash { height: 0; border-radius: 0; border-top: 2px dashed var(--c); background: none; }
+    .swatch.dot { width: 10px; height: 10px; border-radius: 50%; }
+    canvas { display: block; width: 100%; height: clamp(300px, 38vw, 400px); }
     .readouts {
-      display: flex; flex-wrap: wrap; gap: 7px 20px; border-top: 1px solid var(--line);
-      padding: 9px 12px; margin: 0; background: var(--surface); color: var(--ink-2); font-size: 12px; min-height: 40px;
+      display: flex; flex-wrap: wrap; gap: 7px 22px; border-top: 1px solid var(--line);
+      padding: 10px 12px; margin: 0; background: var(--surface); color: var(--ink-2); font-size: 13px; min-height: 42px;
     }
     .readouts div { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
-    .readouts dd { margin: 0; font: 500 12px/1.5 var(--mono); color: var(--green); overflow-wrap: anywhere; }
-    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 5px 15px; padding-top: 12px; align-items: end; }
+    .readouts dd { margin: 0; font: 500 13px/1.5 var(--mono); color: var(--green); overflow-wrap: anywhere; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 6px 18px; padding-top: 12px; align-items: end; }
     .control { display: grid; min-width: 0; align-items: center; align-content: start; gap: 1px; }
-    .control label { display: flex; justify-content: space-between; gap: 5px; color: var(--ink-2); font-size: 12px; }
+    .control label { display: flex; justify-content: space-between; gap: 5px; color: var(--ink-2); font-size: 13px; }
     .control output { flex: none; color: var(--green); }
     .control input { accent-color: var(--green); width: 100%; height: var(--target); padding: 0; margin: 0; }
     .control select {
       min-width: 0; width: 100%; background: var(--bg); min-height: var(--target); padding: 0 7px;
-      border: 1px solid var(--line); border-radius: var(--round-sm); font-size: 13px;
+      border: 1px solid var(--line); border-radius: var(--round-sm); font-size: 14px;
     }
-    .lab-footer { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
-    .lesson-links { margin-left: auto; display: flex; gap: 7px; }
     .notice { color: var(--ink-2); padding-bottom: 48px; }
 
-    /* Tooltip, detail drawer and references */
+    /* Lesson text: problem, reading guide, explanation, folded detail */
+    .lesson-text { max-width: 74ch; }
+    .lesson-text p, .lesson-text li { color: var(--ink-2); }
+    .lesson-text p { margin: 0 0 9px; }
+    .lesson-text ul, .lesson-text ol { margin: 0; padding-left: 21px; display: grid; gap: 6px; }
+    .block { margin-top: 22px; }
+    .block h3, .deep summary { font: 600 17px/1.3 var(--display); letter-spacing: -.01em; margin: 0 0 8px; color: var(--ink); }
+    .problem { margin: 0 0 16px; padding: 14px 16px; border-left: 3px solid var(--green); background: var(--green-soft); }
+    .problem h3 { margin-bottom: 6px; color: var(--green); }
+    .problem p { color: var(--ink); }
+    .problem p:last-child { margin-bottom: 0; }
+    .guide { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 28px; }
+    .example ol { counter-reset: none; }
+    .example li { font-variant-numeric: tabular-nums; }
+    .deep { margin-top: 14px; border-top: 1px solid var(--line); }
+    .deep summary { display: flex; align-items: center; justify-content: space-between; min-height: var(--target); margin: 0; padding-top: 10px; list-style: none; }
+    .deep summary::after { content: '+'; color: var(--ink-3); font-family: var(--mono); }
+    .deep[open] summary::after { content: '−'; }
+    .deep > div { padding: 4px 0 6px; }
+    .answer summary { min-height: var(--target); display: flex; align-items: center; color: var(--green); font-weight: 600; }
+    .lab-footer { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .lesson-links { margin-left: auto; display: flex; gap: 7px; }
+    .read-all[aria-pressed=true] { border-color: var(--green); color: var(--green); background: var(--green-soft); }
+
+    /* Tooltip and references */
     .tooltip {
       position: fixed; z-index: 9; max-width: min(300px, calc(100vw - 24px)); padding: 8px 12px;
       border: 1px solid var(--green-line); border-radius: var(--round-sm); color: var(--ink);
       background: var(--surface); box-shadow: var(--shadow); font-size: 13px; pointer-events: none;
     }
-    dialog {
-      position: fixed; inset: 0 0 0 auto; width: min(100%, 480px); max-width: 100%; height: 100dvh;
-      max-height: 100dvh; margin: 0; padding: var(--gap); border: 0; border-left: 1px solid var(--line);
-      background: var(--surface); color: var(--ink); box-shadow: var(--shadow); overscroll-behavior: contain;
-    }
-    dialog::backdrop { background: var(--scrim); }
-    .drawer-header { display: flex; align-items: start; justify-content: space-between; gap: 7px; }
-    .drawer-header h2 { font-size: 26px; }
-    .drawer-header .mono { margin: 0 0 7px; color: var(--green); }
-    .drawer-header .button { min-width: var(--target); }
-    .drawer-section { padding-top: 15px; margin-top: 16px; border-top: 1px solid var(--line); }
-    .drawer-section h3 { font-size: 16px; margin: 0 0 6px; }
-    .drawer-section p { margin: 0; color: var(--ink-2); }
-    .drawer-section summary, .sources summary { min-height: var(--target); padding-block: 10px; color: var(--green); font-weight: 600; }
     .sources { padding-bottom: 24px; color: var(--ink-2); font-size: 13px; }
+    .sources summary { min-height: var(--target); padding-block: 10px; color: var(--green); font-weight: 600; }
     .sources ul { margin: 0; padding-left: 20px; }
 
     @media (max-width: 760px) {
@@ -206,7 +229,10 @@
   <header class="bar">
     <div class="wrap">
       <a class="brand mono" href="../index.html"><span class="mark" aria-hidden="true"></span>vudat081299 / index</a>
-      <button class="button theme" id="theme" type="button" aria-label="Đổi giao diện sáng tối">◐</button>
+      <div class="bar-actions">
+        <button class="button read-all" id="read-all" type="button" aria-pressed="false" title="Mở mọi khối gập của bài để đọc trọn">Đọc liền</button>
+        <button class="button theme" id="theme" type="button" aria-label="Đổi giao diện sáng tối">◐</button>
+      </div>
     </div>
   </header>
 
@@ -214,7 +240,7 @@
     <div class="wrap hero">
       <p class="mono eyebrow" lang="en">Data &amp; AI / Visual Lab</p>
       <h1 lang="en">Probability &amp; Statistics</h1>
-      <p>Thay tham số, nhìn biểu đồ và nối kết quả với bài toán dữ liệu.</p>
+      <p>Mỗi bài mở bằng một bài toán cụ thể, rồi tới biểu đồ để kéo thử, cách đọc biểu đồ, lời giải thích và một ví dụ tính tay. Công thức đầy đủ, ứng dụng trong Data Science và câu tự kiểm nằm trong các khối gập cuối bài; nút Đọc liền mở tất cả.</p>
       <div class="course-links mono" id="course-links" hidden>
         <span id="course-count"></span>
         <a id="classification-link">TP · FP · TN · FN</a>
@@ -241,16 +267,32 @@
             <span class="priority" id="lesson-priority" hidden>Trọng tâm DS/ML</span>
           </div>
           <h2 id="lesson-title" tabindex="-1"><button class="term" id="term" type="button" aria-expanded="false" lang="en"></button></h2>
+          <p class="vi-name" id="lesson-vi"></p>
           <p class="synopsis" id="synopsis"></p>
         </header>
+        <section class="problem lesson-text" aria-labelledby="problem-title">
+          <h3 id="problem-title">Bài toán</h3>
+          <div id="problem"></div>
+        </section>
         <figure class="stage">
+          <ul class="legend" id="legend" aria-label="Chú giải biểu đồ"></ul>
           <canvas id="plot" role="img" aria-label="Biểu đồ mô phỏng" aria-describedby="synopsis"></canvas>
           <figcaption aria-live="polite"><dl class="readouts" id="metrics"></dl></figcaption>
         </figure>
         <div class="controls" id="controls"></div>
+        <div class="guide lesson-text">
+          <section class="block" aria-labelledby="read-title"><h3 id="read-title">Đọc biểu đồ</h3><ul id="read"></ul></section>
+          <section class="block" aria-labelledby="try-title"><h3 id="try-title">Thử</h3><ol id="try"></ol></section>
+        </div>
+        <section class="block lesson-text" aria-labelledby="explain-title"><h3 id="explain-title">Giải thích</h3><div id="explain"></div></section>
+        <section class="block example lesson-text" aria-labelledby="example-title"><h3 id="example-title">Ví dụ tính tay</h3><ol id="example"></ol></section>
+        <details class="deep lesson-text"><summary>Công thức và điều kiện</summary><div id="detail"></div></details>
+        <details class="deep lesson-text"><summary>Dùng trong Data Science và ML</summary><div id="use"></div></details>
+        <details class="deep lesson-text"><summary>Tự kiểm</summary>
+          <div><p id="question"></p><details class="answer" id="answer"><summary>Xem đáp án</summary><div id="answer-body"></div></details></div>
+        </details>
         <footer class="lab-footer">
-          <button class="button primary" id="learn" type="button">Tìm hiểu thêm <span aria-hidden="true">↗</span></button>
-          <button class="button" id="reset" type="button">Đặt lại</button>
+          <button class="button" id="reset" type="button">Đặt lại tham số</button>
           <nav class="lesson-links" aria-label="Chuyển bài học">
             <a class="button" id="previous">← Trước</a>
             <a class="button" id="next">Tiếp →</a>
@@ -275,22 +317,6 @@
   </main>
 
   <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
-  <dialog id="detail" aria-labelledby="detail-title">
-    <header class="drawer-header">
-      <div>
-        <p class="mono" id="detail-vi"></p>
-        <h2 id="detail-title" lang="en"></h2>
-      </div>
-      <form method="dialog"><button class="button" aria-label="Đóng phần giải thích" autofocus>×</button></form>
-    </header>
-    <section class="drawer-section"><h3>Cách đọc biểu đồ</h3><p id="detail-body"></p></section>
-    <section class="drawer-section"><h3>Ứng dụng trong Data Science và ML</h3><p id="detail-use"></p></section>
-    <section class="drawer-section">
-      <h3>Thử dự đoán</h3>
-      <p id="detail-question"></p>
-      <details id="answer"><summary>Xem đáp án</summary><p id="detail-answer"></p></details>
-    </section>
-  </dialog>
   <script>
 
     'use strict';
@@ -436,6 +462,8 @@
     const vertical = (plot, x, low, high, color = 'green') => plot.line([[x, low], [x, high]], color, dashed);
     const horizontal = (plot, y, low, high, color = 'ink-2') => plot.line([[low, y], [high, y]], color, dashed);
 
+    // Chart colours are theme tokens. A lab names them; the legend above the canvas uses the same names.
+    const chartColors = ['ink', 'ink-2', 'green', 'green-hi', 'line', 'surface', 'accent', 'blue'];
     function graphics(canvas) {
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
@@ -445,15 +473,16 @@
       const ctx = canvas.getContext('2d');
       ctx.scale(scale, scale);
       const css = getComputedStyle(canvas);
-      const colors = Object.fromEntries(['ink', 'ink-2', 'green', 'green-hi', 'line', 'surface'].map(key => [key, css.getPropertyValue('--' + key).trim()]));
+      const colors = Object.fromEntries(chartColors.map(key => [key, css.getPropertyValue('--' + key).trim()]));
+      const legendItems = [];
       function rect(x, y, w, h, color, alpha = 1) {
         ctx.globalAlpha = alpha;
         ctx.fillStyle = colors[color];
         ctx.fillRect(x, y, w, h);
         ctx.globalAlpha = 1;
       }
-      function text(value, x, y, { color = 'ink-2', size = 11, align = 'left' } = {}) {
-        ctx.font = '500 ' + size + 'px ' + css.getPropertyValue('--mono').trim();
+      function text(value, x, y, { color = 'ink-2', size = 12, align = 'left', weight = 500 } = {}) {
+        ctx.font = weight + ' ' + size + 'px ' + css.getPropertyValue('--mono').trim();
         ctx.fillStyle = colors[color];
         ctx.textAlign = align;
         ctx.textBaseline = 'middle';
@@ -493,11 +522,11 @@
         const y = value => bottom - (value - domainY[0]) * (bottom - top) / (domainY[1] - domainY[0]);
         for (const value of yTicks ?? ticks(domainY)) {
           path([[left, y(value)], [right, y(value)]], 'line', { lineWidth: 1 });
-          text(tick(value), left - 6, y(value), { align: 'right', size: 10 });
+          text(tick(value), left - 6, y(value), { align: 'right', size: 11 });
         }
         for (const value of xTicks ?? ticks(domainX, width < 420 ? 4 : 6)) {
           path([[x(value), top], [x(value), bottom]], 'line', { lineWidth: 1 });
-          text(tick(value), x(value), bottom + 13, { align: 'center', size: 10 });
+          text(tick(value), x(value), bottom + 13, { align: 'center', size: 11 });
         }
         path([[left, top], [left, bottom], [right, bottom]], 'ink-2', { lineWidth: 1 });
         if (yLabel) text(yLabel, left, top - 13);
@@ -523,7 +552,11 @@
           })
         };
       }
-      return { width, height, rect, text, path, dot, axes, plotBounds };
+      // legend([[colour, label, kind]]): kind is box, soft, line, dash or dot; drawn as HTML above the canvas.
+      function legend(items) {
+        for (const [color, label, kind = 'box'] of items) legendItems.push({ color, label, kind });
+      }
+      return { width, height, rect, text, path, dot, axes, plotBounds, legend, legendItems };
     }
 
     const slider = (key, label, value, min, max, step = 1, format = tick) => ({ key, label, value, min, max, step, format, type: 'slider' });
@@ -548,30 +581,52 @@
       return [['Mặt ngửa', heads + ' / ' + n], ['Tỷ lệ quan sát', percentage(heads / n)], ['Xác suất p (nét đứt)', percentage(p)]];
     }
 
+    // 100 emails: the filter moves 24 to the Spam folder; 16 are really spam; 12 are both.
+    const spamFolder = { spam: 12, normal: 12 };
+    const inbox = { spam: 4, normal: 72 };
     function conditionalPlot(g, { mode }) {
-      const groups = [
-        { count: 12, flagged: true, fraud: true }, { count: 12, flagged: true, fraud: false },
-        { count: 4, flagged: false, fraud: true }, { count: 72, flagged: false, fraud: false }
+      const blocks = [
+        { title: 'Thư mục Spam', ...spamFolder, columns: 6 },
+        { title: 'Hộp thư đến', ...inbox, columns: 10 }
       ];
-      const columns = 12;
-      const cell = Math.min(26, (g.width - 24) / columns, (g.height - 70) / 9);
-      const startX = (g.width - cell * columns) / 2;
-      const startY = 28;
-      let index = 0;
-      for (const group of groups) {
-        for (let i = 0; i < group.count; i++, index++) {
-          const x = startX + index % columns * cell;
-          const y = startY + Math.floor(index / columns) * cell;
-          const alpha = mode === 'flagged' && !group.flagged ? .18 : 1;
-          g.rect(x + 1, y + 1, cell - 3, cell - 3, group.flagged ? 'green-hi' : 'line', alpha * .38);
-          if (group.fraud) g.dot(x + cell / 2 - .5, y + cell / 2 - .5, cell * .2, 'ink', alpha);
+      // Side by side on wide canvases, stacked (Spam folder above inbox) on narrow ones.
+      const stacked = g.width < 520;
+      const gap = stacked ? 34 : 48;
+      const cell = stacked ? Math.min(30, (g.width - 24) / 10, (g.height - 40 - gap) / 12)
+        : Math.min(36, (g.width - 24 - gap) / 16, (g.height - 70) / 8);
+      const left = stacked ? (g.width - cell * 10) / 2 : (g.width - cell * 16 - gap) / 2;
+      let x0 = left;
+      let top = 34;
+      for (const [b, block] of blocks.entries()) {
+        const total = block.spam + block.normal;
+        const inScope = mode === 'all' || (mode === 'flagged' && b === 0);
+        g.text(block.title + ' · ' + total + ' email', x0, top - 16, { color: inScope ? 'ink' : 'ink-2', weight: 600 });
+        for (let i = 0; i < total; i++) {
+          const spam = i < block.spam;
+          const x = x0 + (i % block.columns) * cell;
+          const y = top + Math.floor(i / block.columns) * cell;
+          const lit = mode === 'spam' ? spam : inScope;
+          g.rect(x + 1.5, y + 1.5, cell - 3, cell - 3, b === 0 ? 'green-hi' : 'line', lit ? (b === 0 ? .3 : .75) : .12);
+          if (spam) g.dot(x + cell / 2, y + cell / 2, cell * .24, 'accent', lit ? 1 : .25);
         }
+        const h = Math.ceil(total / block.columns) * cell;
+        if (mode === 'flagged' && b === 0) {
+          const w = block.columns * cell;
+          g.path([[x0 - 3, top - 3], [x0 + w + 3, top - 3], [x0 + w + 3, top + h + 3], [x0 - 3, top + h + 3], [x0 - 3, top - 3]], 'green', { lineWidth: 2 });
+          if (stacked) g.text('mẫu số = 24', x0 + w + 10, top + h / 2, { color: 'green', size: 11 });
+          else g.text('mẫu số = 24 email', x0, top + h + 18, { color: 'green', size: 11 });
+        }
+        if (stacked) top += h + gap;
+        else x0 += block.columns * cell + gap;
       }
-      g.text('Chấm = gian lận  /  Ô xanh = gắn cờ', g.width / 2, startY + 9 * cell + 16, { align: 'center', size: 10 });
-      const visible = groups.filter(group => mode === 'all' || group.flagged);
-      const total = sum(visible.map(group => group.count));
-      const fraud = sum(visible.filter(group => group.fraud).map(group => group.count));
-      return [['Gian lận trong nhóm đang xem', fraud + ' / ' + total], ['Xác suất', percentage(fraud / total)]];
+      g.legend([['accent', 'Email spam thật', 'dot'], ['green-hi', 'Bộ lọc chuyển vào thư mục Spam', 'soft'], ['line', 'Bộ lọc để ở hộp thư đến']]);
+      const scopes = {
+        all: ['Cả 100 email', 16, 100, 'P(spam)'],
+        flagged: ['Chỉ email trong thư mục Spam', 12, 24, 'P(spam | vào Spam)'],
+        spam: ['Chỉ email spam thật', 12, 16, 'P(vào Spam | spam)']
+      };
+      const [scope, hit, total, symbol] = scopes[mode];
+      return [['Nhóm đang xét', scope], [symbol, hit + ' / ' + total], ['Xác suất', percentage(hit / total)]];
     }
 
     function bayesPlot(g, { prevalence, falseRate }) {
@@ -1818,7 +1873,7 @@
         render: coinPlot
       },
       'conditional-probability': {
-        controls: [select('mode', 'Tổng thể đang xét', 'all', { all: 'Tất cả giao dịch', flagged: 'Chỉ nhóm gắn cờ' })],
+        controls: [select('mode', 'Nhóm đang xét (mẫu số)', 'all', { all: 'Cả 100 email', flagged: 'Chỉ thư mục Spam', spam: 'Chỉ email spam thật' })],
         render: conditionalPlot
       },
       bayes: {
@@ -1919,11 +1974,10 @@
       }
     };
 
-    // Navigation, language tooltips and the detail drawer.
+    // Navigation, language tooltips, lesson text and the read-all switch.
     const byId = id => document.getElementById(id);
     const canvas = byId('plot');
     const tooltip = byId('tooltip');
-    const drawer = byId('detail');
     const mobile = matchMedia('(max-width: 760px)');
     const catalogue = [];
     const chapterNodes = [];
@@ -1945,7 +1999,15 @@
         frame = 0;
         if (!canvas.clientWidth) return;
         const { lesson } = catalogue[activeIndex];
-        const metrics = labs[lesson.id].render(graphics(canvas), state);
+        const g = graphics(canvas);
+        const metrics = labs[lesson.id].render(g, state);
+        byId('legend').replaceChildren(...g.legendItems.map(({ color, label, kind }) => {
+          const item = node('li');
+          const swatch = node('span', null, { class: 'swatch ' + kind, 'aria-hidden': 'true' });
+          swatch.style.setProperty('--c', 'var(--' + color + ')');
+          item.append(swatch, label);
+          return item;
+        }));
         const items = metrics.map(([label, value]) => {
           const item = node('div');
           item.append(node('dt', label), node('dd', value));
@@ -2081,7 +2143,6 @@
     function showLesson(index, focus = false) {
       if (index !== activeIndex) {
         hideTooltip();
-        if (drawer.open) drawer.close();
         catalogue[activeIndex]?.link.removeAttribute('aria-current');
         activeIndex = index;
         const { lesson, chapter, link, group } = catalogue[index];
@@ -2093,6 +2154,8 @@
         byId('term').textContent = lesson.name;
         byId('term').dataset.translation = lesson.vi;
         byId('synopsis').textContent = lesson.line;
+        byId('lesson-vi').textContent = lesson.vi;
+        renderLessonText(lesson);
         byId('lesson-priority').hidden = !lesson.focus;
         filterNavigation();
         canvas.setAttribute('aria-label', 'Biểu đồ mô phỏng ' + lesson.vi);
@@ -2114,15 +2177,43 @@
       if (location.hash !== hash) history.pushState(null, '', hash);
       showLesson(index, true);
     }
-    function openDrawer() {
-      hideTooltip();
-      const { lesson } = catalogue[activeIndex];
-      const fields = { 'detail-title': 'name', 'detail-vi': 'vi', 'detail-body': 'detail', 'detail-use': 'use', 'detail-question': 'question', 'detail-answer': 'answer' };
-      for (const [id, key] of Object.entries(fields)) byId(id).textContent = lesson[key];
-      byId('answer').open = false;
-      drawer.showModal();
-      drawer.scrollTop = 0;
+    // Text fields hold a string or a list of strings; lists become paragraphs or list items.
+    const asList = value => (Array.isArray(value) ? value : [value]).filter(Boolean);
+    function fillParagraphs(id, value) {
+      byId(id).replaceChildren(...asList(value).map(text => node('p', text)));
     }
+    function fillItems(id, value) {
+      const items = asList(value);
+      byId(id).replaceChildren(...items.map(text => node('li', text)));
+      byId(id).closest('section').hidden = !items.length;
+    }
+    function renderLessonText(lesson) {
+      fillParagraphs('problem', lesson.problem);
+      fillItems('read', lesson.read);
+      fillItems('try', lesson.try);
+      fillParagraphs('explain', lesson.explain);
+      byId('explain').closest('section').hidden = !asList(lesson.explain).length;
+      fillItems('example', lesson.example);
+      fillParagraphs('detail', lesson.detail);
+      fillParagraphs('use', lesson.use);
+      byId('question').textContent = lesson.question;
+      fillParagraphs('answer-body', lesson.answer);
+      byId('answer').open = false;
+      applyReadAll();
+    }
+    const readAllKey = 'probability-read-all';
+    function readAllOn() {
+      try { return localStorage.getItem(readAllKey) === '1'; } catch { return false; }
+    }
+    function applyReadAll() {
+      const on = readAllOn();
+      byId('read-all').setAttribute('aria-pressed', String(on));
+      for (const block of document.querySelectorAll('#lab details.deep')) block.open = on;
+    }
+    byId('read-all').addEventListener('click', () => {
+      try { localStorage.setItem(readAllKey, readAllOn() ? '0' : '1'); } catch {}
+      applyReadAll();
+    });
     function hideTooltip() {
       if (tooltipTarget) {
         tooltipTarget.removeAttribute('aria-describedby');
@@ -2197,12 +2288,6 @@
     addEventListener('resize', hideTooltip);
     byId('lesson-search').addEventListener('input', filterNavigation);
     byId('focus-filter').addEventListener('change', filterNavigation);
-    byId('learn').addEventListener('click', openDrawer);
-    drawer.addEventListener('click', event => {
-      if (event.target !== drawer) return;
-      const bounds = drawer.getBoundingClientRect();
-      if (event.clientX < bounds.left || event.clientX > bounds.right) drawer.close();
-    });
     byId('reset').addEventListener('click', () => {
       buildControls(labs[catalogue[activeIndex].lesson.id]);
       frameRender();

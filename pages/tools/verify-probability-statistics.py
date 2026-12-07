@@ -21,7 +21,9 @@ const chapters = JSON.parse(process.env.PS_LESSONS);
 const lessons = chapters.flatMap(chapter => chapter.lessons);
 assert.deepEqual(lessons.map(lesson => lesson.id).sort(), Object.keys(labs).sort());
 for (const lesson of lessons) {
-  for (const field of ['name', 'vi', 'line', 'detail', 'use', 'question', 'answer']) assert.ok(lesson[field]?.trim());
+  // A text field is a string or a list of strings.
+  const filled = value => (Array.isArray(value) ? value.length && value.every(filled) : typeof value === 'string' && value.trim());
+  for (const field of ['name', 'vi', 'line', 'detail', 'use', 'question', 'answer']) assert.ok(filled(lesson[field]), lesson.id + ' ' + field);
 }
 function near(actual, expected, tolerance = 1e-8) {
   assert.ok(Math.abs(actual - expected) < tolerance, actual + ' != ' + expected);
@@ -80,7 +82,9 @@ const sample = (id, patch = {}) => {
   return Object.fromEntries(lab.render(graphics(canvasAt(258)), { ...defaults, ...patch }));
 };
 assert.equal(sample('binomial', {n: 1, p: .5})['Cột cao nhất'], 'k = 0 và 1 · 50,0%');
+assert.equal(sample('conditional-probability', {mode: 'all'})['Xác suất'], '16,0%');
 assert.equal(sample('conditional-probability', {mode: 'flagged'})['Xác suất'], '50,0%');
+assert.equal(sample('conditional-probability', {mode: 'spam'})['Xác suất'], '75,0%');
 assert.equal(sample('roc-pr', {threshold: 1}).Precision, 'Không xác định');
 assert.equal(sample('roc-pr', {threshold: 0, balance: '49'}).Precision, '2,0%');
 assert.equal(sample('statistical-power', {delta: .7, n: 100}).Power, '>99,9%');

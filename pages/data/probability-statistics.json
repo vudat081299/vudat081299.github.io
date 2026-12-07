@@ -99,12 +99,50 @@
         "id": "conditional-probability",
         "name": "Conditional Probability",
         "vi": "Xác suất có điều kiện",
-        "line": "Khi biết giao dịch bị gắn cờ, chỉ lấy nhóm bị gắn cờ làm mẫu số.",
-        "detail": "Gọi F là gian lận và C là bị gắn cờ. P(F | C) = P(F ∩ C) / P(C), với P(C) > 0. Mỗi ô trong hình là một giao dịch. Chọn ‘Chỉ nhóm gắn cờ’ để thấy mẫu số thu hẹp. Khi P(F | C) = P(F), hai biến cố độc lập.",
-        "use": "Precision ước lượng P(F | C) trên tập đánh giá phù hợp. Recall dùng điều kiện ngược lại, P(C | F), với mẫu số là nhóm gian lận.",
-        "question": "Nếu có 16 giao dịch gian lận và 24 giao dịch bị gắn cờ, trong đó 12 thuộc cả hai nhóm, P(F | C) bằng bao nhiêu?",
-        "answer": "12/24 = 50%. Xác suất theo chiều ngược lại là 12/16 = 75%.",
-        "focus": true
+        "line": "Xác suất có điều kiện là đếm lại trong một nhóm nhỏ hơn: điều kiện quyết định mẫu số.",
+        "detail": [
+          "Định nghĩa: P(A | B) = P(A ∩ B) / P(B), chỉ xác định khi P(B) > 0. Với số đếm trên một tổng thể hữu hạn, chia tử và mẫu cho cùng tổng số: P(A | B) = |A ∩ B| / |B|.",
+          "Quy tắc nhân suy ra từ định nghĩa: P(A ∩ B) = P(A | B) · P(B) = P(B | A) · P(A). Từ đây ra định lý Bayes ở bài sau.",
+          "Nếu P(A | B) = P(A) thì biết B không đổi gì về A: hai biến cố độc lập. Ở đây 50% ≠ 16% nên \"là spam\" và \"bị chuyển vào Spam\" phụ thuộc nhau, đúng như mong đợi ở một bộ lọc có ích."
+        ],
+        "use": [
+          "Precision của một bộ phân loại là P(nhãn thật dương | mô hình báo dương), mẫu số là các mẫu mô hình báo dương. Recall là P(mô hình báo dương | nhãn thật dương), mẫu số là các mẫu dương thật. Ví dụ trên có precision 50%, recall 75%.",
+          "Khi đọc một chỉ số dạng tỷ lệ, câu đầu tiên cần hỏi là: mẫu số là nhóm nào."
+        ],
+        "question": "Hệ thống chống gian lận gắn cờ (đánh dấu nghi ngờ) 40 giao dịch trong 1.000 giao dịch. Có 20 giao dịch gian lận thật, 15 trong đó bị gắn cờ. Tính P(gian lận | bị gắn cờ) và P(bị gắn cờ | gian lận).",
+        "answer": [
+          "P(gian lận | bị gắn cờ) = 15/40 = 37,5%: mẫu số là 40 giao dịch bị gắn cờ.",
+          "P(bị gắn cờ | gian lận) = 15/20 = 75%: mẫu số là 20 giao dịch gian lận. Hai số khác nhau vì mẫu số khác nhau."
+        ],
+        "focus": true,
+        "problem": [
+          "Hộp thư nhận 100 email. Bộ lọc spam tự động chuyển 24 email vào thư mục Spam, 76 email còn lại để ở hộp thư đến. Kiểm tra từng email thì thấy 16 email thật sự là spam; 12 trong số đó nằm trong thư mục Spam, 4 lọt ra hộp thư đến.",
+          "Mở thư mục Spam, chọn ngẫu nhiên một email. Khả năng nó thật sự là spam là bao nhiêu? Câu trả lời không phải 16% (tỷ lệ spam trong cả hộp thư), cũng không phải 75% (tỷ lệ spam bị bắt). Bài này chỉ ra vì sao."
+        ],
+        "read": [
+          "Mỗi ô là một email. Khối trái là 24 email bộ lọc chuyển vào thư mục Spam, khối phải là 76 email ở hộp thư đến.",
+          "Chấm cam đánh dấu email thật sự là spam: 12 chấm ở khối trái, 4 chấm ở khối phải.",
+          "Ô sáng là nhóm đang xét, tức mẫu số; ô mờ bị loại khỏi phép đếm.",
+          "Dòng số dưới hình ghi số đếm và xác suất của nhóm đang xét."
+        ],
+        "try": [
+          "Để \"Cả 100 email\": 16 chấm trên 100 ô, P(spam) = 16%. Đây là xác suất khi chưa biết gì về email.",
+          "Chọn \"Chỉ thư mục Spam\": khối phải mờ đi, mẫu số còn 24. Trong đó 12 ô có chấm, nên P(spam | vào Spam) = 12/24 = 50%.",
+          "Chọn \"Chỉ email spam thật\": chỉ 16 ô có chấm còn sáng. 12 trong số đó nằm ở khối trái, nên P(vào Spam | spam) = 12/16 = 75%. Cùng tử số 12, đổi mẫu số thì đổi câu hỏi."
+        ],
+        "explain": [
+          "\"Biết rằng email nằm trong thư mục Spam\" nghĩa là ta không còn xét cả 100 email nữa, chỉ xét 24 email ấy. Xác suất có điều kiện là tỷ lệ đếm lại bên trong nhóm đã thu hẹp.",
+          "Ký hiệu P(A | B) đọc là \"xác suất A khi biết B\". B là điều kiện, quyết định mẫu số; A là điều ta hỏi, nằm ở tử số và phải thuộc nhóm B.",
+          "Đổi chỗ A và B là đổi hẳn câu hỏi. P(spam | vào Spam) = 50% trả lời \"email trong thư mục Spam có đáng tin là spam không\". P(vào Spam | spam) = 75% trả lời \"bộ lọc bắt được bao nhiêu phần spam\". Nhầm hai số này là lỗi phổ biến nhất của chủ đề."
+        ],
+        "example": [
+          "Đặt S = \"email là spam thật\", F = \"bộ lọc chuyển vào thư mục Spam\".",
+          "Đếm từ bảng: |F| = 24, |S| = 16, |S ∩ F| = 12 (vừa là spam vừa bị chuyển vào Spam).",
+          "P(S | F) = |S ∩ F| / |F| = 12 / 24 = 0,5.",
+          "P(F | S) = |S ∩ F| / |S| = 12 / 16 = 0,75.",
+          "So với P(S) = 16 / 100 = 0,16: biết email nằm trong thư mục Spam làm khả năng nó là spam tăng từ 16% lên 50%."
+        ],
+        "tags": "conditional spam filter precision recall"
       },
       {
         "id": "independence",
