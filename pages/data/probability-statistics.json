@@ -1,18 +1,99 @@
 [
   {
-    "name": "Probability",
-    "vi": "Xác suất",
-    "goal": "Từ phép thử tới xác suất có điều kiện.",
+    "name": "Data & Descriptive Statistics",
+    "vi": "Dữ liệu và thống kê mô tả",
+    "goal": "Đặt đúng tổng thể, nhìn mẫu và đọc các số tóm tắt.",
     "lessons": [
       {
-        "id": "law-of-large-numbers",
-        "name": "Law of Large Numbers",
-        "vi": "Luật số lớn",
-        "line": "Với các lần tung độc lập cùng xác suất p, tỷ lệ mặt ngửa tiến về p khi số lần tung tăng.",
-        "detail": "Điểm thứ t là số mặt ngửa trong t lần đầu chia cho t. Mỗi lần tung độc lập và có cùng xác suất p, nên tỷ lệ tích lũy hội tụ về p khi t tăng. Trong một đoạn của lần mô phỏng, đường vẫn có thể đi xa p trở lại.",
-        "use": "Monte Carlo lấy trung bình nhiều lần mô phỏng độc lập để xấp xỉ xác suất hoặc kỳ vọng. Lấy thêm mẫu giảm nhiễu mô phỏng. Độ đúng của mô hình sinh dữ liệu cần được kiểm riêng.",
-        "question": "Nếu 20 lần đầu ra ít mặt ngửa, lần thứ 21 có dễ ra mặt ngửa hơn không?",
-        "answer": "Xác suất vẫn là p vì các lần tung độc lập."
+        "id": "sampling-bias",
+        "name": "Population, Sampling & Selection Bias",
+        "vi": "Tổng thể, lấy mẫu và thiên lệch chọn mẫu",
+        "line": "Mẫu lớn giảm nhiễu, còn cách chọn mẫu quyết định ta đang đo tổng thể nào.",
+        "detail": "Mô phỏng hai nhóm có tỷ lệ chuyển đổi 10% và 30%. Mẫu đại diện dùng tỷ trọng B 65% như tổng thể. Mẫu lệch tuyển B với tỷ trọng 89%. Các lượt rút có hoàn lại và ngẫu nhiên theo cơ chế đã chọn. Dịch n để xem mẫu lớn hội tụ về kỳ vọng của cơ chế lấy mẫu, có thể khác tỷ lệ toàn bộ.",
+        "use": "Kiểm tra train và test có đại diện cho người dùng thực. Khi phân tầng khác tỷ trọng tổng thể, cân nhắc trọng số nếu biết cách lấy mẫu.",
+        "question": "Mẫu lệch tăng từ 50 lên 1.000 có tự hết thiên lệch không?",
+        "answer": "Không. Nó đo chính xác hơn phân phối đã bị chọn lệch.",
+        "tags": "sampling population strata i.i.d.",
+        "focus": true
+      },
+      {
+        "id": "descriptive-statistics",
+        "name": "Descriptive Statistics",
+        "vi": "Thống kê mô tả",
+        "line": "Di chuyển một điểm cực trị để so Mean, Median, Standard Deviation và IQR.",
+        "detail": "Mean chia tổng cho n, Median là phân vị 50%, IQR = Q3−Q1. Sample variance chia tổng bình phương độ lệch quanh mean cho n−1, cho ước lượng phương sai không chệch khi các quan sát i.i.d. có phương sai hữu hạn. Sample SD là căn của phương sai mẫu.",
+        "use": "Với latency, xem Median và các percentile cao. Median và IQR cũng dùng để scale đặc trưng có đuôi mạnh.",
+        "question": "Khi một điểm tăng rất mạnh, Mean hay Median thường đổi nhiều hơn?",
+        "answer": "Mean vì dùng độ lớn của giá trị. Median chủ yếu dựa vào thứ tự.",
+        "tags": "variance summary quantiles",
+        "focus": true
+      },
+      {
+        "id": "ecdf",
+        "name": "Quantiles & Empirical CDF",
+        "vi": "Phân vị và hàm phân phối thực nghiệm",
+        "line": "ECDF tại x là tỷ lệ quan sát không vượt x, còn quantile đi từ tỷ lệ về ngưỡng.",
+        "detail": "Mỗi quan sát làm ECDF nhảy 1/n. Các quan sát trùng nhau tạo bước lớn hơn. Demo lấy phân vị q ở hạng ceil(nq), tức giá trị đầu tiên đạt ECDF ít nhất q. Phần mềm có thể dùng nội suy theo quy ước khác. Với n chẵn, phân vị 50 theo quy ước này có thể khác median lấy trung bình hai phần tử giữa.",
+        "use": "p95 và p99 giúp đọc SLA. ECDF so được hai nhóm mà không cần chọn độ rộng cột.",
+        "question": "ECDF tại 250 ms bằng 0,95 có nghĩa gì?",
+        "answer": "95% quan sát trong mẫu không vượt 250 ms.",
+        "tags": "p95 p99 percentile",
+        "focus": true
+      },
+      {
+        "id": "distribution-moments",
+        "name": "Moments, Skewness & Kurtosis",
+        "vi": "Moment, độ lệch và độ nhọn",
+        "line": "Moment bậc ba nhạy với sự bất đối xứng, còn bậc bốn nhạy với điểm xa tâm.",
+        "detail": "Dùng mᵣ = Σ(xᵢ−x̄)ʳ/n. Skewness bằng m₃/m₂³ᐟ², excess kurtosis bằng m₄/m₂²−3. Mỗi số nhạy với ngoại lệ và thay đổi từ mẫu này sang mẫu khác. Đường dọc đánh dấu điểm đang điều chỉnh. Phân phối chuẩn có excess kurtosis bằng 0. Phân phối đuôi rất dày có thể không có moment bậc ba hoặc bốn.",
+        "use": "Đọc cùng histogram để chẩn đoán đuôi dày và quyết định có cần estimator robust.",
+        "question": "Skewness bằng 0 có đảm bảo đuôi mỏng không?",
+        "answer": "Không. Hai đuôi dày đối xứng có thể triệt tiêu ở moment bậc ba.",
+        "tags": "moments skew kurtosis",
+        "focus": false
+      },
+      {
+        "id": "missing-data",
+        "name": "Missing Data Mechanisms",
+        "vi": "Cơ chế dữ liệu bị thiếu",
+        "line": "Ẩn dữ liệu theo ba cơ chế để thấy việc bỏ hàng thiếu làm thay đổi kết quả thế nào.",
+        "detail": "Demo biết nhóm thiết bị X và độ trễ Y trước khi che dữ liệu. MCAR dùng cùng xác suất thiếu. Trong chế độ MAR, xác suất thiếu có thể khác theo nhóm X đã quan sát. Nếu biết X thì Y không làm đổi xác suất thiếu. MNAR còn phụ thuộc Y bị ẩn. So số đếm thật và số đếm còn thấy. Dữ liệu đã thiếu thường không tự phân biệt được MAR và MNAR.",
+        "use": "Fit bộ điền dữ liệu trên train. Xem quá trình ghi log và dùng phân tích độ nhạy khi giả định thiếu có thể sai.",
+        "question": "Nếu sau khi biết loại thiết bị, xác suất mất log không còn phụ thuộc độ trễ thì khớp cơ chế nào?",
+        "answer": "MAR trong mô hình của bài.",
+        "tags": "MCAR MAR MNAR imputation",
+        "focus": true
+      }
+    ]
+  },
+  {
+    "name": "Probability",
+    "vi": "Xác suất",
+    "goal": "Đếm kết quả, ghép biến cố và cập nhật khi biết thông tin.",
+    "lessons": [
+      {
+        "id": "event-algebra",
+        "name": "Sample Space & Event Algebra",
+        "vi": "Không gian mẫu và phép toán biến cố",
+        "line": "Đếm hợp, giao và phần bù trên không gian của hai xúc xắc công bằng độc lập.",
+        "detail": "Mỗi ô là một trong 36 cặp đồng xác suất. A là lần thứ nhất ≤3, B là tổng ≥8. P(A∪B)=P(A)+P(B)−P(A∩B), vì giao đã bị cộng hai lần. Aᶜ gồm các ô ngoài A.",
+        "use": "Khi kết hợp hai luật cảnh báo, phải trừ phần giao để đếm số sự kiện khác nhau.",
+        "question": "P(A)=0,5, P(B)=0,4 và P(A∩B)=0,2. P(A∪B) bằng bao nhiêu?",
+        "answer": "0,7.",
+        "tags": "union intersection complement",
+        "focus": false
+      },
+      {
+        "id": "combinatorics",
+        "name": "Counting, Permutations & Combinations",
+        "vi": "Quy tắc đếm, hoán vị và tổ hợp",
+        "line": "Cùng chọn k từ n, số cách thay đổi khi thứ tự có ý nghĩa.",
+        "detail": "Chọn k không lặp có n(n−1)…(n−k+1) thứ tự. Khi bỏ thứ tự, chia cho k! vì mỗi nhóm có k! cách xếp. C(n,k)=n!/[k!(n−k)!]. Kéo n và k để xem khoảng cách.",
+        "use": "C(n,k) xuất hiện trong Binomial và số cách đổi nhãn trong kiểm định hoán vị.",
+        "question": "Chọn trưởng nhóm và thư ký từ 4 người có mấy cách?",
+        "answer": "4×3=12 vì hai vai trò khác nhau.",
+        "tags": "factorial nCr nPr",
+        "focus": false
       },
       {
         "id": "conditional-probability",
@@ -22,7 +103,32 @@
         "detail": "Gọi F là gian lận và C là bị gắn cờ. P(F | C) = P(F ∩ C) / P(C), với P(C) > 0. Mỗi ô trong hình là một giao dịch. Chọn ‘Chỉ nhóm gắn cờ’ để thấy mẫu số thu hẹp. Khi P(F | C) = P(F), hai biến cố độc lập.",
         "use": "Precision ước lượng P(F | C) trên tập đánh giá phù hợp. Recall dùng điều kiện ngược lại, P(C | F), với mẫu số là nhóm gian lận.",
         "question": "Nếu có 16 giao dịch gian lận và 24 giao dịch bị gắn cờ, trong đó 12 thuộc cả hai nhóm, P(F | C) bằng bao nhiêu?",
-        "answer": "12/24 = 50%. Xác suất theo chiều ngược lại là 12/16 = 75%."
+        "answer": "12/24 = 50%. Xác suất theo chiều ngược lại là 12/16 = 75%.",
+        "focus": true
+      },
+      {
+        "id": "independence",
+        "name": "Independence & Mutual Exclusivity",
+        "vi": "Độc lập và xung khắc",
+        "line": "Độc lập giữ P(B khi biết A) bằng P(B), còn xung khắc làm giao rỗng.",
+        "detail": "Hai nhóm A và phần bù có cùng kích thước. Tỷ lệ B chung là trung bình hai nhóm. Khi hai tỷ lệ bằng nhau, biết A không đổi xác suất B. Hai biến cố xung khắc có xác suất dương sẽ phụ thuộc.",
+        "use": "Naive Bayes dùng giả định độc lập có điều kiện theo lớp. Lượt sử dụng của cùng người thường phụ thuộc.",
+        "question": "A và B đều có xác suất dương, nhưng giao rỗng. Chúng có độc lập không?",
+        "answer": "Không. Xác suất giao bằng 0 còn tích hai xác suất dương.",
+        "tags": "iid mutually exclusive",
+        "focus": false
+      },
+      {
+        "id": "total-probability",
+        "name": "Law of Total Probability",
+        "vi": "Công thức xác suất toàn phần",
+        "line": "Tỷ lệ toàn bộ là trung bình có trọng số của tỷ lệ trong các nhóm bao phủ tổng thể.",
+        "detail": "P(event)=P(A)P(event khi biết A)+P(B)P(event khi biết B) khi A và B tạo một phân hoạch. Hai thanh đầu là hai đóng góp. Bayes chia đóng góp của nhánh cần tìm cho tổng các đóng góp.",
+        "use": "KPI toàn bộ có thể đổi do tỷ trọng thiết bị, dù kết quả trong từng nhóm đều giữ nguyên.",
+        "question": "A 10%, B 30%, B chiếm 25%. Tỷ lệ chung?",
+        "answer": "15%.",
+        "tags": "total probability partition",
+        "focus": false
       },
       {
         "id": "bayes",
@@ -32,15 +138,28 @@
         "detail": "Với tỷ lệ gian lận p, độ nhạy cố định 90% và tỷ lệ gắn cờ nhầm f, trong 100.000 giao dịch ta kỳ vọng có 100.000 × p × 0,9 cảnh báo đúng và 100.000 × (1−p) × f cảnh báo sai. Chia cảnh báo đúng cho tổng cảnh báo để có P(gian lận | gắn cờ). Mỗi thanh lấy nhóm đang xét làm 100%.",
         "use": "Khi triển khai ở thị trường có gian lận hiếm hơn, precision có thể giảm dù recall và false-positive rate giữ nguyên. Dữ liệu mới cũng có thể làm thay đổi cả hai tỷ lệ có điều kiện ấy.",
         "question": "Giữ độ nhạy và tỷ lệ gắn cờ nhầm, giảm tỷ lệ gian lận khiến precision đổi thế nào?",
-        "answer": "Precision giảm vì phần cảnh báo đúng nhỏ đi, trong khi nhóm giao dịch hợp lệ chiếm tỷ trọng lớn hơn."
+        "answer": "Precision giảm vì phần cảnh báo đúng nhỏ đi, trong khi nhóm giao dịch hợp lệ chiếm tỷ trọng lớn hơn.",
+        "focus": true
       }
     ]
   },
   {
     "name": "Random Variables & Distributions",
     "vi": "Biến ngẫu nhiên và phân phối",
-    "goal": "Chuyển kết quả phép thử thành số và đọc xác suất từ phân phối.",
+    "goal": "Từ một phép thử đến mô hình số đếm, thời gian và nhiều biến.",
     "lessons": [
+      {
+        "id": "random-variable",
+        "name": "Random Variable, Bernoulli & PMF",
+        "vi": "Biến ngẫu nhiên, Bernoulli và hàm khối xác suất",
+        "line": "Bernoulli gán 1 cho thành công và 0 cho kết quả còn lại.",
+        "detail": "P(X=1)=p và P(X=0)=1−p. Hai cột tạo toàn bộ PMF và cộng lại bằng 1. Tổng các Bernoulli độc lập cùng p có phân phối Binomial.",
+        "use": "Nhãn nhị phân và lượt chuyển đổi bắt đầu từ Bernoulli. Logistic Regression cho p phụ thuộc đặc trưng.",
+        "question": "Đổi định nghĩa thành công thành thất bại thì p đổi ra sao?",
+        "answer": "p mới bằng 1−p cũ.",
+        "tags": "discrete RV indicator",
+        "focus": false
+      },
       {
         "id": "binomial",
         "name": "Binomial Distribution",
@@ -49,7 +168,8 @@
         "detail": "Biến ngẫu nhiên K đếm số lần thành công. Một thứ tự cụ thể có k lần thành công mang xác suất pᵏ(1−p)ⁿ⁻ᵏ. Nhân với số cách đặt k lần thành công vào n vị trí để được P(K = k). Tổng chiều cao các cột PMF bằng 1.",
         "use": "Mô hình hóa số chuyển đổi trong n phiên độc lập cùng tỷ lệ chuyển đổi. Người dùng quay lại nhiều lần hoặc xác suất mỗi phiên khác nhau có thể làm giả định nhị thức không còn phù hợp.",
         "question": "Với n = 2 và p = 0,5, cột K = 1 cao bao nhiêu?",
-        "answer": "0,5. Hai chuỗi thành công–thất bại và thất bại–thành công đều có xác suất 0,25."
+        "answer": "0,5. Hai chuỗi thành công–thất bại và thất bại–thành công đều có xác suất 0,25.",
+        "focus": true
       },
       {
         "id": "expectation-variance",
@@ -59,7 +179,44 @@
         "detail": "Kỳ vọng là trung bình có trọng số xác suất. Phương sai là kỳ vọng của bình phương khoảng cách tới tâm. Với K nhị thức, E[K] = np và Var(K) = np(1−p). Dải tô kéo dài một độ lệch chuẩn quanh tâm, với độ lệch chuẩn bằng căn phương sai. Dải này không mang một xác suất cố định.",
         "use": "Kỳ vọng đi vào expected loss. Độ lệch chuẩn có cùng đơn vị với dữ liệu và được dùng trong standardization. Ước lượng trung bình và độ lệch chuẩn từ tập train.",
         "question": "Với cùng n, p = 0,1 và p = 0,9 tạo hai phân phối giống nhau về đại lượng nào?",
-        "answer": "Phương sai bằng nhau vì p(1−p) bằng nhau. Kỳ vọng thay đổi từ 0,1n sang 0,9n."
+        "answer": "Phương sai bằng nhau vì p(1−p) bằng nhau. Kỳ vọng thay đổi từ 0,1n sang 0,9n.",
+        "focus": true
+      },
+      {
+        "id": "waiting-counts",
+        "name": "Geometric & Negative Binomial",
+        "vi": "Phân phối hình học và nhị thức âm",
+        "line": "Đếm số lần thử cần chờ tới lần thành công thứ r.",
+        "detail": "K đếm cả lần thử thành công cuối. P(K=k)=C(k−1,r−1)pʳ(1−p)ᵏ⁻ʳ với các lượt độc lập cùng p và k≥r. Khi r=1, đây là Geometric. Đuôi quá khung vẽ được báo riêng.",
+        "use": "Mô hình số lần retry. Một tham số hóa Negative Binomial khác dùng cho dữ liệu đếm có variance lớn hơn mean.",
+        "question": "r=1 và p=0,2. Xác suất thành công đầu ở lần 3?",
+        "answer": "0,8²×0,2=0,128.",
+        "tags": "retry waiting",
+        "focus": false
+      },
+      {
+        "id": "hypergeometric",
+        "name": "Hypergeometric Distribution",
+        "vi": "Phân phối siêu bội",
+        "line": "Khi rút không hoàn lại, mỗi lần lấy có thể đổi tỷ lệ thành công còn lại.",
+        "detail": "Với N=30, m phần tử thành công, mẫu n và k thành công, có C(m,k)C(N−m,n−k) mẫu thuận lợi trong C(N,n) mẫu. Binomial cùng tỷ lệ m/N được vẽ nét đứt để so.",
+        "use": "Kiểm batch hữu hạn. Cùng mô hình xuất hiện trong Fisher exact test với tổng hàng và cột cố định.",
+        "question": "Nếu rút hết cả 30 phần tử, K còn dao động không?",
+        "answer": "Không. K luôn bằng m.",
+        "tags": "without replacement Fisher",
+        "focus": false
+      },
+      {
+        "id": "poisson",
+        "name": "Poisson Distribution",
+        "vi": "Phân phối Poisson",
+        "line": "Poisson mô hình số sự kiện trong một khoảng, với mean và variance cùng bằng λ.",
+        "detail": "P(K=k)=e⁻λ λᵏ/k!. Trong Poisson process tốc độ không đổi, λ bằng tốc độ nhân exposure. Đuôi ngoài khung được tính riêng.",
+        "use": "Dùng cho số sự kiện trên exposure. Khi variance vượt mean đáng kể, xem lại giả định hoặc thử Negative Binomial.",
+        "question": "Tốc độ 4 sự kiện/giờ thì λ trong 30 phút bằng bao nhiêu?",
+        "answer": "2 khi tốc độ giữ nguyên.",
+        "tags": "rate counts exposure",
+        "focus": false
       },
       {
         "id": "normal-distribution",
@@ -69,7 +226,8 @@
         "detail": "Đường cong là probability density function (PDF). Tổng diện tích bằng 1. Tăng σ làm đường trải rộng và đỉnh thấp đi. Hai mép dải tô tại μ − σ và μ + σ kẹp khoảng 68,27% xác suất với mọi μ và σ > 0 trong mô hình chuẩn.",
         "use": "Phân phối chuẩn thường dùng để mô hình hóa sai số hoặc xấp xỉ phân phối lấy mẫu. Dữ liệu đếm, lệch mạnh hoặc có đuôi dày có thể cần mô hình khác.",
         "question": "Tăng σ gấp đôi thì xác suất giữa μ − σ và μ + σ đổi thế nào?",
-        "answer": "Vẫn khoảng 68,27%. Hai đầu mút chuyển ra xa theo đúng tỷ lệ σ."
+        "answer": "Vẫn khoảng 68,27%. Hai đầu mút chuyển ra xa theo đúng tỷ lệ σ.",
+        "focus": true
       },
       {
         "id": "pdf-cdf",
@@ -79,14 +237,87 @@
         "detail": "Demo dùng phân phối chuẩn tắc μ = 0 và σ = 1. PDF cho mật độ. CDF cho F(x) = P(X ≤ x). Kéo x để xem cùng một xác suất dưới dạng diện tích và độ cao. Số hiển thị tính cả đuôi bên trái ngoài khung vẽ. Với biến liên tục, xác suất đúng một giá trị bằng 0.",
         "use": "CDF chuyển một ngưỡng điểm thành tỷ lệ nằm dưới ngưỡng. Đảo CDF để tìm percentile như p95 của độ trễ, từ một mô hình phù hợp hoặc từ dữ liệu thực nghiệm.",
         "question": "Tính P(−1 < X ≤ 1) từ CDF bằng phép gì?",
-        "answer": "Lấy F(1) − F(−1), xấp xỉ 0,8413 − 0,1587 = 0,6826."
+        "answer": "Lấy F(1) − F(−1), xấp xỉ 0,8413 − 0,1587 = 0,6826.",
+        "focus": true
+      },
+      {
+        "id": "continuous-families",
+        "name": "Uniform, Exponential & Gamma",
+        "vi": "Phân phối đều, mũ và Gamma",
+        "line": "So ba họ mật độ để thấy cơ chế sinh thời gian chờ tạo dạng khác nhau.",
+        "detail": "Uniform(0,6) có mật độ không đổi trong đoạn. Exponential(rate λ) là thời gian chờ sự kiện đầu của Poisson process. Gamma với shape k nguyên là tổng k thời gian chờ mũ độc lập và có mean k/λ. Xác suất đọc bằng diện tích, và hình có thể cắt đuôi dài.",
+        "use": "Gamma linh hoạt cho dữ liệu dương lệch phải. Exponential ngầm giả định hazard không đổi.",
+        "question": "Nếu λ=2 mỗi giờ, thời gian chờ sự kiện đầu trung bình?",
+        "answer": "0,5 giờ.",
+        "tags": "gamma exponential erlang",
+        "focus": false
+      },
+      {
+        "id": "transformation",
+        "name": "Transformations, Z-score & Lognormal",
+        "vi": "Biến đổi, chuẩn hóa và log-chuẩn",
+        "line": "Standardization đổi tâm và đơn vị, còn log có thể đổi cả hình dạng phân phối.",
+        "detail": "Dữ liệu gốc là exp(Z) với Z chuẩn. Z-score trừ mean, chia sample SD và giữ hình dạng. Log của exp(Z) trả lại Z. So histogram và thống kê trong ba chế độ.",
+        "use": "Fit scaler trên train. Log phù hợp với đặc trưng dương sinh theo cơ chế nhân. Khi đổi thang dự đoán ngược, kỳ vọng cần xử lý riêng.",
+        "question": "Z-score có làm dữ liệu lệch phải thành chuẩn không?",
+        "answer": "Không. Đó là biến đổi tuyến tính.",
+        "tags": "scaler standardize lognormal",
+        "focus": true
+      },
+      {
+        "id": "joint-distributions",
+        "name": "Joint, Marginal & Conditional Distributions",
+        "vi": "Phân phối đồng thời, biên và có điều kiện",
+        "line": "Cộng ô để lấy phân phối biên, rồi chuẩn hóa một nhóm để lấy phân phối có điều kiện.",
+        "detail": "Hai biến nhị phân có bốn ô xác suất chung. Phân phối biên của Y cộng theo X. Phân phối Y khi biết X=1 lấy hàng X=1 chia tổng hàng 0,4. Thay P(Y=1 khi biết X=1) để xem cả ba thay đổi.",
+        "use": "Phân phối biên có thể che khác biệt giữa nhóm đặc trưng. Xem cả joint và conditional trước khi quyết định mô hình.",
+        "question": "Ô X=1,Y=1 bằng 0,24 và tổng hàng X=1 là 0,4. Xác suất Y=1 trong nhóm đó?",
+        "answer": "0,6.",
+        "tags": "joint marginal conditional probability",
+        "focus": true
+      },
+      {
+        "id": "covariance",
+        "name": "Covariance & Correlation",
+        "vi": "Hiệp phương sai và tương quan",
+        "line": "Đổi đơn vị Y làm Covariance đổi, trong khi Pearson r giữ nguyên khi nhân với hệ số dương.",
+        "detail": "Sample covariance là tổng (xᵢ−x̄)(yᵢ−ȳ) chia n−1. Điểm cùng dấu độ lệch góp dương. Pearson r chia covariance cho tích hai sample SD. Vạch ngang và dọc đánh dấu mean.",
+        "use": "Covariance matrix dùng trong PCA. Covariance bằng 0 vẫn có thể đi cùng phụ thuộc phi tuyến.",
+        "question": "Đổi giây thành mili giây cho Y thì covariance và r đổi thế nào?",
+        "answer": "Covariance nhân 1.000, r giữ nguyên.",
+        "tags": "sample covariance Pearson",
+        "focus": false
+      },
+      {
+        "id": "sum-of-variables",
+        "name": "Sums, Convolution & Linearity of Expectation",
+        "vi": "Tổng biến ngẫu nhiên, tích chập và tính tuyến tính của kỳ vọng",
+        "line": "Hai tổng có cùng kỳ vọng vẫn có thể có phân phối và phương sai khác nhau.",
+        "detail": "Hai xúc xắc độc lập cho xác suất mỗi cặp bằng tích, rồi cộng các cặp cùng tổng để có convolution. Chế độ tung một lần rồi dùng lại kết quả giữ E[X+Y]=7 nhưng Var(X+Y)=Var(X)+Var(Y)+2Cov(X,Y) tăng.",
+        "use": "Tính độ bất định của tổng KPI. Bỏ qua đồng biến dương có thể đánh giá thấp phương sai tổng.",
+        "question": "Dùng hai kết quả giống hệt nhau làm kỳ vọng tổng thay đổi không?",
+        "answer": "Không. Mỗi biên vẫn có mean 3,5.",
+        "tags": "convolution expected value",
+        "focus": false
+      },
+      {
+        "id": "reference-distributions",
+        "name": "Student’s t, Chi-square & F Distributions",
+        "vi": "Phân phối t, chi bình phương và F",
+        "line": "Ba phân phối tham chiếu đổi hình theo bậc tự do và có các miền giá trị khác nhau.",
+        "detail": "Student t lấy Z chuẩn tắc chia căn U/df với U chi bình phương độc lập. Chi-square là tổng bình phương chuẩn tắc độc lập. F là tỷ số hai chi-square độc lập đã chia cho bậc tự do. F trong demo cố định df mẫu số bằng 10.",
+        "use": "t dùng cho mean với σ chưa biết. Chi-square dùng trong bảng chéo và goodness-of-fit. F dùng trong ANOVA.",
+        "question": "Khi df của t tăng, nó gần phân phối nào hơn?",
+        "answer": "Chuẩn tắc.",
+        "tags": "student chi squared degrees of freedom",
+        "focus": false
       }
     ]
   },
   {
     "name": "Exploratory Data Analysis",
     "vi": "Phân tích khám phá dữ liệu",
-    "goal": "Đọc hình dạng dữ liệu, quan hệ giữa các biến và dấu vết thời gian.",
+    "goal": "Dò hình dạng, quan hệ và cấu trúc thời gian.",
     "lessons": [
       {
         "id": "histogram-kde",
@@ -96,7 +327,8 @@
         "detail": "Chiều cao histogram ở đây bằng số quan sát trong khoảng chia cho cỡ mẫu và bề rộng khoảng. Diện tích của toàn bộ cột bằng 1. Kernel density estimation (KDE) đặt một đường chuẩn quanh mỗi quan sát rồi lấy trung bình. Bandwidth lớn làm đường mượt hơn và có thể che nhóm nhỏ. Đuôi của KDE chuẩn có thể nằm ngoài vùng vẽ.",
         "use": "Xem độ lệch, nhiều đỉnh hoặc thay đổi phân phối giữa tập train và tập đánh giá. Thử nhiều cách chia khoảng hoặc bandwidth trước khi quyết định dữ liệu có mấy nhóm.",
         "question": "Nếu một đỉnh biến mất khi tăng bandwidth, có thể kết luận nhóm đó không tồn tại không?",
-        "answer": "Chưa đủ bằng chứng. Bandwidth lớn có thể gộp hai đỉnh thật, còn bandwidth nhỏ có thể tách nhiễu thành đỉnh giả."
+        "answer": "Chưa đủ bằng chứng. Bandwidth lớn có thể gộp hai đỉnh thật, còn bandwidth nhỏ có thể tách nhiễu thành đỉnh giả.",
+        "focus": true
       },
       {
         "id": "box-plot",
@@ -106,7 +338,8 @@
         "detail": "Q1, median và Q3 là phân vị 25%, 50% và 75%. Demo nội suy tuyến tính trên dữ liệu đã sắp xếp. Với IQR = Q3 − Q1, mỗi râu dừng ở quan sát xa nhất trong hàng rào Q1 − 1,5 × IQR và Q3 + 1,5 × IQR về phía tương ứng. Chấm ngoài được vẽ riêng. Dải chấm mờ chứa các quan sát gốc.",
         "use": "So sánh độ trễ hoặc lỗi dự đoán giữa các nhóm trên cùng thang đo. Điểm vượt hàng rào có thể là lỗi nhập liệu, giao dịch quan trọng hoặc giá trị hợp lệ ở đuôi.",
         "question": "Thêm một điểm cực lớn thường kéo mean hay median đi mạnh hơn?",
-        "answer": "Mean thường đổi mạnh hơn vì dùng trực tiếp độ lớn của điểm mới. Median chủ yếu phụ thuộc vào vị trí trong thứ tự."
+        "answer": "Mean thường đổi mạnh hơn vì dùng trực tiếp độ lớn của điểm mới. Median chủ yếu phụ thuộc vào vị trí trong thứ tự.",
+        "focus": true
       },
       {
         "id": "scatter-correlation",
@@ -116,7 +349,8 @@
         "detail": "Mỗi chấm là một cặp (x, y) của cùng quan sát. Pearson r chuẩn hóa hiệp phương sai bằng tích hai độ lệch chuẩn và nằm trong [−1, 1] khi cả hai biến có độ biến thiên. Trong chế độ chữ U, các cặp x đối xứng và y = x² cho r = 0 dù y xác định từ x.",
         "use": "Xem scatter trước khi bỏ đặc trưng có r thấp hoặc chọn mô hình tuyến tính. Khi cần kết luận nhân quả phải có thiết kế nghiên cứu hoặc giả định bổ sung.",
         "question": "Nếu r = 0 trong demo chữ U, biết x có giúp dự đoán y không?",
-        "answer": "Có. Biết x cho ta y = x². Pearson r chỉ đo thành phần liên hệ tuyến tính."
+        "answer": "Có. Biết x cho ta y = x². Pearson r chỉ đo thành phần liên hệ tuyến tính.",
+        "focus": true
       },
       {
         "id": "correlation-heatmap",
@@ -126,17 +360,19 @@
         "detail": "Tính Pearson r theo từng cặp trên cùng các hàng. Ma trận đối xứng, đường chéo bằng 1 khi biến có độ biến thiên. Ô xanh biểu diễn dấu dương, ô xám biểu diễn dấu âm. Số trong ô được làm tròn đến hai chữ số thập phân.",
         "use": "Dò đặc trưng trùng tín hiệu hoặc biến kết quả bị đưa nhầm vào đầu vào. Xác minh rò rỉ dữ liệu bằng nguồn gốc dữ liệu và thời điểm đặc trưng có mặt.",
         "question": "Một cặp có r = 0,98 có chứng minh một biến gây ra biến còn lại không?",
-        "answer": "Cặp đó có quan hệ tuyến tính mạnh trong mẫu. Hai biến cũng có thể cùng phản ánh một yếu tố khác."
+        "answer": "Cặp đó có quan hệ tuyến tính mạnh trong mẫu. Hai biến cũng có thể cùng phản ánh một yếu tố khác.",
+        "focus": false
       },
       {
         "id": "lag-plot",
         "name": "Lag Plot & Autocorrelation",
         "vi": "Biểu đồ độ trễ và tự tương quan",
         "line": "Ghép giá trị hiện tại với giá trị cách k bước để dò cấu trúc theo thời gian.",
-        "detail": "Mỗi chấm là (yₜ₋ₖ, yₜ). Ở chế độ ACF, cột k lấy tổng tích độ lệch so với trung bình toàn chuỗi ở các cặp cách k bước, chia tổng bình phương độ lệch toàn chuỗi. Đây là một quy ước ACF mẫu. Pearson trên riêng các cặp có thể khác ACF mẫu. Chuỗi mùa vụ ở đây lặp sau 12 bước.",
+        "detail": "Mỗi chấm là (yₜ₋ₖ, yₜ). Ở chế độ ACF, cột k lấy tổng tích độ lệch so với trung bình toàn chuỗi ở các cặp cách k bước, chia tổng bình phương độ lệch toàn chuỗi. Đây là một quy ước ACF mẫu. Pearson trên riêng các cặp có thể khác ACF mẫu. Chuỗi mùa vụ ở đây lặp sau 12 bước. Chuỗi AR(1) mô phỏng khởi tạo từ 0, nên các mốc đầu có giai đoạn quá độ.",
         "use": "Đỉnh ở lag 12 gợi ý dùng đặc trưng của 12 mốc trước. Kiểm tra xu hướng và chia train/test theo thời gian để mô phỏng dự báo thực tế.",
         "question": "Nếu ACF có đỉnh quanh lag 12 và 24, lag nào là ứng viên cho một chu kỳ lặp ngắn hơn?",
-        "answer": "12 bước. Xem thêm chuỗi gốc để phân biệt mùa vụ với xu hướng hoặc một cấu trúc khác."
+        "answer": "12 bước. Xem thêm chuỗi gốc để phân biệt mùa vụ với xu hướng hoặc một cấu trúc khác.",
+        "focus": true
       },
       {
         "id": "qq-plot",
@@ -146,7 +382,8 @@
         "detail": "Sắp xếp n quan sát. Quan sát thứ i được ghép với phân vị chuẩn tắc (i−0,5)/n. Mẫu chuẩn có xu hướng bám một đường thẳng, với vị trí và độ dốc phụ thuộc trung tâm và thang đo. Đường tham chiếu đi qua các cặp phân vị 25% và 75%. Điểm ở đuôi có thể lệch vì nhiễu lấy mẫu.",
         "use": "Xem Q–Q plot của phần dư, tức quan sát trừ dự đoán, khi tính chuẩn của sai số quan trọng cho khoảng tin cậy hoặc kiểm định đang dùng.",
         "question": "Nếu các điểm bám đường thẳng có độ dốc khác 1, dữ liệu có thể vẫn gần chuẩn không?",
-        "answer": "Có. Độ dốc phản ánh thang đo. Hình cong hoặc lệch có hệ thống ở đuôi gợi ý khác biệt về hình dạng."
+        "answer": "Có. Độ dốc phản ánh thang đo. Hình cong hoặc lệch có hệ thống ở đuôi gợi ý khác biệt về hình dạng.",
+        "focus": true
       },
       {
         "id": "contour-plot",
@@ -156,15 +393,39 @@
         "detail": "Bề mặt là J(x,y) = x² + 2ρxy + y², với |ρ| < 1 để đáy nằm tại gốc. Hình vẽ J = 1, 2, 4, 8 và 12. Dấu ρ chọn một trong hai đường chéo làm hướng của trục dài. |ρ| càng lớn, đường càng dẹt. Khi ρ = 0, đường đồng mức là đường tròn.",
         "use": "Contour giúp quan sát độ nhạy của loss theo hai tham số trên một lát cắt. Thung lũng hẹp gợi ý các hướng có độ cong khác nhau, có thể khiến gradient descent đi zigzag.",
         "question": "Hai điểm cùng đường J = 4 có cần chung x hoặc y không?",
-        "answer": "Không cần. Chẳng hạn (2,0) và (0,2) đều có J = 4."
+        "answer": "Không cần. Chẳng hạn (2,0) và (0,2) đều có J = 4.",
+        "focus": true
       }
     ]
   },
   {
-    "name": "Statistical Inference",
-    "vi": "Suy luận thống kê",
-    "goal": "Lấy mẫu lặp lại để hiểu độ bất định, độ phủ và sai lầm khi quyết định.",
+    "name": "Sampling & Estimation",
+    "vi": "Lấy mẫu và ước lượng",
+    "goal": "Từ dao động lấy mẫu đến độ bất định của ước lượng và dự đoán.",
     "lessons": [
+      {
+        "id": "law-of-large-numbers",
+        "name": "Law of Large Numbers",
+        "vi": "Luật số lớn",
+        "line": "Với các lần tung độc lập cùng xác suất p, tỷ lệ mặt ngửa tiến về p khi số lần tung tăng.",
+        "detail": "Điểm thứ t là số mặt ngửa trong t lần đầu chia cho t. Mỗi lần tung độc lập và có cùng xác suất p, nên tỷ lệ tích lũy hội tụ về p khi t tăng. Trong một đoạn của lần mô phỏng, đường vẫn có thể đi xa p trở lại.",
+        "use": "Monte Carlo lấy trung bình nhiều lần mô phỏng độc lập để xấp xỉ xác suất hoặc kỳ vọng. Lấy thêm mẫu giảm nhiễu mô phỏng. Độ đúng của mô hình sinh dữ liệu cần được kiểm riêng.",
+        "question": "Nếu 20 lần đầu ra ít mặt ngửa, lần thứ 21 có dễ ra mặt ngửa hơn không?",
+        "answer": "Xác suất vẫn là p vì các lần tung độc lập.",
+        "focus": false
+      },
+      {
+        "id": "sampling-distribution",
+        "name": "Sampling Distribution, SD & Standard Error",
+        "vi": "Phân phối lấy mẫu, độ lệch chuẩn và sai số chuẩn",
+        "line": "SD đo dao động giữa quan sát, còn Standard Error đo dao động của ước lượng giữa các mẫu.",
+        "detail": "Mẫu được sinh từ N(0,1). Đổi giữa histogram của từng quan sát và histogram của các trung bình mẫu. Với n quan sát độc lập và σ hữu hạn, SE của x̄ bằng σ/√n. Khi σ chưa biết, dùng s/√n làm SE ước lượng.",
+        "use": "KPI có thể biến động mạnh giữa người dùng nhưng mean vẫn chính xác khi đủ đơn vị độc lập.",
+        "question": "Muốn giảm SE một nửa, n tăng mấy lần?",
+        "answer": "Bốn nếu σ và cơ chế lấy mẫu giữ nguyên.",
+        "tags": "sample sd se std errors",
+        "focus": true
+      },
       {
         "id": "central-limit-theorem",
         "name": "Central Limit Theorem",
@@ -173,7 +434,31 @@
         "detail": "Histogram biểu diễn mật độ trung bình mẫu của 900 mẫu độc lập. Mỗi quan sát có phân phối mũ, kỳ vọng 1 và độ lệch chuẩn 1. Với n quan sát độc lập cùng phân phối, độ lệch chuẩn của x̄ bằng 1/√n và phân phối của √n × (x̄−1) tiến tới chuẩn tắc. Từng quan sát gốc vẫn có phân phối mũ.",
         "use": "Dùng xấp xỉ chuẩn để suy luận về trung bình khi cỡ mẫu và giả định phù hợp. Đuôi dày hoặc phụ thuộc theo thời gian có thể làm xấp xỉ kém.",
         "question": "Cỡ mẫu từ 4 lên 16 thì standard error của trung bình đổi thế nào?",
-        "answer": "Giảm còn một nửa vì SE = σ/√n. Độ phân tán của quan sát gốc giữ nguyên."
+        "answer": "Giảm còn một nửa vì SE = σ/√n. Độ phân tán của quan sát gốc giữ nguyên.",
+        "focus": true
+      },
+      {
+        "id": "estimator-properties",
+        "name": "Point Estimation, Bias & Variance",
+        "vi": "Ước lượng điểm, độ chệch và phương sai",
+        "line": "So ước lượng không chệch với ước lượng co về 0 để thấy Bias, Variance và MSE khác nhau.",
+        "detail": "Mẫu từ N(1,1). So θ̂=x̄ và θ̂=0,6x̄. Bias=E[θ̂]−θ. Variance là độ phân tán giữa các lần lấy mẫu. MSE=Variance+Bias². Tăng n làm cả hai ít dao động hơn, nhưng hệ số co cố định khiến θ̂ thứ hai tiến về 0,6. Method of Moments tìm tham số sao cho moment mô hình khớp moment mẫu.",
+        "use": "Regularization có thể chấp nhận bias để giảm variance. Đánh giá trên dữ liệu riêng.",
+        "question": "Variance nhỏ hơn có luôn cho MSE nhỏ hơn không?",
+        "answer": "Không vì phần Bias² có thể tăng nhiều hơn.",
+        "tags": "MSE consistency method of moments",
+        "focus": false
+      },
+      {
+        "id": "likelihood",
+        "name": "Likelihood & Maximum Likelihood",
+        "vi": "Hàm hợp lý và ước lượng hợp lý cực đại",
+        "line": "Giữ dữ liệu cố định, rồi tìm tham số làm xác suất hoặc mật độ của dữ liệu ấy lớn nhất.",
+        "detail": "Với k chuyển đổi trong n lượt Bernoulli độc lập, L(p) tỷ lệ với pᵏ(1−p)ⁿ⁻ᵏ. Demo vẽ L(p)/L(p̂). Đỉnh ở p̂ = k/n, có thể nằm tại 0 hoặc 1. Để suy ra posterior Bayes còn cần prior và chuẩn hóa.",
+        "use": "Với hồi quy logistic nhị phân không regularization, giảm tổng log loss tương đương tối đa hóa likelihood Bernoulli có điều kiện theo đặc trưng.",
+        "question": "Quan sát 0 chuyển đổi trong 10 lượt, MLE của p nằm ở đâu?",
+        "answer": "Ở biên p̂ = 0. Giá trị tối ưu từ một mẫu nhỏ vẫn đi kèm bất định.",
+        "focus": true
       },
       {
         "id": "confidence-interval",
@@ -183,7 +468,32 @@
         "detail": "Demo lấy mẫu từ N(0,1) với σ = 1 đã biết. Khoảng hai phía có dạng x̄ ± z × σ/√n, với z theo mức tin cậy. Đường dọc là μ thật cố định. Nét đứt ngang là khoảng hụt. Tỷ lệ quan sát trên 32 mẫu dao động, còn mức danh nghĩa là xác suất phủ của quy trình trước khi lấy mẫu.",
         "use": "Dùng khoảng tin cậy để diễn đạt độ chính xác của chênh lệch KPI. Trong A/B test, lấy đúng đơn vị ngẫu nhiên hóa và dùng sai số chuẩn phù hợp với thiết kế.",
         "question": "Đổi mức 90% thành 99% trên cùng một mẫu thì khoảng đổi ra sao?",
-        "answer": "Khoảng rộng hơn vì z tăng, còn trung tâm x̄ giữ nguyên."
+        "answer": "Khoảng rộng hơn vì z tăng, còn trung tâm x̄ giữ nguyên.",
+        "focus": true
+      },
+      {
+        "id": "proportion-interval",
+        "name": "Proportion Estimation & Wilson Interval",
+        "vi": "Ước lượng tỷ lệ và khoảng Wilson",
+        "line": "Với 0 lần thành công quan sát được, Wilson vẫn cho một khoảng có độ rộng.",
+        "detail": "Demo biến tỷ lệ đã chọn thành số thành công nguyên k trên n. Wald dùng p̂ ± z√[p̂(1−p̂)/n] nên suy biến khi k=0. Wilson là khoảng đảo score test và cho cận trên dương. Hai công thức dùng mô hình các lượt Bernoulli độc lập cùng p.",
+        "use": "Đọc uncertainty của conversion, tỷ lệ lỗi và Recall ở nhóm ít quan sát.",
+        "question": "0 lỗi trong 50 lượt có chứng minh tỷ lệ lỗi bằng 0 không?",
+        "answer": "Không. Cận Wilson cho biết còn bất định theo mô hình.",
+        "tags": "Wilson Wald binomial interval",
+        "focus": true
+      },
+      {
+        "id": "prediction-interval",
+        "name": "Confidence vs Prediction Interval",
+        "vi": "Khoảng tin cậy và khoảng dự đoán",
+        "line": "Khoảng cho quan sát mới rộng hơn vì còn có nhiễu của chính quan sát đó.",
+        "detail": "Với mẫu chuẩn i.i.d. và σ=1 đã biết, CI cho mean là x̄±zσ/√n. Prediction interval cho một quan sát mới độc lập là x̄±zσ√(1+1/n). Số 1 trong căn đến từ độ biến thiên của quan sát mới.",
+        "use": "Báo khoảng cho mean KPI hoặc khoảng cho điểm tương lai theo đúng câu hỏi. Kiểm coverage ngoài mẫu.",
+        "question": "Nếu n rất lớn, prediction interval có thu về một điểm không?",
+        "answer": "Không. Ở đây nửa độ rộng tiến tới zσ.",
+        "tags": "prediction interval uncertainty",
+        "focus": false
       },
       {
         "id": "bootstrap",
@@ -193,8 +503,16 @@
         "detail": "Mẫu độ trễ gốc có 18 quan sát. Mỗi mẫu bootstrap có 18 lượt rút với hoàn lại. Histogram là 800 trung bình hoặc median lấy mẫu lại. Dải tô đi từ phân vị thực nghiệm 2,5% đến 97,5%, cho khoảng bootstrap percentile xấp xỉ.",
         "use": "Ước lượng độ bất định của metric khó tính sai số chuẩn bằng công thức. Resample theo người dùng hoặc theo khối khi có phụ thuộc. Bootstrap thông thường có thể kém tin cậy với mẫu nhỏ hoặc thống kê ở đuôi.",
         "question": "Nếu rút 18 quan sát không hoàn lại từ đúng 18 quan sát gốc, histogram trung bình sẽ thế nào?",
-        "answer": "Trung bình của mọi lượt bằng nhau vì chỉ đổi thứ tự. Rút có hoàn lại cho phép thành phần mẫu thay đổi."
-      },
+        "answer": "Trung bình của mọi lượt bằng nhau vì chỉ đổi thứ tự. Rút có hoàn lại cho phép thành phần mẫu thay đổi.",
+        "focus": true
+      }
+    ]
+  },
+  {
+    "name": "Hypothesis Testing & Experiments",
+    "vi": "Kiểm định và thí nghiệm",
+    "goal": "Hiểu sai lầm, chọn kiểm định và đánh giá quyết định.",
+    "lessons": [
       {
         "id": "hypothesis-test",
         "name": "Hypothesis Test & p-value",
@@ -203,7 +521,21 @@
         "detail": "Demo kiểm H₀: μ = 0 bằng Z = x̄/(σ/√n) cho mẫu chuẩn với σ đã biết. Nếu Z quan sát bằng z, p-value hai phía là P(|Z| ≥ |z| | H₀) = 2[1 − Φ(|z|)]. Bác bỏ H₀ khi p ≤ α đã chọn trước. H₀ là giả định để tính p-value.",
         "use": "Khi kiểm định chênh lệch KPI, báo cả kích cỡ hiệu ứng và khoảng tin cậy. Dừng sớm hoặc kiểm nhiều metric cần phương pháp suy luận phù hợp.",
         "question": "z = −2 và z = +2 có p-value hai phía khác nhau không?",
-        "answer": "Cả hai có p ≈ 0,0455. Mức cực đoan trong kiểm định này đo bằng |z|."
+        "answer": "Cả hai có p ≈ 0,0455. Mức cực đoan trong kiểm định này đo bằng |z|.",
+        "focus": true,
+        "tags": "p value alpha null hypothesis Z test significance"
+      },
+      {
+        "id": "type-errors",
+        "name": "Type I & Type II Errors",
+        "vi": "Sai lầm loại I và loại II",
+        "line": "Bác bỏ một H₀ đúng là Type I Error và bỏ sót hiệu ứng đã chọn là Type II Error.",
+        "detail": "Mô phỏng Z-test một phía, với Z chuẩn tắc dưới H₀ và Z cùng phương sai nhưng tâm dương dưới H₁. Bên phải ngưỡng là vùng bác bỏ. Diện tích phải dưới H₀ bằng α. Diện tích trái dưới H₁ bằng β cho hiệu ứng đang xét. Power = 1−β. TP/FP/TN/FN đếm lỗi dự đoán theo từng quan sát. Ở đây α và β là xác suất lỗi của cả quy trình kiểm định qua nhiều lần lặp.",
+        "use": "Chọn α theo hậu quả báo động sai. Lập power tại một hiệu ứng đủ quan trọng trước thử nghiệm.",
+        "question": "Giữ cỡ mẫu và hiệu ứng, giảm α làm β đổi ra sao?",
+        "answer": "β tăng vì ngưỡng bác bỏ khắt khe hơn.",
+        "tags": "type 1 error type 2 error alpha beta false positive false negative",
+        "focus": true
       },
       {
         "id": "statistical-power",
@@ -213,54 +545,116 @@
         "detail": "Demo dùng kiểm định Z hai phía, α = 5% và σ = 1 đã biết. Dưới hiệu ứng thật Δ, Z có trung bình Δ√n và độ lệch chuẩn 1. Giữ hai ngưỡng tới hạn ±1,96. Phần tô là hai đuôi của đường cong dưới hiệu ứng thật nằm trong vùng bác bỏ.",
         "use": "Lập cỡ mẫu từ hiệu ứng tối thiểu đáng quan tâm (MDE), độ nhiễu và power mong muốn. Thiết kế hai nhóm độc lập cần tính SE từ cả hai nhóm.",
         "question": "Với n và α cố định, khi hiệu ứng thật tiến về 0 thì xác suất bác bỏ tiến về mức nào?",
-        "answer": "Tiến về α. Hiệu ứng nhỏ khó phân biệt với dao động lấy mẫu."
-      }
-    ]
-  },
-  {
-    "name": "Statistics for Machine Learning",
-    "vi": "Thống kê ứng dụng trong máy học",
-    "goal": "Ước lượng tham số, chẩn đoán dự đoán và chọn quyết định theo dữ liệu.",
-    "lessons": [
-      {
-        "id": "likelihood",
-        "name": "Likelihood & Maximum Likelihood",
-        "vi": "Hàm hợp lý và ước lượng hợp lý cực đại",
-        "line": "Giữ dữ liệu cố định, rồi tìm tham số làm xác suất hoặc mật độ của dữ liệu ấy lớn nhất.",
-        "detail": "Với k chuyển đổi trong n lượt Bernoulli độc lập, L(p) tỷ lệ với pᵏ(1−p)ⁿ⁻ᵏ. Demo vẽ L(p)/L(p̂). Đỉnh ở p̂ = k/n, có thể nằm tại 0 hoặc 1. Để suy ra posterior Bayes còn cần prior và chuẩn hóa.",
-        "use": "Với hồi quy logistic nhị phân không regularization, giảm tổng log loss tương đương tối đa hóa likelihood Bernoulli có điều kiện theo đặc trưng.",
-        "question": "Quan sát 0 chuyển đổi trong 10 lượt, MLE của p nằm ở đâu?",
-        "answer": "Ở biên p̂ = 0. Giá trị tối ưu từ một mẫu nhỏ vẫn đi kèm bất định."
+        "answer": "Tiến về α. Hiệu ứng nhỏ khó phân biệt với dao động lấy mẫu.",
+        "focus": true
       },
       {
-        "id": "regression-residuals",
-        "name": "Linear Regression & Residual Plot",
-        "vi": "Hồi quy tuyến tính và biểu đồ phần dư",
-        "line": "Hình dạng có hệ thống của residuals gợi ý đường hồi quy bỏ sót cấu trúc.",
-        "detail": "Ordinary least squares chọn hệ số chặn và độ dốc để giảm tổng (y − ŷ)² xuống thấp nhất. Tăng độ cong để sinh thêm thành phần bậc hai rồi xem phần dư e = y − ŷ theo ŷ. Mẫu cong gợi ý thiếu thành phần phi tuyến. Hình quạt có thể gợi ý phương sai thay đổi.",
-        "use": "Dò tín hiệu bỏ sót, độ nhiễu khác nhau giữa các nhóm hoặc điểm ảnh hưởng mạnh. Xem phần dư trên tập đánh giá khi mục tiêu là lỗi ngoài mẫu.",
-        "question": "Residual plot chữ U nói gì về đường thẳng đã fit?",
-        "answer": "Mô hình thường dự đoán thấp ở hai đầu và cao ở giữa. Có thể thử đặc trưng phi tuyến rồi kiểm trên dữ liệu riêng."
+        "id": "t-tests",
+        "name": "One-sample, Paired & Welch t-tests",
+        "vi": "Kiểm định t một mẫu, theo cặp và Welch",
+        "line": "Cấu trúc dữ liệu quyết định sai số chuẩn và phép kiểm định trung bình phù hợp.",
+        "detail": "One-sample t so mean với mốc. Paired t là one-sample trên các hiệu trong cặp. Welch dùng hai nhóm độc lập và SE=√(sₐ²/nₐ+sᵦ²/nᵦ), với df xấp xỉ Welch–Satterthwaite. Hình vẽ hai đuôi dưới H₀ tính từ giá trị tuyệt đối của t.",
+        "use": "So nhóm khác người bằng Welch, so trước/sau cùng người bằng paired. Với mẫu nhỏ, xem dạng phân phối của giá trị hoặc hiệu và các ngoại lệ.",
+        "question": "Đo cùng một người trước và sau, chọn cách nào?",
+        "answer": "Paired t-test. Mỗi người đóng góp một hiệu.",
+        "tags": "t test independent paired Welch",
+        "focus": true
       },
       {
-        "id": "roc-pr",
-        "name": "Confusion Matrix, ROC & Precision–Recall",
-        "vi": "Ma trận nhầm lẫn, đường ROC và Precision–Recall",
-        "line": "Đổi ngưỡng để thấy số cảnh báo sai và số gian lận được phát hiện thay đổi cùng nhau.",
-        "detail": "Dự đoán gian lận nếu score ≥ ngưỡng. TP và FP là cảnh báo đúng và sai, FN là gian lận bỏ sót, TN là giao dịch hợp lệ không bị gắn cờ. ROC ghép FPR = FP/(FP+TN) với recall = TP/(TP+FN). PR ghép recall với precision = TP/(TP+FP). Đường ngang PR là tỷ lệ dương tính. Khi không có cảnh báo, precision không xác định và demo bỏ điểm PR tương ứng.",
-        "use": "ROC cho biết đánh đổi theo tỷ lệ trong từng lớp. PR cho biết chất lượng cảnh báo khi lớp dương hiếm. Chọn ngưỡng theo chi phí lỗi và năng lực điều tra, trên dữ liệu riêng với tập test cuối.",
-        "question": "Tăng ngưỡng tác động thế nào đến số cảnh báo và recall?",
-        "answer": "Cả hai đều không tăng. Ngưỡng cao loại bớt cảnh báo và có thể loại cả cảnh báo đúng."
+        "id": "two-proportions",
+        "name": "Two-proportion z-test",
+        "vi": "Kiểm định Z cho hai tỷ lệ",
+        "line": "Khi H₀ giả định hai tỷ lệ bằng nhau, tính sai số chuẩn bằng tỷ lệ gộp.",
+        "detail": "Z=(p̂B−p̂A)/√[p̂pool(1−p̂pool)(1/nA+1/nB)]. Tỷ lệ gộp bằng tổng thành công chia tổng cỡ mẫu. Demo dùng hai nhóm độc lập và số đếm đủ cho xấp xỉ chuẩn. CI Wald của chênh lệch thường dùng SE không gộp vì không ép H₀ đúng khi lập khoảng.",
+        "use": "Đánh giá conversion rate hay error rate giữa hai nhóm ngẫu nhiên hóa.",
+        "question": "Vì sao có thể gộp khi tính Z dưới H₀?",
+        "answer": "Do H₀ giả định cả hai nhóm có cùng tỷ lệ thật.",
+        "tags": "proportion pooled standard error",
+        "focus": false
       },
       {
-        "id": "calibration",
-        "name": "Probability Calibration",
-        "vi": "Hiệu chỉnh xác suất dự đoán",
-        "line": "Nhóm được dự đoán khoảng 20% nên có tỷ lệ dương tính xấp xỉ 20% nếu xác suất được hiệu chỉnh tốt.",
-        "detail": "Mỗi điểm là một nhóm dự đoán. Trục x là xác suất trung bình, trục y là tỷ lệ dương tính quan sát. Điểm dưới đường chéo biểu thị dự đoán quá cao ở nhóm đó. Demo giữ nguyên nhãn và biến đổi điểm bằng hàm đơn điệu. Kích cỡ điểm biểu diễn số quan sát. Brier score đo sai số bình phương trung bình và phản ánh cả khả năng phân biệt cùng độ hiệu chỉnh.",
-        "use": "Calibration quan trọng khi lấy xác suất để tính chi phí và phân bổ nguồn lực. Fit bộ hiệu chỉnh trên dữ liệu riêng hoặc qua cross-validation.",
-        "question": "Có thể đổi calibration trong khi giữ nguyên thứ tự điểm không?",
-        "answer": "Có. Phép biến đổi tăng nghiêm ngặt giữ thứ tự và đường ROC dựa trên thứ tự, trong khi xác suất cụ thể thay đổi."
+        "id": "chi-square-fisher",
+        "name": "Chi-square & Fisher’s Exact Test",
+        "vi": "Kiểm định chi bình phương và Fisher chính xác",
+        "line": "So số đếm quan sát và số đếm kỳ vọng nếu hai biến độc lập.",
+        "detail": "Expected count = tổng hàng × tổng cột / N. Pearson χ² cộng (O−E)²/E. Với bảng 2×2, p xấp xỉ từ χ²(1). Fisher giữ tổng hàng và cột, dùng Hypergeometric, rồi cộng xác suất các bảng có xác suất không lớn hơn bảng quan sát. Khi expected count thấp, cân nhắc phép kiểm chính xác phù hợp với thiết kế.",
+        "use": "Kiểm liên hệ của thiết bị với lỗi hoặc thuộc tính danh mục với nhãn.",
+        "question": "Tại sao ô có O lớn nhất chưa chắc chống lại H₀ mạnh nhất?",
+        "answer": "Vì E của ô ấy cũng có thể lớn.",
+        "tags": "Fisher exact contingency expected count",
+        "focus": false
+      },
+      {
+        "id": "normality-checks",
+        "name": "Normality & Goodness-of-fit",
+        "vi": "Kiểm tra tính chuẩn và độ phù hợp",
+        "line": "So số đếm trong các khoảng với số mô hình dự kiến, rồi xem Q–Q Plot để xác định vị trí lệch.",
+        "detail": "Demo so 60 quan sát với N(0,1) đã biết trước. Sáu khoảng theo phân vị chuẩn có kỳ vọng 10 mỗi ô. Pearson χ² dùng 5 bậc tự do ở đây. Nếu estimate tham số từ cùng mẫu, cần phân phối tham chiếu phù hợp với quy trình fit. Kiểm định có thể bỏ sót sai lệch.",
+        "use": "Đọc goodness-of-fit bên cạnh đồ thị và mức ảnh hưởng lên kết luận.",
+        "question": "Có nên dùng nguyên df=5 khi mean và SD được fit từ cùng mẫu?",
+        "answer": "Không. Fit tham số làm đổi phân phối tham chiếu.",
+        "tags": "goodness of fit normality test",
+        "focus": false
+      },
+      {
+        "id": "anova",
+        "name": "One-way ANOVA",
+        "vi": "Phân tích phương sai một yếu tố",
+        "line": "ANOVA so mức phân tán giữa các trung bình nhóm với nhiễu trong nhóm.",
+        "detail": "F = MS_between / MS_within. Dưới H₀ mọi mean bằng nhau, với quan sát độc lập, sai số có phân phối chuẩn và phương sai chung, F tham chiếu có df=(g−1,N−g). Demo dịch nhóm C. Nếu bác bỏ H₀, dùng hậu kiểm phù hợp như Tukey để tìm cặp khác.",
+        "use": "So ba biến thể trở lên. Khi variance khác đáng kể, cân nhắc Welch ANOVA.",
+        "question": "p nhỏ có cho biết mọi cặp khác nhau không?",
+        "answer": "Không. Chỉ cho bằng chứng có ít nhất một trung bình khác.",
+        "tags": "ANOVA F test post hoc Tukey",
+        "focus": false
+      },
+      {
+        "id": "permutation-rank",
+        "name": "Permutation Test & Rank Tests",
+        "vi": "Kiểm định hoán vị và kiểm định hạng",
+        "line": "Đổi nhãn của các quan sát hoán đổi được để tạo phân phối của thống kê dưới H₀.",
+        "detail": "Demo duyệt 252 cách chọn 5 từ 10 hàng. Có thể so Mean Difference hoặc Rank Difference. Chế độ hạng dùng hạng trung bình khi hòa và có liên hệ Mann–Whitney. p hai phía đếm trị tuyệt đối ít nhất bằng quan sát. Hoán vị cần exchangeability dưới H₀. Với dữ liệu ghép cặp, giữ cấu trúc cặp.",
+        "use": "Dùng khi giả định phân phối chuẩn khó biện hộ, nhưng thiết kế cho phép hoán vị. Đọc rank test như kiểm median cần thêm giả định hình dạng.",
+        "question": "Dữ liệu cùng người trước/sau có thể tráo nhãn giữa mọi hàng không?",
+        "answer": "Không. Cần cách hoán vị giữ cặp, ví dụ đổi dấu các hiệu dưới điều kiện phù hợp.",
+        "tags": "Mann Whitney Wilcoxon nonparametric",
+        "focus": false
+      },
+      {
+        "id": "multiple-testing",
+        "name": "Multiple Testing, FWER & FDR",
+        "vi": "Kiểm nhiều giả thuyết, FWER và FDR",
+        "line": "Càng kiểm nhiều, càng dễ có ít nhất một báo động sai nếu giữ ngưỡng của từng phép kiểm.",
+        "detail": "Với m kiểm định độc lập và mọi H₀ đúng, xác suất có ít nhất một báo động sai bằng 1−(1−α)^m. Bonferroni so p với α/m. Benjamini–Hochberg tìm hạng k lớn nhất sao cho p(k)≤kq/m và bác bỏ từ 1 đến k. BH kiểm soát FDR dưới độc lập và một số dạng phụ thuộc dương. Hình phóng gần 0 để thấy các ngưỡng, còn số bác bỏ dùng toàn bộ p-value.",
+        "use": "Kiểm nhiều metric, phân khúc hay đặc trưng. Chọn FWER khi cần tránh bất kỳ sai sót nào, FDR khi sàng lọc nhiều tín hiệu.",
+        "question": "20 phép 5% độc lập đều dưới H₀, FWER xấp xỉ bao nhiêu?",
+        "answer": "1−0,95²⁰≈64%.",
+        "tags": "Bonferroni BH multiple comparisons",
+        "focus": true
+      },
+      {
+        "id": "confounding",
+        "name": "Confounding, Randomization & Simpson’s Paradox",
+        "vi": "Yếu tố nhiễu, ngẫu nhiên hóa và nghịch lý Simpson",
+        "line": "Hiệu ứng gộp có thể đảo dấu nếu tỷ trọng nhóm ở các tầng khác nhau.",
+        "detail": "B tốt hơn A ở cả kênh dễ và khó. Khi B tập trung ở kênh khó, tỷ lệ gộp của B có thể thấp hơn A. Kéo tỷ trọng để xem hai kết luận. Ngẫu nhiên hóa làm cân bằng yếu tố có trước theo kỳ vọng. Phân tầng nhân quả cần giả định về biến nhiễu và tránh kiểm soát collider hoặc biến trung gian tùy tiện.",
+        "use": "Tách mix người dùng khỏi thay đổi thật tại từng nhóm trước khi diễn giải KPI.",
+        "question": "A và B dùng cùng trọng số ở các tầng, mọi tầng B thắng A. Tỷ lệ gộp có đảo dấu không?",
+        "answer": "Không. Hiệu ứng gộp là trung bình có trọng số của các hiệu ứng cùng dương.",
+        "tags": "causality randomization Simpson confounding",
+        "focus": false
+      },
+      {
+        "id": "experiment-design",
+        "name": "Experimental Design & Sequential Peeking",
+        "vi": "Thiết kế thí nghiệm và xem kết quả nhiều lần",
+        "line": "Xem nhiều lần rồi dừng khi có p nhỏ có thể làm tỷ lệ báo động sai vượt 5%.",
+        "detail": "Mỗi đường tính 2.000 chuỗi dưới H₀. Ở lần xem t, Z cộng t lô chuẩn tắc độc lập rồi chia √t. Bác bỏ hai phía nếu giá trị tuyệt đối của Z≥1,96. Vẽ tỷ lệ đã từng bác bỏ qua k lần. Các lần xem tái sử dụng dữ liệu, nên phụ thuộc.",
+        "use": "Đặt đơn vị ngẫu nhiên hóa, KPI, MDE và quy tắc dừng trước. Dùng thiết kế tuần tự phù hợp nếu cần xem giữa chừng.",
+        "question": "Chỉ kiểm ở lần cuối định trước thì xác suất báo động sai kỳ vọng là bao nhiêu?",
+        "answer": "Khoảng 5% dưới H₀ của mô hình.",
+        "tags": "AB testing sample size optional stopping sequential",
+        "focus": true
       },
       {
         "id": "ab-test",
@@ -270,7 +664,255 @@
         "detail": "Hai nhóm độc lập có tỷ lệ quan sát A là 10%, B bằng 10% cộng chênh lệch đã chọn. Demo dùng sai số chuẩn không gộp của chênh lệch và khoảng Wald 95%: (p̂B−p̂A) ± 1,96 × SE. Đường 0 là không đổi. Đường 1 điểm phần trăm là mức đáng triển khai giả định. Xấp xỉ chuẩn cần đủ quan sát thành công và thất bại.",
         "use": "Ngẫu nhiên hóa theo đúng đơn vị, chọn KPI và mức tác động có ích trước khi chạy. Khi quyết định cần xem thêm chi phí và chỉ số bảo vệ.",
         "question": "Nếu cả khoảng nằm trên 0 nhưng cắt qua 1 điểm phần trăm, đã đủ bằng chứng hiệu ứng vượt mức đáng làm chưa?",
-        "answer": "Khoảng ủng hộ hiệu ứng dương nhưng vẫn chứa những hiệu ứng dưới mức đáng làm."
+        "answer": "Khoảng ủng hộ hiệu ứng dương nhưng vẫn chứa những hiệu ứng dưới mức đáng làm.",
+        "focus": true
+      },
+      {
+        "id": "test-selection",
+        "name": "Choose a Statistical Procedure",
+        "vi": "Chọn phương pháp thống kê",
+        "line": "Bắt đầu từ câu hỏi, loại kết quả và cấu trúc lấy mẫu trước khi chọn phép kiểm.",
+        "detail": "Mỗi tình huống chỉ ra dữ liệu, đơn vị độc lập và phép kiểm phù hợp khi các giả định ghi rõ được thỏa. Welch so mean nhóm độc lập, paired t dùng hiệu trong cặp. Hai tỷ lệ có thể dùng Z-test khi mẫu đủ lớn. Fisher xử lý bảng 2×2 nhỏ. ANOVA so nhiều mean với phương sai chung.",
+        "use": "Báo effect size, khoảng bất định và giả định bên cạnh p-value.",
+        "question": "Cùng 20 điện thoại trước/sau, đơn vị nào nên độc lập?",
+        "answer": "Điện thoại. Mỗi chiếc cho một hiệu sau−trước.",
+        "tags": "choose test decision t test anova",
+        "focus": true
+      }
+    ]
+  },
+  {
+    "name": "Bayesian Inference",
+    "vi": "Suy luận Bayes",
+    "goal": "Cập nhật tham số và dự báo dữ liệu tương lai.",
+    "lessons": [
+      {
+        "id": "posterior-beta",
+        "name": "Bayesian Updating, Prior & Posterior",
+        "vi": "Cập nhật Bayes, tiên nghiệm và hậu nghiệm",
+        "line": "Với Beta prior, thêm thành công và thất bại vào hai tham số tạo posterior.",
+        "detail": "Beta(a,b) kết hợp likelihood của k thành công trong n lượt Bernoulli độc lập cho Beta(a+k,b+n−k). Nét đứt là prior, nét liền là posterior. Vùng tô có xác suất hậu nghiệm 95% theo mô hình và prior đã chọn.",
+        "use": "Ước lượng conversion ở phân khúc ít dữ liệu. Thử prior hợp lý khác để xem kết luận nhạy đến đâu.",
+        "question": "Beta(2,2) và 7 thành công trong 10 lượt cho posterior gì?",
+        "answer": "Beta(9,5).",
+        "tags": "Bayesian inference MAP prior credible interval",
+        "focus": true
+      },
+      {
+        "id": "bayes-prediction",
+        "name": "Posterior Predictive Distribution",
+        "vi": "Phân phối dự đoán hậu nghiệm",
+        "line": "Dự báo dữ liệu mới tính cả bất định của tham số và nhiễu của dữ liệu tương lai.",
+        "detail": "Tích phân Binomial(m,p) theo posterior Beta cho Beta–Binomial. Demo so với Binomial dùng posterior mean cố định. Kỳ vọng giống nhau. Beta–Binomial rộng hơn khi m>1 và p còn bất định.",
+        "use": "Dự báo số chuyển đổi hoặc sự cố trong nhóm ít dữ liệu. Dùng posterior predictive checks để xem mô hình có tái hiện dữ liệu.",
+        "question": "Nếu chỉ dự báo một sự kiện, P(K=1) có khác không?",
+        "answer": "Không. Cả hai bằng posterior mean của p.",
+        "tags": "posterior predictive beta binomial",
+        "focus": false
+      }
+    ]
+  },
+  {
+    "name": "Statistics for Machine Learning",
+    "vi": "Thống kê ứng dụng trong máy học",
+    "goal": "Mô hình hóa, đánh giá xác suất và chọn ngưỡng quyết định.",
+    "lessons": [
+      {
+        "id": "regression-residuals",
+        "name": "Linear Regression & Residual Plot",
+        "vi": "Hồi quy tuyến tính và biểu đồ phần dư",
+        "line": "Hình dạng có hệ thống của residuals gợi ý đường hồi quy bỏ sót cấu trúc.",
+        "detail": "Ordinary least squares chọn hệ số chặn và độ dốc để giảm tổng (y − ŷ)² xuống thấp nhất. Tăng độ cong để sinh thêm thành phần bậc hai rồi xem phần dư e = y − ŷ theo ŷ. Mẫu cong gợi ý thiếu thành phần phi tuyến. Hình quạt có thể gợi ý phương sai thay đổi.",
+        "use": "Dò tín hiệu bỏ sót, độ nhiễu khác nhau giữa các nhóm hoặc điểm ảnh hưởng mạnh. Xem phần dư trên tập đánh giá khi mục tiêu là lỗi ngoài mẫu.",
+        "question": "Residual plot chữ U nói gì về đường thẳng đã fit?",
+        "answer": "Mô hình thường dự đoán thấp ở hai đầu và cao ở giữa. Có thể thử đặc trưng phi tuyến rồi kiểm trên dữ liệu riêng.",
+        "focus": true
+      },
+      {
+        "id": "logistic-regression",
+        "name": "Logistic Regression & Log Loss",
+        "vi": "Hồi quy logistic và mất mát log",
+        "line": "Đường sigmoid biến điểm tuyến tính thành xác suất và log loss phạt mạnh dự đoán sai mà quá chắc chắn.",
+        "detail": "p(x)=1/(1+exp[−(b+wx)]). b dịch log-odds, w đổi độ dốc. Log loss trung bình là −[y log(p)+(1−y)log(1−p)]. Tối thiểu hóa log loss tương đương tối đa hóa likelihood Bernoulli khi không có regularization. Demo dùng dữ liệu cố định và thay hệ số bằng tay.",
+        "use": "Dùng làm baseline phân loại. Xem threshold và calibration trên dữ liệu chưa fit.",
+        "question": "Với y=1, khi p giảm từ 0,6 xuống 0,01 thì mất mát đổi thế nào?",
+        "answer": "Tăng mạnh vì mất mát bằng −log(p).",
+        "tags": "logit sigmoid log odds binary cross entropy",
+        "focus": true
+      },
+      {
+        "id": "information-measures",
+        "name": "Entropy, Cross-Entropy & KL Divergence",
+        "vi": "Entropy, entropy chéo và độ phân kỳ KL",
+        "line": "Cross-entropy tăng khi mô hình gán xác suất thấp cho những kết quả thực sự thường gặp.",
+        "detail": "H(P)=−ΣP log P. H(P,Q)=−ΣP log Q. KL(P‖Q)=H(P,Q)−H(P), đơn vị nat khi log tự nhiên. Demo dùng hai Bernoulli và q trong (0,1). Mutual information là KL giữa phân phối chung và tích hai biên.",
+        "use": "Log loss mẫu ước lượng cross-entropy. KL mô tả mức khác nhau giữa hai mô hình xác suất.",
+        "question": "Nếu P=Q, đại lượng nào bằng 0?",
+        "answer": "KL bằng 0. Cross-entropy bằng entropy của P.",
+        "tags": "entropy mutual information cross entropy",
+        "focus": false
+      },
+      {
+        "id": "validation-resampling",
+        "name": "Train/Test Split & Cross-validation",
+        "vi": "Chia tập train/test và kiểm định chéo",
+        "line": "Tách dữ liệu dùng để fit và dữ liệu dùng để đánh giá trong từng lượt.",
+        "detail": "Mỗi ô là một hàng theo thời gian. K-fold vẽ bốn lượt dùng từng khối làm validation, dùng phần còn lại làm train kể cả khi có khối tương lai. Time-series split chỉ dùng quá khứ. Khi một người có nhiều hàng, Group split giữ toàn bộ người đó về cùng một phía. Giữ test cuối riêng khi dùng validation để chọn siêu tham số.",
+        "use": "Fit scaler, imputation, feature selection và ngưỡng trong đúng tập train hoặc validation.",
+        "question": "Nếu dự báo tuần sau, train chứa ngày sau validation tạo vấn đề gì?",
+        "answer": "Rò rỉ thông tin tương lai và đánh giá không giống lúc triển khai.",
+        "tags": "data leakage CV validation group split",
+        "focus": true
+      },
+      {
+        "id": "bias-variance-ml",
+        "name": "Bias–Variance Trade-off",
+        "vi": "Đánh đổi độ chệch và phương sai",
+        "line": "Mô hình linh hoạt có thể học được nhiều hình dạng hơn nhưng dao động nhiều giữa các mẫu train.",
+        "detail": "Vẽ nhiều mô hình k-NN Regression fit trên các mẫu độc lập của sin(x) cộng nhiễu. Nét đứt là sin(x), nét xanh liền là dự đoán trung bình, nét xám là từng mô hình. Bias đo độ lệch giữa dự đoán trung bình và hàm thật. Variance đo dao động của dự đoán. Sai số kỳ vọng cho y mới còn có nhiễu của y.",
+        "use": "Dùng validation hoặc CV chọn độ linh hoạt. Training error thấp có thể đến từ fit nhiễu.",
+        "question": "Giảm k về 1 thường làm variance thay đổi thế nào?",
+        "answer": "Thường tăng, do dự đoán lệ thuộc một quan sát gần nhất.",
+        "tags": "overfitting underfit kNN model complexity",
+        "focus": false
+      },
+      {
+        "id": "confusion-matrix",
+        "name": "Confusion Matrix & Classification Metrics",
+        "vi": "Ma trận nhầm lẫn và chỉ số phân loại",
+        "line": "Đổi ngưỡng và tỷ lệ lớp dương để thấy TP, FP, TN, FN cùng các chỉ số thay đổi.",
+        "detail": "Positive là lớp đang quan tâm, ở đây là gian lận. True Positive (TP, dương tính thật) là gắn cờ đúng giao dịch gian lận. False Positive (FP, dương tính giả) là gắn cờ nhầm giao dịch hợp lệ. True Negative (TN, âm tính thật) là bỏ qua đúng giao dịch hợp lệ. False Negative (FN, âm tính giả) là bỏ sót giao dịch gian lận. Precision=TP/(TP+FP), Recall=TP/(TP+FN), Specificity=TN/(TN+FP), FPR=1−Specificity, NPV=TN/(TN+FN), Accuracy=(TP+TN)/N, F1=2TP/(2TP+FP+FN). Balanced Accuracy là trung bình Recall và Specificity. FNR=FN/(TP+FN). Chỉ số có mẫu số 0 không xác định.",
+        "use": "FP làm tốn công rà soát, FN để gian lận lọt lưới. Chọn ngưỡng theo chi phí và năng lực xử lý. Với lớp hiếm, Accuracy cao có thể đi cùng Recall bằng 0.",
+        "question": "10 gian lận và 990 hợp lệ. Nếu luôn dự báo hợp lệ, TP, FP, TN, FN lần lượt là gì?",
+        "answer": "0, 0, 990, 10. Accuracy 99%, Recall 0% và Precision không xác định.",
+        "tags": "TP FP TN FN true positive false positive true negative false negative sensitivity specificity recall precision accuracy F1 NPV FPR FNR dương tính thật dương tính giả âm tính thật âm tính giả bỏ sót",
+        "focus": true
+      },
+      {
+        "id": "roc-pr",
+        "name": "ROC & Precision–Recall Curves",
+        "vi": "Đường ROC và Precision–Recall",
+        "line": "Đổi ngưỡng để thấy số cảnh báo sai và số gian lận được phát hiện thay đổi cùng nhau.",
+        "detail": "Dự đoán gian lận nếu score ≥ ngưỡng. TP và FP là cảnh báo đúng và sai, FN là gian lận bỏ sót, TN là giao dịch hợp lệ không bị gắn cờ. ROC ghép FPR = FP/(FP+TN) với recall = TP/(TP+FN). PR ghép recall với precision = TP/(TP+FP). Đường ngang PR là tỷ lệ dương tính. Khi không có cảnh báo, precision không xác định và demo bỏ điểm PR tương ứng.",
+        "use": "ROC cho biết đánh đổi theo tỷ lệ trong từng lớp. PR cho biết chất lượng cảnh báo khi lớp dương hiếm. Chọn ngưỡng theo chi phí lỗi và năng lực điều tra, trên dữ liệu riêng với tập test cuối.",
+        "question": "Tăng ngưỡng tác động thế nào đến số cảnh báo và recall?",
+        "answer": "Cả hai đều không tăng. Ngưỡng cao loại bớt cảnh báo và có thể loại cả cảnh báo đúng.",
+        "focus": true,
+        "tags": "AUC ROC PR thresholds recall FPR precision"
+      },
+      {
+        "id": "calibration",
+        "name": "Probability Calibration",
+        "vi": "Hiệu chỉnh xác suất dự đoán",
+        "line": "Nhóm được dự đoán khoảng 20% nên có tỷ lệ dương tính xấp xỉ 20% nếu xác suất được hiệu chỉnh tốt.",
+        "detail": "Mỗi điểm là một nhóm dự đoán. Trục x là xác suất trung bình, trục y là tỷ lệ dương tính quan sát. Điểm dưới đường chéo biểu thị dự đoán quá cao ở nhóm đó. Demo giữ nguyên nhãn và biến đổi điểm bằng hàm đơn điệu. Kích cỡ điểm biểu diễn số quan sát. Brier score đo sai số bình phương trung bình và phản ánh cả khả năng phân biệt cùng độ hiệu chỉnh.",
+        "use": "Calibration quan trọng khi lấy xác suất để tính chi phí và phân bổ nguồn lực. Fit bộ hiệu chỉnh trên dữ liệu riêng hoặc qua cross-validation.",
+        "question": "Có thể đổi calibration trong khi giữ nguyên thứ tự điểm không?",
+        "answer": "Có. Phép biến đổi tăng nghiêm ngặt giữ thứ tự và đường ROC dựa trên thứ tự, trong khi xác suất cụ thể thay đổi.",
+        "focus": true
+      },
+      {
+        "id": "pca",
+        "name": "Covariance Matrix & Principal Component Analysis",
+        "vi": "Ma trận hiệp phương sai và phân tích thành phần chính",
+        "line": "PC1 là hướng có phương sai hình chiếu lớn nhất, và hướng có thể đổi theo đơn vị đo.",
+        "detail": "Trừ mean rồi tìm eigenvector của sample covariance matrix. PC1 ứng với eigenvalue lớn hơn. Hình dùng cùng tỷ lệ x và y. Thử tăng thang đo Y và bật Standardization để so với PCA trên dữ liệu chuẩn hóa.",
+        "use": "Giảm chiều để khám phá cấu trúc. Fit PCA trên train. Một hướng có nhiều phương sai chưa chắc dự báo nhãn tốt.",
+        "question": "Chỉ đổi Y từ m sang mm có thể làm PC1 quay không?",
+        "answer": "Có khi dùng covariance PCA với dữ liệu chưa scale.",
+        "tags": "PCA dimensionality reduction eigenvector",
+        "focus": true
+      },
+      {
+        "id": "good-exercise",
+        "name": "Integrated Classification Case",
+        "vi": "Bài tổng hợp về phân loại",
+        "line": "Chọn ngưỡng dựa trên chi phí của False Positive và False Negative.",
+        "detail": "Giữ tập đánh giá cố định. Cost = FP×c_FP + FN×c_FN. Demo quét ngưỡng 0 đến 1 theo bước 0,01, vẽ đường cost và báo khoảng giá trị min và max của các ngưỡng đạt chi phí thấp nhất trong lưới. Không giả định mọi giá trị giữa hai mốc bằng nhau. Dùng ngưỡng tay để kiểm phỏng đoán.",
+        "use": "Chọn ngưỡng trên validation, rồi báo hiệu năng và chi phí trên test riêng. Khi tỷ lệ lớp và chi phí đổi, tính lại trên dữ liệu đúng bối cảnh.",
+        "question": "Tăng chi phí bỏ sót, ngưỡng có xu hướng đổi thế nào?",
+        "answer": "Giảm hoặc giữ nguyên để ưu tiên tránh FN trên cùng dữ liệu.",
+        "tags": "fraud capstone cost threshold",
+        "focus": true
+      }
+    ]
+  },
+  {
+    "name": "Advanced Topics",
+    "vi": "Chủ đề nâng cao",
+    "goal": "Mở rộng sang mô phỏng, chuỗi thời gian và phân tích sống sót.",
+    "lessons": [
+      {
+        "id": "probability-inequalities",
+        "name": "Markov & Chebyshev Inequalities",
+        "vi": "Bất đẳng thức Markov và Chebyshev",
+        "line": "Một vài moment vẫn đủ để đặt cận trên cho xác suất ở đuôi.",
+        "detail": "Với X không âm và a>0, Markov cho P(X≥a)≤E[X]/a. Áp dụng Markov cho (X−μ)² cho Chebyshev P(∣X−μ∣≥kσ)≤1/k² khi σ>0 hữu hạn. Hình so cận với hai đuôi chuẩn tắc ở cùng k. Cận Chebyshev thông tin hơn 1 khi k>1.",
+        "use": "Dùng cận bảo đảm khi thiếu phân phối. Cận tổng quát có thể lỏng hơn kết quả của mô hình phù hợp.",
+        "question": "k tăng từ 2 lên 4 thì cận giảm mấy lần?",
+        "answer": "Bốn lần.",
+        "tags": "concentration tail bound",
+        "focus": false
+      },
+      {
+        "id": "moment-generating-functions",
+        "name": "Moment-generating Functions",
+        "vi": "Hàm sinh moment",
+        "line": "MGF của tổng các biến độc lập bằng tích của các MGF ở nơi chúng tồn tại.",
+        "detail": "M_X(t)=E[eᵗˣ]. Bernoulli có M(t)=(1−p)+peᵗ. Tổng n Bernoulli độc lập cho lũy thừa n. M(0)=1, đạo hàm tại 0 cho kỳ vọng khi MGF tồn tại quanh 0. Có phân phối không có MGF hữu hạn quanh 0. Khi tồn tại trên một lân cận mở của 0, MGF xác định duy nhất phân phối.",
+        "use": "Suy ra phân phối tổng, moment và cận xác suất trong một số mô hình.",
+        "question": "Đạo hàm MGF của Bernoulli tại 0 là gì?",
+        "answer": "p, chính là E[X].",
+        "tags": "MGF transform",
+        "focus": false
+      },
+      {
+        "id": "monte-carlo",
+        "name": "Monte Carlo Integration",
+        "vi": "Tích phân Monte Carlo",
+        "line": "Tỷ lệ điểm rơi trong một vùng xấp xỉ diện tích khi lấy mẫu đều trong hình vuông đơn vị.",
+        "detail": "Điểm độc lập đều trong [0,1]². P(x²+y²≤1)=π/4. Nhân tỷ lệ điểm trong cung với 4 để ước lượng π. Sai số chuẩn giảm theo 1/√n.",
+        "use": "Mô phỏng xác suất và kỳ vọng khi tích phân khó tính trực tiếp. Tách sai số Monte Carlo và sai lệch của mô hình.",
+        "question": "Muốn giảm sai số chuẩn khoảng một nửa, n tăng bao nhiêu lần?",
+        "answer": "Khoảng bốn lần.",
+        "tags": "Monte Carlo integration",
+        "focus": false
+      },
+      {
+        "id": "time-series",
+        "name": "Time Series, Trend & Stationarity",
+        "vi": "Chuỗi thời gian, xu hướng và tính dừng",
+        "line": "Xu hướng và mùa vụ có thể tạo cấu trúc phụ thuộc ngay cả khi nhiễu gốc độc lập.",
+        "detail": "Chuỗi tổng hợp có nhiễu, xu hướng và mùa vụ 12. Sai phân lag 1 khử xu hướng tuyến tính khỏi trung bình theo thời gian. Sai phân lag 12 khử thành phần mùa vụ cố định. Tính dừng yếu cần mean và variance không đổi theo thời gian, covariance chỉ phụ thuộc lag. Sai phân cũng có thể tạo tự tương quan.",
+        "use": "Kiểm tra lag, mùa vụ và xu hướng trước forecast. Backtest tôn trọng thời gian.",
+        "question": "Sai phân lag 1 có triệt mùa vụ 12 ở đây không?",
+        "answer": "Thông thường không. Sai phân lag 12 khử thành phần lặp đúng chu kỳ 12.",
+        "tags": "time series forecast differencing",
+        "focus": true
+      },
+      {
+        "id": "markov-chain",
+        "name": "Markov Chains & Stationary Distribution",
+        "vi": "Chuỗi Markov và phân phối dừng",
+        "line": "Ma trận chuyển trạng thái từ một bước cho phép tính tỷ lệ ở các bước sau.",
+        "detail": "Gọi a=P(A→B), b=P(B→A). Giá trị mới p'=a(1−p)+(1−b)p. Với a,b trong (0,1), chuỗi hội tụ về p*=a/(a+b), giá trị cân bằng luồng chuyển hai chiều.",
+        "use": "Mô tả hành vi theo trạng thái. MCMC thiết kế chuỗi theo phân phối dừng mong muốn để lấy mẫu.",
+        "question": "Giữ b, tăng a làm p* đổi thế nào?",
+        "answer": "p* tăng.",
+        "tags": "Markov chain transition MCMC stochastic process",
+        "focus": false
+      },
+      {
+        "id": "survival-analysis",
+        "name": "Survival Analysis & Kaplan–Meier",
+        "vi": "Phân tích sống sót và Kaplan–Meier",
+        "line": "Một quan sát bị kiểm duyệt làm giảm số còn theo dõi cho lần sau và giữ nguyên xác suất sống tại mốc đó.",
+        "detail": "Kaplan–Meier nhân S đang có với 1−d/r tại lúc có d biến cố trong r còn nguy cơ. Censoring không phải biến cố. Demo cắt theo dõi ở một mốc chung. Diễn giải cần giả định kiểm duyệt độc lập phù hợp. Nếu biến cố và thời điểm censor trùng nhau trong demo, biến cố được tính trước khi bỏ các trường hợp censor tại mốc đó.",
+        "use": "Ước lượng thời gian đến churn, lỗi hay chuyển đổi khi một phần đối tượng chưa theo dõi đủ lâu.",
+        "question": "Khi chỉ có censoring, đường S có nhảy xuống không?",
+        "answer": "Không. Tập nguy cơ ở các mốc sau nhỏ đi.",
+        "tags": "right censoring hazard Kaplan Meier",
+        "focus": false
       }
     ]
   }

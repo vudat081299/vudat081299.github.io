@@ -110,6 +110,31 @@
     .chapter a:hover, .chapter a[aria-current] { background: var(--green-soft); color: var(--green); }
     .chapter a[aria-current] { box-shadow: inset 3px 0 var(--green); font-weight: 600; }
 
+    /* Catalogue search and study focus */
+    .path-tools { display: grid; gap: 7px; padding: 0 14px 10px; }
+    .path-tools input[type=search] {
+      width: 100%; min-width: 0; min-height: var(--target); padding: 0 9px;
+      border: 1px solid var(--line); border-radius: var(--round-sm); background: var(--bg); color: var(--ink);
+      font: 400 13px/1.4 var(--sans);
+    }
+    .focus-filter { display: flex; align-items: center; gap: 7px; min-height: var(--target); cursor: pointer; color: var(--ink-2); font-size: 12px; }
+    .focus-filter input { accent-color: var(--green); margin: 0; }
+    .path-status { margin: 0; color: var(--ink-3); }
+    .chapter a { gap: 6px; }
+    .chapter a .lesson-name { flex: 1; min-width: 0; }
+    .priority {
+      display: inline-flex; align-items: center; flex: none; width: fit-content; padding: 3px 6px;
+      border: 1px solid var(--green-line); border-radius: var(--round-sm); background: var(--green-soft);
+      color: var(--green); font: 500 10px/1.4 var(--mono);
+    }
+    .lesson-context { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin-bottom: 7px; }
+    .lesson-context .mono { margin: 0; }
+    .hero .course-links { display: flex; flex-wrap: wrap; gap: 5px 14px; align-items: baseline; margin-top: 8px; color: var(--ink-3); }
+    .hero .course-links a { color: var(--green); display: inline-flex; align-items: center; min-height: 28px; }
+    @media (min-width: 761px) {
+      .path { position: sticky; top: calc(var(--bar) + 12px); max-height: calc(100dvh - var(--bar) - 26px); overflow-y: auto; }
+    }
+
     /* Lab, chart and controls */
     .lab { min-width: 0; padding: var(--gap); border: 1px solid var(--line); border-radius: var(--round); background: var(--surface); }
     .lab-header { margin-bottom: 12px; }
@@ -190,6 +215,10 @@
       <p class="mono eyebrow" lang="en">Data &amp; AI / Visual Lab</p>
       <h1 lang="en">Probability &amp; Statistics</h1>
       <p>Thay tham số, nhìn biểu đồ và nối kết quả với bài toán dữ liệu.</p>
+      <div class="course-links mono" id="course-links" hidden>
+        <span id="course-count"></span>
+        <a id="classification-link">TP · FP · TN · FN</a>
+      </div>
     </div>
 
     <p class="wrap notice" id="notice" role="status">Đang tải bài học…</p>
@@ -198,11 +227,19 @@
       <details class="path" id="path">
         <summary class="mono">Lộ trình</summary>
         <p class="mono desktop-label">Lộ trình</p>
+        <div class="path-tools">
+          <input id="lesson-search" type="search" aria-label="Tìm bài học" placeholder="Tìm bài học">
+          <label class="focus-filter"><input id="focus-filter" type="checkbox">Chỉ hiện trọng tâm DS/ML</label>
+          <p class="path-status mono" id="path-status" role="status"></p>
+        </div>
         <nav id="chapters" aria-label="Lộ trình bài học"></nav>
       </details>
       <article class="lab" id="lab" aria-labelledby="lesson-title">
         <header class="lab-header">
-          <p class="mono" id="lesson-chapter"></p>
+          <div class="lesson-context">
+            <p class="mono" id="lesson-chapter"></p>
+            <span class="priority" id="lesson-priority" hidden>Trọng tâm DS/ML</span>
+          </div>
           <h2 id="lesson-title" tabindex="-1"><button class="term" id="term" type="button" aria-expanded="false" lang="en"></button></h2>
           <p class="synopsis" id="synopsis"></p>
         </header>
@@ -227,6 +264,8 @@
         <summary>Tài liệu tham khảo</summary>
         <ul>
           <li><a href="https://openstax.org/books/introductory-statistics-2e/pages/1-introduction" lang="en">OpenStax — Introductory Statistics</a></li>
+          <li><a href="https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/readings/" lang="en">MIT OpenCourseWare — Introduction to Probability and Statistics</a></li>
+          <li><a href="https://online.stat.psu.edu/statprogram/stat415" lang="en">Penn State — Introduction to Mathematical Statistics</a></li>
           <li><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda33.htm" lang="en">NIST — Exploratory Data Analysis</a></li>
           <li><a href="https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html" lang="en">scikit-learn — Precision–Recall</a></li>
           <li><a href="https://scikit-learn.org/stable/modules/calibration.html" lang="en">scikit-learn — Probability calibration</a></li>
@@ -951,7 +990,829 @@
     }
 
 
+
+    // Shared calculations and plot layouts for the expanded course.
+    const pctDefined = value => Number.isFinite(value) ? percentage(value) : 'Không xác định';
+    const pText = value => value < .0001 ? '<0,0001' : number(value, 4);
+    const tailPercent = value => value > 0 && value < .001 ? '<0,1%' : percentage(value);
+    function varianceOf(xs, correction = 1) {
+      const average = mean(xs);
+      return sum(xs.map(x => (x - average) ** 2)) / (xs.length - correction);
+    }
+    function choose(n, k) {
+      if (k < 0 || k > n) return 0;
+      const count = Math.min(k, n - k);
+      let ways = 1;
+      for (let i = 1; i <= count; i++) ways = ways * (n - count + i) / i;
+      return Math.round(ways);
+    }
+    const hyperMass = (N, m, n, k) => choose(m, k) * choose(N - m, n - k) / choose(N, n);
+    function logGamma(x) {
+      const coefficients = [676.5203681218851, -1259.1392167224028, 771.3234287776531, -176.6150291621406, 12.507343278686905,
+        -.13857109526572012, 9.984369578019572e-6, 1.5056327351493116e-7];
+      const z = x - 1;
+      const a = .9999999999998099 + sum(coefficients.map((c, i) => c / (z + i + 1)));
+      const t = z + 7.5;
+      return .5 * Math.log(2 * Math.PI) + (z + .5) * Math.log(t) - t + Math.log(a);
+    }
+    const logBeta = (a, b) => logGamma(a) + logGamma(b) - logGamma(a + b);
+    function betaDensity(x, a, b) {
+      if (x <= 0) return a === 1 ? b : 0;
+      if (x >= 1) return b === 1 ? a : 0;
+      return Math.exp((a - 1) * Math.log(x) + (b - 1) * Math.log1p(-x) - logBeta(a, b));
+    }
+    function betaFraction(x, a, b) {
+      // Modified Lentz evaluation of the incomplete beta continued fraction.
+      const safe = value => Math.abs(value) < 1e-30 ? 1e-30 : value;
+      let c = 1;
+      let d = 1 / safe(1 - (a + b) * x / (a + 1));
+      let h = d;
+      for (let m = 1; m <= 160; m++) {
+        const twice = 2 * m;
+        const even = m * (b - m) * x / ((a + twice - 1) * (a + twice));
+        d = 1 / safe(1 + even * d);
+        c = safe(1 + even / c);
+        h *= d * c;
+        const odd = -(a + m) * (a + b + m) * x / ((a + twice) * (a + twice + 1));
+        d = 1 / safe(1 + odd * d);
+        c = safe(1 + odd / c);
+        const delta = d * c;
+        h *= delta;
+        if (Math.abs(delta - 1) < 1e-12) break;
+      }
+      return h;
+    }
+    function betaCDF(x, a, b) {
+      if (x <= 0 || x >= 1) return clamp(x, 0, 1);
+      const factor = Math.exp(a * Math.log(x) + b * Math.log1p(-x) - logBeta(a, b));
+      return x < (a + 1) / (a + b + 2) ? factor * betaFraction(x, a, b) / a : 1 - factor * betaFraction(1 - x, b, a) / b;
+    }
+    function betaQuantile(q, a, b) {
+      let low = 0;
+      let high = 1;
+      for (let i = 0; i < 38; i++) {
+        const mid = (low + high) / 2;
+        if (betaCDF(mid, a, b) < q) low = mid;
+        else high = mid;
+      }
+      return (low + high) / 2;
+    }
+    const studentPDF = (x, df) => Math.exp(-.5 * Math.log(df) - logBeta(df / 2, .5) - (df + 1) / 2 * Math.log1p(x ** 2 / df));
+    const studentP = (x, df) => betaCDF(df / (df + x * x), df / 2, .5);
+    const fPDF = (x, d1, d2) => x <= 0 ? d1 === 2 ? 1 : 0 :
+      Math.exp(d1 / 2 * Math.log(d1 / d2) + (d1 / 2 - 1) * Math.log(x) - (d1 + d2) / 2 * Math.log1p(d1 * x / d2) - logBeta(d1 / 2, d2 / 2));
+    const gammaPDF = (x, shape, rate) => x <= 0 ? shape === 1 ? rate : 0 :
+      Math.exp(shape * Math.log(rate) + (shape - 1) * Math.log(x) - rate * x - logGamma(shape));
+    function categoryPlot(g, rows, unit, high, colors = ['green', 'ink-2', 'green-hi']) {
+      const top = high ?? Math.max(.1, ...rows.map(([, value]) => value)) * 1.16;
+      const plot = g.axes({ x: [-.5, rows.length - .5], y: [0, top], xTicks: [], yLabel: unit });
+      rows.forEach(([label, value], i) => {
+        plot.bars([[i - .31, i + .31, value]], colors[i % colors.length]);
+        g.text(label, plot.x(i), plot.y(0) + 16, { align: 'center', size: g.width < 380 ? 9 : 11 });
+      });
+    }
+    function pmfChart(g, values, { reference = [], label = 'Giá trị k', top } = {}) {
+      const end = values.length - 1;
+      const cap = top ?? Math.max(.12, ...values, ...reference) * 1.14;
+      const plot = g.axes({ x: [-.55, end + .55], y: [0, cap], xLabel: label, yLabel: 'P(K = k)', xTicks: end < 8 ? range(end + 1, i => i) : ticks([0, end]).filter(Number.isInteger) });
+      plot.bars(values.map((p, i) => [i - .36, i + .36, p]));
+      if (reference.length) plot.line(reference.map((p, i) => [i, p]), 'ink-2', dashed);
+      return plot;
+    }
+    function histChart(g, xs, low, high, label, { density = false, reference, bins = 28 } = {}) {
+      const bars = histogram(xs, low, high, bins, density);
+      const points = reference ? curve(reference, low, high, 230) : [];
+      const top = 1.12 * Math.max(...bars.map(b => b[2]), ...points.map(p => p[1]), .01);
+      const plot = g.axes({ x: [low, high], y: [0, top], xLabel: label, yLabel: density ? 'Mật độ' : 'Số quan sát' });
+      plot.bars(bars);
+      if (reference) plot.line(points, 'ink-2', dashed);
+      return { plot, top };
+    }
+    function samplingBiasPlot(g, { n, design, seed }) {
+      const random = rng(seed);
+      const share = design === 'biased' ? .89 : .65;
+      let countB = 0;
+      let hits = 0;
+      for (let i = 0; i < n; i++) {
+        const b = random() < share;
+        countB += +b;
+        hits += +(random() < (b ? .30 : .10));
+      }
+      const target = .35 * .10 + .65 * .30;
+      const expected = (1 - share) * .10 + share * .30;
+      categoryPlot(g, [['Tổng thể', target], ['Mẫu', hits / n], ['Kỳ vọng mẫu', expected]], 'Tỷ lệ chuyển đổi', Math.max(.55, hits / n * 1.1));
+      return [['Tổng thể', percentage(target)], ['Mẫu', percentage(hits / n)], ['Nhóm B trong mẫu', percentage(countB / n)], ['Kỳ vọng mẫu', percentage(expected)]];
+    }
+    function descriptivePlot(g, { extreme }) {
+      const xs = [10, 12, 14, 15, 15, 17, 18, 21, 23, extreme];
+      const summary = boxSummary(xs);
+      const average = mean(xs);
+      const plot = g.axes({ x: [0, 102], y: [0, 1], yTicks: [], xLabel: 'Giá trị của 10 quan sát' });
+      plot.area([[summary.q1, .16], [summary.q1, .77], [summary.q3, .77], [summary.q3, .16]]);
+      xs.forEach((x, i) => plot.dot(x, .25 + .09 * (i % 4), 4, 'ink-2'));
+      vertical(plot, average, 0, .92);
+      plot.line([[summary.median, 0], [summary.median, .8]], 'ink', { lineWidth: 2 });
+      return [['Mean (nét đứt)', number(average)], ['Median (nét liền)', number(summary.median)],
+        ['Sample SD', number(Math.sqrt(varianceOf(xs)))], ['IQR (dải tô)', number(summary.iqr)]];
+    }
+    const ecdfData = (() => {
+      const random = rng(7389);
+      return sortNumbers(range(80, () => 40 + 100 * Math.exp(.65 * normal(random))));
+    })();
+    function ecdfPlot(g, { q }) {
+      const p = q / 100;
+      const i = Math.ceil(ecdfData.length * p) - 1;
+      const cutoff = ecdfData[i];
+      const high = Math.ceil((ecdfData.at(-1) + 15) / 50) * 50;
+      const plot = g.axes({ x: [0, high], y: [0, 1], xLabel: 'Độ trễ (ms)', yLabel: 'Tỷ lệ tích lũy' });
+      plot.line([[0, 0], ...ecdfData.flatMap((x, j) => [[x, j / ecdfData.length], [x, (j + 1) / ecdfData.length]]), [high, 1]]);
+      horizontal(plot, p, 0, cutoff);
+      vertical(plot, cutoff, 0, p);
+      plot.dot(cutoff, (i + 1) / ecdfData.length, 4);
+      return [['Phân vị', 'p' + q], ['Ngưỡng', number(cutoff, 1) + ' ms'], ['Quan sát ≤ ngưỡng', (i + 1) + ' / ' + ecdfData.length]];
+    }
+    function missingPlot(g, { mechanism, strength }) {
+      const random = rng(1201);
+      const rows = range(340, i => [clamp((i % 2 ? 52 : 30) + 12 * normal(random), 0, 90), Boolean(i % 2), random()]);
+      const full = rows.map(([x]) => x);
+      const seen = rows.filter(([x, old, u]) => {
+        const signal = mechanism === 'mar' ? +old : mechanism === 'mnar' ? x / 90 : .5;
+        return u > strength * (.2 + .8 * signal);
+      }).map(([x]) => x);
+      const bins = histogram(full, 0, 90, 20);
+      const plot = g.axes({ x: [0, 90], y: [0, Math.max(...bins.map(b => b[2])) * 1.1], xLabel: 'Độ trễ Y (ms)', yLabel: 'Số quan sát' });
+      plot.bars(bins, 'ink-2', .28);
+      plot.bars(histogram(seen, 0, 90, 20));
+      return [['Mean toàn bộ (xám)', number(mean(full), 1)], ['Mean còn thấy (xanh)', number(mean(seen), 1)], ['Bị thiếu', percentage(1 - seen.length / full.length)]];
+    }
+    function momentsPlot(g, { shape, outlier }) {
+      const random = rng(5417);
+      const xs = range(200, () => shape === 'skew' ? -Math.log(1 - random()) - 1 : normal(random));
+      xs.push(outlier);
+      const average = mean(xs);
+      const m = r => mean(xs.map(x => (x - average) ** r));
+      const { plot, top } = histChart(g, xs, -5, 14, 'Giá trị');
+      vertical(plot, outlier, 0, top, 'ink');
+      return [['Skewness', number(m(3) / m(2) ** 1.5, 3)], ['Excess kurtosis', number(m(4) / m(2) ** 2 - 3, 3)], ['Điểm điều chỉnh', number(outlier, 1)]];
+    }
+    function eventPlot(g, { operation }) {
+      const cell = Math.min(31, (g.width - 55) / 6, (g.height - 65) / 6);
+      const left = (g.width - 6 * cell) / 2;
+      const top = 34;
+      const tests = { union: (a, b) => a || b, intersection: (a, b) => a && b, complement: a => !a, a: a => a, b: (_a, b) => b };
+      let selected = 0;
+      for (let i = 0; i < 6; i++) {
+        g.text(i + 1, left + (i + .5) * cell, top - 12, { align: 'center' });
+        g.text(i + 1, left - 13, top + (i + .5) * cell, { align: 'center' });
+        for (let j = 0; j < 6; j++) {
+          const hit = tests[operation](i < 3, i + j + 2 >= 8);
+          selected += +hit;
+          g.rect(left + j * cell + 1, top + i * cell + 1, cell - 2, cell - 2, hit ? 'green-hi' : 'line', hit ? .65 : .55);
+        }
+      }
+      g.text('Hàng: xúc xắc 1   Cột: xúc xắc 2', g.width / 2, top + 6 * cell + 20, { align: 'center', size: 10 });
+      return [['Số ô màu', selected + ' / 36'], ['Xác suất', percentage(selected / 36)]];
+    }
+    function countingPlot(g, { n, k }) {
+      const selected = Math.min(n, k);
+      const combinations = choose(n, selected);
+      const orderings = range(selected, i => i + 1).reduce((product, x) => product * x, 1);
+      categoryPlot(g, [['Có thứ tự', combinations * orderings], ['Bỏ thứ tự', combinations]], 'Số cách');
+      return [['Số phần tử chọn', selected], ['Có thứ tự', countText(combinations * orderings)], ['Bỏ thứ tự', countText(combinations)], ['Tỷ số k!', countText(orderings)]];
+    }
+    function independencePlot(g, { other, relation }) {
+      const inA = relation === 'exclusive' ? 0 : relation === 'independent' ? other : .8;
+      const marginal = (inA + other) / 2;
+      categoryPlot(g, [['P(B | A)', inA], ['P(B | Aᶜ)', other], ['P(B)', marginal]], 'Xác suất', 1);
+      return [['P(A ∩ B)', percentage(inA / 2)], ['P(A)P(B)', percentage(marginal / 2)], ['Quan hệ', inA === other ? 'Độc lập' : 'Phụ thuộc']];
+    }
+    function totalProbabilityPlot(g, { share }) {
+      const a = (1 - share) * .1;
+      const b = share * .3;
+      categoryPlot(g, [['A đóng góp', a], ['B đóng góp', b], ['Toàn bộ', a + b]], 'Xác suất', .35);
+      return [['A', '10%'], ['B', '30%'], ['Toàn bộ', percentage(a + b)]];
+    }
+    function bernoulliPlot(g, { p }) {
+      pmfChart(g, [1 - p, p], { top: 1, label: 'Giá trị X' });
+      return [['P(X = 0)', percentage(1 - p)], ['P(X = 1)', percentage(p)], ['E[X]', number(p)]];
+    }
+    function waitingPlot(g, { p, r }) {
+      const masses = range(51, k => k < r ? 0 : choose(k - 1, r - 1) * p ** r * (1 - p) ** (k - r));
+      pmfChart(g, masses, { label: 'Số lần thử đến thành công thứ ' + r });
+      return [['E[K]', number(r / p, 1)], ['P(K > 50)', tailPercent(sum(binomial(50, p).slice(0, r)))], ['Họ phân phối', r === 1 ? 'Geometric' : 'Negative Binomial']];
+    }
+    function hyperPlot(g, { totalHits, n }) {
+      const masses = range(n + 1, k => hyperMass(30, totalHits, n, k));
+      pmfChart(g, masses, { reference: binomial(n, totalHits / 30) });
+      return [['Không hoàn lại', 'Cột xanh'], ['Binomial', 'Nét đứt'], ['E[K] ở cả hai', number(n * totalHits / 30)]];
+    }
+    function poissonPlot(g, { lambda }) {
+      let value = Math.exp(-lambda);
+      const masses = range(30, k => {
+        const p = value;
+        value *= lambda / (k + 1);
+        return p;
+      });
+      pmfChart(g, masses);
+      const tail = sum(range(110, i => {
+        const p = value;
+        value *= lambda / (31 + i);
+        return p;
+      }));
+      return [['E[K] = Var(K)', number(lambda, 1)], ['P(K = 0)', percentage(masses[0])], ['P(K > 29)', tailPercent(tail)]];
+    }
+    function continuousFamiliesPlot(g, { family, rate, shape }) {
+      const k = family === 'exponential' ? 1 : shape;
+      const high = family === 'uniform' ? 9 : Math.max(9, (k + 4 * Math.sqrt(k)) / rate);
+      const points = family === 'uniform' ? [[0, 1/6], [6, 1/6], [6, 0], [high, 0]] : curve(x => gammaPDF(x, k, rate), 0, high, 230);
+      const plot = g.axes({ x: [0, high], y: [0, 1.12 * Math.max(...points.map(([, y]) => y))], xLabel: 'Thời gian x', yLabel: 'Mật độ' });
+      plot.area([[0, 0], ...points, [high, 0]]);
+      plot.line(points);
+      return [['E[X]', number(family === 'uniform' ? 3 : k / rate)], ['Var(X)', number(family === 'uniform' ? 3 : k / rate ** 2)]];
+    }
+    function transformationsPlot(g, { transform }) {
+      const random = rng(4377);
+      const raw = range(500, () => Math.exp(.8 * normal(random)));
+      const average = mean(raw);
+      const sd = Math.sqrt(varianceOf(raw));
+      const xs = raw.map(x => transform === 'log' ? Math.log(x) : transform === 'z' ? (x - average) / sd : x);
+      const low = Math.min(Math.floor(Math.min(...xs)), 0);
+      const high = Math.ceil(Math.max(...xs)) + 1;
+      histChart(g, xs, low, high, 'Giá trị sau biến đổi', { density: true });
+      return [['Mean', number(mean(xs))], ['Sample SD', number(Math.sqrt(varianceOf(xs)))]];
+    }
+    function jointPlot(g, { rate, mode }) {
+      const joint = [.6 * .8, .6 * .2, .4 * (1 - rate), .4 * rate];
+      const vals = mode === 'joint' ? joint.map((value, i) => ['X' + Number(i >= 2) + ', Y' + (i % 2), value]) :
+        [['Y = 0', mode === 'conditional' ? 1 - rate : joint[0] + joint[2]], ['Y = 1', mode === 'conditional' ? rate : joint[1] + joint[3]]];
+      categoryPlot(g, vals, 'Xác suất', 1);
+      return [['P(Y = 1)', percentage(joint[1] + joint[3])], ['P(Y = 1 | X = 1)', percentage(rate)], ['P(X = 1, Y = 1)', percentage(joint[3])]];
+    }
+    function covariancePlot(g, { scale }) {
+      const random = rng(229);
+      const pairs = range(64, () => {
+        const x = normal(random);
+        return [x, scale * (.72 * x + .65 * normal(random))];
+      });
+      const avgX = mean(pairs.map(([x]) => x));
+      const avgY = mean(pairs.map(([, y]) => y));
+      const value = sum(pairs.map(([x, y]) => (x - avgX) * (y - avgY))) / (pairs.length - 1);
+      const plot = g.axes({ x: [-3.5, 3.5], y: [-12, 12], xLabel: 'X', yLabel: 'Y' });
+      vertical(plot, avgX, -12, 12);
+      horizontal(plot, avgY, -3.5, 3.5);
+      pairs.forEach(([x, y]) => plot.dot(x, y, 3, (x - avgX) * (y - avgY) >= 0 ? 'green' : 'ink-2', .72));
+      return [['Covariance', number(value, 3)], ['Pearson r', number(pearson(pairs), 3)]];
+    }
+    function sumsPlot(g, { relation }) {
+      const masses = range(13, () => 0);
+      for (let x = 1; x <= 6; x++) for (let y = 1; y <= 6; y++) {
+        if (relation === 'independent') masses[x + y] += 1 / 36;
+        else if (x === y) masses[x + y] += 1 / 6;
+      }
+      pmfChart(g, masses, { label: 'Tổng X + Y', top: .22 });
+      const average = sum(masses.map((p, k) => p * k));
+      return [['E[X + Y]', number(average)], ['Var(X + Y)', number(sum(masses.map((p, k) => p * (k - average) ** 2)))], ['Cov(X, Y)', number(relation === 'independent' ? 0 : 35 / 12)]];
+    }
+    function referencePlot(g, { family, df }) {
+      const low = family === 'student' ? -5 : 0;
+      const high = family === 'student' ? 5 : family === 'chi' ? df + 4 * Math.sqrt(2 * df) : 6;
+      const density = family === 'student' ? x => studentPDF(x, df) : family === 'chi' ? x => gammaPDF(x, df / 2, .5) : x => fPDF(x, df, 10);
+      const points = curve(density, low, high, 230);
+      const plot = g.axes({ x: [low, high], y: [0, Math.max(.42, ...points.map(([, y]) => y)) * 1.08], xLabel: 'Giá trị thống kê', yLabel: 'Mật độ' });
+      if (family === 'student') plot.line(curve(pdf, low, high), 'ink-2', dashed);
+      plot.line(points);
+      return [['Bậc tự do', df], ['Tham chiếu', family === 'student' ? 'Chuẩn tắc (nét đứt)' : family === 'chi' ? 'χ²(' + df + ')' : 'F(' + df + ', 10)']];
+    }
+
+
+    function samplingDistributionPlot(g, { n, mode, seed }) {
+      const random = rng(seed);
+      const original = mode === 'raw';
+      const se = 1 / Math.sqrt(n);
+      const values = range(660, () => original ? normal(random) : mean(range(n, () => normal(random))));
+      histChart(g, values, -4, 4, original ? 'Quan sát X' : 'Trung bình mẫu x̄', { density: true, reference: x => pdf(x, 0, original ? 1 : se), bins: 40 });
+      return [['SD tổng thể', '1,000'], ['SE trung bình mẫu', number(se, 3)], ['SD trên biểu đồ', number(Math.sqrt(varianceOf(values)), 3)]];
+    }
+    function estimationPlot(g, { n, method, seed }) {
+      const random = rng(seed);
+      const shrink = method === 'shrink' ? .6 : 1;
+      const values = range(700, () => shrink * mean(range(n, () => 1 + normal(random))));
+      const { plot, top } = histChart(g, values, -2, 4, 'Ước lượng θ̂ qua các mẫu', { density: true });
+      vertical(plot, 1, 0, top, 'ink');
+      const bias = shrink - 1;
+      const variance = shrink ** 2 / n;
+      return [['Tham số thật (nét đứt)', '1'], ['Bias lý thuyết', number(bias, 3)], ['Variance lý thuyết', number(variance, 3)], ['MSE lý thuyết', number(variance + bias ** 2, 3)]];
+    }
+    function intervalsChart(g, rows, estimate, domain, xLabel) {
+      const plot = g.axes({ x: domain, y: [0, rows.length + 1], yTicks: [], xLabel });
+      rows.forEach(([label, low, high], i) => {
+        const y = rows.length - i;
+        const color = i === 0 ? 'green' : 'ink-2';
+        plot.line([[low, y], [high, y]], color, { lineWidth: 4 });
+        for (const edge of [low, high]) plot.line([[edge, y - .11], [edge, y + .11]], color);
+        plot.dot(estimate, y, 4.2, color);
+        g.text(label, plot.x(domain[0]) + 7, plot.y(y) - 15, { size: 10, color });
+      });
+    }
+    function wilsonBounds(k, n) {
+      const p = k / n;
+      const z2 = critical95 ** 2;
+      const scale = 1 + z2 / n;
+      const center = (p + z2 / (2 * n)) / scale;
+      const radius = critical95 * Math.sqrt((p * (1 - p) + z2 / (4 * n)) / n) / scale;
+      return [Math.max(0, center - radius), Math.min(1, center + radius)];
+    }
+    function proportionPlot(g, { n, goal }) {
+      const k = Math.round(n * goal / 100);
+      const p = k / n;
+      const half = critical95 * Math.sqrt(p * (1 - p) / n);
+      const wilson = wilsonBounds(k, n);
+      const wald = [p - half, p + half];
+      intervalsChart(g, [['Wilson', ...wilson], ['Wald', ...wald]], p, [Math.min(-.04, wald[0] - .03), Math.max(.34, wald[1] + .03, wilson[1] + .03)], 'Tỷ lệ tổng thể p');
+      return [['Thành công', k + ' / ' + n], ['Wilson 95%', wilson.map(percentage).join(' → ')], ['Wald 95%', wald.map(percentage).join(' → ')]];
+    }
+    function predictionPlot(g, { n, center }) {
+      const ci = critical95 / Math.sqrt(n);
+      const pi = critical95 * Math.sqrt(1 + 1 / n);
+      intervalsChart(g, [['Confidence Interval', center - ci, center + ci], ['Prediction Interval', center - pi, center + pi]],
+        center, [-5, 5], 'Giá trị trung bình hoặc quan sát mới');
+      return [['Trung tâm', number(center)], ['Độ rộng CI', number(2 * ci)], ['Độ rộng PI', number(2 * pi)]];
+    }
+    function errorsPlot(g, { alpha, effect }) {
+      const cutoff = inverseNormal(1 - alpha / 100);
+      const alternative = x => pdf(x, effect);
+      const plot = g.axes({ x: [-5, 9], y: [0, .45], xLabel: 'Thống kê Z', yLabel: 'Mật độ' });
+      plot.area([[-5, 0], ...curve(alternative, -5, cutoff), [cutoff, 0]], 'green');
+      plot.area([[cutoff, 0], ...curve(pdf, cutoff, 9), [9, 0]], 'ink-2');
+      plot.line(curve(pdf, -5, 9), 'ink-2', dashed);
+      plot.line(curve(alternative, -5, 9));
+      vertical(plot, cutoff, 0, .43, 'ink');
+      const beta = cdf(cutoff - effect);
+      return [['Type I α (xám)', percentage(alpha / 100)], ['Type II β (xanh)', percentage(beta)], ['Power 1−β', percentage(1 - beta)], ['Ngưỡng Z', number(cutoff)]];
+    }
+    function testDensity(g, statistic, density, unit) {
+      const right = Math.max(5, Math.ceil(Math.abs(statistic)) + 1);
+      const points = curve(density, -right, right, 250);
+      const top = Math.max(...points.map(([, y]) => y)) * 1.12;
+      const plot = g.axes({ x: [-right, right], y: [0, top], xLabel: unit, yLabel: 'Mật độ dưới H₀' });
+      shade(plot, density, Math.abs(statistic), right);
+      shade(plot, density, -right, -Math.abs(statistic));
+      plot.line(points);
+      vertical(plot, statistic, 0, density(statistic), 'ink');
+    }
+    function tSummary(a, b, mode) {
+      if (mode !== 'welch') {
+        const differences = mode === 'paired' ? b.map((value, i) => value - a[i]) : b;
+        const estimate = mean(differences);
+        const se = Math.sqrt(varianceOf(differences) / differences.length);
+        return { estimate, t: estimate / se, se, df: differences.length - 1 };
+      }
+      const va = varianceOf(a) / a.length;
+      const vb = varianceOf(b) / b.length;
+      const se = Math.sqrt(va + vb);
+      const estimate = mean(b) - mean(a);
+      return { estimate, t: estimate / se, se, df: (va + vb) ** 2 / (va ** 2 / (a.length - 1) + vb ** 2 / (b.length - 1)) };
+    }
+    function tTestPlot(g, { mode, delta }) {
+      const random = rng(931);
+      const a = range(12, () => 1.2 * normal(random));
+      const b = mode === 'paired' ? a.map(x => x + delta + .85 * normal(random)) : range(17, () => delta + normal(random));
+      const { estimate, t, se, df } = tSummary(a, b, mode);
+      testDensity(g, t, x => studentPDF(x, df), 'Thống kê t');
+      return [['Hiệu ứng quan sát', number(estimate, 3)], ['t', number(t, 3)], ['SE', number(se, 3)], ['Bậc tự do', number(df, 2)], ['p hai phía', pText(studentP(t, df))]];
+    }
+    function twoProportionTest(n, a, b) {
+      const pooled = (a + b) / (2 * n);
+      const delta = (b - a) / n;
+      const se = Math.sqrt(pooled * (1 - pooled) * 2 / n);
+      return { delta, z: delta / se, se };
+    }
+    function twoProportionPlot(g, { n, delta }) {
+      const a = Math.round(.12 * n);
+      const b = Math.round((.12 + delta / 100) * n);
+      const result = twoProportionTest(n, a, b);
+      testDensity(g, result.z, pdf, 'Thống kê Z');
+      return [['A / B thành công', a + ' / ' + b], ['Chênh lệch B − A', number(result.delta * 100, 2) + ' đpt'],
+        ['Z', number(result.z, 3)], ['p hai phía', pText(twoSidedP(result.z))]];
+    }
+    function contingency(a, b, c, d) {
+      const cells = [a, b, c, d];
+      const row1 = a + b;
+      const col1 = a + c;
+      const n = sum(cells);
+      const expected = [row1 * col1, row1 * (n - col1), (n - row1) * col1, (n - row1) * (n - col1)].map(v => v / n);
+      const observed = hyperMass(n, col1, row1, a);
+      const fisher = sum(range(row1 + 1, k => hyperMass(n, col1, row1, k)).filter(p => p <= observed * (1 + 1e-10)));
+      const chi = sum(cells.map((value, i) => (value - expected[i]) ** 2 / expected[i]));
+      return { expected, chi, fisher: Math.min(fisher, 1) };
+    }
+    function chiSquarePlot(g, { shift, m }) {
+      const a = 2 * m + shift;
+      const b = 10 * m - a;
+      const c = 2 * m;
+      const d = 8 * m;
+      const result = contingency(a, b, c, d);
+      const cells = [a, b, c, d];
+      const plot = g.axes({ x: [-.5, 3.5], y: [0, Math.max(...cells, ...result.expected) * 1.18], xTicks: [], yLabel: 'Số quan sát' });
+      cells.forEach((value, i) => {
+        plot.bars([[i - .34, i, value]], 'green');
+        plot.bars([[i, i + .34, result.expected[i]]], 'ink-2', .48);
+        g.text(['A · Có', 'A · Không', 'B · Có', 'B · Không'][i], plot.x(i), plot.y(0) + 18, { align: 'center', size: g.width < 380 ? 8 : 11 });
+      });
+      return [['Xanh / xám', 'Quan sát / Kỳ vọng'], ['χ²', number(result.chi, 3)], ['p χ² xấp xỉ', pText(twoSidedP(Math.sqrt(result.chi)))],
+        ['p Fisher hai phía', pText(result.fisher)], ['Expected count nhỏ nhất', number(Math.min(...result.expected), 1)]];
+    }
+    function goodnessPlot(g, { shift, spread, seed }) {
+      const random = rng(seed);
+      const limits = range(5, i => inverseNormal((i + 1) / 6));
+      const counts = range(6, () => 0);
+      for (let i = 0; i < 60; i++) {
+        const x = shift + spread * normal(random);
+        counts[limits.filter(edge => x > edge).length]++;
+      }
+      const stat = sum(counts.map(count => (count - 10) ** 2 / 10));
+      const t = stat / 2;
+      // Q(5/2,t) from Q(1/2,t) by two gamma recurrences.
+      const p = twoSidedP(Math.sqrt(stat)) + Math.exp(-t) * (Math.sqrt(t) / Math.exp(logGamma(1.5)) + t ** 1.5 / Math.exp(logGamma(2.5)));
+      const plot = g.axes({ x: [.5, 6.5], y: [0, Math.max(...counts, 10) * 1.2], xLabel: 'Khoảng theo phân vị chuẩn', yLabel: 'Số quan sát', xTicks: range(6, i => i + 1) });
+      plot.bars(counts.map((c, i) => [i + .67, i + 1.33, c]));
+      horizontal(plot, 10, .5, 6.5);
+      return [['Kỳ vọng mỗi khoảng (nét đứt)', 10], ['χ²(5)', number(stat, 2)], ['p xấp xỉ', pText(Math.min(1, p))]];
+    }
+    function anovaSummary(groups) {
+      const n = sum(groups.map(xs => xs.length));
+      const grand = mean(groups.flat());
+      const between = sum(groups.map(xs => xs.length * (mean(xs) - grand) ** 2));
+      const within = sum(groups.map(xs => varianceOf(xs, 0) * xs.length));
+      const df1 = groups.length - 1;
+      const df2 = n - groups.length;
+      const f = (between / df1) / (within / df2);
+      return { f, df1, df2, p: betaCDF(df2 / (df2 + df1 * f), df2 / 2, df1 / 2) };
+    }
+    function anovaPlot(g, { delta }) {
+      const random = rng(9056);
+      const groups = range(3, i => range(14, () => normal(random) + (i === 2 ? delta : 0)));
+      const plot = g.axes({ x: [-.5, 2.5], y: [-4, 7], xTicks: [], xLabel: 'Nhóm A, B, C', yLabel: 'Giá trị' });
+      groups.forEach((xs, i) => {
+        xs.forEach((value, j) => plot.dot(i + (j % 5 - 2) * .05, value, 3, 'ink-2', .48));
+        plot.line([[i - .24, mean(xs)], [i + .24, mean(xs)]], 'green', { lineWidth: 4 });
+        g.text('ABC'[i], plot.x(i), plot.y(-4) + 13, { align: 'center' });
+      });
+      const result = anovaSummary(groups);
+      return [['F (' + result.df1 + ', ' + result.df2 + ')', number(result.f, 3)], ['p ANOVA', pText(result.p)], ['Mean A / B / C', groups.map(xs => number(mean(xs))).join(' / ')]];
+    }
+    const permMasks = range(1 << 10, i => i).filter(mask => mask.toString(2).replace(/0/g, '').length === 5);
+    function rankOf(xs) {
+      const sorted = sortNumbers(xs);
+      return xs.map(x => (sorted.indexOf(x) + sorted.lastIndexOf(x)) / 2 + 1);
+    }
+    function permutationPlot(g, { mode, delta }) {
+      const raw = [1, 2, 3, 4, 6, 2, 3, 5, 6, 7].map((x, i) => i >= 5 ? x + delta : x);
+      const data = mode === 'rank' ? rankOf(raw) : raw;
+      const values = permMasks.map(mask => (sum(data) - 2 * sum(data.filter((_, i) => mask & (1 << i)))) / 5);
+      const observed = mean(data.slice(5)) - mean(data.slice(0, 5));
+      const limit = Math.max(6, Math.ceil(Math.max(...values.map(Math.abs))) + 1);
+      const { plot, top } = histChart(g, values, -limit, limit, 'Chênh lệch B − A khi hoán vị');
+      vertical(plot, observed, 0, top, 'ink');
+      const extreme = values.filter(x => Math.abs(x) + 1e-10 >= Math.abs(observed)).length;
+      return [['Quan sát', number(observed)], ['Cực đoan', extreme + ' / ' + values.length], ['p hai phía', pText(extreme / values.length)]];
+    }
+    function crossingThresholds(sorted, alpha) {
+      const m = sorted.length;
+      let bh = 0;
+      for (let i = 0; i < m; i++) if (sorted[i] <= alpha * (i + 1) / m) bh = i + 1;
+      return { raw: sorted.filter(p => p <= alpha).length, bonf: sorted.filter(p => p <= alpha / m).length, bh };
+    }
+    function multiplePlot(g, { m, alpha, mode }) {
+      const random = rng(1837);
+      const sorted = sortNumbers(range(m, i => i < 3 ? [.001, .004, .011][i] : random()));
+      const level = alpha / 100;
+      const threshold = i => mode === 'bh' ? level * i / m : mode === 'bonf' ? level / m : level;
+      const plot = g.axes({ x: [0, m + 1], y: [0, Math.max(.12, 1.25 * level)], xLabel: 'Thứ hạng p-value', yLabel: 'p-value · phóng gần 0' });
+      plot.line([[1, threshold(1)], [m, threshold(m)]], 'ink-2', dashed);
+      const result = crossingThresholds(sorted, level);
+      sorted.forEach((value, i) => plot.dot(i + 1, value, 3, i < result[mode] ? 'green' : 'ink-2'));
+      return [['Bác bỏ theo phương pháp đang xem', result[mode]], ['Raw / Bonferroni / BH', [result.raw, result.bonf, result.bh].join(' / ')],
+        ['FWER thô khi H₀ đều đúng, độc lập', percentage(1 - (1 - level) ** m)]];
+    }
+    function betaUpdatingPlot(g, { a, b, n, rate }) {
+      const k = Math.round(n * rate / 100);
+      const aa = a + k;
+      const bb = b + n - k;
+      const posterior = p => betaDensity(p, aa, bb);
+      const prior = p => betaDensity(p, a, b);
+      const low = betaQuantile(.025, aa, bb);
+      const high = betaQuantile(.975, aa, bb);
+      const p1 = curve(prior, 0, 1, 220);
+      const p2 = curve(posterior, 0, 1, 220);
+      const plot = g.axes({ x: [0, 1], y: [0, 1.12 * Math.max(...p1.map(x => x[1]), ...p2.map(x => x[1]))], xLabel: 'Xác suất p', yLabel: 'Mật độ' });
+      shade(plot, posterior, low, high);
+      plot.line(p1, 'ink-2', dashed);
+      plot.line(p2);
+      return [['Thành công', k + ' / ' + n], ['Posterior Beta', aa + ', ' + bb], ['Posterior mean', number(aa / (aa + bb), 3)],
+        ['Credible interval 95%', number(low, 3) + ' → ' + number(high, 3)]];
+    }
+    function predictivePlot(g, { strength, n }) {
+      const a = 2 * strength;
+      const b = 3 * strength;
+      const values = range(n + 1, k => choose(n, k) * Math.exp(logBeta(k + a, n - k + b) - logBeta(a, b)));
+      pmfChart(g, values, { reference: binomial(n, .4), label: 'Số lần thành công trong ' + n + ' lượt mới' });
+      return [['Mean chung', number(n * .4)], ['Variance Beta–Binomial (cột)', number(n * .4 * .6 * (a + b + n) / (a + b + 1))],
+        ['Variance Binomial (nét đứt)', number(n * .4 * .6)]];
+    }
+
+
+    function matrixLabPlot(g, { threshold, balance }) {
+      const rows = scores.map(([score, label]) => [score, label, label ? 1 : +balance]);
+      const c = confusion(rows, threshold);
+      const { tp, tn, fp, fn } = c;
+      const specificity = tn / (tn + fp);
+      drawMatrix(g, c);
+      return [['TP / FP / TN / FN', [tp, fp, tn, fn].map(countText).join(' / ')],
+        ['Accuracy', pctDefined((tp + tn) / (tp + tn + fp + fn))], ['Precision', pctDefined(c.precision)],
+        ['Recall', pctDefined(c.recall)], ['Specificity', pctDefined(specificity)], ['FPR / FNR', pctDefined(c.fpr) + ' / ' + pctDefined(1 - c.recall)],
+        ['NPV', pctDefined(tn / (tn + fn))], ['F1', pctDefined(2 * tp / (2 * tp + fp + fn))], ['Balanced Accuracy', pctDefined((c.recall + specificity) / 2)]];
+    }
+    function logitPlot(g, { slope, intercept }) {
+      const random = rng(8903);
+      const fn = x => logistic(intercept + slope * x);
+      const rows = range(62, i => {
+        const x = -3 + 6 * i / 61;
+        return [x, +(random() < logistic(-.4 + 1.4 * x))];
+      });
+      const plot = g.axes({ x: [-3.3, 3.3], y: [-.06, 1.06], xLabel: 'Đặc trưng x', yLabel: 'Nhãn / xác suất dự đoán', yTicks: [0, .25, .5, .75, 1] });
+      rows.forEach(([x, y]) => plot.dot(x, y, 2.8, 'ink-2', .68));
+      plot.line(curve(fn, -3.3, 3.3));
+      const loss = mean(rows.map(([x, y]) => -Math.log(y ? fn(x) : 1 - fn(x))));
+      return [['Log loss trên dữ liệu vẽ', number(loss, 3)], ['P(Y = 1 | x = 0)', percentage(fn(0))]];
+    }
+    function entropyPlot(g, { truth, prediction }) {
+      const entropy = p => -p * Math.log(p) - (1 - p) * Math.log1p(-p);
+      const cross = q => -truth * Math.log(q) - (1 - truth) * Math.log1p(-q);
+      const h = entropy(truth);
+      const plot = g.axes({ x: [.01, .99], y: [0, 4.7], xLabel: 'Xác suất dự đoán q', yLabel: 'Giá trị (nat)' });
+      plot.line(curve(cross, .01, .99));
+      horizontal(plot, h, .01, .99);
+      vertical(plot, truth, 0, h, 'ink-2');
+      plot.dot(prediction, cross(prediction), 4.5);
+      return [['Entropy H(P)', number(h, 3)], ['Cross-entropy', number(cross(prediction), 3)], ['KL(P‖Q)', number(Math.max(0, cross(prediction) - h), 3)]];
+    }
+    function validationPlot(g, { mode, fold }) {
+      const columns = 12;
+      const cell = Math.min(33, (g.width - 22) / columns);
+      const left = (g.width - columns * cell) / 2;
+      const groups = range(36, i => {
+        const block = Math.floor(i / 9);
+        if (mode === 'time') return block === fold ? 'validation' : block < fold ? 'train' : 'future';
+        const isValidation = mode === 'group' ? Math.floor(i / 3) % 3 === fold - 1 : block === fold - 1;
+        return isValidation ? 'validation' : 'train';
+      });
+      groups.forEach((part, i) => {
+        const x = left + i % columns * cell;
+        const y = 34 + Math.floor(i / columns) * cell;
+        g.rect(x + 1, y + 1, cell - 2, cell - 2, part === 'validation' ? 'green-hi' : part === 'train' ? 'ink-2' : 'line', part === 'future' ? .3 : .62);
+        g.text(mode === 'group' ? Math.floor(i / 3) + 1 : i + 1, x + cell / 2, y + cell / 2, { align: 'center', size: 9, color: 'ink' });
+      });
+      g.text(mode === 'group' ? 'Cùng số = cùng người' : 'Thứ tự hàng theo thời gian →', g.width / 2, 54 + 3 * cell, { align: 'center', size: 10 });
+      return [['Train (xám)', groups.filter(x => x === 'train').length], ['Validation (xanh)', groups.filter(x => x === 'validation').length],
+        ['Chưa đến (nhạt)', groups.filter(x => x === 'future').length]];
+    }
+    function biasVariancePlot(g, { k, seed }) {
+      const random = rng(seed);
+      const xs = range(70, i => -3.2 + 6.4 * i / 69);
+      const predictions = range(45, () => {
+        const rows = range(20, () => {
+          const x = -3.2 + 6.4 * random();
+          return [x, Math.sin(x) + .45 * normal(random)];
+        });
+        return xs.map(x => mean([...rows].sort(([a], [b]) => Math.abs(x - a) - Math.abs(x - b)).slice(0, k).map(([, y]) => y)));
+      });
+      const averages = xs.map((_, i) => mean(predictions.map(values => values[i])));
+      const plot = g.axes({ x: [-3.2, 3.2], y: [-3, 3], xLabel: 'Đặc trưng x', yLabel: 'Dự đoán' });
+      predictions.forEach(values => plot.line(values.map((value, i) => [xs[i], value]), 'ink-2', { alpha: .13, lineWidth: 1 }));
+      plot.line(xs.map(x => [x, Math.sin(x)]), 'green', dashed);
+      plot.line(averages.map((value, i) => [xs[i], value]));
+      return [['Bias² trung bình', number(mean(xs.map((x, i) => (averages[i] - Math.sin(x)) ** 2)), 3)],
+        ['Variance trung bình', number(mean(xs.map((_, i) => varianceOf(predictions.map(values => values[i]), 0))), 3)], ['Số mô hình fit', predictions.length]];
+    }
+    function pcaPlot(g, { scale, standard }) {
+      const random = rng(5817);
+      const raw = range(85, () => {
+        const x = normal(random);
+        return [x, scale * (.76 * x + .65 * normal(random))];
+      });
+      const center = raw[0].map((_, i) => mean(raw.map(row => row[i])));
+      const sd = raw[0].map((_, i) => Math.sqrt(varianceOf(raw.map(row => row[i]))));
+      const rows = raw.map(row => row.map((value, i) => (value - center[i]) / (standard === 'yes' ? sd[i] : 1)));
+      const vx = varianceOf(rows.map(([x]) => x));
+      const vy = varianceOf(rows.map(([, y]) => y));
+      const cov = sum(rows.map(([x, y]) => x * y)) / (rows.length - 1);
+      const theta = .5 * Math.atan2(2 * cov, vx - vy);
+      const extent = Math.max(4, Math.ceil(Math.max(...rows.flat().map(Math.abs))));
+      const [left, top, right, bottom] = g.plotBounds;
+      const size = Math.min(right - left - 5, bottom - top);
+      const centerX = (left + right) / 2;
+      const plot = g.axes({ x: [-extent, extent], y: [-extent, extent], xLabel: 'X đã trừ tâm', yLabel: 'Y đã trừ tâm',
+        bounds: [centerX - size / 2, top, centerX + size / 2, top + size] });
+      rows.forEach(([x, y]) => plot.dot(x, y, 3, 'ink-2', .47));
+      const x = extent * Math.cos(theta);
+      const y = extent * Math.sin(theta);
+      plot.line([[-x, -y], [x, y]]);
+      const lambda = (vx + vy + Math.hypot(vx - vy, 2 * cov)) / 2;
+      return [['Góc PC1', number(theta * 180 / Math.PI, 1) + '°'], ['Phương sai giải thích bởi PC1', percentage(lambda / (vx + vy))]];
+    }
+    function classificationCostPlot(g, { falseNegativeCost, threshold }) {
+      const rows = scores.map(([score, label]) => [score, label, label ? 1 : 9]);
+      const cost = t => {
+        const { fp, fn } = confusion(rows, t);
+        return fp + falseNegativeCost * fn;
+      };
+      const points = range(101, i => [i / 100, cost(i / 100)]);
+      const minimum = Math.min(...points.map(([, y]) => y));
+      const optima = points.filter(([, y]) => y === minimum);
+      const plot = g.axes({ x: [0, 1], y: [0, Math.max(...points.map(([, y]) => y)) * 1.1], xLabel: 'Ngưỡng cảnh báo', yLabel: 'Tổng chi phí' });
+      plot.line(points);
+      plot.dot(threshold, cost(threshold), 5, 'ink');
+      optima.forEach(([x]) => plot.dot(x, minimum, 3, 'green'));
+      return [['FP có chi phí', 1], ['Chi phí tại ngưỡng chọn', countText(cost(threshold))], ['Chi phí thấp nhất trên lưới', countText(minimum)],
+        ['Mốc min–max đạt tối ưu', number(optima[0][0]) + ' → ' + number(optima.at(-1)[0])]];
+    }
+    function confoundingPlot(g, { share, view }) {
+      const a = .45 * .55 + .55 * .10;
+      const b = (1 - share) * .60 + share * .15;
+      const rows = view === 'total' ? [['A · Gộp', a], ['B · Gộp', b]] :
+        [['A · Dễ', .55], ['B · Dễ', .60], ['A · Khó', .10], ['B · Khó', .15]];
+      categoryPlot(g, rows, 'Tỷ lệ chuyển đổi', .70, ['ink-2', 'green']);
+      return [['Hiệu ứng trong mỗi kênh', '+5 đpt'], ['Hiệu ứng gộp B − A', number(100 * (b - a), 1) + ' đpt'], ['A ở kênh khó', '55%'], ['B ở kênh khó', percentage(share)]];
+    }
+    const selectionCases = {
+      independent: { rows: [['A', 19.3], ['B', 16.2]], scale: 'Độ trễ trung bình (ms)', test: 'Welch t-test', design: 'Hai nhóm độc lập · mean' },
+      paired: { rows: [['Trước', 21.2], ['Sau', 17.5]], scale: 'Độ trễ trung bình (ms)', test: 'Paired t-test', design: 'Cùng đơn vị · phân tích hiệu từng cặp' },
+      rate: { rows: [['A', .12], ['B', .135]], scale: 'Tỷ lệ quan sát', test: 'Two-proportion z-test', design: 'Nhóm độc lập · đủ số đếm' },
+      small: { rows: [['A · Có', 2], ['A · Không', 8], ['B · Có', 5], ['B · Không', 5]], scale: 'Số quan sát', test: 'Fisher’s exact test', design: 'Nhóm độc lập · bảng 2×2 nhỏ' },
+      many: { rows: [['A', 19], ['B', 17], ['C', 16]], scale: 'Độ trễ trung bình (ms)', test: 'One-way ANOVA', design: 'Ba nhóm độc lập · variance chung' }
+    };
+    function selectionPlot(g, { scenario }) {
+      const item = selectionCases[scenario];
+      categoryPlot(g, item.rows, item.scale);
+      return [['Cấu trúc', item.design], ['Phương pháp minh họa', item.test]];
+    }
+    function peekingPlot(g, { looks, seed }) {
+      const random = rng(seed);
+      const totals = range(looks, () => 0);
+      const finalOnly = 2000;
+      let hitsAtEnd = 0;
+      for (let i = 0; i < finalOnly; i++) {
+        let running = 0;
+        let rejected = false;
+        for (let j = 0; j < looks; j++) {
+          running += normal(random);
+          const hit = Math.abs(running / Math.sqrt(j + 1)) >= critical95;
+          rejected ||= hit;
+          totals[j] += +rejected;
+          if (j === looks - 1) hitsAtEnd += +hit;
+        }
+      }
+      const plot = g.axes({ x: [0, Math.max(6, looks)], y: [0, .5], xLabel: 'Số lần xem tích lũy', yLabel: 'Tỷ lệ báo động sai' });
+      horizontal(plot, .05, 0, Math.max(6, looks));
+      const points = totals.map((count, i) => [i + 1, count / finalOnly]);
+      plot.line(points);
+      points.forEach(([x, y]) => plot.dot(x, y, 3));
+      return [['Xem lặp', percentage(totals.at(-1) / finalOnly)], ['Chỉ lần cuối', percentage(hitsAtEnd / finalOnly)], ['α mỗi lần', '5%']];
+    }
+    function inequalityPlot(g, { k }) {
+      const upper = 1 / (k * k);
+      const normalTail = twoSidedP(k);
+      categoryPlot(g, [['Cận Chebyshev', upper], ['Đuôi chuẩn', normalTail]], 'Xác suất', Math.min(1, upper * 1.14));
+      return [['Cận Chebyshev', percentage(upper)], ['Hai đuôi chuẩn', pctDefined(normalTail)], ['Ngưỡng', k + 'σ']];
+    }
+    function mgfPlot(g, { p, n, t }) {
+      const one = x => 1 - p + p * Math.exp(x);
+      const total = x => one(x) ** n;
+      const plot = g.axes({ x: [-1.1, 1.1], y: [0, Math.max(2, total(1.1) * 1.07)], xLabel: 'Tham số t', yLabel: 'Giá trị MGF' });
+      plot.line(curve(one, -1.1, 1.1), 'ink-2', dashed);
+      plot.line(curve(total, -1.1, 1.1));
+      plot.dot(t, total(t), 4);
+      return [['MGF một Bernoulli', number(one(t), 3)], ['MGF của tổng n biến', number(total(t), 3)], ['E[tổng] = M′(0)', number(n * p, 3)]];
+    }
+    function monteCarloPlot(g, { n, seed }) {
+      const random = rng(seed);
+      const [left, top, right, bottom] = g.plotBounds;
+      const size = Math.min(right - left - 6, bottom - top);
+      const center = (left + right) / 2;
+      const plot = g.axes({ x: [0, 1], y: [0, 1], xLabel: 'x', yLabel: 'y', bounds: [center - size / 2, top, center + size / 2, top + size] });
+      plot.line(curve(x => Math.sqrt(1 - x * x), 0, 1), 'ink-2');
+      let hits = 0;
+      for (let i = 0; i < n; i++) {
+        const x = random();
+        const y = random();
+        const inside = x * x + y * y <= 1;
+        hits += +inside;
+        plot.dot(x, y, n < 450 ? 2.2 : 1.5, inside ? 'green' : 'ink-2', .62);
+      }
+      return [['Trong cung', hits + ' / ' + n], ['π mô phỏng', number(4 * hits / n, 4)], ['π lý thuyết', number(Math.PI, 4)]];
+    }
+    function timeseriesPlot(g, { trend, seasonal, mode, seed }) {
+      const random = rng(seed);
+      const xs = range(84, i => trend * i / 10 + seasonal * Math.sin(2 * Math.PI * i / 12) + .45 * normal(random));
+      const lag = mode === 'raw' ? 0 : +mode;
+      const values = lag ? xs.slice(lag).map((x, i) => x - xs[i]) : xs;
+      const magnitude = Math.max(3, Math.ceil(Math.max(...values.map(Math.abs))) + .5);
+      const plot = g.axes({ x: [0, 84], y: [-magnitude, magnitude], xLabel: 'Thời điểm t', yLabel: lag ? 'Sai phân độ trễ ' + lag : 'Giá trị gốc' });
+      horizontal(plot, 0, 0, 84);
+      plot.line(values.map((value, i) => [i + lag, value]));
+      return [['Độ trễ sai phân', lag], ['Mean chuỗi vẽ', number(mean(values))], ['SD chuỗi vẽ', number(Math.sqrt(varianceOf(values)))]];
+    }
+    function markovPlot(g, { a, b, start }) {
+      let p = start;
+      const points = [[0, p], ...range(24, i => {
+        p = a * (1 - p) + (1 - b) * p;
+        return [i + 1, p];
+      })];
+      const stationary = a / (a + b);
+      const plot = g.axes({ x: [0, 24], y: [0, 1], xLabel: 'Số bước', yLabel: 'P(ở trạng thái B)' });
+      horizontal(plot, stationary, 0, 24);
+      plot.line(points);
+      return [['P(B) ở bước 24', percentage(p)], ['P(B) dừng (nét đứt)', percentage(stationary)], ['P(A) dừng', percentage(1 - stationary)]];
+    }
+    const failureTimes = [1, 3, 4, 4, 6, 7, 9, 11, 12, 15, 18, 20];
+    function kaplanMeier(times, cutoff) {
+      const events = [...new Set(times.filter(t => t <= cutoff))].sort((a, b) => a - b);
+      let survival = 1;
+      const points = [[0, 1]];
+      for (const t of events) {
+        const atRisk = times.filter(x => x >= t).length;
+        const failures = times.filter(x => x === t).length;
+        points.push([t, survival]);
+        survival *= 1 - failures / atRisk;
+        points.push([t, survival]);
+      }
+      points.push([cutoff, survival]);
+      return { points, survival, censored: times.filter(x => x > cutoff).length };
+    }
+    function survivalPlot(g, { cutoff }) {
+      const result = kaplanMeier(failureTimes, cutoff);
+      const plot = g.axes({ x: [0, 21], y: [0, 1], xLabel: 'Thời gian theo dõi', yLabel: 'Xác suất sống S(t)' });
+      plot.line(result.points);
+      if (result.censored) {
+        const value = result.survival;
+        plot.line([[cutoff - .25, value], [cutoff + .25, value]], 'ink', { lineWidth: 2 });
+        plot.line([[cutoff, value - .025], [cutoff, value + .025]], 'ink', { lineWidth: 2 });
+      }
+      return [['S tại mốc dừng', percentage(result.survival)], ['Bị censor tại mốc dừng', result.censored], ['Đã thấy biến cố', failureTimes.length - result.censored]];
+    }
+
     const labs = {
+
+      'sampling-bias': { controls: [select('design','Cách lấy mẫu','biased',{representative:'Cùng tỷ trọng tổng thể',biased:'Ưu tiên nhóm B'}), slider('n','Cỡ mẫu',100,20,2000,10),reroll], render: samplingBiasPlot },
+      'descriptive-statistics': { controls: [slider('extreme','Điểm điều chỉnh',45,23,100)], render: descriptivePlot },
+      ecdf: { controls: [slider('q','Phân vị',95,1,99)], render: ecdfPlot },
+      'distribution-moments': { controls: [select('shape','Dữ liệu','normal',{normal:'Chuẩn',skew:'Lệch phải'}),slider('outlier','Điểm điều chỉnh',4,0,13,.1)], render: momentsPlot },
+      'missing-data': { controls: [select('mechanism','Cơ chế','mnar',{mcar:'MCAR',mar:'MAR',mnar:'MNAR'}),slider('strength','Mức che dữ liệu',.75,0,1,.05,percentage)], render: missingPlot },
+      'event-algebra': { controls: [select('operation','Biến cố cần tô','union',{union:'A hoặc B',intersection:'A và B',complement:'Phần bù của A',a:'A',b:'B'})], render: eventPlot },
+      combinatorics: { controls: [slider('n','Số phần tử n',6,2,12), slider('k','Số phần tử chọn k',3,1,12)], render: countingPlot },
+      independence: { controls: [select('relation','Quan hệ','independent',{independent:'Độc lập',dependent:'Phụ thuộc',exclusive:'Xung khắc'}),slider('other','P(B | ngoài A)',.3,.05,.75,.05,percentage)], render: independencePlot },
+      'total-probability': { controls: [slider('share','Tỷ trọng nhóm B',.25,0,1,.01,percentage)], render: totalProbabilityPlot },
+      'random-variable': { controls: [slider('p','Xác suất p',.35,0,1,.01,percentage)], render: bernoulliPlot },
+      'waiting-counts': { controls: [slider('p','Xác suất thành công p',.25,.10,.9,.01,percentage),slider('r','Số thành công cần r',1,1,7)], render: waitingPlot },
+      hypergeometric: { controls: [slider('totalHits','Số thành công trong 30 phần tử',8,1,29),slider('n','Số phần tử rút',15,1,30)], render: hyperPlot },
+      poisson: { controls: [slider('lambda','Số sự kiện kỳ vọng λ',4,.1,18,.1)], render: poissonPlot },
+      'continuous-families': { controls: [select('family','Phân phối','gamma',{uniform:'Uniform',exponential:'Exponential',gamma:'Gamma (Erlang)'}),slider('rate','Tốc độ λ (Exponential/Gamma)',1,.3,3,.1),slider('shape','Shape k (Gamma)',3,1,9)], render: continuousFamiliesPlot },
+      transformation: { controls: [select('transform','Biến đổi','raw',{raw:'Dữ liệu gốc',z:'Z-score',log:'Log tự nhiên'})], render: transformationsPlot },
+      'joint-distributions': { controls: [select('mode','Dạng phân phối','joint',{joint:'Joint',marginal:'Marginal của Y',conditional:'Y khi biết X = 1'}),slider('rate','P(Y = 1 | X = 1)',.6,0,1,.01,percentage)], render: jointPlot },
+      covariance: { controls: [slider('scale','Hệ số đơn vị của Y',1,.25,3,.05)], render: covariancePlot },
+      'sum-of-variables': { controls: [select('relation','Quan hệ giữa hai xúc xắc','independent',{independent:'Tung hai lần độc lập',same:'Tung một lần, dùng lại kết quả'})], render: sumsPlot },
+      'reference-distributions': { controls: [select('family','Phân phối','student',{student:'Student’s t',chi:'Chi-square',f:'F (df₂ = 10)'}),slider('df','Bậc tự do đầu tiên',4,2,32)], render: referencePlot },
+      'sampling-distribution': { controls: [select('mode','Dữ liệu đang xem','mean',{mean:'Các trung bình mẫu',raw:'Các quan sát'}),slider('n','Cỡ mẫu dùng tính SE',9,1,80),reroll], render: samplingDistributionPlot },
+      'estimator-properties': { controls: [select('method','Ước lượng','mean',{mean:'Trung bình mẫu',shrink:'Co: 0,6 × trung bình mẫu'}),slider('n','Cỡ mỗi mẫu',12,2,80),reroll], render: estimationPlot },
+      'proportion-interval': { controls: [slider('n','Số lượt thử',50,10,500),slider('goal','Tỷ lệ quan sát mục tiêu (%)',0,0,25)], render: proportionPlot },
+      'prediction-interval': { controls: [slider('n','Cỡ mẫu',12,2,100),slider('center','Trung bình x̄',0,-1.5,1.5,.1)], render: predictionPlot },
+      'type-errors': { controls: [slider('alpha','α (%)',5,1,20),slider('effect','Độ dịch Z dưới H₁',2.5,.2,5,.1)], render: errorsPlot },
+      't-tests': { controls: [select('mode','Cấu trúc mẫu','welch',{one:'Một mẫu so với 0',paired:'Paired (cùng đối tượng)',welch:'Welch (hai nhóm độc lập)'}),slider('delta','Dịch chuyển trung bình B',.55,-2,2,.05)], render: tTestPlot },
+      'two-proportions': { controls: [slider('n','Cỡ mẫu mỗi nhóm',800,200,4000,100),slider('delta','Chênh lệch B − A (đpt)',2,-5,7,.5)], render: twoProportionPlot },
+      'chi-square-fisher': { controls: [slider('m','Hệ số cỡ mẫu',1,1,10),slider('shift','Thành công thêm trong A',3,0,8)], render: chiSquarePlot },
+      'normality-checks': { controls: [slider('shift','Mean sinh mẫu',.4,-2,2,.1),slider('spread','SD sinh mẫu',1,.4,2,.1),reroll], render: goodnessPlot },
+      anova: { controls: [slider('delta','Dịch chuyển nhóm C',1,0,3.5,.05)], render: anovaPlot },
+      'permutation-rank': { controls: [select('mode','Thống kê','mean',{mean:'Chênh lệch Mean',rank:'Chênh lệch Mean Rank'}),slider('delta','Dịch chuyển nhóm B',1,-4,4)], render: permutationPlot },
+      'multiple-testing': { controls: [select('mode','Cách chọn điểm xanh','bh',{raw:'Ngưỡng thô',bonf:'Bonferroni (FWER)',bh:'Benjamini–Hochberg (FDR)'}),slider('m','Số phép kiểm',20,4,60),slider('alpha','α hoặc q (%)',5,1,20)], render: multiplePlot },
+      'experiment-design': { controls: [slider('looks','Số lần xem',8,1,20),reroll], render: peekingPlot },
+      confounding: { controls: [slider('share','Tỷ trọng B ở kênh khó',.9,0,1,.01,percentage),select('view','Biểu đồ','total',{total:'Gộp tất cả',strata:'Tách theo kênh'})], render: confoundingPlot },
+      'test-selection': { controls: [select('scenario','Dữ liệu','independent',{independent:'Mean · hai nhóm khác nhau',paired:'Mean · đo hai lần',rate:'Tỷ lệ · mẫu đủ lớn',small:'Bảng 2 × 2 · số đếm ít',many:'Mean · ba nhóm'})], render: selectionPlot },
+      'posterior-beta': { controls: [slider('a','Prior a',2,1,14),slider('b','Prior b',2,1,14),slider('n','Số quan sát n',10,0,100),slider('rate','Tỷ lệ thành công (%)',70,0,100)], render: betaUpdatingPlot },
+      'bayes-prediction': { controls: [slider('strength','Độ tập trung của posterior',1,1,18),slider('n','Số lượt mới',12,1,26)], render: predictivePlot },
+      'confusion-matrix': { controls: [slider('threshold','Ngưỡng cảnh báo',.5,0,1,.01),select('balance','Tỷ lệ gian lận','9',{1:'50%',9:'10%',49:'2%'})], render: matrixLabPlot },
+      'logistic-regression': { controls: [slider('slope','Hệ số w',1.2,-3,3,.05),slider('intercept','Hệ số chặn b',-.4,-3,3,.05)], render: logitPlot },
+      'information-measures': { controls: [slider('truth','Xác suất thật p',.3,.01,.99,.01,percentage),slider('prediction','Mô hình dự đoán q',.55,.01,.99,.01,percentage)], render: entropyPlot },
+      'validation-resampling': { controls: [select('mode','Cách chia dữ liệu','time',{time:'Theo thời gian',kfold:'K-fold',group:'Theo người dùng'}),slider('fold','Chọn lượt validation',2,1,4)], render: validationPlot },
+      'bias-variance-ml': { controls: [slider('k','Số láng giềng k',3,1,20),reroll], render: biasVariancePlot },
+      pca: { controls: [slider('scale','Hệ số đơn vị Y',1.7,.3,3,.1), select('standard','Chuẩn hóa dữ liệu','no',{no:'Chỉ trừ mean',yes:'Trừ mean và chia SD'})], render: pcaPlot },
+      'good-exercise': { controls: [slider('falseNegativeCost','Chi phí FN (FP = 1)',5,1,45),slider('threshold','Ngưỡng đang thử',.5,0,1,.01)], render: classificationCostPlot },
+      'probability-inequalities': { controls: [slider('k','Số độ lệch chuẩn k',2,1,5,.25)], render: inequalityPlot },
+      'moment-generating-functions': { controls: [slider('p','Xác suất p',.4,.05,.95,.05,percentage),slider('n','Số biến độc lập n',3,1,6),slider('t','Điểm t',.5,-1,1,.05)], render: mgfPlot },
+      'monte-carlo': { controls: [slider('n','Số điểm mô phỏng',500,50,2000,10),reroll], render: monteCarloPlot },
+      'time-series': { controls: [select('mode','Biến đổi','raw',{raw:'Gốc',1:'Sai phân lag 1',12:'Sai phân lag 12'}),slider('trend','Hệ số xu hướng',.5,0,1.5,.05),slider('seasonal','Biên độ mùa vụ',1.5,0,4,.1),reroll], render: timeseriesPlot },
+      'markov-chain': { controls: [slider('a','P(A → B)',.25,.02,.95,.01,percentage),slider('b','P(B → A)',.35,.02,.95,.01,percentage),slider('start','P(B) ban đầu',.05,0,1,.01,percentage)], render: markovPlot },
+      'survival-analysis': { controls: [slider('cutoff','Thời gian dừng theo dõi',10,2,20)], render: survivalPlot },
       'law-of-large-numbers': {
         controls: [slider('p', 'Xác suất p', .5, 0, 1, .01, percentage), slider('n', 'Số lần tung', 250, 10, 1200), reroll],
         render: coinPlot
@@ -1093,11 +1954,29 @@
         byId('metrics').replaceChildren(...items);
       });
     }
+    function setAvailableControl(key, available) {
+      const input = byId('parameter-' + key);
+      input.disabled = !available;
+      input.parentElement.hidden = !available;
+    }
+    function limitSlider(key, max) {
+      const input = byId('parameter-' + key);
+      input.max = max;
+      state[key] = Math.min(state[key], max);
+      input.value = state[key];
+      const value = tick(state[key]);
+      input.parentElement.querySelector('output').value = value;
+      input.setAttribute('aria-valuetext', value);
+    }
     function updateAvailableControls() {
-      if (catalogue[activeIndex].lesson.id !== 'scatter-correlation') return;
-      const strength = byId('parameter-strength');
-      strength.disabled = state.shape === 'curve';
-      strength.parentElement.hidden = strength.disabled;
+      const id = catalogue[activeIndex].lesson.id;
+      if (id === 'scatter-correlation') setAvailableControl('strength', state.shape !== 'curve');
+      if (id === 'continuous-families') {
+        setAvailableControl('rate', state.family !== 'uniform');
+        setAvailableControl('shape', state.family === 'gamma');
+      }
+      if (id === 'combinatorics') limitSlider('k', state.n);
+      if (id === 'validation-resampling') limitSlider('fold', state.mode === 'kfold' ? 4 : 3);
     }
     function buildControls(lab) {
       state = Object.fromEntries(lab.controls.map(spec => [spec.key, spec.value]));
@@ -1147,6 +2026,29 @@
       if (lesson) element.href = '#' + lesson.id;
       else element.removeAttribute('href');
     }
+    const searchable = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim();
+
+    function filterNavigation() {
+      const tokens = searchable(byId('lesson-search').value).split(' ').filter(Boolean);
+      const priorityOnly = byId('focus-filter').checked;
+      const filtering = priorityOnly || tokens.length > 0;
+      const matched = new Set();
+      let count = 0;
+      for (const { lesson, item, group, searchText } of catalogue) {
+        const visible = (!priorityOnly || lesson.focus) && tokens.every(token => searchText.includes(token));
+        item.hidden = !visible;
+        if (visible) {
+          matched.add(group);
+          count++;
+        }
+      }
+      for (const group of chapterNodes) {
+        group.hidden = !matched.has(group);
+        group.open = filtering ? !group.hidden : group === catalogue[activeIndex]?.group;
+      }
+      byId('path-status').textContent = count ? count + ' / ' + catalogue.length + ' bài' : 'Không tìm thấy bài học.';
+    }
+
     function buildNavigation(chapters) {
       for (const [i, chapter] of chapters.entries()) {
         const group = node('details', null, { class: 'chapter' });
@@ -1154,16 +2056,22 @@
         title.append(node('span', String(i + 1).padStart(2, '0'), { class: 'mono number' }), node('span', chapter.name, { lang: 'en' }));
         const list = node('ol', null, { 'aria-label': chapter.goal });
         for (const lesson of chapter.lessons) {
-          const link = node('a', lesson.name, { href: '#' + lesson.id, lang: 'en', 'data-translation': lesson.vi });
+          const link = node('a', null, { href: '#' + lesson.id, 'data-translation': lesson.vi });
+          link.append(node('span', lesson.name, { class: 'lesson-name', lang: 'en' }));
+          if (lesson.focus) link.append(node('span', 'DS/ML', { class: 'priority', 'aria-label': 'Trọng tâm Data Science và Machine Learning' }));
           const item = node('li');
           item.append(link);
           list.append(item);
-          catalogue.push({ chapter, lesson, link, group });
+          const searchText = searchable([lesson.name, lesson.vi, lesson.tags, chapter.name, chapter.vi].filter(Boolean).join(' '));
+          catalogue.push({ chapter, lesson, link, group, item, searchText });
         }
         group.append(title, list);
         chapterNodes.push(group);
         byId('chapters').append(group);
       }
+      byId('course-count').textContent = chapters.length + ' chương · ' + catalogue.length + ' bài';
+      byId('classification-link').href = '#confusion-matrix';
+      byId('course-links').hidden = false;
     }
     function focusLesson() {
       if (mobile.matches) byId('path').open = false;
@@ -1177,10 +2085,7 @@
         catalogue[activeIndex]?.link.removeAttribute('aria-current');
         activeIndex = index;
         const { lesson, chapter, link, group } = catalogue[index];
-        for (const entry of chapterNodes) {
-          entry.classList.toggle('active', entry === group);
-          entry.open = entry === group;
-        }
+        for (const entry of chapterNodes) entry.classList.toggle('active', entry === group);
         link.setAttribute('aria-current', 'step');
         byId('path').querySelector('summary').textContent = 'Lộ trình · ' + (index + 1) + ' / ' + catalogue.length;
         const label = node('button', chapter.name, { type: 'button', class: 'term', 'data-translation': chapter.vi, 'aria-expanded': 'false', lang: 'en' });
@@ -1188,6 +2093,8 @@
         byId('term').textContent = lesson.name;
         byId('term').dataset.translation = lesson.vi;
         byId('synopsis').textContent = lesson.line;
+        byId('lesson-priority').hidden = !lesson.focus;
+        filterNavigation();
         canvas.setAttribute('aria-label', 'Biểu đồ mô phỏng ' + lesson.vi);
         setLink(byId('previous'), catalogue[index - 1]?.lesson);
         setLink(byId('next'), catalogue[index + 1]?.lesson);
@@ -1288,6 +2195,8 @@
     document.addEventListener('keydown', event => { if (event.key === 'Escape') hideTooltip(); });
     addEventListener('scroll', hideTooltip, { passive: true });
     addEventListener('resize', hideTooltip);
+    byId('lesson-search').addEventListener('input', filterNavigation);
+    byId('focus-filter').addEventListener('change', filterNavigation);
     byId('learn').addEventListener('click', openDrawer);
     drawer.addEventListener('click', event => {
       if (event.target !== drawer) return;

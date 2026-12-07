@@ -170,9 +170,9 @@
             {
               "icon": "query_stats",
               "name": "Probability & Statistics",
-              "desc": "Từ xác suất, phân phối và suy luận đến EDA, đánh giá mô hình và A/B test",
+              "desc": "Xác suất, phân phối, EDA, suy luận và kiểm định cho Data Science và ML",
               "href": "pages/probability-statistics.html",
-              "tags": "xác suất thống kê Bayes · PMF PDF CDF · histogram KDE · box plot · scatter · correlation heatmap · lag plot · ACF · Q–Q plot · contour · CLT · bootstrap · p-value · ROC · precision–recall · calibration"
+              "tags": "xác suất thống kê Bayes · PMF PDF CDF · histogram KDE · box plot · lag plot · ACF · Q–Q plot · contour · CLT · bootstrap · t-test · ANOVA · Chi-square · A/B test · p-value · confusion matrix · TP FP TN FN · ROC · precision–recall · calibration"
             },
             {
               "key": "n",

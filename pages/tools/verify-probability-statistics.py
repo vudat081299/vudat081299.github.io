@@ -88,6 +88,32 @@ messages.length = 0;
 sample('law-of-large-numbers', {n: 10});
 assert.ok(messages.includes('Số lần tung') && messages.every(label => label !== '2,5' && label !== '7,5'));
 
+
+near(studentP(2.228138852, 10), .05, 2e-8);
+near(studentPDF(0, 1), 1 / Math.PI, 2e-8);
+near(betaCDF(.5, 2, 2), .5, 2e-8);
+near(betaCDF(.4, 2, 1), .16, 2e-8);
+near(betaQuantile(.975, 1, 1), .975, 2e-8);
+near(sum(range(31, k => hyperMass(30, 8, 15, k))), 1, 2e-8);
+near(hyperMass(30, 8, 30, 8), 1);
+near(contingency(1, 9, 11, 3).fisher, .002759456, 2e-8);
+near(contingency(2, 8, 2, 8).chi, 0);
+near(wilsonBounds(0, 50)[0], 0);
+near(wilsonBounds(0, 50)[1], .0713476, 2e-6);
+near(twoProportionTest(800, 96, 96).z, 0);
+near(anovaSummary([[0, 1, 2], [1, 2, 3], [2, 3, 4]]).p, .125);
+assert.deepEqual(crossingThresholds([.001, .012, .04, .7], .05), {raw: 3, bonf: 2, bh: 2});
+near(kaplanMeier([1, 2, 2, 4], 2).survival, .25);
+assert.equal(kaplanMeier([1, 2, 2, 4], 2).censored, 1);
+assert.equal(sample('confusion-matrix', {threshold: 1, balance: '49'}).Accuracy, '98,0%');
+assert.equal(sample('confusion-matrix', {threshold: 1, balance: '49'}).Precision, 'Không xác định');
+assert.equal(sample('confusion-matrix', {threshold: 0, balance: '49'}).Specificity, '0,0%');
+
+assert.equal(sample('waiting-counts', {p: .2, r: 1})['P(K > 50)'], '<0,1%');
+assert.equal(sample('sum-of-variables', {relation: 'independent'})['Cov(X, Y)'], '0,00');
+assert.equal(sample('validation-resampling', {mode: 'kfold', fold: 4})['Validation (xanh)'], 9);
+assert.ok(lessons.some(lesson => lesson.id === 'confusion-matrix' && lesson.focus));
+assert.ok(lessons.every(lesson => typeof lesson.focus === 'boolean'));
 let variants = 0;
 for (const [id, {controls, render}] of Object.entries(labs)) {
   const defaultState = Object.fromEntries(controls.map(spec => [spec.key, spec.value]));
@@ -97,6 +123,16 @@ for (const [id, {controls, render}] of Object.entries(labs)) {
       spec.type === 'select' ? Object.keys(spec.choices) : [defaultState.seed + 2789];
     for (const choice of choices) states.push({...defaultState, [spec.key]: choice});
   }
+  const axisCases = controls.map(spec => spec.type === 'slider' ? [spec.min, spec.max] :
+    spec.type === 'select' ? Object.keys(spec.choices) : [spec.value]);
+  function combine(i, state) {
+    if (i === controls.length) {
+      states.push(state);
+      return;
+    }
+    for (const option of axisCases[i]) combine(i + 1, {...state, [controls[i].key]: option});
+  }
+  combine(0, {});
   for (const width of [258, 850]) {
     for (const state of states) {
       messages.length = 0;
