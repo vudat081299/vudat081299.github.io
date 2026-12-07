@@ -690,7 +690,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     <summary>Số trong hình còn đúng không?<span class="hint">Mạng và SSD hôm nay so với slide</span></summary>
     <div class="deep-body">
       <p>Số trong slide là của giữa thập niên 2010. Nay mạng trong trung tâm dữ liệu thường 10–100 Gb/s (1,25–12,5 GB/s), còn một ổ HDD đọc tuần tự chỉ khoảng 0,1–0,25 GB/s, nên mạng đã nhanh hơn một ổ HDD. SSD đời mới đọc vài GB/s, ngang tầm mạng.</p>
-      <p>Con số “mạng chậm hơn đĩa” vì thế đã cũ: một nghiên cứu năm 2011 (Ananthanarayanan và cộng sự, HotOS) đo được đọc đĩa của máy khác chỉ chậm hơn đĩa cục bộ khoảng 8%, và nhiều hệ trên cloud nay tách hẳn kho lưu (như Amazon S3) khỏi máy tính toán. Đưa tính toán tới dữ liệu vẫn đáng làm khi đường lên giữa các rack bị chia cho nhiều máy, hoặc mỗi máy gắn nhiều đĩa nên tổng băng thông đĩa vượt card mạng.</p>
+      <p>Con số “mạng chậm hơn đĩa” vì thế đã cũ: một nghiên cứu năm 2011 (Ananthanarayanan và cộng sự, HotOS) đo được đọc đĩa của một máy khác cùng rack chỉ chậm hơn đĩa cục bộ khoảng 8%, và nhiều hệ trên cloud nay tách hẳn kho lưu (như Amazon S3) khỏi máy tính toán. Đưa tính toán tới dữ liệu vẫn đáng làm khi đường lên giữa các rack bị chia cho nhiều máy, hoặc mỗi máy gắn nhiều đĩa nên tổng băng thông đĩa vượt card mạng.</p>
     </div>
   </details>
 
@@ -1028,10 +1028,10 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       <tr><td>Sqoop</td><td>Chuyển dữ liệu khối lớn giữa Hadoop và CSDL quan hệ, cả hai chiều.</td><td>Import bằng job chỉ có map; kết quả là thư mục tệp text phân tách bằng dấu phẩy trong HDFS. Apache đã cho dự án ngừng phát triển năm 2021.</td></tr>
       <tr><td>Kafka</td><td>Nhật ký (log) thông điệp phân tán, tách producer khỏi consumer; đọc xong không xoá.</td><td>Consumer tự quyết đọc tới vị trí (offset) nào và commit offset vào topic nội bộ <code>__consumer_offsets</code> của Kafka. Bài 5.</td></tr>
       <tr><td>Oozie</td><td>Lập lịch luồng công việc: DAG các hành động (MapReduce, Pig, Hive, Java, shell, lệnh HDFS, SSH, email).</td><td>Workflow là đồ thị có hướng không chu trình. Apache đã cho dự án ngừng phát triển năm 2025.</td></tr>
-      <tr><td>ZooKeeper</td><td>Dịch vụ điều phối tin cậy: thành viên nhóm, bầu leader, cấu hình động, theo dõi trạng thái.</td><td>Dùng giao thức ZAB (ZooKeeper Atomic Broadcast): giống Paxos ở chỗ cần đa số đồng ý, nhưng không phải Paxos.</td></tr>
+      <tr><td>ZooKeeper</td><td>Dịch vụ điều phối tin cậy: thành viên nhóm, bầu leader, cấu hình động, theo dõi trạng thái.</td><td>Dùng giao thức ZAB: giống Paxos ở chỗ cần đa số đồng ý, nhưng không phải Paxos.</td></tr>
     </tbody>
   </table></div>
-      <p>ZooKeeper được HBase và HDFS HA (High Availability, chế độ có NameNode dự phòng tự lên thay, bài 3.3) dùng. Kafka bản cũ cũng dùng nó; Kafka có cơ chế đồng thuận riêng KRaft (Kafka Raft) dùng được từ bản 3.3, và từ bản 4.0 bỏ hẳn ZooKeeper.</p>
+      <p>ZooKeeper được HBase và HDFS HA (High Availability, chế độ có NameNode dự phòng tự lên thay, bài 3.3) dùng. Kafka bản cũ cũng dùng nó; Kafka có cơ chế đồng thuận riêng KRaft (Kafka Raft) dùng cho production được từ bản 3.3, và từ bản 4.0 bỏ hẳn ZooKeeper.</p>
       <p>Các bản phân phối như Hortonworks Data Platform (HDP) đóng gói sẵn HDFS, YARN, Hive, Pig, HBase, Sqoop, Kafka, Oozie, ZooKeeper; bản Sandbox là máy ảo một node để thử. HDP đã ngừng sau khi Hortonworks sáp nhập vào Cloudera (2019); bản kế tục là Cloudera Data Platform.</p>
     </div>
   </details>
@@ -1440,7 +1440,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     <article class="key"><h3><span class="ix">01</span>Vì sao nhân bản</h3><p>Dữ liệu tệp được sao lên nhiều server để tăng độ tin cậy, tăng tính sẵn sàng, và chia tải đọc cho nhiều máy.</p></article>
     <article class="key"><h3><span class="ix">02</span>Hai câu hỏi khó</h3><ul><li>Làm sao để client không phải biết có bao nhiêu bản (trong suốt nhân bản)?</li><li>Làm sao giữ các bản nhất quán khi một server sập lúc đang cập nhật, hoặc mạng bị chia cắt?</li></ul></article>
   </div>
-  <p>Câu thứ nhất giải bằng tầng đặt tên: client hỏi theo tên tệp, máy giữ metadata (như NameNode của HDFS ở <a href="#b3-3">bài 3.3</a>) trả về danh sách bản sao cho thư viện client; thư viện tự chọn bản gần nhất, chương trình chỉ thấy một tên tệp. Câu thứ hai dẫn tới cả một bài: server sập giữa lúc cập nhật hay mạng bị chia cắt đều để lại các bản lệch nhau, và khi mạng bị chia cắt, hệ thống phải chọn giữa trả lời ngay (có thể trả bản cũ) và từ chối hoặc chờ cho tới khi nhất quán. Đó là định lý CAP ở <a href="#b4-2">bài 4.2</a>.</p>
+  <p>Câu thứ nhất giải bằng tầng đặt tên: client hỏi theo tên tệp, máy giữ metadata (như NameNode của HDFS ở <a href="#b3-3">bài 3.3</a>) trả về danh sách bản sao cho thư viện client; thư viện tự chọn bản gần nhất, chương trình chỉ thấy một tên tệp. Câu thứ hai dẫn tới cả một bài: server sập giữa lúc cập nhật hay mạng bị chia cắt đều làm các bản lệch nhau; khi mạng chia cắt, hệ thống phải chọn giữa trả lời ngay (có thể trả bản cũ) và từ chối hoặc chờ cho tới khi nhất quán. Đó là định lý CAP ở <a href="#b4-2">bài 4.2</a>.</p>
   <details class="deep">
     <summary>HDFS né câu hỏi thứ hai thế nào?<span class="hint">Một người ghi, pipeline xác nhận, số phiên bản block</span></summary>
     <div class="deep-body">
@@ -1506,7 +1506,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
   <h3 class="sec">Khái niệm cốt lõi</h3>
   <div class="keys">
     <article class="key"><h3><span class="ix">01</span>Block</h3><p>Tệp được cắt thành block cỡ cố định. Slide ghi 64 MB (mặc định Hadoop 1); từ Hadoop 2 mặc định là 128 MB. Block cuối chỉ chiếm đúng phần dữ liệu còn lại.</p></article>
-    <article class="key"><h3><span class="ix">02</span>NameNode</h3><p>Master: quản lý không gian tên, ánh xạ tệp → block → DataNode, cấu hình cụm, điều khiển nhân bản. Toàn bộ metadata nằm trong RAM để tra nhanh; mọi thay đổi vẫn ghi xuống đĩa (EditLog, fsimage) để khởi động lại không mất.</p></article>
+    <article class="key"><h3><span class="ix">02</span>NameNode</h3><p>Master: quản lý không gian tên, ánh xạ tệp → block → DataNode, cấu hình cụm, điều khiển nhân bản. Toàn bộ metadata nằm trong RAM để tra nhanh; không gian tên và danh sách block của tệp vẫn ghi xuống đĩa (ảnh chụp fsimage và nhật ký thay đổi EditLog) để khởi động lại không mất, còn vị trí block thì DataNode báo lại.</p></article>
     <article class="key"><h3><span class="ix">03</span>DataNode</h3><p>Slave, "block server": giữ block như tệp thường trên file system cục bộ (ext3, ext4) kèm checksum (mã tính từ nội dung, để phát hiện dữ liệu hỏng); phục vụ đọc ghi cho client.</p></article>
     <article class="key"><h3><span class="ix">04</span>Replication factor</h3><p>Mỗi block mặc định 3 bản trên 3 DataNode khác nhau, đặt theo rack. Chỉnh từng tệp được.</p></article>
     <article class="key"><h3><span class="ix">05</span>Ghi một lần, đọc nhiều</h3><p>Không sửa giữa tệp, chỉ append. Bớt hẳn chuyện đồng bộ giữa các bản sao.</p></article>
@@ -1725,7 +1725,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       </ul>
     </div>
   </details>
-  <div class="callout trap"><p><b>Secondary NameNode không phải NameNode dự phòng.</b> Nó chỉ làm checkpoint: NameNode chết thì Secondary không tự lên thay, và fsimage nó giữ có thể đã cũ tới một giờ. Muốn có máy thay thế ngay phải dùng NameNode HA (High Availability, sẵn sàng cao: cặp Active/Standby, ZooKeeper phát hiện Active chết và đưa Standby lên); khi ấy Standby làm luôn việc checkpoint, không chạy Secondary nữa.</p></div>
+  <div class="callout trap"><p><b>Secondary NameNode không phải NameNode dự phòng.</b> Nó chỉ làm checkpoint: NameNode chết thì Secondary không tự lên thay, và fsimage nó giữ có thể đã cũ tới một giờ. Muốn có máy thay thế ngay phải dùng NameNode HA (High Availability, sẵn sàng cao: cặp Active/Standby, ZooKeeper cùng tiến trình ZKFC cạnh mỗi NameNode phát hiện Active chết và đưa Standby lên); khi ấy Standby làm luôn việc checkpoint, không chạy Secondary nữa.</p></div>
 
   <details class="deep">
     <summary>Muốn có NameNode thay thế ngay thì làm sao?<span class="hint">Active/Standby, JournalNode, ZooKeeper failover</span></summary>
@@ -3249,7 +3249,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     <div>
       <h4>Cái giá (theo slide)</h4>
       <ul>
-        <li>Kết quả trung gian chỉ đệm tạm trong RAM, bỏ ngay khi stage sau đã nhận, và đã chảy dần về client; chạy lại riêng task hỏng vì thế đắt và khó, nên một task lỗi thì cả truy vấn lỗi và client chạy lại (MapReduce ghi đĩa sau mỗi bước nên chạy lại được từng task, <a href="#b6-fault">bài 6</a>)</li>
+        <li>Kết quả trung gian chỉ đệm tạm trong RAM, bỏ ngay khi stage sau nhận, còn kết quả cuối đã chảy dần về client; nên chạy lại riêng task hỏng vừa đắt vừa khó, một task lỗi là cả truy vấn lỗi và client phải chạy lại (MapReduce ghi đĩa sau mỗi bước nên chạy lại được từng task, <a href="#b6-fault">bài 6</a>)</li>
         <li>Job ETL dài (Extract, Transform, Load: trích, biến đổi, nạp vào kho) vẫn để MapReduce và Hive chạy</li>
         <li>Dữ liệu gộp không vừa RAM thì truy vấn lỗi</li>
       </ul>
@@ -3349,7 +3349,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     <article class="key"><h3><span class="ix">03</span>Producer</h3><p>Tiến trình đẩy (push) bản ghi vào topic. Producer chọn partition.</p></article>
     <article class="key"><h3><span class="ix">04</span>Consumer, group</h3><p>Consumer kéo (pull) bản ghi theo offset. Nhóm consumer là một subscriber trong mô hình publish–subscribe (bên gửi đăng lên topic, mọi bên đăng ký topic đều nhận); mỗi bản ghi tới đúng một consumer trong nhóm.</p></article>
     <article class="key"><h3><span class="ix">05</span>Broker</h3><p>Một máy chủ Kafka, có ID số, giữ một phần partition. Nối tới một broker là biết cả cụm (bootstrap).</p></article>
-    <article class="key"><h3><span class="ix">06</span>Controller: ZooKeeper / KRaft</h3><p>Một node làm controller: theo dõi broker vào ra, chọn leader cho từng partition và giữ metadata cụm (topic, ISR, cấu hình). Bản cũ để metadata và việc bầu controller trong ZooKeeper; KRaft (dùng được từ Kafka 3.3, bắt buộc từ 4.0 khi ZooKeeper bị bỏ) giữ metadata trong một log nhân bản giữa vài node controller, đồng thuận bằng Raft: đa số đồng ý. Mọi thành phần nói chuyện bằng API nhị phân trên TCP.</p></article>
+    <article class="key"><h3><span class="ix">06</span>Controller: ZooKeeper / KRaft</h3><p>Một node làm controller: theo dõi broker vào ra, chọn leader cho từng partition và giữ metadata cụm (topic, ISR, cấu hình). Bản cũ để metadata và việc bầu controller trong ZooKeeper; KRaft (dùng cho production được từ Kafka 3.3, bắt buộc từ 4.0 khi ZooKeeper bị bỏ) giữ metadata trong một log nhân bản giữa vài node controller, đồng thuận bằng Raft: đa số đồng ý. Mọi thành phần nói chuyện bằng API nhị phân trên TCP.</p></article>
   </div>
 
   <h3 class="sec" id="b5-why">Vì sao đặt một log chung ở giữa</h3>
@@ -3529,7 +3529,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       <li><b>Chạy tiếp.</b> Producer ghi offset 6 vào Broker 2; Broker 3 bắt kịp 4, 5, 6 và vào lại ISR. Không mất bản ghi committed nào.</li>
     </ol>
   </figure>
-  <div class="callout idea"><p><b>Đảm bảo.</b> Bản ghi từ một producer vào một partition giữ đúng thứ tự gửi (producer idempotent: broker nhận ra và bỏ bản gửi lại trùng nhờ số thứ tự gắn vào mỗi bản ghi, mặc định từ Kafka 3.0; không bật thì gửi lại khi lỗi, lúc đang có nhiều lô chờ ack, có thể đảo thứ tự); consumer thấy đúng thứ tự trong log. Bản ghi committed không mất <b>chừng nào còn ít nhất một ISR sống</b>.</p></div>
+  <div class="callout idea"><p><b>Đảm bảo.</b> Bản ghi từ một producer vào một partition giữ đúng thứ tự gửi (producer idempotent: broker kiểm số thứ tự gắn vào mỗi lô, bỏ lô gửi lại trùng và từ chối lô đến sai thứ tự, mặc định từ Kafka 3.0; không bật thì gửi lại khi lỗi, lúc đang có nhiều lô chờ ack, có thể đảo thứ tự); consumer thấy đúng thứ tự trong log. Bản ghi committed không mất <b>chừng nào còn ít nhất một ISR sống</b>.</p></div>
   <div class="callout trap"><p><b>ISR có thể co lại.</b> Bản ghi committed chỉ nằm trên các ISR lúc ghi, nên ISR co còn một thì một lần hỏng nữa là mất. Muốn đảm bảo thật: producer dùng <code>acks=all</code> (chờ mọi ISR nhận) và topic đặt <code>min.insync.replicas=2</code> (với hệ số nhân bản N = 3); bản sao ngoài ISR không được lên làm leader (<code>unclean.leader.election.enable=false</code>, mặc định).</p></div>
   <details class="deep">
     <summary>Hệ số nhân bản N chịu được bao nhiêu broker hỏng?<span class="hint">N − 1, và khi ISR co lại</span></summary>
@@ -3701,7 +3701,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       <ul>
         <li><b>Producer:</b> gửi rồi mất kết nối trước khi nhận ack thì không biết bản ghi đã vào chưa. Slide: dùng một writer cho mỗi partition, sau lỗi mạng đọc lại bản ghi committed cuối cùng rồi mới gửi tiếp.</li>
         <li><b>Consumer:</b> gắn ID duy nhất (UUID) vào mỗi bản ghi và lọc trùng, hoặc lưu offset cùng chỗ và cùng giao dịch với kết quả xử lý.</li>
-        <li>Từ Kafka 0.11 (2017): producer idempotent (broker bỏ bản gửi trùng theo số thứ tự) và giao dịch ghi nhiều partition cùng offset nguyên tử. Từ Kafka 3.0 producer idempotent bật sẵn, nên gửi lại khi lỗi không còn tạo bản trùng trong log.</li>
+        <li>Từ Kafka 0.11 (2017): producer idempotent và giao dịch ghi nhiều partition cùng offset nguyên tử. Từ khi idempotent bật sẵn, gửi lại khi lỗi không còn tạo bản trùng trong log.</li>
       </ul>
     </div>
   </details>
@@ -5739,7 +5739,7 @@ model.<span class="f">transform</span>(test).<span class="f">select</span>(<span
       <path class="lna" d="M 595 165 L 595 232 L 85 232 L 85 168.3" marker-end="url(#ah-query)"/>
       <text class="t2 ta tc" x="340" y="250">tâm mới = Σp / n; lặp tới khi tâm dịch chuyển &lt; ε</text>
     </svg></div>
-    <figcaption>Dữ liệu được <code>cache()</code> nên mỗi vòng chỉ đọc RAM; thứ đi qua mạng mỗi vòng chỉ là K tâm, và mỗi partition phát tối đa K cặp (tổng, số điểm). Lợi thế so với Hadoop không nằm ở lưu lượng mạng, vì Hadoop có combiner cũng chỉ gửi K cặp mỗi mapper, mà ở chỗ dữ liệu nằm sẵn trong RAM dưới dạng object dùng ngay: không đọc lại HDFS, không giải mã lại bản ghi, không tốn công khởi động một job Hadoop mỗi vòng; từ vòng thứ hai, mỗi vòng K-means trên Spark nhanh hơn Hadoop 2–3 lần (mục cuối bài).</figcaption>
+    <figcaption>Dữ liệu được <code>cache()</code> nên mỗi vòng chỉ đọc RAM; thứ đi qua mạng mỗi vòng chỉ là K tâm, và mỗi partition phát tối đa K cặp (tổng, số điểm). Lợi thế so với Hadoop không nằm ở lưu lượng mạng: Hadoop có combiner cũng chỉ gửi K cặp mỗi mapper. Lợi thế là dữ liệu nằm sẵn trong RAM dưới dạng object dùng ngay, không đọc lại HDFS, không giải mã lại bản ghi, không khởi động job mới mỗi vòng; từ vòng thứ hai, mỗi vòng K-means trên Spark nhanh hơn Hadoop 2–3 lần (mục cuối bài).</figcaption>
   </figure>
 
   <details class="deep">
