@@ -3976,8 +3976,8 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
   </details>
 
   <h3 class="sec" id="b6-fault">Chịu lỗi và task chậm</h3>
-  <p>Master nhận heartbeat (tín hiệu định kỳ báo còn sống) từ các worker; worker im lặng quá lâu bị coi là chết, và mọi task của nó được giao cho node khác. Kể cả map task đã xong cũng phải chạy lại, vì output trung gian của map chỉ nằm trên đĩa cục bộ của node vừa chết; reduce task đã xong thì không, vì output của nó đã lên HDFS. Chạy lại được là nhờ task cô lập và tất định: cùng input luôn cho cùng output.</p>
-  <p>Hàm reduce chỉ chạy khi mọi map đã xong, vì key nào cũng có thể còn giá trị ở mapper chưa xong; nên một task chậm bất thường (straggler: đĩa sắp hỏng, máy quá tải) kéo cả job. Gần cuối job, framework chạy thêm bản sao của các task còn dở (speculative execution), bản nào xong trước thì lấy. Bài báo MapReduce (2004) đo job sort chậm hơn 44% khi tắt cơ chế này.</p>
+  <p>Master (tiến trình điều phối job) nhận heartbeat (tín hiệu định kỳ báo còn sống) từ các worker (node chạy task); worker im lặng quá lâu bị coi là chết, và task đang chạy trên nó được giao cho node khác. Kể cả map task đã xong cũng phải chạy lại, vì output trung gian của map chỉ nằm trên đĩa cục bộ của node vừa chết; reduce task đã xong thì không, vì output của nó đã lên HDFS. Chạy lại mà kết quả vẫn như chưa hỏng là nhờ task cô lập và tất định: cùng input luôn cho cùng output.</p>
+  <p>Hàm reduce chỉ chạy khi mọi map đã xong, vì key nào cũng có thể còn giá trị ở mapper chưa xong; và job chỉ xong khi task cuối cùng xong, nên một task chậm bất thường (straggler: đĩa sắp hỏng, máy quá tải) kéo cả job. Gần cuối job, framework chạy thêm bản sao của các task còn dở (speculative execution), bản nào xong trước thì lấy. Bài báo MapReduce (2004) đo job sort chậm hơn 44% khi tắt cơ chế này.</p>
 
 
   <h3 class="sec">Thuật toán trên MapReduce</h3>
@@ -4227,7 +4227,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     <summary>Slide gọi d là gì, và vì sao sách khác ra tổng bằng 1?<span class="hint">Hai dạng công thức PageRank</span></summary>
     <div class="deep-body">
       <p>Slide gọi d là hệ số "URL ngẫu nhiên", dễ hiểu ngược: d là xác suất bấm tiếp link, không phải xác suất nhảy ngẫu nhiên.</p>
-      <p>Bài báo gốc (Brin &amp; Page, 1998) dùng đúng dạng của slide; nhiều sách sau chuẩn hoá thành (1 − d)/P + d·Σ, với P là số trang, để tổng bằng 1. Khi không có trang cụt, hai dạng chỉ khác nhau một hệ số P.</p>
+      <p>Bài báo gốc (Brin &amp; Page, 1998) dùng đúng dạng của slide; nhiều sách sau chuẩn hoá thành (1 − d)/M + d·Σ, với M là số trang, để tổng bằng 1. Khi không có trang cụt, hai dạng chỉ khác nhau một hệ số M.</p>
     </div>
   </details>
 
@@ -4271,7 +4271,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     </div>
   </details>
 
-  <section class="recap"><h3>Nhớ</h3><ul><li>Chỉ viết map và reduce trên cặp (K, V); framework lo chia task, shuffle, chạy lại.</li><li>Map được ưu tiên chạy trên node giữ block, nên phần lớn input không đi qua mạng.</li><li>Shuffle &amp; sort đưa mọi cặp cùng key về một reducer, đã sắp theo key.</li><li>Combiner gộp sớm trên mapper, chỉ với phép giao hoán và kết hợp; trung bình phải phát (tổng, đếm).</li><li>Node chết: chạy lại mọi task của nó, kể cả map đã xong; task chậm được chạy thêm bản sao.</li><li>Thuật toán lặp (BFS, PageRank) là chuỗi job; mỗi vòng đọc, ghi lại HDFS.</li><li>PageRank: map chia hạng cho link ra, reduce cộng mảnh rồi áp (1 − d) + d·Σ.</li></ul></section>
+  <section class="recap"><h3>Nhớ</h3><ul><li>Chỉ viết map và reduce trên cặp (K, V); framework lo chia task, shuffle, chạy lại.</li><li>Map được ưu tiên chạy trên node giữ block, nên phần lớn input không đi qua mạng.</li><li>Shuffle &amp; sort đưa mọi cặp cùng key về một reducer, đã sắp theo key.</li><li>Combiner gộp sớm trên mapper, chỉ với phép giao hoán và kết hợp; trung bình phải phát (tổng, đếm).</li><li>Node chết: chạy lại task đang dở và cả map đã xong (output nằm trên đĩa cục bộ); reduce đã xong thì giữ. Task chậm được chạy thêm bản sao.</li><li>Thuật toán lặp (BFS, PageRank) là chuỗi job; mỗi vòng đọc, ghi lại HDFS.</li><li>PageRank: map chia hạng cho link ra, reduce cộng mảnh rồi áp (1 − d) + d·Σ.</li></ul></section>
 
   <div class="quiz">
     <h3>Tự kiểm tra</h3>
@@ -4625,7 +4625,7 @@ linesRDD = sc.<span class="f">textFile</span>(<span class="s">"/path/to/README.m
       <rect class="bx" x="610" y="232" width="90" height="30" rx="6"/><text class="tm tc" x="655" y="252">collect</text>
       <line class="ln" x1="590" y1="247" x2="606.7" y2="247" marker-end="url(#ah)"/>
     </svg></div>
-    <figcaption>Narrow nghĩa là mỗi partition cha được dùng bởi tối đa một partition con; con có thể đọc nhiều cha, như coalesce. Wide nghĩa là một partition cha bị chia cho nhiều con, phải shuffle. Output shuffle được ghi ra đĩa cục bộ như ở MapReduce, chỉ không lên HDFS ba bản sao, và stage sau chỉ chạy khi stage trước đã ghi xong nó.</figcaption>
+    <figcaption>Narrow nghĩa là mỗi partition cha được dùng bởi tối đa một partition con; con có thể đọc nhiều cha, như coalesce. Wide nghĩa là một partition cha bị chia cho nhiều con, phải shuffle. Output shuffle vẫn ghi ra đĩa cục bộ, giống output map của MapReduce; khác MapReduce ở chỗ giữa các stage không ghi HDFS ba bản sao như giữa hai job. Stage sau chỉ chạy khi stage trước đã ghi xong output shuffle.</figcaption>
   </figure>
   <details class="deep">
     <summary>Join là narrow hay wide? Sao slide vẽ chuỗi log với 4 task?<span class="hint">Ngoại lệ của join; slide 23 đếm task thế nào</span></summary>
@@ -4770,7 +4770,7 @@ df.write.<span class="f">format</span>(<span class="s">"parquet"</span>).<span c
 
   <div class="quiz">
     <h3>Tự kiểm tra</h3>
-    <details><summary>Một thuật toán lặp 10 vòng trên cùng tập dữ liệu. MapReduce và Spark khác nhau ở đâu về I/O?</summary><p>MapReduce chạy 10 job, mỗi job đọc input từ HDFS và ghi output (3 bản sao) xuống HDFS. Spark đọc HDFS ở vòng đầu, <code>cache()</code> dữ liệu làm việc trong RAM, các vòng sau đọc từ RAM. Riêng phần đọc nhanh hơn khoảng hai bậc độ lớn; cả vòng nhanh hơn ít hơn vì còn tốn CPU (bài 10, từ vòng thứ hai, 100 GB: K-means 2–3 lần, logistic regression 12–22 lần; vòng đầu chỉ nhanh hơn vừa phải).</p></details>
+    <details><summary>Một thuật toán lặp 10 vòng trên cùng tập dữ liệu. MapReduce và Spark khác nhau ở đâu về I/O?</summary><p>MapReduce chạy 10 job, mỗi job đọc input từ HDFS và ghi output (3 bản sao) xuống HDFS. Spark đọc HDFS ở vòng đầu, <code>cache()</code> dữ liệu làm việc trong RAM, các vòng sau đọc từ RAM. Riêng phần đọc nhanh hơn khoảng hai bậc độ lớn; cả vòng nhanh hơn ít hơn vì còn tốn CPU (bài 10, từ vòng thứ hai, 100 GB: K-means 2–3 lần, logistic regression 12–25 lần; vòng đầu chỉ nhanh hơn vừa phải).</p></details>
     <details><summary>Gọi <code>errors = logs.filter(isError)</code> trên file 1 TB. Bao lâu thì xong?</summary><p>Gần như tức thì: filter là transformation, chỉ ghi vào DAG. Việc đọc và lọc 1 TB chỉ xảy ra khi có action như <code>errors.count()</code>.</p></details>
     <details><summary>Vì sao RDD bất biến lại giúp chịu lỗi rẻ?</summary><p>Bất biến và tạo bằng phép thô nên mỗi partition hoàn toàn xác định bởi lineage. Mất partition nào chạy lại phép trên partition cha tương ứng, không cần giữ bản sao dữ liệu hay log từng thay đổi.</p></details>
     <details><summary><code>textFile → map → reduceByKey → map → collect</code> có mấy stage?</summary><p>Hai. textFile và map đầu là narrow, chạy chung stage 1; reduceByKey cần shuffle nên mở stage 2, map sau và collect nằm trong stage 2.</p></details>
@@ -4896,7 +4896,7 @@ df.write.<span class="f">format</span>(<span class="s">"parquet"</span>).<span c
   </details>
 
   <h3 class="sec">Phần 1 · DStream: dòng là chuỗi RDD</h3>
-  <p>Spark Streaming cắt dòng thành lô rất nhỏ, coi mỗi lô là một RDD và xử lý bằng phép RDD, rồi đẩy kết quả ra theo lô. Mỗi lô là một job batch tất định trên RDD bất biến, nên mất partition nào thì tính lại theo lineage như bài 7; dữ liệu nguồn mà lineage cần đọc lại thì còn nhờ receiver nhân bản mỗi block nhận được sang executor khác, hoặc nhờ nguồn phát lại được như Kafka. Đây là API thế hệ cũ: tài liệu Spark hiện ghi Spark Streaming là dự án legacy (chỉ giữ lại, không còn cập nhật), ứng dụng mới dùng Structured Streaming ở Phần 2.</p>
+  <p>Spark Streaming cắt dòng thành lô rất nhỏ, coi mỗi lô là một RDD và xử lý bằng phép RDD, rồi đẩy kết quả ra theo lô. Mỗi lô là một job batch tất định trên RDD bất biến, nên mất partition nào thì tính lại theo lineage như bài 7; dữ liệu nguồn mà lineage cần đọc lại thì còn nhờ receiver (task chạy dài hạn trên executor để nhận dữ liệu) nhân bản mỗi block sang executor khác, hoặc nhờ nguồn phát lại được như Kafka. Đây là API thế hệ cũ: tài liệu Spark hiện ghi Spark Streaming là dự án legacy (chỉ giữ lại, không còn cập nhật), ứng dụng mới dùng Structured Streaming ở Phần 2.</p>
   <figure class="fig">
     <div class="canvas"><svg class="dg" viewBox="0 0 720 180" role="img" aria-label="DStream lines gồm bốn RDD theo thời gian; flatMap áp lên từng RDD sinh ra DStream words gồm bốn RDD tương ứng">
       <text class="tb te" x="110" y="51">lines</text>
@@ -5376,11 +5376,11 @@ query.<span class="f">stop</span>(); query.<span class="f">awaitTermination</spa
       <li><b>Bước 2 · Batch layer.</b> Sự kiện được ghi thêm vào master dataset. Batch view hiện có tính từ dữ liệu tới 06:00 (/home = 10 000), nên chưa có lượt này.</li>
       <li><b>Bước 3 · Speed layer.</b> Cộng ngay vào real-time view, vốn đếm mọi lượt sau 06:00: 420 → 421.</li>
       <li><b>Bước 4 · Truy vấn lúc 09:15.</b> Truy vấn đọc batch view ở serving layer và real-time view ở speed layer rồi gộp: 10 000 + 421 = 10 421. Không lượt nào bị đếm hai lần vì hai view phủ hai khoảng thời gian rời nhau.</li>
-      <li><b>Bước 5 · Batch mới.</b> Lần batch tính dữ liệu tới 09:00 xong lúc 12:00: 10 000 + 400 lượt (06:00–09:00) = 10 400. Speed layer bỏ phần trước 09:00, giữ 95 lượt sau 09:00 (21 tới 09:15, 74 sau đó). Truy vấn: 10 495. Muốn bỏ đúng phần trước 09:00, real-time view phải đếm theo từng khung giờ (hoặc giữ hai view song song), không chỉ một con số 421.</li>
+      <li><b>Bước 5 · Batch mới.</b> Lần batch tính dữ liệu tới 09:00 xong lúc 12:00: 10 000 + 400 lượt (06:00–09:00) = 10 400. Speed layer bỏ phần trước 09:00, giữ 95 lượt sau 09:00 (21 tới 09:15, 74 sau đó), nên truy vấn trả 10 495. Muốn bỏ đúng phần trước 09:00, real-time view phải đếm theo từng khung giờ, không chỉ một con số 421.</li>
     </ol>
   </figure>
 
-  <div class="callout idea"><p><b>Sai sót của real-time view chỉ sống tới lần batch kế tiếp.</b> Real-time view là kết quả tạm, tính bằng thuật toán tăng dần phức tạp hơn; batch view mới tính lại từ master dataset bất biến sẽ thay phần nó đã phủ. Bug trong code speed layer thì vẫn sinh số sai cho dữ liệu mới, tới khi được sửa.</p></div>
+  <div class="callout idea"><p><b>Sai sót của real-time view chỉ sống tới khi một lần batch phủ tới khoảng thời gian ấy.</b> Real-time view là kết quả tạm, tính bằng thuật toán tăng dần phức tạp hơn; batch view mới tính lại từ master dataset bất biến sẽ thay phần nó đã phủ. Bug trong code speed layer thì vẫn sinh số sai cho dữ liệu mới, tới khi được sửa.</p></div>
 
   <h3 class="sec">Stream và batch</h3>
   <p>Batch layer quét cả khối dữ liệu lớn, trễ phút tới giờ; speed layer xử lý từng bản ghi hay cửa sổ nhỏ, trễ mili giây tới giây.</p>
@@ -5418,13 +5418,13 @@ query.<span class="f">stop</span>(); query.<span class="f">awaitTermination</spa
 
   <div class="callout trap"><p><b>Phản biện: kiến trúc Kappa.</b> Lambda bắt viết và vận hành cùng một logic hai lần, cho hai hệ khác nhau; Kappa (Jay Kreps, 2014) bỏ batch layer: mọi thứ là dòng, cần tính lại thì phát lại log qua một job dòng mới. Cái giá: Kafka phải giữ log đủ lâu, và phát lại cả lịch sử qua một job dòng có thể chậm và tốn.</p></div>
 
-  <section class="recap"><h3>Nhớ</h3><ul><li>Hadoop giải Volume và Variety; Lambda thêm một lớp dòng để giải Velocity.</li><li>Dữ liệu thô chỉ ghi thêm; code sai thì sửa rồi tính lại từ đầu.</li><li>Batch view và real-time view phủ hai khoảng thời gian rời nhau, cộng lại không trùng.</li><li>Batch view mới ra thì speed layer bỏ phần đã được tính.</li><li>Sai sót của real-time view chỉ sống tới lần batch kế tiếp; bug trong code thì vẫn phải sửa.</li><li>Cái giá: một logic viết hai lần; Kappa bỏ batch, tính lại bằng phát lại log.</li></ul></section>
+  <section class="recap"><h3>Nhớ</h3><ul><li>Hadoop giải Volume và Variety; Lambda thêm một lớp dòng để giải Velocity.</li><li>Dữ liệu thô chỉ ghi thêm; code sai thì sửa rồi tính lại từ đầu.</li><li>Batch view và real-time view phủ hai khoảng thời gian rời nhau, cộng lại không trùng.</li><li>Batch view mới ra thì speed layer bỏ phần đã được tính.</li><li>Sai sót của real-time view chỉ sống tới khi batch phủ tới khoảng thời gian ấy; bug trong code thì vẫn phải sửa.</li><li>Cái giá: một logic viết hai lần; Kappa bỏ batch, tính lại bằng phát lại log.</li></ul></section>
 
   <div class="quiz">
     <h3>Tự kiểm tra</h3>
     <details><summary>Hadoop giải chữ V nào, không giải chữ V nào? Vì sao?</summary><p>Giải Volume (HDFS chia dữ liệu ra nhiều máy) và Variety (lưu dữ liệu thô, áp schema lúc đọc). Không giải Velocity: mỗi câu trả lời là một job batch quét dữ liệu, trễ hàng phút tới hàng giờ.</p></details>
     <details><summary>Batch view tính tới 06:00 cho 10 000, real-time view đếm từ 06:00 cho 421. Vì sao cộng hai số là đúng?</summary><p>Hai view phủ hai khoảng thời gian rời nhau và hợp lại đủ toàn bộ lịch sử. Nếu speed layer không bỏ phần đã vào batch view mới thì lượt xem bị đếm hai lần.</p></details>
-    <details><summary>Một bug trong code đếm làm sai số liệu ba ngày. Lambda sửa thế nào?</summary><p>Sửa code rồi chạy lại batch layer trên master dataset. Vì dữ liệu thô bất biến và còn đủ, batch view mới đúng hoàn toàn; real-time view sai chỉ tồn tại tới lần batch kế tiếp.</p></details>
+    <details><summary>Một bug trong code đếm làm sai số liệu ba ngày. Lambda sửa thế nào?</summary><p>Sửa code rồi chạy lại batch layer trên master dataset. Vì dữ liệu thô bất biến và còn đủ, batch view mới đúng hoàn toàn. Code speed layer cũng phải sửa; phần real-time view sai biến mất khi một lần batch phủ tới khoảng thời gian ấy.</p></details>
     <details><summary>Nhược điểm lớn nhất của Lambda là gì, và Kappa đáp lại ra sao?</summary><p>Phải duy trì hai code base cho cùng một logic trên hai hệ, khó giữ chúng cho cùng kết quả. Kappa chỉ giữ lớp dòng và tính lại bằng cách phát lại log; đổi lại phải giữ log lâu, và phát lại cả lịch sử thì tốn.</p></details>
   </div>
 </section>
@@ -5493,7 +5493,7 @@ query.<span class="f">stop</span>(); query.<span class="f">awaitTermination</spa
   </div>
 
   <h3 class="sec">Máy học là gì, có mấy loại</h3>
-  <p>Một định nghĩa thường được gán cho Arthur Samuel (người viết chương trình chơi cờ đam tự học, 1959): máy học cho máy tính khả năng học mà không cần lập trình tường minh. Có ba loại: có giám sát, không giám sát và học tăng cường.</p>
+  <p>Một định nghĩa thường được gán cho Arthur Samuel (tác giả bài báo năm 1959 về chương trình chơi cờ đam tự học): máy học cho máy tính khả năng học mà không cần lập trình tường minh. Có ba loại: có giám sát, không giám sát và học tăng cường.</p>
   <details class="deep">
     <summary>Học mà không lập trình tường minh trông ra sao?<span class="hint">Chương trình tự học chơi Mario trong slide</span></summary>
     <div class="deep-body">
@@ -5534,7 +5534,7 @@ query.<span class="f">stop</span>(); query.<span class="f">awaitTermination</spa
   </details>
 
   <h3 class="sec">Vì sao máy học hợp với Spark, và MLlib có gì</h3>
-  <p>Thuật toán học lặp nhiều vòng trên cùng dữ liệu. RDD chia sẻ dữ liệu hiệu quả và cache trong RAM tăng tốc, theo bài báo RDD tới khoảng 20 lần so với Hadoop ở các vòng sau vòng đầu; API cấp cao viết thuật toán phức tạp trong khoảng 100 dòng.</p>
+  <p>Thuật toán học lặp nhiều vòng trên cùng dữ liệu. RDD chia sẻ dữ liệu hiệu quả và cache trong RAM tăng tốc, theo bài báo RDD tới hơn 20 lần so với Hadoop ở các vòng sau vòng đầu; API cấp cao viết thuật toán phức tạp trong khoảng 100 dòng.</p>
   <div class="vs">
     <div><h4>spark.mllib</h4><p>API cũ trên RDD. Còn chứa thống kê cơ bản và một số thuật toán; chỉ được bảo trì, không thêm tính năng.</p></div>
     <div><h4>spark.ml</h4><p>API trên DataFrame, có Pipeline. Đây là API chính của MLlib hiện nay.</p></div>
@@ -5567,7 +5567,7 @@ query.<span class="f">stop</span>(); query.<span class="f">awaitTermination</spa
 
   <h3 class="sec">Lọc cộng tác bằng ALS</h3>
   <p>Hệ gợi ý cần điền các ô trống của ma trận user × item. MLlib mô tả mỗi user và mỗi item bằng một vài nhân tố ẩn (latent factor), học bằng alternating least squares (ALS).</p>
-  <p>Mỗi nhân tố là một sở thích ẩn mà mô hình tự tìm ra, chẳng hạn mức thích phim hành động; điểm dự đoán của một ô là tích vô hướng giữa vector nhân tố của user và của item. Mô hình chỉ khớp sai số trên các ô đã có điểm, cộng một số hạng phạt độ lớn của vector (regularization); ô trống không bị coi là điểm 0.</p>
+  <p>Mỗi nhân tố là một sở thích ẩn mà mô hình tự tìm ra, có khi ứng với thứ như mức thích phim hành động; điểm dự đoán của một ô là tích vô hướng giữa vector nhân tố của user và của item. Mô hình chỉ khớp sai số trên các ô đã có điểm, cộng một số hạng phạt độ lớn của vector (regularization); ô trống không bị coi là điểm 0 (với điểm đánh giá tường minh).</p>
   <figure class="fig">
     <div class="canvas"><svg class="dg" viewBox="0 0 720 230" role="img" aria-label="Ma trận đánh giá 4 user nhân 5 item có nhiều ô trống, xấp xỉ bằng tích ma trận user 4 nhân 2 và ma trận item 2 nhân 5; ALS luân phiên cố định một ma trận và giải ma trận kia">
       <text class="tb tc" x="115" y="30">R: user × item</text>
@@ -5739,7 +5739,7 @@ model.<span class="f">transform</span>(test).<span class="f">select</span>(<span
       <path class="lna" d="M 595 165 L 595 232 L 85 232 L 85 168.3" marker-end="url(#ah-query)"/>
       <text class="t2 ta tc" x="340" y="250">tâm mới = Σp / n; lặp tới khi tâm dịch chuyển &lt; ε</text>
     </svg></div>
-    <figcaption>Dữ liệu được <code>cache()</code> nên mỗi vòng chỉ đọc RAM; thứ đi qua mạng mỗi vòng chỉ là K tâm, và mỗi partition phát tối đa K cặp (tổng, số điểm). Lợi thế so với Hadoop chủ yếu nằm ở chỗ đọc RAM thay vì đọc lại HDFS, vì Hadoop có combiner cũng chỉ gửi K cặp mỗi mapper: từ vòng thứ hai, mỗi vòng K-means trên Spark nhanh hơn Hadoop 2–3 lần (mục cuối bài).</figcaption>
+    <figcaption>Dữ liệu được <code>cache()</code> nên mỗi vòng chỉ đọc RAM; thứ đi qua mạng mỗi vòng chỉ là K tâm, và mỗi partition phát tối đa K cặp (tổng, số điểm). Lợi thế so với Hadoop không nằm ở lưu lượng mạng, vì Hadoop có combiner cũng chỉ gửi K cặp mỗi mapper, mà ở chỗ dữ liệu nằm sẵn trong RAM dưới dạng object dùng ngay: không đọc lại HDFS, không giải mã lại bản ghi, không tốn công khởi động một job Hadoop mỗi vòng; từ vòng thứ hai, mỗi vòng K-means trên Spark nhanh hơn Hadoop 2–3 lần (mục cuối bài).</figcaption>
   </figure>
 
   <details class="deep">
@@ -5768,7 +5768,7 @@ model = <span class="f">KMeans</span>(k=<span class="o">2</span>, seed=<span cla
   </details>
 
   <h3 class="sec">Dễ dùng và nhanh</h3>
-  <p>K-means viết bằng Spark khoảng 90 dòng; bằng Hadoop/Mahout là 4 file, hơn 300 dòng. Shell tương tác tiện cho trích đặc trưng và tiền xử lý. Từ vòng thứ hai trên 100 GB dữ liệu, mỗi vòng Spark nhanh hơn Hadoop khoảng 2 tới 3 lần với K-means và 12 tới 22 lần với logistic regression; vòng đầu còn phải đọc HDFS nên chỉ nhanh hơn vừa phải.</p>
+  <p>K-means viết bằng Spark khoảng 90 dòng; bằng Hadoop/Mahout là 4 file, hơn 300 dòng. Shell tương tác tiện cho trích đặc trưng và tiền xử lý. Từ vòng thứ hai trên 100 GB dữ liệu, mỗi vòng Spark nhanh hơn Hadoop khoảng 2 tới 3 lần với K-means và 12 tới 25 lần với logistic regression; vòng đầu còn phải đọc HDFS nên chỉ nhanh hơn vừa phải.</p>
   <details class="deep">
     <summary>Vì sao logistic regression được lợi nhiều hơn K-means?<span class="hint">Thời gian một vòng trên 25, 50, 100 máy, theo bài báo RDD</span></summary>
     <div class="deep-body">
@@ -5780,7 +5780,7 @@ model = <span class="f">KMeans</span>(k=<span class="o">2</span>, seed=<span cla
       <tr><td>K-means · Spark</td><td>143</td><td>61</td><td>33</td></tr>
       <tr><td>Logistic regression · Hadoop</td><td>184</td><td>111</td><td>76</td></tr>
       <tr><td>Logistic regression · HadoopBinMem</td><td>116</td><td>80</td><td>62</td></tr>
-      <tr><td>Logistic regression · Spark</td><td>15.4</td><td>6.2</td><td>3.4</td></tr>
+      <tr><td>Logistic regression · Spark</td><td>15</td><td>6</td><td>3</td></tr>
     </tbody>
   </table></div>
       <p>Số trong slide, trích bài báo RDD (NSDI 2012): các vòng sau vòng đầu, 100 GB dữ liệu. HadoopBinMem là Hadoop đọc dữ liệu nhị phân từ HDFS đặt trong RAM. Logistic regression tính rất nhẹ mỗi vòng nên lợi thế bộ nhớ lộ rõ nhất; K-means nặng tính toán hơn.</p>
