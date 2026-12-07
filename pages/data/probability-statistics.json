@@ -1917,58 +1917,275 @@
         "id": "likelihood",
         "name": "Likelihood & Maximum Likelihood",
         "vi": "Hàm hợp lý và ước lượng hợp lý cực đại",
-        "line": "Giữ dữ liệu cố định, rồi tìm tham số làm xác suất hoặc mật độ của dữ liệu ấy lớn nhất.",
-        "detail": "Với k chuyển đổi trong n lượt Bernoulli độc lập, L(p) tỷ lệ với pᵏ(1−p)ⁿ⁻ᵏ. Demo vẽ L(p)/L(p̂). Đỉnh ở p̂ = k/n, có thể nằm tại 0 hoặc 1. Để suy ra posterior Bayes còn cần prior và chuẩn hóa.",
-        "use": "Với hồi quy logistic nhị phân không regularization, giảm tổng log loss tương đương tối đa hóa likelihood Bernoulli có điều kiện theo đặc trưng.",
-        "question": "Quan sát 0 chuyển đổi trong 10 lượt, MLE của p nằm ở đâu?",
-        "answer": "Ở biên p̂ = 0. Giá trị tối ưu từ một mẫu nhỏ vẫn đi kèm bất định.",
-        "focus": true
+        "line": "Giữ dữ liệu cố định, thử từng giá trị của tham số: giá trị làm dữ liệu dễ xảy ra nhất là ước lượng hợp lý cực đại (MLE).",
+        "detail": [
+          "Với k thành công trong n lượt Bernoulli độc lập cùng p: L(p) ∝ pᵏ(1 − p)ⁿ⁻ᵏ. Lab vẽ L(p)/L(p̂), nên đỉnh luôn bằng 1.",
+          "MLE p̂ = k/n. Khi k = 0 hoặc k = n, đỉnh nằm ở biên p̂ = 0 hoặc 1: đạo hàm không bằng 0 ở đó, nhưng hàm vẫn lớn nhất tại biên.",
+          "Likelihood không phải phân phối xác suất của p: diện tích dưới L(p) không nhất thiết bằng 1. Muốn có phân phối của p (posterior Bayes) phải nhân với prior rồi chuẩn hóa.",
+          "Tỷ số likelihood là nền của kiểm định tỷ số hợp lý: −2 · ln[L(p₀)/L(p̂)] xấp xỉ χ²(1) khi n lớn. Ở đây −2 · ln 0,193 ≈ 3,29 < 3,84, nên p = 50% chưa bị bác bỏ ở mức 5%.",
+          "Với mô hình liên tục, L(θ) là tích các mật độ f(xᵢ; θ). Ví dụ với phân phối chuẩn, MLE của μ là trung bình mẫu, còn MLE của σ² chia cho n chứ không phải n − 1."
+        ],
+        "use": [
+          "Huấn luyện hồi quy logistic là cực đại likelihood Bernoulli. Log loss (binary cross-entropy) bằng −ℓ chia cho số mẫu, nên giảm log loss tương đương tăng likelihood (khi không có regularization).",
+          "Hồi quy tuyến tính với nhiễu chuẩn: cực đại likelihood tương đương cực tiểu tổng bình phương sai số.",
+          "AIC và BIC so sánh mô hình bằng log-likelihood cực đại cộng một khoản phạt theo số tham số."
+        ],
+        "question": "Một trang khác có 15 trong 20 khách mua. MLE của p là bao nhiêu? So với p = 50%, dữ liệu dưới p̂ dễ xảy ra hơn bao nhiêu lần?",
+        "answer": [
+          "p̂ = 15/20 = 75%.",
+          "Tỷ số L(0,5)/L(0,75) = (0,5/0,75)¹⁵ × (0,5/0,25)⁵ = (2/3)¹⁵ × 32 ≈ 0,00228 × 32 ≈ 0,073. Dưới p̂, dữ liệu dễ xảy ra hơn khoảng 1/0,073 ≈ 13,7 lần.",
+          "Kiểm bằng lab: kéo số khách mua lên 15, để p đang thử 50%: tỷ số 0,073."
+        ],
+        "focus": true,
+        "problem": [
+          "Một trang sản phẩm mới có 20 khách ghé xem, 6 người bấm nút \"Mua\". Gọi p là tỷ lệ mua thật của trang, tức tỷ lệ sẽ thấy nếu có rất nhiều khách. p chưa biết; 6/20 chỉ là một lần quan sát.",
+          "Câu hỏi: giá trị p nào khớp với dữ liệu này nhất, và một giá trị khác, chẳng hạn p = 50%, khớp kém hơn bao nhiêu lần? Đáp án 30% nghe hiển nhiên. Bài này chỉ ra nó đến từ đâu, để cùng cách làm ấy dùng được cho những mô hình không có đáp án hiển nhiên.",
+          "Hàm hợp lý (likelihood) L(p) là xác suất thấy đúng dữ liệu đã có, tính lần lượt cho từng giá trị p. Dữ liệu giữ cố định, p thay đổi."
+        ],
+        "read": [
+          "Trục ngang: các giá trị p đem ra thử, từ 0% đến 100%.",
+          "Đường xanh: độ hợp lý của từng p, chia cho giá trị lớn nhất để đỉnh bằng 1. Đường cao ở đâu thì p ở đó làm dữ liệu dễ xảy ra hơn.",
+          "Nét đứt đen và chấm xanh ở đỉnh: p̂ = k/n, giá trị hợp lý nhất.",
+          "Chấm cam và đoạn cam: p đang thử. Số ×0,193 cạnh chấm là tỷ số L(p)/L(p̂): dưới p này, dữ liệu dễ xảy ra bằng bao nhiêu phần so với dưới p̂.",
+          "Dòng số dưới hình: xác suất thật của dữ liệu dưới p̂ và dưới p đang thử."
+        ],
+        "try": [
+          "Để mặc định 6/20, \"p đang thử\" 50%: P(6/20 | p = 50%) = 3,70%, P(6/20 | p = 30%) = 19,16%, tỷ số 0,193. Dưới p = 50%, dữ liệu kém hợp lý khoảng 5 lần.",
+          "Kéo \"p đang thử\" về 20%: tỷ số 0,569. p = 20% kém p̂ nhưng không xa; với 20 khách, cả một dải p vẫn còn khá hợp lý.",
+          "Kéo \"Số khách mua trong 20 khách\" về 0, rồi kéo \"p đang thử\" về 10%: đỉnh dồn về p̂ = 0 ở mép trái, nhưng tỷ số tại 10% vẫn là 0,122. Ước lượng tốt nhất là 0, còn p thật lớn hơn 0 vẫn chưa bị loại."
+        ],
+        "explain": [
+          "Xác suất thường đi theo chiều: biết p, hỏi dữ liệu nào hay xảy ra. Likelihood đi theo chiều ngược lại: dữ liệu đã có, hỏi p nào làm nó hay xảy ra. Cùng một công thức, chỉ đổi thứ được giữ cố định.",
+          "Với n khách độc lập, mỗi khách mua với xác suất p, xác suất thấy đúng k người mua là C(n, k) · pᵏ · (1 − p)ⁿ⁻ᵏ. Coi đó là hàm của p thì được L(p). Hệ số C(n, k) không đổi theo p nên không ảnh hưởng vị trí đỉnh.",
+          "Lấy log cho dễ tính: ℓ(p) = k · ln p + (n − k) · ln(1 − p). Đạo hàm bằng 0 khi k/p = (n − k)/(1 − p), tức p̂ = k/n. Đó là ước lượng hợp lý cực đại (maximum likelihood estimate, MLE).",
+          "Độ rộng của đường cong nói về độ chắc chắn. Với 20 khách đường cong rộng; với 2.000 khách và cùng tỷ lệ 30%, nó hẹp sát quanh 30%."
+        ],
+        "example": [
+          "Dữ liệu: n = 20, k = 6. C(20, 6) = 38.760.",
+          "Tại p = 0,3: L = 38.760 × 0,3⁶ × 0,7¹⁴ = 38.760 × 0,000729 × 0,006782 ≈ 0,1916.",
+          "Tại p = 0,5: L = 38.760 × 0,5²⁰ = 38.760 / 1.048.576 ≈ 0,0370.",
+          "Tỷ số: 0,0370 / 0,1916 ≈ 0,193, khớp số cạnh chấm cam. Tính thẳng không cần C(20, 6): (0,5/0,3)⁶ × (0,5/0,7)¹⁴ ≈ 21,43 × 0,00900 ≈ 0,193.",
+          "p̂ = 6/20 = 0,3 là đỉnh của đường cong: không p nào cho L lớn hơn 0,1916."
+        ],
+        "tags": "likelihood MLE log-likelihood maximum likelihood logistic"
       },
       {
         "id": "confidence-interval",
         "name": "Confidence Interval",
         "vi": "Khoảng tin cậy",
-        "line": "Mức tin cậy là tỷ lệ khoảng chứa tham số thật nếu lặp lại cách lấy mẫu và lập khoảng.",
-        "detail": "Demo lấy mẫu từ N(0,1) với σ = 1 đã biết. Khoảng hai phía có dạng x̄ ± z × σ/√n, với z theo mức tin cậy. Đường dọc là μ thật cố định. Nét đứt ngang là khoảng hụt. Tỷ lệ quan sát trên 32 mẫu dao động, còn mức danh nghĩa là xác suất phủ của quy trình trước khi lấy mẫu.",
-        "use": "Dùng khoảng tin cậy để diễn đạt độ chính xác của chênh lệch KPI. Trong A/B test, lấy đúng đơn vị ngẫu nhiên hóa và dùng sai số chuẩn phù hợp với thiết kế.",
-        "question": "Đổi mức 90% thành 99% trên cùng một mẫu thì khoảng đổi ra sao?",
-        "answer": "Khoảng rộng hơn vì z tăng, còn trung tâm x̄ giữ nguyên.",
-        "focus": true
+        "line": "Khoảng tin cậy 95% là một quy trình: nếu lấy mẫu và lập khoảng lặp lại nhiều lần, khoảng 95% số khoảng tạo ra chứa giá trị thật.",
+        "detail": [
+          "Khi σ đã biết và dữ liệu chuẩn (hoặc n đủ lớn): x̄ ± z · σ/√n, với z = 1,282; 1,645; 1,960; 2,576 cho 80%, 90%, 95%, 99%.",
+          "Khi σ chưa biết, thay σ bằng độ lệch chuẩn mẫu s và z bằng giá trị tới hạn của phân phối t với n − 1 bậc tự do: x̄ ± t · s/√n. Khoảng rộng hơn một chút khi n nhỏ.",
+          "Mức tin cậy là xác suất phủ của quy trình trước khi lấy mẫu. Sau khi có một khoảng cụ thể, theo cách hiểu tần suất, khoảng ấy chứa hoặc không chứa μ. Muốn phát biểu \"xác suất μ nằm trong khoảng\" thì cần khoảng Bayes (credible interval).",
+          "Tỷ lệ phủ trên 32 mẫu dao động: số khoảng chứa μ theo Binomial(32; 0,95), trung bình 30,4, nên thấy 29 đến 32 là chuyện thường.",
+          "Khoảng 95% không chứa μ₀ tương đương kiểm định hai phía bác bỏ H₀: μ = μ₀ ở mức 5%."
+        ],
+        "use": [
+          "Báo cáo chỉ số (tỷ lệ mua, doanh thu trung bình, độ chính xác của mô hình trên tập test) kèm khoảng tin cậy để thấy sai số do mẫu.",
+          "Trong A/B test, khoảng tin cậy của chênh lệch B − A cho biết cả hướng lẫn độ lớn hiệu ứng; sai số chuẩn phải khớp với đơn vị chia ngẫu nhiên (khách, phiên, cửa hàng).",
+          "So hai mô hình trên cùng tập test: lập khoảng cho hiệu số điểm, không chỉ cho điểm của từng mô hình."
+        ],
+        "question": "Một ngày cân n = 25 gói, trung bình lệch +0,5 g; σ = 1 g. Lập khoảng tin cậy 95%. Kết luận gì về máy?",
+        "answer": [
+          "SE = 1/√25 = 0,2 g. Nửa độ rộng = 1,96 × 0,2 = 0,392 g.",
+          "Khoảng: 0,5 ± 0,392, tức 0,108 g đến 0,892 g.",
+          "Khoảng không chứa 0, nên ở mức 5% có bằng chứng máy đóng dư. Mức dư hợp lý với dữ liệu nằm từ khoảng 0,1 g đến 0,9 g mỗi gói."
+        ],
+        "focus": true,
+        "problem": [
+          "Một máy đóng gói cà phê được chỉnh để mỗi gói nặng 250 g. Trọng lượng từng gói dao động quanh mức trung bình của máy với độ lệch chuẩn σ = 1 g, biết từ thông số máy. Mỗi ngày người kiểm tra cân n = 16 gói, tính độ lệch trung bình so với 250 g và lập một khoảng tin cậy 95% cho độ lệch trung bình thật μ của máy.",
+          "Câu hỏi: \"95%\" nghĩa là gì? Không phải \"μ có 95% khả năng nằm trong khoảng hôm nay\": μ là một số cố định, hoặc nằm trong, hoặc không. 95% nói về cách lập khoảng: làm như vậy mỗi ngày thì khoảng 95% số ngày có khoảng chứa μ.",
+          "Hình mô phỏng 32 ngày với một máy chuẩn (μ = 0) để thấy điều đó."
+        ],
+        "read": [
+          "Mỗi dòng ngang là một ngày: một mẫu n gói và khoảng tin cậy lập từ mẫu đó.",
+          "Trục ngang: độ lệch so với 250 g, đơn vị gam.",
+          "Nét đứt đen dọc ở 0: μ thật, máy đóng đúng 250 g. Ngoài đời không ai thấy nét này.",
+          "Chấm đen: trung bình mẫu của ngày đó, tâm của khoảng. Đoạn xanh: khoảng có chứa μ. Đoạn cam, đậm hơn: khoảng hụt μ.",
+          "Dòng số dưới hình: số khoảng chứa μ trên 32 và nửa độ rộng của mỗi khoảng."
+        ],
+        "try": [
+          "Mặc định n = 16, mức 95%: 30/32 khoảng chứa μ (93,8%), nửa độ rộng 0,490 g. Hai ngày hụt; điều đó bình thường.",
+          "Chọn \"Mức tin cậy\" 99%: nửa độ rộng tăng lên 0,644 g, cả 32 khoảng chứa μ. Chọn 80%: còn 0,320 g và 25/32 (78,1%) chứa μ. Khoảng hẹp hơn thì hụt nhiều hơn.",
+          "Kéo \"Số gói cân mỗi ngày n\" lên 64: nửa độ rộng còn 0,245 g, bằng một nửa so với n = 16. Muốn khoảng hẹp đi một nửa phải cân gấp bốn.",
+          "Bấm \"Lấy 32 ngày mới\" vài lần: số khoảng chứa μ đổi qua lại quanh 30 trên 32, tức quanh 95%."
+        ],
+        "explain": [
+          "Trung bình mẫu x̄ dao động từ ngày này sang ngày khác. Theo bài phân phối mẫu, x̄ có độ lệch chuẩn σ/√n, gọi là sai số chuẩn (standard error, SE). Với σ = 1 g và n = 16: SE = 1/4 = 0,25 g.",
+          "Với phân phối chuẩn, 95% giá trị nằm trong ±1,96 SE quanh tâm. Vậy 95% số ngày, x̄ cách μ không quá 1,96 × 0,25 = 0,49 g. Lật lại: khoảng x̄ ± 0,49 g chứa μ trong 95% số ngày. Đó là khoảng tin cậy 95%.",
+          "Mức tin cậy cao hơn thì hệ số z lớn hơn (2,576 cho 99%, 1,282 cho 80%), khoảng rộng hơn. Cỡ mẫu lớn hơn thì SE nhỏ hơn, khoảng hẹp lại theo 1/√n.",
+          "Trên hình, các đoạn dài bằng nhau; chỉ tâm xê dịch. Một khoảng hụt μ khi tâm của nó rơi xa 0 hơn 0,49 g."
+        ],
+        "example": [
+          "Một ngày cân 16 gói, trung bình lệch x̄ = +0,30 g so với 250 g.",
+          "SE = σ/√n = 1/√16 = 0,25 g.",
+          "Với 95%, z = 1,96. Nửa độ rộng = 1,96 × 0,25 = 0,49 g, khớp số dưới hình.",
+          "Khoảng: 0,30 ± 0,49, tức −0,19 g đến +0,79 g. Khoảng chứa 0, nên dữ liệu ngày đó chưa cho thấy máy lệch.",
+          "Với 99%: z = 2,576, nửa độ rộng 0,644 g, khoảng −0,34 g đến +0,94 g."
+        ],
+        "tags": "confidence interval coverage standard error z"
       },
       {
         "id": "proportion-interval",
         "name": "Proportion Estimation & Wilson Interval",
         "vi": "Ước lượng tỷ lệ và khoảng Wilson",
-        "line": "Với 0 lần thành công quan sát được, Wilson vẫn cho một khoảng có độ rộng.",
-        "detail": "Demo biến tỷ lệ đã chọn thành số thành công nguyên k trên n. Wald dùng p̂ ± z√[p̂(1−p̂)/n] nên suy biến khi k=0. Wilson là khoảng đảo score test và cho cận trên dương. Hai công thức dùng mô hình các lượt Bernoulli độc lập cùng p.",
-        "use": "Đọc uncertainty của conversion, tỷ lệ lỗi và Recall ở nhóm ít quan sát.",
-        "question": "0 lỗi trong 50 lượt có chứng minh tỷ lệ lỗi bằng 0 không?",
-        "answer": "Không. Cận Wilson cho biết còn bất định theo mô hình.",
-        "tags": "Wilson Wald binomial interval",
-        "focus": true
+        "line": "Khoảng Wald suy biến khi tỷ lệ quan sát bằng 0; khoảng Wilson vẫn cho một cận trên hợp lý.",
+        "detail": [
+          "Wald: p̂ ± z · √[p̂(1 − p̂)/n]. Suy biến khi k = 0 hoặc k = n; có thể vượt ra ngoài [0, 1]; xác suất phủ thật thường dưới 95% khi n nhỏ hoặc p gần 0 hay 1.",
+          "Wilson: [p̂ + z²/(2n) ± z · √(p̂(1 − p̂)/n + z²/(4n²))]/(1 + z²/n). Đây là khoảng đảo của score test, luôn nằm trong [0, 1].",
+          "Cả hai giả định n lượt độc lập cùng một p (mô hình Binomial). Nếu một khách xem nhiều lần, hay khách thuộc nhiều nhóm có tỷ lệ khác nhau, các lượt không còn độc lập cùng p.",
+          "Lab làm tròn n × tỷ lệ trên thanh kéo về số nguyên k, nên tỷ lệ quan sát có thể lệch nhẹ khỏi số trên thanh kéo.",
+          "Các cách khác: Clopper–Pearson (\"chính xác\", thận trọng hơn); Agresti–Coull (với 95%, cộng khoảng 2 thành công và 2 thất bại rồi dùng công thức kiểu Wald)."
+        ],
+        "use": [
+          "Tỷ lệ mua, tỷ lệ lỗi, tỷ lệ nhấp ở nhóm nhỏ (một sản phẩm mới, một phân khúc ít khách): dùng Wilson thay Wald.",
+          "Đánh giá mô hình: recall hay precision tính trên vài chục mẫu dương cần khoảng Wilson để thấy độ bất định.",
+          "Xếp hạng theo tỷ lệ đánh giá tốt: xếp theo cận dưới Wilson để món có 1/1 đánh giá tốt không vượt món có 95/100."
+        ],
+        "question": "Một tính năng thanh toán mới chạy 300 lần, không lần nào lỗi. Có thể nói tỷ lệ lỗi bằng 0 không? Cận trên 95% xấp xỉ bao nhiêu?",
+        "answer": [
+          "Không. 0/300 chỉ cho biết tỷ lệ lỗi thấp, không chứng minh nó bằng 0.",
+          "Cận trên Wilson khi k = 0: z²/(n + z²) = 3,8415/303,84 ≈ 1,26%. Quy tắc số 3 cho 3/300 = 1%.",
+          "Kết luận: tỷ lệ lỗi thật hợp lý với dữ liệu nằm từ 0% đến khoảng 1,3%."
+        ],
+        "focus": true,
+        "problem": [
+          "Trang sản phẩm mới có 50 khách xem và chưa ai bấm \"Mua\". Tỷ lệ mua quan sát p̂ = 0/50 = 0%.",
+          "Câu hỏi: tỷ lệ mua thật có thể cao tới đâu? Sau 50 khách không ai tin tỷ lệ thật đúng bằng 0. Thế nhưng công thức khoảng tin cậy quen thuộc, khoảng Wald, trả về 0% → 0%, tức chắc chắn tuyệt đối. Bài này so nó với khoảng Wilson, cách nên dùng cho tỷ lệ."
+        ],
+        "read": [
+          "Trục ngang: tỷ lệ mua thật p, đơn vị phần trăm.",
+          "Đoạn xanh phía trên: khoảng Wilson 95%. Đoạn cam phía dưới: khoảng Wald 95%. Nhãn trên mỗi đoạn ghi hai đầu khoảng.",
+          "Chấm đen: tỷ lệ quan sát p̂ = k/n, tâm của khoảng Wald.",
+          "Đường dọc xám ở 0%: đầu khoảng nào vượt sang trái đường này là tỷ lệ âm, vô nghĩa."
+        ],
+        "try": [
+          "Mặc định 0/50: Wilson cho 0,0% → 7,1%, còn Wald co về một điểm 0,0% → 0,0% (nhãn \"độ rộng 0\").",
+          "Kéo \"Số khách xem trang n\" xuống 10: Wilson thành 0,0% → 27,8%. Lên 500: 0,0% → 0,8%. Càng nhiều khách không mua, cận trên càng thấp.",
+          "Để n = 50, kéo \"Tỷ lệ mua quan sát\" lên 2% (1/50): Wald thành −1,9% → 5,9%, đầu trái âm. Wilson cho 0,4% → 10,5%, nằm gọn trong [0%, 100%] và lệch về phía phải.",
+          "Đặt n = 200, tỷ lệ 10% (20/200): Wilson 6,6% → 14,9%, Wald 5,8% → 14,2%. Khi số người mua và không mua đều lớn, hai cách cho kết quả gần nhau."
+        ],
+        "explain": [
+          "Wald lấy p̂ làm tâm và ước lượng sai số chuẩn từ chính p̂: √[p̂(1 − p̂)/n]. Khi p̂ = 0, sai số chuẩn này bằng 0, nên khoảng co về một điểm. Lỗi nằm ở chỗ dùng p̂ để đo độ nhiễu, đúng lúc p̂ kém tin cậy nhất.",
+          "Wilson hỏi ngược lại: những giá trị p nào mà, nếu p là thật, thì p̂ quan sát được cách p không quá 1,96 sai số chuẩn, với sai số chuẩn tính từ chính p? Tập các p đó là khoảng Wilson. Sai số chuẩn tính từ p đem thử chứ không từ p̂, nên khoảng không suy biến.",
+          "Khoảng Wilson không đối xứng quanh p̂ khi p̂ gần 0 hoặc 1: nó bị kéo về phía 50%. Tâm của nó là (p̂ + z²/2n)/(1 + z²/n).",
+          "Quy tắc nhanh khi k = 0: cận trên 95% xấp xỉ 3/n (quy tắc số 3). Với n = 50: 3/50 = 6%, cùng cỡ với 7,1% của Wilson."
+        ],
+        "example": [
+          "n = 50, k = 0, p̂ = 0, z = 1,96, z² = 3,8415.",
+          "Wald: SE = √(0 × 1/50) = 0. Khoảng 0 ± 0.",
+          "Wilson, mẫu số chung: 1 + z²/n = 1 + 3,8415/50 = 1,0768.",
+          "Tâm: (0 + 3,8415/100)/1,0768 = 0,0384/1,0768 ≈ 0,0357.",
+          "Nửa độ rộng: 1,96 × √(0 + 3,8415/(4 × 50²))/1,0768 = 1,96 × 0,0196/1,0768 ≈ 0,0357.",
+          "Khoảng Wilson: 0,0357 ± 0,0357, tức 0% → 7,1%. Khi k = 0, cận trên đúng bằng z²/(n + z²) = 3,8415/53,84 ≈ 7,1%."
+        ],
+        "tags": "Wilson Wald binomial interval proportion rule of three"
       },
       {
         "id": "prediction-interval",
         "name": "Confidence vs Prediction Interval",
         "vi": "Khoảng tin cậy và khoảng dự đoán",
-        "line": "Khoảng cho quan sát mới rộng hơn vì còn có nhiễu của chính quan sát đó.",
-        "detail": "Với mẫu chuẩn i.i.d. và σ=1 đã biết, CI cho mean là x̄±zσ/√n. Prediction interval cho một quan sát mới độc lập là x̄±zσ√(1+1/n). Số 1 trong căn đến từ độ biến thiên của quan sát mới.",
-        "use": "Báo khoảng cho mean KPI hoặc khoảng cho điểm tương lai theo đúng câu hỏi. Kiểm coverage ngoài mẫu.",
-        "question": "Nếu n rất lớn, prediction interval có thu về một điểm không?",
-        "answer": "Không. Ở đây nửa độ rộng tiến tới zσ.",
-        "tags": "prediction interval uncertainty",
-        "focus": false
+        "line": "Khoảng cho trung bình hẹp lại khi có thêm dữ liệu; khoảng cho một quan sát mới thì không, vì bản thân quan sát ấy có nhiễu.",
+        "detail": [
+          "Giả định: các gói độc lập, cùng phân phối chuẩn N(μ, σ²), σ đã biết. CI cho μ: x̄ ± z · σ/√n. PI cho một quan sát mới độc lập: x̄ ± z · σ · √(1 + 1/n).",
+          "Khi σ chưa biết: thay σ bằng s và z bằng t với n − 1 bậc tự do, cho cả hai khoảng.",
+          "PI dựa nặng vào giả định phân phối chuẩn của từng quan sát, vì nó nói về đuôi phân phối. CI cho trung bình được định lý giới hạn trung tâm đỡ khi n lớn; PI thì không.",
+          "Trong hồi quy tuyến tính, PI tại điểm x₀ cũng có thêm số 1 trong căn: ŷ₀ ± t · s · √(1 + h₀), với h₀ là leverage của x₀.",
+          "Tỷ lệ gói đã cân nằm trong PI chỉ là kiểm tra sơ bộ. Độ phủ đúng nghĩa đo trên các quan sát mới, chưa dùng để lập khoảng."
+        ],
+        "use": [
+          "Dự báo nhu cầu: kho cần khoảng cho số đơn của ngày mai (PI), không phải khoảng cho số đơn trung bình (CI).",
+          "Mô hình hồi quy: khi báo \"giá dự đoán ± sai số\", dùng khoảng dự đoán và kiểm độ phủ trên tập test (95% giá thật có nằm trong khoảng không).",
+          "Conformal prediction tạo khoảng dự đoán có độ phủ được đảm bảo mà không cần giả định phân phối chuẩn."
+        ],
+        "question": "Với σ = 1 g, cân 1.000 gói. CI 95% và PI 95% rộng bao nhiêu? PI có thu về một điểm khi n rất lớn không?",
+        "answer": [
+          "CI: 2 × 1,96/√1.000 ≈ 0,124 g.",
+          "PI: 2 × 1,96 × √1,001 ≈ 3,92 g.",
+          "Không. PI tiến tới 2 × 1,96σ = 3,92 g, vì gói mới tự nó vẫn dao động với độ lệch chuẩn 1 g."
+        ],
+        "focus": false,
+        "problem": [
+          "Máy đóng gói cà phê ở bài trước: trọng lượng từng gói dao động quanh mức trung bình của máy với σ = 1 g. Hôm nay cân 12 gói, trung bình 249,68 g.",
+          "Có hai câu hỏi khác nhau. (1) Trọng lượng trung bình thật của máy nằm trong khoảng nào? (2) Gói kế tiếp ra khỏi máy sẽ nặng trong khoảng nào? Câu (1) cần khoảng tin cậy (confidence interval, CI). Câu (2) cần khoảng dự đoán (prediction interval, PI).",
+          "Nhầm hai câu dẫn đến hứa quá chắc về từng gói: CI hẹp, nhưng nhiều gói rơi ra ngoài nó."
+        ],
+        "read": [
+          "Trục ngang: trọng lượng gói, đơn vị gam.",
+          "Hàng chấm xám trên cùng: các gói đã cân. Nét đứt đen ở 250 g: trung bình thật của máy (mô phỏng nên biết).",
+          "Đoạn xanh: CI 95% cho trung bình của máy. Đoạn cam: PI 95% cho gói kế tiếp. Chấm đen trên hai đoạn: trung bình mẫu.",
+          "So hai đoạn: đoạn cam bao gần hết các chấm xám; đoạn xanh chỉ nói về vị trí của nét đứt."
+        ],
+        "try": [
+          "Mặc định n = 12: CI 249,11 → 250,25 g (rộng 1,13 g), PI 247,64 → 251,72 g (rộng 4,08 g). 11/12 gói đã cân nằm trong PI.",
+          "Kéo \"Số gói đã cân n\" lên 100: CI còn 249,90 → 250,29 g (rộng 0,39 g), PI vẫn rộng 3,94 g (248,13 → 252,07 g). Thêm dữ liệu gần như không làm PI hẹp đi.",
+          "Kéo n xuống 2: CI rộng 2,77 g, PI rộng 4,80 g. Khi n nhỏ, một phần đáng kể bề rộng của PI đến từ việc chưa biết rõ trung bình.",
+          "Bấm \"Cân lô mới\": tâm hai khoảng xê dịch cùng nhau, độ rộng giữ nguyên vì σ đã biết."
+        ],
+        "explain": [
+          "Trung bình mẫu x̄ lệch khỏi trung bình thật μ một lượng có độ lệch chuẩn σ/√n. CI chỉ cần tính đến độ lệch đó: x̄ ± 1,96 · σ/√n.",
+          "Một gói mới X lệch khỏi x̄ vì hai lý do cộng lại: x̄ lệch khỏi μ (độ lệch chuẩn σ/√n), và X lệch khỏi μ (độ lệch chuẩn σ). Hai nguồn độc lập nên phương sai cộng lại: σ² + σ²/n = σ²(1 + 1/n). Vì vậy PI là x̄ ± 1,96 · σ · √(1 + 1/n).",
+          "Khi n tăng, phần σ²/n biến mất, còn phần σ² giữ nguyên. CI co về một điểm, còn PI co về x̄ ± 1,96σ, tức ±1,96 g ở đây."
+        ],
+        "example": [
+          "n = 12, σ = 1 g, trung bình mẫu 249,68 g, z = 1,96.",
+          "CI: nửa độ rộng = 1,96 × 1/√12 = 1,96 × 0,2887 ≈ 0,566 g. Khoảng 249,11 → 250,25 g.",
+          "PI: nửa độ rộng = 1,96 × √(1 + 1/12) = 1,96 × 1,0408 ≈ 2,040 g. Khoảng 247,64 → 251,72 g.",
+          "Tỷ số độ rộng PI/CI = √(n + 1) = √13 ≈ 3,6."
+        ],
+        "tags": "prediction interval confidence interval forecast uncertainty"
       },
       {
         "id": "bootstrap",
         "name": "Bootstrap",
         "vi": "Lấy mẫu lại có hoàn lại",
-        "line": "Lấy lại n quan sát có hoàn lại từ mẫu gốc rồi tính thống kê trên mỗi mẫu mới.",
-        "detail": "Mẫu độ trễ gốc có 18 quan sát. Mỗi mẫu bootstrap có 18 lượt rút với hoàn lại. Histogram là 800 trung bình hoặc median lấy mẫu lại. Dải tô đi từ phân vị thực nghiệm 2,5% đến 97,5%, cho khoảng bootstrap percentile xấp xỉ.",
-        "use": "Ước lượng độ bất định của metric khó tính sai số chuẩn bằng công thức. Resample theo người dùng hoặc theo khối khi có phụ thuộc. Bootstrap thông thường có thể kém tin cậy với mẫu nhỏ hoặc thống kê ở đuôi.",
-        "question": "Nếu rút 18 quan sát không hoàn lại từ đúng 18 quan sát gốc, histogram trung bình sẽ thế nào?",
-        "answer": "Trung bình của mọi lượt bằng nhau vì chỉ đổi thứ tự. Rút có hoàn lại cho phép thành phần mẫu thay đổi.",
-        "focus": true
+        "line": "Bootstrap rút lại mẫu từ chính mẫu gốc, có hoàn lại, để xem một thống kê dao động bao nhiêu.",
+        "detail": [
+          "Mẫu bootstrap có cùng cỡ n với mẫu gốc và rút có hoàn lại. Lab dùng n = 18 và 800 lần lấy lại; thực tế thường dùng 1.000 đến 10.000 lần.",
+          "Khoảng percentile [q₂,₅%, q₉₇,₅%] là khoảng bootstrap đơn giản nhất. Khi phân phối bootstrap lệch hoặc thống kê bị chệch, các biến thể BCa hay bootstrap-t thường phủ đúng hơn.",
+          "Bootstrap giả định các quan sát độc lập cùng phân phối. Dữ liệu có cụm (nhiều đơn của cùng một khách) thì lấy lại theo khách; chuỗi thời gian thì lấy lại theo khối liên tiếp (block bootstrap).",
+          "Bootstrap kém tin cậy với mẫu rất nhỏ và với thống kê ở đuôi như max, min hay phân vị 99%: mẫu gốc không chứa thông tin về phần đuôi chưa quan sát."
+        ],
+        "use": [
+          "Khoảng tin cậy cho chỉ số không có công thức đơn giản: trung vị thời gian giao hàng, AUC, F1, chênh lệch phân vị 90% giữa hai nhóm.",
+          "Đánh giá mô hình: bootstrap tập test để có khoảng cho độ chính xác, hoặc cho hiệu số điểm của hai mô hình trên cùng tập.",
+          "Bagging và random forest huấn luyện mỗi cây trên một mẫu bootstrap rồi lấy trung bình các cây."
+        ],
+        "question": "Nếu rút 18 đơn không hoàn lại từ đúng 18 đơn gốc, histogram 800 trung bình trông thế nào? Vì sao bootstrap phải rút có hoàn lại?",
+        "answer": [
+          "Mẫu nào cũng gồm đúng 18 đơn gốc, chỉ đổi thứ tự, nên cả 800 trung bình bằng 89,3. Histogram chỉ có một cột.",
+          "Rút có hoàn lại cho phép một đơn lặp lại và đơn khác vắng mặt. Thành phần mẫu thay đổi giống như khi có một tuần mới, nên độ tản của thống kê phản ánh sai số do lấy mẫu."
+        ],
+        "focus": true,
+        "problem": [
+          "Cửa hàng có 18 đơn hàng của tuần đầu, giá trị (nghìn đồng): 40, 45, 49, 55, 59, 61, 64, 67, 70, 75, 78, 82, 93, 99, 112, 142, 186, 230. Phần lớn đơn nhỏ, vài đơn rất lớn.",
+          "Giá trị đơn trung bình là 89,3 nghìn đồng, trung vị 72,5 nghìn đồng. Câu hỏi: hai con số này chắc đến đâu, tức một tuần khác với 18 đơn khác có thể cho số lệch bao nhiêu? Với trung bình có công thức σ/√n; với trung vị thì không có công thức đơn giản. Bootstrap trả lời cả hai bằng cùng một cách."
+        ],
+        "read": [
+          "Chấm cam dưới cùng: 18 đơn hàng gốc trên trục giá trị.",
+          "Cột xanh: kết quả của 800 lần làm lại. Mỗi lần rút 18 đơn từ mẫu gốc, có hoàn lại, rồi tính trung bình (hoặc trung vị). Cột cao là giá trị hay gặp.",
+          "Nét đứt đen: thống kê của mẫu gốc.",
+          "Dải xanh dương có nhãn 95%: từ phân vị 2,5% đến 97,5% của 800 giá trị, tức khoảng bootstrap percentile 95%."
+        ],
+        "try": [
+          "Mặc định \"Trung bình (mean)\": trung bình gốc 89,3, khoảng 95% là 69,7 → 112,7 nghìn đồng. Khoảng kéo dài về bên phải nhiều hơn, vì vài đơn rất lớn có thể được rút nhiều lần.",
+          "Chọn \"Trung vị (median)\": trung vị gốc 72,5, khoảng 60,0 → 96,0 nghìn đồng. Histogram lởm chởm vì trung vị chỉ nhận ít giá trị: một đơn gốc, hoặc trung bình của hai đơn gốc.",
+          "Bấm \"Chạy lại bootstrap\": khoảng đổi nhẹ (lần đầu thành 68,5 → 116,7 với trung bình) vì 800 lần rút cũng ngẫu nhiên. Muốn ổn định hơn thì tăng số lần rút."
+        ],
+        "explain": [
+          "Nếu mở được thêm nhiều tuần, ta sẽ tính trung bình mỗi tuần và xem chúng tản ra bao nhiêu. Không có tuần nào khác, bootstrap coi 18 đơn gốc là hình thu nhỏ của mọi đơn hàng, và rút các \"tuần giả\" từ đó.",
+          "Rút có hoàn lại nghĩa là một đơn có thể xuất hiện 0, 1, 2 lần hay nhiều hơn trong một mẫu giả. Nhờ vậy mỗi mẫu giả có thành phần khác nhau. Rút không hoàn lại 18 từ 18 thì mẫu nào cũng chỉ là mẫu gốc đổi thứ tự.",
+          "Độ lệch chuẩn của 800 giá trị là sai số chuẩn bootstrap. Phân vị 2,5% và 97,5% cho khoảng percentile 95%. Cách này không cần công thức cho thống kê đang xét, nên dùng được cho trung vị, phân vị, tỷ số, AUC."
+        ],
+        "example": [
+          "Mẫu gốc 18 đơn, tổng 1.607 nghìn đồng, trung bình 1.607/18 ≈ 89,3.",
+          "Một mẫu bootstrap: rút ngẫu nhiên 18 lần, mỗi lần chọn một trong 18 đơn, chọn xong trả lại. Có thể ra đơn 230 hai lần và không có đơn 186.",
+          "Tính trung bình của mẫu đó và ghi lại. Lặp 800 lần, được 800 trung bình.",
+          "Xếp 800 giá trị từ nhỏ đến lớn. Phân vị 2,5% nằm quanh vị trí thứ 20, phân vị 97,5% quanh vị trí thứ 780. Lab cho 69,7 và 112,7 nghìn đồng.",
+          "Đối chiếu công thức: độ lệch chuẩn mẫu s ≈ 50,5, nên s/√18 ≈ 11,9. Khoảng chuẩn 89,3 ± 1,96 × 11,9 cho 66,0 → 112,6: gần khoảng bootstrap nhưng đối xứng."
+        ],
+        "tags": "bootstrap resampling percentile interval standard error median"
       }
     ]
   },
@@ -1981,167 +2198,767 @@
         "id": "hypothesis-test",
         "name": "Hypothesis Test & p-value",
         "vi": "Kiểm định giả thuyết và giá trị p",
-        "line": "Diện tích hai đuôi dưới H₀ là xác suất thấy thống kê cực đoan ít nhất như quan sát.",
-        "detail": "Demo kiểm H₀: μ = 0 bằng Z = x̄/(σ/√n) cho mẫu chuẩn với σ đã biết. Nếu Z quan sát bằng z, p-value hai phía là P(|Z| ≥ |z| | H₀) = 2[1 − Φ(|z|)]. Bác bỏ H₀ khi p ≤ α đã chọn trước. H₀ là giả định để tính p-value.",
-        "use": "Khi kiểm định chênh lệch KPI, báo cả kích cỡ hiệu ứng và khoảng tin cậy. Dừng sớm hoặc kiểm nhiều metric cần phương pháp suy luận phù hợp.",
-        "question": "z = −2 và z = +2 có p-value hai phía khác nhau không?",
-        "answer": "Cả hai có p ≈ 0,0455. Mức cực đoan trong kiểm định này đo bằng |z|.",
+        "line": "p-value là xác suất thấy kết quả lệch ít nhất như dữ liệu, nếu thật ra không có gì thay đổi (H₀ đúng).",
+        "detail": [
+          "Kiểm định Z cho trung bình khi σ đã biết: Z = (x̄ − μ₀)/(σ/√n). Cho chênh lệch hai tỷ lệ: xem bài Two-proportion z-test. Lab vẽ chung phân phối chuẩn tắc của Z dưới H₀.",
+          "p-value hai phía: p = 2[1 − Φ(|z|)]. Một phía (H₁: tăng): p = 1 − Φ(z). Chọn một hay hai phía trước khi xem dữ liệu.",
+          "Bác bỏ khi p ≤ α tương đương |z| ≥ z₁₋α/₂ (1,645; 1,96; 2,576 cho α = 10%, 5%, 1%), và tương đương khoảng tin cậy 1 − α không chứa giá trị của H₀.",
+          "Nếu H₀ đúng và giả định thỏa, p-value phân phối đều trên [0, 1]: đúng α phần số lần có p ≤ α. Đó là báo động sai (bài Type I & II).",
+          "Xem kết quả nhiều lần rồi dừng khi p nhỏ, hay kiểm nhiều chỉ số rồi chỉ báo chỉ số có p nhỏ, đều đẩy tỷ lệ báo động sai vượt α (bài Experimental Design và Multiple Testing)."
+        ],
+        "use": [
+          "A/B test: H₀ là \"phiên bản mới không đổi chỉ số\"; p-value cho biết có nên tin chênh lệch, khoảng tin cậy cho biết chênh lệch lớn đến đâu.",
+          "Hồi quy: hệ số có p-value nhỏ là khác 0 có ý nghĩa thống kê, nhưng không có nghĩa là quan trọng cho dự đoán.",
+          "So hai mô hình ML trên cùng tập test (ví dụ McNemar test cho độ chính xác) để biết hơn kém có vượt dao động ngẫu nhiên không."
+        ],
+        "question": "Một thử nghiệm khác cho chênh lệch −1,2 điểm phần trăm với sai số chuẩn 0,5 điểm. Tính Z và p-value hai phía. Ở α = 5% kết luận gì?",
+        "answer": [
+          "Z = −1,2/0,5 = −2,4.",
+          "p = 2 × [1 − Φ(2,4)] = 2 × 0,0082 ≈ 0,0164.",
+          "0,0164 ≤ 0,05 nên bác bỏ H₀: có bằng chứng nút mới làm tỷ lệ mua thay đổi, cụ thể là giảm. Dấu âm không làm đổi p; nó cho biết hướng."
+        ],
         "focus": true,
+        "problem": [
+          "Cửa hàng online thử nút \"Mua\" mới. Một nửa khách thấy nút cũ (nhóm A), một nửa thấy nút mới (nhóm B), chia ngẫu nhiên. Sau một tuần, tỷ lệ mua của B cao hơn A 1,6 điểm phần trăm. Với số khách đã có, sai số chuẩn của chênh lệch này là 0,8 điểm phần trăm (bài Two-proportion z-test chỉ cách tính).",
+          "Câu hỏi: 1,6 điểm là tác dụng thật của nút, hay chỉ là may rủi khi chia khách? Kiểm định giả thuyết trả lời bằng cách giả sử điều nhàm chán nhất, gọi là giả thuyết không H₀: \"nút mới không đổi gì, tỷ lệ mua thật của hai nhóm bằng nhau\". Rồi hỏi: nếu H₀ đúng, thấy chênh lệch lớn cỡ này hiếm đến đâu?",
+          "Đưa chênh lệch về cùng thang đo: Z = 1,6/0,8 = 2. Chênh lệch quan sát bằng 2 lần sai số chuẩn."
+        ],
+        "read": [
+          "Trục ngang: Z, tức chênh lệch tính bằng số lần sai số chuẩn.",
+          "Đường xanh: phân phối của Z nếu H₀ đúng. Khi nút không có tác dụng, Z quanh 0 và hiếm khi vượt ±2.",
+          "Nét đứt đen: Z quan sát. Vùng tô xanh ở hai đuôi: những Z lệch ít nhất bằng quan sát, về cả hai phía. Diện tích vùng tô là p-value; số trên mỗi đuôi là một nửa p-value.",
+          "Nét đứt cam: ngưỡng bác bỏ ±z theo α đã chọn. Z nằm ngoài hai ngưỡng thì p-value nhỏ hơn α."
+        ],
+        "try": [
+          "Mặc định Z = 2, α = 5%: mỗi đuôi 2,3%, p-value = 0,0455 < 0,05, kết luận bác bỏ H₀. Z vừa vượt ngưỡng 1,96.",
+          "Kéo \"Giá trị Z quan sát\" về −2: p-value vẫn 0,0455. Kiểm định hai phía chỉ quan tâm độ lớn |Z|.",
+          "Kéo Z về 1,5: p = 0,1336, chưa bác bỏ. Kéo lên 2,6: p = 0,0093.",
+          "Giữ Z = 2, chọn \"Mức ý nghĩa α\" 1%: ngưỡng lùi ra 2,58, kết luận đổi thành chưa bác bỏ. Cùng dữ liệu, ngưỡng khắt khe hơn thì cần bằng chứng mạnh hơn."
+        ],
+        "explain": [
+          "Lập luận giống phản chứng: giả sử H₀ đúng, rồi xem dữ liệu có quá lạ không. Nếu dưới H₀, kết quả lệch như vậy chỉ xảy ra 4,55% số lần, ta có lý do nghi ngờ H₀.",
+          "p-value = P(|Z| ≥ |z quan sát| khi H₀ đúng), tức diện tích hai đuôi trên hình. Nó không phải xác suất H₀ đúng, cũng không phải xác suất kết quả là do may rủi.",
+          "Mức ý nghĩa α (thường 5%) chọn trước khi xem dữ liệu. Quy tắc: p ≤ α thì bác bỏ H₀; ngược lại thì \"chưa bác bỏ\", không phải \"chứng minh H₀ đúng\". Dữ liệu ít cũng cho p lớn.",
+          "p-value không nói hiệu ứng lớn hay nhỏ. Chênh lệch 0,1 điểm với hàng triệu khách cũng có thể cho p rất nhỏ. Vì vậy luôn báo kèm độ lớn hiệu ứng và khoảng tin cậy."
+        ],
+        "example": [
+          "H₀: tỷ lệ mua thật của A và B bằng nhau. H₁: khác nhau (hai phía).",
+          "Z = chênh lệch / sai số chuẩn = 1,6/0,8 = 2,00.",
+          "Dưới H₀, Z theo phân phối chuẩn tắc. P(Z ≥ 2) = 1 − Φ(2) ≈ 0,0228; đó là số 2,3% trên mỗi đuôi.",
+          "p-value hai phía = 2 × 0,0228 = 0,0455.",
+          "So với α = 5%: 0,0455 ≤ 0,05 nên bác bỏ H₀. So với α = 1%: chưa bác bỏ."
+        ],
         "tags": "p value alpha null hypothesis Z test significance"
       },
       {
         "id": "type-errors",
         "name": "Type I & Type II Errors",
         "vi": "Sai lầm loại I và loại II",
-        "line": "Bác bỏ một H₀ đúng là Type I Error và bỏ sót hiệu ứng đã chọn là Type II Error.",
-        "detail": "Mô phỏng Z-test một phía, với Z chuẩn tắc dưới H₀ và Z cùng phương sai nhưng tâm dương dưới H₁. Bên phải ngưỡng là vùng bác bỏ. Diện tích phải dưới H₀ bằng α. Diện tích trái dưới H₁ bằng β cho hiệu ứng đang xét. Power = 1−β. TP/FP/TN/FN đếm lỗi dự đoán theo từng quan sát. Ở đây α và β là xác suất lỗi của cả quy trình kiểm định qua nhiều lần lặp.",
-        "use": "Chọn α theo hậu quả báo động sai. Lập power tại một hiệu ứng đủ quan trọng trước thử nghiệm.",
-        "question": "Giữ cỡ mẫu và hiệu ứng, giảm α làm β đổi ra sao?",
-        "answer": "β tăng vì ngưỡng bác bỏ khắt khe hơn.",
-        "tags": "type 1 error type 2 error alpha beta false positive false negative",
-        "focus": true
+        "line": "Kiểm định có thể sai theo hai cách: báo có tác dụng khi thật ra không có (Type I), hoặc bỏ sót tác dụng có thật (Type II).",
+        "detail": [
+          "Lab dùng kiểm định Z một phía: dưới H₀, Z ~ N(0, 1); dưới H₁, Z ~ N(δ, 1) với δ là \"Hiệu ứng thật\". Vùng bác bỏ: Z ≥ z₁₋α.",
+          "α = P(bác bỏ | H₀ đúng). β = P(không bác bỏ | H₁ với hiệu ứng δ) = Φ(z₁₋α − δ). Power = 1 − β.",
+          "β không phải một con số cố định của phép kiểm: mỗi mức hiệu ứng δ có một β riêng. Khi lập kế hoạch, chọn δ là hiệu ứng nhỏ nhất đáng quan tâm.",
+          "TP, FP, TN, FN của bộ phân loại đếm lỗi trên từng quan sát. α và β là xác suất lỗi của cả quy trình kiểm định nếu lặp lại thí nghiệm nhiều lần. Về vai trò, α giống FPR và power giống recall.",
+          "δ tỷ lệ với √n: tăng cỡ mẫu đẩy đường H₁ ra xa, giảm β mà giữ nguyên α."
+        ],
+        "use": [
+          "Chọn ngưỡng cảnh báo cho hệ thống giám sát (báo khi chỉ số bất thường) là cân giữa báo động sai và bỏ sót, cùng logic với α và β.",
+          "Lập kế hoạch A/B test: chọn α (thường 5%) và power (thường 80%, tức β = 20%) rồi tính cỡ mẫu.",
+          "Chọn ngưỡng cho bộ phân loại theo chi phí FP và FN là cùng một bài toán: dời ngưỡng là đổi FP lấy FN."
+        ],
+        "question": "Giữ cỡ mẫu và hiệu ứng thật (tâm H₁ = 2,5), đổi α từ 5% sang 2,5%. Ngưỡng và β đổi thành bao nhiêu?",
+        "answer": [
+          "Ngưỡng z₀,₉₇₅ = 1,96.",
+          "β = Φ(1,96 − 2,5) = Φ(−0,54) ≈ 0,295, tăng từ 19,6% lên khoảng 29,5%.",
+          "Kiểm bằng lab: thanh α đi theo bước 1%; α = 2% cho β = 32,8%, α = 3% cho β = 26,8%, kẹp 29,5% ở giữa."
+        ],
+        "focus": true,
+        "problem": [
+          "Cửa hàng chỉ đổi sang nút \"Mua\" mới nếu dữ liệu cho thấy nút mới tốt hơn. Họ tính Z = chênh lệch tỷ lệ mua chia sai số chuẩn, và đổi nút khi Z vượt một ngưỡng. Đây là kiểm định một phía: H₀ \"nút mới không tốt hơn\", H₁ \"nút mới tốt hơn\".",
+          "Đặt ngưỡng ở đâu cũng có hai rủi ro. Đặt thấp thì dễ đổi nút dù nút mới vô dụng: báo động sai, gọi là sai lầm loại I (Type I error), xác suất α. Đặt cao thì dễ bỏ lỡ một nút thật sự tốt: bỏ sót, gọi là sai lầm loại II (Type II error), xác suất β.",
+          "Câu hỏi: với một mức hiệu ứng cụ thể, α và β là bao nhiêu, và dời ngưỡng thì chúng đổi thế nào?"
+        ],
+        "read": [
+          "Trục ngang: giá trị Z mà thử nghiệm có thể cho ra.",
+          "Đường nét đứt xám (H₀): Z phân bố thế nào nếu nút mới vô dụng. Đường xanh (H₁): Z phân bố thế nào nếu nút mới thật sự tốt hơn; tâm của nó là giá trị \"Hiệu ứng thật\".",
+          "Đường đen dọc: ngưỡng. Bên phải là \"bác bỏ H₀\" (đổi nút), bên trái là \"giữ H₀\".",
+          "Vùng cam: phần đường H₀ nằm bên phải ngưỡng, diện tích α. Vùng xanh dương: phần đường H₁ nằm bên trái ngưỡng, diện tích β."
+        ],
+        "try": [
+          "Mặc định α = 5%, hiệu ứng 2,5: ngưỡng Z = 1,64, β = 19,6%, power = 80,4%.",
+          "Kéo \"Mức α\" xuống 1%: ngưỡng dịch phải lên 2,33, vùng cam nhỏ đi nhưng vùng xanh dương phình ra, β = 43,1%. Kéo lên 10%: ngưỡng 1,28, β = 11,2%. Cùng dữ liệu, giảm loại sai này thì tăng loại sai kia.",
+          "Giữ α = 5%, kéo \"Hiệu ứng thật\" lên 3,5: hai đường tách xa nhau, β còn 3,2%. Kéo xuống 1: β = 74,0%, ba phần tư số lần bỏ sót.",
+          "Muốn giảm cả α lẫn β cùng lúc, phải đẩy hai đường xa nhau ra: tăng cỡ mẫu (bài Statistical Power)."
+        ],
+        "explain": [
+          "Có bốn khả năng, giống bảng nhầm lẫn của bộ phân loại. Nút vô dụng mà đổi: Type I. Nút vô dụng và giữ: đúng. Nút tốt mà giữ: Type II. Nút tốt và đổi: đúng. α là tỷ lệ Type I trong các lần nút vô dụng; β là tỷ lệ Type II trong các lần nút tốt.",
+          "α do người làm thí nghiệm chọn. Ngưỡng là z₁₋α: điểm mà đuôi phải của đường H₀ có diện tích α.",
+          "β phụ thuộc vào hiệu ứng thật. Nếu dưới H₁, Z có tâm δ và độ lệch chuẩn 1, thì β = P(Z < ngưỡng) = Φ(ngưỡng − δ). Power = 1 − β là xác suất bắt được hiệu ứng.",
+          "Chọn α theo cái giá của báo động sai: đổi một nút gần như không tốn, có thể nhận α = 10%; đưa một loại thuốc ra thị trường thì cần α nhỏ hơn nhiều."
+        ],
+        "example": [
+          "α = 5% một phía: ngưỡng = z₀,₉₅ = 1,645.",
+          "Dưới H₁, Z ~ N(2,5; 1). β = Φ(1,645 − 2,5) = Φ(−0,855) ≈ 0,196.",
+          "Power = 1 − 0,196 = 0,804, khớp 80,4% dưới hình.",
+          "Với α = 1%: ngưỡng 2,326, β = Φ(2,326 − 2,5) = Φ(−0,174) ≈ 0,431."
+        ],
+        "tags": "type 1 error type 2 error alpha beta false positive false negative power"
       },
       {
         "id": "statistical-power",
         "name": "Statistical Power",
         "vi": "Lực kiểm định",
-        "line": "Power là xác suất bác bỏ H₀ khi một hiệu ứng cụ thể thực sự tồn tại.",
-        "detail": "Demo dùng kiểm định Z hai phía, α = 5% và σ = 1 đã biết. Dưới hiệu ứng thật Δ, Z có trung bình Δ√n và độ lệch chuẩn 1. Giữ hai ngưỡng tới hạn ±1,96. Phần tô là hai đuôi của đường cong dưới hiệu ứng thật nằm trong vùng bác bỏ.",
-        "use": "Lập cỡ mẫu từ hiệu ứng tối thiểu đáng quan tâm (MDE), độ nhiễu và power mong muốn. Thiết kế hai nhóm độc lập cần tính SE từ cả hai nhóm.",
-        "question": "Với n và α cố định, khi hiệu ứng thật tiến về 0 thì xác suất bác bỏ tiến về mức nào?",
-        "answer": "Tiến về α. Hiệu ứng nhỏ khó phân biệt với dao động lấy mẫu.",
-        "focus": true
+        "line": "Power là xác suất kiểm định phát hiện được một hiệu ứng có thật; nó tăng theo độ lớn hiệu ứng và theo căn bậc hai cỡ mẫu.",
+        "detail": [
+          "Lab: kiểm định Z hai phía cho trung bình, α = 5%, σ đã biết. Dưới H₁ với hiệu ứng Δ (đơn vị σ), Z ~ N(Δ√n, 1).",
+          "Power(Δ, n) = Φ(Δ√n − z₁₋α/₂) + Φ(−Δ√n − z₁₋α/₂). Khi Δ = 0, power = α.",
+          "Cỡ mẫu xấp xỉ cho một mẫu: n ≈ ((z₁₋α/₂ + z₁₋β)/Δ)². Lab tìm n nhỏ nhất có power ≥ 80% bằng cách thử lần lượt.",
+          "Hai nhóm độc lập, mỗi nhóm n: sai số chuẩn của chênh lệch là σ√(2/n), nên mỗi nhóm cần khoảng 2((z₁₋α/₂ + z₁₋β)/Δ)² quan sát.",
+          "Power tính trước thí nghiệm, tại hiệu ứng nhỏ nhất đáng quan tâm (minimum detectable effect, MDE). \"Power quan sát\" tính từ hiệu ứng vừa đo sau thí nghiệm không thêm thông tin gì ngoài p-value."
+        ],
+        "use": [
+          "Lập kế hoạch A/B test: từ tỷ lệ nền, MDE (ví dụ +1 điểm phần trăm), α và power mong muốn, tính số khách mỗi nhóm và số ngày chạy.",
+          "Đọc một kết quả \"không có ý nghĩa\": nếu power thấp, kết quả ấy gần như không nói gì về việc có hiệu ứng hay không.",
+          "Giảm độ nhiễu σ (dùng dữ liệu trước thí nghiệm như CUPED, hoặc phân tầng) làm tăng power mà không cần thêm khách."
+        ],
+        "question": "Với Δ = 0,35 và α = 5% hai phía, một mẫu 65 khách đủ cho power 80%. Nếu so hai nhóm độc lập (có gợi ý và không có), mỗi nhóm cần bao nhiêu khách?",
+        "answer": [
+          "Sai số chuẩn của chênh lệch hai trung bình là σ√(2/n), lớn gấp √2 lần trường hợp một mẫu.",
+          "n mỗi nhóm ≈ 2 × ((1,96 + 0,842)/0,35)² ≈ 2 × 64,1 ≈ 128,1, làm tròn lên 129.",
+          "Tổng khoảng 258 khách, gấp bốn lần 65: gấp đôi vì có hai nhóm, gấp đôi nữa vì phương sai của chênh lệch gấp đôi."
+        ],
+        "focus": true,
+        "problem": [
+          "Cửa hàng thêm gợi ý \"mua kèm\" ngay dưới nút \"Mua\" và muốn biết giá trị đơn trung bình có tăng không. Giá trị đơn dao động với độ lệch chuẩn σ đã biết từ dữ liệu cũ. Hiệu ứng Δ đo bằng đơn vị σ: Δ = 0,35 nghĩa là trung bình tăng 0,35σ (với σ = 100 nghìn đồng là 35 nghìn đồng).",
+          "Họ định thử trên n = 40 khách rồi làm kiểm định Z hai phía ở α = 5%, so trung bình với mức cũ. Câu hỏi: nếu gợi ý thật sự làm tăng 0,35σ, xác suất thử nghiệm cho kết quả có ý nghĩa thống kê là bao nhiêu? Cần bao nhiêu khách để xác suất ấy đạt 80%?",
+          "Trả lời trước khi chạy giúp tránh một thử nghiệm quá nhỏ: hiệu ứng có thật, nhưng kết quả \"không có ý nghĩa\" chỉ vì thiếu dữ liệu."
+        ],
+        "read": [
+          "Trục ngang: thống kê Z của thử nghiệm.",
+          "Đường nét đứt xám (H₀): Z nếu gợi ý vô dụng, tâm 0. Đường xanh (H₁): Z nếu hiệu ứng thật là Δ, tâm Δ√n.",
+          "Nét đứt cam ở ±1,96: ranh giới vùng bác bỏ với α = 5% hai phía.",
+          "Vùng tô xanh: phần đường H₁ nằm ngoài ±1,96. Diện tích đó là power."
+        ],
+        "try": [
+          "Mặc định Δ = 0,35, n = 40: tâm H₁ = 2,21, power = 60,0%. Gần một nửa số lần, hiệu ứng có thật mà không được phát hiện. Dòng số cho biết cần n = 65 để đạt 80%.",
+          "Kéo \"Cỡ mẫu n\" lên 65: power 80,6%. Lên 100: 93,8%.",
+          "Kéo \"Hiệu ứng thật Δ\" về 0: power = 5,0%, đúng bằng α. Khi không có hiệu ứng, mọi lần \"phát hiện\" đều là báo động sai.",
+          "Kéo Δ về 0,2: power còn 24,4% với n = 40, và cần n = 197. Hiệu ứng nhỏ đi gần một nửa thì cỡ mẫu cần tăng khoảng ba lần."
+        ],
+        "explain": [
+          "Trung bình mẫu dao động với sai số chuẩn σ/√n, và Z = (x̄ − μ₀)/(σ/√n). Nếu hiệu ứng thật là Δσ, Z có tâm Δσ/(σ/√n) = Δ√n. Cỡ mẫu lớn đẩy đường H₁ xa khỏi 0, nên phần của nó vượt ngưỡng lớn hơn.",
+          "Power = P(|Z| ≥ 1,96 khi tâm là Δ√n) = Φ(Δ√n − 1,96) + Φ(−Δ√n − 1,96). Số hạng thứ hai rất nhỏ khi Δ > 0.",
+          "Muốn power 80% ở α = 5% hai phía: cần Δ√n ≈ 1,96 + 0,84 = 2,80, tức n ≈ (2,80/Δ)². Cỡ mẫu tỷ lệ với 1/Δ²: hiệu ứng nhỏ đi hai lần thì cần gấp bốn lần dữ liệu.",
+          "Bốn thứ quyết định power: độ lớn hiệu ứng, độ nhiễu σ, cỡ mẫu n và α. Ba thứ đầu gộp lại thành Δ√n."
+        ],
+        "example": [
+          "Δ = 0,35, n = 40: tâm H₁ = 0,35 × √40 = 0,35 × 6,325 ≈ 2,21.",
+          "Power ≈ Φ(2,21 − 1,96) = Φ(0,25) ≈ 0,600. Đuôi trái Φ(−2,21 − 1,96) ≈ 0,00002, không đáng kể.",
+          "Cỡ mẫu cho power 80%: n ≈ ((1,96 + 0,842)/0,35)² = 8,005² ≈ 64,1, làm tròn lên 65.",
+          "Kiểm lại: 0,35 × √65 ≈ 2,82; Φ(2,82 − 1,96) = Φ(0,86) ≈ 0,806."
+        ],
+        "tags": "power sample size MDE effect size beta"
       },
       {
         "id": "t-tests",
         "name": "One-sample, Paired & Welch t-tests",
         "vi": "Kiểm định t một mẫu, theo cặp và Welch",
-        "line": "Cấu trúc dữ liệu quyết định sai số chuẩn và phép kiểm định trung bình phù hợp.",
-        "detail": "One-sample t so mean với mốc. Paired t là one-sample trên các hiệu trong cặp. Welch dùng hai nhóm độc lập và SE=√(sₐ²/nₐ+sᵦ²/nᵦ), với df xấp xỉ Welch–Satterthwaite. Hình vẽ hai đuôi dưới H₀ tính từ giá trị tuyệt đối của t.",
-        "use": "So nhóm khác người bằng Welch, so trước/sau cùng người bằng paired. Với mẫu nhỏ, xem dạng phân phối của giá trị hoặc hiệu và các ngoại lệ.",
-        "question": "Đo cùng một người trước và sau, chọn cách nào?",
-        "answer": "Paired t-test. Mỗi người đóng góp một hiệu.",
-        "tags": "t test independent paired Welch",
-        "focus": true
+        "line": "Cách thu dữ liệu quyết định sai số chuẩn: cùng một mức thay đổi, đo trên cùng người cho kết luận chắc hơn so hai nhóm người khác nhau.",
+        "detail": [
+          "One-sample: t = (x̄ − μ₀)/(s/√n), df = n − 1.",
+          "Paired: dᵢ = sauᵢ − trướcᵢ; t = d̄/(s_d/√n), df = n − 1. Mỗi đơn vị cho đúng một hiệu; các hiệu độc lập và gần chuẩn (hoặc n đủ lớn).",
+          "Welch: t = (x̄_B − x̄_A)/√(s_A²/n_A + s_B²/n_B); df xấp xỉ Welch–Satterthwaite: (v_A + v_B)²/[v_A²/(n_A − 1) + v_B²/(n_B − 1)] với v = s²/n. Student t gộp phương sai chỉ đúng khi hai phương sai bằng nhau; Welch an toàn hơn và là mặc định của nhiều thư viện.",
+          "Lab vẽ p hai phía tính từ |t|. Ở chế độ cùng khách, nhiễu được căn giữa để trung bình hiệu đúng bằng mức tăng đã chọn.",
+          "Mẫu nhỏ: xem dạng phân phối của giá trị (hoặc của hiệu) và các ngoại lệ trước khi tin p-value. Lệch mạnh hay ngoại lệ lớn thì cân nhắc kiểm định hoán vị hoặc kiểm định hạng."
+        ],
+        "use": [
+          "A/B test với chỉ số liên tục (doanh thu mỗi khách, thời gian trên trang): Welch t-test cho hai nhóm chia ngẫu nhiên.",
+          "So hai mô hình trên cùng các mẫu test hay cùng các fold: dữ liệu ghép cặp, dùng paired t-test trên hiệu điểm (các fold của cross-validation không hoàn toàn độc lập, nên p-value chỉ là xấp xỉ).",
+          "Đo trước và sau trên cùng người dùng, cùng cửa hàng, cùng máy: paired."
+        ],
+        "question": "9 khách quen có hiệu giá trị đơn Sau − Trước trung bình +12 nghìn đồng, độ lệch chuẩn của hiệu 18 nghìn đồng. Tính t, bậc tự do, và cho biết p hai phía có dưới 5% không.",
+        "answer": [
+          "SE = 18/√9 = 6. t = 12/6 = 2,0. Bậc tự do 9 − 1 = 8.",
+          "Giá trị tới hạn t₀,₉₇₅ với 8 bậc tự do là 2,306. 2,0 < 2,306 nên p > 0,05 (p ≈ 0,08): chưa bác bỏ H₀.",
+          "Cùng t = 2,0 mà với Z thì p ≈ 0,046. Đuôi dày của phân phối t khi chỉ có 8 bậc tự do làm p lớn hơn."
+        ],
+        "focus": true,
+        "problem": [
+          "Cửa hàng muốn biết nút \"Mua\" mới (B) có làm khách chi nhiều hơn không. Kết quả đo: giá trị đơn, nghìn đồng. Có ba cách thu dữ liệu, mỗi cách cần một phép kiểm t khác.",
+          "(1) Một nhóm so với mốc: 17 khách dùng nút B, so trung bình với 300 nghìn đồng, mức trung bình cũ từ sổ sách: one-sample t-test. (2) Cùng khách đo hai lần: 12 khách quen, ghi giá trị đơn trước và sau khi đổi nút: paired t-test. (3) Hai nhóm khách khác nhau: 12 khách thấy nút A, 17 khách thấy nút B: Welch t-test.",
+          "Câu hỏi: cùng một mức tăng thật, vì sao cách (2) cho bằng chứng mạnh hơn cách (3), và dùng nhầm phép kiểm thì sao? H₀ ở cả ba cách: \"nút B không làm đổi giá trị đơn trung bình\"."
+        ],
+        "read": [
+          "Phần trên: dữ liệu. Mỗi chấm xám là một khách; vạch đen đứng là trung bình của hàng. Chế độ \"Cùng khách\": đường mờ nối hai lần đo của cùng một người. Chế độ \"Một nhóm\": nét đứt cam là mốc 300.",
+          "Phần dưới: phân phối t nếu H₀ đúng. Nét đứt đen là t quan sát; vùng tô xanh ở hai đuôi là p-value.",
+          "Dòng số: chênh lệch, sai số chuẩn SE, t = chênh lệch / SE, bậc tự do và p hai phía."
+        ],
+        "try": [
+          "Mặc định \"Hai nhóm khách khác nhau\", mức tăng thật 14: chênh lệch quan sát +11,4 nghìn đồng, SE 10,5, t = 1,09, p = 0,289. Hai hàng chấm chồng lên nhau nhiều.",
+          "Chọn \"Cùng khách, trước và sau\": chênh lệch +14,0, SE chỉ 5,8, t = 2,39, p = 0,036. Dòng cuối cho thấy nếu phân tích chính dữ liệu này như hai nhóm độc lập (bỏ ghép cặp), SE thành 11,4 và p = 0,233.",
+          "Chọn \"Một nhóm so với mốc 300\": +8,3, SE 6,0, t = 1,39, p = 0,183.",
+          "Quay về hai nhóm, kéo \"Mức tăng thật của B\" lên 30: chênh lệch +27,4, t = 2,61, p = 0,016. Hai nhóm khác người cần hiệu ứng lớn hơn mới vượt được độ khác nhau giữa người với người."
+        ],
+        "explain": [
+          "Mọi phép t đều có dạng t = (chênh lệch quan sát) / SE. Chỗ khác nhau là SE, tức chênh lệch ấy dao động bao nhiêu nếu làm lại thí nghiệm. Gọi là t vì độ lệch chuẩn được ước lượng từ chính mẫu; phân phối t có đuôi dày hơn phân phối chuẩn, nhất là khi bậc tự do nhỏ.",
+          "Hai nhóm khác người: giá trị đơn khác nhau nhiều giữa người chi nhiều và người chi ít, và độ khác đó nằm cả trong SE: SE = √(s_A²/n_A + s_B²/n_B). Welch không giả định hai nhóm có cùng phương sai.",
+          "Cùng người đo hai lần: lấy hiệu Sau − Trước của từng người. Thói quen chi tiêu riêng của mỗi người bị trừ đi, chỉ còn phần thay đổi. Các hiệu ít dao động hơn giá trị gốc, nên SE nhỏ. Paired t-test là one-sample t-test trên các hiệu, so với 0.",
+          "Dùng Welch cho dữ liệu ghép cặp bỏ phí thông tin cặp: SE lớn hơn (11,4 so với 5,8), dễ bỏ sót hiệu ứng. Dùng paired cho hai nhóm không liên quan thì sai, vì không có cặp nào để trừ."
+        ],
+        "example": [
+          "Chế độ cùng khách: 12 hiệu Sau − Trước có trung bình +14,0 nghìn đồng, độ lệch chuẩn s_d ≈ 20,3 nghìn đồng.",
+          "SE = s_d/√12 = 20,3/3,464 ≈ 5,85 nghìn đồng.",
+          "t = 14,0/5,85 ≈ 2,39, với 12 − 1 = 11 bậc tự do.",
+          "Giá trị tới hạn t₀,₉₇₅ với 11 bậc tự do là 2,201. 2,39 > 2,201 nên p < 0,05; lab cho p = 0,036.",
+          "Welch với hai nhóm mặc định: độ lệch chuẩn hai nhóm 29,9 và 24,6; SE = √(29,9²/12 + 24,6²/17) ≈ √(74,5 + 35,6) ≈ 10,5; t = 11,4/10,5 ≈ 1,09; bậc tự do Welch–Satterthwaite 20,7; p = 0,289."
+        ],
+        "tags": "t test independent paired Welch one-sample degrees of freedom"
       },
       {
         "id": "two-proportions",
         "name": "Two-proportion z-test",
         "vi": "Kiểm định Z cho hai tỷ lệ",
-        "line": "Khi H₀ giả định hai tỷ lệ bằng nhau, tính sai số chuẩn bằng tỷ lệ gộp.",
-        "detail": "Z=(p̂B−p̂A)/√[p̂pool(1−p̂pool)(1/nA+1/nB)]. Tỷ lệ gộp bằng tổng thành công chia tổng cỡ mẫu. Demo dùng hai nhóm độc lập và số đếm đủ cho xấp xỉ chuẩn. CI Wald của chênh lệch thường dùng SE không gộp vì không ép H₀ đúng khi lập khoảng.",
-        "use": "Đánh giá conversion rate hay error rate giữa hai nhóm ngẫu nhiên hóa.",
-        "question": "Vì sao có thể gộp khi tính Z dưới H₀?",
-        "answer": "Do H₀ giả định cả hai nhóm có cùng tỷ lệ thật.",
-        "tags": "proportion pooled standard error",
-        "focus": false
+        "line": "So hai tỷ lệ bằng Z = chênh lệch / sai số chuẩn, với sai số chuẩn tính từ tỷ lệ gộp vì H₀ cho rằng hai tỷ lệ bằng nhau.",
+        "detail": [
+          "Z = (p̂_B − p̂_A)/√[p̄(1 − p̄)(1/n_A + 1/n_B)], với p̄ = (x_A + x_B)/(n_A + n_B).",
+          "Điều kiện: hai nhóm độc lập, mỗi khách thuộc một nhóm và được tính một lần; số người mua và không mua kỳ vọng ở mỗi nhóm đủ lớn (quy ước thường gặp: ít nhất 5 hoặc 10). Số đếm nhỏ thì dùng Fisher (bài sau).",
+          "Z² bằng đúng thống kê χ² Pearson của bảng 2 × 2 tương ứng (không hiệu chỉnh liên tục), nên hai cách cho cùng p-value.",
+          "Lab: nhóm A có tỷ lệ 12%; nhóm B có 12% cộng chênh lệch đã chọn; số người mua làm tròn về số nguyên.",
+          "Khoảng tin cậy Wald cho chênh lệch dùng SE không gộp, nên ở trường hợp sát biên, kiểm định và khoảng có thể cho kết luận hơi khác nhau."
+        ],
+        "use": [
+          "A/B test cho tỷ lệ chuyển đổi, tỷ lệ nhấp, tỷ lệ rời bỏ giữa hai phiên bản.",
+          "So tỷ lệ lỗi của một mô hình trên hai phân khúc khách hàng khác nhau, ví dụ khi kiểm tra công bằng giữa các nhóm."
+        ],
+        "question": "Nhóm A: 150/1.000 khách mua. Nhóm B: 190/1.000. Tính tỷ lệ gộp, SE gộp, Z, và cho biết p hai phía có dưới 5% không.",
+        "answer": [
+          "Tỷ lệ gộp = 340/2.000 = 0,17.",
+          "SE = √[0,17 × 0,83 × (2/1.000)] = √0,0002822 ≈ 0,0168.",
+          "Z = (0,19 − 0,15)/0,0168 ≈ 2,38.",
+          "|Z| > 1,96 nên p < 5% (p ≈ 0,017): có bằng chứng tỷ lệ mua của hai nút khác nhau."
+        ],
+        "focus": false,
+        "problem": [
+          "Thử nghiệm nút \"Mua\": 800 khách thấy nút cũ (A), 96 người mua, tỷ lệ 12,0%. 800 khách khác thấy nút mới (B), 112 người mua, tỷ lệ 14,0%. B cao hơn 2 điểm phần trăm (đpt).",
+          "Câu hỏi: 2 đpt có đủ để tin nút mới tốt hơn, hay chỉ là dao động do chia khách ngẫu nhiên? H₀: \"tỷ lệ mua thật của hai nút bằng nhau\". Cần biết chênh lệch hai tỷ lệ dao động bao nhiêu khi H₀ đúng."
+        ],
+        "read": [
+          "Phần trên: hai thanh ngang là tỷ lệ mua của nhóm A (xám) và B (xanh), số ở cuối thanh. Nét đứt cam: tỷ lệ gộp, tổng số người mua chia tổng số khách.",
+          "Phần dưới: phân phối của Z nếu H₀ đúng. Nét đứt đen: Z quan sát. Vùng tô hai đuôi: p-value.",
+          "Dòng số: số người mua, tỷ lệ gộp, sai số chuẩn gộp (SE), Z và p hai phía."
+        ],
+        "try": [
+          "Mặc định 800 khách mỗi nhóm, chênh 2 đpt: tỷ lệ gộp 13,0%, SE gộp 1,68 đpt, Z = 1,19, p = 0,234. Chưa đủ bằng chứng.",
+          "Giữ chênh 2 đpt, kéo \"Số khách mỗi nhóm\" lên 2.000: SE 1,06 đpt, Z = 1,88, p = 0,060. Lên 3.200: SE 0,84 đpt, Z = 2,38, p = 0,017. Cùng chênh lệch, nhiều khách hơn thì bằng chứng mạnh hơn.",
+          "Kéo \"Chênh lệch B − A\" về 0: Z = 0, p = 1."
+        ],
+        "explain": [
+          "Mỗi tỷ lệ quan sát dao động quanh tỷ lệ thật với phương sai p(1 − p)/n. Hai nhóm độc lập nên phương sai của chênh lệch là tổng hai phương sai.",
+          "Dưới H₀, hai nhóm có chung một tỷ lệ p. Ước lượng tốt nhất cho p chung là gộp hai nhóm: (96 + 112)/1.600 = 13,0%. Dùng tỷ lệ gộp đó cho cả hai nhóm: SE = √[p(1 − p)(1/n_A + 1/n_B)].",
+          "Z = (p̂_B − p̂_A)/SE. Dưới H₀ và với số đếm đủ lớn, Z xấp xỉ chuẩn tắc, nên p-value đọc như bài Hypothesis Test.",
+          "SE gộp chỉ dùng để kiểm định. Khi lập khoảng tin cậy cho chênh lệch (bài A/B Test), không giả định H₀ đúng, nên dùng SE không gộp: √[p̂_A(1 − p̂_A)/n_A + p̂_B(1 − p̂_B)/n_B]."
+        ],
+        "example": [
+          "p̂_A = 96/800 = 0,12; p̂_B = 112/800 = 0,14; chênh lệch 0,02.",
+          "Tỷ lệ gộp: (96 + 112)/(800 + 800) = 208/1.600 = 0,13.",
+          "SE = √[0,13 × 0,87 × (1/800 + 1/800)] = √(0,1131 × 0,0025) = √0,00028275 ≈ 0,01682.",
+          "Z = 0,02/0,01682 ≈ 1,19.",
+          "p = 2[1 − Φ(1,19)] ≈ 2 × 0,117 ≈ 0,234."
+        ],
+        "tags": "two proportion z test pooled standard error conversion rate"
       },
       {
         "id": "chi-square-fisher",
         "name": "Chi-square & Fisher’s Exact Test",
         "vi": "Kiểm định chi bình phương và Fisher chính xác",
-        "line": "So số đếm quan sát và số đếm kỳ vọng nếu hai biến độc lập.",
-        "detail": "Expected count = tổng hàng × tổng cột / N. Pearson χ² cộng (O−E)²/E. Với bảng 2×2, p xấp xỉ từ χ²(1). Fisher giữ tổng hàng và cột, dùng Hypergeometric, rồi cộng xác suất các bảng có xác suất không lớn hơn bảng quan sát. Khi expected count thấp, cân nhắc phép kiểm chính xác phù hợp với thiết kế.",
-        "use": "Kiểm liên hệ của thiết bị với lỗi hoặc thuộc tính danh mục với nhãn.",
-        "question": "Tại sao ô có O lớn nhất chưa chắc chống lại H₀ mạnh nhất?",
-        "answer": "Vì E của ô ấy cũng có thể lớn.",
-        "tags": "Fisher exact contingency expected count",
-        "focus": false
+        "line": "χ² so số đếm quan sát với số đếm kỳ vọng nếu hai biến không liên quan; khi số đếm nhỏ, Fisher tính p-value chính xác.",
+        "detail": [
+          "Số kỳ vọng E_ij = (tổng hàng i × tổng cột j)/N. Pearson χ² = Σ(O − E)²/E, bậc tự do (số hàng − 1)(số cột − 1); bảng 2 × 2 có 1 bậc tự do.",
+          "Quy ước thường dùng: xấp xỉ χ² ổn khi mọi E ≥ 5 (với bảng lớn: ít nhất 80% số ô có E ≥ 5 và không ô nào dưới 1). Không thỏa thì dùng Fisher hoặc một kiểm định chính xác khác hợp với thiết kế.",
+          "Fisher hai phía cộng xác suất các bảng có xác suất không lớn hơn bảng quan sát, với tổng hàng và tổng cột cố định; lab tính đúng như vậy. Fisher thường thận trọng (p hơi lớn) khi tổng cột không thật sự cố định trong thiết kế.",
+          "Ô có O lớn nhất chưa chắc là ô chống lại H₀ mạnh nhất: cái đáng xem là (O − E)²/E, hay phần dư chuẩn hóa (O − E)/√E.",
+          "Lab không dùng hiệu chỉnh liên tục Yates. Với bảng 2 × 2, χ² Pearson bằng Z² của kiểm định hai tỷ lệ với SE gộp."
+        ],
+        "use": [
+          "Kiểm tra một đặc trưng dạng danh mục (loại thiết bị, kênh quảng cáo) có liên quan đến nhãn (mua, rời bỏ) không, khi khám phá dữ liệu hoặc lọc đặc trưng.",
+          "A/B test với rất ít khách hoặc sự kiện hiếm (tỷ lệ khiếu nại): dùng Fisher thay cho Z hay χ².",
+          "Kiểm tra phân bố nhãn giữa tập train và tập test có khác nhau không."
+        ],
+        "question": "Bảng: A có 10/50 khách mua, B có 20/50. Tính các số kỳ vọng và χ², và cho biết có cần Fisher không.",
+        "answer": [
+          "Tổng mua 30, không mua 70, N = 100. E(mua) = 50 × 30/100 = 15 cho mỗi nhóm; E(không) = 35.",
+          "χ² = (10 − 15)²/15 + (40 − 35)²/35 + (20 − 15)²/15 + (30 − 35)²/35 = 1,667 + 0,714 + 1,667 + 0,714 ≈ 4,76.",
+          "Với 1 bậc tự do, ngưỡng 5% là 3,84, nên p < 0,05 (p ≈ 0,029). Mọi E ≥ 15, xấp xỉ χ² dùng được, không bắt buộc Fisher."
+        ],
+        "focus": false,
+        "problem": [
+          "Một cửa hàng nhỏ thử nút \"Mua\" trên 20 khách: 10 khách thấy nút cũ (A), 2 người mua; 10 khách thấy nút mới (B), 5 người mua. Xếp thành bảng 2 × 2: hàng là nút (A, B), cột là mua hay không.",
+          "Câu hỏi: việc mua có liên quan đến nút không? H₀: \"nút và việc mua độc lập\", tức tỷ lệ mua như nhau ở hai nút. Với 20 khách, số đếm rất nhỏ: cần biết khi nào xấp xỉ χ² còn dùng được và khi nào phải tính chính xác."
+        ],
+        "read": [
+          "Mỗi cặp cột là một ô của bảng: A · mua, A · không, B · mua, B · không.",
+          "Cột xanh: số khách quan sát được (O). Cột xám: số kỳ vọng nếu H₀ đúng (E). Số trên đầu cột là giá trị.",
+          "Dòng thứ hai dưới mỗi cặp cột: phần đóng góp (O − E)²/E của ô đó. Cộng bốn số này được χ²."
+        ],
+        "try": [
+          "Mặc định: χ² = 1,98, p theo χ² = 0,160, p Fisher = 0,350. E nhỏ nhất 3,5 < 5, nên xấp xỉ χ² không đáng tin; p của Fisher lớn gấp đôi.",
+          "Kéo \"Cỡ mẫu\" lên 4 (40 khách mỗi nhóm, 8 và 11 người mua): E nhỏ nhất 9,5, p χ² = 0,431, p Fisher = 0,600. Khoảng cách giữa hai p thu hẹp khi số đếm lớn dần.",
+          "Về cỡ mẫu 1, kéo \"Số khách mua thêm ở nhóm B\" lên 8 (B: 10/10 mua): χ² = 13,33, p χ² = 0,0003, p Fisher = 0,0007.",
+          "Đặt cỡ mẫu 2, mua thêm 6 (A 4/20, B 10/20): p χ² = 0,047, dưới 5%; p Fisher = 0,096, trên 5%. Hai cách cho kết luận khác nhau đúng ở vùng số đếm nhỏ."
+        ],
+        "explain": [
+          "Nếu nút không ảnh hưởng, 7 người mua trong 20 khách sẽ chia cho hai nhóm theo cỡ nhóm. Mỗi nhóm 10 khách, nên mỗi nhóm kỳ vọng 3,5 người mua và 6,5 người không mua. Công thức chung: E = tổng hàng × tổng cột / tổng số.",
+          "χ² cộng độ lệch bình phương đã chia cho E của mọi ô: χ² = Σ(O − E)²/E. Chia cho E để độ lệch 2 ở ô kỳ vọng 3,5 nặng hơn độ lệch 2 ở ô kỳ vọng 100. Dưới H₀, χ² của bảng 2 × 2 xấp xỉ phân phối χ² với 1 bậc tự do.",
+          "Xấp xỉ ấy cần số kỳ vọng đủ lớn. Fisher không xấp xỉ: giữ cố định tổng hàng và tổng cột, liệt kê mọi bảng có thể có, tính xác suất từng bảng bằng phân phối siêu bội (hypergeometric), rồi cộng xác suất các bảng không dễ xảy ra hơn bảng quan sát."
+        ],
+        "example": [
+          "Tổng: hàng A 10, hàng B 10; cột mua 7, cột không 13; N = 20.",
+          "E(A · mua) = 10 × 7/20 = 3,5; E(A · không) = 10 × 13/20 = 6,5; hàng B giống hệt.",
+          "(O − E)²/E: A · mua (2 − 3,5)²/3,5 = 0,643; A · không (8 − 6,5)²/6,5 = 0,346; B · mua (5 − 3,5)²/3,5 = 0,643; B · không (5 − 6,5)²/6,5 = 0,346.",
+          "χ² = 0,643 + 0,346 + 0,643 + 0,346 ≈ 1,98. Với 1 bậc tự do, p ≈ 0,160.",
+          "Fisher: số người mua ở nhóm A theo Hypergeometric (20 khách, 7 người mua, rút 10). Xác suất bảng quan sát (A có 2 người mua) là C(7, 2) × C(13, 8)/C(20, 10) = 21 × 1.287/184.756 ≈ 0,146. Cộng các bảng có xác suất ≤ 0,146 (A có 0, 1, 2, 5, 6 hoặc 7 người mua) được p ≈ 0,350."
+        ],
+        "tags": "chi-square Fisher exact contingency expected count hypergeometric"
       },
       {
         "id": "normality-checks",
         "name": "Normality & Goodness-of-fit",
         "vi": "Kiểm tra tính chuẩn và độ phù hợp",
-        "line": "So số đếm trong các khoảng với số mô hình dự kiến, rồi xem Q–Q Plot để xác định vị trí lệch.",
-        "detail": "Demo so 60 quan sát với N(0,1) đã biết trước. Sáu khoảng theo phân vị chuẩn có kỳ vọng 10 mỗi ô. Pearson χ² dùng 5 bậc tự do ở đây. Nếu estimate tham số từ cùng mẫu, cần phân phối tham chiếu phù hợp với quy trình fit. Kiểm định có thể bỏ sót sai lệch.",
-        "use": "Đọc goodness-of-fit bên cạnh đồ thị và mức ảnh hưởng lên kết luận.",
-        "question": "Có nên dùng nguyên df=5 khi mean và SD được fit từ cùng mẫu?",
-        "answer": "Không. Fit tham số làm đổi phân phối tham chiếu.",
-        "tags": "goodness of fit normality test",
-        "focus": false
+        "line": "Kiểm định độ phù hợp đếm số quan sát trong từng khoảng rồi so với số mô hình dự kiến; nó chỉ phát hiện sai lệch đủ lớn so với cỡ mẫu.",
+        "detail": [
+          "Pearson χ² cho độ phù hợp: Σ(Oᵢ − Eᵢ)²/Eᵢ, df = số khoảng − 1 − số tham số ước lượng từ chính mẫu. Lab so với N(0, 1) cho trước, không ước lượng gì, nên df = 6 − 1 = 5.",
+          "Nếu ước lượng μ và σ từ cùng 60 gói rồi mới kiểm, không dùng nguyên df = 5: phân phối tham chiếu đổi (nằm giữa χ²(3) và χ²(5) tùy cách ước lượng).",
+          "Số kỳ vọng mỗi khoảng nên đủ lớn (thường ≥ 5). Chia khoảng theo phân vị của mô hình cho các khoảng có kỳ vọng bằng nhau.",
+          "Kiểm định chuyên cho tính chuẩn thường mạnh hơn χ² chia khoảng: Shapiro–Wilk, Anderson–Darling. Kolmogorov–Smirnov so cả hàm phân phối tích lũy; khi tham số ước lượng từ mẫu cần bản hiệu chỉnh Lilliefors.",
+          "Lab tính p bằng công thức đóng của χ² với 5 bậc tự do."
+        ],
+        "use": [
+          "Kiểm tra giả định trước khi dùng phương pháp dựa trên phân phối chuẩn (khoảng dự đoán, t-test mẫu nhỏ, phần dư hồi quy), luôn kèm Q–Q plot.",
+          "Phát hiện dữ liệu trôi (data drift): so phân phối của một đặc trưng hôm nay với lúc huấn luyện, bằng χ² trên các khoảng hoặc chỉ số PSI.",
+          "Kiểm tra một bộ sinh số ngẫu nhiên hay một mô phỏng có cho đúng phân phối mong muốn."
+        ],
+        "question": "Tung một xúc xắc 60 lần, mặt 1 → 6 ra 6, 8, 12, 9, 10, 15 lần. Ở α = 5%, xúc xắc có cân đối không?",
+        "answer": [
+          "Nếu cân đối, mỗi mặt kỳ vọng 10 lần.",
+          "χ² = (16 + 4 + 4 + 1 + 0 + 25)/10 = 5,0.",
+          "df = 5, ngưỡng 11,07. 5,0 < 11,07 nên chưa bác bỏ: chưa có bằng chứng xúc xắc lệch. Điều này không chứng minh xúc xắc cân đối."
+        ],
+        "focus": false,
+        "problem": [
+          "Máy đóng gói cà phê được cho là có độ lệch trọng lượng theo phân phối chuẩn N(0, 1): trung bình 0 g so với 250 g, độ lệch chuẩn 1 g. Người kiểm tra cân 60 gói và muốn biết dữ liệu có khớp mô hình đó không.",
+          "Cách làm: chia trục độ lệch thành 6 khoảng sao cho, nếu mô hình đúng, mỗi khoảng chứa 1/6 số gói, tức 10 gói. Đếm số gói thực tế trong từng khoảng rồi so với 10. H₀: \"dữ liệu đến từ N(0, 1)\".",
+          "Câu hỏi: lệch bao nhiêu thì đủ để bác bỏ mô hình, và kiểm định này bỏ sót những gì?"
+        ],
+        "read": [
+          "Trục ngang: 6 khoảng độ lệch (gam), từ nhẹ nhất đến nặng nhất. Ranh giới là các phân vị 1/6, 2/6… của N(0, 1): −0,97; −0,43; 0; 0,43; 0,97. Canvas hẹp chỉ ghi số thứ tự 1 → 6.",
+          "Cột xanh và số trên đầu cột: số gói quan sát trong khoảng.",
+          "Nét đứt đen ở 10: số gói kỳ vọng mỗi khoảng nếu mô hình đúng."
+        ],
+        "try": [
+          "Mặc định máy lệch thật 0,4 g, độ lệch chuẩn 1 g: các cột tăng dần từ trái sang phải (5, 4, 8, 12, 14, 17). χ² = 13,40, p = 0,020, bác bỏ N(0, 1).",
+          "Kéo \"Độ lệch trung bình thật của máy\" về 0: χ² = 2,60, p = 0,761. Kéo về 0,2: χ² = 7,00, p = 0,221; máy lệch thật nhưng 60 gói chưa đủ để thấy.",
+          "Để độ lệch trung bình 0, kéo \"Độ lệch chuẩn thật\" lên 1,5: χ² = 3,00, p = 0,700, kiểm định không nhận ra máy dao động mạnh hơn mô hình. Lên 2: χ² = 15,80, p = 0,007. Xuống 0,4: χ² = 56,20, p < 0,0001, vì các gói dồn vào hai khoảng giữa.",
+          "Bấm \"Cân 60 gói mới\" với mô hình đúng (0 và 1): các cột vẫn dao động quanh 10. Chênh vài gói là chuyện thường."
+        ],
+        "explain": [
+          "Nếu mô hình đúng, số gói trong mỗi khoảng dao động quanh 10. χ² cộng độ lệch của các khoảng: Σ(O − E)²/E. Lệch lớn và có hệ thống làm χ² lớn.",
+          "Có 6 khoảng nhưng tổng số gói cố định là 60, nên chỉ 5 số đếm tự do: χ² được so với phân phối χ² 5 bậc tự do. Giá trị tới hạn 5% là 11,07.",
+          "Chia khoảng làm mất thông tin về vị trí bên trong mỗi khoảng. Một phân phối rộng hơn vẫn có thể đặt gần đủ 1/6 số gói vào mỗi khoảng, nếu sai lệch nằm chủ yếu ở hai đuôi ngoài cùng. Vì vậy luôn xem thêm biểu đồ, nhất là Q–Q plot (chương EDA), để thấy lệch ở đâu.",
+          "\"Chưa bác bỏ\" không chứng minh dữ liệu chuẩn. Với ít dữ liệu, kiểm định bỏ sót nhiều; với rất nhiều dữ liệu, sai lệch nhỏ vô hại cũng cho p rất nhỏ."
+        ],
+        "example": [
+          "Số quan sát mặc định: 5, 4, 8, 12, 14, 17 (tổng 60). E = 10 mỗi khoảng.",
+          "(O − E)²/E: 2,5; 3,6; 0,4; 0,4; 1,6; 4,9.",
+          "χ² = 2,5 + 3,6 + 0,4 + 0,4 + 1,6 + 4,9 = 13,4.",
+          "Bậc tự do 6 − 1 = 5. Ngưỡng 5% của χ²(5) là 11,07. 13,4 > 11,07 nên bác bỏ; lab cho p = 0,020.",
+          "Hai khoảng cuối đều trên 10, hai khoảng đầu đều dưới 10: dữ liệu dịch sang phải, khớp với máy đóng dư 0,4 g."
+        ],
+        "tags": "goodness of fit normality test chi-square Shapiro Q-Q"
       },
       {
         "id": "anova",
         "name": "One-way ANOVA",
         "vi": "Phân tích phương sai một yếu tố",
-        "line": "ANOVA so mức phân tán giữa các trung bình nhóm với nhiễu trong nhóm.",
-        "detail": "F = MS_between / MS_within. Dưới H₀ mọi mean bằng nhau, với quan sát độc lập, sai số có phân phối chuẩn và phương sai chung, F tham chiếu có df=(g−1,N−g). Demo dịch nhóm C. Nếu bác bỏ H₀, dùng hậu kiểm phù hợp như Tukey để tìm cặp khác.",
-        "use": "So ba biến thể trở lên. Khi variance khác đáng kể, cân nhắc Welch ANOVA.",
-        "question": "p nhỏ có cho biết mọi cặp khác nhau không?",
-        "answer": "Không. Chỉ cho bằng chứng có ít nhất một trung bình khác.",
-        "tags": "ANOVA F test post hoc Tukey",
-        "focus": false
+        "line": "ANOVA hỏi: các trung bình nhóm tản ra nhiều hơn mức mà nhiễu trong nhóm giải thích được không?",
+        "detail": [
+          "F = MS_between/MS_within, df = (g − 1, N − g). Dưới H₀, với quan sát độc lập, sai số chuẩn trong mỗi nhóm và phương sai bằng nhau giữa các nhóm, F theo phân phối F(g − 1, N − g).",
+          "Với hai nhóm, ANOVA một yếu tố tương đương t-test hai mẫu gộp phương sai: F = t².",
+          "Phương sai các nhóm khác nhau rõ thì dùng Welch ANOVA. Dữ liệu lệch mạnh hay có ngoại lệ thì cân nhắc Kruskal–Wallis (dựa trên hạng).",
+          "Bác bỏ H₀ rồi mới so từng cặp bằng hậu kiểm phù hợp: Tukey HSD, hoặc Games–Howell khi phương sai khác nhau.",
+          "Lab: 3 nhóm × 14 quan sát, nhiễu chuẩn với độ lệch chuẩn 25 nghìn đồng quanh 300; chỉ trang C được dịch lên theo thanh kéo."
+        ],
+        "use": [
+          "So ba phiên bản trở lên trong một thử nghiệm (A/B/n test) với chỉ số liên tục.",
+          "Hồi quy tuyến tính có biến danh mục: bảng ANOVA kiểm cùng lúc mọi hệ số của biến đó.",
+          "Lọc đặc trưng: f_classif trong scikit-learn tính F của ANOVA giữa từng đặc trưng số và nhãn lớp."
+        ],
+        "question": "Ba trang cho p = 0,03 trong ANOVA. Có thể kết luận ba trang khác nhau từng đôi một không? Làm gì tiếp?",
+        "answer": [
+          "Không. p = 0,03 chỉ cho bằng chứng có ít nhất một trung bình khác.",
+          "Có thể chỉ một trang khác còn hai trang kia bằng nhau, như trong lab: C cao hơn, A và B gần nhau.",
+          "Làm tiếp: hậu kiểm Tukey HSD để so từng cặp với mức sai chung được kiểm soát, và báo khoảng tin cậy cho từng chênh lệch."
+        ],
+        "focus": false,
+        "problem": [
+          "Cửa hàng thử ba cách bày trang sản phẩm A, B, C. Mỗi cách có 14 khách, ghi giá trị đơn (nghìn đồng). Trung bình: A 306, B 301, C 330.",
+          "Câu hỏi: ba cách bày có làm giá trị đơn trung bình khác nhau không? H₀: \"cả ba trung bình thật bằng nhau\". Có thể làm ba phép t-test từng cặp, nhưng ba phép kiểm làm tăng khả năng báo động sai (bài Multiple Testing). ANOVA trả lời câu hỏi chung bằng một phép kiểm."
+        ],
+        "read": [
+          "Mỗi cột chấm là một trang; mỗi chấm xám là một đơn hàng.",
+          "Vạch xanh ngang: trung bình của trang. Nét đứt cam: trung bình chung của 42 đơn.",
+          "Khoảng cách từ các vạch xanh đến nét đứt cam là biến thiên giữa nhóm. Độ tản của chấm quanh vạch xanh là nhiễu trong nhóm."
+        ],
+        "try": [
+          "Mặc định trang C tăng thật 25 nghìn đồng: F(2, 39) = 5,20, p = 0,0099. Vạch C nằm rõ trên hai vạch còn lại.",
+          "Kéo \"Mức tăng thật của trang C\" về 0: F = 0,12, p = 0,888. Ba vạch gần ngang nhau; MS giữa nhóm (75) nhỏ hơn nhiều MS trong nhóm (634).",
+          "Kéo lên 50: F = 19,48, p < 0,0001. MS trong nhóm vẫn 634, chỉ MS giữa nhóm tăng.",
+          "Kéo về 10: F = 1,05, p = 0,360. Mức chênh này chìm trong nhiễu khi mỗi trang chỉ có 14 khách."
+        ],
+        "explain": [
+          "Nếu H₀ đúng, ba trung bình nhóm vẫn hơi khác nhau, chỉ do nhiễu. Mức khác ấy dự đoán được từ độ tản bên trong mỗi nhóm. ANOVA so hai ước lượng của cùng một độ nhiễu: một từ độ tản của các trung bình nhóm, một từ độ tản bên trong nhóm.",
+          "MS giữa nhóm = Σ nᵢ(x̄ᵢ − x̄)²/(g − 1). MS trong nhóm = ΣΣ (x − x̄ᵢ)²/(N − g). Với g = 3 nhóm và N = 42 đơn: bậc tự do 2 và 39.",
+          "F = MS giữa / MS trong. Dưới H₀, F quanh 1. F lớn nghĩa là các trung bình nhóm cách nhau xa hơn mức nhiễu giải thích được.",
+          "p nhỏ chỉ nói ít nhất một trung bình khác. Muốn biết cặp nào khác, làm kiểm định hậu kiểm (post hoc) như Tukey HSD, đã điều chỉnh cho việc so nhiều cặp."
+        ],
+        "example": [
+          "Trung bình (một chữ số thập phân): A 305,8; B 301,4; C 329,9; trung bình chung 312,4 nghìn đồng.",
+          "Tổng bình phương giữa nhóm = 14 × [(305,8 − 312,4)² + (301,4 − 312,4)² + (329,9 − 312,4)²] ≈ 14 × (43,6 + 121,0 + 306,3) ≈ 6.592.",
+          "MS giữa = 6.592/2 ≈ 3.300 (lab tính trên số chưa làm tròn).",
+          "MS trong = 634, tức độ lệch chuẩn trong mỗi trang khoảng √634 ≈ 25 nghìn đồng.",
+          "F = 3.300/634 ≈ 5,20. Ngưỡng 5% của F(2, 39) khoảng 3,24; F vượt ngưỡng, p = 0,0099."
+        ],
+        "tags": "ANOVA F test post hoc Tukey between within variance"
       },
       {
         "id": "permutation-rank",
         "name": "Permutation Test & Rank Tests",
         "vi": "Kiểm định hoán vị và kiểm định hạng",
-        "line": "Đổi nhãn của các quan sát hoán đổi được để tạo phân phối của thống kê dưới H₀.",
-        "detail": "Demo duyệt 252 cách chọn 5 từ 10 hàng. Có thể so Mean Difference hoặc Rank Difference. Chế độ hạng dùng hạng trung bình khi hòa và có liên hệ Mann–Whitney. p hai phía đếm trị tuyệt đối ít nhất bằng quan sát. Hoán vị cần exchangeability dưới H₀. Với dữ liệu ghép cặp, giữ cấu trúc cặp.",
-        "use": "Dùng khi giả định phân phối chuẩn khó biện hộ, nhưng thiết kế cho phép hoán vị. Đọc rank test như kiểm median cần thêm giả định hình dạng.",
-        "question": "Dữ liệu cùng người trước/sau có thể tráo nhãn giữa mọi hàng không?",
-        "answer": "Không. Cần cách hoán vị giữ cặp, ví dụ đổi dấu các hiệu dưới điều kiện phù hợp.",
-        "tags": "Mann Whitney Wilcoxon nonparametric",
-        "focus": false
+        "line": "Nếu H₀ đúng thì nhãn nhóm không quan trọng; tráo nhãn theo mọi cách cho ta phân phối của thống kê dưới H₀ mà không cần giả định phân phối chuẩn.",
+        "detail": [
+          "Kiểm định hoán vị cho hai nhóm: tính thống kê T trên mọi cách gán lại nhãn (hoặc trên B cách ngẫu nhiên); p = #{|T*| ≥ |T_obs|}/số cách. Với B cách ngẫu nhiên, dùng (1 + #)/(1 + B) để p không bao giờ bằng 0.",
+          "Điều kiện: dưới H₀, các nhãn hoán đổi được. Đúng khi nhóm được chia ngẫu nhiên và H₀ là \"không có tác dụng với bất kỳ ai\". Hai nhóm có phương sai khác nhau thì kiểm định hoán vị với chênh lệch trung bình có thể sai α.",
+          "Mann–Whitney (Wilcoxon rank-sum) kiểm việc một nhóm có xu hướng cho giá trị lớn hơn nhóm kia: P(X_B > X_A) ≠ 1/2. Chỉ đọc nó như so sánh trung vị khi hai phân phối có cùng hình dạng, chỉ dịch vị trí.",
+          "Dữ liệu ghép cặp: không tráo nhãn giữa các hàng; chỉ đổi dấu hiệu của từng cặp. Kiểm định hạng tương ứng là Wilcoxon signed-rank. Ba nhóm trở lên: Kruskal–Wallis.",
+          "Lab liệt kê đủ 252 cách chia. Hạng bằng nhau nhận hạng trung bình."
+        ],
+        "use": [
+          "A/B test với chỉ số lệch mạnh (doanh thu mỗi khách, số món, thời gian): kiểm định hoán vị hoặc bootstrap thay cho giả định phân phối chuẩn.",
+          "Độ quan trọng đặc trưng theo hoán vị (permutation importance): tráo giá trị một đặc trưng và xem điểm mô hình giảm bao nhiêu; cùng ý tưởng phá liên hệ bằng tráo.",
+          "So hai mô hình bằng điểm trên cùng tập test: tráo dự đoán của hai mô hình theo từng mẫu (đổi dấu cặp) để có p-value."
+        ],
+        "question": "8 khách ghi số món trước và sau khi đổi nút. Có thể tráo nhãn \"trước\" và \"sau\" giữa mọi hàng như trong lab không? Có bao nhiêu cách tráo hợp lệ?",
+        "answer": [
+          "Không. Mỗi khách là một cặp; dưới H₀, chỉ có thể đổi \"trước\" với \"sau\" bên trong cùng một khách, tức đổi dấu hiệu của khách đó.",
+          "Mỗi khách có 2 khả năng (giữ hoặc đổi dấu), nên có 2⁸ = 256 cách.",
+          "Tính trung bình hiệu trên cả 256 cách và so với quan sát. Bản dựa trên hạng của cách này là Wilcoxon signed-rank."
+        ],
+        "focus": false,
+        "problem": [
+          "Cửa hàng thử nút \"Mua\" mới trên 10 khách: 5 khách thấy nút cũ (A), 5 khách thấy nút mới (B). Kết quả là số món trong giỏ: A có 1, 2, 3, 4, 6 món; B có 3, 4, 6, 7, 8 món. Trung bình B cao hơn A 2,4 món.",
+          "Chỉ 5 khách mỗi nhóm, số món là số nguyên nhỏ và lệch: khó tin giả định phân phối chuẩn của t-test. H₀: \"nút không ảnh hưởng gì; mỗi khách sẽ mua đúng số món ấy dù thấy nút nào\". Nếu vậy, chia 10 con số thành hai nhóm theo cách nào cũng có khả năng như nhau.",
+          "Câu hỏi: trong mọi cách chia, bao nhiêu cách cho chênh lệch lớn ít nhất bằng 2,4?"
+        ],
+        "read": [
+          "Phần trên: mỗi chấm xám là một khách, theo số món trong giỏ; vạch đen đứng là trung bình nhóm. Ở chế độ hạng, số xanh dương trên mỗi chấm là hạng của khách trong 10 người.",
+          "Phần dưới: mỗi cột là một giá trị chênh lệch B − A có thể có khi tráo nhãn; chiều cao là số cách chia (trong 252) cho ra giá trị đó.",
+          "Cột cam: những cách chia cho chênh lệch ít nhất bằng quan sát, về cả hai phía. Nét đứt đen: chênh lệch quan sát."
+        ],
+        "try": [
+          "Mặc định \"Chênh lệch trung bình\", B mua thêm 1 món: quan sát +2,40; 34 trong 252 cách chia cực đoan ít nhất bằng vậy; p = 34/252 = 0,135.",
+          "Chọn \"Chênh lệch hạng trung bình\": thay số món bằng hạng (1 → 10, hạng bằng nhau thì lấy trung bình). Quan sát +3,20, 32 cách cực đoan, p = 0,127. Đây là kiểm định Mann–Whitney (rank-sum) dạng hoán vị.",
+          "Kéo \"Số món thêm ở nhóm B\" lên 3: +4,40, chỉ 6 cách, p = 0,024. Lên 5: p = 2/252 = 0,0079, p nhỏ nhất có thể có với 5 khách mỗi nhóm.",
+          "Kéo về 0: +1,40, 92 cách, p = 0,365."
+        ],
+        "explain": [
+          "Dưới H₀, nhãn A, B chỉ là kết quả của việc chia ngẫu nhiên. Có C(10, 5) = 252 cách chọn 5 khách vào nhóm A, và cách chia thật chỉ là một trong số đó. Phân phối hoán vị là chênh lệch tính trên cả 252 cách.",
+          "p-value = số cách chia cho |chênh lệch| ≥ |quan sát|, chia cho 252. Không cần giả định phân phối chuẩn, chỉ cần các nhãn hoán đổi được khi H₀ đúng; chia ngẫu nhiên bảo đảm điều đó.",
+          "Kiểm định hạng thay giá trị bằng thứ hạng. Một khách mua 80 món không kéo lệch kết quả hơn một khách mua 9 món nếu cả hai đều đứng đầu. Vì vậy kiểm định hạng ít nhạy với ngoại lệ.",
+          "Với mẫu lớn, 252 thành ra hàng tỷ cách chia: lấy ngẫu nhiên vài nghìn cách tráo nhãn (Monte Carlo) là đủ ước lượng p."
+        ],
+        "example": [
+          "Tổng số món của 10 khách: 16 + 28 = 44. Với một cách chia bất kỳ có tổng nhóm A là S, chênh lệch B − A = (44 − 2S)/5.",
+          "Chênh lệch quan sát: (44 − 2 × 16)/5 = 12/5 = 2,4.",
+          "|chênh lệch| ≥ 2,4 khi và chỉ khi S ≤ 16 hoặc S ≥ 28. Đếm trên 252 cách chia: 17 cách có S ≤ 16 và, do đối xứng, 17 cách có S ≥ 28.",
+          "p = 34/252 ≈ 0,135. Chưa bác bỏ H₀ ở α = 5%.",
+          "Với hạng: tổng hạng A = 19,5, B = 35,5. Chênh lệch hạng trung bình = (35,5 − 19,5)/5 = 3,2. Thống kê Mann–Whitney U của B = 35,5 − 5 × 6/2 = 20,5."
+        ],
+        "tags": "permutation test Mann Whitney Wilcoxon rank sum signed-rank nonparametric exchangeable"
       },
       {
         "id": "multiple-testing",
         "name": "Multiple Testing, FWER & FDR",
         "vi": "Kiểm nhiều giả thuyết, FWER và FDR",
-        "line": "Càng kiểm nhiều, càng dễ có ít nhất một báo động sai nếu giữ ngưỡng của từng phép kiểm.",
-        "detail": "Với m kiểm định độc lập và mọi H₀ đúng, xác suất có ít nhất một báo động sai bằng 1−(1−α)^m. Bonferroni so p với α/m. Benjamini–Hochberg tìm hạng k lớn nhất sao cho p(k)≤kq/m và bác bỏ từ 1 đến k. BH kiểm soát FDR dưới độc lập và một số dạng phụ thuộc dương. Hình phóng gần 0 để thấy các ngưỡng, còn số bác bỏ dùng toàn bộ p-value.",
-        "use": "Kiểm nhiều metric, phân khúc hay đặc trưng. Chọn FWER khi cần tránh bất kỳ sai sót nào, FDR khi sàng lọc nhiều tín hiệu.",
-        "question": "20 phép 5% độc lập đều dưới H₀, FWER xấp xỉ bao nhiêu?",
-        "answer": "1−0,95²⁰≈64%.",
-        "tags": "Bonferroni BH multiple comparisons",
-        "focus": true
+        "line": "Kiểm nhiều giả thuyết với cùng ngưỡng α thì gần như chắc có báo động sai; Bonferroni giữ xác suất có bất kỳ báo động sai nào (FWER), Benjamini–Hochberg giữ tỷ lệ báo động sai trong số phát hiện (FDR).",
+        "detail": [
+          "Holm là bản cải tiến của Bonferroni, luôn bác bỏ ít nhất bằng Bonferroni và vẫn giữ FWER ≤ α: so p₍ₖ₎ với α/(m − k + 1) từ nhỏ lên, dừng ở lần đầu không qua.",
+          "BH giữ FDR ≤ q khi các phép kiểm độc lập hoặc phụ thuộc dương. Phụ thuộc tùy ý thì dùng Benjamini–Yekutieli (chia thêm cho Σ1/i).",
+          "Chọn FWER khi một báo động sai đã tốn kém (một kết luận chính trong báo cáo). Chọn FDR khi sàng lọc nhiều ứng viên để kiểm lại sau (gen, đặc trưng, phân khúc).",
+          "Kiểm nhiều cũng gồm những cách ngầm: thử nhiều phân khúc, nhiều khoảng thời gian, nhiều cách loại ngoại lệ rồi chỉ báo cách có p nhỏ. Nên khai báo trước chỉ số chính.",
+          "Lab: 3 chỉ số thật có p cố định 0,001; 0,004; 0,011; các chỉ số còn lại có p phân phối đều trên [0, 1], cùng hạt giống ngẫu nhiên."
+        ],
+        "use": [
+          "A/B test có nhiều chỉ số hay nhiều phân khúc: chọn một chỉ số chính, các chỉ số phụ điều chỉnh bằng Holm hoặc BH.",
+          "Lọc đặc trưng bằng kiểm định đơn biến trên hàng trăm đặc trưng: dùng BH để kiểm soát số đặc trưng vô ích lọt vào.",
+          "Dò bất thường trên hàng nghìn chuỗi số liệu: mỗi chuỗi một phép kiểm, cần điều chỉnh để không báo động liên tục."
+        ],
+        "question": "Kiểm 10 chỉ số độc lập, cả 10 đều không đổi, mỗi phép ở α = 5%. Xác suất có ít nhất một báo động sai là bao nhiêu? Ngưỡng Bonferroni cho mỗi phép là bao nhiêu?",
+        "answer": [
+          "FWER = 1 − 0,95¹⁰ ≈ 0,401, khoảng 40%.",
+          "Ngưỡng Bonferroni: 0,05/10 = 0,005.",
+          "Với ngưỡng đó, FWER = 1 − 0,995¹⁰ ≈ 0,049, dưới 5%."
+        ],
+        "focus": true,
+        "problem": [
+          "Sau thử nghiệm nút \"Mua\", nhóm phân tích so A với B trên 20 chỉ số: tỷ lệ mua, giá trị đơn, số món, tỷ lệ quay lại, theo từng thiết bị… Mỗi chỉ số có một p-value. Thật ra chỉ 3 chỉ số bị nút mới làm thay đổi; 17 chỉ số còn lại không đổi (H₀ của chúng đúng).",
+          "Nếu báo mọi chỉ số có p < 5%, mỗi chỉ số không đổi vẫn có 5% khả năng lọt lưới. Với 20 chỉ số, xác suất có ít nhất một báo động sai là 1 − 0,95²⁰ ≈ 64%.",
+          "Câu hỏi: dời ngưỡng thế nào để vẫn bắt được 3 chỉ số thật mà không báo bừa?"
+        ],
+        "read": [
+          "Trục ngang: các p-value xếp từ nhỏ đến lớn. Trục dọc: p-value trên thang log, để các p rất nhỏ không dồn vào đáy.",
+          "Chấm cam: 3 chỉ số thay đổi thật. Chấm xám: chỉ số không đổi.",
+          "Ba đường nét đứt: ngưỡng thô α (xám), ngưỡng Bonferroni α/m (cam) và bậc thang Benjamini–Hochberg k·q/m (xanh dương). Đường của cách đang chọn đậm hơn.",
+          "Vòng xanh: những chỉ số bị bác bỏ theo cách đang chọn."
+        ],
+        "try": [
+          "Mặc định Benjamini–Hochberg, 20 chỉ số, q = 5%: bác bỏ 2, cả 2 đều đúng. Dòng số so ba cách: thô 3, Bonferroni 1, BH 2.",
+          "Chọn \"Bonferroni\": ngưỡng 0,05/20 = 0,0025, chỉ chỉ số có p = 0,001 vượt qua.",
+          "Chọn \"Ngưỡng thô α\" rồi kéo \"Số chỉ số kiểm\" lên 60: bác bỏ 5, trong đó 2 báo động sai. Xác suất có ít nhất một báo động sai lên 95,4%. Cùng lúc Bonferroni và BH không bác bỏ gì: kiểm thêm nhiều chỉ số vô ích làm khó thấy chỉ số thật.",
+          "Về m = 20, kéo α lên 10%: thô 3, Bonferroni 2, BH 3. BH bắt đủ cả 3 chỉ số thật."
+        ],
+        "explain": [
+          "FWER (family-wise error rate) là xác suất có ít nhất một báo động sai trong cả họ phép kiểm. Nếu m phép kiểm độc lập và đều có H₀ đúng: FWER = 1 − (1 − α)^m.",
+          "Bonferroni dùng ngưỡng α/m cho mỗi phép kiểm. Theo bất đẳng thức hợp, FWER ≤ m × α/m = α, dù các phép kiểm có phụ thuộc nhau. Cái giá: mất nhiều power khi m lớn.",
+          "FDR (false discovery rate) là tỷ lệ kỳ vọng của báo động sai trong số những gì được báo. FDR 5% chấp nhận vài phát hiện sai, miễn chúng chỉ chiếm phần nhỏ.",
+          "Benjamini–Hochberg: xếp p từ nhỏ đến lớn p₍₁₎ ≤ … ≤ p₍ₘ₎. Tìm k lớn nhất có p₍ₖ₎ ≤ k·q/m, rồi bác bỏ k giả thuyết nhỏ nhất. Ngưỡng nới dần theo thứ hạng, nên BH bắt được nhiều hơn Bonferroni."
+        ],
+        "example": [
+          "Năm p nhỏ nhất: 0,001; 0,004; 0,011; 0,229; 0,257. m = 20, α = q = 5%.",
+          "Thô: ba p đầu dưới 0,05, bác bỏ 3.",
+          "Bonferroni: ngưỡng 0,05/20 = 0,0025. Chỉ 0,001 qua, bác bỏ 1.",
+          "BH: k = 1: 0,001 ≤ 1 × 0,05/20 = 0,0025, qua. k = 2: 0,004 ≤ 0,005, qua. k = 3: 0,011 > 0,0075, không qua. k = 4: 0,229 > 0,01, không qua; các k lớn hơn cũng không. k lớn nhất là 2, bác bỏ 2.",
+          "FWER nếu dùng ngưỡng thô cho 20 chỉ số đều không đổi: 1 − 0,95²⁰ ≈ 0,642."
+        ],
+        "tags": "multiple comparisons Bonferroni Holm Benjamini Hochberg FWER FDR p-hacking"
       },
       {
         "id": "confounding",
         "name": "Confounding, Randomization & Simpson’s Paradox",
         "vi": "Yếu tố nhiễu, ngẫu nhiên hóa và nghịch lý Simpson",
-        "line": "Hiệu ứng gộp có thể đảo dấu nếu tỷ trọng nhóm ở các tầng khác nhau.",
-        "detail": "B tốt hơn A ở cả kênh dễ và khó. Khi B tập trung ở kênh khó, tỷ lệ gộp của B có thể thấp hơn A. Kéo tỷ trọng để xem hai kết luận. Ngẫu nhiên hóa làm cân bằng yếu tố có trước theo kỳ vọng. Phân tầng nhân quả cần giả định về biến nhiễu và tránh kiểm soát collider hoặc biến trung gian tùy tiện.",
-        "use": "Tách mix người dùng khỏi thay đổi thật tại từng nhóm trước khi diễn giải KPI.",
-        "question": "A và B dùng cùng trọng số ở các tầng, mọi tầng B thắng A. Tỷ lệ gộp có đảo dấu không?",
-        "answer": "Không. Hiệu ứng gộp là trung bình có trọng số của các hiệu ứng cùng dương.",
-        "tags": "causality randomization Simpson confounding",
-        "focus": false
+        "line": "Khi nhóm so sánh khác nhau ở thành phần khách, chênh lệch gộp có thể ngược với chênh lệch trong từng loại khách; chia ngẫu nhiên cắt liên hệ đó.",
+        "detail": [
+          "Tỷ lệ gộp của nhóm g: p_g = Σₖ w_gk · p_gk, với w_gk là tỷ phần tầng k trong nhóm g. Chênh lệch gộp = Σₖ w_Bk(p_Bk − p_Ak) + Σₖ (w_Bk − w_Ak)p_Ak. Số hạng thứ hai là phần do khác thành phần; nó bằng 0 khi w_B = w_A.",
+          "Lab: tỷ lệ khách quảng cáo ở A cố định 55%; ở B theo thanh kéo. Chênh lệch gộp đổi dấu khi tỷ lệ ấy ở B vượt khoảng 66,1%.",
+          "Chuẩn hóa trực tiếp (dùng chung trọng số), phân tầng (Cochran–Mantel–Haenszel) hay hồi quy có biến tầng đều điều chỉnh cho biến gây nhiễu đã đo. Biến chưa đo thì chỉ ngẫu nhiên hóa mới xử lý được.",
+          "Không điều chỉnh cho biến chịu ảnh hưởng của chính phương án thử (biến trung gian, như số trang xem sau khi thấy nút): làm vậy có thể xóa mất hoặc tạo ra hiệu ứng.",
+          "Kiểm tra sau khi chia: so tỷ phần các loại khách giữa hai nhóm, và so số khách mỗi nhóm với tỷ lệ chia dự kiến (sample ratio mismatch). Lệch rõ là dấu hiệu việc chia có vấn đề."
+        ],
+        "use": [
+          "Đọc chỉ số kinh doanh theo thời gian: tỷ lệ chuyển đổi chung giảm có thể chỉ do lượng khách từ kênh kém tăng lên, trong khi mọi kênh đều tốt lên.",
+          "Đánh giá mô hình: độ chính xác chung giữa hai phiên bản có thể đảo chiều so với từng phân khúc nếu tập test của hai bên có thành phần khác nhau.",
+          "Phân tích dữ liệu quan sát (không chia ngẫu nhiên): liệt kê biến gây nhiễu tiềm năng trước, rồi phân tầng hoặc điều chỉnh."
+        ],
+        "question": "Giả sử A và B có cùng tỷ phần khách quen và khách quảng cáo, và trong mọi loại khách B đều hơn A. Tỷ lệ gộp có thể cho B thua A không?",
+        "answer": [
+          "Không. Với cùng trọng số w_k, chênh lệch gộp = Σₖ w_k(p_Bk − p_Ak).",
+          "Mọi số hạng đều dương và trọng số không âm, nên tổng dương: B vẫn hơn A.",
+          "Nghịch lý Simpson cần tỷ trọng tầng khác nhau giữa hai nhóm. Kéo thanh trong lab về 55% để thấy chênh lệch gộp đúng bằng +5 đpt."
+        ],
+        "focus": false,
+        "problem": [
+          "Cửa hàng bật nút \"Mua\" mới (B) trước tiên cho trang đích của quảng cáo, rồi mới bật thêm vài chỗ khác. Kết quả: 90% khách thấy nút B đến từ quảng cáo, trong khi nhóm thấy nút cũ (A) chỉ có 55% khách quảng cáo.",
+          "Khách quen mua dễ: 55% với nút A, 60% với nút B. Khách từ quảng cáo ít mua: 10% với A, 15% với B. Trong cả hai loại khách, nút B hơn A 5 điểm phần trăm (đpt).",
+          "Nhưng tính gộp, A có tỷ lệ mua 30,25%, B chỉ 19,5%: B thua 10,75 đpt. Câu hỏi: con số nào đúng, và làm sao tránh bị đánh lừa?"
+        ],
+        "read": [
+          "Ba cặp cột: khách quen, khách từ quảng cáo, gộp tất cả. Cột xám là nút A, cột xanh là nút B; số trên đầu cột là tỷ lệ mua.",
+          "Vạch dọc ngăn hai cặp tách theo loại khách với cặp gộp.",
+          "Dòng số: chênh lệch trong từng loại khách, chênh lệch gộp, và tỷ lệ khách quảng cáo ở mỗi nhóm."
+        ],
+        "try": [
+          "Mặc định 90% khách B đến từ quảng cáo: B − A trong từng loại khách đều +5 đpt, nhưng gộp là −10,75 đpt.",
+          "Kéo \"Tỷ lệ khách quảng cáo ở nhóm nút B\" về 55%, bằng nhóm A: chênh lệch gộp đúng +5,00 đpt. Đây là điều chia ngẫu nhiên bảo đảm.",
+          "Kéo đến 66%: chênh lệch gộp gần 0 (+0,05 đpt). Vượt ngưỡng ấy thì dấu đảo.",
+          "Kéo về 0%: B chỉ có khách quen, gộp +29,75 đpt. Thành phần khách lệch theo chiều kia thổi phồng tác dụng."
+        ],
+        "explain": [
+          "Tỷ lệ gộp là trung bình có trọng số của tỷ lệ từng loại khách, với trọng số là tỷ phần khách. B có rất nhiều khách quảng cáo, loại ít mua, nên tỷ lệ gộp của B bị kéo xuống.",
+          "Loại khách là biến gây nhiễu (confounder): nó ảnh hưởng đến kết quả (khả năng mua) và cũng liên quan đến nhóm (ai thấy nút nào). So gộp là trộn tác dụng của nút với tác dụng của thành phần khách.",
+          "Hiện tượng chênh lệch đảo dấu khi gộp gọi là nghịch lý Simpson. Nó chỉ xảy ra khi tỷ trọng các tầng khác nhau giữa hai nhóm.",
+          "Chia ngẫu nhiên khách vào A, B làm mọi đặc điểm, đo được hay không, phân bố như nhau giữa hai nhóm (trung bình). Khi đó chênh lệch gộp ước lượng đúng tác dụng của nút. Nếu không chia ngẫu nhiên được, phải so trong từng tầng rồi gộp lại với cùng một bộ trọng số."
+        ],
+        "example": [
+          "A: 45% khách quen, 55% khách quảng cáo. Tỷ lệ gộp = 0,45 × 55% + 0,55 × 10% = 24,75% + 5,5% = 30,25%.",
+          "B: 10% khách quen, 90% khách quảng cáo. Tỷ lệ gộp = 0,10 × 60% + 0,90 × 15% = 6% + 13,5% = 19,5%.",
+          "Chênh lệch gộp: 19,5% − 30,25% = −10,75 đpt, dù trong mỗi loại khách B đều hơn 5 đpt.",
+          "Điều chỉnh: dùng cùng trọng số cho cả hai nhóm, ví dụ 45% / 55% của A. B chuẩn hóa = 0,45 × 60% + 0,55 × 15% = 35,25%. Chênh lệch = 35,25% − 30,25% = +5 đpt."
+        ],
+        "tags": "confounding Simpson paradox randomization stratification causal inference"
       },
       {
         "id": "experiment-design",
         "name": "Experimental Design & Sequential Peeking",
         "vi": "Thiết kế thí nghiệm và xem kết quả nhiều lần",
-        "line": "Xem nhiều lần rồi dừng khi có p nhỏ có thể làm tỷ lệ báo động sai vượt 5%.",
-        "detail": "Mỗi đường tính 2.000 chuỗi dưới H₀. Ở lần xem t, Z cộng t lô chuẩn tắc độc lập rồi chia √t. Bác bỏ hai phía nếu giá trị tuyệt đối của Z≥1,96. Vẽ tỷ lệ đã từng bác bỏ qua k lần. Các lần xem tái sử dụng dữ liệu, nên phụ thuộc.",
-        "use": "Đặt đơn vị ngẫu nhiên hóa, KPI, MDE và quy tắc dừng trước. Dùng thiết kế tuần tự phù hợp nếu cần xem giữa chừng.",
-        "question": "Chỉ kiểm ở lần cuối định trước thì xác suất báo động sai kỳ vọng là bao nhiêu?",
-        "answer": "Khoảng 5% dưới H₀ của mô hình.",
-        "tags": "AB testing sample size optional stopping sequential",
-        "focus": true
+        "line": "Quy tắc dừng phải định trước: xem kết quả nhiều lần rồi dừng khi p < 5% đẩy tỷ lệ báo động sai lên xa hơn 5%.",
+        "detail": [
+          "Mô phỏng: 2.000 thử nghiệm A/A. Đợt j thêm một giá trị chuẩn tắc độc lập; ở lần xem k, Z_k = (Σ_{j ≤ k} X_j)/√k. Báo động sai khi |Z_k| ≥ 1,96.",
+          "Với k lần xem cách đều, xác suất có ít nhất một |Z| ≥ 1,96 khoảng 8,3% (k = 2), 14,2% (k = 5), 19,3% (k = 10), khoảng 25% (k = 20) theo tính toán chính xác của Armitage và cộng sự. Lab ra số gần như vậy, có thêm sai số mô phỏng.",
+          "Pocock dùng một ngưỡng chung cho mọi lần xem (khoảng 2,41 cho 5 lần). O’Brien–Fleming dùng ngưỡng rất cao ở các lần đầu và gần 1,96 ở lần cuối, nên ít tốn power nếu chạy đến cuối.",
+          "Đơn vị chia ngẫu nhiên phải trùng đơn vị phân tích, hoặc phải tính sai số theo cụm. Chia theo khách mà phân tích theo phiên thì các phiên cùng một khách không độc lập, sai số chuẩn bị đánh giá thấp.",
+          "Chạy đủ trọn chu kỳ tuần (hành vi cuối tuần khác ngày thường), và cẩn thận hiệu ứng mới lạ: khách bấm thử nút mới vì nó lạ, rồi giảm dần."
+        ],
+        "use": [
+          "Mọi A/B test có bảng theo dõi cập nhật liên tục: định trước cỡ mẫu và chỉ ra quyết định ở cuối, hoặc dùng công cụ có ranh giới tuần tự.",
+          "Chạy A/A test định kỳ để kiểm tra hệ thống thử nghiệm: tỷ lệ báo động sai phải quanh α, số khách hai nhóm phải khớp tỷ lệ chia.",
+          "Huấn luyện mô hình: xem điểm trên tập test sau mỗi lần chỉnh rồi giữ cấu hình tốt nhất cũng là xem nhiều lần; dùng tập validation riêng và chỉ chạm tập test một lần."
+        ],
+        "question": "Một nhóm xem kết quả mỗi ngày trong 14 ngày và dừng ngay khi p < 5%. Tỷ lệ báo động sai khoảng bao nhiêu? Nêu hai cách giữ nó ở 5%.",
+        "answer": [
+          "Lab với 14 lần xem: khoảng 22%, hơn bốn lần mức 5% danh nghĩa.",
+          "Cách 1: định trước cỡ mẫu và chỉ kiểm một lần ở cuối. Lab cho 4,8% khi chỉ kiểm lần cuối.",
+          "Cách 2: dùng thiết kế tuần tự, với ngưỡng mỗi lần xem khắt khe hơn 1,96 (Pocock, O’Brien–Fleming) sao cho tổng báo động sai là 5%."
+        ],
+        "focus": true,
+        "problem": [
+          "Trước khi tin kết quả của nút \"Mua\" mới, nhóm chạy một thử nghiệm A/A: hai nhóm cùng thấy nút cũ. Nút không đổi gì, H₀ đúng chắc chắn, nên mọi kết quả \"có ý nghĩa\" đều là báo động sai.",
+          "Mỗi ngày thêm khách vào, nhóm chạy lại kiểm định trên toàn bộ dữ liệu đã có, và định dừng ngay khi p < 5%. Mỗi lần xem riêng lẻ có 5% báo động sai. Câu hỏi: sau nhiều lần xem, xác suất đã từng thấy p < 5% là bao nhiêu?"
+        ],
+        "read": [
+          "Trục ngang: lần xem thứ mấy. Mỗi lần xem, dữ liệu có thêm một đợt khách.",
+          "Đường xanh: tỷ lệ thử nghiệm A/A đã có p < 5% ở ít nhất một lần xem tính đến lần đó. Đây là tỷ lệ báo động sai nếu dừng ngay khi thấy p nhỏ.",
+          "Đường cam: tỷ lệ có p < 5% nếu chỉ kiểm đúng lần xem đó. Nét đứt xám: mức 5%.",
+          "Số liệu từ 2.000 thử nghiệm A/A mô phỏng; bấm \"Mô phỏng lại\" để thấy dao động."
+        ],
+        "try": [
+          "Mặc định 8 lần xem: 17,9% thử nghiệm đã từng có p < 5%, gấp hơn ba lần mức 5% danh nghĩa. Nếu chỉ kiểm ở lần cuối: 4,9%.",
+          "Kéo \"Số lần xem kết quả\" về 1: 4,3%, chỉ là dao động mô phỏng quanh 5%. 4 lần: 13,4%. 14 lần: 22,0%. 20 lần: 24,0%.",
+          "Đường cam nằm quanh 5% ở mọi lần xem: mỗi lần riêng lẻ không sai. Lỗi nằm ở việc chọn lần xem nào để tin sau khi đã thấy kết quả.",
+          "Bấm \"Mô phỏng lại\": các số đổi chút ít, đường xanh vẫn tăng dần."
+        ],
+        "explain": [
+          "Mỗi lần xem là một phép kiểm, và quy tắc \"dừng ở lần đầu thấy p < 5%\" bác bỏ nếu bất kỳ lần nào vượt ngưỡng. Đây là kiểm nhiều giả thuyết theo thời gian.",
+          "Các lần xem không độc lập vì dùng chung dữ liệu cũ, nên tỷ lệ báo động sai tăng chậm hơn 1 − 0,95^k. Nhưng nó vẫn tăng mãi khi xem đủ nhiều lần.",
+          "Một thí nghiệm tốt định trước: đơn vị chia ngẫu nhiên (khách, phiên, thiết bị), chỉ số chính, hiệu ứng nhỏ nhất đáng quan tâm (MDE), α, power, từ đó cỡ mẫu và thời gian chạy, và quy tắc dừng.",
+          "Muốn xem giữa chừng thì dùng thiết kế tuần tự: mỗi lần xem có ngưỡng khắt khe hơn 1,96 sao cho tổng báo động sai vẫn là 5% (ranh giới O’Brien–Fleming, Pocock, hàm chi tiêu α), hoặc dùng phương pháp luôn hợp lệ (always-valid p-value)."
+        ],
+        "example": [
+          "Hai lần xem, lần hai có gấp đôi dữ liệu lần một. Z₁ dùng nửa đầu, Z₂ dùng cả hai nửa: Z₂ = (Z₁ + Z′)/√2, với Z′ từ nửa sau, độc lập với Z₁.",
+          "Hệ số tương quan của Z₁ và Z₂ là 1/√2 ≈ 0,71: hai lần xem liên quan chặt nhưng không trùng nhau.",
+          "P(|Z₁| ≥ 1,96 hoặc |Z₂| ≥ 1,96) tính bằng phân phối chuẩn hai chiều với tương quan 0,71 là khoảng 8,3%, chứ không phải 5%.",
+          "Lab lặp đúng cách này với tới 20 lần xem: mỗi lần thêm một đợt khách, Z = tổng tích lũy/√(số đợt)."
+        ],
+        "tags": "experiment design AB testing peeking optional stopping sequential testing A/A test sample size"
       },
       {
         "id": "ab-test",
         "name": "A/B Test",
         "vi": "Thử nghiệm A/B",
-        "line": "Đọc độ lớn hiệu ứng và khoảng tin cậy trước khi quyết định thay đổi sản phẩm.",
-        "detail": "Hai nhóm độc lập có tỷ lệ quan sát A là 10%, B bằng 10% cộng chênh lệch đã chọn. Demo dùng sai số chuẩn không gộp của chênh lệch và khoảng Wald 95%: (p̂B−p̂A) ± 1,96 × SE. Đường 0 là không đổi. Đường 1 điểm phần trăm là mức đáng triển khai giả định. Xấp xỉ chuẩn cần đủ quan sát thành công và thất bại.",
-        "use": "Ngẫu nhiên hóa theo đúng đơn vị, chọn KPI và mức tác động có ích trước khi chạy. Khi quyết định cần xem thêm chi phí và chỉ số bảo vệ.",
-        "question": "Nếu cả khoảng nằm trên 0 nhưng cắt qua 1 điểm phần trăm, đã đủ bằng chứng hiệu ứng vượt mức đáng làm chưa?",
-        "answer": "Khoảng ủng hộ hiệu ứng dương nhưng vẫn chứa những hiệu ứng dưới mức đáng làm.",
-        "focus": true
+        "line": "Quyết định A/B test dựa vào khoảng tin cậy của hiệu ứng so với mức đáng làm, không chỉ dựa vào việc p có dưới 5% hay không.",
+        "detail": [
+          "Khoảng Wald cho chênh lệch hai tỷ lệ: (p̂_B − p̂_A) ± z₀,₉₇₅ √[p̂_A(1 − p̂_A)/n_A + p̂_B(1 − p̂_B)/n_B]. Lab dùng z₀,₉₇₅ = 1,96, A cố định 10%.",
+          "Kiểm định một phía với H₀: chênh lệch ≤ 1 đpt tương đương xem cận dưới của khoảng tin cậy hai phía 90% có vượt 1 đpt không. Lab dùng khoảng 95%, thận trọng hơn.",
+          "Muốn chứng minh \"không khác đáng kể\" (ví dụ phiên bản rẻ hơn không làm giảm tỷ lệ mua quá 0,5 đpt), dùng kiểm định tương đương hay không kém hơn (TOST, non-inferiority): khoảng phải nằm trọn trong vùng chấp nhận.",
+          "Tỷ lệ tương đối (B/A − 1) dễ trình bày hơn, nhưng sai số chuẩn cần phương pháp delta hoặc bootstrap.",
+          "Đơn vị chia (khách) phải là đơn vị độc lập. Nếu một khách có nhiều phiên, tính tỷ lệ theo khách, hoặc dùng sai số chuẩn theo cụm."
+        ],
+        "use": [
+          "Quyết định triển khai tính năng: báo chênh lệch, khoảng tin cậy và vị trí của khoảng so với mức đáng làm đã thống nhất trước.",
+          "Đưa mô hình gợi ý mới vào sản phẩm: đo hiệu ứng trên doanh thu bằng A/B test, vì điểm offline (AUC, NDCG) không bảo đảm tác dụng thật.",
+          "Kết quả \"không khác\" với khoảng hẹp quanh 0 cũng là thông tin: cho phép bỏ một tính năng tốn chi phí bảo trì."
+        ],
+        "question": "Một thử nghiệm cho khoảng tin cậy 95% của B − A là 0,3 đến 1,8 đpt. Mức đáng làm là 1 đpt. Đã đủ bằng chứng hiệu ứng vượt mức đáng làm chưa?",
+        "answer": [
+          "Chưa. Cả khoảng trên 0, nên có bằng chứng B tốt hơn A.",
+          "Nhưng khoảng chứa các giá trị dưới 1 đpt (0,3 đến 1), nên chưa chắc hiệu ứng vượt mức đáng làm.",
+          "Lựa chọn: chạy thêm theo kế hoạch cỡ mẫu đã định, hoặc nếu chi phí đổi thấp và rủi ro nhỏ thì chấp nhận triển khai, ghi rõ hiệu ứng có thể dưới 1 đpt."
+        ],
+        "focus": true,
+        "problem": [
+          "Thử nghiệm nút \"Mua\": mỗi nhóm 3.000 khách. Nút cũ (A): 300 người mua, 10,0%. Nút mới (B): 342 người mua, 11,4%. B cao hơn 1,4 điểm phần trăm (đpt).",
+          "Đổi nút có chi phí: thiết kế, kiểm thử, rủi ro lỗi. Nhóm sản phẩm đã thống nhất trước rằng chỉ đáng đổi nếu tỷ lệ mua tăng ít nhất 1 đpt.",
+          "Câu hỏi: với dữ liệu này, có nên đổi nút không? H₀ cho kiểm định là \"chênh lệch thật bằng 0\", nhưng câu hỏi kinh doanh là \"chênh lệch thật có vượt 1 đpt không\"."
+        ],
+        "read": [
+          "Trục ngang: chênh lệch tỷ lệ mua B − A (đpt).",
+          "Ba vùng: cam là B kém hơn A (dưới 0); xanh dương là B tốt hơn nhưng dưới mức đáng làm (0 đến 1 đpt); xanh lá là đáng triển khai (từ 1 đpt).",
+          "Chấm đen: chênh lệch quan sát. Thanh đen: khoảng tin cậy 95%.",
+          "Dòng \"Đọc khoảng\" cho kết luận theo vị trí của cả khoảng so với các vùng."
+        ],
+        "try": [
+          "Mặc định 3.000 khách mỗi nhóm, chênh lệch 1,4 đpt: khoảng 95% từ −0,16 đến 2,96 đpt, chứa cả 0 và 1. Chưa đủ dữ liệu để quyết định.",
+          "Giữ chênh lệch 1,4, kéo \"Số khách mỗi nhóm\" lên 10.000: khoảng 0,54 đến 2,26. B chắc chắn tốt hơn A, nhưng chưa chắc vượt 1 đpt.",
+          "Về 3.000 khách, kéo chênh lệch lên 3: khoảng 1,39 đến 4,61, nằm trọn trên 1 đpt: đáng triển khai.",
+          "Đặt 10.000 khách, chênh lệch 0: khoảng −0,83 đến 0,83, nằm trọn dưới 1 đpt. Kết luận \"không đáng làm\" là kết luận có ích, khác với \"chưa đủ dữ liệu\"."
+        ],
+        "explain": [
+          "Ý nghĩa thống kê (khoảng không chứa 0) chỉ trả lời \"có khác không\". Ý nghĩa thực tế hỏi \"khác đủ nhiều để đáng làm không\". Hai câu hỏi cần hai mốc: 0 và mức đáng làm.",
+          "Khoảng tin cậy cho cả hai câu trả lời. Khoảng nằm trọn trên mức đáng làm: triển khai. Khoảng nằm trọn dưới mức đó: không đáng. Khoảng cắt qua mức đó: dữ liệu chưa đủ, hoặc phải quyết định theo rủi ro chấp nhận được.",
+          "Mức đáng làm và cỡ mẫu phải chọn trước khi chạy (bài Statistical Power). Chọn mức đáng làm sau khi thấy kết quả là tự điều chỉnh mốc theo dữ liệu.",
+          "Ngoài chỉ số chính, xem các chỉ số bảo vệ (guardrail): tỷ lệ hoàn đơn, thời gian tải trang, khiếu nại. Một nút tăng tỷ lệ mua nhưng làm tăng hoàn đơn có thể không đáng triển khai."
+        ],
+        "example": [
+          "p̂_A = 300/3.000 = 0,100; p̂_B = 342/3.000 = 0,114. Chênh lệch 0,014.",
+          "SE (không gộp) = √[(0,100 × 0,900 + 0,114 × 0,886)/3.000] = √(0,19100/3.000) ≈ 0,00798.",
+          "Bán kính 95% = 1,96 × 0,00798 ≈ 0,0156.",
+          "Khoảng: 0,014 ± 0,0156, tức từ −0,16 đến 2,96 đpt.",
+          "Khoảng chứa 0 (chưa chắc B tốt hơn) và chứa 1 (chưa chắc dưới mức đáng làm): cần thêm dữ liệu."
+        ],
+        "tags": "AB test confidence interval practical significance MDE guardrail decision"
       },
       {
         "id": "test-selection",
         "name": "Choose a Statistical Procedure",
         "vi": "Chọn phương pháp thống kê",
-        "line": "Bắt đầu từ câu hỏi, loại kết quả và cấu trúc lấy mẫu trước khi chọn phép kiểm.",
-        "detail": "Mỗi tình huống chỉ ra dữ liệu, đơn vị độc lập và phép kiểm phù hợp khi các giả định ghi rõ được thỏa. Welch so mean nhóm độc lập, paired t dùng hiệu trong cặp. Hai tỷ lệ có thể dùng Z-test khi mẫu đủ lớn. Fisher xử lý bảng 2×2 nhỏ. ANOVA so nhiều mean với phương sai chung.",
-        "use": "Báo effect size, khoảng bất định và giả định bên cạnh p-value.",
-        "question": "Cùng 20 điện thoại trước/sau, đơn vị nào nên độc lập?",
-        "answer": "Điện thoại. Mỗi chiếc cho một hiệu sau−trước.",
-        "tags": "choose test decision t test anova",
-        "focus": true
+        "line": "Chọn phép kiểm bằng ba câu hỏi: kết quả của mỗi đơn vị là gì, có bao nhiêu nhóm và có ghép cặp không, số đếm có đủ lớn không.",
+        "detail": [
+          "Hai nhóm độc lập, số đo: Welch t-test; không tham số: Mann–Whitney hoặc kiểm định hoán vị.",
+          "Ghép cặp, số đo: paired t-test trên hiệu; không tham số: Wilcoxon signed-rank hoặc hoán vị đổi dấu.",
+          "Ba nhóm trở lên, số đo: one-way ANOVA (Welch ANOVA khi phương sai khác nhau); không tham số: Kruskal–Wallis. Sau đó hậu kiểm Tukey hoặc Games–Howell.",
+          "Có/không, hai nhóm: Z hai tỷ lệ hoặc χ² 2 × 2 (cho cùng p); số kỳ vọng nhỏ: Fisher. Có/không, ghép cặp (cùng khách hai lần): McNemar. Nhiều hạng mục: χ² r × c.",
+          "Nhiều biến giải thích hay cần điều chỉnh biến gây nhiễu: chuyển sang mô hình hồi quy (tuyến tính, logistic). Các phép kiểm ở đây là trường hợp riêng của các mô hình đó."
+        ],
+        "use": [
+          "Lên kế hoạch phân tích trước khi thu dữ liệu: chọn phép kiểm dựa trên thiết kế, không chọn sau khi thấy phép nào cho p nhỏ nhất.",
+          "So mô hình ML: cùng tập test → dữ liệu ghép cặp (paired t trên điểm từng fold, McNemar cho đúng/sai từng mẫu); hai tập test khác nhau → nhóm độc lập.",
+          "Đọc báo cáo của người khác: kiểm tra phép kiểm có khớp với cách thu dữ liệu không, nhất là chuyện đơn vị độc lập."
+        ],
+        "question": "Đo thời gian tải trang trên 20 điện thoại, mỗi máy đo trước và sau khi tối ưu ảnh. Đơn vị độc lập là gì, dùng phép kiểm nào, bao nhiêu bậc tự do?",
+        "answer": [
+          "Đơn vị độc lập là điện thoại: 20 đơn vị, không phải 40 lần đo.",
+          "Kết quả là số đo, mỗi máy đo hai lần → paired t-test trên 20 hiệu Sau − Trước, với 20 − 1 = 19 bậc tự do.",
+          "Nếu mỗi máy đo nhiều lần ở mỗi trạng thái, lấy trung bình theo máy trước. Hiệu lệch mạnh thì dùng Wilcoxon signed-rank."
+        ],
+        "focus": true,
+        "problem": [
+          "Chương này đã dùng nhiều phép kiểm cho cùng một cửa hàng: Welch, paired t, ANOVA, Z hai tỷ lệ, χ², Fisher, hoán vị. Khi gặp một tình huống mới, cần biết chọn cái nào.",
+          "Phép kiểm không do tên công cụ quyết định mà do dữ liệu được thu thập thế nào: kết quả đo là số hay là có/không, mỗi khách thuộc một nhóm hay được đo nhiều lần, có bao nhiêu nhóm, có bao nhiêu khách.",
+          "Câu hỏi: với mỗi tình huống của thử nghiệm nút \"Mua\", đi theo nhánh nào của cây quyết định?"
+        ],
+        "read": [
+          "Cây đọc từ trái sang phải. Ô đầu tiên hỏi kết quả của mỗi khách là gì.",
+          "Cột giữa: số đo liên tục (so trung bình) hay có/không (so tỷ lệ).",
+          "Cột phải: phép kiểm, kèm điều kiện ngắn. Nhánh xanh đậm là đường đi của tình huống đang chọn.",
+          "Dòng số: đơn vị độc lập của tình huống và phép kiểm phù hợp."
+        ],
+        "try": [
+          "Mặc định \"Giá trị đơn · nút A với nút B\": số đo liên tục, hai nhóm khách khác nhau → Welch t-test.",
+          "Chọn \"Giá trị đơn · cùng khách trước và sau\": vẫn là số đo, nhưng mỗi khách cho một hiệu → paired t-test.",
+          "Chọn \"Giá trị đơn · ba mẫu trang A, B, C\" → One-way ANOVA.",
+          "Chọn \"Tỷ lệ mua · 800 khách mỗi nút\" → Z hai tỷ lệ. Đổi sang \"10 khách mỗi nút\": số kỳ vọng dưới 5 → Fisher (bài Chi-square & Fisher có đúng ví dụ này)."
+        ],
+        "explain": [
+          "Bước 1: kết quả mỗi đơn vị. Số đo (tiền, thời gian, cân nặng) thì so trung bình hay phân phối; có/không thì so tỷ lệ; nhiều hạng mục thì dùng bảng và χ².",
+          "Bước 2: cấu trúc lấy mẫu. Mỗi khách thuộc đúng một nhóm: nhóm độc lập. Cùng khách đo nhiều lần, hay cặp được ghép có chủ đích: ghép cặp, phân tích trên hiệu. Hai nhóm hay ba nhóm trở lên.",
+          "Bước 3: cỡ mẫu và giả định. Số kỳ vọng nhỏ thì dùng kiểm định chính xác (Fisher). Số đo lệch mạnh, nhiều ngoại lệ, mẫu nhỏ thì dùng kiểm định hoán vị hoặc kiểm định hạng.",
+          "Đơn vị độc lập là thứ được chia ngẫu nhiên. 20 khách mỗi người đo 2 lần là 20 đơn vị, không phải 40. Đếm sai đơn vị làm sai số chuẩn quá nhỏ và p quá lạc quan."
+        ],
+        "example": [
+          "Tình huống: thời gian thanh toán (giây) của 30 khách với nút A và 30 khách khác với nút B. Kết quả là số đo, hai nhóm độc lập → Welch t-test.",
+          "Thời gian thanh toán lệch phải mạnh, vài khách mất vài phút. Với 30 khách mỗi nhóm, t-test thường vẫn tạm ổn, nhưng nên kiểm tra thêm bằng kiểm định hoán vị hoặc Mann–Whitney.",
+          "Tình huống khác: tỷ lệ hoàn đơn giữa 3 phương thức giao hàng. Kết quả có/không, 3 nhóm → bảng 3 × 2, kiểm định χ² với (3 − 1)(2 − 1) = 2 bậc tự do.",
+          "Báo cáo luôn có: phép kiểm, độ lớn hiệu ứng (chênh lệch, tỷ số), khoảng tin cậy, p-value, và giả định đã kiểm tra."
+        ],
+        "tags": "choose statistical test decision tree t test ANOVA chi-square Fisher paired independent unit"
       }
     ]
   },
