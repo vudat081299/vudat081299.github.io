@@ -3249,7 +3249,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     <div>
       <h4>Cái giá (theo slide)</h4>
       <ul>
-        <li>Không lưu kết quả trung gian nên không có gì để chạy lại riêng task hỏng: một task lỗi thì cả truy vấn lỗi (MapReduce ghi đĩa sau mỗi bước nên chạy lại được từng task)</li>
+        <li>Không lưu kết quả trung gian nên không có gì để chạy lại riêng task hỏng: một task lỗi thì cả truy vấn lỗi (MapReduce ghi đĩa sau mỗi bước nên chạy lại được từng task, <a href="#b6-fault">bài 6</a>)</li>
         <li>Job ETL dài (Extract, Transform, Load: trích, biến đổi, nạp vào kho) vẫn để MapReduce và Hive chạy</li>
         <li>Dữ liệu gộp không vừa RAM thì truy vấn lỗi</li>
       </ul>
@@ -3827,7 +3827,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     <article class="key"><h3><span class="ix">02</span>Job = các task cô lập</h3><p>Job chia thành nhiều task độc lập, xếp lịch rải trên các node. Task không trao đổi với nhau khi đang chạy, vì giữ dữ liệu đồng bộ liên tục giữa các node sẽ chặn đường mở rộng.</p></article>
     <article class="key"><h3><span class="ix">03</span>Đưa code tới dữ liệu</h3><p>Input nằm trên hệ tệp phân tán (HDFS), cắt thành chunk trên nhiều node. Map task được ưu tiên xếp lên node giữ chunk (data locality), không được thì lên node cùng rack, nên phần lớn input không phải đi qua mạng.</p></article>
     <article class="key"><h3><span class="ix">04</span>Cặp (K, V)</h3><p>Mọi dữ liệu là cặp key–value. <code>map</code>: (K, V) → danh sách (K′, V′). <code>reduce</code>: (K′, [V′…]) → danh sách (K″, V″).</p></article>
-    <article class="key"><h3><span class="ix">05</span>Partition</h3><p>Không gian key trung gian chia thành các phần, mỗi reducer nhận một phần. Mọi cặp cùng key về cùng một reducer, nên reducer thấy đủ giá trị của key ấy. Mặc định, hàm chọn reducer (partitioner) là hash(key) mod số reducer.</p></article>
+    <article class="key"><h3><span class="ix">05</span>Partition</h3><p>Không gian key trung gian chia thành các phần, mỗi reducer nhận một phần. Mọi cặp cùng key về cùng một reducer, nên reducer thấy đủ giá trị của key ấy. Mặc định, hàm chọn reducer (partitioner) là hash(key) mod số reducer; số reducer do người viết job đặt (Hadoop mặc định 1) và cũng là số file output, còn số map task theo số split.</p></article>
     <article class="key"><h3><span class="ix">06</span>Shuffle &amp; sort</h3><p>Framework tự gom output của mọi map task, sắp theo key, gộp các giá trị cùng key rồi chuyển cho reducer. Đây là pha tốn mạng nhất của job.</p></article>
   </div>
 
@@ -3926,7 +3926,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     </div>
   </details>
   <details class="deep">
-    <summary>Một job đi từ lúc nộp tới output trên HDFS qua những bước nào?<span class="hint">Sáu bước; output trung gian của map để đâu; vì sao reduce phải chờ</span></summary>
+    <summary>Một job đi từ lúc nộp tới output trên HDFS qua những bước nào?<span class="hint">Sáu bước; vì sao output trung gian của map không lên HDFS</span></summary>
     <div class="deep-body">
       <figure class="fig">
         <div class="canvas"><svg class="dg" viewBox="0 0 720 230" role="img" aria-label="Sáu bước của một job MapReduce: client nộp job, master xếp lịch, map chạy gần dữ liệu, shuffle, reduce ghi HDFS, hoàn tất">
@@ -3961,18 +3961,22 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
           <line class="ln" x1="255" y1="175" x2="228.3" y2="175" marker-end="url(#ah)"/>
         </svg></div>
       </figure>
-      <p>Output trung gian của map nằm trên đĩa cục bộ, không lên HDFS: nó chỉ sống tới khi job xong. Reduce không thể bắt đầu hàm reduce trước khi mọi map xong, vì key nào cũng có thể còn giá trị ở mapper chưa chạy xong.</p>
+      <p>Output trung gian của map chỉ cần sống tới khi job xong, nên nằm trên đĩa cục bộ: ghi HDFS ba bản sao sẽ tốn thêm mạng mà không được gì.</p>
     </div>
   </details>
 
-  <div class="callout idea"><p><b>Combiner</b> là một reduce chạy ngay trên output của từng mapper, trước khi gửi qua mạng. Với combiner, map 2 gửi (car, 2), (river, 1) thay vì ba cặp. Chỉ dùng được khi phép gộp giao hoán và kết hợp (cộng, max, min).</p></div>
+  <div class="callout idea"><p><b>Combiner</b> là bước gộp sớm chạy ngay trên output của từng mapper, trước khi gửi qua mạng. Với combiner, map 2 gửi (car, 2), (river, 1) thay vì ba cặp. Không phải reducer nào cũng làm combiner được: phép gộp phải giao hoán và kết hợp (cộng, max, min); trung bình của các trung bình thì sai, như avg(avg(1, 2), 3) = 2.25 ≠ 2, nên muốn gộp sớm phải phát (tổng, đếm).</p></div>
   <details class="deep">
-    <summary>Vì sao combiner đòi phép giao hoán, kết hợp? Tính trung bình thì sao?<span class="hint">Framework gộp theo thứ tự và cách nhóm nào cũng được; trung bình phải phát (tổng, đếm)</span></summary>
+    <summary>Vì sao combiner đòi phép giao hoán, kết hợp? Trung bình viết thế nào?<span class="hint">Framework gộp theo thứ tự và cách nhóm nào cũng được; mapper phát (giá trị, 1)</span></summary>
     <div class="deep-body">
       <p>Vì framework có thể chạy combiner 0, 1 hay nhiều lần. Nó gộp từng phần output của mapper, rồi reducer gộp tiếp các phần ấy, theo thứ tự và cách nhóm nào cũng được; kết quả chỉ không đổi khi phép gộp giao hoán (đổi thứ tự không sao) và kết hợp (nhóm kiểu nào cũng vậy).</p>
-      <p>Trung bình không kết hợp: trung bình của (trung bình của 1 và 2) với 3 là 2.25, còn trung bình của 1, 2, 3 là 2. Tính trung bình thì combiner phải phát (tổng, đếm). Vì thế mapper phát (giá trị, 1), combiner cộng riêng tổng và đếm, reducer cũng cộng riêng rồi mới chia tổng cho đếm.</p>
+      <p>Với trung bình, mapper phát (giá trị, 1), combiner cộng riêng tổng và đếm, reducer cũng cộng riêng rồi mới chia tổng cho đếm.</p>
     </div>
   </details>
+
+  <h3 class="sec" id="b6-fault">Chịu lỗi và task chậm</h3>
+  <p>Master nhận heartbeat (tín hiệu định kỳ báo còn sống) từ các worker; worker im lặng quá lâu bị coi là chết, và mọi task của nó được giao cho node khác. Kể cả map task đã xong cũng phải chạy lại, vì output trung gian của map chỉ nằm trên đĩa cục bộ của node vừa chết; reduce task đã xong thì không, vì output của nó đã lên HDFS. Chạy lại được là nhờ task cô lập và tất định: cùng input luôn cho cùng output.</p>
+  <p>Hàm reduce chỉ chạy khi mọi map đã xong, vì key nào cũng có thể còn giá trị ở mapper chưa xong; nên một task chậm bất thường (straggler: đĩa sắp hỏng, máy quá tải) kéo cả job. Gần cuối job, framework chạy thêm bản sao của các task còn dở (speculative execution), bản nào xong trước thì lấy. Bài báo MapReduce (2004) đo job sort chậm hơn 44% khi tắt cơ chế này.</p>
 
 
   <h3 class="sec">Thuật toán trên MapReduce</h3>
@@ -4025,11 +4029,11 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
 
   <h3 class="sec">TF-IDF: bốn job nhỏ nối nhau</h3>
   <p>TF-IDF chấm độ quan trọng của từ <i>t</i> trong tài liệu <i>d</i>: từ xuất hiện nhiều trong <i>d</i> nhưng hiếm trong cả kho thì điểm cao.</p>
-  <p style="text-align:center;font-family:var(--mono);font-size:14.5px">tf-idf(t, d) = n / N × log( |D| / d<sub>t</sub> )</p>
-  <p><i>n</i>: số lần <i>t</i> xuất hiện trong <i>d</i>; <i>N</i>: tổng số từ của <i>d</i>; |D|: số tài liệu trong kho; <i>d<sub>t</sub></i>: số tài liệu chứa <i>t</i>. Ba con số này cần ba lần gom theo ba key khác nhau, nên mỗi lần là một job.</p>
+  <p style="text-align:center;font-family:var(--mono);font-size:14.5px">tf-idf(t, d) = n / N × log( |D| / df )</p>
+  <p><i>n</i>: số lần <i>t</i> xuất hiện trong <i>d</i>; <i>N</i>: tổng số từ của <i>d</i>; |D|: số tài liệu trong kho; <i>df</i> (document frequency): số tài liệu chứa <i>t</i>. Ba con số này cần ba lần gom theo ba key khác nhau, nên mỗi lần là một job.</p>
   <figure class="fig">
     <p class="fig-t">Chuỗi 4 job, theo dõi một cặp (từ, tài liệu)</p>
-    <div class="canvas"><svg class="dg" viewBox="0 0 760 305" role="img" aria-label="Bốn job TF-IDF: job 1 đếm n, job 2 thêm N, job 3 thêm d, job 4 tính tf-idf; cặp big trong d1 đi từ 2 tới 0.318">
+    <div class="canvas"><svg class="dg" viewBox="0 0 760 305" role="img" aria-label="Bốn job TF-IDF: job 1 đếm n, job 2 thêm N, job 3 thêm df, job 4 tính tf-idf; cặp big trong d1 đi từ 2 tới 0.318">
       <text class="t3 tb" x="20" y="26">JOB · GOM THEO</text>
       <text class="t3 tb" x="250" y="26">OUTPUT CỦA JOB (KEY, VALUE)</text>
       <text class="t3 tb" x="530" y="26">CẶP (big, d1)</text>
@@ -4044,12 +4048,12 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       <rect class="bx" x="530" y="108" width="210" height="48" rx="8"/><text class="tm" x="542" y="137">((big, d1), (2, 3))</text>
       <line class="ln" x1="125" y1="156" x2="125" y2="172.7" marker-end="url(#ah)"/>
 
-      <rect class="bxa" x="20" y="176" width="210" height="48" rx="8"/><text class="tb" x="32" y="196">Job 3 · từ</text><text class="t2" x="32" y="214">d: số doc có chứa từ</text>
-      <rect class="bx2" x="250" y="176" width="260" height="48" rx="8"/><text class="tm" x="262" y="205">((word, doc), (n, N, d))</text>
+      <rect class="bxa" x="20" y="176" width="210" height="48" rx="8"/><text class="tb" x="32" y="196">Job 3 · từ</text><text class="t2" x="32" y="214">df: số doc có chứa từ</text>
+      <rect class="bx2" x="250" y="176" width="260" height="48" rx="8"/><text class="tm" x="262" y="205">((word, doc), (n, N, df))</text>
       <rect class="bx" x="530" y="176" width="210" height="48" rx="8"/><text class="tm" x="542" y="205">((big, d1), (2, 3, 1))</text>
       <line class="ln" x1="125" y1="224" x2="125" y2="240.7" marker-end="url(#ah)"/>
 
-      <rect class="bxa" x="20" y="244" width="210" height="48" rx="8"/><text class="tb" x="32" y="264">Job 4 · chỉ map</text><text class="t2" x="32" y="282">n/N × log(|D|/d)</text>
+      <rect class="bxa" x="20" y="244" width="210" height="48" rx="8"/><text class="tb" x="32" y="264">Job 4 · chỉ map</text><text class="t2" x="32" y="282">n/N × log(|D|/df)</text>
       <rect class="bx2" x="250" y="244" width="260" height="48" rx="8"/><text class="tm" x="262" y="273">((word, doc), tf-idf)</text>
       <rect class="bxa" x="530" y="244" width="210" height="48" rx="8"/><text class="tm tb ta" x="542" y="273">((big, d1), 0.318)</text>
     </svg></div>
@@ -4064,8 +4068,8 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
         <tbody>
           <tr><td>1</td><td>(doc, nội dung) → ((word, doc), 1)</td><td>cộng → ((word, doc), n). Combiner = reducer.</td></tr>
           <tr><td>2</td><td>((word, doc), n) → (doc, (word, n))</td><td>cộng các n cùng doc ra N, cho dữ liệu gốc đi qua → ((word, doc), (n, N))</td></tr>
-          <tr><td>3</td><td>((word, doc), (n, N)) → (word, (doc, n, N, 1))</td><td>cộng các số 1 ra d → ((word, doc), (n, N, d))</td></tr>
-          <tr><td>4</td><td>((word, doc), (n, N, d)) → ((word, doc), tf × idf); |D| coi như đã biết</td><td>không cần: map đã ra kết quả cuối (slide ghi hàm đồng nhất, ra đúng các cặp ấy)</td></tr>
+          <tr><td>3</td><td>((word, doc), (n, N)) → (word, (doc, n, N, 1))</td><td>cộng các số 1 ra df → ((word, doc), (n, N, df))</td></tr>
+          <tr><td>4</td><td>((word, doc), (n, N, df)) → ((word, doc), tf × idf); |D| coi như đã biết</td><td>không cần: map đã ra kết quả cuối (slide ghi hàm đồng nhất, ra đúng các cặp ấy)</td></tr>
         </tbody>
       </table></div>
       <h4>Nhận xét của slide</h4>
@@ -4081,7 +4085,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     <div class="deep-body">
       <p>“data” có mặt ở cả ba tài liệu nên idf = log(3/3) = 0.</p>
       <div class="tbl"><table>
-        <thead><tr><th>Từ, doc</th><th>n</th><th>N</th><th>d</th><th>tf = n/N</th><th>idf = log(3/d)</th><th>tf-idf</th></tr></thead>
+        <thead><tr><th>Từ, doc</th><th>n</th><th>N</th><th>df</th><th>tf = n/N</th><th>idf = log(3/df)</th><th>tf-idf</th></tr></thead>
         <tbody>
           <tr><td>big, d1</td><td>2</td><td>3</td><td>1</td><td>0.667</td><td>0.477</td><td>0.318</td></tr>
           <tr><td>data, d1</td><td>1</td><td>3</td><td>3</td><td>0.333</td><td>0</td><td>0</td></tr>
@@ -4217,12 +4221,12 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
   <p style="text-align:center;font-family:var(--mono);font-size:14.5px">PR(A) = (1 − d) + d · ( PR(T<sub>1</sub>)/C(T<sub>1</sub>) + … + PR(T<sub>n</sub>)/C(T<sub>n</sub>) )</p>
   <p>T<sub>1</sub>…T<sub>n</sub> là các trang trỏ tới A, C(P) là số link ra của P, d là hệ số damping (thường 0.85): người lướt bấm tiếp một link với xác suất d, nhảy tới một trang ngẫu nhiên với xác suất 1 − d.</p>
   <p>PR<sub>i+1</sub> tính từ PR<sub>i</sub>: map chia hạng của mỗi trang đều cho các trang nó trỏ tới, reduce cộng các mảnh nhận được. Như ở BFS, mapper còn phát (URL, url_list), với url_list là danh sách trang mà URL trỏ tới, để reducer ghi lại cấu trúc đồ thị cho vòng sau.</p>
-  <p>Ở dạng này, khi trang nào cũng có link ra, tổng hạng bằng số trang N, nên PR lớn hơn 1 là bình thường; chia cho N mới ra xác suất người lướt web đứng ở trang đó.</p>
+  <p>Ở dạng này, khi trang nào cũng có link ra, tổng hạng bằng số trang, nên PR lớn hơn 1 là bình thường; chia cho số trang mới ra xác suất người lướt web đứng ở trang đó.</p>
   <details class="deep">
     <summary>Slide gọi d là gì, và vì sao sách khác ra tổng bằng 1?<span class="hint">Hai dạng công thức PageRank</span></summary>
     <div class="deep-body">
       <p>Slide gọi d là hệ số "URL ngẫu nhiên", dễ hiểu ngược: d là xác suất bấm tiếp link, không phải xác suất nhảy ngẫu nhiên.</p>
-      <p>Bài báo gốc (Brin &amp; Page, 1998) dùng đúng dạng của slide; nhiều sách sau chuẩn hoá thành (1 − d)/N + d·Σ để tổng bằng 1. Khi không có trang cụt, hai dạng chỉ khác nhau một hệ số N.</p>
+      <p>Bài báo gốc (Brin &amp; Page, 1998) dùng đúng dạng của slide; nhiều sách sau chuẩn hoá thành (1 − d)/P + d·Σ, với P là số trang, để tổng bằng 1. Khi không có trang cụt, hai dạng chỉ khác nhau một hệ số P.</p>
     </div>
   </details>
 
@@ -4266,12 +4270,14 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     </div>
   </details>
 
-  <section class="recap"><h3>Nhớ</h3><ul><li>Chỉ viết map và reduce trên cặp (K, V); framework lo chia task, shuffle, chạy lại.</li><li>Map được ưu tiên chạy trên node giữ block, nên phần lớn input không đi qua mạng.</li><li>Shuffle &amp; sort đưa mọi cặp cùng key về một reducer, đã sắp theo key.</li><li>Combiner gộp sớm trên mapper, chỉ với phép giao hoán và kết hợp.</li><li>Thuật toán lặp (BFS, PageRank) là chuỗi job; mỗi vòng đọc, ghi lại HDFS.</li><li>PageRank: map chia hạng cho link ra, reduce cộng mảnh rồi áp (1 − d) + d·Σ.</li></ul></section>
+  <section class="recap"><h3>Nhớ</h3><ul><li>Chỉ viết map và reduce trên cặp (K, V); framework lo chia task, shuffle, chạy lại.</li><li>Map được ưu tiên chạy trên node giữ block, nên phần lớn input không đi qua mạng.</li><li>Shuffle &amp; sort đưa mọi cặp cùng key về một reducer, đã sắp theo key.</li><li>Combiner gộp sớm trên mapper, chỉ với phép giao hoán và kết hợp; trung bình phải phát (tổng, đếm).</li><li>Node chết: chạy lại mọi task của nó, kể cả map đã xong; task chậm được chạy thêm bản sao.</li><li>Thuật toán lặp (BFS, PageRank) là chuỗi job; mỗi vòng đọc, ghi lại HDFS.</li><li>PageRank: map chia hạng cho link ra, reduce cộng mảnh rồi áp (1 − d) + d·Σ.</li></ul></section>
 
   <div class="quiz">
     <h3>Tự kiểm tra</h3>
     <details><summary>Vì sao các task của một job MapReduce không được trao đổi với nhau khi đang chạy?</summary><p>Giữ dữ liệu đồng bộ giữa các node mọi lúc tốn chi phí liên lạc lớn, làm mô hình không mở rộng và không chạy ổn định ở quy mô lớn. Task cô lập thì chạy lại một task hỏng mà không ảnh hưởng task khác.</p></details>
     <details><summary>Word count trên "a b a" và "b a": reducer của key a nhận gì, phát gì?</summary><p>Nhận (a, [1, 1, 1]) sau shuffle &amp; sort (hai cặp từ dòng 1, một cặp từ dòng 2), phát (a, 3). Nếu có combiner, mapper 1 đã gửi (a, 2), reducer nhận (a, [2, 1]) và vẫn phát (a, 3).</p></details>
+    <details><summary>Job tính lương trung bình theo phòng ban dùng luôn reducer (tính trung bình) làm combiner. Sai ở đâu, sửa thế nào?</summary><p>Combiner tính trung bình từng phần, reducer lại lấy trung bình của các trung bình: sai khi các phần có số người khác nhau, như avg(avg(1, 2), 3) = 2.25 ≠ 2. Sửa: mapper phát (lương, 1), combiner và reducer cộng riêng tổng và đếm, reducer chia ở bước cuối.</p></details>
+    <details><summary>Một node chết sau khi map task của nó đã xong, nhưng reducer chưa đọc hết output của task ấy. Framework làm gì?</summary><p>Chạy lại map task ấy ở node khác: output trung gian nằm trên đĩa cục bộ của node đã chết nên mất theo. Map mới đọc lại block từ một bản sao HDFS khác.</p></details>
     <details><summary>Dùng partitioner băm mặc định cho thuật toán sort thì sai ở đâu?</summary><p>Mỗi reducer vẫn sắp đúng phần của mình, nhưng hash trộn thứ tự giữa các reducer, nên nối các file output không ra dãy sắp xếp toàn cục. Cần partitioner giữ thứ tự: k1 &lt; k2 ⇒ partition(k1) ≤ partition(k2).</p></details>
     <details><summary>Node xa nhất cách nguồn 6 cạnh. BFS cần bao nhiêu job MapReduce?</summary><p>Mỗi job tiến biên thêm một bước, nên cần 6 job để chạm node xa nhất, cộng một job để thấy không còn gì thay đổi. Mỗi job đọc và ghi lại toàn bộ đồ thị, đó là lý do MapReduce chậm với thuật toán lặp.</p></details>
     <details><summary>Trong PageRank, vì sao mapper phải phát cả (URL, url_list)?</summary><p>Reducer chỉ thấy những gì mapper phát. Không có url_list, output của vòng này thiếu cấu trúc đồ thị và vòng sau không biết chia hạng cho ai.</p></details>
