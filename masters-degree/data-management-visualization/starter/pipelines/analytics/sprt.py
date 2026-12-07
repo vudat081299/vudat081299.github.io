@@ -8,7 +8,7 @@ No advantage means a home win is as likely as an away win. Use decisive matches 
     p = P(home win | not a draw)
     H0: p = 0.5 (no home advantage)      H1: p = p1, the pre-COVID level
 p1 is estimated from 2000-01..2018-19 (fixed before any test is run). alpha = 0.05, beta = 0.10.
-Log-likelihood ratio after each decisive match; stop at ln((1 - beta) / alpha) -> accept H1 (advantage)
+Log-likelihood ratio summed over decisive matches; stop at ln((1 - beta) / alpha) -> accept H1 (advantage)
 or at ln(beta / (1 - alpha)) -> accept H0 (50-50). A run that ends before a boundary = "no decision".
 Matches of one date are one look: the boundary is checked after the whole date, so the result does not
 depend on how the matches of a day are ordered. The file's kickoff Time cannot order them: from 2019-20 it

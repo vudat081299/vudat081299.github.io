@@ -1597,7 +1597,7 @@
         },
         {
           "title": "OC và ASN",
-          "core_html": "OC(p) là xác suất chấp nhận H0 khi tỉ lệ thật là p; ASN(p) là số trận phân thắng bại trung bình tới khi kết luận. Đúng thiết kế thì OC(0,5) ≈ 1 − α = 0,95 và OC(p1) ≈ β = 0,10. Starter mô phỏng OC, ASN với kiểm ngưỡng sau từng trận; quy tắc thật kiểm sau cả ngày thi đấu, nên ASN thật dài hơn khoảng 8–9%, OC gần như không đổi.",
+          "core_html": "OC(p) là xác suất chấp nhận H0 khi tỉ lệ thật là p; ASN(p) là số trận phân thắng bại trung bình tới khi kết luận. Đúng thiết kế thì OC(0,5) ≈ 1 − α = 0,95 và OC(p1) ≈ β = 0,10. Starter mô phỏng OC, ASN với kiểm ngưỡng sau từng trận; quy tắc thật kiểm sau cả ngày thi đấu, nên ASN thật dài hơn khoảng 7–13% tuỳ p, OC lệch không quá 0,03.",
           "more_label": "Vùng lưng chừng giữa 0,5 và p1",
           "more_html": "<p>Khi p thật nằm giữa 0,5 và 0,62, phép thử lưỡng lự. ASN lớn nhất ở p ≈ 0,562, nơi bước LLR trung bình bằng 0: 106,7 trận theo Wald; tại 0,575, OC ≈ 0,42: gần một nửa số lần SPRT chấp nhận H0 dù có lợi thế. Cắt ở 286 trận phân thắng bại (trung vị một mùa), xác suất không kết luận lớn nhất là 6,1%, cũng tại p = 0,575.</p>"
         }

@@ -84,3 +84,4 @@ One line per change after the `plan-locked` tag: date, change, reason. Empty = t
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-12-07 | BQ-4: boundaries checked once per match date, not per kickoff slot | the file's Time belongs to other matches from 2019-20 (`docs/dq-issues.md`); decisions of all 30 runs unchanged, stop points move |
