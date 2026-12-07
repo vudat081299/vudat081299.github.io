@@ -580,7 +580,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     <figcaption>Thang log: mỗi bậc dài thêm một đoạn bằng nhau dù lớn gấp nghìn lần. Big data thường bắt đầu từ hàng terabyte.</figcaption>
   </figure>
   <div class="keys two">
-    <article class="key"><h3><span class="ix">01</span>Mô hình thứ tư của khoa học</h3><p>Khoa học đi qua bốn cách khám phá: thực nghiệm, lý thuyết, mô phỏng, và nay là khám phá dựa trên khai phá khối dữ liệu lớn (Jim Gray gọi là <i>the fourth paradigm</i>). Data science là bộ công cụ chính của cách thứ tư.</p></article>
+    <article class="key"><h3><span class="ix">01</span>Mô hình thứ tư của khoa học</h3><p>Khoa học đi qua bốn cách khám phá: thực nghiệm, lý thuyết, mô phỏng, và nay là khai phá khối dữ liệu lớn (Jim Gray gọi là <i>the fourth paradigm</i>). Data science là bộ công cụ chính của cách thứ tư.</p></article>
     <article class="key"><h3><span class="ix">02</span>Nguồn sinh dữ liệu</h3><ul><li>Thương mại điện tử: đơn hàng, lượt xem, giỏ hàng.</li><li>Mạng xã hội: bài đăng, ảnh, quan hệ bạn bè.</li><li>Internet of Things: cảm biến gửi số đo liên tục.</li><li>Thí nghiệm nặng dữ liệu: tin sinh học, vật lý hạt.</li></ul></article>
   </div>
 
@@ -684,13 +684,13 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       <text x="160" y="226" class="t3 tc">1</text><text x="270" y="226" class="t3 tc">10</text><text x="380" y="226" class="t3 tc">100</text><text x="490" y="226" class="t3 tc">1 000</text><text x="600" y="226" class="t3 tc">10 000 MB/s</text>
       <text x="160" y="244" class="t3">trục log, mỗi vạch × 10 · ms là độ trễ truy cập ngẫu nhiên</text>
     </svg></div>
-    <figcaption>Rack là một giá máy: các node trong đó nối chung một switch. Theo số của slide, RAM nhanh hơn HDD khoảng 100 lần (nên Spark ở bài 7 giữ dữ liệu trong RAM khi được), còn mạng sang rack khác chậm hơn cả đĩa. Mạng nay đã nhanh hơn một ổ đĩa, nhưng hệ big data vẫn <b>đưa tính toán tới chỗ dữ liệu</b>: 100 máy đọc đĩa cục bộ song song được 100 × 100 MB/s, còn đường mạng sang rack khác phải chia cho mọi máy trong rack.</figcaption>
+    <figcaption>Rack là một giá máy, các node trong đó nối chung một switch; theo số của slide, RAM nhanh hơn HDD khoảng 100 lần (nên Spark ở bài 7 cho giữ dữ liệu dùng lại trong RAM bằng <code>cache()</code>). Đọc từ rack khác chỉ được 12,5 MB/s mỗi máy vì đường lên của rack phải chia cho mọi máy trong đó, chậm hơn đĩa cục bộ 8 lần, nên hệ big data <b>đưa tính toán tới chỗ dữ liệu</b>. Lợi ích này chỉ lớn khi đường lên giữa các rack hẹp hơn tổng băng thông đĩa; mạng trung tâm dữ liệu nay rộng hơn nhiều nên khoảng cách đã hẹp lại.</figcaption>
   </figure>
   <details class="deep">
     <summary>Số trong hình còn đúng không?<span class="hint">Mạng và SSD hôm nay so với slide</span></summary>
     <div class="deep-body">
       <p>Số trong slide là của giữa thập niên 2010. Nay mạng trong trung tâm dữ liệu thường 10–100 Gb/s (1,25–12,5 GB/s), còn một ổ HDD đọc tuần tự chỉ khoảng 0,1–0,25 GB/s, nên mạng đã nhanh hơn một ổ HDD. SSD đời mới đọc vài GB/s, ngang tầm mạng.</p>
-      <p>Con số “mạng chậm hơn đĩa” vì thế đã cũ; lập luận tổng băng thông ở hình trên thì vẫn đúng, vì đường lên giữa các rack thường hẹp hơn nhiều lần tổng băng thông đĩa của các máy trong rack.</p>
+      <p>Con số “mạng chậm hơn đĩa” vì thế đã cũ: một nghiên cứu năm 2011 (Ananthanarayanan và cộng sự, HotOS) đo được đọc đĩa của máy khác chỉ chậm hơn đĩa cục bộ khoảng 8%, và nhiều hệ trên cloud nay tách hẳn kho lưu (như Amazon S3) khỏi máy tính toán. Đưa tính toán tới dữ liệu vẫn đáng làm khi đường lên giữa các rack bị chia cho nhiều máy, hoặc mỗi máy gắn nhiều đĩa nên tổng băng thông đĩa vượt card mạng.</p>
     </div>
   </details>
 
@@ -793,7 +793,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     </div>
   </details>
 
-  <section class="recap"><h3>Nhớ</h3><ul><li>Big data: lớn, nhanh, nhiều dạng, nhiễu; giá trị là đích đến (5V).</li><li>Đơn vị tăng nghìn lần mỗi bậc; big data thường từ hàng terabyte.</li><li>Hệ co giãn cần bốn thứ: mở rộng, truy cập nhanh, trong suốt, sẵn sàng.</li><li>Nghẽn là tốc độ đọc đĩa: 1 TB ở 100 MB/s mất gần 3 giờ.</li><li>Đường mạng sang rack khác hẹp hơn tổng băng thông đĩa của cả rack, nên hệ big data đưa tính toán tới chỗ dữ liệu.</li><li>Khoảng 80% công sức data science là thu thập và làm sạch dữ liệu.</li></ul></section>
+  <section class="recap"><h3>Nhớ</h3><ul><li>Big data: lớn, nhanh, nhiều dạng, nhiễu; giá trị là đích đến (5V).</li><li>Đơn vị tăng nghìn lần mỗi bậc; big data thường từ hàng terabyte.</li><li>Hệ co giãn cần bốn thứ: mở rộng, truy cập nhanh, trong suốt, sẵn sàng.</li><li>Nghẽn là tốc độ đọc đĩa: 1 TB ở 100 MB/s mất gần 3 giờ.</li><li>Theo số slide, đọc từ rack khác chậm hơn đĩa cục bộ 8 lần, nên hệ big data đưa tính toán tới chỗ dữ liệu; mạng nay rộng hơn nên lợi ích này đã nhỏ lại.</li><li>Khoảng 80% công sức data science là thu thập và làm sạch dữ liệu.</li></ul></section>
 
   <div class="quiz">
     <h3>Tự kiểm tra</h3>
@@ -801,7 +801,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     <details><summary>Vì sao chia dữ liệu ra nhiều đĩa đọc song song lại cần thiết, dù một ổ cứng 20 TB vẫn chứa được 1 TB?</summary><p>Vì nghẽn là tốc độ đọc: 1 TB ở 100 MB/s mất khoảng 2,8 giờ. 100 đĩa song song rút còn khoảng 100 giây.</p></details>
     <details><summary>Theo hình Data I/O landscape, đọc dữ liệu từ máy ở rack khác chậm hơn đọc đĩa cục bộ bao nhiêu lần?</summary><p>Đĩa cục bộ 100 MB/s, mạng khác rack 12,5 MB/s: chậm hơn 8 lần, theo số của slide.</p></details>
     <details><summary>Thêm đặc trưng cho mô hình có luôn làm nó tốt hơn không?</summary><p>Không. Với số mẫu cố định, mỗi chiều thêm vào làm dữ liệu thưa hơn; quá một ngưỡng thì độ chính xác giảm (lời nguyền số chiều).</p></details>
-    <details><summary>Mạng cùng rack nâng lên 25 Gb/s, nhanh hơn hẳn một ổ HDD. Còn nên đưa tính toán tới chỗ dữ liệu không?</summary><p>Vẫn nên. Một máy đọc từ máy bên cạnh thì không còn thiệt, nhưng khi cả cụm cùng đọc, tổng băng thông đĩa cục bộ (số máy × 100 MB/s) vẫn lớn hơn đường mạng nối các rack. Dữ liệu không phải đi qua mạng thì mạng còn chỗ cho các bước bắt buộc chuyển dữ liệu.</p></details>
+    <details><summary>Mạng cùng rack nâng lên 25 Gb/s, nhanh hơn hẳn một ổ HDD. Còn nên đưa tính toán tới chỗ dữ liệu không?</summary><p>Tuỳ đường lên giữa các rack. Card 25 Gb/s chỉ làm việc đọc từ máy cùng rack gần như không còn thiệt. Nếu đường lên của rack vẫn phải chia cho nhiều máy, đọc từ rack khác vẫn chậm hơn đĩa cục bộ và đưa tính toán tới dữ liệu vẫn có lợi; nếu đường lên cũng rộng tương xứng thì lợi ích còn nhỏ.</p></details>
   </div>
 </section>
 
@@ -1028,17 +1028,17 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       <tr><td>Sqoop</td><td>Chuyển dữ liệu khối lớn giữa Hadoop và CSDL quan hệ, cả hai chiều.</td><td>Import bằng job chỉ có map; kết quả là thư mục tệp text phân tách bằng dấu phẩy trong HDFS. Apache đã cho dự án ngừng phát triển năm 2021.</td></tr>
       <tr><td>Kafka</td><td>Nhật ký (log) thông điệp phân tán, tách producer khỏi consumer; đọc xong không xoá.</td><td>Consumer tự quyết đọc tới vị trí (offset) nào và commit offset vào topic nội bộ <code>__consumer_offsets</code> của Kafka. Bài 5.</td></tr>
       <tr><td>Oozie</td><td>Lập lịch luồng công việc: DAG các hành động (MapReduce, Pig, Hive, Java, shell, lệnh HDFS, SSH, email).</td><td>Workflow là đồ thị có hướng không chu trình. Apache đã cho dự án ngừng phát triển năm 2025.</td></tr>
-      <tr><td>ZooKeeper</td><td>Dịch vụ điều phối tin cậy: thành viên nhóm, bầu leader, cấu hình động, theo dõi trạng thái.</td><td>Dùng giao thức ZAB: giống Paxos ở chỗ cần đa số đồng ý, nhưng không phải Paxos.</td></tr>
+      <tr><td>ZooKeeper</td><td>Dịch vụ điều phối tin cậy: thành viên nhóm, bầu leader, cấu hình động, theo dõi trạng thái.</td><td>Dùng giao thức ZAB (ZooKeeper Atomic Broadcast): giống Paxos ở chỗ cần đa số đồng ý, nhưng không phải Paxos.</td></tr>
     </tbody>
   </table></div>
-      <p>ZooKeeper được HBase và HDFS HA (High Availability, chế độ có NameNode dự phòng tự lên thay, bài 3.3) dùng. Kafka bản cũ cũng dùng nó; từ Kafka 4.0, Kafka thay nó bằng cơ chế đồng thuận riêng KRaft (Kafka Raft).</p>
+      <p>ZooKeeper được HBase và HDFS HA (High Availability, chế độ có NameNode dự phòng tự lên thay, bài 3.3) dùng. Kafka bản cũ cũng dùng nó; Kafka có cơ chế đồng thuận riêng KRaft (Kafka Raft) dùng được từ bản 3.3, và từ bản 4.0 bỏ hẳn ZooKeeper.</p>
       <p>Các bản phân phối như Hortonworks Data Platform (HDP) đóng gói sẵn HDFS, YARN, Hive, Pig, HBase, Sqoop, Kafka, Oozie, ZooKeeper; bản Sandbox là máy ảo một node để thử. HDP đã ngừng sau khi Hortonworks sáp nhập vào Cloudera (2019); bản kế tục là Cloudera Data Platform.</p>
     </div>
   </details>
 
   <h3 class="sec">Đồng thuận: Paxos</h3>
-  <p>ZooKeeper và các hệ phân tán cần nhiều máy thống nhất một giá trị (ai là leader, cấu hình nào đang dùng) dù có máy chậm hay chết. Cách ngây thơ là mỗi máy nhận giá trị đầu tiên tới tay; nhưng khi nhiều máy cùng đề xuất, phiếu có thể chia đều (ba proposer, ba acceptor: 1–1–1), không giá trị nào được đa số và không ai biết phải nhường.</p>
-  <p>Paxos (Leslie Lamport) giải bài này: proposer đề xuất giá trị, acceptor bỏ phiếu chấp nhận, learner ghi nhận kết quả; một giá trị được chọn khi <b>đa số</b> acceptor chấp nhận nó. Số đề xuất cho biết đề xuất nào mới hơn, và pha Prepare dò xem đã có giá trị nào được chấp nhận chưa trước khi đề xuất. ZooKeeper không dùng đúng Paxos mà dùng giao thức ZAB, Kafka KRaft dùng Raft; cả hai cùng dựa trên ý đa số ấy.</p>
+  <p>ZooKeeper và các hệ phân tán cần nhiều máy thống nhất một giá trị (ai là leader, cấu hình nào đang dùng) dù có máy chậm hay chết. Cách ngây thơ là mỗi máy nhận giá trị đầu tiên tới tay; nhưng khi nhiều máy cùng đề xuất, phiếu có thể chia đều (ba máy đề xuất ba giá trị, mỗi giá trị được một phiếu: 1–1–1), không giá trị nào được đa số và không ai biết phải nhường.</p>
+  <p>Paxos (Leslie Lamport) giải bài này: proposer đề xuất giá trị, acceptor bỏ phiếu chấp nhận, learner ghi nhận kết quả; một giá trị được chọn khi <b>đa số</b> acceptor chấp nhận nó. Số đề xuất cho biết đề xuất nào mới hơn, và pha Prepare dò xem đã có giá trị nào được chấp nhận chưa trước khi đề xuất. ZooKeeper không dùng đúng Paxos mà dùng ZAB (ZooKeeper Atomic Broadcast); Kafka dùng KRaft, một biến thể của giao thức Raft; cả hai cùng dựa trên ý đa số ấy.</p>
   <figure class="fig stepper" id="b2-fig-paxos">
     <p class="fig-t">Một vòng Paxos với ba acceptor</p>
     <div class="canvas"><svg class="dg" viewBox="0 0 720 250" role="img" aria-label="Paxos: proposer P1 gửi Prepare số 5 tới ba acceptor; A1 và A2 hứa, A3 không trả lời; P1 gửi Accept số 5 giá trị X; cả ba chấp nhận và báo learner, X được chọn; proposer P2 gửi Prepare số 4 thì bị từ chối.">
@@ -1087,7 +1087,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       <li><b>Promise.</b> Acceptor chưa hứa với số nào lớn hơn thì hứa: từ nay bỏ qua mọi đề xuất có n &lt; 5. Lời hứa gửi kèm giá trị acceptor ấy đã chấp nhận, nếu có (ở đây chưa có). A3 không trả lời, nhưng A1, A2 đã là đa số 2/3.</li>
       <li><b>Accept.</b> Có đa số hứa, P1 gửi <code>Accept(5, X)</code>. X là giá trị P1 muốn, vì không lời hứa nào báo về giá trị đã chấp nhận. Nếu có, P1 phải đề xuất giá trị được báo về thay cho X.</li>
       <li><b>Accepted.</b> Acceptor chấp nhận vì chưa hứa với số nào lớn hơn 5, rồi báo learner. Đa số đã chấp nhận (5, X): X được chọn và không bao giờ đổi.</li>
-      <li><b>Đề xuất cũ bị chặn.</b> P2 đến muộn với n = 4. Cả ba đã chấp nhận đề xuất số 5, tức đã cam kết bỏ qua mọi n &lt; 5, nên cả ba từ chối n = 4. Đề xuất sau có số lớn hơn cũng không đổi được X: hai đa số bất kỳ luôn có ít nhất một acceptor chung, acceptor ấy báo lại (5, X) ở bước Promise, và proposer buộc phải đề xuất lại X.</li>
+      <li><b>Đề xuất cũ bị chặn.</b> P2 đến muộn với n = 4. A1, A2 đã hứa bỏ qua mọi n &lt; 5, còn A3 đã chấp nhận số 5 (cách cài đặt thường gặp coi chấp nhận như đã hứa), nên cả ba từ chối n = 4. Đề xuất sau có số lớn hơn cũng không đổi được X: hai đa số bất kỳ luôn có ít nhất một acceptor chung, acceptor ấy báo lại (5, X) ở bước Promise, và proposer buộc phải đề xuất lại X.</li>
     </ol>
   </figure>
   <details class="deep">
@@ -1440,7 +1440,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     <article class="key"><h3><span class="ix">01</span>Vì sao nhân bản</h3><p>Dữ liệu tệp được sao lên nhiều server để tăng độ tin cậy, tăng tính sẵn sàng, và chia tải đọc cho nhiều máy.</p></article>
     <article class="key"><h3><span class="ix">02</span>Hai câu hỏi khó</h3><ul><li>Làm sao để client không phải biết có bao nhiêu bản (trong suốt nhân bản)?</li><li>Làm sao giữ các bản nhất quán khi một server sập lúc đang cập nhật, hoặc mạng bị chia cắt?</li></ul></article>
   </div>
-  <p>Câu thứ nhất giải bằng tầng đặt tên: client hỏi theo tên tệp, máy giữ metadata (như NameNode của HDFS ở <a href="#b3-3">bài 3.3</a>) trả về danh sách bản sao, client tự đọc bản gần nhất. Câu thứ hai dẫn tới cả một bài: khi mạng bị chia cắt, hệ thống phải chọn giữa trả lời ngay (có thể trả bản cũ) và từ chối hoặc chờ cho tới khi nhất quán. Đó là định lý CAP ở <a href="#b4-2">bài 4.2</a>.</p>
+  <p>Câu thứ nhất giải bằng tầng đặt tên: client hỏi theo tên tệp, máy giữ metadata (như NameNode của HDFS ở <a href="#b3-3">bài 3.3</a>) trả về danh sách bản sao cho thư viện client; thư viện tự chọn bản gần nhất, chương trình chỉ thấy một tên tệp. Câu thứ hai dẫn tới cả một bài: server sập giữa lúc cập nhật hay mạng bị chia cắt đều để lại các bản lệch nhau, và khi mạng bị chia cắt, hệ thống phải chọn giữa trả lời ngay (có thể trả bản cũ) và từ chối hoặc chờ cho tới khi nhất quán. Đó là định lý CAP ở <a href="#b4-2">bài 4.2</a>.</p>
   <details class="deep">
     <summary>HDFS né câu hỏi thứ hai thế nào?<span class="hint">Một người ghi, pipeline xác nhận, số phiên bản block</span></summary>
     <div class="deep-body">
@@ -1506,14 +1506,14 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
   <h3 class="sec">Khái niệm cốt lõi</h3>
   <div class="keys">
     <article class="key"><h3><span class="ix">01</span>Block</h3><p>Tệp được cắt thành block cỡ cố định. Slide ghi 64 MB (mặc định Hadoop 1); từ Hadoop 2 mặc định là 128 MB. Block cuối chỉ chiếm đúng phần dữ liệu còn lại.</p></article>
-    <article class="key"><h3><span class="ix">02</span>NameNode</h3><p>Master: quản lý không gian tên, ánh xạ tệp → block → DataNode, cấu hình cụm, điều khiển nhân bản. Toàn bộ metadata trong RAM, không đẩy ra đĩa.</p></article>
+    <article class="key"><h3><span class="ix">02</span>NameNode</h3><p>Master: quản lý không gian tên, ánh xạ tệp → block → DataNode, cấu hình cụm, điều khiển nhân bản. Toàn bộ metadata nằm trong RAM để tra nhanh; mọi thay đổi vẫn ghi xuống đĩa (EditLog, fsimage) để khởi động lại không mất.</p></article>
     <article class="key"><h3><span class="ix">03</span>DataNode</h3><p>Slave, "block server": giữ block như tệp thường trên file system cục bộ (ext3, ext4) kèm checksum (mã tính từ nội dung, để phát hiện dữ liệu hỏng); phục vụ đọc ghi cho client.</p></article>
     <article class="key"><h3><span class="ix">04</span>Replication factor</h3><p>Mỗi block mặc định 3 bản trên 3 DataNode khác nhau, đặt theo rack. Chỉnh từng tệp được.</p></article>
     <article class="key"><h3><span class="ix">05</span>Ghi một lần, đọc nhiều</h3><p>Không sửa giữa tệp, chỉ append. Bớt hẳn chuyện đồng bộ giữa các bản sao.</p></article>
   </div>
 
   <h3 class="sec">Nguyên lý thiết kế</h3>
-  <p>HDFS dựa trên năm nguyên lý: ghi một lần đọc nhiều, cắt tệp thành block lớn, nhân bản mỗi block lên nhiều node, coi hỏng hóc trên phần cứng rẻ là chuyện thường, và mang tính toán tới chỗ dữ liệu. Block lớn (128 MB, so với vài KB của hệ tệp một máy) vì một lần seek đĩa mất khoảng 10 ms, còn đọc liền 128 MB ở 100 MB/s mất khoảng 1,28 s: seek chỉ chiếm chưa tới 1% thời gian đọc. Block lớn còn làm NameNode giữ ít metadata hơn: cùng lượng dữ liệu, block 4 KB cho số block gấp 32 768 lần.</p>
+  <p>HDFS dựa trên năm nguyên lý: ghi một lần đọc nhiều, cắt tệp thành block lớn, nhân bản mỗi block lên nhiều node, coi hỏng hóc trên phần cứng rẻ là chuyện thường, và mang tính toán tới chỗ dữ liệu. Block lớn (128 MB, so với vài KB của hệ tệp một máy) vì một lần seek (dời đầu đọc tới chỗ dữ liệu) mất khoảng 10 ms, còn đọc liền 128 MB ở 100 MB/s mất khoảng 1,28 s: seek chỉ chiếm chưa tới 1% thời gian đọc. Block lớn còn làm NameNode giữ ít metadata hơn: cùng lượng dữ liệu, block 4 KB cho số block gấp 32 768 lần.</p>
   <details class="deep">
     <summary>Mỗi nguyên lý làm thế nào, được gì?<span class="hint">Bảng năm nguyên lý; erasure coding thay ba bản sao (sau thời điểm slide)</span></summary>
     <div class="deep-body">
@@ -1536,7 +1536,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     <div class="deep-body">
       <p>Tệp 1 GB, block 128 MB: 1024 / 128 = 8 block; nhân 3 bản là 24 bản block, chiếm 3 GB đĩa thô.</p>
       <p>Một triệu tệp nhỏ, mỗi tệp một block, là hai triệu đối tượng; nhân 150 byte được khoảng 300 MB RAM.</p>
-      <p>Về MapReduce (<a href="#b6">bài 6</a>): với định dạng đầu vào mặc định, mỗi map task thường đọc một block, nên tệp 1 GB cần 8 map task; nhưng mỗi tệp nhỏ thành một map task riêng, nên một triệu tệp là một triệu task, task nào cũng tốn công quản lý mà chỉ xử lý rất ít dữ liệu.</p>
+      <p>Về MapReduce (<a href="#b6">bài 6</a>): với định dạng đầu vào mặc định, mỗi map task thường đọc một block, nên tệp 1 GB cần 8 map task, còn một triệu tệp nhỏ cần một triệu task, task nào cũng tốn công khởi động và quản lý mà chỉ xử lý rất ít dữ liệu.</p>
     </div>
   </details>
 
@@ -1592,7 +1592,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     <summary>HDFS biết rack từ đâu; client ngoài cụm, bản thứ 4, node chết thì đặt ở đâu?<span class="hint">Script topology; các trường hợp ngoài luật ba bản</span></summary>
     <div class="deep-body">
       <ul>
-        <li>HDFS chỉ biết node nào thuộc rack nào khi admin khai script topology; không khai thì mọi node thuộc một rack mặc định (<code>/default-rack</code>) và luật rack không còn tác dụng.</li>
+        <li>HDFS chỉ biết node nào thuộc rack nào khi admin khai script (hoặc lớp Java) topology; không khai thì mọi node thuộc một rack mặc định (<code>/default-rack</code>) và luật rack không còn tác dụng.</li>
         <li>Client ở ngoài cụm thì bản 1 đặt ở một node ngẫu nhiên, ưu tiên cùng rack với client.</li>
         <li>Bản thứ 4 trở đi đặt ngẫu nhiên, nhưng mỗi rack chỉ giữ một số bản giới hạn.</li>
         <li>Khi phát hiện DataNode chết, NameNode chọn DataNode mới cho các bản thiếu, cân cả dung lượng đĩa lẫn lưu lượng tới từng node.</li>
@@ -1725,7 +1725,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
       </ul>
     </div>
   </details>
-  <div class="callout trap"><p><b>Secondary NameNode không phải NameNode dự phòng.</b> Nó chỉ làm checkpoint: NameNode chết thì Secondary không tự lên thay, và fsimage nó giữ có thể đã cũ tới một giờ. Muốn có máy thay thế ngay phải dùng NameNode HA (High Availability, sẵn sàng cao: cặp Active/Standby); khi ấy Standby làm luôn việc checkpoint, không chạy Secondary nữa.</p></div>
+  <div class="callout trap"><p><b>Secondary NameNode không phải NameNode dự phòng.</b> Nó chỉ làm checkpoint: NameNode chết thì Secondary không tự lên thay, và fsimage nó giữ có thể đã cũ tới một giờ. Muốn có máy thay thế ngay phải dùng NameNode HA (High Availability, sẵn sàng cao: cặp Active/Standby, ZooKeeper phát hiện Active chết và đưa Standby lên); khi ấy Standby làm luôn việc checkpoint, không chạy Secondary nữa.</p></div>
 
   <details class="deep">
     <summary>Muốn có NameNode thay thế ngay thì làm sao?<span class="hint">Active/Standby, JournalNode, ZooKeeper failover</span></summary>
@@ -1882,7 +1882,7 @@ pre.code[data-lang]::before{content:attr(data-lang);display:block;font-size:10.5
     <h3>Tự kiểm tra</h3>
     <details><summary>Tệp 300 MB, block 128 MB, hệ số nhân bản 3: bao nhiêu block, chiếm bao nhiêu dung lượng đĩa thô?</summary><p>3 block: 128 + 128 + 44 MB (block cuối không độn cho đủ 128). Dung lượng thô 3 × 300 = 900 MB.</p></details>
     <details><summary>Client chạy trên một DataNode ở rack 1 ghi một block. Ba bản sao nằm ở đâu?</summary><p>Bản 1 trên chính node đó; bản 2 trên một node ở rack khác; bản 3 trên một node khác cùng rack với bản 2.</p></details>
-    <details><summary>NameNode chết. Secondary NameNode có tự lên thay không?</summary><p>Không. Nó chỉ làm checkpoint fsimage. Muốn chuyển đổi tự động phải cấu hình HA: cặp NameNode Active/Standby.</p></details>
+    <details><summary>NameNode chết. Secondary NameNode có tự lên thay không?</summary><p>Không. Nó chỉ làm checkpoint fsimage. Muốn chuyển đổi tự động phải bật HA: cặp NameNode Active/Standby, kèm ZooKeeper để phát hiện Active chết và đưa Standby lên.</p></details>
     <details><summary>Vì sao một triệu tệp 1 KB làm khổ HDFS hơn một tệp 1 GB?</summary><p>Mỗi tệp và mỗi block là một đối tượng khoảng 150 byte trong RAM NameNode: một triệu tệp nhỏ ngốn khoảng 300 MB RAM, còn tệp 1 GB chỉ có 9 đối tượng (1 tệp, 8 block). Ngoài ra mỗi tệp nhỏ thành một map task riêng.</p></details>
     <details><summary>Bảng 100 cột, truy vấn chỉ tính trung bình 2 cột. Chọn Avro hay Parquet?</summary><p>Parquet (hoặc ORC): lưu theo cột nên chỉ đọc dữ liệu của 2 cột thay vì quét cả 100 cột của mọi dòng.</p></details>
   </div>
