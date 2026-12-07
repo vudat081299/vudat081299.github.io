@@ -8,60 +8,263 @@
         "id": "sampling-bias",
         "name": "Population, Sampling & Selection Bias",
         "vi": "Tổng thể, lấy mẫu và thiên lệch chọn mẫu",
-        "line": "Mẫu lớn giảm nhiễu, còn cách chọn mẫu quyết định ta đang đo tổng thể nào.",
-        "detail": "Mô phỏng hai nhóm có tỷ lệ chuyển đổi 10% và 30%. Mẫu đại diện dùng tỷ trọng B 65% như tổng thể. Mẫu lệch tuyển B với tỷ trọng 89%. Các lượt rút có hoàn lại và ngẫu nhiên theo cơ chế đã chọn. Dịch n để xem mẫu lớn hội tụ về kỳ vọng của cơ chế lấy mẫu, có thể khác tỷ lệ toàn bộ.",
-        "use": "Kiểm tra train và test có đại diện cho người dùng thực. Khi phân tầng khác tỷ trọng tổng thể, cân nhắc trọng số nếu biết cách lấy mẫu.",
-        "question": "Mẫu lệch tăng từ 50 lên 1.000 có tự hết thiên lệch không?",
-        "answer": "Không. Nó đo chính xác hơn phân phối đã bị chọn lệch.",
-        "tags": "sampling population strata i.i.d.",
+        "line": "Mẫu lớn chỉ làm con số bớt nhiễu; cách chọn mẫu quyết định con số tiến tới đâu.",
+        "problem": [
+          "Một app bán hàng có hai nhóm người dùng. Khách mới chiếm 35%, và 10% trong số họ mua hàng trong tháng. Khách quen chiếm 65%, và 30% trong số họ mua. Tỷ lệ mua của toàn bộ người dùng là 0,35 × 10% + 0,65 × 30% = 23%. Toàn bộ người dùng là tổng thể (population): nhóm mà ta muốn biết con số.",
+          "Không hỏi được hết mọi người, đội phân tích gửi khảo sát qua bản tin email. Người đọc bản tin phần lớn là khách quen: 89% số người trả lời là khách quen. Nhóm người trả lời là mẫu (sample). Câu hỏi: tỷ lệ mua tính từ mẫu này có tiến về 23% khi hỏi thêm thật nhiều người không?",
+          "Trực giác thường nói có, vì mẫu càng lớn càng đúng. Thực ra mẫu lớn chỉ làm con số ổn định hơn; nó ổn định quanh giá trị nào là do cách chọn mẫu."
+        ],
+        "read": [
+          "Trục ngang là số người đã trả lời, từ 1 tới cỡ mẫu n. Trục dọc là tỷ lệ mua, tính bằng %.",
+          "Đường đen là tỷ lệ mua trong mẫu, tính lại sau mỗi người trả lời. Chấm đen ở cuối là ước lượng sau đủ n người.",
+          "Đường xanh liền là tỷ lệ mua thật của mọi người dùng: 23%.",
+          "Đường cam đứt (chỉ có khi khảo sát qua bản tin) là đích mà mẫu tiến tới khi n rất lớn: 27,8%."
+        ],
+        "try": [
+          "Mặc định (Gửi qua bản tin, n = 100): mẫu cho 30,0%, trong mẫu có 89,0% khách quen. Đường đen dao động quanh đường cam, không quanh đường xanh.",
+          "Kéo Cỡ mẫu n lên 2.000: đường đen ổn định dần quanh 27,8%, điểm cuối 26,7%. Nhiễu giảm, nhưng khoảng cách tới 23% vẫn còn.",
+          "Chọn \"Chọn ngẫu nhiên mọi người dùng\": đường cam biến mất vì đích trùng tổng thể. Với n = 2.000, mẫu cho 22,5% và có 65,1% khách quen.",
+          "Bấm Lấy mẫu mới vài lần ở n = 100: mỗi lần ra một đường khác. Đó là nhiễu ngẫu nhiên, thứ giảm được khi tăng n."
+        ],
+        "explain": [
+          "Sai số của một ước lượng có hai phần. Nhiễu (sai số ngẫu nhiên) là việc mỗi mẫu cho một con số hơi khác; nó nhỏ dần khi n tăng. Thiên lệch (bias) là khoảng cách giữa đích mà mẫu tiến tới và giá trị thật; nó không đổi theo n.",
+          "Thiên lệch chọn mẫu (selection bias) xảy ra khi cách lấy mẫu cho một nhóm nhiều cơ hội vào mẫu hơn tỷ trọng của nhóm đó trong tổng thể. Ở đây khách quen mua nhiều hơn và lại được hỏi nhiều hơn, nên mẫu đánh giá tỷ lệ mua cao hơn thật.",
+          "Khi n rất lớn, tỷ lệ trong mẫu tiến tới (1 − s) × 10% + s × 30%, với s là tỷ trọng khách quen mà cách lấy mẫu tạo ra. Với s = 0,89 ta được 27,8%. Chỉ khi s = 0,65 như tổng thể thì đích mới là 23%."
+        ],
+        "example": [
+          "Tổng thể: 0,35 × 10% + 0,65 × 30% = 3,5% + 19,5% = 23,0%.",
+          "Mẫu qua bản tin: 0,11 × 10% + 0,89 × 30% = 1,1% + 26,7% = 27,8%.",
+          "Thiên lệch = 27,8% − 23,0% = 4,8 điểm phần trăm, ở mọi cỡ mẫu.",
+          "Nhiễu cỡ √(0,278 × 0,722 / n): khoảng 4,5 điểm với n = 100 và 1,0 điểm với n = 2.000. Ở n = 2.000, nhiễu đã nhỏ hơn thiên lệch gần năm lần."
+        ],
+        "detail": [
+          "Mô phỏng: mỗi người trả lời là khách quen với xác suất s (0,65 nếu chọn ngẫu nhiên, 0,89 nếu qua bản tin), rồi mua với xác suất 30% nếu là khách quen, 10% nếu là khách mới. Các lượt độc lập.",
+          "Tỷ lệ mẫu p̂ hội tụ về E[p̂] = (1 − s)·10% + s·30% khi n → ∞. Đích này khác tỷ lệ tổng thể khi s khác tỷ trọng thật.",
+          "Sai số chuẩn của tỷ lệ mẫu là √(p(1 − p)/n), giảm theo √n. Thiên lệch E[p̂] − p không phụ thuộc n.",
+          "Sửa khi biết cơ chế: ước lượng tỷ lệ mua trong từng nhóm rồi lấy trung bình theo tỷ trọng tổng thể (post-stratification, gán trọng số): 0,35 × p̂(khách mới) + 0,65 × p̂(khách quen). Cần đủ người trong mỗi nhóm và cần biết tỷ trọng thật.",
+          "Không biết cơ chế chọn mẫu thì tăng n không sửa được thiên lệch."
+        ],
+        "use": [
+          "Tập train phải đến từ cùng tổng thể với dữ liệu mô hình sẽ gặp. Mô hình học chủ yếu trên khách quen dễ dự đoán sai cho khách mới.",
+          "Khảo sát người tự nguyện tham gia, hay dữ liệu chỉ ghi những người đã qua một bộ lọc (đã đăng ký, đã ở lại), đều có thể lệch. Khi biết cách lấy mẫu, dùng trọng số để kéo về tỷ trọng tổng thể."
+        ],
+        "question": "Khảo sát qua bản tin tăng từ 100 lên 10.000 người. Ước lượng sẽ tiến về đâu, và có tự hết thiên lệch không?",
+        "answer": [
+          "Tiến về khoảng 27,8%, không phải 23%.",
+          "Tăng n chỉ làm nhiễu nhỏ đi, còn khoảng 0,45 điểm ở n = 10.000. Thiên lệch 4,8 điểm vẫn nguyên vì 89% người trả lời vẫn là khách quen."
+        ],
+        "tags": "sampling population strata i.i.d. selection bias survey weighting",
         "focus": true
       },
       {
         "id": "descriptive-statistics",
         "name": "Descriptive Statistics",
         "vi": "Thống kê mô tả",
-        "line": "Di chuyển một điểm cực trị để so Mean, Median, Standard Deviation và IQR.",
-        "detail": "Mean chia tổng cho n, Median là phân vị 50%, IQR = Q3−Q1. Sample variance chia tổng bình phương độ lệch quanh mean cho n−1, cho ước lượng phương sai không chệch khi các quan sát i.i.d. có phương sai hữu hạn. Sample SD là căn của phương sai mẫu.",
-        "use": "Với latency, xem Median và các percentile cao. Median và IQR cũng dùng để scale đặc trưng có đuôi mạnh.",
-        "question": "Khi một điểm tăng rất mạnh, Mean hay Median thường đổi nhiều hơn?",
-        "answer": "Mean vì dùng độ lớn của giá trị. Median chủ yếu dựa vào thứ tự.",
-        "tags": "variance summary quantiles",
+        "line": "Mean và SD dùng độ lớn của từng giá trị nên bị một điểm xa kéo; Median và IQR chỉ dùng thứ tự nên đứng yên.",
+        "problem": [
+          "Mười bạn trong lớp ghi số phút đi từ nhà tới trường: 10, 12, 14, 15, 15, 17, 18, 21, 23 và 45. Bạn cuối ở xa hơn hẳn.",
+          "Cần một con số cho \"thường mất bao lâu\" và một con số cho \"các bạn chênh nhau nhiều không\". Các số tóm tắt như vậy gọi là thống kê mô tả (descriptive statistics). Câu hỏi: khi bạn ở xa mất 45 rồi 100 phút, con số nào đổi, con số nào không?"
+        ],
+        "read": [
+          "Hình trên: mỗi chấm xám là một bạn, đặt theo số phút. Hai bạn cùng 15 phút thì chồng lên nhau. Trục ngang tự giãn để luôn thấy bạn ở xa.",
+          "Dải xanh nhạt trải từ Q1 tới Q3 (phân vị 25% và 75%), dài đúng bằng IQR. Vạch xanh là Median, vạch cam là Mean.",
+          "Hình dưới: trục ngang là số phút của bạn ở xa, từ 23 tới 100. Trục dọc là giá trị của từng thống kê, cùng đơn vị phút.",
+          "Ở hình dưới, nét liền là Mean (cam) và Median (xanh); nét đứt là SD (cam) và IQR (xanh). Vạch đứt dọc và các chấm đánh dấu giá trị đang chọn.",
+          "Màu cam là thứ nhạy với điểm xa, màu xanh là thứ bền."
+        ],
+        "try": [
+          "Mặc định 45 phút: Mean 19,00, Median 16,00, SD 9,93, IQR 6,00. Mean đã lệch khỏi Median 3 phút.",
+          "Kéo \"Số phút của bạn ở xa\" lên 100: Mean thành 24,50, SD thành 26,81. Median vẫn 16,00, IQR vẫn 6,00.",
+          "Kéo về 23, khi bạn ở xa thành bạn bình thường: Mean 16,80, SD 4,47. Hình dưới cho thấy Mean tăng đều 0,1 phút cho mỗi phút thêm, còn SD về sau tăng khoảng 0,3 phút, gấp ba lần."
+        ],
+        "explain": [
+          "Mean (trung bình cộng) cộng mọi giá trị rồi chia cho n. Mỗi phút thêm của một bạn làm tổng tăng 1, nên Mean tăng 1/n = 0,1 phút. Một điểm đủ xa kéo Mean đi bao xa cũng được.",
+          "Median (trung vị) là giá trị đứng giữa khi xếp từ nhỏ tới lớn. Với 10 bạn, đó là trung bình của bạn thứ 5 và thứ 6: (15 + 17) / 2 = 16. Bạn ở xa luôn đứng cuối hàng, nên đi xa hơn nữa cũng không đổi thứ tự của ai.",
+          "SD (độ lệch chuẩn, standard deviation) đo các giá trị thường cách Mean bao xa. Nó dùng bình phương khoảng cách nên điểm xa bị phóng to. IQR (khoảng tứ phân vị) = Q3 − Q1 là độ rộng của nửa giữa dữ liệu, chỉ phụ thuộc thứ tự nên bền như Median.",
+          "Mean và Median lệch nhau rõ là dấu hiệu dữ liệu có đuôi hoặc có điểm bất thường. Khi ấy báo cả hai."
+        ],
+        "example": [
+          "Tổng = 10 + 12 + 14 + 15 + 15 + 17 + 18 + 21 + 23 + 45 = 190. Mean = 190 / 10 = 19.",
+          "Xếp thứ tự, hai giá trị giữa là 15 và 17. Median = 16.",
+          "Độ lệch khỏi Mean: −9, −7, −5, −4, −4, −2, −1, 2, 4, 26. Tổng bình phương = 81 + 49 + 25 + 16 + 16 + 4 + 1 + 4 + 16 + 676 = 888.",
+          "Sample variance = 888 / (10 − 1) = 98,67. SD = √98,67 = 9,93. Riêng bạn ở xa góp 676 / 888 = 76% tổng bình phương.",
+          "Q1 ở vị trí 0,25 × 9 = 2,25 (đếm từ 0): 14 + 0,25 × (15 − 14) = 14,25. Q3 ở vị trí 6,75: 18 + 0,75 × (21 − 18) = 20,25. IQR = 20,25 − 14,25 = 6."
+        ],
+        "detail": [
+          "Mean x̄ = Σxᵢ / n. Median là phân vị 50%; n chẵn thì lấy trung bình hai giá trị giữa.",
+          "Sample variance s² = Σ(xᵢ − x̄)² / (n − 1). Chia cho n − 1 (hiệu chỉnh Bessel) cho ước lượng không chệch của phương sai tổng thể khi các quan sát i.i.d. (độc lập, cùng phân phối) và có phương sai hữu hạn. Sample SD s = √s².",
+          "Phân vị ở đây nội suy tuyến tính giữa hai giá trị kề nhau, tại vị trí (n − 1)q đếm từ 0. Đây là mặc định của R (type 7) và NumPy. Quy ước khác có thể cho Q1 = 14 hoặc 14,5 với cùng dữ liệu.",
+          "Quy tắc của box plot coi điểm nằm ngoài [Q1 − 1,5·IQR; Q3 + 1,5·IQR] là ngoại lệ. Ở đây ngưỡng trên là 29,25 phút, nên 45 phút bị đánh dấu.",
+          "Median chịu được gần một nửa dữ liệu bị hỏng, IQR chịu được gần một phần tư, mà không chạy ra vô hạn (breakdown point 50% và 25%). Mean và SD hỏng chỉ vì một điểm."
+        ],
+        "use": [
+          "Dữ liệu có đuôi dài như thời gian phản hồi, thu nhập, giá nhà: báo Median và các phân vị cao, đừng chỉ báo Mean.",
+          "Scale đặc trưng có ngoại lệ: RobustScaler của scikit-learn trừ Median rồi chia IQR, thay cho StandardScaler (trừ Mean, chia SD).",
+          "Tính các số này trên tập train rồi áp nguyên cho tập test, để không rò thông tin từ test."
+        ],
+        "question": "Bạn ở xa thật ra mất 45 phút, nhưng bị nhập nhầm thành 450. Mean và Median mới là bao nhiêu?",
+        "answer": [
+          "Tổng mới = 145 + 450 = 595, Mean = 59,5 phút, gấp ba con số đúng.",
+          "Median vẫn 16 phút vì bạn đó vẫn đứng cuối hàng. Một lỗi nhập liệu đủ làm Mean vô nghĩa, còn Median không đổi."
+        ],
+        "tags": "variance summary quantiles mean median outlier robust",
         "focus": true
       },
       {
         "id": "ecdf",
         "name": "Quantiles & Empirical CDF",
         "vi": "Phân vị và hàm phân phối thực nghiệm",
-        "line": "ECDF tại x là tỷ lệ quan sát không vượt x, còn quantile đi từ tỷ lệ về ngưỡng.",
-        "detail": "Mỗi quan sát làm ECDF nhảy 1/n. Các quan sát trùng nhau tạo bước lớn hơn. Demo lấy phân vị q ở hạng ceil(nq), tức giá trị đầu tiên đạt ECDF ít nhất q. Phần mềm có thể dùng nội suy theo quy ước khác. Với n chẵn, phân vị 50 theo quy ước này có thể khác median lấy trung bình hai phần tử giữa.",
-        "use": "p95 và p99 giúp đọc SLA. ECDF so được hai nhóm mà không cần chọn độ rộng cột.",
-        "question": "ECDF tại 250 ms bằng 0,95 có nghĩa gì?",
-        "answer": "95% quan sát trong mẫu không vượt 250 ms.",
-        "tags": "p95 p99 percentile",
+        "line": "ECDF tại x là tỷ lệ quan sát không vượt x; phân vị đi chiều ngược lại, từ tỷ lệ về ngưỡng.",
+        "problem": [
+          "Một quán cà phê ghi thời gian chờ của 80 khách, từ lúc gọi món tới lúc nhận đồ uống. Ngắn nhất 62 giây, dài nhất 450 giây.",
+          "Chủ quán muốn treo bảng: \"95% khách nhận đồ uống trong vòng … giây\". Cần điền số nào? Con số đó là phân vị 95% (p95) của thời gian chờ.",
+          "Trung bình không trả lời được câu này. Cần biết bao nhiêu phần trăm khách chờ không quá mỗi mức thời gian. Đường ECDF (empirical cumulative distribution function, hàm phân phối tích lũy thực nghiệm) vẽ đúng điều đó."
+        ],
+        "read": [
+          "Trục ngang là thời gian chờ x (giây). Trục dọc là phần trăm khách chờ không quá x.",
+          "Đường xanh bậc thang là ECDF. Mỗi khách làm đường nhảy lên 1/80 = 1,25% tại đúng thời gian chờ của khách ấy.",
+          "Các vạch nhỏ sát trục ngang là từng khách. Vạch xanh là khách chờ không quá ngưỡng, vạch xám là khách chờ lâu hơn.",
+          "Hai nét đứt cam là đường tra: đi ngang từ mức q trên trục dọc tới khi chạm ECDF, rồi đi thẳng xuống để đọc ngưỡng. Chấm cam là điểm chạm."
+        ],
+        "try": [
+          "Mặc định Phân vị q = 95: ngưỡng 365 giây, 76 / 80 khách chờ không quá mức này. Bảng sẽ ghi \"95% khách nhận đồ trong 365 giây\".",
+          "Kéo q về 50: ngưỡng 132 giây, 40 / 80 khách. Đây là trung vị theo quy ước của bài.",
+          "Kéo q lên 90 rồi 99: ngưỡng từ 266 giây nhảy lên 450 giây, chính là khách chờ lâu nhất. Vùng đuôi chỉ có vài khách, nên đổi q một chút là ngưỡng đổi nhiều."
+        ],
+        "explain": [
+          "ECDF trả lời câu hỏi \"bao nhiêu phần trăm khách chờ không quá x giây\": đọc từ trục ngang lên trục dọc. Nó không cần chia cột như histogram; mỗi quan sát nằm đúng vị trí của nó.",
+          "Phân vị (quantile) trả lời câu hỏi ngược: \"ngưỡng nào để q% khách nằm dưới\": đọc từ trục dọc sang rồi xuống trục ngang.",
+          "Đoạn ECDF dốc là nơi nhiều khách dồn lại, ở đây khoảng 100–200 giây. Đoạn thoải là vùng thưa. Đuôi phải dài và thoải nghĩa là có ít khách nhưng chờ rất lâu.",
+          "Với 80 khách, p95 do khách thứ 76 trong hàng xếp từ ngắn tới dài quyết định. Chỉ 4 khách nằm trên ngưỡng, nên đổi vài khách là p95 đổi nhiều."
+        ],
+        "example": [
+          "Xếp 80 thời gian chờ từ ngắn tới dài.",
+          "Phân vị 95% theo quy ước của bài: lấy hạng ⌈80 × 0,95⌉ = 76. Giá trị thứ 76 là 364,7 giây, làm tròn 365.",
+          "Kiểm lại bằng ECDF: có 76 khách chờ không quá 365 giây, nên F̂(365) = 76 / 80 = 0,95.",
+          "Phân vị 50%: hạng ⌈80 × 0,5⌉ = 40, giá trị 131,9 giây. Median thông thường lấy trung bình khách thứ 40 và 41: (131,9 + 139,0) / 2 = 135,4 giây."
+        ],
+        "detail": [
+          "ECDF: F̂(x) = (số quan sát ≤ x) / n. Đây là hàm bậc thang, không giảm, nhảy 1/n tại mỗi quan sát; k quan sát trùng nhau thì nhảy k/n.",
+          "Phân vị theo quy ước của bài: Q(q) = giá trị nhỏ nhất x có F̂(x) ≥ q, tức quan sát ở hạng ⌈nq⌉. Đây là phân vị nghịch đảo ECDF (type 1 trong R).",
+          "R mặc định (type 7) và NumPy nội suy tuyến tính giữa hai quan sát kề nhau nên cho số hơi khác. Với n chẵn, phân vị 50% kiểu type 1 có thể khác median lấy trung bình hai phần tử giữa.",
+          "Phân vị đuôi (p95, p99) dựa trên rất ít quan sát phía trên ngưỡng. Với n nhỏ, chúng dao động mạnh giữa các mẫu; nên báo kèm n hoặc khoảng tin cậy bootstrap."
+        ],
+        "use": [
+          "Đặt cam kết dịch vụ theo p95 hoặc p99 của thời gian phản hồi (của hệ thống, tổng đài, giao hàng), vì trung bình che mất nhóm khách chờ lâu.",
+          "So hai nhóm, ví dụ trước và sau một thay đổi, bằng hai ECDF chồng nhau. Kiểm định Kolmogorov–Smirnov đo khoảng cách dọc lớn nhất giữa hai đường.",
+          "Biến đổi phân vị (quantile transform) đưa một đặc trưng về phân phối đều hoặc chuẩn bằng chính ECDF của nó."
+        ],
+        "question": "Một quán khác báo ECDF tại 240 giây bằng 0,8. Câu này nghĩa là gì, và p80 của quán đó so với 240 giây thế nào?",
+        "answer": [
+          "80% khách của quán đó chờ không quá 240 giây; 20% chờ lâu hơn.",
+          "Theo quy ước của bài, p80 là ngưỡng nhỏ nhất có ECDF ≥ 0,8. ECDF đã đạt 0,8 tại 240 giây, nên p80 ≤ 240 giây; bằng 240 nếu đường vừa chạm 0,8 đúng tại đó."
+        ],
+        "tags": "p95 p99 percentile quantile cumulative",
         "focus": true
       },
       {
         "id": "distribution-moments",
         "name": "Moments, Skewness & Kurtosis",
         "vi": "Moment, độ lệch và độ nhọn",
-        "line": "Moment bậc ba nhạy với sự bất đối xứng, còn bậc bốn nhạy với điểm xa tâm.",
-        "detail": "Dùng mᵣ = Σ(xᵢ−x̄)ʳ/n. Skewness bằng m₃/m₂³ᐟ², excess kurtosis bằng m₄/m₂²−3. Mỗi số nhạy với ngoại lệ và thay đổi từ mẫu này sang mẫu khác. Đường dọc đánh dấu điểm đang điều chỉnh. Phân phối chuẩn có excess kurtosis bằng 0. Phân phối đuôi rất dày có thể không có moment bậc ba hoặc bốn.",
-        "use": "Đọc cùng histogram để chẩn đoán đuôi dày và quyết định có cần estimator robust.",
-        "question": "Skewness bằng 0 có đảm bảo đuôi mỏng không?",
-        "answer": "Không. Hai đuôi dày đối xứng có thể triệt tiêu ở moment bậc ba.",
-        "tags": "moments skew kurtosis",
+        "line": "Skewness đo độ nghiêng về một phía, kurtosis đo độ nặng của đuôi; cả hai dùng lũy thừa bậc ba, bậc bốn nên một điểm xa có thể chiếm gần hết.",
+        "problem": [
+          "Hai bộ dữ liệu, mỗi bộ 200 giá trị: chiều cao của 200 sinh viên (gần đối xứng) và thời gian chờ xe buýt của 200 lượt (đa số chờ ngắn, vài lượt chờ rất lâu). Mỗi giá trị đã được trừ trung bình rồi chia độ lệch chuẩn, nên trục ngang tính bằng số SD tính từ trung bình.",
+          "Thêm vào một giá trị nhập nhầm, mặc định cách trung bình 4 SD. Hai số mô tả hình dạng là skewness (độ lệch: phân phối nghiêng về một phía) và excess kurtosis (độ nhọn vượt mức: đuôi nặng hơn phân phối chuẩn). Câu hỏi: một giá trị trong 201 giá trị làm hai số này đổi bao nhiêu?"
+        ],
+        "read": [
+          "Trục ngang là giá trị, tính bằng số SD so với trung bình. Trục dọc là số quan sát.",
+          "Cột xanh: số quan sát trong mỗi khoảng rộng 0,5 SD, chỉ tính 200 giá trị gốc.",
+          "Nét đứt xám: đường chuông chuẩn có cùng trung bình và SD với 200 giá trị, để so hình dạng.",
+          "Vạch và chấm cam: giá trị nhập nhầm, kéo được bằng thanh trượt. Trục ngang tự giãn để luôn thấy nó."
+        ],
+        "try": [
+          "Mặc định (Chiều cao, giá trị nhập nhầm 4): skewness 0,26 so với 0,02 khi bỏ điểm này; excess kurtosis 0,44 so với −0,34. Một điểm trong 201 chiếm 33,7% tổng m₄.",
+          "Kéo \"Giá trị nhập nhầm\" về 2: skewness 0,03, phần của m₄ chỉ 3,1%. Một điểm cách trung bình 2 SD là chuyện bình thường.",
+          "Kéo lên 13: skewness 4,40, excess kurtosis 40,91, một điểm chiếm 98,2% m₄. Hai con số giờ chỉ còn mô tả điểm nhập nhầm.",
+          "Chọn \"Thời gian chờ xe buýt\" và kéo về 0: skewness 2,74 và excess kurtosis 9,33 đến từ chính hình dạng lệch phải, không từ một điểm."
+        ],
+        "explain": [
+          "Moment trung tâm bậc r là trung bình của (x − x̄)ʳ. Bậc 2 là phương sai. Bậc 3 giữ dấu: điểm bên phải trung bình cho số dương, bên trái cho số âm, hai bên cân nhau thì triệt tiêu. Bậc 4 luôn dương và phóng to điểm xa rất mạnh.",
+          "Skewness = m₃ / m₂^(3/2): dương khi đuôi phải dài (thời gian chờ, thu nhập), âm khi đuôi trái dài, gần 0 khi đối xứng. Excess kurtosis = m₄ / m₂² − 3: bằng 0 với phân phối chuẩn, dương khi đuôi nặng hơn chuẩn.",
+          "Điểm cách trung bình 4 SD góp 4⁴ = 256 vào tổng của m₄, trong khi điểm cách 1 SD chỉ góp 1. Vì vậy một điểm xa đủ kéo kurtosis từ âm sang dương. Trên hình, các cột xanh không đổi mà hai con số đổi hẳn.",
+          "Đọc hai số này cùng histogram. Số lớn có thể do hình dạng thật (dữ liệu lệch) hoặc do vài điểm (lỗi nhập, ngoại lệ)."
+        ],
+        "example": [
+          "Dữ liệu nhỏ: −1, −1, 1, 1, 4. Trung bình x̄ = 4 / 5 = 0,8.",
+          "Độ lệch khỏi trung bình: −1,8; −1,8; 0,2; 0,2; 3,2.",
+          "m₂ = (3,24 + 3,24 + 0,04 + 0,04 + 10,24) / 5 = 3,36. m₃ = (−5,832 − 5,832 + 0,008 + 0,008 + 32,768) / 5 = 4,224. m₄ = (10,498 + 10,498 + 0,002 + 0,002 + 104,858) / 5 = 25,171.",
+          "Skewness = 4,224 / 3,36^1,5 = 4,224 / 6,159 = 0,69. Excess kurtosis = 25,171 / 3,36² − 3 = 2,23 − 3 = −0,77.",
+          "Riêng giá trị 4 góp 104,858 / 125,856 = 83% tổng của m₄, và là nguồn duy nhất của phần dương trong m₃."
+        ],
+        "detail": [
+          "Moment trung tâm mẫu: mᵣ = Σ(xᵢ − x̄)ʳ / n. Skewness g₁ = m₃ / m₂^(3/2). Excess kurtosis g₂ = m₄ / m₂² − 3.",
+          "Phân phối chuẩn có skewness 0 và excess kurtosis 0. Phân phối mũ (exponential) có skewness 2 và excess kurtosis 6. Phân phối đều có excess kurtosis −1,2.",
+          "Phần mềm có thể dùng bản hiệu chỉnh cho mẫu nhỏ (như skew và kurt của pandas), nên số hơi khác công thức trên. scipy.stats.kurtosis mặc định trả về excess kurtosis.",
+          "Skewness bằng 0 không có nghĩa là đối xứng hay đuôi mỏng: hai đuôi dày đối xứng triệt tiêu nhau ở bậc ba.",
+          "Phân phối đuôi rất dày (Cauchy, hay Student t với ít bậc tự do) có thể không có moment bậc ba hoặc bốn. Khi ấy skewness và kurtosis mẫu không hội tụ: càng thêm dữ liệu càng nhảy."
+        ],
+        "use": [
+          "Chẩn đoán trước khi mô hình hóa: skewness lớn gợi ý thử log hoặc biến đổi Box-Cox; kurtosis lớn gợi ý dùng ước lượng bền (Median, Huber loss) hoặc kiểm tra ngoại lệ.",
+          "Kiểm chất lượng dữ liệu: kurtosis tăng vọt giữa hai lần nạp dữ liệu thường là dấu hiệu lỗi nhập hoặc lỗi đơn vị."
+        ],
+        "question": "Một cột dữ liệu có skewness 0 nhưng excess kurtosis 5. Phân phối của nó có giống phân phối chuẩn không?",
+        "answer": [
+          "Không. Skewness 0 chỉ nói hai bên cân nhau ở bậc ba.",
+          "Excess kurtosis 5 nói đuôi nặng hơn chuẩn nhiều: giá trị xa trung bình xuất hiện thường hơn. Ví dụ Student t với 5 bậc tự do có skewness 0 và excess kurtosis 6."
+        ],
+        "tags": "moments skew kurtosis outlier tails",
         "focus": false
       },
       {
         "id": "missing-data",
         "name": "Missing Data Mechanisms",
         "vi": "Cơ chế dữ liệu bị thiếu",
-        "line": "Ẩn dữ liệu theo ba cơ chế để thấy việc bỏ hàng thiếu làm thay đổi kết quả thế nào.",
-        "detail": "Demo biết nhóm thiết bị X và độ trễ Y trước khi che dữ liệu. MCAR dùng cùng xác suất thiếu. Trong chế độ MAR, xác suất thiếu có thể khác theo nhóm X đã quan sát. Nếu biết X thì Y không làm đổi xác suất thiếu. MNAR còn phụ thuộc Y bị ẩn. So số đếm thật và số đếm còn thấy. Dữ liệu đã thiếu thường không tự phân biệt được MAR và MNAR.",
-        "use": "Fit bộ điền dữ liệu trên train. Xem quá trình ghi log và dùng phân tích độ nhạy khi giả định thiếu có thể sai.",
-        "question": "Nếu sau khi biết loại thiết bị, xác suất mất log không còn phụ thuộc độ trễ thì khớp cơ chế nào?",
-        "answer": "MAR trong mô hình của bài.",
-        "tags": "MCAR MAR MNAR imputation",
+        "line": "Bỏ hàng thiếu chỉ an toàn khi việc thiếu không liên quan tới giá trị bị thiếu; cơ chế thiếu quyết định có sửa được hay không.",
+        "problem": [
+          "Trường tổ chức thi thử cho 340 học sinh của hai lớp, mỗi lớp 170 bạn. Lớp A học khá hơn: điểm trung bình thật 69,7; lớp B 52,4; cả trường 61,0. Trường nhờ học sinh tự báo điểm qua phiếu, và nhiều phiếu không được nộp.",
+          "Cách dễ nhất là bỏ các phiếu thiếu rồi tính trung bình phần còn lại (complete-case analysis, phân tích trên hàng đầy đủ). Câu hỏi: con số ấy có gần 61,0 không? Nếu không, biết lớp của từng bạn có giúp sửa không?",
+          "Câu trả lời phụ thuộc vào lý do phiếu bị thiếu, gọi là cơ chế thiếu. Có ba loại: MCAR, MAR và MNAR, giải nghĩa ở phần Giải thích."
+        ],
+        "read": [
+          "Trục ngang là điểm thi (thang 100). Trục dọc là số học sinh trong mỗi khoảng 5 điểm.",
+          "Cột xám: mọi bài thi, kể cả phiếu không nộp (ngoài đời không nhìn thấy phần này). Cột xanh: các phiếu thu được. Phần xám lộ ra phía trên là phiếu bị thiếu.",
+          "Nét đứt đen: mean thật của 340 bài. Vạch cam: mean sau khi bỏ phiếu thiếu.",
+          "Nét chấm xanh dương: mean điều chỉnh theo lớp, tức tính mean từng lớp từ phiếu thu được rồi lấy trung bình hai lớp (hai lớp nặng như nhau vì đều 170 bạn)."
+        ],
+        "try": [
+          "Mặc định (MNAR: điểm thấp ngại báo, Mức thiếu 75%): thiếu 45,9% phiếu. Mean bỏ phiếu thiếu 66,4, cao hơn mean thật 61,0. Điều chỉnh theo lớp được 64,3, vẫn lệch.",
+          "Chọn \"MAR: lớp B ít nộp phiếu\": mean bỏ phiếu thiếu 66,0, vì lớp B học kém hơn bị mất nhiều phiếu. Điều chỉnh theo lớp được 60,9, gần như đúng.",
+          "Chọn \"MCAR: phiếu thất lạc ngẫu nhiên\": mean bỏ phiếu thiếu 61,0, không lệch dù mất 51,5% phiếu. Chỉ mất cỡ mẫu.",
+          "Kéo Mức thiếu về 0: ba vạch trùng nhau. Kéo lên 100% với MAR: lớp B mất hết phiếu, không còn gì để điều chỉnh."
+        ],
+        "explain": [
+          "MCAR (Missing Completely At Random, thiếu hoàn toàn ngẫu nhiên): phiếu mất như rút thăm, không liên quan tới điểm hay lớp. Phần còn lại vẫn là một mẫu ngẫu nhiên, nên bỏ hàng thiếu không làm lệch, chỉ làm nhiễu hơn.",
+          "MAR (Missing At Random, thiếu ngẫu nhiên khi đã biết biến quan sát được): lớp B nộp ít hơn, nhưng trong cùng một lớp, bạn điểm cao hay thấp nộp như nhau. Bỏ hàng thiếu làm lệch vì lớp B bị đại diện thiếu. Biết lớp thì sửa được: tính mean từng lớp rồi ghép theo đúng tỷ trọng lớp.",
+          "MNAR (Missing Not At Random, thiếu không ngẫu nhiên): bạn điểm thấp ngại báo, ngay trong cùng một lớp. Việc thiếu phụ thuộc chính giá trị bị thiếu. Điều chỉnh theo lớp chỉ sửa phần lệch giữa hai lớp; phần lệch trong từng lớp vẫn còn, vì các bạn điểm thấp vắng mặt ở cả hai lớp.",
+          "Dữ liệu đã thu không tự cho biết là MAR hay MNAR: phiếu không nộp thì không có điểm để so. Phải dựa vào hiểu biết về cách dữ liệu được ghi."
+        ],
+        "example": [
+          "Lấy MAR, mức thiếu 75%: phiếu lớp B mất với xác suất 0,75 × 1 = 75%, lớp A với xác suất 0,75 × 0,2 = 15%.",
+          "Thu được 147 phiếu lớp A (mean 68,9) và 32 phiếu lớp B (mean 52,9).",
+          "Bỏ phiếu thiếu: (147 × 68,9 + 32 × 52,9) / 179 = 66,0. Lớp A chiếm 82% số phiếu thay vì 50%.",
+          "Điều chỉnh theo lớp: (68,9 + 52,9) / 2 = 60,9, gần mean thật 61,0. Mean từng lớp tính từ phiếu thu được vẫn gần mean thật của lớp: 68,9 so với 69,7; 52,9 so với 52,4."
+        ],
+        "detail": [
+          "Mô phỏng: điểm lớp A là 68 + 13·Z, lớp B là 52 + 13·Z (Z chuẩn tắc), cắt vào [0; 100]. Mỗi phiếu thiếu với xác suất m·(0,2 + 0,8·t), m là Mức thiếu. MCAR dùng t = 0,5; MAR dùng t = 1 cho lớp B và 0 cho lớp A; MNAR dùng t = (80 − điểm) / 40, cắt vào [0; 1].",
+          "Gọi R là chỉ báo thiếu, X là biến luôn quan sát được (lớp), Y là biến có thể thiếu (điểm). MCAR: P(R | X, Y) không phụ thuộc X lẫn Y. MAR: P(R | X, Y) = P(R | X). MNAR: còn phụ thuộc Y.",
+          "Dưới MCAR, phân tích trên hàng đầy đủ không chệch. Dưới MAR, các cách dùng X như trọng số nghịch đảo xác suất quan sát hay điền giá trị nhiều lần (multiple imputation) với mô hình có X cho ước lượng không chệch nếu mô hình đúng. Dưới MNAR, cần giả định về chính cơ chế thiếu và làm phân tích độ nhạy với nhiều giả định.",
+          "Điền bằng mean (mean imputation) giữ nguyên mean của phần còn lại, nên không sửa được thiên lệch, lại làm phương sai nhỏ đi giả tạo."
+        ],
+        "use": [
+          "Trước khi dropna hay điền giá trị, hỏi vì sao dữ liệu thiếu: cảm biến hỏng ngẫu nhiên (gần MCAR), một loại thiết bị không gửi được log (MAR theo loại thiết bị), người dùng không muốn khai thu nhập cao (MNAR).",
+          "Fit bộ điền giá trị (imputer) trên tập train rồi áp cho test. Thêm cột chỉ báo \"giá trị này bị thiếu\" làm đặc trưng, vì việc thiếu tự nó có thể mang thông tin."
+        ],
+        "question": "Một khảo sát hỏi thu nhập. Người thu nhập rất cao thường bỏ trống câu này, ở mọi nhóm tuổi và nghề. Đây là cơ chế nào, và điều chỉnh theo tuổi, nghề có sửa hết thiên lệch không?",
+        "answer": [
+          "MNAR: việc thiếu phụ thuộc chính thu nhập, kể cả khi đã biết tuổi và nghề.",
+          "Điều chỉnh theo tuổi và nghề chỉ sửa phần thiên lệch giải thích được bằng các biến ấy. Thu nhập trung bình tính từ câu trả lời vẫn bị kéo xuống, giống mean 64,3 so với 61,0 trong mô phỏng MNAR, chỉ là ngược chiều."
+        ],
+        "tags": "MCAR MAR MNAR imputation missing values",
         "focus": true
       }
     ]
@@ -75,24 +278,108 @@
         "id": "event-algebra",
         "name": "Sample Space & Event Algebra",
         "vi": "Không gian mẫu và phép toán biến cố",
-        "line": "Đếm hợp, giao và phần bù trên không gian của hai xúc xắc công bằng độc lập.",
-        "detail": "Mỗi ô là một trong 36 cặp đồng xác suất. A là lần thứ nhất ≤3, B là tổng ≥8. P(A∪B)=P(A)+P(B)−P(A∩B), vì giao đã bị cộng hai lần. Aᶜ gồm các ô ngoài A.",
-        "use": "Khi kết hợp hai luật cảnh báo, phải trừ phần giao để đếm số sự kiện khác nhau.",
-        "question": "P(A)=0,5, P(B)=0,4 và P(A∩B)=0,2. P(A∪B) bằng bao nhiêu?",
-        "answer": "0,7.",
-        "tags": "union intersection complement",
+        "line": "Biến cố là một tập kết quả; hợp, giao, phần bù là các phép ghép tập, và khi mọi kết quả đồng khả năng thì xác suất là đếm.",
+        "problem": [
+          "Một hộp thư nhận 100 email. Bộ lọc spam tự động chuyển 24 email vào thư mục Spam. Kiểm tra từng email thì có 16 email thật sự là spam, 12 trong số đó nằm trong thư mục Spam. Bài Xác suất có điều kiện dùng lại đúng hộp thư này.",
+          "Chọn ngẫu nhiên một email, mỗi email có cùng khả năng 1/100. Tập 100 email là không gian mẫu (sample space): mọi kết quả có thể xảy ra. Một biến cố (event) là một nhóm kết quả: S = \"email là spam thật\" gồm 16 email, F = \"bộ lọc chuyển vào thư mục Spam\" gồm 24 email.",
+          "Câu hỏi: xác suất email là spam hoặc bị chuyển vào thư mục Spam là bao nhiêu? Cộng 16% + 24% = 40% là sai. Bài này chỉ ra vì sao và cách đếm đúng."
+        ],
+        "read": [
+          "Mỗi ô là một email, 10 × 10 = 100 ô. Ô được xếp sao cho mỗi biến cố là một hình chữ nhật.",
+          "Ô xanh nhạt trong viền xanh: F, 24 email bộ lọc chuyển vào thư mục Spam. Ô xám: email ở hộp thư đến.",
+          "Chấm cam trong viền cam: S, 16 email spam thật. Phần hai viền chồng lên nhau là S ∩ F, 12 email.",
+          "Ô sáng thuộc biến cố đang chọn; ô mờ thì không. Trên màn hình rộng, bên phải lưới ghi tên biến cố và số ô sáng."
+        ],
+        "try": [
+          "Mặc định \"S hoặc F (S ∪ F)\": 28 ô sáng, xác suất 28%. Mọi ô có chấm cam hoặc nằm trong viền xanh đều sáng.",
+          "Chọn \"S và F (S ∩ F)\": chỉ phần chồng nhau sáng, 12 ô. Đây là phần bị đếm hai lần khi cộng 16 + 24.",
+          "Chọn \"Không phải spam (Sᶜ)\": 84 ô sáng, đúng 100 − 16.",
+          "Chọn \"F nhưng không phải spam\": 12 ô trong viền xanh mà không có chấm. Đó là email thường bị chuyển nhầm vào thư mục Spam."
+        ],
+        "explain": [
+          "Ba phép cơ bản lấy từ tập hợp. Hợp A ∪ B (đọc \"A hoặc B\"): thuộc ít nhất một trong hai. Giao A ∩ B (\"A và B\"): thuộc cả hai. Phần bù Aᶜ (\"không A\"): mọi kết quả còn lại trong không gian mẫu.",
+          "Khi mọi kết quả đồng khả năng, P(A) = số kết quả thuộc A / tổng số kết quả. Trên lưới, xác suất là số ô sáng chia 100.",
+          "Cộng P(S) + P(F) đếm phần giao hai lần, nên phải trừ đi một lần: P(S ∪ F) = P(S) + P(F) − P(S ∩ F). Chỉ khi hai biến cố không có kết quả chung (xung khắc) mới được cộng thẳng.",
+          "Phần bù luôn có P(Aᶜ) = 1 − P(A). Nhiều bài toán \"có ít nhất một\" dễ tính hơn qua phần bù \"không có cái nào\"."
+        ],
+        "example": [
+          "Đếm ô: |S| = 16, |F| = 24, |S ∩ F| = 12.",
+          "Cộng thẳng 16 + 24 = 40 đếm 12 email ở phần chồng nhau hai lần.",
+          "|S ∪ F| = 16 + 24 − 12 = 28, nên P(S ∪ F) = 28 / 100 = 0,28.",
+          "P(Sᶜ) = 1 − 16/100 = 0,84. |F ∩ Sᶜ| = |F| − |S ∩ F| = 24 − 12 = 12, tức 12%.",
+          "Ngoài S ∪ F còn 100 − 28 = 72 email thường nằm đúng ở hộp thư đến."
+        ],
+        "detail": [
+          "Không gian mẫu Ω là tập mọi kết quả; biến cố là tập con của Ω. P(Ω) = 1, P(∅) = 0.",
+          "Quy tắc cộng: P(A ∪ B) = P(A) + P(B) − P(A ∩ B). Với ba biến cố (bao hàm – loại trừ): P(A ∪ B ∪ C) = P(A) + P(B) + P(C) − P(A ∩ B) − P(A ∩ C) − P(B ∩ C) + P(A ∩ B ∩ C).",
+          "Xung khắc (mutually exclusive): A ∩ B = ∅, khi ấy P(A ∪ B) = P(A) + P(B).",
+          "Luật De Morgan: (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ và (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ. Ví dụ: \"không phải (spam hoặc vào thư mục Spam)\" là \"không spam và ở hộp thư đến\", 72 email.",
+          "Đếm |A| / |Ω| chỉ đúng khi các kết quả đồng khả năng. Với hai xúc xắc, 36 cặp (mặt 1, mặt 2) đồng khả năng, còn 11 giá trị của tổng, từ 2 tới 12, thì không."
+        ],
+        "use": [
+          "Gộp hai luật cảnh báo hay hai bộ lọc: số trường hợp khác nhau bị bắt là |A ∪ B| = |A| + |B| − |A ∩ B|, không phải tổng hai số đếm.",
+          "Bảng nhầm lẫn (confusion matrix) của một bộ phân loại là bốn giao: S ∩ F (bắt đúng), Sᶜ ∩ F (báo nhầm), S ∩ Fᶜ (bỏ sót), Sᶜ ∩ Fᶜ (bỏ qua đúng)."
+        ],
+        "question": "Trong 1.000 khách hàng, 300 người mua áo, 200 người mua quần, 80 người mua cả hai. Chọn ngẫu nhiên một khách. Xác suất người đó không mua món nào là bao nhiêu?",
+        "answer": [
+          "Số người mua ít nhất một món: 300 + 200 − 80 = 420.",
+          "Không mua món nào là phần bù: 1.000 − 420 = 580 người, xác suất 0,58."
+        ],
+        "tags": "union intersection complement sample space De Morgan spam",
         "focus": false
       },
       {
         "id": "combinatorics",
         "name": "Counting, Permutations & Combinations",
         "vi": "Quy tắc đếm, hoán vị và tổ hợp",
-        "line": "Cùng chọn k từ n, số cách thay đổi khi thứ tự có ý nghĩa.",
-        "detail": "Chọn k không lặp có n(n−1)…(n−k+1) thứ tự. Khi bỏ thứ tự, chia cho k! vì mỗi nhóm có k! cách xếp. C(n,k)=n!/[k!(n−k)!]. Kéo n và k để xem khoảng cách.",
-        "use": "C(n,k) xuất hiện trong Binomial và số cách đổi nhãn trong kiểm định hoán vị.",
-        "question": "Chọn trưởng nhóm và thư ký từ 4 người có mấy cách?",
-        "answer": "4×3=12 vì hai vai trò khác nhau.",
-        "tags": "factorial nCr nPr",
+        "line": "Chọn k người có thứ tự cho n(n − 1)…(n − k + 1) cách; bỏ thứ tự thì chia cho k!, vì mỗi nhóm đã được đếm k! lần.",
+        "problem": [
+          "Một lớp có 5 bạn: A, B, C, D, E. Việc thứ nhất: chọn 3 bạn làm lớp trưởng, lớp phó và thủ quỹ. Việc thứ hai: chọn 3 bạn đi trực nhật, không ai có vai riêng.",
+          "Câu hỏi: mỗi việc có bao nhiêu cách? Hai việc đều chọn 3 người, nhưng ở việc thứ nhất, A làm lớp trưởng và B làm lớp phó khác với B làm lớp trưởng và A làm lớp phó. Ở việc thứ hai thì hai cách ấy là một."
+        ],
+        "read": [
+          "Mỗi cột là một nhóm 3 bạn khác nhau, không kể thứ tự. Mặc định có 10 cột.",
+          "Mỗi ô trong cột là một cách giao vai cho nhóm ấy, đọc theo thứ tự lớp trưởng, lớp phó, thủ quỹ. Ví dụ BAC: B làm lớp trưởng, A lớp phó, C thủ quỹ.",
+          "Hàng đầu (xanh) giữ một cách viết cho mỗi nhóm: đếm hàng này là đếm các nhóm không thứ tự. Các hàng xám là những cách giao vai khác của cùng nhóm.",
+          "Dòng chữ trên cùng ghi số cột × số hàng = tổng số ô. Khi ô quá nhỏ, tên các bạn được ẩn đi."
+        ],
+        "try": [
+          "Mặc định n = 5, k = 3: 10 nhóm × 6 cách xếp = 60. Có 60 cách giao ba vai, nhưng chỉ 10 cách chọn nhóm trực nhật.",
+          "Kéo \"Số bạn được chọn k\" về 1: mỗi cột chỉ còn một ô, có thứ tự và không thứ tự cùng bằng 5, vì một người không có gì để xếp.",
+          "Kéo n lên 7 và k lên 4: 35 nhóm × 24 cách xếp = 840. Số cách có thứ tự tăng nhanh hơn nhiều so với số nhóm.",
+          "Đặt n = 4, k = 4: chỉ có một nhóm là cả lớp, với 24 cách giao 4 vai."
+        ],
+        "explain": [
+          "Quy tắc nhân: một việc gồm nhiều bước, bước 1 có a cách và với mỗi cách ấy bước 2 có b cách, thì cả việc có a × b cách. Chọn lớp trưởng có 5 cách, rồi lớp phó còn 4, rồi thủ quỹ còn 3: 5 × 4 × 3 = 60. Đây là số chỉnh hợp P(5, 3) (tiếng Anh: permutation).",
+          "Mỗi nhóm 3 bạn xuất hiện trong 60 cách ấy đúng 3! = 3 × 2 × 1 = 6 lần, một lần cho mỗi cách giao ba vai. Trên hình, đó là 6 ô trong một cột.",
+          "Bỏ thứ tự thì chia cho 6: 60 / 6 = 10 nhóm. Đây là số tổ hợp C(5, 3) (combination), đọc là \"5 chọn 3\".",
+          "Trước khi đếm, hỏi: đổi chỗ hai người trong kết quả có tạo ra kết quả mới không? Có thì đếm có thứ tự; không thì chia cho k!."
+        ],
+        "example": [
+          "Có thứ tự: P(5, 3) = 5 × 4 × 3 = 60.",
+          "Số cách xếp 3 người vào 3 vai: 3! = 6.",
+          "Không thứ tự: C(5, 3) = 60 / 6 = 10.",
+          "Kiểm bằng công thức: C(5, 3) = 5! / (3! · 2!) = 120 / (6 × 2) = 10.",
+          "Liệt kê 10 nhóm: ABC, ABD, ABE, ACD, ACE, ADE, BCD, BCE, BDE, CDE, đúng hàng xanh trên hình."
+        ],
+        "detail": [
+          "Chỉnh hợp (chọn k từ n, có thứ tự, không lặp): P(n, k) = n! / (n − k)! = n(n − 1)…(n − k + 1). Hoán vị cả n phần tử: n!.",
+          "Tổ hợp (không thứ tự, không lặp): C(n, k) = n! / [k!(n − k)!] = P(n, k) / k!. Quy ước 0! = 1, nên C(n, 0) = C(n, n) = 1. Đối xứng: C(n, k) = C(n, n − k).",
+          "Được lặp lại: chọn k lần từ n, có thứ tự, cho nᵏ cách (mã PIN 4 chữ số có 10⁴ cách). Không thứ tự và được lặp: C(n + k − 1, k).",
+          "Giai thừa tăng rất nhanh: 10! = 3.628.800, 20! ≈ 2,4 × 10¹⁸. Khi tính xác suất với số lớn, dùng log của giai thừa (hàm log-gamma) để không tràn số.",
+          "Hình chỉ vẽ tới n = 7 và k = 4 để mỗi ô còn nhìn thấy được."
+        ],
+        "use": [
+          "C(n, k) là hệ số trong phân phối nhị thức (bài Phân phối nhị thức): số cách đặt k lần thành công vào n lượt.",
+          "Kiểm định hoán vị (bài Kiểm định hoán vị và kiểm định hạng) đếm số cách chia lại nhãn giữa hai nhóm: 10 quan sát chia 5–5 có C(10, 5) = 252 cách.",
+          "Ước lượng khối lượng tìm kiếm: thử mọi bộ 3 đặc trưng trong 20 đặc trưng là C(20, 3) = 1.140 tổ hợp."
+        ],
+        "question": "Một quán có 8 loại topping. Mỗi cốc trà sữa có đúng 3 loại topping khác nhau, thứ tự cho vào không quan trọng. Có bao nhiêu kiểu cốc? Nếu thứ tự cho vào có quan trọng thì sao?",
+        "answer": [
+          "Không thứ tự: C(8, 3) = 8 × 7 × 6 / 6 = 56 kiểu.",
+          "Có thứ tự: P(8, 3) = 8 × 7 × 6 = 336 cách, gấp 3! = 6 lần."
+        ],
+        "tags": "factorial nCr nPr permutation combination counting",
         "focus": false
       },
       {
@@ -148,35 +435,157 @@
         "id": "independence",
         "name": "Independence & Mutual Exclusivity",
         "vi": "Độc lập và xung khắc",
-        "line": "Độc lập giữ P(B khi biết A) bằng P(B), còn xung khắc làm giao rỗng.",
-        "detail": "Hai nhóm A và phần bù có cùng kích thước. Tỷ lệ B chung là trung bình hai nhóm. Khi hai tỷ lệ bằng nhau, biết A không đổi xác suất B. Hai biến cố xung khắc có xác suất dương sẽ phụ thuộc.",
-        "use": "Naive Bayes dùng giả định độc lập có điều kiện theo lớp. Lượt sử dụng của cùng người thường phụ thuộc.",
-        "question": "A và B đều có xác suất dương, nhưng giao rỗng. Chúng có độc lập không?",
-        "answer": "Không. Xác suất giao bằng 0 còn tích hai xác suất dương.",
-        "tags": "iid mutually exclusive",
+        "line": "A và B độc lập khi biết A không đổi xác suất của B: P(B | A) = P(B), tương đương P(A ∩ B) = P(A)·P(B).",
+        "problem": [
+          "Một hộp thư nhận email suốt ngày: một nửa đến vào buổi sáng (biến cố A), nửa kia vào chiều tối (Aᶜ, phần bù của A). B là biến cố \"email là spam\". Tỷ lệ spam trong email chiều tối là 30%.",
+          "Câu hỏi: biết một email đến buổi sáng, khả năng nó là spam có khác 30% không? Nếu không khác, giờ đến và spam là hai biến cố độc lập (independent): biết cái này không cho thêm thông tin về cái kia.",
+          "Bài cũng so độc lập với xung khắc (mutually exclusive: không thể cùng xảy ra). Hai khái niệm này hay bị coi là một, thực ra gần như ngược nhau."
+        ],
+        "read": [
+          "Hình gồm hai cột rộng bằng nhau vì mỗi buổi chiếm 50% số email: cột trái là buổi sáng (A), cột phải là chiều tối (Aᶜ).",
+          "Trong mỗi cột, phần cam là tỷ lệ spam của buổi ấy, phần xám là email không phải spam. Trục dọc đo tỷ lệ trong cột, từ 0 tới 100%.",
+          "Nét đứt đen là P(B), tỷ lệ spam trên cả hộp thư.",
+          "Diện tích phần cam của một cột là xác suất giao: cột sáng rộng 0,5 và cao P(B | A), nên diện tích là P(A ∩ B)."
+        ],
+        "try": [
+          "Mặc định \"Đều cả ngày (độc lập)\": hai cột cao như nhau, 30%, trùng nét đứt. P(A ∩ B) = 15,0% = P(A)·P(B).",
+          "Chọn \"Dồn vào buổi sáng (phụ thuộc)\": cột sáng lên 80%, P(B) thành 55%. P(A ∩ B) = 40,0%, khác P(A)·P(B) = 27,5%.",
+          "Chọn \"Buổi sáng không có spam (xung khắc)\": cột sáng không còn phần cam. P(A ∩ B) = 0 trong khi P(A)·P(B) = 7,5%. Biết email đến buổi sáng thì chắc chắn nó không phải spam: phụ thuộc rất mạnh.",
+          "Ở chế độ độc lập, kéo \"Tỷ lệ spam chiều tối\": hai cột luôn đi cùng nhau, kết luận luôn là độc lập."
+        ],
+        "explain": [
+          "Độc lập nghĩa là biết A cũng vô ích khi đoán B. Trên hình: phần cam của hai cột cao bằng nhau và bằng tỷ lệ chung. Biết email thuộc cột nào không đổi gì.",
+          "Viết bằng ký hiệu: P(B | A) = P(B). Nhân hai vế với P(A) được dạng hay dùng: P(A ∩ B) = P(A)·P(B). Dạng này đối xứng giữa A và B, và dùng được cả khi P(A) = 0.",
+          "Xung khắc là A ∩ B rỗng. Nếu cả hai đều có xác suất dương, xung khắc kéo theo P(A ∩ B) = 0 < P(A)·P(B), nên chúng phụ thuộc: biết A xảy ra thì chắc chắn B không xảy ra.",
+          "Độc lập là tính chất của các con số xác suất, không nhìn ra từ hình dạng tập. Nó phải được kiểm bằng số liệu, hoặc được bảo đảm bởi cách dữ liệu sinh ra (như hai lần tung đồng xu riêng biệt)."
+        ],
+        "example": [
+          "Độc lập, tỷ lệ chiều tối 30%: P(B) = 0,5 × 30% + 0,5 × 30% = 30%. P(A ∩ B) = 0,5 × 30% = 15%. P(A)·P(B) = 0,5 × 30% = 15%. Bằng nhau.",
+          "Phụ thuộc, P(B | A) = 80%: P(B) = 0,5 × 80% + 0,5 × 30% = 55%. P(A ∩ B) = 0,5 × 80% = 40%, còn P(A)·P(B) = 0,5 × 55% = 27,5%. Khác nhau.",
+          "Xung khắc, P(B | A) = 0: P(B) = 0,5 × 0 + 0,5 × 30% = 15%. P(A ∩ B) = 0, còn P(A)·P(B) = 7,5%."
+        ],
+        "detail": [
+          "Định nghĩa: A và B độc lập khi P(A ∩ B) = P(A)·P(B). Nếu P(A) > 0, điều này tương đương P(B | A) = P(B).",
+          "A, B độc lập thì A và Bᶜ, Aᶜ và B, Aᶜ và Bᶜ cũng độc lập.",
+          "Nhiều biến cố độc lập với nhau (mutually independent) cần mọi tích con đều tách được, ví dụ P(A ∩ B ∩ C) = P(A)P(B)P(C) cùng ba đẳng thức theo cặp. Độc lập từng cặp chưa đủ.",
+          "Xung khắc mà cả hai có xác suất dương thì không độc lập. Biến cố có xác suất 0 hoặc 1 độc lập với mọi biến cố.",
+          "Độc lập có điều kiện: P(A ∩ B | C) = P(A | C)·P(B | C). Hai biến cố có thể độc lập có điều kiện mà không độc lập, và ngược lại."
+        ],
+        "use": [
+          "Naive Bayes giả định các từ trong email độc lập có điều kiện khi đã biết nhãn (spam hay không), nên P(các từ | spam) là tích các P(từ | spam). Giả định thường sai, nhưng mô hình vẫn xếp hạng khá tốt.",
+          "Nhiều công thức sai số chuẩn và kiểm định cần quan sát độc lập. Nhiều lượt dùng của cùng một người, hay các ngày liên tiếp trong chuỗi thời gian, thường phụ thuộc; bỏ qua điều này làm khoảng tin cậy hẹp giả tạo."
+        ],
+        "question": "Rút một lá từ bộ bài 52 lá. A = \"lá cơ\", B = \"lá K\". A và B có độc lập không? Còn A và C = \"lá bích\"?",
+        "answer": [
+          "P(A) = 13/52 = 1/4, P(B) = 4/52 = 1/13, P(A ∩ B) = 1/52 (chỉ có K cơ). 1/4 × 1/13 = 1/52, nên A và B độc lập.",
+          "A và C xung khắc: không lá nào vừa cơ vừa bích, P(A ∩ C) = 0 trong khi P(A)·P(C) = 1/16. Chúng phụ thuộc."
+        ],
+        "tags": "iid mutually exclusive independent product rule spam",
         "focus": false
       },
       {
         "id": "total-probability",
         "name": "Law of Total Probability",
         "vi": "Công thức xác suất toàn phần",
-        "line": "Tỷ lệ toàn bộ là trung bình có trọng số của tỷ lệ trong các nhóm bao phủ tổng thể.",
-        "detail": "P(event)=P(A)P(event khi biết A)+P(B)P(event khi biết B) khi A và B tạo một phân hoạch. Hai thanh đầu là hai đóng góp. Bayes chia đóng góp của nhánh cần tìm cho tổng các đóng góp.",
-        "use": "KPI toàn bộ có thể đổi do tỷ trọng thiết bị, dù kết quả trong từng nhóm đều giữ nguyên.",
-        "question": "A 10%, B 30%, B chiếm 25%. Tỷ lệ chung?",
-        "answer": "15%.",
-        "tags": "total probability partition",
+        "line": "Tỷ lệ chung là trung bình có trọng số của tỷ lệ trong từng nhóm; trọng số là cỡ của nhóm.",
+        "problem": [
+          "Email đến hộp thư từ hai nguồn: người quen (địa chỉ đã từng liên lạc) và người lạ. 75% email đến từ người quen, trong đó 8% là spam. 25% đến từ người lạ, trong đó 40% là spam.",
+          "Câu hỏi: tỷ lệ spam của cả hộp thư là bao nhiêu? Lấy trung bình (8% + 40%) / 2 = 24% là sai, vì hai nguồn không đông như nhau.",
+          "Câu hỏi ngược, dẫn sang bài Bayes: biết một email là spam, khả năng nó đến từ người lạ là bao nhiêu?"
+        ],
+        "read": [
+          "Hai cột bên trái có bề rộng bằng tỷ trọng mỗi nguồn: cột người quen rộng 75%, cột người lạ rộng 25%.",
+          "Trong mỗi cột, phần tô màu cao bằng tỷ lệ spam của nguồn đó: xanh dương 8% cho người quen, cam 40% cho người lạ. Phần xám là email không phải spam.",
+          "Diện tích phần tô = bề rộng × chiều cao = phần đóng góp của nguồn đó vào tỷ lệ spam chung.",
+          "Cột phải \"Cả hộp\" xếp chồng hai phần đóng góp: xanh dương 6% ở dưới, cam 10% ở trên, tổng 16%. Nét đứt đen kéo mức 16% ngang qua cả hình."
+        ],
+        "try": [
+          "Mặc định 25% email từ người lạ: đóng góp 6,0% + 10,0% = 16,0%. Nét đứt nằm giữa 8% và 40%, gần phía người quen vì nhóm này đông hơn.",
+          "Kéo \"Tỷ lệ email từ người lạ\" lên 50%: P(spam) = 4,0% + 20,0% = 24,0%. Chỉ khi hai nhóm đông bằng nhau, trung bình thường mới đúng.",
+          "Kéo về 0 rồi lên 100%: P(spam) chạy từ 8% tới 40%. Tỷ lệ trong từng nhóm không đổi; chỉ cơ cấu nguồn đổi mà con số chung đổi hẳn.",
+          "Đọc dòng P(người lạ | spam): mặc định 62,5%. Chỉ 25% email đến từ người lạ, nhưng phần lớn spam lại đến từ họ."
+        ],
+        "explain": [
+          "Chia tổng thể thành các nhóm không chồng nhau và phủ hết mọi phần tử, gọi là một phân hoạch (partition). Tỷ lệ chung bằng tổng các phần đóng góp, mỗi phần = tỷ trọng nhóm × tỷ lệ trong nhóm.",
+          "Công thức xác suất toàn phần: P(spam) = P(quen)·P(spam | quen) + P(lạ)·P(spam | lạ). Trên hình, mỗi số hạng là diện tích một phần tô.",
+          "Kết quả luôn nằm giữa tỷ lệ nhỏ nhất và lớn nhất của các nhóm, và gần nhóm đông hơn.",
+          "Lấy một phần đóng góp chia cho tổng là định lý Bayes: P(lạ | spam) = 10% / 16% = 62,5%. Bài tiếp theo dùng đúng phép chia này."
+        ],
+        "example": [
+          "Đóng góp của người quen: 0,75 × 8% = 6%.",
+          "Đóng góp của người lạ: 0,25 × 40% = 10%.",
+          "P(spam) = 6% + 10% = 16%. Trong 100 email: 6 spam từ người quen, 10 spam từ người lạ.",
+          "P(lạ | spam) = 10 / 16 = 62,5%."
+        ],
+        "detail": [
+          "Nếu B₁, …, Bₖ là một phân hoạch của không gian mẫu (đôi một xung khắc, hợp lại là toàn bộ) và P(Bᵢ) > 0, thì P(A) = Σᵢ P(Bᵢ)·P(A | Bᵢ).",
+          "Định lý Bayes suy ra trực tiếp: P(Bⱼ | A) = P(Bⱼ)·P(A | Bⱼ) / Σᵢ P(Bᵢ)·P(A | Bᵢ).",
+          "Dạng kỳ vọng (luật kỳ vọng toàn phần): E[X] = Σᵢ P(Bᵢ)·E[X | Bᵢ].",
+          "Tỷ lệ chung đổi khi tỷ trọng nhóm đổi, dù tỷ lệ trong từng nhóm giữ nguyên. Đây là gốc của nghịch lý Simpson (bài Yếu tố nhiễu, ngẫu nhiên hóa và nghịch lý Simpson)."
+        ],
+        "use": [
+          "Một KPI chung (tỷ lệ chuyển đổi, tỷ lệ lỗi) có thể giảm chỉ vì cơ cấu người dùng đổi, ví dụ có nhiều khách mới hơn, trong khi kết quả trong từng nhóm vẫn giữ. Tách theo nhóm trước khi kết luận.",
+          "Ước lượng tỷ lệ cho một thị trường mới: lấy tỷ lệ đã đo của từng nhóm khách, nhân với cơ cấu nhóm của thị trường mới rồi cộng lại."
+        ],
+        "question": "Một trường có 60% học sinh học ca sáng, tỷ lệ đỗ 90%, và 40% học ca chiều, tỷ lệ đỗ 70%. Tỷ lệ đỗ chung là bao nhiêu? Một học sinh trượt thì khả năng học ca chiều là bao nhiêu?",
+        "answer": [
+          "P(đỗ) = 0,6 × 90% + 0,4 × 70% = 54% + 28% = 82%.",
+          "P(trượt) = 18%, gồm 0,6 × 10% = 6% từ ca sáng và 0,4 × 30% = 12% từ ca chiều. P(chiều | trượt) = 12 / 18 ≈ 66,7%."
+        ],
+        "tags": "total probability partition weighted average mixture spam",
         "focus": false
       },
       {
         "id": "bayes",
         "name": "Bayes’ Theorem",
         "vi": "Định lý Bayes",
-        "line": "Với gian lận hiếm, số cảnh báo sai có thể áp đảo số cảnh báo đúng.",
-        "detail": "Với tỷ lệ gian lận p, độ nhạy cố định 90% và tỷ lệ gắn cờ nhầm f, trong 100.000 giao dịch ta kỳ vọng có 100.000 × p × 0,9 cảnh báo đúng và 100.000 × (1−p) × f cảnh báo sai. Chia cảnh báo đúng cho tổng cảnh báo để có P(gian lận | gắn cờ). Mỗi thanh lấy nhóm đang xét làm 100%.",
-        "use": "Khi triển khai ở thị trường có gian lận hiếm hơn, precision có thể giảm dù recall và false-positive rate giữ nguyên. Dữ liệu mới cũng có thể làm thay đổi cả hai tỷ lệ có điều kiện ấy.",
-        "question": "Giữ độ nhạy và tỷ lệ gắn cờ nhầm, giảm tỷ lệ gian lận khiến precision đổi thế nào?",
-        "answer": "Precision giảm vì phần cảnh báo đúng nhỏ đi, trong khi nhóm giao dịch hợp lệ chiếm tỷ trọng lớn hơn.",
+        "line": "Khi bệnh hiếm, phần lớn kết quả dương tính là báo động giả, dù xét nghiệm khá chính xác.",
+        "problem": [
+          "Một bệnh hiếm gặp ở 0,1% dân số, tức 1 người trong 1.000. Xét nghiệm sàng lọc có độ nhạy (sensitivity) 90%: người có bệnh thì 90% ra dương tính. Tỷ lệ dương tính giả (false positive rate) là 5%: người không bệnh vẫn có 5% ra dương tính.",
+          "Một người đi xét nghiệm và nhận kết quả dương tính. Câu hỏi: khả năng người đó thật sự có bệnh là bao nhiêu?",
+          "Câu trả lời trực giác thường là gần 90% hoặc 95%. Đáp án đúng chỉ khoảng 1,8%. Bài này giải thích vì sao bằng cách đếm trên 100.000 người."
+        ],
+        "read": [
+          "Bên trái là cây đếm trên 100.000 người, theo số kỳ vọng. Tầng hai tách người có bệnh và không bệnh theo tỷ lệ mắc. Tầng ba tách mỗi nhóm theo kết quả xét nghiệm. Số ghi trên nhánh là tỷ lệ dùng để tách.",
+          "Số cam: người dương tính và có bệnh thật. Số xanh dương: người dương tính nhưng không bệnh (báo động giả). Số xám: người âm tính.",
+          "Bên phải (bên dưới khi màn hình hẹp) là 100 ô cho 100 người có kết quả dương tính, mỗi ô 1%. Ô cam là người có bệnh thật, ô xanh dương là báo động giả. Ô cam cuối có thể chỉ tô một phần."
+        ],
+        "try": [
+          "Mặc định (Tỷ lệ mắc bệnh 0,1%, Tỷ lệ dương tính giả 5%): 90 người dương tính thật, 4.995 người dương tính giả. Trong 100 người dương tính chỉ có 1,8 người bệnh.",
+          "Kéo \"Tỷ lệ mắc bệnh\" lên 1%: 900 so với 4.950, P(bệnh | dương tính) = 15,4%. Lên 5%: 48,6%. Lên 20%: 81,8%. Cùng một xét nghiệm, ý nghĩa của kết quả dương tính phụ thuộc bệnh phổ biến tới đâu.",
+          "Giữ 0,1% và kéo \"Tỷ lệ dương tính giả\" về 1%: 90 so với 999, P = 8,3%. Khi bệnh hiếm, giảm báo động giả quan trọng hơn tăng độ nhạy."
+        ],
+        "explain": [
+          "Trực giác nhầm vì trộn hai câu hỏi. Độ nhạy 90% là P(dương tính | bệnh): trong số người bệnh, bao nhiêu ra dương tính. Câu cần hỏi là P(bệnh | dương tính): trong số người dương tính, bao nhiêu có bệnh. Hai câu có mẫu số khác nhau, như ở bài Xác suất có điều kiện.",
+          "Báo động giả áp đảo vì nhóm không bệnh quá đông. 5% của 99.900 người là 4.995, gấp 55 lần 90 người bệnh được phát hiện. Mẫu số của câu hỏi gồm cả hai nhóm.",
+          "Định lý Bayes ghi lại đúng phép đếm ấy: P(bệnh | +) = P(+ | bệnh)·P(bệnh) / P(+). Tử số là nhánh cam. Mẫu số P(+) tính bằng công thức xác suất toàn phần: nhánh cam cộng nhánh xanh dương.",
+          "P(bệnh) trước khi xét nghiệm gọi là xác suất tiên nghiệm (prior). P(bệnh | +) sau khi biết kết quả gọi là xác suất hậu nghiệm (posterior). Prior càng nhỏ, càng cần bằng chứng mạnh để posterior lên cao."
+        ],
+        "example": [
+          "Trong 100.000 người: 100.000 × 0,1% = 100 người bệnh, 99.900 người không bệnh.",
+          "Dương tính thật: 100 × 90% = 90. Dương tính giả: 99.900 × 5% = 4.995.",
+          "Tổng số người dương tính: 90 + 4.995 = 5.085.",
+          "P(bệnh | dương tính) = 90 / 5.085 = 1,77%.",
+          "Bằng công thức: 0,9 × 0,001 / (0,9 × 0,001 + 0,05 × 0,999) = 0,0009 / 0,05085 = 0,0177."
+        ],
+        "detail": [
+          "Định lý Bayes: P(A | B) = P(B | A)·P(A) / P(B), với P(B) > 0. Mẫu số theo xác suất toàn phần: P(B) = P(B | A)·P(A) + P(B | Aᶜ)·P(Aᶜ).",
+          "Tên gọi trong xét nghiệm: độ nhạy = P(+ | bệnh); độ đặc hiệu (specificity) = P(− | không bệnh) = 1 − tỷ lệ dương tính giả; giá trị tiên đoán dương (PPV) = P(bệnh | +). Trong học máy, độ nhạy là recall và PPV là precision.",
+          "Dạng odds: odds hậu nghiệm = odds tiên nghiệm × tỷ số khả dĩ (likelihood ratio). Ở đây LR = 0,9 / 0,05 = 18; odds tiên nghiệm 1 : 999; odds hậu nghiệm 18 : 999, tức xác suất 18 / 1.017 ≈ 1,77%.",
+          "Xét nghiệm lần hai, độc lập có điều kiện với lần một: posterior 1,77% trở thành prior mới. Dương tính lần nữa đưa xác suất lên khoảng 24,5%.",
+          "Casscells, Schoenberger và Graboys (1978) hỏi sinh viên và nhân viên một trường y câu tương tự (bệnh 1/1.000, dương tính giả 5%). Câu trả lời phổ biến nhất là 95%; đáp án đúng khoảng 2%."
+        ],
+        "use": [
+          "Precision của một bộ phân loại phụ thuộc tỷ lệ lớp dương trong dữ liệu. Bộ lọc spam hay mô hình phát hiện gian lận giữ nguyên recall và tỷ lệ báo nhầm, nhưng đưa sang nơi có ít trường hợp dương hơn thì precision giảm mạnh.",
+          "Đánh giá mô hình trên tập đã cân bằng lớp (50/50) cho precision cao hơn nhiều so với lúc chạy thật; tính lại precision với tỷ lệ lớp thật.",
+          "Naive Bayes, lọc spam và suy luận Bayes (chương Suy luận Bayes) dùng cùng công thức cập nhật prior thành posterior."
+        ],
+        "question": "Giữ độ nhạy 90% và dương tính giả 5%. Ở một phòng khám chuyên khoa, 20% người đến khám có bệnh. Một người dương tính thì khả năng có bệnh là bao nhiêu?",
+        "answer": [
+          "Trong 1.000 người: 200 người bệnh, 180 dương tính thật; 800 người không bệnh, 40 dương tính giả.",
+          "P(bệnh | +) = 180 / 220 ≈ 81,8%. Cùng xét nghiệm, nhưng prior 20% thay vì 0,1% nên kết quả dương tính đáng tin hơn nhiều."
+        ],
+        "tags": "bayes prior posterior base rate PPV precision screening",
         "focus": true
       }
     ]
@@ -190,81 +599,364 @@
         "id": "random-variable",
         "name": "Random Variable, Bernoulli & PMF",
         "vi": "Biến ngẫu nhiên, Bernoulli và hàm khối xác suất",
-        "line": "Bernoulli gán 1 cho thành công và 0 cho kết quả còn lại.",
-        "detail": "P(X=1)=p và P(X=0)=1−p. Hai cột tạo toàn bộ PMF và cộng lại bằng 1. Tổng các Bernoulli độc lập cùng p có phân phối Binomial.",
-        "use": "Nhãn nhị phân và lượt chuyển đổi bắt đầu từ Bernoulli. Logistic Regression cho p phụ thuộc đặc trưng.",
-        "question": "Đổi định nghĩa thành công thành thất bại thì p đổi ra sao?",
-        "answer": "p mới bằng 1−p cũ.",
-        "tags": "discrete RV indicator",
+        "line": "Biến ngẫu nhiên gán một con số cho mỗi kết quả; Bernoulli là biến chỉ nhận 1 (thành công) hoặc 0, với P(X = 1) = p.",
+        "problem": [
+          "Một khách mở trang sản phẩm. Khách hoặc bấm nút \"Mua\", hoặc rời đi. Theo số liệu cũ, 35% khách bấm Mua.",
+          "Để tính toán, ta đổi kết quả thành số: X = 1 nếu khách bấm Mua, X = 0 nếu không. X là một biến ngẫu nhiên (random variable): một con số chưa biết trước, phụ thuộc vào kết quả ngẫu nhiên. Câu hỏi: X nhận mỗi giá trị với xác suất bao nhiêu, và trung bình của X nghĩa là gì?"
+        ],
+        "read": [
+          "Trục ngang là giá trị X có thể nhận: 0 và 1. Trục dọc là xác suất, tính bằng %.",
+          "Cột xám là P(X = 0), khách không mua. Cột xanh là P(X = 1), khách bấm Mua. Số trên mỗi cột là chiều cao của nó; hai cột luôn cộng lại bằng 100%.",
+          "Nét đứt cam đánh dấu E[X], kỳ vọng của X. Nó nằm giữa 0 và 1, đúng tại vị trí p."
+        ],
+        "try": [
+          "Mặc định p = 35%: cột X = 0 cao 65%, cột X = 1 cao 35%. E[X] = 0,35, Var(X) = 0,2275.",
+          "Kéo \"Xác suất bấm Mua p\" lên 50%: hai cột bằng nhau, E[X] ở chính giữa, Var(X) đạt lớn nhất 0,25. Đây là lúc khó đoán kết quả nhất.",
+          "Kéo p về 0 hoặc 100%: một cột biến mất, Var(X) = 0. Không còn gì ngẫu nhiên."
+        ],
+        "explain": [
+          "Hai cột là toàn bộ hàm khối xác suất (PMF, probability mass function) của X: danh sách mọi giá trị X có thể nhận, kèm xác suất của từng giá trị. Các xác suất luôn cộng lại bằng 1.",
+          "Kỳ vọng E[X] là trung bình các giá trị, mỗi giá trị nhân trọng số là xác suất của nó: E[X] = 0 × (1 − p) + 1 × p = p. Đặt hai cột lên một thanh cân thì E[X] là điểm thăng bằng.",
+          "Với biến 0/1, trung bình của nhiều lần quan sát chính là tỷ lệ số 1: 1.000 khách với 350 lần bấm Mua cho trung bình 0,35. Vì vậy tỷ lệ chuyển đổi cũng là một trung bình.",
+          "Phương sai Var(X) = p(1 − p) đo độ khó đoán: bằng 0 khi kết quả chắc chắn, lớn nhất khi p = 0,5."
+        ],
+        "example": [
+          "P(X = 1) = 0,35, P(X = 0) = 1 − 0,35 = 0,65. Tổng bằng 1.",
+          "E[X] = 0 × 0,65 + 1 × 0,35 = 0,35.",
+          "E[X²] = 0² × 0,65 + 1² × 0,35 = 0,35, vì 0² = 0 và 1² = 1.",
+          "Var(X) = E[X²] − (E[X])² = 0,35 − 0,1225 = 0,2275. Độ lệch chuẩn √0,2275 ≈ 0,477."
+        ],
+        "detail": [
+          "X ~ Bernoulli(p): P(X = 1) = p, P(X = 0) = 1 − p, với 0 ≤ p ≤ 1. Viết gọn: P(X = x) = pˣ(1 − p)¹⁻ˣ với x ∈ {0, 1}.",
+          "E[X] = p, Var(X) = p(1 − p), lớn nhất bằng 0,25 tại p = 0,5.",
+          "Biến chỉ báo (indicator) 1_A của biến cố A là một Bernoulli với p = P(A), và E[1_A] = P(A). Mẹo này biến một bài toán đếm thành bài toán kỳ vọng.",
+          "Tổng n biến Bernoulli độc lập cùng p có phân phối nhị thức Binomial(n, p) (bài tiếp theo).",
+          "Đổi nhãn thành công và thất bại thì X mới = 1 − X cũ: p mới = 1 − p cũ, phương sai giữ nguyên."
+        ],
+        "use": [
+          "Nhãn nhị phân trong bài toán phân loại (spam hay không, mua hay không, bệnh hay không) là biến Bernoulli. Logistic Regression mô hình hóa p như một hàm của các đặc trưng.",
+          "Log loss (binary cross-entropy) chính là âm log-likelihood của mô hình Bernoulli."
+        ],
+        "question": "Tung một xúc xắc công bằng. X = 1 nếu ra mặt 6, X = 0 nếu không. Tính E[X] và Var(X).",
+        "answer": [
+          "p = 1/6, nên E[X] = 1/6 ≈ 0,167.",
+          "Var(X) = (1/6) × (5/6) = 5/36 ≈ 0,139."
+        ],
+        "tags": "discrete RV indicator Bernoulli PMF",
         "focus": false
       },
       {
         "id": "binomial",
         "name": "Binomial Distribution",
         "vi": "Phân phối nhị thức",
-        "line": "Mỗi cột là xác suất có đúng k lần thành công trong n phép thử độc lập với cùng p.",
-        "detail": "Biến ngẫu nhiên K đếm số lần thành công. Một thứ tự cụ thể có k lần thành công mang xác suất pᵏ(1−p)ⁿ⁻ᵏ. Nhân với số cách đặt k lần thành công vào n vị trí để được P(K = k). Tổng chiều cao các cột PMF bằng 1.",
-        "use": "Mô hình hóa số chuyển đổi trong n phiên độc lập cùng tỷ lệ chuyển đổi. Người dùng quay lại nhiều lần hoặc xác suất mỗi phiên khác nhau có thể làm giả định nhị thức không còn phù hợp.",
-        "question": "Với n = 2 và p = 0,5, cột K = 1 cao bao nhiêu?",
-        "answer": "0,5. Hai chuỗi thành công–thất bại và thất bại–thành công đều có xác suất 0,25.",
+        "line": "Số lần thành công trong n lượt độc lập cùng xác suất p có phân phối nhị thức: P(K = k) = C(n, k)·pᵏ(1 − p)ⁿ⁻ᵏ.",
+        "problem": [
+          "Tiếp ví dụ bài trước: mỗi khách mở trang sản phẩm bấm Mua với xác suất 35%, các khách độc lập với nhau. Hôm nay có 12 khách.",
+          "K là số khách bấm Mua trong 12 người, có thể là 0, 1, …, 12. Câu hỏi: khả năng có đúng 4 người mua là bao nhiêu? Giá trị nào của K hay gặp nhất?"
+        ],
+        "read": [
+          "Trục ngang là số người mua k, từ 0 tới n. Trục dọc là P(K = k), tính bằng %.",
+          "Mỗi cột xanh là xác suất có đúng k người mua. Các cột cộng lại bằng 100%.",
+          "Cột cam là cột cao nhất (giá trị hay gặp nhất, gọi là mode); số trên nó là chiều cao. Hai cột cao bằng nhau thì cả hai cùng tô cam."
+        ],
+        "try": [
+          "Mặc định n = 12, p = 35%: cột cao nhất ở k = 4, cao 23,7%. Kỳ vọng np = 4,2.",
+          "Kéo \"Xác suất mua p\" lên 50%: các cột đối xứng quanh k = 6, cột cao nhất 22,6%.",
+          "Kéo \"Số khách n\" lên 32 (p = 35%): cột cao nhất ở k = 11, chỉ còn 14,7%. Có nhiều giá trị có thể xảy ra hơn nên mỗi giá trị riêng hiếm hơn, và hình dạng gần giống đường chuông.",
+          "Kéo p về 0 hoặc 100%: chỉ còn một cột 100%."
+        ],
+        "explain": [
+          "Xét một thứ tự cụ thể, ví dụ 4 khách đầu mua, 8 khách sau không mua. Vì các khách độc lập, xác suất của thứ tự ấy là tích: 0,35⁴ × 0,65⁸.",
+          "Mọi thứ tự khác có đúng 4 người mua đều có cùng xác suất đó. Số thứ tự như vậy là số cách chọn 4 vị trí trong 12: C(12, 4) = 495 (bài Quy tắc đếm, hoán vị và tổ hợp).",
+          "Cộng lại: P(K = 4) = C(12, 4) × 0,35⁴ × 0,65⁸. Công thức chung: P(K = k) = C(n, k)·pᵏ(1 − p)ⁿ⁻ᵏ.",
+          "K là tổng của 12 biến Bernoulli, mỗi khách một biến 0/1. Vì vậy E[K] = 12 × 0,35 = 4,2: trung bình mỗi khách góp 0,35 lượt mua."
+        ],
+        "example": [
+          "Một thứ tự cụ thể có 4 người mua: 0,35⁴ × 0,65⁸ = 0,015006 × 0,031864 = 0,00047817.",
+          "Số thứ tự: C(12, 4) = (12 × 11 × 10 × 9) / (4 × 3 × 2 × 1) = 11.880 / 24 = 495.",
+          "P(K = 4) = 495 × 0,00047817 = 0,2367, tức 23,7%, khớp cột cam.",
+          "P(K = 0) = 0,65¹² ≈ 0,0057. Xác suất có ít nhất một người mua là 1 − 0,0057 = 0,9943."
+        ],
+        "detail": [
+          "K ~ Binomial(n, p) khi K đếm số thành công trong n lượt thử với ba điều kiện: mỗi lượt chỉ có hai kết quả, cùng xác suất thành công p, các lượt độc lập. Số lượt n cố định từ trước.",
+          "PMF: P(K = k) = C(n, k)·pᵏ(1 − p)ⁿ⁻ᵏ, k = 0, 1, …, n. Các cột cộng lại bằng 1 theo khai triển nhị thức (p + (1 − p))ⁿ = 1.",
+          "E[K] = np, Var(K) = np(1 − p). Mode là ⌊(n + 1)p⌋; khi (n + 1)p là số nguyên thì có hai mode bằng nhau, (n + 1)p − 1 và (n + 1)p.",
+          "Khi np(1 − p) đủ lớn (thường lấy từ khoảng 10), Binomial gần phân phối chuẩn. Khi n lớn, p nhỏ và np vừa phải, nó gần Poisson với λ = np."
+        ],
+        "use": [
+          "Số lượt mua trong n lượt truy cập, số email spam trong một lô, số câu mô hình trả lời đúng trên n mẫu test: đều mô hình hóa được bằng Binomial nếu các lượt độc lập và cùng p.",
+          "Khoảng tin cậy và kiểm định cho tỷ lệ (bài Ước lượng tỷ lệ và khoảng Wilson, bài Thử nghiệm A/B) dựa trên phân phối này.",
+          "Một người truy cập nhiều lần, hoặc p khác nhau giữa các nhóm khách, làm phương sai thật lớn hơn np(1 − p) (overdispersion, phân tán vượt mức); khi ấy cần mô hình khác như Beta-Binomial."
+        ],
+        "question": "Tung một đồng xu công bằng 4 lần. Xác suất ra đúng 2 mặt ngửa là bao nhiêu?",
+        "answer": [
+          "Mỗi thứ tự cụ thể, ví dụ Ngửa-Ngửa-Sấp-Sấp, có xác suất 0,5⁴ = 1/16.",
+          "Có C(4, 2) = 6 thứ tự có đúng 2 mặt ngửa, nên P(K = 2) = 6/16 = 0,375."
+        ],
+        "tags": "binomial nCk successes trials conversion",
         "focus": true
       },
       {
         "id": "expectation-variance",
         "name": "Expectation & Variance",
         "vi": "Kỳ vọng và phương sai",
-        "line": "Kỳ vọng đánh dấu tâm trung bình, còn phương sai đo độ phân tán quanh tâm.",
-        "detail": "Kỳ vọng là trung bình có trọng số xác suất. Phương sai là kỳ vọng của bình phương khoảng cách tới tâm. Với K nhị thức, E[K] = np và Var(K) = np(1−p). Dải tô kéo dài một độ lệch chuẩn quanh tâm, với độ lệch chuẩn bằng căn phương sai. Dải này không mang một xác suất cố định.",
-        "use": "Kỳ vọng đi vào expected loss. Độ lệch chuẩn có cùng đơn vị với dữ liệu và được dùng trong standardization. Ước lượng trung bình và độ lệch chuẩn từ tập train.",
-        "question": "Với cùng n, p = 0,1 và p = 0,9 tạo hai phân phối giống nhau về đại lượng nào?",
-        "answer": "Phương sai bằng nhau vì p(1−p) bằng nhau. Kỳ vọng thay đổi từ 0,1n sang 0,9n.",
+        "line": "Kỳ vọng là điểm cân bằng của phân phối; phương sai là trung bình của bình phương khoảng cách tới điểm ấy, đo độ phân tán.",
+        "problem": [
+          "Tung một đồng xu 14 lần; K là số mặt ngửa. Với đồng xu công bằng (p = 50%), K có thể từ 0 tới 14.",
+          "Câu hỏi: nếu lặp lại thí nghiệm rất nhiều lần, trung bình K bằng bao nhiêu? Mỗi lần, K thường lệch khỏi trung bình bao xa? Hai số trả lời là kỳ vọng E[K] và độ lệch chuẩn SD(K)."
+        ],
+        "read": [
+          "Trục ngang là số mặt ngửa k. Trục dọc là P(K = k), tính bằng %. Cột xanh là xác suất từng giá trị.",
+          "Vạch cam là kỳ vọng E[K] = np.",
+          "Dải xanh dương trải từ E[K] − SD tới E[K] + SD, với SD = √Var(K).",
+          "Readout \"P(K trong dải)\" là tổng các cột nằm trong dải."
+        ],
+        "try": [
+          "Mặc định n = 14, p = 50%: E[K] = 7, Var(K) = 3,5, SD = 1,87. Dải từ 5,13 tới 8,87 chứa k = 6, 7, 8, tổng 57,6%.",
+          "Kéo \"Xác suất ngửa p\" về 10%: E[K] = 1,4, SD = 1,12, dải hẹp lại. Kéo lên 90%: E[K] = 12,6 nhưng SD vẫn 1,12, vì p(1 − p) bằng nhau.",
+          "Đặt lại p = 50% và kéo n lên 32: E[K] = 16, SD = 2,83. n tăng gấp 2,3 lần nhưng SD chỉ tăng 1,5 lần, vì SD tăng theo √n.",
+          "Theo dõi P(K trong dải) qua ba lần thử: 57,6%, 61,3%, 62,3%. Dải một SD không chứa một tỷ lệ cố định; con số 68% chỉ đúng với phân phối chuẩn."
+        ],
+        "explain": [
+          "Kỳ vọng E[K] là trung bình các giá trị, mỗi giá trị nhân xác suất của nó: E[K] = Σ k·P(K = k). Lặp lại thí nghiệm nhiều lần, trung bình các kết quả tiến về E[K] (bài Luật số lớn).",
+          "Phương sai Var(K) = E[(K − E[K])²]: lấy khoảng cách tới tâm, bình phương để bỏ dấu và phạt nặng khoảng cách lớn, rồi lấy trung bình theo xác suất. Đơn vị của nó là bình phương đơn vị của K, nên ta thường đọc SD = √Var(K), cùng đơn vị với K.",
+          "K là tổng của 14 biến Bernoulli độc lập. Kỳ vọng của tổng là tổng các kỳ vọng: 14 × p. Phương sai của tổng các biến độc lập là tổng các phương sai: 14 × p(1 − p).",
+          "Trên hình: vạch cam là điểm thăng bằng của các cột, dải xanh dương là độ rộng điển hình của phân phối."
+        ],
+        "example": [
+          "E[K] = np = 14 × 0,5 = 7.",
+          "Var(K) = np(1 − p) = 14 × 0,5 × 0,5 = 3,5. SD = √3,5 = 1,87.",
+          "Dải từ 7 − 1,87 = 5,13 tới 7 + 1,87 = 8,87, chứa k = 6, 7, 8.",
+          "P(K = 6) = P(K = 8) = C(14, 6) / 2¹⁴ = 3.003 / 16.384 = 0,1833; P(K = 7) = 3.432 / 16.384 = 0,2095.",
+          "Tổng trong dải: (3.003 + 3.432 + 3.003) / 16.384 = 9.438 / 16.384 = 57,6%."
+        ],
+        "detail": [
+          "Biến rời rạc: E[X] = Σ x·P(X = x). Var(X) = E[(X − μ)²] = E[X²] − (E[X])², với μ = E[X].",
+          "Tuyến tính: E[aX + b] = aE[X] + b và E[X + Y] = E[X] + E[Y], luôn đúng kể cả khi X, Y phụ thuộc. Var(aX + b) = a²Var(X).",
+          "Var(X + Y) = Var(X) + Var(Y) + 2Cov(X, Y); bằng tổng hai phương sai khi X, Y độc lập (chỉ cần không tương quan).",
+          "Binomial(n, p): E = np, Var = np(1 − p). Bernoulli là trường hợp n = 1.",
+          "Xác suất trong dải μ ± σ phụ thuộc phân phối: 68,27% với phân phối chuẩn. Bất đẳng thức Chebyshev chỉ bảo đảm ít nhất 1 − 1/k² nằm trong μ ± kσ với k > 1 (bài Bất đẳng thức Markov và Chebyshev)."
+        ],
+        "use": [
+          "Kỳ vọng là nền của expected loss (tổn thất kỳ vọng) mà mô hình học máy cực tiểu hóa, và của giá trị kỳ vọng khi so các quyết định.",
+          "Standardization (chuẩn hóa z) trừ mean rồi chia SD, ước lượng từ tập train, để các đặc trưng có cùng thang đo.",
+          "Phương sai của tổng các biến độc lập cộng lại được; đó là lý do sai số chuẩn của trung bình mẫu là σ/√n."
+        ],
+        "question": "Với cùng n, p = 0,1 và p = 0,9 tạo hai phân phối giống nhau ở đại lượng nào, khác nhau ở đại lượng nào?",
+        "answer": [
+          "Phương sai bằng nhau, vì 0,1 × 0,9 = 0,9 × 0,1. Với n = 14, Var(K) = 1,26 ở cả hai.",
+          "Kỳ vọng khác nhau: 0,1n = 1,4 và 0,9n = 12,6. Hai phân phối là ảnh gương của nhau qua k = n/2."
+        ],
+        "tags": "expectation variance standard deviation mean spread",
         "focus": true
       },
       {
         "id": "waiting-counts",
         "name": "Geometric & Negative Binomial",
         "vi": "Phân phối hình học và nhị thức âm",
-        "line": "Đếm số lần thử cần chờ tới lần thành công thứ r.",
-        "detail": "K đếm cả lần thử thành công cuối. P(K=k)=C(k−1,r−1)pʳ(1−p)ᵏ⁻ʳ với các lượt độc lập cùng p và k≥r. Khi r=1, đây là Geometric. Đuôi quá khung vẽ được báo riêng.",
-        "use": "Mô hình số lần retry. Một tham số hóa Negative Binomial khác dùng cho dữ liệu đếm có variance lớn hơn mean.",
-        "question": "r=1 và p=0,2. Xác suất thành công đầu ở lần 3?",
-        "answer": "0,8²×0,2=0,128.",
-        "tags": "retry waiting",
+        "line": "Đếm số lượt thử tới lần thành công thứ r: r = 1 là phân phối hình học, r > 1 là nhị thức âm; trung bình cần r/p lượt.",
+        "problem": [
+          "Một người tập ném bóng rổ. Mỗi cú vào rổ với xác suất 25%, các cú độc lập với nhau. Người đó ném cho tới khi vào rổ lần đầu thì dừng.",
+          "K là số cú đã ném, tính cả cú vào rổ. Câu hỏi: K hay nhận giá trị nào? Trung bình cần bao nhiêu cú? Khả năng phải ném hơn 10 cú là bao nhiêu?",
+          "Bài toán tổng quát hơn: ném cho tới khi vào rổ đủ r lần."
+        ],
+        "read": [
+          "Trục ngang là số cú ném k. Trục dọc là P(K = k): xác suất cú thứ k đúng là lần vào rổ thứ r, tính bằng %.",
+          "Cột xanh là xác suất từng giá trị. Trục ngang tự kéo dài tới khi các cột đã vẽ chiếm ít nhất 99% xác suất (tối đa 80 cú); phần còn lại ghi ở readout \"Ngoài khung\".",
+          "Nét đứt cam là kỳ vọng E[K] = r/p."
+        ],
+        "try": [
+          "Mặc định p = 25%, r = 1: cột cao nhất ở k = 1 (25%), mỗi cột sau bằng 75% cột trước. E[K] = 4. Khung vẽ tới 17 cú, phần ngoài khung 0,8%.",
+          "Kéo \"Số lần vào rổ cần r\" lên 3: E[K] = 12, đỉnh dời sang phải và hình bớt lệch. P(K = 3) = 0,25³ = 1,6%: ba cú đầu đều vào.",
+          "Đặt r = 1 và kéo \"Xác suất vào rổ mỗi cú p\" lên 50%: E[K] = 2, P(K = 3) = 12,5%. Kéo p về 10%: trung bình cần 10 cú và đuôi phải rất dài."
+        ],
+        "explain": [
+          "Để lần vào rổ đầu tiên là cú thứ k, cần k − 1 cú trượt rồi một cú vào: P(K = k) = (1 − p)ᵏ⁻¹·p. Mỗi cột bằng cột trước nhân 0,75. Đây là phân phối hình học (Geometric).",
+          "Cột cao nhất luôn ở k = 1, dù p nhỏ, vì mỗi giá trị lớn hơn cần thêm một cú trượt. Nhưng xác suất trải ra rất nhiều giá trị, nên trung bình 1/p = 4 cú nằm xa đỉnh.",
+          "Với r lần vào rổ: cú thứ k phải vào, và trong k − 1 cú trước có đúng r − 1 cú vào, xếp theo C(k − 1, r − 1) cách. Đây là phân phối nhị thức âm (Negative Binomial).",
+          "Phân phối hình học không có trí nhớ (memoryless): đã trượt 5 cú thì số cú còn phải ném có đúng phân phối như lúc mới bắt đầu. Các cú trượt trước không làm cú sau dễ vào hơn."
+        ],
+        "example": [
+          "p = 0,25, r = 1: P(K = 1) = 0,25; P(K = 2) = 0,75 × 0,25 = 0,1875; P(K = 3) = 0,75² × 0,25 = 0,1406.",
+          "P(K > 10) = 0,75¹⁰ ≈ 0,056: phải trượt cả 10 cú đầu.",
+          "E[K] = 1/p = 4 cú.",
+          "r = 2, p = 0,25, tính P(K = 5): cú thứ 5 vào và 4 cú trước có đúng 1 cú vào. C(4, 1) × 0,25² × 0,75³ = 4 × 0,0625 × 0,4219 = 0,1055."
+        ],
+        "detail": [
+          "Hình học (đếm cả lần thành công): P(K = k) = (1 − p)ᵏ⁻¹p, k = 1, 2, …; E[K] = 1/p, Var(K) = (1 − p)/p². P(K > k) = (1 − p)ᵏ.",
+          "Nhị thức âm: P(K = k) = C(k − 1, r − 1)·pʳ(1 − p)ᵏ⁻ʳ, k = r, r + 1, …; E[K] = r/p, Var(K) = r(1 − p)/p². K là tổng của r biến hình học độc lập.",
+          "Một quy ước khác đếm số lần thất bại trước lần thành công (bắt đầu từ 0), nên kỳ vọng nhỏ hơn r. scipy.stats.geom đếm cả lần thành công; scipy.stats.nbinom đếm số thất bại. Đọc kỹ tài liệu trước khi dùng.",
+          "Điều kiện: các lượt độc lập và cùng p. Người ném mệt dần hay quen tay làm p thay đổi, mô hình không còn đúng."
+        ],
+        "use": [
+          "Số lần gửi lại một yêu cầu qua mạng cho tới khi thành công (retry), số lần hiển thị quảng cáo cho tới cú nhấp đầu tiên, số lượt chơi cho tới khi thắng.",
+          "Một cách tham số hóa khác của Negative Binomial (theo trung bình và mức phân tán) dùng cho dữ liệu đếm có phương sai lớn hơn trung bình, thay cho Poisson trong hồi quy dữ liệu đếm."
+        ],
+        "question": "Tung một xúc xắc cho tới khi ra mặt 6. Xác suất lần đầu ra 6 là ở lần tung thứ 3? Trung bình cần tung bao nhiêu lần?",
+        "answer": [
+          "Cần hai lần không ra 6 rồi một lần ra 6: (5/6)² × 1/6 = 25/216 ≈ 0,116.",
+          "E[K] = 1/p = 6 lần."
+        ],
+        "tags": "retry waiting geometric negative binomial memoryless",
         "focus": false
       },
       {
         "id": "hypergeometric",
         "name": "Hypergeometric Distribution",
         "vi": "Phân phối siêu bội",
-        "line": "Khi rút không hoàn lại, mỗi lần lấy có thể đổi tỷ lệ thành công còn lại.",
-        "detail": "Với N=30, m phần tử thành công, mẫu n và k thành công, có C(m,k)C(N−m,n−k) mẫu thuận lợi trong C(N,n) mẫu. Binomial cùng tỷ lệ m/N được vẽ nét đứt để so.",
-        "use": "Kiểm batch hữu hạn. Cùng mô hình xuất hiện trong Fisher exact test với tổng hàng và cột cố định.",
-        "question": "Nếu rút hết cả 30 phần tử, K còn dao động không?",
-        "answer": "Không. K luôn bằng m.",
-        "tags": "without replacement Fisher",
+        "line": "Rút không trả lại từ một hộp hữu hạn thì mỗi lần rút làm đổi tỷ lệ còn lại; số thành công có phân phối siêu bội, hẹp hơn nhị thức.",
+        "problem": [
+          "Một hộp có 30 viên bi: 8 viên đỏ và 22 viên trắng. Rút ngẫu nhiên 15 viên, không bỏ viên nào trở lại hộp. K là số bi đỏ rút được.",
+          "Câu hỏi: K hay nhận giá trị nào, và dao động bao nhiêu? So với cách rút có trả lại (rút xong bỏ bi lại, nên lần nào cũng có 8/30 cơ hội ra đỏ), kết quả khác ở đâu?"
+        ],
+        "read": [
+          "Trục ngang là số bi đỏ k. Trục dọc là P(K = k), tính bằng %.",
+          "Cột xanh: rút không trả lại (phân phối siêu bội, hypergeometric).",
+          "Chấm cam nối nét đứt: rút có trả lại, cùng số lần rút và cùng tỷ lệ đỏ m/30 (phân phối nhị thức).",
+          "Hai cách có cùng trung bình; readout so độ lệch chuẩn (SD) của hai cách."
+        ],
+        "try": [
+          "Mặc định m = 8, n = 15: cả hai cách có E[K] = 4. Không trả lại có SD 1,23, có trả lại có SD 1,71. Cột xanh cao và hẹp hơn đường cam.",
+          "Kéo \"Số bi rút ra n\" về 5: SD 0,92 so với 0,99. Rút ít so với cỡ hộp thì hai cách gần như nhau.",
+          "Kéo n lên 25: SD không trả lại còn 0,92, có trả lại là 2,21. Kéo n lên 30 (rút hết hộp): K luôn bằng 8, SD bằng 0."
+        ],
+        "explain": [
+          "Rút không trả lại, mỗi viên đỏ đã ra làm hộp còn ít đỏ hơn, nên lần sau khó ra đỏ hơn; mỗi viên trắng đã ra làm lần sau dễ ra đỏ hơn. Hộp tự kéo kết quả về gần tỷ lệ 8/30, nên K ít dao động hơn.",
+          "Đếm: có C(30, 15) cách chọn 15 viên từ 30, đồng khả năng. Số cách có đúng k viên đỏ là C(8, k) × C(22, 15 − k): chọn k viên trong 8 viên đỏ, phần còn lại trong 22 viên trắng. Chia hai số được P(K = k).",
+          "Kỳ vọng không đổi: xét riêng từng lần rút, khả năng ra đỏ vẫn là 8/30, nên E[K] = 15 × 8/30 = 4 ở cả hai cách.",
+          "Phương sai nhân thêm hệ số hiệu chỉnh hữu hạn (N − n)/(N − 1) = 15/29 ≈ 0,52. Rút càng gần hết hộp, hệ số càng gần 0."
+        ],
+        "example": [
+          "Tổng số cách chọn 15 viên: C(30, 15) = 155.117.520.",
+          "Số cách có đúng 4 viên đỏ: C(8, 4) × C(22, 11) = 70 × 705.432 = 49.380.240.",
+          "P(K = 4) = 49.380.240 / 155.117.520 = 0,318. Rút có trả lại thì P(K = 4) = C(15, 4) × (8/30)⁴ × (22/30)¹¹ = 0,228.",
+          "Var có trả lại = 15 × (8/30) × (22/30) = 2,93, SD 1,71. Var không trả lại = 2,93 × 15/29 = 1,52, SD 1,23."
+        ],
+        "detail": [
+          "Hộp N phần tử, m phần tử thành công, rút n không trả lại: P(K = k) = C(m, k)·C(N − m, n − k) / C(N, n), với max(0, n − (N − m)) ≤ k ≤ min(n, m).",
+          "E[K] = n·m/N. Var(K) = n·(m/N)·(1 − m/N)·(N − n)/(N − 1). Thừa số cuối là hệ số hiệu chỉnh tổng thể hữu hạn (finite population correction).",
+          "Khi n nhỏ so với N (thường lấy n/N dưới 5–10%), siêu bội gần Binomial(n, m/N).",
+          "Hình cố định N = 30 để thấy rõ hiệu ứng."
+        ],
+        "use": [
+          "Kiểm tra chất lượng một lô hàng hữu hạn: rút n sản phẩm, đếm số hàng lỗi; xác suất chấp nhận lô tính bằng phân phối này.",
+          "Fisher's exact test cho bảng 2 × 2 (bài Kiểm định chi bình phương và Fisher chính xác) dùng phân phối siêu bội khi cố định tổng hàng và tổng cột. Phân tích làm giàu tập gen (gene set enrichment) dùng cùng phép đếm."
+        ],
+        "question": "Nếu rút hết cả 30 viên thì K còn dao động không? Hệ số hiệu chỉnh khi đó bằng bao nhiêu?",
+        "answer": [
+          "Không. Rút hết hộp thì chắc chắn được đủ m viên đỏ, K = m.",
+          "Hệ số (N − n)/(N − 1) = (30 − 30)/29 = 0, nên Var(K) = 0, khớp SD 0,00 ở readout."
+        ],
+        "tags": "without replacement Fisher hypergeometric finite population",
         "focus": false
       },
       {
         "id": "poisson",
         "name": "Poisson Distribution",
         "vi": "Phân phối Poisson",
-        "line": "Poisson mô hình số sự kiện trong một khoảng, với mean và variance cùng bằng λ.",
-        "detail": "P(K=k)=e⁻λ λᵏ/k!. Trong Poisson process tốc độ không đổi, λ bằng tốc độ nhân exposure. Đuôi ngoài khung được tính riêng.",
-        "use": "Dùng cho số sự kiện trên exposure. Khi variance vượt mean đáng kể, xem lại giả định hoặc thử Negative Binomial.",
-        "question": "Tốc độ 4 sự kiện/giờ thì λ trong 30 phút bằng bao nhiêu?",
-        "answer": "2 khi tốc độ giữ nguyên.",
-        "tags": "rate counts exposure",
+        "line": "Số sự kiện xảy ra ngẫu nhiên với tốc độ không đổi trong một khoảng thời gian có phân phối Poisson; trung bình và phương sai cùng bằng λ.",
+        "problem": [
+          "Một quán cà phê đón trung bình 4 khách mỗi 10 phút vào buổi chiều. Khách đến độc lập với nhau, không theo lịch hẹn.",
+          "Quầy pha chế phục vụ kịp tối đa 6 khách trong 10 phút. Câu hỏi: trong một khoảng 10 phút bất kỳ, khả năng có hơn 6 khách là bao nhiêu? Khả năng không có khách nào là bao nhiêu?",
+          "Số khách K trong 10 phút là một số đếm 0, 1, 2, … không có giới hạn trên rõ ràng. Phân phối Poisson mô tả loại số đếm này."
+        ],
+        "read": [
+          "Trục ngang là số khách k trong 10 phút. Trục dọc là P(K = k), tính bằng %.",
+          "Cột xanh: k ≤ 6, quầy phục vụ kịp. Cột cam: k > 6, quá sức quầy. Tổng chiều cao các cột cam là P(K > 6).",
+          "Nét đứt đen là kỳ vọng E[K] = λ.",
+          "Trục ngang tự kéo dài theo λ để luôn thấy gần hết phân phối."
+        ],
+        "try": [
+          "Mặc định λ = 4: P(K = 0) = 1,8%, P(K > 6) = 11,1%. Cứ khoảng chín khoảng 10 phút thì có một khoảng quầy bị quá tải.",
+          "Kéo λ về 2: P(K > 6) chỉ còn 0,5%, còn P(K = 0) lên 13,5%.",
+          "Kéo λ lên 6: P(K > 6) = 39,4%. Tốc độ khách tăng 1,5 lần mà xác suất quá tải tăng 3,5 lần.",
+          "Kéo λ lên 18: hình gần đối xứng như đường chuông và rộng ra, SD = √18 ≈ 4,2."
+        ],
+        "explain": [
+          "Chia 10 phút thành rất nhiều khoảng nhỏ; mỗi khoảng nhỏ có xác suất rất nhỏ có một khách. Số khách là tổng của rất nhiều biến Bernoulli hiếm, và khi chia càng mịn, phân phối nhị thức ấy tiến tới Poisson.",
+          "P(K = k) = e^(−λ)·λᵏ / k!, với e ≈ 2,718 và k! = 1 × 2 × … × k. Chỉ cần một tham số λ: số sự kiện trung bình trong khoảng đang xét.",
+          "λ tỷ lệ với độ dài khoảng: 4 khách mỗi 10 phút thì λ = 12 cho 30 phút, λ = 2 cho 5 phút.",
+          "Phương sai cũng bằng λ. Nếu số đếm thật có phương sai lớn hơn trung bình nhiều (overdispersion, ví dụ khách đến theo nhóm), Poisson đánh giá thấp khả năng gặp giá trị lớn."
+        ],
+        "example": [
+          "P(K = 0) = e⁻⁴ = 0,0183.",
+          "Mỗi số hạng sau bằng số hạng trước nhân λ/k: P(1) = 0,0183 × 4 = 0,0733; P(2) = 0,0733 × 4/2 = 0,1465; P(3) = 0,1465 × 4/3 = 0,1954; P(4) = 0,1954 × 4/4 = 0,1954; P(5) = 0,1563; P(6) = 0,1042.",
+          "P(K ≤ 6) = 0,0183 + 0,0733 + 0,1465 + 0,1954 + 0,1954 + 0,1563 + 0,1042 ≈ 0,889.",
+          "P(K > 6) = 1 − 0,889 = 0,111, tức 11,1%."
+        ],
+        "detail": [
+          "K ~ Poisson(λ): P(K = k) = e^(−λ)λᵏ / k!, k = 0, 1, 2, …; E[K] = Var(K) = λ.",
+          "Điều kiện (quá trình Poisson): sự kiện đến độc lập, tốc độ không đổi trong khoảng đang xét, hai sự kiện không xảy ra đúng cùng một lúc. Khi ấy số sự kiện trong khoảng dài t có λ = tốc độ × t, và các khoảng không chồng nhau thì độc lập.",
+          "Binomial(n, p) với n lớn, p nhỏ xấp xỉ Poisson(np).",
+          "Tổng hai biến Poisson độc lập là Poisson với λ cộng lại. Thời gian chờ giữa hai sự kiện liên tiếp có phân phối mũ với trung bình 1/tốc độ (bài Phân phối đều, mũ và Gamma).",
+          "Với λ lớn (khoảng từ 20 trở lên), Poisson gần phân phối chuẩn có trung bình λ và phương sai λ."
+        ],
+        "use": [
+          "Mô hình số sự kiện trên một đơn vị phơi nhiễm (exposure): số đơn hàng mỗi giờ, số lỗi trên mỗi nghìn dòng code, số cuộc gọi tới tổng đài. Hồi quy Poisson đặt log(λ) là hàm tuyến tính của các đặc trưng, cộng log(exposure) làm offset.",
+          "Lập kế hoạch nhân sự: chọn năng lực phục vụ sao cho P(K > năng lực) đủ nhỏ.",
+          "Khi phương sai vượt trung bình đáng kể, chuyển sang Negative Binomial."
+        ],
+        "question": "Quán đón trung bình 4 khách mỗi 10 phút. λ cho khoảng 30 phút là bao nhiêu? Xác suất 30 phút trôi qua mà không có khách nào?",
+        "answer": [
+          "λ = 4 × 3 = 12, nếu tốc độ giữ nguyên.",
+          "P(K = 0) = e⁻¹² ≈ 0,000006, gần như không thể. Con số này cũng bằng (e⁻⁴)³: ba khoảng 10 phút liên tiếp đều không có khách."
+        ],
+        "tags": "rate counts exposure Poisson arrivals",
         "focus": false
       },
       {
         "id": "normal-distribution",
         "name": "Normal Distribution",
         "vi": "Phân phối chuẩn",
-        "line": "Kỳ vọng μ dịch chuyển đỉnh, còn độ lệch chuẩn σ điều chỉnh bề rộng của đường chuông.",
-        "detail": "Đường cong là probability density function (PDF). Tổng diện tích bằng 1. Tăng σ làm đường trải rộng và đỉnh thấp đi. Hai mép dải tô tại μ − σ và μ + σ kẹp khoảng 68,27% xác suất với mọi μ và σ > 0 trong mô hình chuẩn.",
-        "use": "Phân phối chuẩn thường dùng để mô hình hóa sai số hoặc xấp xỉ phân phối lấy mẫu. Dữ liệu đếm, lệch mạnh hoặc có đuôi dày có thể cần mô hình khác.",
-        "question": "Tăng σ gấp đôi thì xác suất giữa μ − σ và μ + σ đổi thế nào?",
-        "answer": "Vẫn khoảng 68,27%. Hai đầu mút chuyển ra xa theo đúng tỷ lệ σ.",
+        "line": "Đường chuông chuẩn có tâm μ và bề rộng σ; xác suất là diện tích dưới đường, và các dải μ ± 1σ, 2σ, 3σ luôn chứa 68,27%, 95,45%, 99,73%.",
+        "problem": [
+          "Giả sử chiều cao nam sinh viên của một trường được mô hình hóa bằng phân phối chuẩn với trung bình μ = 170 cm và độ lệch chuẩn σ = 7 cm.",
+          "Câu hỏi: tỷ lệ sinh viên cao từ 163 tới 177 cm là bao nhiêu? Tỷ lệ cao trên 180 cm là bao nhiêu?",
+          "Với một đại lượng liên tục như chiều cao, xác suất cao đúng 170,000… cm bằng 0. Ta chỉ hỏi được xác suất của một khoảng, và câu trả lời là diện tích dưới đường cong."
+        ],
+        "read": [
+          "Trục ngang là chiều cao x (cm). Trục dọc là mật độ xác suất, đơn vị \"xác suất trên 1 cm\".",
+          "Đường xanh là hàm mật độ (PDF, probability density function). Tổng diện tích dưới đường bằng 1.",
+          "Vùng tô xanh nhạt là khoảng μ ± kσ chọn ở \"Dải tô\"; con số ở chân vùng tô là diện tích của nó, tức xác suất rơi vào khoảng.",
+          "Nét đứt đen là trung bình μ, cũng là đỉnh của đường."
+        ],
+        "try": [
+          "Mặc định μ = 170, σ = 7, Dải tô μ ± 1σ: khoảng 163–177 cm chứa 68,27%. P(X > 180 cm) = 7,7%.",
+          "Đổi Dải tô sang μ ± 2σ: 156–184 cm, 95,45%. Sang μ ± 3σ: 149–191 cm, 99,73%.",
+          "Kéo σ lên 10: đường thấp và rộng ra, khoảng μ ± 1σ thành 160–180 cm nhưng vẫn chứa 68,27%. P(X > 180 cm) tăng lên 15,9%.",
+          "Đặt lại σ = 7 và kéo μ lên 175: cả đường dời sang phải, hình dạng giữ nguyên. P(X > 180 cm) = 23,8%."
+        ],
+        "explain": [
+          "Mật độ không phải xác suất. Chiều cao của đường tại x cho biết quanh x đông tới đâu; xác suất của khoảng [a; b] là diện tích dưới đường từ a tới b. Vì vậy trục dọc có đơn vị \"trên 1 cm\".",
+          "μ là tâm: đường đối xứng quanh μ, nên mean, median và mode trùng nhau. σ là bề rộng: tăng σ làm đường trải ra; tổng diện tích luôn bằng 1 nên đỉnh phải thấp xuống.",
+          "Mọi phân phối chuẩn là phân phối chuẩn tắc (μ = 0, σ = 1) được dời và giãn. Đổi x sang điểm z = (x − μ)/σ, tức \"cách trung bình bao nhiêu σ\", thì xác suất chỉ còn phụ thuộc z. Do đó dải μ ± 1σ luôn chứa 68,27%, dù μ và σ là bao nhiêu.",
+          "Quy tắc 68–95–99,7: khoảng 68% giá trị nằm trong 1σ, 95% trong 2σ, 99,7% trong 3σ quanh trung bình."
+        ],
+        "example": [
+          "Khoảng 163–177 cm là μ ± 1σ, nên xác suất ≈ 68,27%.",
+          "Đổi 180 cm sang điểm z: z = (180 − 170) / 7 = 1,43.",
+          "P(Z ≤ 1,43) ≈ 0,923, tra bảng chuẩn tắc hoặc tính bằng phần mềm.",
+          "P(X > 180) = 1 − 0,923 ≈ 0,077, tức khoảng 7,7%.",
+          "Chiều cao đỉnh: 1 / (σ√(2π)) = 1 / (7 × 2,507) = 0,057 mỗi cm. Khoảng 1 cm quanh 170 chứa khoảng 5,7% sinh viên."
+        ],
+        "detail": [
+          "PDF: f(x) = 1 / (σ√(2π)) · exp(−(x − μ)² / (2σ²)), với σ > 0. Ký hiệu X ~ N(μ, σ²).",
+          "P(a ≤ X ≤ b) = Φ((b − μ)/σ) − Φ((a − μ)/σ), với Φ là hàm phân phối tích lũy (CDF) của chuẩn tắc. Φ không có công thức sơ cấp; tính bằng bảng hoặc phần mềm (scipy.stats.norm.cdf).",
+          "P(|X − μ| ≤ kσ) bằng 68,27% với k = 1, 95,45% với k = 2, 99,73% với k = 3. Khoảng chứa đúng 95% là μ ± 1,96σ.",
+          "Tổng các biến chuẩn độc lập là biến chuẩn; aX + b cũng chuẩn, với trung bình aμ + b và độ lệch chuẩn |a|σ.",
+          "Chiều cao thật chỉ xấp xỉ chuẩn: mô hình vẫn gán một xác suất dương, dù cực nhỏ, cho chiều cao âm. Dữ liệu đếm, lệch mạnh hoặc đuôi dày cần mô hình khác."
+        ],
+        "use": [
+          "Định lý giới hạn trung tâm làm trung bình mẫu gần chuẩn, nên khoảng tin cậy và kiểm định z, t dựa trên phân phối này.",
+          "Mô hình sai số trong hồi quy tuyến tính; điểm z dùng để phát hiện giá trị bất thường (ví dụ |z| > 3).",
+          "Khởi tạo trọng số mạng nơ-ron và nhiễu trong nhiều mô hình sinh thường lấy từ phân phối chuẩn."
+        ],
+        "question": "Tăng σ gấp đôi thì xác suất trong dải μ ± σ đổi thế nào? Còn xác suất trong khoảng cố định 163–177 cm?",
+        "answer": [
+          "Xác suất trong dải μ ± σ vẫn là 68,27%: dải giãn theo đúng σ.",
+          "Với σ = 14, khoảng cố định 163–177 cm chỉ còn là μ ± 0,5σ, nên chứa khoảng 38,3%."
+        ],
+        "tags": "normal Gaussian bell curve z-score 68-95-99.7",
         "focus": true
       },
       {

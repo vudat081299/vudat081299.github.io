@@ -2,7 +2,6 @@
 """Kiểm phép tính, danh mục và trạng thái biên của các mô phỏng. Cần Node.js trong PATH."""
 
 import json
-import os
 import subprocess
 from pathlib import Path
 
@@ -17,7 +16,7 @@ data = json.loads(CATALOGUE.read_text(encoding='utf-8'))
 CHECKS = r"""
 const assert = require('node:assert/strict');
 
-const chapters = JSON.parse(process.env.PS_LESSONS);
+const chapters = PS_LESSONS;
 const lessons = chapters.flatMap(chapter => chapter.lessons);
 assert.deepEqual(lessons.map(lesson => lesson.id).sort(), Object.keys(labs).sort());
 for (const lesson of lessons) {
@@ -113,7 +112,57 @@ assert.equal(sample('confusion-matrix', {threshold: 1, balance: '49'}).Accuracy,
 assert.equal(sample('confusion-matrix', {threshold: 1, balance: '49'}).Precision, 'Không xác định');
 assert.equal(sample('confusion-matrix', {threshold: 0, balance: '49'}).Specificity, '0,0%');
 
-assert.equal(sample('waiting-counts', {p: .2, r: 1})['P(K > 50)'], '<0,1%');
+assert.equal(sample('waiting-counts', {p: .2, r: 1})['P(K = 3)'], '12,8%');
+assert.equal(sample('waiting-counts', {p: .2, r: 1})['Ngoài khung (K > 21)'], '0,9%');
+assert.equal(sample('waiting-counts', {p: .5, r: 4})['P(K = 3)'], '0,0%');
+
+// Chapter 1 and the probability chapter: the numbers the lesson text quotes.
+assert.equal(sample('sampling-bias')['Tỷ lệ thật'], '23,0%');
+assert.equal(sample('sampling-bias')['Mẫu tiến tới'], '27,8%');
+assert.equal(sample('sampling-bias', {design: 'representative'})['Mẫu tiến tới'], '23,0%');
+assert.deepEqual(sample('descriptive-statistics'), {Mean: '19,00', Median: '16,00', 'Sample SD': '9,93', IQR: '6,00'});
+assert.deepEqual(sample('descriptive-statistics', {extreme: 100}), {Mean: '24,50', Median: '16,00', 'Sample SD': '26,81', IQR: '6,00'});
+assert.equal(sample('ecdf').Ngưỡng, '365 giây');
+assert.equal(sample('ecdf')['Khách chờ ≤ ngưỡng'], '76 / 80');
+assert.equal(sample('ecdf', {q: 50}).Ngưỡng, '132 giây');
+assert.equal(sample('distribution-moments')['Phần của m₄ do một điểm'], '33,7%');
+assert.equal(sample('distribution-moments', {outlier: 13})['Phần của m₄ do một điểm'], '98,2%');
+{
+  // MAR: adjusting by class recovers the true mean; MNAR: it does not.
+  const mar = missingSummary('mar', .75);
+  const mnar = missingSummary('mnar', .75);
+  assert.ok(mar.kept - mar.full > 4 && Math.abs(mar.adjusted - mar.full) < .5);
+  assert.ok(mnar.adjusted - mnar.full > 3);
+  assert.ok(Math.abs(missingSummary('mcar', .75).kept - mar.full) < .5);
+}
+assert.equal(sample('event-algebra', {operation: 'or'})['Số email'], '28 / 100');
+assert.equal(sample('event-algebra', {operation: 'and'})['Số email'], '12 / 100');
+assert.equal(sample('event-algebra', {operation: 'not'})['Số email'], '84 / 100');
+assert.equal(sample('event-algebra', {operation: 'fOnly'})['Số email'], '12 / 100');
+assert.equal(sample('combinatorics')['Có thứ tự P(n, k)'], '60');
+assert.equal(sample('combinatorics')['Không thứ tự C(n, k)'], '10');
+assert.equal(sample('combinatorics', {n: 7, k: 4})['Có thứ tự P(n, k)'], '840');
+assert.equal(sample('combinatorics', {n: 3, k: 4})['Không thứ tự C(n, k)'], '1');
+assert.equal(sample('independence')['Kết luận'], 'Độc lập');
+assert.deepEqual([sample('independence', {relation: 'exclusive'})['P(A ∩ B)'], sample('independence', {relation: 'exclusive'})['P(A) · P(B)']], ['0,0%', '7,5%']);
+assert.equal(sample('independence', {relation: 'exclusive'})['Kết luận'], 'Phụ thuộc');
+assert.equal(sample('total-probability')['P(spam)'], '16,0%');
+assert.equal(sample('total-probability')['P(người lạ | spam)'], '62,5%');
+assert.equal(sample('bayes')['P(bệnh | dương tính)'], '1,8%');
+assert.equal(sample('bayes')['Dương tính thật : giả'], '90 : 4.995');
+assert.equal(sample('bayes', {prevalence: 5})['P(bệnh | dương tính)'], '48,6%');
+
+// Random variables chapter.
+assert.equal(sample('random-variable')['Var(X)'], '0,2275');
+assert.equal(sample('binomial')['Cột cao nhất'], 'k = 4 · 23,7%');
+assert.equal(sample('expectation-variance')['P(K trong dải)'], '57,6%');
+assert.equal(sample('expectation-variance')['Phương sai Var(K)'], '3,50');
+assert.deepEqual([sample('hypergeometric')['SD không trả lại'], sample('hypergeometric')['SD có trả lại']], ['1,23', '1,71']);
+assert.equal(sample('hypergeometric', {n: 30})['SD không trả lại'], '0,00');
+assert.equal(sample('poisson')['P(K = 0)'], '1,8%');
+assert.equal(sample('poisson')['P(K > 6)'], '11,1%');
+assert.equal(sample('normal-distribution', {band: '2'})['Diện tích tô'], '95,45%');
+assert.equal(sample('normal-distribution')['P(X > 180 cm)'], '7,7%');
 assert.equal(sample('sum-of-variables', {relation: 'independent'})['Cov(X, Y)'], '0,00');
 assert.equal(sample('validation-resampling', {mode: 'kfold', fold: 4})['Validation (xanh)'], 9);
 assert.ok(lessons.some(lesson => lesson.id === 'confusion-matrix' && lesson.focus));
@@ -154,5 +203,6 @@ console.log('verify-probability-statistics: ' + lessons.length + ' bài, ' + var
 """
 
 if __name__ == '__main__':
-    env = {**os.environ, 'PS_LESSONS': json.dumps(data, ensure_ascii=False)}
-    raise SystemExit(subprocess.run(['node', '-'], input=html[start:end] + CHECKS, text=True, env=env).returncode)
+    # The catalogue goes in through stdin: as an environment variable it outgrows the 128 KB limit.
+    lessons = 'const PS_LESSONS = ' + json.dumps(data, ensure_ascii=False) + ';\n'
+    raise SystemExit(subprocess.run(['node', '-'], input=html[start:end] + lessons + CHECKS, text=True).returncode)
