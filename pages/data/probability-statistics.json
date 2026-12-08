@@ -17,8 +17,9 @@
           "nhiễu ≈ √(p(1 − p)/n); thiên lệch = đích − 23%, không đổi theo n"
         ],
         "problem": [
-          "Khách mới chiếm 35% người dùng, 10% trong số họ mua hàng trong tháng. Khách quen chiếm 65%, 30% trong số họ mua. Tỷ lệ mua của toàn bộ người dùng, tức tổng thể (population), là 0,35 × 10% + 0,65 × 30% = 23%.",
-          "Nhóm người trả lời khảo sát là mẫu (sample). Vì khảo sát đi qua bản tin, 89% số người trả lời là khách quen.",
+          "Một app muốn biết trong tháng có bao nhiêu phần trăm người dùng mua hàng. Mỗi người dùng là một đơn vị quan sát; với mỗi người ta ghi có mua hay không.",
+          "Khách mới chiếm 35% người dùng, 10% trong số họ mua hàng trong tháng. Khách quen chiếm 65%, 30% trong số họ mua. Tỷ lệ mua của toàn bộ người dùng, tức tổng thể (population), là 0,35 × 10% + 0,65 × 30% = 23%. Ngoài đời con số này chưa biết; bài cho sẵn để so.",
+          "Nhóm người trả lời khảo sát là mẫu (sample). Tỷ lệ mua trong mẫu là ước lượng (estimate) của 23%. Vì khảo sát đi qua bản tin, 89% số người trả lời là khách quen.",
           "Câu hỏi: hỏi thêm thật nhiều người thì tỷ lệ mua tính từ mẫu có tiến về 23% không? Trực giác thường nói có, vì mẫu càng lớn càng đúng."
         ],
         "read": [
@@ -72,7 +73,7 @@
           "IQR = Q3 − Q1"
         ],
         "problem": [
-          "Dữ liệu: 10, 12, 14, 15, 15, 17, 18, 21, 23 và 45 phút. Bạn cuối xa hơn hẳn chín bạn còn lại.",
+          "Một lớp hỏi 10 bạn mất bao nhiêu phút để đi từ nhà tới trường: 10, 12, 14, 15, 15, 17, 18, 21, 23 và 45 phút. Bạn cuối ở xa hơn hẳn chín bạn còn lại. Mục tiêu là tóm tắt chính 10 con số này, chưa suy ra cho lớp khác.",
           "Cần một con số cho \"thường mất bao lâu\" (Mean, Median) và một con số cho \"các bạn chênh nhau nhiều không\" (SD, IQR). Các số tóm tắt như vậy gọi là thống kê mô tả (descriptive statistics). Câu hỏi: khi bạn ở xa mất 45 rồi 100 phút, mỗi số đổi bao nhiêu?"
         ],
         "read": [
@@ -98,7 +99,8 @@
           "Xếp thứ tự, hai giá trị giữa là 15 và 17. Median = 16.",
           "Độ lệch khỏi Mean: −9, −7, −5, −4, −4, −2, −1, 2, 4, 26. Tổng bình phương = 81 + 49 + 25 + 16 + 16 + 4 + 1 + 4 + 16 + 676 = 888.",
           "Sample variance = 888 / (10 − 1) = 98,67. SD = √98,67 = 9,93. Riêng bạn ở xa góp 676 / 888 = 76% tổng bình phương.",
-          "Q1 ở vị trí 0,25 × 9 = 2,25 (đếm từ 0): 14 + 0,25 × (15 − 14) = 14,25. Q3 ở vị trí 6,75: 18 + 0,75 × (21 − 18) = 20,25. IQR = 20,25 − 14,25 = 6."
+          "Q1 ở vị trí 0,25 × 9 = 2,25 (đếm từ 0): 14 + 0,25 × (15 − 14) = 14,25. Q3 ở vị trí 6,75: 18 + 0,75 × (21 − 18) = 20,25. IQR = 20,25 − 14,25 = 6.",
+          "Kết quả: Mean 19 phút lớn hơn thời gian của 7 trong 10 bạn, vì một mình bạn ở xa kéo nó lên. Median 16 phút và IQR 6 phút tả một bạn điển hình sát hơn."
         ],
         "detail": [
           "Mean x̄ = Σxᵢ / n. Median là phân vị 50%; n chẵn thì lấy trung bình hai giá trị giữa.",
@@ -131,8 +133,8 @@
           "Q(q) = quan sát ở hạng ⌈nq⌉ khi xếp từ nhỏ tới lớn"
         ],
         "problem": [
-          "Thời gian chờ tính từ lúc gọi món tới lúc nhận đồ uống. Ngắn nhất 62 giây, dài nhất 450 giây.",
-          "Chủ quán muốn treo bảng: \"95% khách nhận đồ uống trong vòng … giây\". Câu hỏi: điền số nào? Con số đó là phân vị 95% (p95) của thời gian chờ.",
+          "Một quán cà phê ghi thời gian chờ của 80 khách, tính từ lúc gọi món tới lúc nhận đồ uống. Ngắn nhất 62 giây, dài nhất 450 giây.",
+          "Chủ quán muốn treo bảng: \"95% khách nhận đồ uống trong vòng … giây\". Câu hỏi: điền số nào? Con số đó là phân vị 95% (p95) của thời gian chờ. Bảng hứa với mọi khách sau này, còn dữ liệu chỉ có 80 khách, nên p95 tính từ 80 khách là một ước lượng.",
           "Trung bình không trả lời được câu này; cần biết bao nhiêu phần trăm khách chờ không quá mỗi mức thời gian. Đường ECDF (empirical cumulative distribution function, hàm phân phối tích lũy thực nghiệm) vẽ đúng điều đó."
         ],
         "read": [
@@ -187,8 +189,8 @@
           "skewness = m₃ / m₂^(3/2);  excess kurtosis = m₄ / m₂² − 3"
         ],
         "problem": [
-          "Chiều cao của 200 sinh viên gần đối xứng. Thời gian chờ xe buýt của 200 lượt thì đa số ngắn, vài lượt rất lâu. Mỗi giá trị đã được trừ trung bình rồi chia độ lệch chuẩn, nên trục ngang tính bằng số SD tính từ trung bình.",
-          "Giá trị nhập nhầm mặc định cách trung bình 4 SD. Hai số mô tả hình dạng là skewness (độ xiên: phân phối nghiêng về một phía) và excess kurtosis (độ nhọn vượt mức: đuôi nặng hơn phân phối chuẩn). Câu hỏi: một giá trị trong 201 giá trị quyết định bao nhiêu phần của mỗi số?"
+          "Chiều cao của 200 sinh viên gần đối xứng. Thời gian chờ xe buýt của 200 lượt thì đa số ngắn, vài lượt rất lâu. Mỗi giá trị đã được trừ trung bình rồi chia độ lệch chuẩn, nên trục ngang tính bằng số SD tính từ trung bình. Trước khi chọn mô hình, người phân tích thường xem hai số tóm tắt hình dạng để biết dữ liệu có gần chuẩn không.",
+          "Thêm vào đó một giá trị nhập nhầm (gõ sai khi ghi số liệu), mặc định cách trung bình 4 SD. Hai số mô tả hình dạng là skewness (độ xiên: phân phối nghiêng về một phía) và excess kurtosis (độ nhọn vượt mức: đuôi nặng hơn phân phối chuẩn). Câu hỏi: một giá trị trong 201 giá trị quyết định bao nhiêu phần của mỗi số?"
         ],
         "read": [
           "Trục ngang là giá trị, tính bằng số SD so với trung bình. Trục dọc là số quan sát.",
@@ -203,7 +205,7 @@
           "Chọn \"Thời gian chờ xe buýt\" và kéo về 0: skewness 2,74 và excess kurtosis 9,33 đến từ chính hình dạng lệch phải, không từ một điểm."
         ],
         "explain": [
-          "Moment trung tâm bậc r là trung bình của (x − x̄)ʳ. Bậc 2 là phương sai. Bậc 3 giữ dấu: điểm bên phải trung bình cho số dương, bên trái cho số âm, hai bên cân nhau thì triệt tiêu. Bậc 4 luôn dương và phóng to điểm xa rất mạnh.",
+          "Moment trung tâm (central moment) bậc r là trung bình của (x − x̄)ʳ. Bậc 2 là phương sai. Bậc 3 giữ dấu: điểm bên phải trung bình cho số dương, bên trái cho số âm, hai bên cân nhau thì triệt tiêu. Bậc 4 luôn dương và phóng to điểm xa rất mạnh.",
           "Skewness = m₃ / m₂^(3/2): dương khi đuôi phải dài (thời gian chờ, thu nhập), âm khi đuôi trái dài, gần 0 khi đối xứng. Excess kurtosis = m₄ / m₂² − 3: bằng 0 với phân phối chuẩn, dương khi đuôi nặng hơn chuẩn.",
           "Điểm cách trung bình 4 SD góp 4⁴ = 256 vào tổng của m₄, trong khi điểm cách 1 SD chỉ góp 1. Vì vậy một điểm xa đủ kéo kurtosis từ âm sang dương. Trên hình, các cột xanh không đổi mà hai con số đổi hẳn.",
           "Đọc hai số này cùng histogram. Số lớn có thể do hình dạng thật (dữ liệu lệch) hoặc do vài điểm (lỗi nhập, ngoại lệ)."
@@ -246,7 +248,8 @@
           "MNAR: P(R | X, Y) còn phụ thuộc Y"
         ],
         "problem": [
-          "Mỗi lớp 170 bạn. Lớp A học khá hơn: điểm trung bình thật 69,7; lớp B 52,4; cả trường 61,0.",
+          "Một trường có hai lớp A và B, mỗi lớp 170 bạn. Trường muốn biết điểm thi thử trung bình của cả 340 bạn, nhưng chỉ thấy điểm trên phiếu tự báo mà các bạn nộp. Lớp của mọi bạn thì luôn biết, kể cả bạn không nộp phiếu.",
+          "Lớp A học khá hơn: điểm trung bình thật 69,7; lớp B 52,4; cả trường 61,0. Ngoài đời không biết các số này; mô phỏng cho biết để so.",
           "Cách dễ nhất là bỏ các phiếu thiếu rồi tính trung bình phần còn lại (complete-case analysis, phân tích trên hàng đầy đủ). Câu hỏi: con số ấy có gần 61,0 không? Nếu không, biết lớp của từng bạn có giúp sửa không?",
           "Câu trả lời phụ thuộc vào lý do phiếu bị thiếu, gọi là cơ chế thiếu: MCAR, MAR hoặc MNAR, giải nghĩa ở phần Giải thích."
         ],
@@ -311,7 +314,7 @@
           "kết quả đồng khả năng: P(A) = |A| / |Ω|"
         ],
         "problem": [
-          "Kiểm tra từng email: 12 trong 16 email spam thật nằm trong thư mục Spam.",
+          "Một hộp thư có 100 email. Bộ lọc chuyển 24 email vào thư mục Spam. Kiểm tra từng email thì 16 email là spam thật, 12 trong số đó nằm trong thư mục Spam.",
           "Chọn ngẫu nhiên một email, mỗi email có cùng khả năng 1/100. Tập 100 email là không gian mẫu (sample space): mọi kết quả có thể xảy ra. Một biến cố (event) là một nhóm kết quả: S = \"email là spam thật\", F = \"bộ lọc chuyển vào thư mục Spam\".",
           "Câu hỏi: xác suất email là spam hoặc nằm trong thư mục Spam là bao nhiêu? Cộng 16% + 24% = 40% là sai."
         ],
@@ -425,7 +428,7 @@
         "line": "Điều kiện quyết định mẫu số: P(spam | vào Spam) và P(vào Spam | spam) có cùng tử số nhưng trả lời hai câu hỏi khác nhau.",
         "formula": "P(A | B) = P(A ∩ B) / P(B) = |A ∩ B| / |B|",
         "problem": [
-          "76 email còn lại ở hộp thư đến. Trong 16 email spam thật, 12 email nằm trong thư mục Spam, 4 email lọt ra hộp thư đến.",
+          "Một hộp thư có 100 email. Bộ lọc chuyển 24 email vào thư mục Spam, 76 email còn lại ở hộp thư đến. Kiểm tra từng email: 16 email là spam thật; 12 email nằm trong thư mục Spam, 4 email lọt ra hộp thư đến.",
           "Câu hỏi: mở thư mục Spam, chọn ngẫu nhiên một email, khả năng nó thật sự là spam là bao nhiêu? Câu trả lời không phải 16% (tỷ lệ spam trong cả hộp thư), cũng không phải 75% (tỷ lệ spam bị bắt)."
         ],
         "read": [
@@ -440,7 +443,7 @@
           "Chọn \"Chỉ email spam thật\": chỉ 16 ô có chấm còn sáng. 12 trong số đó nằm ở khối trái, nên P(vào Spam | spam) = 12/16 = 75%. Cùng tử số 12, đổi mẫu số thì đổi câu hỏi."
         ],
         "explain": [
-          "\"Biết rằng email nằm trong thư mục Spam\" nghĩa là ta không còn xét cả 100 email nữa, chỉ xét 24 email ấy. Xác suất có điều kiện là tỷ lệ đếm lại bên trong nhóm đã thu hẹp.",
+          "\"Biết rằng email nằm trong thư mục Spam\" nghĩa là ta không còn xét cả 100 email nữa, chỉ xét 24 email ấy. Xác suất có điều kiện (conditional probability) là tỷ lệ đếm lại bên trong nhóm đã thu hẹp.",
           "Ký hiệu P(A | B) đọc là \"xác suất A khi biết B\". B là điều kiện, quyết định mẫu số; A là điều ta hỏi, nằm ở tử số và phải thuộc nhóm B.",
           "Đổi chỗ A và B là đổi hẳn câu hỏi. P(spam | vào Spam) = 50% trả lời \"email trong thư mục Spam có đáng tin là spam không\". P(vào Spam | spam) = 75% trả lời \"bộ lọc bắt được bao nhiêu phần spam\". Nhầm hai số này là lỗi hay gặp."
         ],
@@ -481,7 +484,7 @@
           "xung khắc: A ∩ B = ∅"
         ],
         "problem": [
-          "A là biến cố \"email đến buổi sáng\", Aᶜ (phần bù của A) là \"đến chiều tối\", B là \"email là spam\". Tỷ lệ spam trong email chiều tối là 30%.",
+          "Một hộp thư nhận email cả ngày: một nửa đến buổi sáng, một nửa đến chiều tối. A là biến cố \"email đến buổi sáng\", Aᶜ (phần bù của A) là \"đến chiều tối\", B là \"email là spam\". Tỷ lệ spam trong email chiều tối là 30%.",
           "Câu hỏi: biết một email đến buổi sáng, khả năng nó là spam có khác 30% không? Nếu không khác, giờ đến và spam là hai biến cố độc lập (independent).",
           "Lựa chọn thứ ba cho buổi sáng không có spam nào, tức A và B xung khắc (mutually exclusive: không thể cùng xảy ra). Câu hỏi thêm: xung khắc có phải là độc lập không?"
         ],
@@ -506,7 +509,7 @@
         "example": [
           "Độc lập, tỷ lệ chiều tối 30%: P(B) = 0,5 × 30% + 0,5 × 30% = 30%. P(A ∩ B) = 0,5 × 30% = 15%. P(A)·P(B) = 0,5 × 30% = 15%. Bằng nhau.",
           "Phụ thuộc, P(B | A) = 80%: P(B) = 0,5 × 80% + 0,5 × 30% = 55%. P(A ∩ B) = 0,5 × 80% = 40%, còn P(A)·P(B) = 0,5 × 55% = 27,5%. Khác nhau.",
-          "Xung khắc, P(B | A) = 0: P(B) = 0,5 × 0 + 0,5 × 30% = 15%. P(A ∩ B) = 0, còn P(A)·P(B) = 7,5%."
+          "Xung khắc, P(B | A) = 0: P(B) = 0,5 × 0 + 0,5 × 30% = 15%. P(A ∩ B) = 0, còn P(A)·P(B) = 7,5%. Khác nhau: biết email đến buổi sáng là biết chắc nó không phải spam."
         ],
         "detail": [
           "Định nghĩa: A và B độc lập khi P(A ∩ B) = P(A)·P(B). Nếu P(A) > 0, điều này tương đương P(B | A) = P(B).",
@@ -538,7 +541,8 @@
           "P(Bⱼ | A) = P(Bⱼ)·P(A | Bⱼ) / P(A)"
         ],
         "problem": [
-          "Người quen là địa chỉ đã từng liên lạc với hộp thư; mọi địa chỉ khác là người lạ.",
+          "Một hộp thư chia email theo người gửi. Người quen là địa chỉ đã từng liên lạc với hộp thư; mọi địa chỉ khác là người lạ.",
+          "Theo số liệu đã đếm, người quen gửi 75% số email và 8% email của họ là spam: P(spam | quen) = 8%. Người lạ gửi 25% số email và 40% email của họ là spam: P(spam | lạ) = 40%.",
           "Câu hỏi: tỷ lệ spam của cả hộp thư là bao nhiêu? Lấy trung bình (8% + 40%) / 2 = 24% là sai, vì hai nguồn không đông như nhau.",
           "Câu hỏi ngược: biết một email là spam, khả năng nó đến từ người lạ là bao nhiêu?"
         ],
@@ -564,7 +568,8 @@
           "Đóng góp của người quen: 0,75 × 8% = 6%.",
           "Đóng góp của người lạ: 0,25 × 40% = 10%.",
           "P(spam) = 6% + 10% = 16%. Trong 100 email: 6 spam từ người quen, 10 spam từ người lạ.",
-          "P(lạ | spam) = 10 / 16 = 62,5%."
+          "P(lạ | spam) = 10 / 16 = 62,5%.",
+          "Nghĩa là cứ 16 email spam thì 10 email đến từ người lạ."
         ],
         "detail": [
           "Nếu B₁, …, Bₖ là một phân hoạch của không gian mẫu (đôi một xung khắc, hợp lại là toàn bộ) và P(Bᵢ) > 0, thì P(A) = Σᵢ P(Bᵢ)·P(A | Bᵢ).",
@@ -595,6 +600,7 @@
           "P(+) = P(+ | bệnh)·P(bệnh) + P(+ | không bệnh)·P(không bệnh)"
         ],
         "problem": [
+          "Một chương trình sàng lọc xét nghiệm 100.000 người chưa có triệu chứng. Mỗi người nhận kết quả dương tính hoặc âm tính; chưa ai biết mình có bệnh hay không.",
           "Tỷ lệ mắc 0,1% là 1 người trong 1.000. Độ nhạy (sensitivity) 90%: người có bệnh thì 90% ra dương tính. Tỷ lệ dương tính giả (false positive rate) 5%: người không bệnh vẫn có 5% ra dương tính.",
           "Câu hỏi: một người nhận kết quả dương tính thì khả năng người đó thật sự có bệnh là bao nhiêu? Câu trả lời trực giác thường là gần 90% hoặc 95%."
         ],
@@ -619,7 +625,8 @@
           "Dương tính thật: 100 × 90% = 90. Dương tính giả: 99.900 × 5% = 4.995.",
           "Tổng số người dương tính: 90 + 4.995 = 5.085.",
           "P(bệnh | dương tính) = 90 / 5.085 = 1,77%.",
-          "Bằng công thức: 0,9 × 0,001 / (0,9 × 0,001 + 0,05 × 0,999) = 0,0009 / 0,05085 = 0,0177."
+          "Bằng công thức: 0,9 × 0,001 / (0,9 × 0,001 + 0,05 × 0,999) = 0,0009 / 0,05085 = 0,0177.",
+          "Nghĩa là cứ khoảng 57 người dương tính mới có 1 người bệnh thật. Kết quả dương tính ở đây là lý do để làm xét nghiệm chẩn đoán tiếp, chưa phải kết luận có bệnh."
         ],
         "detail": [
           "Định lý Bayes: P(A | B) = P(B | A)·P(A) / P(B), với P(B) > 0. Mẫu số theo xác suất toàn phần: P(B) = P(B | A)·P(A) + P(B | Aᶜ)·P(Aᶜ).",
@@ -659,7 +666,7 @@
           "E[X] = p;  Var(X) = p(1 − p)"
         ],
         "problem": [
-          "Theo số liệu cũ, 35% khách bấm Mua.",
+          "Xét một khách sắp mở trang sản phẩm. Kết quả chỉ có hai khả năng: bấm Mua hoặc rời đi. Theo số liệu cũ, 35% khách bấm Mua; bài coi p = 35% là xác suất đã biết, dù ngoài đời nó được ước lượng từ dữ liệu.",
           "X là một biến ngẫu nhiên (random variable): một con số chưa biết trước, phụ thuộc vào kết quả ngẫu nhiên. Đổi kết quả thành số thì tính toán được: cộng, lấy trung bình, đo độ phân tán.",
           "Câu hỏi: X nhận mỗi giá trị với xác suất bao nhiêu, và trung bình của X nghĩa là gì?"
         ],
@@ -715,7 +722,7 @@
           "E[K] = np;  Var(K) = np(1 − p)"
         ],
         "problem": [
-          "Các khách quyết định độc lập với nhau. K là số khách bấm Mua, có thể là 0, 1, …, 12.",
+          "Coi mỗi khách bấm Mua với cùng xác suất p = 35%, lấy từ số liệu cũ, và các khách quyết định độc lập với nhau. Số khách n = 12 đã biết trước khi đếm. K là số khách bấm Mua, có thể là 0, 1, …, 12.",
           "Câu hỏi: khả năng có đúng 4 người mua là bao nhiêu? Giá trị nào của K hay gặp nhất?"
         ],
         "read": [
@@ -772,7 +779,7 @@
           "Binomial: E = np, Var = np(1 − p)"
         ],
         "problem": [
-          "Với đồng xu công bằng (p = 50%), K có thể là 0, 1, …, 14.",
+          "Một lần thí nghiệm là tung một đồng xu công bằng (p = 50%) 14 lần, các lần tung độc lập. K là số mặt ngửa trong 14 lần ấy, có thể là 0, 1, …, 14.",
           "Câu hỏi: lặp lại thí nghiệm rất nhiều lần thì trung bình K bằng bao nhiêu? Mỗi lần, K thường lệch khỏi trung bình bao xa? Hai số trả lời là kỳ vọng E[K] và độ lệch chuẩn SD(K)."
         ],
         "read": [
@@ -832,7 +839,7 @@
           "E[K] = r/p"
         ],
         "problem": [
-          "Các cú độc lập với nhau. Trước hết xét r = 1: người ném dừng ngay khi vào rổ lần đầu. K là số cú đã ném, tính cả cú vào rổ.",
+          "Một người tập ném phạt. Mỗi cú vào rổ với cùng xác suất p = 25%, các cú độc lập với nhau. Trước hết xét r = 1: người ném dừng ngay khi vào rổ lần đầu. K là số cú đã ném, tính cả cú vào rổ.",
           "Câu hỏi: K hay nhận giá trị nào? Trung bình cần bao nhiêu cú? Khả năng phải ném hơn 10 cú là bao nhiêu?",
           "Sau đó tổng quát: ném cho tới khi vào rổ đủ r lần."
         ],
@@ -888,6 +895,7 @@
         ],
         "problem": [
           "Mặc định hộp có 8 viên đỏ và 22 viên trắng, rút 15 viên, không bỏ viên nào trở lại hộp. K là số bi đỏ rút được.",
+          "Hộp bi là mô hình của việc lấy mẫu không hoàn lại từ một tổng thể nhỏ. Ví dụ một lô 30 sản phẩm có 8 sản phẩm lỗi; kiểm 15 sản phẩm thì số sản phẩm lỗi trong mẫu có cùng phân phối với K.",
           "Câu hỏi: K hay nhận giá trị nào, và dao động bao nhiêu? So với rút có trả lại (rút xong bỏ bi lại, nên lần nào cũng có 8/30 cơ hội ra đỏ), kết quả khác ở đâu?"
         ],
         "read": [
@@ -942,7 +950,7 @@
           "E[K] = Var(K) = λ"
         ],
         "problem": [
-          "Mặc định λ = 4 khách mỗi 10 phút vào buổi chiều. Khách đến độc lập với nhau, không theo lịch hẹn.",
+          "Một quán cà phê đếm số khách bước vào trong từng khoảng 10 phút của buổi chiều. Trung bình λ = 4 khách mỗi 10 phút, tính từ nhiều buổi chiều đã đếm; bài coi λ là đã biết. Khách đến độc lập với nhau, không theo lịch hẹn. Quầy chỉ phục vụ kịp tối đa 6 khách trong 10 phút.",
           "Câu hỏi: trong một khoảng 10 phút bất kỳ, khả năng có hơn 6 khách là bao nhiêu? Khả năng không có khách nào là bao nhiêu?",
           "Số khách K trong 10 phút là một số đếm 0, 1, 2, … không có giới hạn trên rõ ràng. Phân phối Poisson mô tả loại số đếm này."
         ],
@@ -955,7 +963,7 @@
         "try": [
           "Mặc định λ = 4: P(K = 0) = 1,8%, P(K > 6) = 11,1%. Cứ khoảng chín khoảng 10 phút thì có một khoảng quầy bị quá tải.",
           "Kéo λ về 2: P(K > 6) chỉ còn 0,5%, còn P(K = 0) lên 13,5%.",
-          "Kéo λ lên 6: P(K > 6) = 39,4%. Tốc độ khách tăng 1,5 lần mà xác suất quá tải tăng 3,5 lần.",
+          "Kéo λ lên 6: P(K > 6) = 39,4%. Tốc độ khách tăng 1,5 lần mà xác suất quá tải tăng gần 3,6 lần.",
           "Kéo λ lên 18: hình gần đối xứng như đường chuông và rộng ra, SD = √18 ≈ 4,2."
         ],
         "explain": [
@@ -1002,6 +1010,7 @@
           "dải μ ± 1σ, 2σ, 3σ chứa 68,27%, 95,45%, 99,73%"
         ],
         "problem": [
+          "Không ai đo hết chiều cao mọi nam sinh viên. Bài giả định chiều cao X (cm) của một nam sinh viên chọn ngẫu nhiên có phân phối chuẩn với μ = 170 và σ = 7, coi như đã biết; ngoài đời hai số này được ước lượng từ một mẫu đã đo. Tỷ lệ sinh viên rơi vào một khoảng chính là xác suất X rơi vào khoảng ấy.",
           "Câu hỏi: tỷ lệ sinh viên cao từ 163 tới 177 cm là bao nhiêu? Tỷ lệ cao trên 180 cm là bao nhiêu?",
           "Với một đại lượng liên tục như chiều cao, xác suất cao đúng 170,000… cm bằng 0. Ta chỉ hỏi được xác suất của một khoảng, và câu trả lời là diện tích dưới đường cong."
         ],
@@ -1353,7 +1362,7 @@
           "Độc lập: P(X + Y = s) = Σₓ P(X = x) · P(Y = s − x)"
         ],
         "problem": [
-          "Mỗi xúc xắc trung bình 3,5, nên tổng trung bình 7 bước.",
+          "Gọi X và Y là số chấm của xúc xắc thứ nhất và thứ hai; số bước đi trong một lượt là X + Y. Mỗi xúc xắc cân đối trung bình 3,5, nên tổng trung bình 7 bước.",
           "So hai luật. Luật thường: tung hai xúc xắc độc lập. Luật lười: tung một xúc xắc rồi tính số đó hai lần. Cả hai đều trung bình 7 bước. Tổng nào dao động nhiều hơn? Xác suất đi đúng 7 bước ở mỗi luật là bao nhiêu?"
         ],
         "read": [
@@ -1392,7 +1401,7 @@
         "question": "Tung hai xúc xắc độc lập rồi lấy hiệu X − Y. Kỳ vọng và phương sai của hiệu là bao nhiêu?",
         "answer": [
           "E[X − Y] = 3,5 − 3,5 = 0.",
-          "Var(X − Y) = Var(X) + Var(Y) − 2 × 0 = 35/6 ≈ 5,83. Phương sai cộng chứ không trừ, vì hiệu cũng dao động."
+          "Var(X − Y) = Var(X) + Var(Y) − 2Cov(X, Y) = 35/12 + 35/12 − 0 = 35/6 ≈ 5,83. Phương sai cộng chứ không trừ: Var(−Y) = (−1)² · Var(Y) = Var(Y), vì đổi dấu không làm Y bớt dao động."
         ]
       },
       {
@@ -1409,7 +1418,7 @@
           "F = (U₁/d₁) / (U₂/d₂)"
         ],
         "problem": [
-          "Vì không biết độ lệch chuẩn thật σ, phải ước lượng nó bằng chính 5 số đo, gọi là s.",
+          "Muốn biết chiều cao trung bình μ của học sinh một trường. Đo 5 em chọn ngẫu nhiên, độc lập, với giả định chiều cao trong trường có phân phối chuẩn. Không biết độ lệch chuẩn thật σ, nên phải ước lượng nó bằng chính 5 số đo, gọi là s.",
           "Nếu biết σ, khoảng tin cậy 95% dùng ngưỡng 1,96 của phân phối chuẩn. Thay σ bằng s thì thêm một nguồn sai: s cũng ngẫu nhiên, có lúc nhỏ hơn σ. Ngưỡng phải nới ra bao nhiêu? Đáp án nằm ở phân phối t với 4 bậc tự do.",
           "Cùng họ này còn chi-square (chi bình phương), xuất hiện khi cộng bình phương các độ lệch, và F, xuất hiện khi so hai phương sai. Ba phân phối này có mặt trong hầu hết các kiểm định ở chương sau."
         ],
@@ -1657,7 +1666,7 @@
           "Mỗi ô chỉ đo phần tuyến tính của một cặp. Quan hệ cong, hoặc quan hệ chỉ hiện ra khi xét ba biến cùng lúc, không thấy được trên heatmap."
         ],
         "example": [
-          "Dữ liệu sinh từ bốn biến chuẩn tắc độc lập Z₁…Z₄: Tự học = Z₁; Điểm = 0,7·Z₁ + √(1 − 0,7²)·Z₂; Game = −0,8·Z₁ + 0,6·Z₃; Chiều cao = Z₄. Cả bốn cột có phương sai 1.",
+          "Đây là dữ liệu mô phỏng trên thang chuẩn hóa: mỗi cột đo bằng số SD so với trung bình của nó. Các cột sinh từ bốn biến chuẩn tắc độc lập Z₁…Z₄: Tự học = Z₁; Điểm = 0,7·Z₁ + √(1 − 0,7²)·Z₂; Game = −0,8·Z₁ + 0,6·Z₃; Chiều cao = Z₄. Cả bốn cột có phương sai 1 trên tổng thể.",
           "r(Tự học, Điểm) = Cov = 0,7 trên tổng thể; mẫu 180 học sinh cho 0,73.",
           "r(Tự học, Game) = −0,8; mẫu cho −0,80.",
           "r(Điểm, Game) = Cov(0,7·Z₁, −0,8·Z₁) = −0,56; mẫu cho −0,60. Đây là tương quan qua biến trung gian.",
@@ -1691,7 +1700,7 @@
         "problem": [
           "Nhiệt độ ghi 15 năm, đã trừ đi mức trung bình chung. Tháng 7 năm nay giống tháng 7 năm ngoái hơn là giống tháng 1.",
           "Biết độ trễ nào giống nhất thì chọn được đặc trưng cho mô hình dự báo, ví dụ \"nhiệt độ 12 tháng trước\".",
-          "So thêm hai chuỗi: số khách mỗi ngày của một quán (hôm nay đông thì mai cũng hay đông; mô hình cho kiểu chuỗi này là tự hồi quy bậc 1, AR(1)), và nhiễu trắng (mỗi bước độc lập, như tung xúc xắc)."
+          "So thêm hai chuỗi: số khách mỗi ngày của một quán, cũng đã trừ mức trung bình (hôm nay đông thì mai cũng hay đông; mô hình cho kiểu chuỗi này là tự hồi quy bậc 1, AR(1)), và nhiễu trắng (mỗi bước độc lập, như tung xúc xắc)."
         ],
         "read": [
           "\"Chuỗi gốc\": trục ngang là thời điểm t (60 mốc đầu), trục dọc là giá trị. Hai chấm cam nối nét đứt là một cặp cách nhau k bước.",
@@ -1747,7 +1756,8 @@
           "Dữ liệu N(μ, σ²): x₍ᵢ₎ ≈ μ + σ · Φ⁻¹((i − 0,5)/n)"
         ],
         "problem": [
-          "Nhiều phương pháp, như khoảng tin cậy cho mẫu nhỏ hay kiểm định t, giả định dữ liệu hoặc phần dư có phân phối chuẩn. Ba bộ ở đây cùng có mean 0, SD 1, chỉ khác hình dạng.",
+          "Ba bộ, mỗi bộ 100 quan sát độc lập: chiều cao học sinh, thời gian chờ xe buýt, và một đại lượng đuôi dày. Cả ba đã đưa về cùng thang: phân phối sinh ra mỗi bộ có mean 0, SD 1. Chúng chỉ khác hình dạng.",
+          "Nhiều phương pháp, như khoảng tin cậy cho mẫu nhỏ hay kiểm định t, giả định dữ liệu hoặc phần dư có phân phối chuẩn. Câu hỏi: bộ nào đủ gần chuẩn để dùng các phương pháp ấy, và bộ nào lệch thì lệch ở đuôi nào?",
           "Histogram 100 điểm khó đọc đuôi vì đuôi chỉ có vài điểm. Q–Q plot (quantile–quantile plot, biểu đồ so sánh phân vị) phóng to đúng chỗ đó."
         ],
         "read": [
@@ -1819,7 +1829,7 @@
           "Kéo lên 0,88: tỷ lệ độ cong 15,7×, thung lũng rất hẹp, cần 30 bước. Kéo sang −0,7: elip xoay sang đường chéo kia, cần 12 bước."
         ],
         "explain": [
-          "Đường đồng mức là tập các điểm có cùng giá trị hàm. Các đường sát nhau là chỗ dốc, xa nhau là chỗ thoải. Gradient luôn vuông góc với đường đồng mức và chỉ hướng lên dốc nhất, nên gradient descent cắt vuông góc các đường, về phía J nhỏ.",
+          "Đường đồng mức là tập các điểm có cùng giá trị hàm. Các đường sát nhau là chỗ dốc, xa nhau là chỗ thoải. Gradient luôn vuông góc với đường đồng mức và chỉ hướng lên dốc nhất. Vì vậy mỗi bước gradient descent xuất phát theo hướng vuông góc với đường đồng mức tại điểm đang đứng, về phía J nhỏ; bước dài thì đoạn đi không còn vuông góc với các đường nó cắt qua.",
           "Với hai đặc trưng chuẩn hóa có tương quan ρ, phần MSE tăng thêm là J = w₁² + 2ρ·w₁·w₂ + w₂². Khi ρ ≠ 0, hàm cong mạnh theo một đường chéo và thoải theo đường chéo kia: thung lũng hẹp và dài.",
           "Trong thung lũng hẹp, gradient chỉ gần như ngang qua thung lũng thay vì dọc theo nó. Bước đủ lớn để tiến dọc thung lũng thì vượt sang bờ bên kia: đường zigzag. Tỷ lệ độ cong lớn trên độ cong nhỏ, (1 + |ρ|)/(1 − |ρ|), quyết định số bước."
         ],
@@ -1866,6 +1876,8 @@
           "SD(X̄ₜ) = √(p(1 − p)/t)"
         ],
         "problem": [
+          "Một đồng xu cân đối: mỗi lần tung ra mặt ngửa với xác suất p = 0,5, các lần tung độc lập nhau. Sau t lần, đếm số mặt ngửa rồi chia cho t để được tỷ lệ mặt ngửa.",
+          "Hai câu hỏi: khi t tăng, tỷ lệ có tiến về p không, và sau t lần nó còn lệch khỏi p khoảng bao nhiêu?",
           "Sau 10 lần đầu chỉ có 3 mặt ngửa: 30%. Nếu về sau tỷ lệ tiến về 50%, có phải vì đồng xu \"bù lại\" sau chuỗi mặt sấp?"
         ],
         "read": [
@@ -2032,9 +2044,9 @@
           "MSE = Var(θ̂) + Bias²"
         ],
         "problem": [
-          "Mỗi học sinh tăng θ điểm cộng thêm nhiễu với độ lệch chuẩn 1 điểm. Thật ra θ = 1, nhưng trung tâm không biết.",
+          "Một trung tâm luyện thi muốn biết khóa ôn làm điểm tăng trung bình bao nhiêu. Tham số cần ước lượng là θ: mức tăng trung bình của mọi học sinh học khóa này. Mỗi lần ước lượng, chọn ngẫu nhiên n học sinh và đo mức tăng của từng em (điểm sau trừ điểm trước). Mức tăng của mỗi em là θ cộng một nhiễu độc lập, có phân phối chuẩn với độ lệch chuẩn 1 điểm. Mô phỏng đặt θ = 1; trung tâm không biết con số này.",
           "Cách thứ nhất: lấy trung bình mức tăng của n em, x̄. Cách thứ hai, thận trọng hơn: lấy 0,6 × x̄, tức kéo ước lượng về 0, kiểu \"coi như khóa học ít hiệu quả cho tới khi có thêm bằng chứng\".",
-          "Tính trung bình qua nhiều lần ước lượng, cách nào sai ít hơn? Cách thứ hai lệch có hệ thống nhưng dao động ít hơn, nên đáp án không hiển nhiên và phụ thuộc vào n."
+          "Lặp lại việc lấy mẫu nhiều lần: cách nào có sai số bình phương trung bình (mean squared error, MSE), tức trung bình của (ước lượng − θ)², nhỏ hơn? Cách thứ hai lệch có hệ thống nhưng dao động ít hơn, nên đáp án không hiển nhiên và phụ thuộc vào n."
         ],
         "read": [
           "Trục ngang là giá trị ước lượng (điểm tăng). Mỗi lần mô phỏng lấy n học sinh mới và tính ước lượng; hình lặp 700 lần.",
@@ -2114,11 +2126,12 @@
           "Độ rộng của đường cong nói về độ chắc chắn. Với 20 khách đường cong rộng; với 2.000 khách và cùng tỷ lệ 30%, nó hẹp sát quanh 30%."
         ],
         "example": [
-          "Dữ liệu: n = 20, k = 6. C(20, 6) = 38.760.",
+          "Dữ liệu: n = 20 khách xem trang, k = 6 người mua. Mô hình: mỗi khách mua độc lập với cùng xác suất p. C(20, 6) = 38.760 là số cách chọn ra 6 người mua trong 20 khách.",
           "Tại p = 0,3: L = 38.760 × 0,3⁶ × 0,7¹⁴ = 38.760 × 0,000729 × 0,006782 ≈ 0,1916.",
           "Tại p = 0,5: L = 38.760 × 0,5²⁰ = 38.760 / 1.048.576 ≈ 0,0370.",
           "Tỷ số: 0,0370 / 0,1916 ≈ 0,193, khớp số cạnh chấm cam. Tính thẳng không cần C(20, 6): (0,5/0,3)⁶ × (0,5/0,7)¹⁴ ≈ 21,43 × 0,00900 ≈ 0,193.",
-          "p̂ = 6/20 = 0,3 là đỉnh của đường cong: không p nào cho L lớn hơn 0,1916."
+          "p̂ = 6/20 = 0,3 là đỉnh của đường cong: không p nào cho L lớn hơn 0,1916.",
+          "Đọc trong tình huống: 30% là tỷ lệ mua khớp dữ liệu nhất. Dưới p = 50%, kết quả 6/20 khó xảy ra hơn khoảng 5 lần, nhưng chưa đến mức loại hẳn p = 50%."
         ],
         "detail": [
           "Với k thành công trong n lượt Bernoulli độc lập cùng p: L(p) ∝ pᵏ(1 − p)ⁿ⁻ᵏ. Lab vẽ L(p)/L(p̂), nên đỉnh luôn bằng 1.",
@@ -2149,7 +2162,7 @@
         "line": "Khoảng tin cậy 95% là một quy trình: nếu lấy mẫu và lập khoảng lặp lại nhiều lần, khoảng 95% số khoảng tạo ra chứa giá trị thật.",
         "formula": "x̄ ± z · σ/√n  (95%: z = 1,96)",
         "problem": [
-          "Trọng lượng từng gói dao động quanh mức trung bình của máy với độ lệch chuẩn σ = 1 g, biết từ thông số máy. Mỗi ngày cân n = 16 gói và lập khoảng tin cậy 95% cho độ lệch trung bình thật μ so với 250 g. Trong mô phỏng, máy chuẩn: μ = 0.",
+          "Tổng thể là mọi gói máy đóng ra. Tham số cần ước lượng là μ, độ lệch trung bình của chúng so với 250 g; μ chưa biết. Từng gói dao động quanh mức ấy với độ lệch chuẩn σ = 1 g, biết từ thông số máy; các gói độc lập và trọng lượng gần chuẩn. Mỗi ngày cân một mẫu n = 16 gói, tính trung bình mẫu x̄ rồi lập khoảng tin cậy 95% cho μ. Trong mô phỏng, máy chuẩn: μ = 0.",
           "Câu hỏi: con số 95% nói về điều gì? Nó không có nghĩa \"μ có 95% khả năng nằm trong khoảng hôm nay\": μ là một số cố định, khoảng hôm nay hoặc chứa nó, hoặc không."
         ],
         "read": [
@@ -2172,7 +2185,7 @@
           "Trên hình, các đoạn dài bằng nhau; chỉ tâm xê dịch. Một khoảng hụt μ khi tâm của nó rơi xa 0 hơn 0,49 g."
         ],
         "example": [
-          "Một ngày cân 16 gói, trung bình lệch x̄ = +0,30 g so với 250 g.",
+          "Một ngày cân n = 16 gói; trung bình mẫu lệch x̄ = +0,30 g so với 250 g (số giả định cho ví dụ). σ = 1 g lấy từ thông số máy.",
           "SE = σ/√n = 1/√16 = 0,25 g.",
           "Với 95%, z = 1,96. Nửa độ rộng = 1,96 × 0,25 = 0,49 g, khớp số dưới hình.",
           "Khoảng: 0,30 ± 0,49, tức −0,19 g đến +0,79 g. Khoảng chứa 0, nên dữ liệu ngày đó chưa cho thấy máy lệch.",
@@ -2210,7 +2223,8 @@
           "Wilson: [p̂ + z²/2n ± z · √(p̂(1 − p̂)/n + z²/4n²)] / (1 + z²/n)"
         ],
         "problem": [
-          "Tỷ lệ mua quan sát p̂ = 0/50 = 0%. Sau 50 khách không ai tin tỷ lệ thật đúng bằng 0, nhưng công thức khoảng tin cậy quen thuộc, khoảng Wald, trả về 0% → 0%, tức chắc chắn tuyệt đối.",
+          "Tổng thể là mọi khách sẽ xem trang. Tham số cần ước lượng là tỷ lệ mua thật p của họ; p chưa biết. Mô hình: mỗi khách mua độc lập với cùng xác suất p, nên số người mua k trong n khách theo Binomial(n, p).",
+          "Dữ liệu: n = 50 khách, k = 0 người mua, tỷ lệ quan sát p̂ = k/n = 0%. Sau 50 khách không ai tin p đúng bằng 0, nhưng công thức khoảng tin cậy quen thuộc, khoảng Wald, trả về 0% → 0%, tức chắc chắn tuyệt đối.",
           "Câu hỏi: cận trên hợp lý của tỷ lệ mua thật là bao nhiêu, và vì sao khoảng Wilson cho được cận ấy còn Wald thì không?"
         ],
         "read": [
@@ -2233,12 +2247,13 @@
           "Quy tắc nhanh khi k = 0: cận trên 95% xấp xỉ 3/n (quy tắc số 3). Với n = 50: 3/50 = 6%, cùng cỡ với 7,1% của Wilson."
         ],
         "example": [
-          "n = 50, k = 0, p̂ = 0, z = 1,96, z² = 3,8415.",
+          "n = 50 khách, k = 0 người mua, p̂ = 0. Mức 95% nên z = 1,96, z² = 3,8415.",
           "Wald: SE = √(0 × 1/50) = 0. Khoảng 0 ± 0.",
           "Wilson, mẫu số chung: 1 + z²/n = 1 + 3,8415/50 = 1,0768.",
           "Tâm: (0 + 3,8415/100)/1,0768 = 0,0384/1,0768 ≈ 0,0357.",
           "Nửa độ rộng: 1,96 × √(0 + 3,8415/(4 × 50²))/1,0768 = 1,96 × 0,0196/1,0768 ≈ 0,0357.",
-          "Khoảng Wilson: 0,0357 ± 0,0357, tức 0% → 7,1%. Khi k = 0, cận trên đúng bằng z²/(n + z²) = 3,8415/53,84 ≈ 7,1%."
+          "Khoảng Wilson: 0,0357 ± 0,0357, tức 0% → 7,1%. Khi k = 0, cận trên đúng bằng z²/(n + z²) = 3,8415/53,84 ≈ 7,1%.",
+          "Đọc trong tình huống: 50 khách không ai mua vẫn hợp với tỷ lệ mua thật tới khoảng 7%; ở mức 95%, chỉ những p trên 7,1% mới bị dữ liệu loại."
         ],
         "detail": [
           "Wald: p̂ ± z · √[p̂(1 − p̂)/n]. Suy biến khi k = 0 hoặc k = n; có thể vượt ra ngoài [0, 1]; xác suất phủ thật thường dưới 95% khi n nhỏ hoặc p gần 0 hay 1.",
@@ -2285,7 +2300,7 @@
           "Mặc định n = 12: CI 249,11 → 250,25 g (rộng 1,13 g), PI 247,64 → 251,72 g (rộng 4,08 g). 11/12 gói đã cân nằm trong PI.",
           "Kéo \"Số gói đã cân n\" lên 100: CI còn 249,90 → 250,29 g (rộng 0,39 g), PI vẫn rộng 3,94 g (248,13 → 252,07 g). Thêm dữ liệu gần như không làm PI hẹp đi.",
           "Kéo n xuống 2: CI rộng 2,77 g, PI rộng 4,80 g. Khi n nhỏ, một phần đáng kể bề rộng của PI đến từ việc chưa biết rõ trung bình.",
-          "Bấm \"Cân lô mới\": tâm hai khoảng xê dịch cùng nhau, độ rộng giữ nguyên vì σ đã biết."
+          "Bấm \"Weigh new batch\": tâm hai khoảng xê dịch cùng nhau, độ rộng giữ nguyên vì σ đã biết."
         ],
         "explain": [
           "Trung bình mẫu x̄ lệch khỏi trung bình thật μ một lượng có độ lệch chuẩn σ/√n. CI chỉ cần tính đến độ lệch đó: x̄ ± 1,96 · σ/√n.",
@@ -2296,7 +2311,8 @@
           "n = 12, σ = 1 g, trung bình mẫu 249,68 g, z = 1,96.",
           "CI: nửa độ rộng = 1,96 × 1/√12 = 1,96 × 0,2887 ≈ 0,566 g. Khoảng 249,11 → 250,25 g.",
           "PI: nửa độ rộng = 1,96 × √(1 + 1/12) = 1,96 × 1,0408 ≈ 2,040 g. Khoảng 247,64 → 251,72 g.",
-          "Tỷ số độ rộng PI/CI = √(n + 1) = √13 ≈ 3,6."
+          "Tỷ số độ rộng PI/CI = √(n + 1) = √13 ≈ 3,6.",
+          "Đọc trong tình huống: khoảng 249,11 → 250,25 g nói về trung bình của máy. Muốn hứa về một gói lẻ thì phải dùng khoảng rộng gần gấp bốn, 247,64 → 251,72 g."
         ],
         "detail": [
           "Giả định: các gói độc lập, cùng phân phối chuẩn N(μ, σ²), σ đã biết. CI cho μ: x̄ ± z · σ/√n. PI cho một quan sát mới độc lập: x̄ ± z · σ · √(1 + 1/n).",
@@ -2330,8 +2346,9 @@
           "Khoảng 95% = phân vị 2,5% → phân vị 97,5% của các giá trị bootstrap"
         ],
         "problem": [
-          "Giá trị 18 đơn hàng (nghìn đồng): 40, 45, 49, 55, 59, 61, 64, 67, 70, 75, 78, 82, 93, 99, 112, 142, 186, 230.",
-          "Trung bình 89,3 nghìn đồng, trung vị 72,5 nghìn đồng. Với trung bình có công thức sai số chuẩn s/√n; với trung vị thì không có công thức đơn giản. Bootstrap ước lượng độ dao động của cả hai bằng cùng một cách."
+          "Giá trị 18 đơn hàng của một tuần (nghìn đồng): 40, 45, 49, 55, 59, 61, 64, 67, 70, 75, 78, 82, 93, 99, 112, 142, 186, 230.",
+          "Coi 18 đơn là mẫu ngẫu nhiên, độc lập từ mọi đơn hàng của cửa hàng. Tham số cần ước lượng là trung bình (hoặc trung vị) giá trị của mọi đơn; chưa biết.",
+          "Trung bình mẫu 89,3 nghìn đồng, trung vị mẫu 72,5 nghìn đồng. Câu hỏi: một tuần khác, cũng 18 đơn, có thể cho hai con số này lệch bao nhiêu? Với trung bình có công thức sai số chuẩn s/√n; với trung vị thì không có công thức đơn giản. Bootstrap ước lượng độ dao động của cả hai bằng cùng một cách."
         ],
         "read": [
           "Chấm cam dưới cùng: 18 đơn hàng gốc trên trục giá trị.",
@@ -2354,7 +2371,8 @@
           "Một mẫu bootstrap: rút ngẫu nhiên 18 lần, mỗi lần chọn một trong 18 đơn, chọn xong trả lại. Có thể ra đơn 230 hai lần và không có đơn 186.",
           "Tính trung bình của mẫu đó và ghi lại. Lặp 800 lần, được 800 trung bình.",
           "Xếp 800 giá trị từ nhỏ đến lớn. Phân vị 2,5% nằm quanh vị trí thứ 20, phân vị 97,5% quanh vị trí thứ 780. Lab cho 69,7 và 112,7 nghìn đồng.",
-          "Đối chiếu công thức: độ lệch chuẩn mẫu s ≈ 50,5, nên s/√18 ≈ 11,9. Khoảng chuẩn 89,3 ± 1,96 × 11,9 cho 66,0 → 112,6: gần khoảng bootstrap nhưng đối xứng."
+          "Đối chiếu công thức: độ lệch chuẩn mẫu s ≈ 50,5, nên s/√18 ≈ 11,9. Khoảng chuẩn 89,3 ± 1,96 × 11,9 cho 66,0 → 112,6: gần khoảng bootstrap nhưng đối xứng.",
+          "Đọc trong tình huống: trung bình giá trị của mọi đơn hàng hợp với dữ liệu trong khoảng 70 → 113 nghìn đồng. 18 đơn chưa đủ để chốt con số chính xác hơn thế."
         ],
         "detail": [
           "Mẫu bootstrap có cùng cỡ n với mẫu gốc và rút có hoàn lại. Lab dùng n = 18 và 800 lần lấy lại; thực tế thường dùng 1.000 đến 10.000 lần.",
@@ -2386,16 +2404,16 @@
         "vi": "Kiểm định giả thuyết và giá trị p",
         "focus": true,
         "tags": "p value alpha null hypothesis Z test significance",
-        "brief": "Nút \"Mua\" mới cho tỷ lệ mua cao hơn 1,6 điểm phần trăm, sai số chuẩn 0,8. Nếu nút không có tác dụng, chênh lệch cỡ này hiếm đến đâu? Biểu đồ tô phần hiếm ấy.",
+        "brief": "Mỗi nút 3.000 khách: nút cũ 10,0% mua, nút mới 11,6%. Nếu nút mới không có tác dụng, chênh lệch 1,6 điểm phần trăm hiếm đến đâu? Biểu đồ tô phần hiếm ấy.",
         "line": "p-value là xác suất thấy kết quả lệch ít nhất như dữ liệu, nếu thật ra không có gì thay đổi (H₀ đúng).",
         "formula": [
           "Z = chênh lệch / sai số chuẩn",
           "p = 2 · [1 − Φ(|z|)]"
         ],
         "problem": [
-          "Khách được chia ngẫu nhiên trong một tuần: nửa thấy nút cũ (A), nửa thấy nút mới (B). Sai số chuẩn 0,8 điểm phần trăm của chênh lệch B − A tính theo bài Two-proportion z-test.",
-          "Câu hỏi được viết thành giả thuyết không H₀: \"nút mới không đổi gì, tỷ lệ mua thật của hai nhóm bằng nhau\". 1,6 điểm là tác dụng thật, hay chỉ là may rủi khi chia khách?",
-          "Đưa chênh lệch về cùng thang đo: Z = 1,6/0,8 = 2, tức chênh lệch bằng 2 lần sai số chuẩn."
+          "Khách được chia ngẫu nhiên trong một tuần. 3.000 khách thấy nút cũ (A), 300 người mua (10,0%). 3.000 khách thấy nút mới (B), 348 người mua (11,6%). Chênh lệch B − A là 1,6 điểm phần trăm (đpt).",
+          "Tham số là chênh lệch giữa tỷ lệ mua thật của hai nút, tức tỷ lệ sẽ thấy nếu có rất nhiều khách. Câu hỏi được viết thành giả thuyết không H₀: \"nút mới không đổi gì, tỷ lệ mua thật của hai nhóm bằng nhau\". 1,6 đpt là tác dụng thật, hay chỉ là may rủi khi chia khách?",
+          "Sai số chuẩn (SE) của chênh lệch, tính theo bài Two-proportion z-test, là khoảng 0,8 đpt. Đưa chênh lệch về cùng thang đo: Z = 1,6/0,8 = 2, tức chênh lệch bằng 2 lần sai số chuẩn."
         ],
         "read": [
           "Trục ngang: Z, tức chênh lệch tính bằng số lần sai số chuẩn.",
@@ -2417,10 +2435,12 @@
         ],
         "example": [
           "H₀: tỷ lệ mua thật của A và B bằng nhau. H₁: khác nhau (hai phía).",
+          "Tỷ lệ gộp dưới H₀: (300 + 348)/6.000 = 0,108. SE = √[0,108 × 0,892 × (1/3.000 + 1/3.000)] ≈ 0,0080, tức 0,8 đpt.",
           "Z = chênh lệch / sai số chuẩn = 1,6/0,8 = 2,00.",
           "Dưới H₀, Z theo phân phối chuẩn tắc. P(Z ≥ 2) = 1 − Φ(2) ≈ 0,0228; đó là số 2,3% trên mỗi đuôi.",
           "p-value hai phía = 2 × 0,0228 = 0,0455.",
-          "So với α = 5%: 0,0455 ≤ 0,05 nên bác bỏ H₀. So với α = 1%: chưa bác bỏ."
+          "So với α = 5%: 0,0455 ≤ 0,05 nên bác bỏ H₀. So với α = 1%: chưa bác bỏ.",
+          "Đọc trong tình huống: nếu nút mới vô dụng, chia khách ngẫu nhiên chỉ tạo ra chênh lệch từ 1,6 đpt trở lên (về cả hai phía) khoảng 4,5% số lần. Ở α = 5% ta bác bỏ H₀; kết luận này vẫn có 5% rủi ro báo động sai nếu nút thật ra vô dụng."
         ],
         "detail": [
           "Mọi kiểm định Z có dạng Z = (ước lượng − giá trị dưới H₀)/sai số chuẩn. Với trung bình khi σ đã biết: Z = (x̄ − μ₀)/(σ/√n). Lab vẽ chung phân phối chuẩn tắc của Z dưới H₀.",
@@ -2455,8 +2475,9 @@
           "power = 1 − β"
         ],
         "problem": [
-          "Z = chênh lệch tỷ lệ mua chia sai số chuẩn. Đây là kiểm định một phía: H₀ \"nút mới không tốt hơn\", H₁ \"nút mới tốt hơn\".",
+          "Cùng thử nghiệm nút \"Mua\": Z = chênh lệch tỷ lệ mua B − A chia sai số chuẩn của nó. Đây là kiểm định một phía: H₀ \"nút mới không tốt hơn\", H₁ \"nút mới tốt hơn\".",
           "Đặt ngưỡng ở đâu cũng có hai rủi ro. Đặt thấp thì dễ đổi nút dù nút mới vô dụng: báo động sai, gọi là sai lầm loại I (Type I error), xác suất α. Đặt cao thì dễ bỏ lỡ một nút thật sự tốt: bỏ sót, gọi là sai lầm loại II (Type II error), xác suất β.",
+          "Ví dụ: nút mới thật sự tăng tỷ lệ mua 2 đpt, sai số chuẩn 0,8 đpt như bài Hypothesis Test. Khi đó Z dao động quanh 2/0,8 = 2,5 với độ lệch chuẩn 1. Thanh trượt \"Hiệu ứng thật: tâm của Z dưới H₁\" là con số 2,5 này.",
           "Câu hỏi: với một mức hiệu ứng cụ thể, α và β là bao nhiêu, và dời ngưỡng thì chúng đổi thế nào?"
         ],
         "read": [
@@ -2478,9 +2499,10 @@
         ],
         "example": [
           "α = 5% một phía: ngưỡng = z₀,₉₅ = 1,645.",
-          "Dưới H₁, Z ~ N(2,5; 1). β = Φ(1,645 − 2,5) = Φ(−0,855) ≈ 0,196.",
+          "Nút tăng thật 2 đpt, SE 0,8 đpt, nên dưới H₁, Z ~ N(2,5; 1). β = Φ(1,645 − 2,5) = Φ(−0,855) ≈ 0,196.",
           "Power = 1 − 0,196 = 0,804, khớp 80,4% dưới hình.",
-          "Với α = 1%: ngưỡng 2,326, β = Φ(2,326 − 2,5) = Φ(−0,174) ≈ 0,431."
+          "Với α = 1%: ngưỡng 2,326, β = Φ(2,326 − 2,5) = Φ(−0,174) ≈ 0,431.",
+          "Đọc trong tình huống: với ngưỡng 1,645, một nút tăng thật 2 đpt vẫn bị bỏ lỡ khoảng 1 trong 5 lần. Hạ α xuống 1% thì bỏ lỡ khoảng 43% số lần."
         ],
         "detail": [
           "Lab dùng kiểm định Z một phía: dưới H₀, Z ~ N(0, 1); dưới H₁, Z ~ N(δ, 1) với δ là \"Hiệu ứng thật\". Vùng bác bỏ: Z ≥ z₁₋α.",
@@ -2513,8 +2535,8 @@
           "n ≈ ((z₁₋α/₂ + z₁₋β) / Δ)²"
         ],
         "problem": [
-          "Kết quả đo là giá trị đơn, dao động với độ lệch chuẩn σ đã biết từ dữ liệu cũ. Hiệu ứng Δ đo bằng đơn vị σ: Δ = 0,35 nghĩa là trung bình tăng 0,35σ (với σ = 100 nghìn đồng là 35 nghìn đồng).",
-          "Kế hoạch: thử trên n = 40 khách rồi làm kiểm định Z hai phía ở α = 5%, so trung bình với mức cũ. Câu hỏi: nếu Δ = 0,35, xác suất kết quả có ý nghĩa thống kê là bao nhiêu? Cần bao nhiêu khách để xác suất ấy đạt 80%?",
+          "Đơn vị là từng khách; kết quả đo là giá trị đơn của khách. Không có gợi ý, giá trị đơn có trung bình μ₀ và độ lệch chuẩn σ, cả hai biết từ dữ liệu cũ. Hiệu ứng Δ đo bằng đơn vị σ: Δ = 0,35 nghĩa là gợi ý làm trung bình tăng 0,35σ (với σ = 100 nghìn đồng là 35 nghìn đồng).",
+          "Kế hoạch: bật gợi ý cho n = 40 khách, tính trung bình giá trị đơn của họ, rồi làm kiểm định Z hai phía ở α = 5% với H₀ \"trung bình vẫn là μ₀\". Câu hỏi: nếu Δ = 0,35, xác suất kết quả có ý nghĩa thống kê là bao nhiêu? Cần bao nhiêu khách để xác suất ấy đạt 80%?",
           "Trả lời trước khi chạy giúp tránh một thử nghiệm quá nhỏ: hiệu ứng có thật, nhưng kết quả \"không có ý nghĩa\" chỉ vì thiếu dữ liệu."
         ],
         "read": [
@@ -2539,7 +2561,8 @@
           "Δ = 0,35, n = 40: tâm H₁ = 0,35 × √40 = 0,35 × 6,325 ≈ 2,21.",
           "Power ≈ Φ(2,21 − 1,96) = Φ(0,25) ≈ 0,600. Đuôi trái Φ(−2,21 − 1,96) ≈ 0,00002, không đáng kể.",
           "Cỡ mẫu cho power 80%: n ≈ ((1,96 + 0,842)/0,35)² = 8,005² ≈ 64,1, làm tròn lên 65.",
-          "Kiểm lại: 0,35 × √65 ≈ 2,82; Φ(2,82 − 1,96) = Φ(0,86) ≈ 0,806."
+          "Kiểm lại: 0,35 × √65 ≈ 2,82; Φ(2,82 − 1,96) = Φ(0,86) ≈ 0,806.",
+          "Đọc trong tình huống (σ = 100 nghìn đồng): với 40 khách, một gợi ý tăng thật 35 nghìn đồng mỗi đơn vẫn cho kết quả \"không có ý nghĩa\" 4 trong 10 lần. Với 65 khách, tỷ lệ bỏ sót ấy xuống dưới 20%."
         ],
         "detail": [
           "Lab: kiểm định Z hai phía cho trung bình, α = 5%, σ đã biết. Dưới H₁ với hiệu ứng Δ (đơn vị σ), Z ~ N(Δ√n, 1).",
@@ -2600,7 +2623,8 @@
           "SE = s_d/√12 = 20,3/3,464 ≈ 5,85 nghìn đồng.",
           "t = 14,0/5,85 ≈ 2,39, với 12 − 1 = 11 bậc tự do.",
           "Giá trị tới hạn t₀,₉₇₅ với 11 bậc tự do là 2,201. 2,39 > 2,201 nên p < 0,05; lab cho p = 0,036.",
-          "Welch với hai nhóm mặc định: độ lệch chuẩn hai nhóm 29,9 và 24,6; SE = √(29,9²/12 + 24,6²/17) ≈ √(74,5 + 35,6) ≈ 10,5; t = 11,4/10,5 ≈ 1,09; bậc tự do Welch–Satterthwaite 20,7; p = 0,289."
+          "Welch với hai nhóm mặc định: độ lệch chuẩn hai nhóm 29,9 và 24,6; SE = √(29,9²/12 + 24,6²/17) ≈ √(74,5 + 35,6) ≈ 10,5; t = 11,4/10,5 ≈ 1,09; bậc tự do Welch–Satterthwaite 20,7; p = 0,289.",
+          "Đọc trong tình huống: đo trên cùng khách, mức tăng 14 nghìn đồng đủ bằng chứng ở α = 5% (p = 0,036). Hai nhóm khách khác nhau thì cùng mức tăng thật ấy chìm trong độ khác giữa người với người (p = 0,289)."
         ],
         "detail": [
           "One-sample: t = (x̄ − μ₀)/(s/√n), df = n − 1.",
@@ -2634,7 +2658,7 @@
           "p̄ = (x_A + x_B) / (n_A + n_B)"
         ],
         "problem": [
-          "Khách được chia ngẫu nhiên vào hai nhóm 800. H₀: \"tỷ lệ mua thật của hai nút bằng nhau\"; nếu H₀ đúng, hai tỷ lệ quan sát chỉ khác nhau do chia khách.",
+          "Khách được chia ngẫu nhiên vào hai nhóm, mỗi nhóm 800 người; mỗi khách mua hoặc không, độc lập với nhau. p_A, p_B là tỷ lệ mua thật của hai nút, chưa biết; p̂_A = 96/800 và p̂_B = 112/800 là tỷ lệ quan sát. H₀: \"p_A = p_B\"; nếu H₀ đúng, hai tỷ lệ quan sát chỉ khác nhau do chia khách.",
           "Câu hỏi: chênh lệch hai tỷ lệ dao động bao nhiêu khi H₀ đúng, và 2 điểm phần trăm (đpt) nằm ở đâu trong dao động ấy?"
         ],
         "read": [
@@ -2658,7 +2682,8 @@
           "Tỷ lệ gộp: (96 + 112)/(800 + 800) = 208/1.600 = 0,13.",
           "SE = √[0,13 × 0,87 × (1/800 + 1/800)] = √(0,1131 × 0,0025) = √0,00028275 ≈ 0,01682.",
           "Z = 0,02/0,01682 ≈ 1,19.",
-          "p = 2[1 − Φ(1,19)] ≈ 2 × 0,117 ≈ 0,234."
+          "p = 2[1 − Φ(1,19)] ≈ 2 × 0,117 ≈ 0,234.",
+          "Đọc trong tình huống: nếu hai nút như nhau, chia khách ngẫu nhiên vẫn tạo ra chênh lệch từ 2 đpt trở lên khoảng 23% số lần. Với 800 khách mỗi nhóm, 2 đpt chưa tách được khỏi may rủi."
         ],
         "detail": [
           "Z = (p̂_B − p̂_A)/√[p̄(1 − p̄)(1/n_A + 1/n_B)], với p̄ = (x_A + x_B)/(n_A + n_B).",
@@ -2692,6 +2717,7 @@
           "χ² = Σ (O − E)² / E"
         ],
         "problem": [
+          "20 khách được chia ngẫu nhiên: 10 người thấy nút cũ (A), 10 người thấy nút mới (B). Nhóm A có 2 người mua, nhóm B có 5.",
           "Xếp dữ liệu thành bảng 2 × 2: hàng là nút (A, B), cột là mua hay không. H₀: \"nút và việc mua độc lập\", tức tỷ lệ mua như nhau ở hai nút.",
           "Câu hỏi: việc mua có liên quan đến nút không? Với 20 khách, số đếm rất nhỏ: cần biết khi nào xấp xỉ χ² còn dùng được và khi nào phải tính chính xác bằng Fisher."
         ],
@@ -2716,7 +2742,8 @@
           "E(A · mua) = 10 × 7/20 = 3,5; E(A · không) = 10 × 13/20 = 6,5; hàng B giống hệt.",
           "(O − E)²/E: A · mua (2 − 3,5)²/3,5 = 0,643; A · không (8 − 6,5)²/6,5 = 0,346; B · mua (5 − 3,5)²/3,5 = 0,643; B · không (5 − 6,5)²/6,5 = 0,346.",
           "χ² = 0,643 + 0,346 + 0,643 + 0,346 ≈ 1,98. Với 1 bậc tự do, p ≈ 0,160.",
-          "Fisher: số người mua ở nhóm A theo Hypergeometric (20 khách, 7 người mua, rút 10). Xác suất bảng quan sát (A có 2 người mua) là C(7, 2) × C(13, 8)/C(20, 10) = 21 × 1.287/184.756 ≈ 0,146. Cộng các bảng có xác suất ≤ 0,146 (A có 0, 1, 2, 5, 6 hoặc 7 người mua) được p ≈ 0,350."
+          "Fisher: số người mua ở nhóm A theo Hypergeometric (20 khách, 7 người mua, rút 10). Xác suất bảng quan sát (A có 2 người mua) là C(7, 2) × C(13, 8)/C(20, 10) = 21 × 1.287/184.756 ≈ 0,146. Cộng các bảng có xác suất ≤ 0,146 (A có 0, 1, 2, 5, 6 hoặc 7 người mua) được p ≈ 0,350.",
+          "Đọc trong tình huống: 2/10 so với 5/10 nghe chênh nhiều, nhưng với 20 khách, bảng lệch ít nhất cỡ này xảy ra khoảng 35% số lần dù nút không ảnh hưởng. Chưa bác bỏ H₀."
         ],
         "detail": [
           "Số kỳ vọng E_ij = (tổng hàng i × tổng cột j)/N. Pearson χ² = Σ(O − E)²/E, bậc tự do (số hàng − 1)(số cột − 1); bảng 2 × 2 có 1 bậc tự do.",
@@ -2743,7 +2770,7 @@
         "vi": "Kiểm tra tính chuẩn và độ phù hợp",
         "focus": false,
         "tags": "goodness of fit normality test chi-square Shapiro Q-Q",
-        "brief": "Cân 60 gói cà phê; máy được cho là lệch theo N(0, 1) gam. Biểu đồ đếm số gói trong 6 khoảng mà mô hình dự kiến 10 gói mỗi khoảng.",
+        "brief": "Cân 60 gói cà phê. Mô hình nói độ lệch so với 250 g theo N(0, 1) gam. Biểu đồ đếm số gói trong 6 khoảng mà mô hình dự kiến 10 gói mỗi khoảng.",
         "line": "Kiểm định độ phù hợp đếm số quan sát trong từng khoảng rồi so với số mô hình dự kiến; nó chỉ phát hiện sai lệch đủ lớn so với cỡ mẫu.",
         "formula": [
           "χ² = Σ (Oᵢ − Eᵢ)² / Eᵢ",
@@ -2763,12 +2790,13 @@
           "Mặc định máy lệch thật 0,4 g, độ lệch chuẩn 1 g: các cột tăng dần từ trái sang phải (5, 4, 8, 12, 14, 17). χ² = 13,40, p = 0,020, bác bỏ N(0, 1).",
           "Kéo \"Độ lệch trung bình thật của máy\" về 0: χ² = 2,60, p = 0,761. Kéo về 0,2: χ² = 7,00, p = 0,221; máy lệch thật nhưng 60 gói chưa đủ để thấy.",
           "Để độ lệch trung bình 0, kéo \"Độ lệch chuẩn thật\" lên 1,5: χ² = 3,00, p = 0,700, kiểm định không nhận ra máy dao động mạnh hơn mô hình. Lên 2: χ² = 15,80, p = 0,007. Xuống 0,4: χ² = 56,20, p < 0,0001, vì các gói dồn vào hai khoảng giữa.",
-          "Bấm \"Cân 60 gói mới\" với mô hình đúng (0 và 1): các cột vẫn dao động quanh 10. Chênh vài gói là chuyện thường."
+          "Bấm \"Weigh 60 new packs\" với mô hình đúng (0 và 1): các cột vẫn dao động quanh 10. Chênh vài gói là chuyện thường."
         ],
         "explain": [
           "Nếu mô hình đúng, số gói trong mỗi khoảng dao động quanh 10. χ² cộng độ lệch của các khoảng: Σ(O − E)²/E. Lệch lớn và có hệ thống làm χ² lớn.",
           "Có 6 khoảng nhưng tổng số gói cố định là 60, nên chỉ 5 số đếm tự do: χ² được so với phân phối χ² 5 bậc tự do. Giá trị tới hạn 5% là 11,07.",
           "Chia khoảng làm mất thông tin về vị trí bên trong mỗi khoảng. Hai khoảng ngoài cùng gom cả phần đuôi: gói lệch 1 g hay 4 g đều chỉ được đếm là một gói trong khoảng ấy. Với 60 gói, kiểm định còn yếu: máy dao động gấp 1,5 lần mô hình vẫn chưa bị bác bỏ. Vì vậy luôn xem thêm biểu đồ, nhất là Q–Q plot (chương EDA), để thấy lệch ở đâu.",
+          "Bác bỏ ở đây là bác bỏ đúng mô hình N(0, 1), chưa phải bác bỏ tính chuẩn. Ở mặc định, các gói vẫn lệch theo phân phối chuẩn, chỉ trung bình dời 0,4 g. Muốn hỏi riêng \"dữ liệu có chuẩn không\" thì ước lượng μ và σ từ mẫu rồi mới kiểm (khi đó phân phối tham chiếu đổi), hoặc dùng Shapiro–Wilk.",
           "\"Chưa bác bỏ\" không chứng minh dữ liệu chuẩn. Với ít dữ liệu, kiểm định bỏ sót nhiều; với rất nhiều dữ liệu, sai lệch nhỏ vô hại cũng cho p rất nhỏ."
         ],
         "example": [
@@ -2809,8 +2837,9 @@
           "df = (g − 1, N − g)"
         ],
         "problem": [
-          "Trung bình giá trị đơn (nghìn đồng): A 306, B 301, C 330.",
-          "H₀: \"cả ba trung bình thật bằng nhau\". Có thể làm ba phép t-test từng cặp, nhưng ba phép kiểm làm tăng khả năng báo động sai (bài Multiple Testing). ANOVA trả lời câu hỏi chung bằng một phép kiểm."
+          "42 khách được chia ngẫu nhiên vào ba cách bày trang A, B, C, mỗi cách 14 khách; đo giá trị đơn của từng khách. Tham số là ba trung bình thật μ_A, μ_B, μ_C: giá trị đơn trung bình nếu mọi khách đều thấy cách bày đó.",
+          "Trung bình mẫu (nghìn đồng): A 306, B 301, C 330.",
+          "H₀: \"μ_A = μ_B = μ_C\". Có thể làm ba phép t-test từng cặp, nhưng ba phép kiểm làm tăng khả năng báo động sai (bài Multiple Testing). ANOVA trả lời câu hỏi chung bằng một phép kiểm."
         ],
         "read": [
           "Mỗi cột chấm là một trang; mỗi chấm xám là một đơn hàng.",
@@ -2834,7 +2863,8 @@
           "Tổng bình phương giữa nhóm = 14 × [(305,8 − 312,4)² + (301,4 − 312,4)² + (329,9 − 312,4)²] ≈ 14 × (43,6 + 121,0 + 306,3) ≈ 6.592.",
           "MS giữa = 6.592/2 ≈ 3.300 (lab tính trên số chưa làm tròn).",
           "MS trong = 634, tức độ lệch chuẩn trong mỗi trang khoảng √634 ≈ 25 nghìn đồng.",
-          "F = 3.300/634 ≈ 5,20. Ngưỡng 5% của F(2, 39) khoảng 3,24; F vượt ngưỡng, p = 0,0099."
+          "F = 3.300/634 ≈ 5,20. Ngưỡng 5% của F(2, 39) khoảng 3,24; F vượt ngưỡng, p = 0,0099.",
+          "Đọc trong tình huống: MS giữa nhóm lớn gấp 5,2 lần MS trong nhóm, tức ba trung bình tản ra nhiều hơn hẳn mức mà nhiễu giữa các khách cùng trang giải thích được. Có bằng chứng ít nhất một cách bày cho giá trị đơn trung bình khác."
         ],
         "detail": [
           "F = MS_between/MS_within, df = (g − 1, N − g). Dưới H₀, nếu các quan sát độc lập, nhiễu trong mỗi nhóm có phân phối chuẩn và phương sai bằng nhau giữa các nhóm, thì F theo phân phối F(g − 1, N − g).",
@@ -3053,13 +3083,13 @@
           "Trục ngang: lần xem thứ mấy. Mỗi lần xem, dữ liệu có thêm một đợt khách.",
           "Đường xanh: tỷ lệ thử nghiệm A/A đã có p < 5% ở ít nhất một lần xem tính đến lần đó. Đây là tỷ lệ báo động sai nếu dừng ngay khi thấy p nhỏ.",
           "Đường cam: tỷ lệ có p < 5% nếu chỉ kiểm đúng lần xem đó. Nét đứt xám: mức 5%.",
-          "Số liệu từ 2.000 thử nghiệm A/A mô phỏng; bấm \"Mô phỏng lại\" để thấy dao động."
+          "Số liệu từ 2.000 thử nghiệm A/A mô phỏng; bấm \"Rerun simulation\" để thấy dao động."
         ],
         "try": [
           "Mặc định 8 lần xem: 17,9% thử nghiệm đã từng có p < 5%, gấp hơn ba lần mức 5% danh nghĩa. Nếu chỉ kiểm ở lần cuối: 4,9%.",
           "Kéo \"Số lần xem kết quả\" về 1: 4,3%, chỉ là dao động mô phỏng quanh 5%. 4 lần: 13,4%. 14 lần: 22,0%. 20 lần: 24,0%.",
           "Đường cam nằm quanh 5% ở mọi lần xem: mỗi lần riêng lẻ không sai. Lỗi nằm ở việc chọn lần xem nào để tin sau khi đã thấy kết quả.",
-          "Bấm \"Mô phỏng lại\": các số đổi chút ít, đường xanh vẫn tăng dần."
+          "Bấm \"Rerun simulation\": các số đổi chút ít, đường xanh vẫn tăng dần."
         ],
         "explain": [
           "Mỗi lần xem là một phép kiểm, và quy tắc \"dừng ở lần đầu thấy p < 5%\" bác bỏ nếu bất kỳ lần nào vượt ngưỡng. Đây là kiểm nhiều giả thuyết theo thời gian.",
@@ -3070,7 +3100,8 @@
         "example": [
           "Hai lần xem, lần hai có gấp đôi dữ liệu lần một. Z₁ dùng nửa đầu, Z₂ dùng cả hai nửa: Z₂ = (Z₁ + Z′)/√2, với Z′ từ nửa sau, độc lập với Z₁.",
           "Hệ số tương quan của Z₁ và Z₂ là 1/√2 ≈ 0,71: hai lần xem liên quan chặt nhưng không trùng nhau.",
-          "P(|Z₁| ≥ 1,96 hoặc |Z₂| ≥ 1,96) tính bằng phân phối chuẩn hai chiều với tương quan 0,71 là khoảng 8,3%, chứ không phải 5%."
+          "P(|Z₁| ≥ 1,96 hoặc |Z₂| ≥ 1,96) tính bằng phân phối chuẩn hai chiều với tương quan 0,71 là khoảng 8,3%, chứ không phải 5%.",
+          "Đọc trong tình huống: chỉ với hai lần xem, tỷ lệ báo nhầm \"nút có tác dụng\" đã gấp khoảng 1,7 lần mức 5% đã hứa."
         ],
         "detail": [
           "Mô phỏng: 2.000 thử nghiệm A/A. Đợt j thêm một giá trị chuẩn tắc độc lập; ở lần xem k, Z_k = (Σ_{j ≤ k} X_j)/√k. Báo động sai khi |Z_k| ≥ 1,96.",
@@ -3229,6 +3260,7 @@
           "Posterior mean = (a + k) / (a + b + n)"
         ],
         "problem": [
+          "Tổng thể là mọi khách sẽ gọi món; p là tỷ lệ thích trong tổng thể ấy, một con số chưa biết. Dữ liệu là 10 khách ăn thử. Mô hình coi mỗi khách thích hay không độc lập với nhau, cùng xác suất p.",
           "Câu hỏi: tỷ lệ khách thích món này, gọi là p, nhiều khả năng nằm trong khoảng nào? Lấy luôn 7/10 = 70% là quên rằng 10 khách còn quá ít. Bỏ qua dữ liệu thì phí 10 câu trả lời. Suy luận Bayes gộp cả hai theo một quy tắc rõ ràng.",
           "Prior (tiên nghiệm) là niềm tin về p trước khi thấy dữ liệu. Posterior (hậu nghiệm) là niềm tin sau khi thấy dữ liệu."
         ],
@@ -3237,7 +3269,7 @@
           "Nét đứt xám là prior Beta(2, 2): đỉnh ở 0,5 và trải rộng, vì chủ quán chưa chắc.",
           "Đường cam là dữ liệu một mình (likelihood, chia lại cho diện tích bằng 1): đỉnh ở 7/10 = 0,7.",
           "Đường xanh đậm là posterior Beta(9, 5): nằm giữa prior và dữ liệu, gần dữ liệu hơn.",
-          "Vùng tô xanh là khoảng tin cậy 95% của posterior (credible interval), từ 0,386 đến 0,861: theo mô hình và prior này, p nằm trong khoảng đó với xác suất 95%."
+          "Vùng tô xanh là khoảng khả tín 95% (credible interval) của posterior, từ 0,386 đến 0,861: theo mô hình và prior này, p nằm trong khoảng đó với xác suất 95%."
         ],
         "try": [
           "Kéo “Số khách đã thử n” về 0: chưa có dữ liệu, đường cam biến mất, posterior trùng prior Beta(2, 2), khoảng 95% rộng từ 0,094 đến 0,906.",
@@ -3289,7 +3321,7 @@
         ],
         "problem": [
           "Posterior Beta(6, 9) đến từ prior Beta(2, 3) (đoán 40%, chắc ngang như đã hỏi 5 người) cộng 10 khách khảo sát, 4 người thích.",
-          "Dự báo dùng để chuẩn bị nguyên liệu. Cách nhanh là coi p = 40% là chắc chắn rồi dùng Binomial(12; 0,4). Cách đó quên rằng p mới chỉ ước lượng từ 15 câu trả lời (kể cả 5 câu tưởng tượng), nên tự tin quá mức.",
+          "Dự báo dùng để chuẩn bị nguyên liệu. Câu hỏi: trong 12 khách cuối tuần, bao nhiêu người sẽ thích, và khả năng từ 8 người trở lên thích là bao nhiêu? Cách nhanh là coi p = 40% là chắc chắn rồi dùng Binomial(12; 0,4). Cách đó quên rằng p mới chỉ ước lượng từ 15 câu trả lời (kể cả 5 câu tưởng tượng), nên tự tin quá mức.",
           "Posterior predictive distribution (phân phối dự đoán hậu nghiệm) là phân phối của dữ liệu tương lai, sau khi đã lấy trung bình trên mọi giá trị p có thể theo posterior."
         ],
         "read": [
@@ -3311,7 +3343,7 @@
         ],
         "example": [
           "Posterior Beta(6, 9), dự báo cho n = 2 khách (đặt “Số khách sắp tới” = 2 để đối chiếu).",
-          "P(cả 2 thích) = E[p²] = a(a + 1) / ((a + b)(a + b + 1)) = 6 × 7 / (15 × 16) = 42 / 240 = 0,175.",
+          "Nếu biết p, hai khách độc lập nên P(cả 2 thích) = p². Chưa biết p thì lấy trung bình p² theo posterior: E[p²] = a(a + 1) / ((a + b)(a + b + 1)) = 6 × 7 / (15 × 16) = 42 / 240 = 0,175.",
           "Binomial với p = 0,4: P(cả 2 thích) = 0,4² = 0,16. Beta–Binomial cao hơn vì khi p lớn thì cả hai cùng dễ thích.",
           "P(không ai thích) = b(b + 1) / ((a + b)(a + b + 1)) = 9 × 10 / 240 = 0,375, so với 0,6² = 0,36. P(đúng 1 người) = 1 − 0,175 − 0,375 = 0,45, so với 0,48.",
           "Với 12 khách: phương sai Binomial = 12 × 0,4 × 0,6 = 2,88; Beta–Binomial = 2,88 × (15 + 12) / (15 + 1) = 4,86. Căn bậc hai: 1,70 và 2,20 khách."
@@ -3353,8 +3385,8 @@
           "Phần dư e = y − ŷ"
         ],
         "problem": [
-          "Nhiệt độ từ 13 đến 37 °C; số ly tính bằng chục ly. Trời càng nóng thì bán càng nhiều, và tăng nhanh dần khi trời rất nóng.",
-          "Hồi quy tuyến tính (linear regression) vẽ một đường thẳng ŷ = b₀ + b₁ · x qua đám điểm, với x là nhiệt độ, ŷ (đọc là “y mũ”) là số ly dự đoán. Đường thẳng có R² = 0,513, trông cũng tạm. Câu hỏi: đường thẳng đã đủ chưa, hay sai một cách có hệ thống?",
+          "Dữ liệu là 48 ngày. Mỗi ngày là một quan sát: nhiệt độ (từ 13 đến 37 °C) và số ly bán, tính bằng chục ly. Trời càng nóng thì bán càng nhiều, và tăng nhanh dần khi trời rất nóng.",
+          "Hồi quy tuyến tính (linear regression) vẽ một đường thẳng ŷ = b₀ + b₁ · x qua đám điểm, với x là nhiệt độ, ŷ (đọc là “y mũ”) là số ly dự đoán. Đường được chọn bằng bình phương tối thiểu (OLS). R² là tỷ lệ biến động của số ly mà đường giải thích; ở đây R² = 0,513, trông cũng tạm. Câu hỏi: đường thẳng đã đủ chưa, hay sai một cách có hệ thống?",
           "Phần dư (residual) của một ngày là số thật trừ số dự đoán: e = y − ŷ. Biểu đồ phần dư (residual plot) vẽ e theo ŷ. Nếu đường thẳng đủ tốt, các điểm chỉ rải ngẫu nhiên quanh 0."
         ],
         "read": [
@@ -3413,13 +3445,14 @@
           "Log loss = −(1/n) Σ [y ln p + (1 − y) ln(1 − p)]"
         ],
         "problem": [
-          "Em ôn nhiều thường đậu, nhưng không phải luôn luôn: có em ôn 9 giờ vẫn rớt.",
+          "Dữ liệu: 62 học sinh, mỗi em một cặp (x = số giờ ôn, y = 1 nếu đậu, 0 nếu rớt). Em ôn nhiều thường đậu, nhưng không phải luôn luôn: có em ôn 9 giờ vẫn rớt.",
+          "Chưa biết: xác suất đậu p(x) ở mỗi mức giờ ôn. Mô hình coi kết quả của các em độc lập; em ôn x giờ đậu với xác suất p(x).",
           "Câu hỏi: với số giờ ôn x, xác suất đậu là bao nhiêu? Một đường thẳng không dùng được, vì nó có thể cho xác suất âm hoặc lớn hơn 1. Cần một đường cong luôn nằm giữa 0 và 1, và một cách chấm điểm để biết đường cong nào khớp dữ liệu nhất."
         ],
         "read": [
           "Trục ngang là số giờ ôn. Trục dọc là xác suất đậu. Mỗi chấm xám là một học sinh: nằm ở mức 1 nếu đậu, mức 0 nếu rớt.",
           "Đường xanh là mô hình đang chỉnh bằng hai thanh trượt: p = 1 / (1 + e^−(b + w·x)).",
-          "Nét đứt xám là đường tốt nhất (MLE), do máy tìm: log loss nhỏ nhất có thể trên 62 học sinh này.",
+          "Nét đứt xám là đường tốt nhất theo maximum likelihood (MLE), do máy tìm: log loss nhỏ nhất có thể trên 62 học sinh này.",
           "Chấm cam là học sinh bị phạt nặng: đường xanh cho kết quả thật của em đó xác suất dưới 20%, tức mất mát lớn hơn ln 5 ≈ 1,61."
         ],
         "try": [
@@ -3429,8 +3462,8 @@
           "Đặt w = −0,6, b = 4 (ôn nhiều lại dễ rớt): 38 chấm cam, log loss 1,980. Sai mà chắc chắn thì bị phạt rất nặng."
         ],
         "explain": [
-          "Đầu tiên tính một điểm tuyến tính z = b + w·x, gọi là log-odds. z có thể là bất kỳ số nào. Hàm sigmoid σ(z) = 1 / (1 + e^−z) ép z vào khoảng (0, 1): z = 0 cho 50%, z dương lớn cho gần 100%, z âm cho gần 0%.",
-          "w là độ dốc: mỗi giờ ôn thêm cộng w vào log-odds, tức nhân odds (tỷ số khả năng đậu trên khả năng rớt) với e^w. b dịch cả đường sang trái hay phải. Điểm 50% nằm ở x = −b / w.",
+          "Đầu tiên tính một điểm tuyến tính z = b + w·x. z là log-odds: z = ln(p / (1 − p)), trong đó odds p / (1 − p) là tỷ số khả năng đậu trên khả năng rớt. z có thể là bất kỳ số nào. Hàm sigmoid σ(z) = 1 / (1 + e^−z) ép z vào khoảng (0, 1): z = 0 cho 50%, z dương lớn cho gần 100%, z âm cho gần 0%.",
+          "w là độ dốc: mỗi giờ ôn thêm cộng w vào log-odds, tức nhân odds với e^w. b dịch cả đường sang trái hay phải. Điểm 50% nằm ở x = −b / w.",
           "Log loss của một học sinh là −ln(xác suất mô hình gán cho kết quả thật). Đậu mà mô hình nói 90% thì mất 0,105; rớt mà mô hình nói đậu 90% thì mất −ln 0,1 = 2,30. Log loss của cả lớp là trung bình.",
           "Tìm w, b cho log loss nhỏ nhất chính là maximum likelihood (MLE) cho dữ liệu Bernoulli. Không có công thức đóng; máy giải bằng vòng lặp (ở đây là phương pháp Newton)."
         ],
@@ -3472,6 +3505,7 @@
           "KL(P‖Q) = H(P, Q) − H(P) ≥ 0"
         ],
         "problem": [
+          "Tình huống: ở một thành phố, trời mưa 30% số ngày (p = 0,3, coi như đã biết từ số liệu nhiều năm). Một app ngày nào cũng báo khả năng mưa q = 70%. Câu hỏi: dự báo ấy tệ đến đâu, đo bằng một con số?",
           "Đếm số ngày đoán đúng không đủ, vì app đưa ra xác suất chứ không đưa ra câu trả lời có hay không. Cần một thước đo phạt app khi nó gán xác suất thấp cho điều thật sự xảy ra.",
           "Thước đo đó là độ bất ngờ: một sự kiện được gán xác suất q mà xảy ra thì độ bất ngờ là −ln q. Sự kiện được báo 90% xảy ra: bất ngờ 0,11. Sự kiện được báo 10% xảy ra: bất ngờ 2,30."
         ],
@@ -3649,7 +3683,7 @@
           "Precision = TP / (TP + FP);  Accuracy = (TP + TN) / N"
         ],
         "problem": [
-          "Đây là đợt khám sức khỏe định kỳ, tỷ lệ bệnh 10%. Điểm nguy cơ từ 0 đến 1; ai có điểm từ ngưỡng 0,5 trở lên được mời đi xét nghiệm chuyên sâu.",
+          "Đây là đợt khám sức khỏe định kỳ, tỷ lệ bệnh 10%. Điểm nguy cơ từ 0 đến 1; ai có điểm từ ngưỡng 0,5 trở lên được mời đi xét nghiệm chuyên sâu. Để chấm mô hình phải biết sự thật của từng người: 1.000 người ở đây đều đã có kết quả xét nghiệm chuyên sâu, và không ai trong số họ được dùng lúc huấn luyện mô hình.",
           "Mô hình mời 244 người. Câu hỏi: mô hình này tốt không? Accuracy (tỷ lệ quyết định đúng) là 82%, nghe ổn. Nhưng trong 244 người được mời chỉ 82 người có bệnh, và 18 người bệnh bị bỏ qua. Một con số không kể hết; cần đếm riêng từng loại đúng và sai.",
           "Positive (dương tính) là lớp đang quan tâm: có bệnh. TP (true positive, dương tính thật): có bệnh và được mời. FN (false negative, âm tính giả): có bệnh mà bị bỏ qua. FP (false positive, dương tính giả): khỏe mà bị mời. TN (true negative, âm tính thật): khỏe và không bị mời."
         ],
@@ -3700,7 +3734,7 @@
         "focus": true,
         "tags": "ROC AUC precision-recall PR curve threshold recall FPR precision average precision AP",
         "brief": "Cùng mô hình sàng lọc 1.000 người. Biểu đồ quét mọi ngưỡng: mỗi ngưỡng một điểm trên đường ROC hoặc Precision–Recall, để chấm mô hình không phụ thuộc một ngưỡng.",
-        "line": "Đổi ngưỡng chỉ trượt trên cùng một đường cong; ROC không đổi theo tỷ lệ bệnh, còn PR tụt khi bệnh hiếm.",
+        "line": "Đổi ngưỡng chỉ trượt trên một đường cong. Khi bệnh hiếm đi mà điểm trong mỗi lớp giữ nguyên, ROC không đổi còn PR tụt xuống.",
         "formula": [
           "ROC: (FPR, recall), FPR = FP / (FP + TN)",
           "PR: (recall, precision)",
@@ -3726,7 +3760,7 @@
         ],
         "explain": [
           "Mô hình cho điểm; ngưỡng biến điểm thành quyết định. Đổi ngưỡng là đổi chỗ đứng trên cùng một đường cong, không đổi mô hình. Muốn cả đường cong tốt hơn thì phải cải thiện mô hình.",
-          "ROC dùng hai tỷ lệ tính trong từng lớp riêng: recall trong người bệnh, FPR trong người khỏe. Vì thế ROC không đổi khi tỷ lệ bệnh đổi. AUC ROC (diện tích dưới đường) là xác suất một người bệnh chọn ngẫu nhiên có điểm cao hơn một người khỏe chọn ngẫu nhiên: 0,5 là đoán bừa, 1 là tách hoàn hảo.",
+          "ROC dùng hai tỷ lệ tính trong từng lớp riêng: recall trong người bệnh, FPR trong người khỏe. Vì thế ROC không đổi khi chỉ tỷ lệ bệnh đổi, còn điểm trong mỗi lớp vẫn phân bố như cũ (lab làm đúng vậy). Nếu chính nhóm người khỏe đổi thành phần, ROC cũng đổi. AUC ROC (diện tích dưới đường) là xác suất một người bệnh chọn ngẫu nhiên có điểm cao hơn một người khỏe chọn ngẫu nhiên: 0,5 là đoán bừa, 1 là tách hoàn hảo.",
           "PR dùng precision, có mẫu số trộn cả hai lớp. Khi bệnh hiếm, người khỏe áp đảo về số lượng, nên FPR nhỏ vẫn sinh nhiều FP và precision thấp. PR cho thấy điều người dùng thật sự gặp: trong số người bị gọi, bao nhiêu người đáng gọi.",
           "Đường PR có răng cưa: hạ ngưỡng qua một người khỏe thì precision tụt; qua một người bệnh thì precision nhích lên."
         ],
@@ -3767,6 +3801,7 @@
         ],
         "problem": [
           "Bác sĩ dùng con số nguy cơ để quyết định và tư vấn, nên con số phải đúng theo nghĩa đen. Một mô hình có thể xếp người đúng thứ tự (người nguy cơ cao vẫn được điểm cao) mà con số báo vẫn sai.",
+          "Dữ liệu kiểm: 1.150 người không dùng lúc train, đã biết kết quả thật (có bệnh hay không). Mỗi người có một con số nguy cơ mô hình báo và một nhãn. Câu hỏi: trong nhóm người được báo khoảng x%, có đúng khoảng x% người có bệnh không?",
           "Calibration (hiệu chỉnh xác suất) là mức khớp giữa xác suất mô hình báo và tần suất thật. Mô hình quá tự tin (over-confident) đẩy xác suất về sát 0% và 100% quá mức; mô hình thiếu tự tin dồn xác suất về quanh 50%."
         ],
         "read": [
@@ -3788,7 +3823,7 @@
           "Sửa calibration mà không đổi thứ tự: học một hàm tăng từ điểm sang xác suất trên dữ liệu riêng. Platt scaling dùng một đường logistic; isotonic regression dùng một hàm bậc thang không giảm."
         ],
         "example": [
-          "Nhóm được báo thấp nhất ở chế độ “Quá tự tin”: 315 người, nguy cơ báo trung bình 2,8%. Trong đó 59 người có bệnh: 59 / 315 ≈ 18,7%.",
+          "Nhóm được báo thấp nhất ở chế độ “Quá tự tin”: 315 người có nguy cơ thật 5%, 15% hoặc 25%. Mô hình báo họ 0,06%, 1,3% và 6,0%, đều trong khoảng 0–10%, nên họ chung một nhóm. Nguy cơ báo trung bình của nhóm là 2,8%. Trong đó 59 người có bệnh: 59 / 315 ≈ 18,7%.",
           "Độ lệch của nhóm: |2,8% − 18,7%| = 15,9 điểm phần trăm. Mô hình báo thấp hơn thực tế ở nhóm này.",
           "Nhóm được báo cao nhất: 255 người, báo trung bình 97,1%, có 206 người bệnh: 206 / 255 ≈ 80,8%. Báo cao hơn thực tế 16,3 điểm.",
           "ECE: nhân độ lệch của mỗi nhóm với số người trong nhóm, cộng cả sáu nhóm, rồi chia cho 1.150: được 15,8%.",
@@ -3869,7 +3904,7 @@
         "question": "Bảng có hai cột: chiều cao (m, SD 0,07) và cân nặng (kg, SD 12). Không chuẩn hóa, PC1 gần trục nào? Đổi chiều cao sang cm thì sao?",
         "answer": [
           "Theo mét, phương sai chiều cao là 0,0049, rất nhỏ so với 144 của cân nặng, nên PC1 gần như trùng trục cân nặng.",
-          "Đổi sang cm, SD chiều cao thành 7, phương sai 49: PC1 quay về phía chiều cao. Chuẩn hóa trước thì kết quả không phụ thuộc đơn vị."
+          "Đổi sang cm, SD chiều cao thành 7, phương sai 49: PC1 quay về phía chiều cao. Vì 49 vẫn nhỏ hơn 144, PC1 vẫn gần trục cân nặng hơn; nghiêng bao nhiêu còn tùy tương quan giữa hai cột. Chuẩn hóa trước thì kết quả không phụ thuộc đơn vị."
         ]
       },
       {
@@ -3951,7 +3986,7 @@
         ],
         "problem": [
           "Câu hỏi: với mọi phân phối có trung bình 10 phút, xác suất phải chờ từ 20 phút trở lên có thể lớn tới đâu?",
-          "Bất đẳng thức Markov chặn xác suất ấy chỉ từ trung bình. Nếu biết thêm độ lệch chuẩn (SD) là 10 phút, bất đẳng thức Chebyshev chặn xác suất thời gian chờ lệch khỏi 10 phút từ 20 phút trở lên.",
+          "Bất đẳng thức Markov chặn xác suất ấy chỉ từ trung bình và việc thời gian chờ không bao giờ âm. Nếu biết thêm độ lệch chuẩn (SD) là 10 phút, bất đẳng thức Chebyshev chặn xác suất thời gian chờ lệch khỏi 10 phút từ 20 phút trở lên.",
           "Cận trên (upper bound) là một con số mà xác suất thật chắc chắn không vượt qua. Đổi lại sự chắc chắn ấy, cận thường lớn hơn xác suất thật nhiều lần. Phân phối mũ dùng để so có trung bình 10 và SD 10."
         ],
         "read": [
@@ -4188,9 +4223,9 @@
           "Phân phối dừng: p* = a / (a + b)"
         ],
         "problem": [
-          "Ký hiệu a = P(nắng → mưa) = 10% và b = P(mưa → nắng) = 15%.",
+          "Ký hiệu a = P(nắng → mưa) = 10% và b = P(mưa → nắng) = 15%. Hai con số này ước lượng từ nhật ký thời tiết nhiều năm: trong các ngày nắng, 10% số ngày hôm sau mưa; trong các ngày mưa, 15% số ngày hôm sau nắng. Mô hình coi a, b không đổi theo mùa.",
           "Tính Markov (Markov property): xác suất của ngày mai chỉ phụ thuộc hôm nay, không phụ thuộc những ngày trước nữa. Một chuỗi trạng thái có tính chất này gọi là xích Markov (Markov chain).",
-          "Hôm nay trời quang, khả năng mưa chỉ 5%. Câu hỏi: xác suất mưa sau 1 ngày, 5 ngày là bao nhiêu? Về lâu dài, bao nhiêu phần số ngày có mưa?"
+          "Sáng nay chưa biết chắc hôm nay có mưa không; ước tính P(mưa hôm nay) = 5%. Đó là điểm xuất phát p₀. Câu hỏi: xác suất mưa sau 1 ngày, 5 ngày là bao nhiêu? Về lâu dài, bao nhiêu phần số ngày có mưa?"
         ],
         "read": [
           "Trục ngang là số ngày kể từ hôm nay (0 đến 24). Trục dọc là xác suất trời mưa vào ngày đó.",
@@ -4247,7 +4282,7 @@
           "dᵢ: số người hủy tại tᵢ; nᵢ: số người còn theo dõi ngay trước tᵢ"
         ],
         "problem": [
-          "Biến cố (event) là khách hủy gói, tính từ lúc đăng ký. Tới tháng 10, 7 người đã hủy, ở các tháng 1, 3, 4, 4, 6, 7, 9.",
+          "12 khách đăng ký cùng đợt và được theo dõi tới tháng 10. Biến cố (event) là khách hủy gói, tính từ lúc đăng ký. Tới tháng 10, 7 người đã hủy, ở các tháng 1, 3, 4, 4, 6, 7, 9.",
           "Năm người còn tập bị kiểm duyệt phải (right-censored): chỉ biết họ giữ gói ít nhất 10 tháng, không biết khi nào sẽ hủy. Bỏ họ ra khỏi dữ liệu thì chỉ còn người hủy sớm, kết quả bi quan. Coi như họ hủy ở tháng 10 cũng sai, vì họ chưa hủy.",
           "Hàm sống (survival function) S(t) là xác suất một khách còn giữ gói sau tháng t. Câu hỏi: ước lượng S(t) thế nào cho đúng, và một nửa số khách giữ gói được bao lâu?"
         ],
