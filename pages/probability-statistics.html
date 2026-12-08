@@ -22,137 +22,204 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Be+Vietnam+Pro:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <style>
-    /* Theme tokens shared with the index */
+    /* TOKEN: chép từ md-annotate/css/tokens.css (màu, chữ, khoảng, bo, cao, chuyển động), thêm bảng màu biểu đồ (--c-*)
+       và kích thước riêng của trang. Một màu xanh giao diện: --accent, không làm chữ trên nền sáng. */
     :root {
       color-scheme: light;
-      --bg: #f5f6f3; --surface: #fff;
-      --ink: #0b0f0c; --ink-2: #464e48; --ink-3: #5b645e;
+      --bg: #f5f6f3; --surface: #ffffff; --surface-2: #eceee9;
+      --ink: #0b0f0c; --ink-2: #464e48; --ink-3: #5b645e; --ink-4: #7a837d;
       --line: #d6dad4; --line-2: #e6e9e4;
-      --green: #0a7a3c; --green-hi: #16a34a; --green-soft: rgba(22, 163, 74, .09);
-      --green-line: rgba(10, 122, 60, .32); --on-green: #fff;
-      --accent: #c2410c; --blue: #2563eb;
-      --scrim: rgba(11, 15, 12, .42);
+      --accent: #22c55e; --on-accent: #052e16;
+      --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+      --ring: var(--ink); --done-edge: #15803d;
+      --sb-thumb: color-mix(in srgb, var(--ink) 26%, transparent);
+      --scrim: rgba(11, 15, 12, .38);
+      --chip: rgba(11, 15, 12, .05);
       --shadow: 0 24px 60px -18px rgba(11, 15, 12, .35), 0 2px 6px rgba(11, 15, 12, .06);
-      --display: 'Space Grotesk', system-ui, sans-serif;
-      --sans: 'Be Vietnam Pro', system-ui, sans-serif;
-      --mono: 'JetBrains Mono', ui-monospace, monospace;
-      --wrap: 1240px; --pad: clamp(14px, 3vw, 32px);
-      --round: 14px; --round-sm: 8px; --bar: 64px; --target: 44px; --gap: clamp(14px, 2vw, 24px);
+      --shadow-pop: 0 20px 48px -16px rgba(11, 15, 12, .30), 0 6px 14px -6px rgba(11, 15, 12, .12);
+      /* Bảng màu biểu đồ: dữ liệu, không phải chữ giao diện. */
+      --c-green: #0a7a3c; --c-green-hi: #16a34a; --c-accent: #c2410c; --c-blue: #2563eb;
+      --fs-xs: 12px; --fs-sm: 13px; --fs-md: 14px; --fs-lg: 16px;
+      --lh-tight: 1.25; --lh: 1.5;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+      --r-xs: 4px; --r-sm: 8px; --r: 12px; --r-lg: 16px; --r-pill: 999px;
+      --h-xs: 20px; --h-sm: 32px; --h: 40px; --h-touch: 44px;
+      --dur: .16s; --ease: cubic-bezier(.2, .7, .2, 1); --dur-sheet: .26s;
+      --ring-w: 2px;
+      --sa-r: env(safe-area-inset-right, 0px); --sa-b: env(safe-area-inset-bottom, 0px); --sa-l: env(safe-area-inset-left, 0px);
+      --grip: radial-gradient(circle closest-side, var(--ink-4) 92%, transparent) calc(50% - 16px) var(--s2) / 4px 4px no-repeat border-box,
+              radial-gradient(circle closest-side, var(--ink-4) 92%, transparent) calc(50% + 16px) var(--s2) / 4px 4px no-repeat border-box,
+              linear-gradient(var(--ink-4), var(--ink-4)) center var(--s2) / 32px 4px no-repeat border-box;
+      --display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      /* Trang: khổ, lề, thanh trên, cột lộ trình; tấm đáy rộng --sheet-w, cao tối đa --sheet-h. */
+      --wrap: 1240px; --pad: clamp(14px, 3vw, 32px); --bar: 60px; --gap: clamp(14px, 2vw, 24px);
+      --sheet-w: clamp(560px, 56vw, 980px); --sheet-h: 90dvh;
     }
     html.dark {
       color-scheme: dark;
-      --bg: #090b0a; --surface: #101412;
-      --ink: #eef2ed; --ink-2: #a9b3ac; --ink-3: #8d9891;
+      --bg: #090b0a; --surface: #101412; --surface-2: #171c19;
+      --ink: #eef2ed; --ink-2: #a9b3ac; --ink-3: #8d9891; --ink-4: #5f6a63;
       --line: #262d29; --line-2: #1a201c;
-      --green: #5be08f; --green-hi: #5be08f; --green-soft: rgba(91, 224, 143, .09);
-      --green-line: rgba(91, 224, 143, .30); --on-green: #04130a;
-      --accent: #fb923c; --blue: #7aa7ff;
-      --scrim: rgba(0, 0, 0, .62); --shadow: 0 30px 80px -20px rgba(0, 0, 0, .9);
+      --accent: #4ade80; --on-accent: #052e16;
+      --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+      --ring: var(--accent); --done-edge: var(--accent);
+      --scrim: rgba(0, 0, 0, .62);
+      --chip: rgba(255, 255, 255, .06);
+      --shadow: 0 30px 80px -20px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .02);
+      --shadow-pop: 0 24px 60px -16px rgba(0, 0, 0, .85), 0 0 0 1px rgba(255, 255, 255, .05);
+      --c-green: #5be08f; --c-green-hi: #5be08f; --c-accent: #fb923c; --c-blue: #7aa7ff;
     }
+
+    /* NỀN (theo md-annotate/css/base.css) */
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
-    html { scroll-padding-top: calc(var(--bar) + 12px); }
-    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.55 var(--sans); }
-    button, select, input { font: inherit; }
-    button, select, a { color: inherit; }
-    button, select, summary, input[type=range] { cursor: pointer; }
-    :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 4px; }
-    ::selection { color: var(--on-green); background: var(--green); }
-    .wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--pad); }
-    .mono { font: 500 12px/1.4 var(--mono); }
-    .button {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--target);
-      padding: 0 13px; border-radius: var(--round-sm); border: 1px solid var(--line);
-      background: var(--surface); font-weight: 600; font-size: 13px; text-decoration: none;
-    }
-    .button:hover { border-color: var(--green-line); color: var(--green); }
+    html { -webkit-text-size-adjust: 100%; background-color: var(--bg); scroll-padding-top: calc(var(--bar) + var(--s3)); }
+    /* Lớp phủ mở thì trang sau nó đứng yên (html.lock); trang đang có thanh cuộn thì giữ chỗ nó để không xô ngang. */
+    html.lock { overflow: hidden; }
+    html.lock.lock-gutter { scrollbar-gutter: stable; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/var(--lh) var(--sans); -webkit-font-smoothing: antialiased; }
+    button, input, select { font: inherit; color: inherit; }
+    input::placeholder { color: var(--ink-3); opacity: 1; }
+    button, select, summary, input[type=range], input[type=checkbox] { cursor: pointer; }
+    a { color: inherit; }
+    ::selection { background: var(--accent); color: var(--on-accent); }
+    :focus-visible { outline: var(--ring-w) solid var(--ring); outline-offset: 2px; }
+    * { scrollbar-width: thin; scrollbar-color: var(--sb-thumb) transparent; }
+    .wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: max(var(--pad), var(--sa-l)) max(var(--pad), var(--sa-r)); }
+    .mono { font: 500 var(--fs-xs)/1.4 var(--mono); }
+    .ma-label { margin: 0; font: 500 var(--fs-xs)/var(--lh-tight) var(--mono); color: var(--ink-3); letter-spacing: .04em; text-transform: uppercase; }
 
-    /* Header and introduction */
+    /* NÚT — chép họ nút của md-annotate: chính (--go), phụ (mặc định), trơn (--quiet, --bare), chỉ biểu tượng (.ma-icbtn). */
+    .ma-btn, .ma-icbtn {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); flex: none;
+      min-height: var(--h); padding: 0 var(--s4);
+      font: 600 var(--fs-md)/1 var(--sans); color: var(--ink-2); text-decoration: none; white-space: nowrap;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm);
+      transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), background var(--dur) var(--ease), filter var(--dur) var(--ease);
+    }
+    .ma-icbtn { width: var(--h); height: var(--h); min-height: 0; padding: 0; }
+    .ma-icbtn svg { width: 18px; height: 18px; }
+    .ma-btn--quiet, .ma-icbtn--bare { background: transparent; border-color: transparent; }
+    .ma-btn--go { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    @media (hover: hover) {
+      .ma-btn:hover, .ma-icbtn:hover { color: var(--ink); background: var(--surface-2); }
+      .ma-btn--quiet:hover, .ma-icbtn--bare:hover { background: var(--chip); }
+      .ma-btn--go:hover { color: var(--on-accent); background: var(--accent); filter: brightness(1.06); }
+    }
+    @media (max-width: 720px), (pointer: coarse) {
+      .ma-btn { min-height: var(--h-touch); }
+      .ma-icbtn { width: var(--h-touch); height: var(--h-touch); }
+    }
+
+    /* Ô NHẬP, Ô CHỌN, Ô ĐÁNH DẤU, THANH TRƯỢT — chép từ md-annotate (base.css, dialogs.css). */
+    .ma-input {
+      width: 100%; min-width: 0; height: var(--h); padding: 0 var(--s3);
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); font-size: var(--fs-md);
+      transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+    }
+    .ma-input:focus { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px var(--accent-soft); }
+    select.ma-input { padding-right: var(--s2); }
+    .ma-check { display: flex; align-items: center; gap: var(--s3); min-height: var(--h); font-size: var(--fs-md); color: var(--ink-2); cursor: pointer; }
+    .ma-check input[type=checkbox] {
+      -webkit-appearance: none; appearance: none; flex: none; width: 14px; height: 14px; margin: 0;
+      border: 1.5px solid var(--ink-4); border-radius: var(--r-xs); background: var(--surface);
+      transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+    }
+    .ma-check input[type=checkbox]:checked {
+      border-color: var(--done-edge);
+      background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.4 2.4 4.6-5' fill='none' stroke='%23052e16' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat border-box;
+    }
+    .ma-range { width: 100%; height: var(--h-sm); margin: 0; background: transparent; -webkit-appearance: none; appearance: none; }
+    .ma-range::-webkit-slider-runnable-track { height: 4px; border-radius: var(--r-pill); background: var(--line); }
+    .ma-range::-moz-range-track { height: 4px; border-radius: var(--r-pill); background: var(--line); }
+    .ma-range::-moz-range-progress { height: 4px; border-radius: var(--r-pill); background: var(--accent); }
+    .ma-range::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 18px; height: 18px; margin-top: -7px;
+      border: 2px solid var(--surface); border-radius: var(--r-pill); background: var(--accent); box-shadow: 0 0 0 1px var(--ink-4);
+    }
+    .ma-range::-moz-range-thumb { width: 14px; height: 14px; border: 2px solid var(--surface); border-radius: var(--r-pill); background: var(--accent); box-shadow: 0 0 0 1px var(--ink-4); }
+    .ma-range:disabled { opacity: .5; cursor: default; }
+    @media (max-width: 720px), (pointer: coarse) {
+      .ma-input { height: var(--h-touch); font-size: var(--fs-lg); }
+      .ma-check { min-height: var(--h-touch); }
+      .ma-range { height: var(--h-touch); }
+    }
+
+    /* THANH TRÊN và PHẦN MỞ ĐẦU */
     .bar { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line); background: var(--bg); }
     @supports (background: color-mix(in srgb, black, white)) {
       .bar { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(14px); }
     }
-    .bar .wrap { min-height: var(--bar); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .brand { display: inline-flex; gap: 10px; align-items: center; min-height: var(--target); text-decoration: none; }
-    .brand:hover { color: var(--green); }
+    .bar .wrap { min-height: var(--bar); display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+    .brand { display: inline-flex; gap: var(--s2); align-items: center; min-height: var(--h-touch); text-decoration: none; }
+    @media (hover: hover) { .brand:hover { color: var(--ink-2); } }
     .mark { position: relative; width: 24px; height: 24px; background: var(--ink); border-radius: 7px; flex: none; }
-    .mark::after { content: ''; position: absolute; width: 9px; height: 3px; left: 6px; bottom: 6px; border-radius: 1px; background: var(--green-hi); }
-    .bar-actions { display: flex; gap: 7px; }
-    .theme { min-width: var(--target); font: 500 18px/1 var(--mono); }
+    .mark::after { content: ''; position: absolute; width: 9px; height: 3px; left: 6px; bottom: 6px; border-radius: 1px; background: var(--accent); }
+    .theme { font: 500 18px/1 var(--mono); }
     .hero { padding-block: clamp(23px, 4.2vw, 54px) clamp(22px, 3vw, 36px); }
-    .hero p { margin: 9px 0 0; color: var(--ink-2); }
-    .hero .eyebrow { margin: 0 0 6px; color: var(--green); }
+    .hero p { margin: var(--s2) 0 0; max-width: 72ch; color: var(--ink-2); }
+    .hero .eyebrow { margin: 0 0 var(--s2); }
+    .hero .course-links { margin-top: var(--s2); color: var(--ink-3); }
     h1, h2 { font: 600 1em/1.1 var(--display); margin: 0; letter-spacing: -.038em; }
     h1 { font-size: clamp(32px, 6vw, 64px); }
 
-    /* Course and lesson navigation */
-    .workspace { display: grid; grid-template-columns: minmax(200px, 252px) minmax(0, 1fr); gap: var(--gap); align-items: start; padding-bottom: 32px; }
-    .path { border: 1px solid var(--line); border-radius: var(--round); background: var(--surface); min-width: 0; }
-    .path > summary, .desktop-label { padding: 14px; margin: 0; color: var(--ink-2); }
+    /* LỘ TRÌNH: tìm bài, lọc trọng tâm, chương gập */
+    .workspace { display: grid; grid-template-columns: minmax(200px, 252px) minmax(0, 1fr); gap: var(--gap); align-items: start; padding-bottom: var(--s6); }
+    .path { min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+    .path > summary, .desktop-label { margin: 0; padding: var(--s4) var(--s4) var(--s2); }
     .path > summary, .chapter summary { list-style: none; }
     summary::-webkit-details-marker { display: none; }
     .path > summary { display: none; }
-    .path nav { padding: 0 8px 8px; }
+    .path-tools { display: grid; gap: var(--s1); padding: 0 var(--s4) var(--s3); }
+    .path-status { margin: 0; color: var(--ink-3); }
+    .path nav { padding: 0 var(--s2) var(--s2); }
     .chapter { border-top: 1px solid var(--line-2); }
     .chapter summary {
-      display: grid; grid-template-columns: 24px minmax(0, 1fr) 13px; gap: 5px; align-items: center;
-      min-height: var(--target); padding: 7px 6px; font: 600 14px/1.3 var(--display);
+      display: grid; grid-template-columns: 24px minmax(0, 1fr) 13px; gap: var(--s1); align-items: center;
+      min-height: var(--h-touch); padding: var(--s2) var(--s2); border-radius: var(--r-sm); font: 600 var(--fs-md)/1.3 var(--display);
     }
     .chapter summary::after, .path > summary::after { content: '+'; color: var(--ink-3); }
     .chapter[open] summary::after, .path[open] > summary::after { content: '−'; }
-    .chapter.active summary, .chapter .number { color: var(--green); }
-    .chapter ol { margin: 0 0 5px; padding: 0; list-style: none; }
+    .chapter .number { color: var(--ink-3); }
+    .chapter.active .number { color: var(--ink); }
+    .chapter ol { margin: 0 0 var(--s1); padding: 0; list-style: none; }
     .chapter a {
-      display: flex; min-height: var(--target); align-items: center; padding: 6px 8px 6px 30px;
-      border-radius: var(--round-sm); text-decoration: none; color: var(--ink-2);
-      font-size: 12px; overflow-wrap: anywhere;
+      display: flex; gap: var(--s2); align-items: center; min-height: var(--h-touch); padding: var(--s1) var(--s2) var(--s1) 30px;
+      border-radius: var(--r-sm); text-decoration: none; color: var(--ink-2); font-size: var(--fs-sm); overflow-wrap: anywhere;
     }
-    .chapter a:hover, .chapter a[aria-current] { background: var(--green-soft); color: var(--green); }
-    .chapter a[aria-current] { box-shadow: inset 3px 0 var(--green); font-weight: 600; }
-
-    /* Catalogue search and study focus */
-    .path-tools { display: grid; gap: 7px; padding: 0 14px 10px; }
-    .path-tools input[type=search] {
-      width: 100%; min-width: 0; min-height: var(--target); padding: 0 9px;
-      border: 1px solid var(--line); border-radius: var(--round-sm); background: var(--bg); color: var(--ink);
-      font: 400 13px/1.4 var(--sans);
-    }
-    .focus-filter { display: flex; align-items: center; gap: 7px; min-height: var(--target); cursor: pointer; color: var(--ink-2); font-size: 12px; }
-    .focus-filter input { accent-color: var(--green); margin: 0; }
-    .path-status { margin: 0; color: var(--ink-3); }
-    .chapter a { gap: 6px; }
     .chapter a .lesson-name { flex: 1; min-width: 0; }
+    @media (hover: hover) { .chapter a:hover, .chapter summary:hover { background: var(--chip); color: var(--ink); } }
+    .chapter a[aria-current] { background: var(--accent-soft); color: var(--ink); font-weight: 600; box-shadow: inset 3px 0 var(--done-edge); }
     .priority {
-      display: inline-flex; align-items: center; flex: none; width: fit-content; padding: 3px 6px;
-      border: 1px solid var(--green-line); border-radius: var(--round-sm); background: var(--green-soft);
-      color: var(--green); font: 500 10px/1.4 var(--mono);
+      display: inline-grid; place-items: center; flex: none; height: var(--h-xs); padding: 0 var(--s1);
+      border-radius: var(--r-xs); background: var(--accent); color: var(--on-accent); font: 500 10px/1 var(--mono);
     }
-    .lesson-context { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin-bottom: 7px; }
-    .lesson-context .mono { margin: 0; }
-    .hero .course-links { display: flex; flex-wrap: wrap; gap: 5px 14px; align-items: baseline; margin-top: 8px; color: var(--ink-3); }
     @media (min-width: 761px) {
-      .path { position: sticky; top: calc(var(--bar) + 12px); max-height: calc(100dvh - var(--bar) - 26px); overflow-y: auto; }
+      .path { position: sticky; top: calc(var(--bar) + var(--s3)); max-height: calc(100dvh - var(--bar) - 26px); overflow-y: auto; }
     }
 
-    /* Lab, chart and controls */
-    .lab { min-width: 0; padding: var(--gap); border: 1px solid var(--line); border-radius: var(--round); background: var(--surface); }
-    .lab-header { margin-bottom: 14px; }
-    .lab-header .mono { color: var(--green); margin: 0 0 7px; }
+    /* BÀI HỌC: đầu bài, bối cảnh, biểu đồ, điều khiển */
+    .lab { min-width: 0; padding: var(--gap); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+    .lab-header { margin-bottom: var(--s3); }
+    .lesson-context { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); margin-bottom: var(--s2); color: var(--ink-3); }
+    .lesson-context .mono { margin: 0; }
     .lab-header h2 { font-size: clamp(24px, 3.3vw, 35px); }
-    .lab-header .vi-name { margin: 4px 0 0; color: var(--ink-3); font-size: 15px; }
+    .lab-header .vi-name { margin: var(--s1) 0 0; color: var(--ink-3); font-size: 15px; }
     .term {
       display: inline; text-align: start; padding: 0; font: inherit; color: inherit; background: none; border: 0;
-      text-decoration: underline dotted var(--green-line); text-underline-offset: .2em; overflow-wrap: anywhere;
+      text-decoration: underline dotted var(--ink-4); text-underline-offset: .2em; overflow-wrap: anywhere;
     }
-    .term:hover, .term[aria-expanded=true] { text-decoration-color: var(--green); }
-    .brief { max-width: 74ch; margin: 0 0 14px; font-size: 15px; }
-    .stage { margin: 0; border: 1px solid var(--line); border-radius: var(--round); background: var(--bg); overflow: hidden; }
+    .term:hover, .term[aria-expanded=true] { text-decoration-color: var(--ink); }
+    .brief { max-width: 74ch; margin: 0 0 var(--s3); font-size: 15px; }
+    .stage { margin: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); overflow: hidden; }
     .legend {
-      display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 10px 12px 0; list-style: none;
-      color: var(--ink-2); font-size: 13px; line-height: 1.35;
+      display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); margin: 0; padding: var(--s3) var(--s3) 0; list-style: none;
+      color: var(--ink-2); font-size: var(--fs-sm); line-height: 1.35;
     }
     .legend:empty { display: none; }
-    .legend li { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+    .legend li { display: inline-flex; align-items: center; gap: var(--s2); min-width: 0; }
     .swatch { flex: none; width: 18px; height: 12px; border-radius: 3px; background: var(--c); }
     .swatch.soft { opacity: .45; }
     .swatch.line { height: 0; border-radius: 0; border-top: 2.5px solid var(--c); background: none; }
@@ -160,81 +227,93 @@
     .swatch.dot { width: 10px; height: 10px; border-radius: 50%; }
     canvas { display: block; width: 100%; height: clamp(300px, 38vw, 400px); }
     .readouts {
-      display: flex; flex-wrap: wrap; gap: 7px 22px; border-top: 1px solid var(--line);
-      padding: 10px 12px; margin: 0; background: var(--surface); color: var(--ink-2); font-size: 13px; min-height: 42px;
+      display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin: 0; padding: var(--s3); min-height: 42px;
+      border-top: 1px solid var(--line); background: var(--surface); color: var(--ink-3); font-size: var(--fs-sm);
     }
-    .readouts div { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
-    .readouts dd { margin: 0; font: 500 13px/1.5 var(--mono); color: var(--green); overflow-wrap: anywhere; }
-    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 6px 18px; padding-top: 12px; align-items: end; }
-    .control { display: grid; min-width: 0; align-items: center; align-content: start; gap: 1px; }
-    .control label { display: flex; justify-content: space-between; gap: 5px; color: var(--ink-2); font-size: 13px; }
-    .control output { flex: none; color: var(--green); }
-    .control input { accent-color: var(--green); width: 100%; height: var(--target); padding: 0; margin: 0; }
-    .control select {
-      min-width: 0; width: 100%; background: var(--bg); min-height: var(--target); padding: 0 7px;
-      border: 1px solid var(--line); border-radius: var(--round-sm); font-size: 14px;
-    }
+    .readouts div { display: flex; align-items: baseline; gap: var(--s2); min-width: 0; }
+    .readouts dd { margin: 0; font: 500 var(--fs-sm)/1.5 var(--mono); color: var(--ink); overflow-wrap: anywhere; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--s2) var(--s5); padding-top: var(--s3); align-items: end; }
+    .control { display: grid; min-width: 0; gap: var(--s1); }
+    .control label { display: flex; justify-content: space-between; gap: var(--s2); color: var(--ink-2); font-size: var(--fs-sm); }
+    .control output { flex: none; font: 500 var(--fs-xs)/1.6 var(--mono); color: var(--ink); }
     .notice { color: var(--ink-2); padding-bottom: 48px; }
 
-    /* Recall strip: key idea and formula under the chart */
-    .recall { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin-top: 18px; }
-    .recall section { min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--round-sm); background: var(--bg); }
-    .recall h3 { margin: 0 0 5px; color: var(--green); font: 500 12px/1.4 var(--mono); }
+    /* PHẦN ÔN: ý chính và công thức dưới biểu đồ; chân bài */
+    .recall { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--s3); margin-top: var(--s4); }
+    .recall section { min-width: 0; padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); }
+    .recall h3 { margin-bottom: var(--s1); }
     .recall p { margin: 0; font-weight: 600; }
-    .formula { display: grid; gap: 3px; font: 500 14px/1.5 var(--mono); overflow-wrap: anywhere; }
-    .lab-footer { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
-    .lesson-links { margin-left: auto; display: flex; gap: 7px; }
-    .open-detail { border-color: var(--green-line); color: var(--green); }
+    .formula { display: grid; gap: 3px; font: 500 var(--fs-md)/1.5 var(--mono); overflow-wrap: anywhere; }
+    .lab-footer { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s4); padding-top: var(--s4); border-top: 1px solid var(--line); }
+    .lesson-links { margin-left: auto; display: flex; gap: var(--s2); }
 
-    /* Overlays: lesson detail slides in from the left edge, the self-check is a centred popup.
-       Both sit above a dismiss layer and never move the page underneath. */
-    html:has(.sheet[open]) { overflow: hidden; }
-    .sheet { padding: 0; border: 1px solid var(--line); background: var(--surface); color: var(--ink); box-shadow: var(--shadow); overflow-y: auto; overscroll-behavior: contain; }
-    .sheet::backdrop { background: var(--scrim); }
-    .drawer { position: fixed; inset: 0 auto 0 0; margin: 0; width: min(560px, calc(100% - 48px)); max-width: none; height: 100dvh; max-height: 100dvh; border-width: 0 1px 0 0; }
-    .popup { width: min(560px, calc(100% - 2 * var(--pad))); max-height: min(82dvh, 720px); border-radius: var(--round); }
-    .drawer[open] { animation: drawer-in .24s ease-out; }
-    .popup[open] { animation: popup-in .18s ease-out; }
-    .sheet[open]::backdrop { animation: fade-in .2s ease-out; }
-    @keyframes drawer-in { from { transform: translateX(-100%); } }
-    @keyframes popup-in { from { opacity: 0; transform: translateY(10px) scale(.98); } }
-    @keyframes fade-in { from { opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { .sheet[open], .sheet[open]::backdrop { animation: none; } }
-    .drawer .sheet-body { min-height: 100%; }
-    .sheet-head {
-      position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--surface);
+    /* HỘP THOẠI — khung của md-annotate (css/dialogs.css): <dialog> phủ trọn khung nhìn, nền là lớp mờ, thẻ là con.
+       Mặc định là tấm đáy: trồi từ đáy, cao theo nội dung tới --sheet-h, không chạm đỉnh trang, rộng --sheet-w.
+       Nội dung ngắn thì JS gắn --center: hộp giữa màn hình. Chỉ thân (.ma-dlg__b) cuộn. */
+    .ma-dlg {
+      position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+      margin: 0; padding: 0; border: 0; overflow: hidden; overscroll-behavior: contain;
+      background-color: var(--scrim); color: var(--ink);
     }
-    .sheet-head h2 { font-size: 21px; letter-spacing: -.02em; }
-    .close { min-width: var(--target); flex: none; font: 500 20px/1 var(--mono); }
-    .detail-body { padding: 14px 16px 20px; }
+    .ma-dlg::backdrop { background: transparent; }
+    .ma-dlg[open] { display: flex; }
+    .ma-dlg__in {
+      display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+      width: min(var(--sheet-w), 100vw); max-height: var(--sheet-h); margin: auto auto 0;
+      padding-top: var(--s4); background: var(--grip), var(--surface);
+      border: 1px solid var(--line); border-bottom: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--shadow);
+    }
+    .ma-dlg__h { flex: none; display: flex; align-items: center; gap: var(--s2); padding: var(--s2) var(--s2) var(--s2) var(--s4); border-bottom: 1px solid var(--line); }
+    .ma-dlg__h h2 { margin: 0; flex: 1; font: 600 var(--fs-lg)/var(--lh-tight) var(--display); letter-spacing: 0; }
+    .ma-dlg__b {
+      flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable;
+      padding: var(--s4) var(--s4) calc(var(--s5) + var(--sa-b));
+    }
+    .ma-dlg--center .ma-dlg__in {
+      width: min(600px, calc(100vw - 2 * var(--s4))); max-height: min(80vh, 720px); margin: auto;
+      padding-top: 0; background: var(--surface); border-bottom: 1px solid var(--line); border-radius: var(--r-lg);
+    }
+    .ma-dlg--center .ma-dlg__b { padding-bottom: 0; border-bottom: var(--r-lg) solid transparent; }
+    @media (prefers-reduced-motion: no-preference) {
+      .ma-dlg[open]:not(.ma-dlg--center) .ma-dlg__in { animation: sheet-in var(--dur-sheet) var(--ease); }
+      .ma-dlg--center[open] .ma-dlg__in { animation: pop-in var(--dur) var(--ease); }
+    }
+    @keyframes sheet-in { from { transform: translateY(100%); } }
+    @keyframes pop-in { from { transform: translateY(12px); opacity: 0; } }
+    @media (max-width: 720px) {
+      .ma-dlg__in { width: 100vw; border-inline: 0; }
+    }
+
+    /* CHỮ TRONG HỘP THOẠI: bài toán, đọc biểu đồ, giải thích, ví dụ, điều kiện, ứng dụng, tự kiểm */
+    .lesson-text { max-width: 78ch; }
     .lesson-text p, .lesson-text li { color: var(--ink-2); }
-    .lesson-text p { margin: 0 0 9px; }
-    .lesson-text ul, .lesson-text ol { margin: 0; padding-left: 21px; display: grid; gap: 6px; }
-    .block { margin-top: 20px; }
-    .block h3 { font: 600 16px/1.3 var(--display); letter-spacing: -.01em; margin: 0 0 8px; color: var(--ink); }
-    .problem { padding: 12px 14px; border-left: 3px solid var(--green); background: var(--green-soft); }
-    .problem h3 { margin: 0 0 6px; color: var(--green); font: 600 16px/1.3 var(--display); }
+    .lesson-text p { margin: 0 0 var(--s2); }
+    .lesson-text ul, .lesson-text ol { margin: 0; padding-left: 21px; display: grid; gap: var(--s2); }
+    .block { margin-top: var(--s5); }
+    .block h3, .problem h3 { margin: 0 0 var(--s2); font: 600 var(--fs-lg)/var(--lh-tight) var(--display); color: var(--ink); }
+    .problem { padding: var(--s3) var(--s4); border-left: 3px solid var(--done-edge); background: var(--accent-soft); }
     .problem p { color: var(--ink); }
     .problem p:last-child { margin-bottom: 0; }
     .example li { font-variant-numeric: tabular-nums; }
-    .answer summary { min-height: var(--target); display: flex; align-items: center; color: var(--green); font-weight: 600; }
+    .answer { margin-top: var(--s2); }
+    .answer summary { display: inline-flex; align-items: center; min-height: var(--h); font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+    .answer[open] summary { margin-bottom: var(--s2); }
 
-    /* Tooltip and references */
+    /* TOOLTIP và NGUỒN */
     .tooltip {
-      position: fixed; z-index: 9; max-width: min(300px, calc(100vw - 24px)); padding: 8px 12px;
-      border: 1px solid var(--green-line); border-radius: var(--round-sm); color: var(--ink);
-      background: var(--surface); box-shadow: var(--shadow); font-size: 13px; pointer-events: none;
+      position: fixed; z-index: 9; max-width: min(300px, calc(100vw - 24px)); padding: var(--s2) var(--s3);
+      border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--ink);
+      background: var(--surface); box-shadow: var(--shadow-pop); font-size: var(--fs-sm); pointer-events: none;
     }
-    .sources { padding-bottom: 24px; color: var(--ink-2); font-size: 13px; }
-    .sources summary { min-height: var(--target); padding-block: 10px; color: var(--green); font-weight: 600; }
+    .sources { padding-bottom: var(--s5); color: var(--ink-2); font-size: var(--fs-sm); }
+    .sources summary { min-height: var(--h-touch); padding-block: var(--s3); color: var(--ink); font-weight: 600; }
     .sources ul { margin: 0; padding-left: 20px; }
 
     @media (max-width: 760px) {
       .workspace { grid-template-columns: minmax(0, 1fr); }
       .bar { position: static; }
-      html { scroll-padding-top: 12px; }
-      .path > summary { display: flex; justify-content: space-between; align-items: center; min-height: var(--target); }
+      html { scroll-padding-top: var(--s3); }
+      .path > summary { display: flex; justify-content: space-between; align-items: center; min-height: var(--h-touch); padding: 0 var(--s4); }
       .desktop-label { display: none; }
     }
     @media (max-width: 420px) {
@@ -247,14 +326,14 @@
     <div class="wrap">
       <a class="brand mono" href="../index.html"><span class="mark" aria-hidden="true"></span>vudat081299 / index</a>
       <div class="bar-actions">
-        <button class="button theme" id="theme" type="button" aria-label="Đổi giao diện sáng tối">◐</button>
+        <button class="ma-icbtn ma-icbtn--bare theme" id="theme" type="button" aria-label="Đổi giao diện sáng tối">◐</button>
       </div>
     </div>
   </header>
 
   <main>
     <div class="wrap hero">
-      <p class="mono eyebrow" lang="en">Data &amp; AI / Visual Lab</p>
+      <p class="ma-label eyebrow" lang="en">Data &amp; AI / Visual Lab</p>
       <h1 lang="en">Probability &amp; Statistics</h1>
       <p>Mỗi bài là một biểu đồ kéo thử, kèm bối cảnh ngắn, ý chính và công thức để ôn. Bài toán đầy đủ, cách đọc, giải thích và ví dụ tính tay nằm trong Chi tiết bài; câu hỏi ôn nằm ở Tự kiểm.</p>
       <div class="course-links mono" id="course-links" hidden>
@@ -266,11 +345,11 @@
     <noscript><p class="wrap notice">Cần bật JavaScript để thử các mô phỏng.</p></noscript>
     <div class="wrap workspace" id="workspace" hidden>
       <details class="path" id="path">
-        <summary class="mono">Lộ trình</summary>
-        <p class="mono desktop-label">Lộ trình</p>
+        <summary class="ma-label">Lộ trình</summary>
+        <p class="ma-label desktop-label">Lộ trình</p>
         <div class="path-tools">
-          <input id="lesson-search" type="search" aria-label="Tìm bài học" placeholder="Tìm bài học">
-          <label class="focus-filter"><input id="focus-filter" type="checkbox">Chỉ hiện trọng tâm DS/ML</label>
+          <input class="ma-input" id="lesson-search" type="search" aria-label="Tìm bài học" placeholder="Tìm bài học">
+          <label class="ma-check"><input id="focus-filter" type="checkbox">Chỉ hiện trọng tâm DS/ML</label>
           <p class="path-status mono" id="path-status" role="status"></p>
         </div>
         <nav id="chapters" aria-label="Lộ trình bài học"></nav>
@@ -292,16 +371,16 @@
         </figure>
         <div class="controls" id="controls"></div>
         <div class="recall">
-          <section aria-labelledby="key-title"><h3 id="key-title">Ý chính</h3><p id="synopsis"></p></section>
-          <section id="formula-block" aria-labelledby="formula-title"><h3 id="formula-title">Công thức</h3><div class="formula" id="formula"></div></section>
+          <section aria-labelledby="key-title"><h3 class="ma-label" id="key-title">Ý chính</h3><p id="synopsis"></p></section>
+          <section id="formula-block" aria-labelledby="formula-title"><h3 class="ma-label" id="formula-title">Công thức</h3><div class="formula" id="formula"></div></section>
         </div>
         <footer class="lab-footer">
-          <button class="button open-detail" id="open-detail" type="button" aria-haspopup="dialog">Chi tiết bài</button>
-          <button class="button" id="open-check" type="button" aria-haspopup="dialog">Tự kiểm</button>
-          <button class="button" id="reset" type="button">Đặt lại tham số</button>
+          <button class="ma-btn ma-btn--go" id="open-detail" type="button" aria-haspopup="dialog">Chi tiết bài</button>
+          <button class="ma-btn" id="open-check" type="button" aria-haspopup="dialog">Tự kiểm</button>
+          <button class="ma-btn ma-btn--quiet" id="reset" type="button">Đặt lại tham số</button>
           <nav class="lesson-links" aria-label="Chuyển bài học">
-            <a class="button" id="previous">← Trước</a>
-            <a class="button" id="next">Tiếp →</a>
+            <a class="ma-btn" id="previous">← Trước</a>
+            <a class="ma-btn" id="next">Tiếp →</a>
           </nav>
         </footer>
       </article>
@@ -322,13 +401,13 @@
     </div>
   </main>
 
-  <dialog class="sheet drawer" id="detail-panel" aria-labelledby="detail-title">
-    <div class="sheet-body">
-      <header class="sheet-head">
+  <dialog class="ma-dlg" id="detail-panel" aria-labelledby="detail-title">
+    <div class="ma-dlg__in">
+      <div class="ma-dlg__h">
         <h2 id="detail-title">Chi tiết bài</h2>
-        <button class="button close" type="button" aria-label="Đóng chi tiết bài">×</button>
-      </header>
-      <div class="detail-body lesson-text">
+        <button class="ma-icbtn ma-icbtn--bare" type="button" data-close aria-label="Đóng chi tiết bài"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="ma-dlg__b lesson-text">
         <section class="problem" aria-labelledby="problem-title"><h3 id="problem-title">Bài toán</h3><div id="problem"></div></section>
         <section class="block" aria-labelledby="read-title"><h3 id="read-title">Đọc biểu đồ</h3><ul id="read"></ul></section>
         <section class="block" aria-labelledby="try-title"><h3 id="try-title">Thử</h3><ol id="try"></ol></section>
@@ -339,13 +418,13 @@
       </div>
     </div>
   </dialog>
-  <dialog class="sheet popup" id="check-panel" aria-labelledby="check-title">
-    <div class="sheet-body">
-      <header class="sheet-head">
+  <dialog class="ma-dlg" id="check-panel" aria-labelledby="check-title">
+    <div class="ma-dlg__in">
+      <div class="ma-dlg__h">
         <h2 id="check-title">Tự kiểm</h2>
-        <button class="button close" type="button" aria-label="Đóng tự kiểm">×</button>
-      </header>
-      <div class="detail-body lesson-text">
+        <button class="ma-icbtn ma-icbtn--bare" type="button" data-close aria-label="Đóng tự kiểm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="ma-dlg__b lesson-text">
         <p id="question"></p>
         <details class="answer" id="answer"><summary>Xem đáp án</summary><div id="answer-body"></div></details>
       </div>
@@ -500,7 +579,9 @@
     const horizontal = (plot, y, low, high, color = 'ink-2') => plot.line([[low, y], [high, y]], color, dashed);
 
     // Chart colours are theme tokens. A lab names them; the legend above the canvas uses the same names.
+    // Chart colour keys: data colours read the --c-* palette, the rest read the theme tokens.
     const chartColors = ['ink', 'ink-2', 'green', 'green-hi', 'line', 'surface', 'accent', 'blue'];
+    const chartVar = key => (['green', 'green-hi', 'accent', 'blue'].includes(key) ? '--c-' : '--') + key;
     function graphics(canvas) {
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
@@ -510,7 +591,7 @@
       const ctx = canvas.getContext('2d');
       ctx.scale(scale, scale);
       const css = getComputedStyle(canvas);
-      const colors = Object.fromEntries(chartColors.map(key => [key, css.getPropertyValue('--' + key).trim()]));
+      const colors = Object.fromEntries(chartColors.map(key => [key, css.getPropertyValue(chartVar(key)).trim()]));
       const legendItems = [];
       function rect(x, y, w, h, color, alpha = 1) {
         ctx.globalAlpha = alpha;
@@ -3172,7 +3253,7 @@
         byId('legend').replaceChildren(...g.legendItems.map(({ color, label, kind }) => {
           const item = node('li');
           const swatch = node('span', null, { class: 'swatch ' + kind, 'aria-hidden': 'true' });
-          swatch.style.setProperty('--c', 'var(--' + color + ')');
+          swatch.style.setProperty('--c', 'var(' + chartVar(color) + ')');
           item.append(swatch, label);
           return item;
         }));
@@ -3208,7 +3289,7 @@
       state = Object.fromEntries(lab.controls.map(spec => [spec.key, spec.value]));
       const controls = lab.controls.map(spec => {
         if (spec.type === 'action') {
-          const button = node('button', spec.label, { class: 'button', type: 'button' });
+          const button = node('button', spec.label, { class: 'ma-btn', type: 'button' });
           button.addEventListener('click', () => {
             state[spec.key] = (state[spec.key] + 2789) >>> 0;
             frameRender();
@@ -3218,7 +3299,7 @@
         const wrapper = node('div', null, { class: 'control' });
         const id = 'parameter-' + spec.key;
         const label = node('label', spec.label, { for: id });
-        const input = node(spec.type === 'slider' ? 'input' : 'select', null, { id });
+        const input = node(spec.type === 'slider' ? 'input' : 'select', null, { id, class: spec.type === 'slider' ? 'ma-range' : 'ma-input' });
         let output;
         if (spec.type === 'slider') {
           input.type = 'range';
@@ -3366,20 +3447,31 @@
       fillParagraphs('answer-body', lesson.answer);
       byId('answer').open = false;
     }
-    // Overlays close with ×, Esc (native) or a click on the dismiss layer, which targets the dialog itself.
-    for (const dialog of document.querySelectorAll('dialog.sheet')) {
+    // Overlays close with ×, Esc (native) or a click on the dismiss layer: the <dialog> itself, around its card.
+    for (const dialog of document.querySelectorAll('dialog.ma-dlg')) {
       dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-      dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('close', () => document.documentElement.classList.remove('lock', 'lock-gutter'));
     }
-    byId('open-detail').addEventListener('click', () => {
+    for (const button of document.querySelectorAll('[data-close]')) button.addEventListener('click', () => button.closest('dialog').close());
+    // A dialog opens as a bottom sheet; content that would fill less than SHORT_SHARE of the screen opens as a centred popup.
+    const SHORT_SHARE = .45;
+    function openOverlay(dialog) {
       hideTooltip();
-      byId('detail-panel').showModal();
-      byId('detail-panel').scrollTop = 0;
-    });
+      dialog.classList.remove('ma-dlg--center');
+      const root = document.documentElement;
+      root.classList.toggle('lock-gutter', innerWidth > root.clientWidth);
+      root.classList.add('lock');
+      dialog.showModal();
+      const card = dialog.querySelector('.ma-dlg__in');
+      const body = dialog.querySelector('.ma-dlg__b');
+      body.scrollTop = 0;
+      const natural = card.offsetHeight - body.clientHeight + body.scrollHeight;
+      dialog.classList.toggle('ma-dlg--center', natural < innerHeight * SHORT_SHARE);
+    }
+    byId('open-detail').addEventListener('click', () => openOverlay(byId('detail-panel')));
     byId('open-check').addEventListener('click', () => {
-      hideTooltip();
       byId('answer').open = false;
-      byId('check-panel').showModal();
+      openOverlay(byId('check-panel'));
     });
     function hideTooltip() {
       if (tooltipTarget) {
