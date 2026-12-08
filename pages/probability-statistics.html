@@ -190,10 +190,9 @@
     .detail-panel { min-width: 0; border: 1px solid var(--line); border-radius: var(--round); background: var(--surface); }
     .detail-panel[hidden] { display: none; }
     .detail-head {
-      position: sticky; top: 0; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 14px 16px 12px; border-bottom: 1px solid var(--line); background: var(--surface);
     }
-    .detail-head .mono { margin: 0 0 4px; color: var(--green); }
     .detail-head h2 { font-size: 21px; letter-spacing: -.02em; }
     .close { min-width: var(--target); flex: none; font: 500 20px/1 var(--mono); }
     .detail-body { padding: 14px 16px 20px; }
@@ -307,7 +306,7 @@
       </article>
       <aside class="detail-panel" id="detail-panel" aria-labelledby="detail-title" hidden>
         <header class="detail-head">
-          <div><p class="mono">Chi tiết bài</p><h2 id="detail-title" tabindex="-1"></h2></div>
+          <h2 id="detail-title" tabindex="-1">Chi tiết bài</h2>
           <button class="button close" id="close-detail" type="button" aria-label="Đóng chi tiết bài">×</button>
         </header>
         <div class="detail-body lesson-text">
@@ -349,9 +348,11 @@
     const sum = xs => xs.reduce((total, x) => total + x, 0);
     const mean = xs => sum(xs) / xs.length;
     const clamp = (v, low, high) => Math.max(low, Math.min(high, v));
-    const number = (v, digits = 2) => (Math.abs(v) < .5 * 10 ** -digits ? 0 : v).toFixed(digits).replace('.', ',');
+    // Vietnamese number style: decimal comma, dot between thousands, true minus sign.
+    const grouped = text => String(text).replace(/^(-?)(\d+)/, (_, sign, digits) => sign + digits.replace(/\B(?=(\d{3})+$)/g, '.')).replace('-', '−');
+    const number = (v, digits = 2) => grouped((Math.abs(v) < .5 * 10 ** -digits ? 0 : v).toFixed(digits).replace('.', ','));
     const percentage = v => number(100 * v, 1) + '%';
-    const tick = v => String(+v.toFixed(2)).replace('.', ',');
+    const tick = v => grouped(String(+v.toFixed(2)).replace('.', ','));
     const sortNumbers = xs => [...xs].sort((a, b) => a - b);
     const countText = value => new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1 }).format(value);
     function quantile(sorted, q) {
@@ -431,11 +432,11 @@
       return { q1, median, q3, iqr, low: inside[0], high: inside.at(-1), out: sorted.filter(x => x < lower || x > upper) };
     }
     function bayesCounts(prevalence, falseRate, count = 100000) {
-      const fraud = count * prevalence;
-      const legitimate = count - fraud;
-      const tp = fraud * .9;
-      const fp = legitimate * falseRate;
-      return { fraud, legitimate, tp, fp, precision: tp / (tp + fp) };
+      const sick = count * prevalence;
+      const healthy = count - sick;
+      const tp = sick * .9;
+      const fp = healthy * falseRate;
+      return { sick, healthy, tp, fp, precision: tp / (tp + fp) };
     }
     const twoSidedP = z => 2 * cdf(-Math.abs(z));
     const critical95 = inverseNormal(.975);
@@ -606,7 +607,7 @@
       plot.dot(n, heads / n, 4);
       g.legend([['green', 'Tỷ lệ mặt ngửa sau t lần tung', 'line'], ['ink-2', 'Xác suất thật p', 'dash'],
         ['blue', 'Dải p ± 2·√(p(1 − p)/t)', 'dash']]);
-      return [['Mặt ngửa', heads + ' / ' + n], ['Tỷ lệ quan sát', percentage(heads / n)], ['Xác suất p', percentage(p)],
+      return [['Mặt ngửa', grouped(heads) + ' / ' + grouped(n)], ['Tỷ lệ quan sát', percentage(heads / n)], ['Xác suất p', percentage(p)],
         ['Lệch so với p', number(Math.abs(heads / n - p) * 100, 1) + ' điểm %'], ['Nửa bề rộng dải', number(200 * Math.sqrt(p * (1 - p) / n), 1) + ' điểm %']];
     }
 
@@ -628,7 +629,7 @@
       let top = 34;
       for (const [b, block] of blocks.entries()) {
         const total = block.spam + block.normal;
-        const inScope = mode === 'all' || (mode === 'flagged' && b === 0);
+        const inScope = mode === 'all' || (mode === 'folder' && b === 0);
         g.text(block.title + ' · ' + total + ' email', x0, top - 16, { color: inScope ? 'ink' : 'ink-2', weight: 600 });
         for (let i = 0; i < total; i++) {
           const spam = i < block.spam;
@@ -639,7 +640,7 @@
           if (spam) g.dot(x + cell / 2, y + cell / 2, cell * .24, 'accent', lit ? 1 : .25);
         }
         const h = Math.ceil(total / block.columns) * cell;
-        if (mode === 'flagged' && b === 0) {
+        if (mode === 'folder' && b === 0) {
           const w = block.columns * cell;
           g.path([[x0 - 3, top - 3], [x0 + w + 3, top - 3], [x0 + w + 3, top + h + 3], [x0 - 3, top + h + 3], [x0 - 3, top - 3]], 'green', { lineWidth: 2 });
           if (stacked) g.text('mẫu số = 24', x0 + w + 10, top + h / 2, { color: 'green', size: 11 });
@@ -651,7 +652,7 @@
       g.legend([['accent', 'Email spam thật', 'dot'], ['green-hi', 'Bộ lọc chuyển vào thư mục Spam', 'soft'], ['line', 'Bộ lọc để ở hộp thư đến']]);
       const scopes = {
         all: ['Cả 100 email', 16, 100, 'P(spam)'],
-        flagged: ['Chỉ email trong thư mục Spam', 12, 24, 'P(spam | vào Spam)'],
+        folder: ['Chỉ email trong thư mục Spam', 12, 24, 'P(spam | vào Spam)'],
         spam: ['Chỉ email spam thật', 12, 16, 'P(vào Spam | spam)']
       };
       const [scope, hit, total, symbol] = scopes[mode];
@@ -661,7 +662,7 @@
     // Bayes: screening 100,000 people for a rare disease. Sensitivity is fixed at 90%.
     // Left: tree of expected counts. Right (below on narrow canvases): 100 cells, one per 1% of the positive results.
     function bayesPlot(g, { prevalence, falseRate }) {
-      const { fraud: sick, legitimate: healthy, tp, fp, precision } = bayesCounts(prevalence / 100, falseRate / 100);
+      const { sick, healthy, tp, fp, precision } = bayesCounts(prevalence / 100, falseRate / 100);
       const wide = g.width >= 560;
       const treeWidth = wide ? g.width * .56 : g.width;
       const step = wide ? Math.min(130, (g.height - 70) / 2) : 62;
@@ -940,7 +941,7 @@
         plot.bars([[lag - .3, lag + .3, acf(values, lag)]], 'green', .9);
         horizontal(plot, band, .4, 24.6, 'blue');
         horizontal(plot, -band, .4, 24.6, 'blue');
-        g.legend([['ink-2', 'ACF ở từng độ trễ', 'box'], ['green', 'Độ trễ k đang chọn', 'box'], ['blue', '±1,96/√n: vùng của nhiễu thuần', 'dash']]);
+        g.legend([['ink-2', 'ACF ở từng độ trễ', 'box'], ['green', 'Độ trễ k đang chọn', 'box'], ['blue', '±1,96/√n: vùng của nhiễu trắng', 'dash']]);
       }
       return [['Cặp ở độ trễ ' + lag, pairs.length], ['Pearson r của các cặp', number(pearson(pairs))], ['ACF mẫu (' + lag + ')', number(acf(values, lag))]];
     }
@@ -1041,11 +1042,11 @@
       const density = standardized ? pdf : x => pdf(x, busMean, se);
       const peak = Math.max(...curve(density, low, high).map(([, y]) => y));
       const top = 1.1 * Math.max(peak, ...bars.map(([, , h]) => h));
-      const plot = g.axes({ x: [low, high], y: [0, top], xLabel: standardized ? (g.width < 520 ? 'Trung bình chuẩn hoá' : 'Trung bình chuẩn hoá: (trung bình − 5) ÷ (5/√n)') : 'Chờ trung bình của mẫu (phút)', yLabel: 'Mật độ' });
+      const plot = g.axes({ x: [low, high], y: [0, top], xLabel: standardized ? (g.width < 520 ? 'Trung bình chuẩn hóa' : 'Trung bình chuẩn hóa: (trung bình − 5) ÷ (5/√n)') : 'Phút chờ trung bình của mẫu', yLabel: 'Mật độ' });
       plot.bars(bars, 'green-hi', .5);
       plot.line(curve(density, low, high, 240), 'ink-2', dashed);
       const outside = values.filter(x => x < low || x > high).length;
-      g.legend([['green-hi', 'Histogram của 900 trung bình mẫu', 'soft'], ['ink-2', standardized ? 'Chuẩn tắc N(0, 1)' : 'Chuẩn N(5, 5/√n)', 'dash']]);
+      g.legend([['green-hi', 'Histogram của 900 trung bình mẫu', 'soft'], ['ink-2', standardized ? 'Chuẩn tắc N(0, 1)' : 'Chuẩn N(5, 25/n)', 'dash']]);
       return [['Số lần chờ n', n], ['SE lý thuyết của x̄', number(se, 2) + ' phút'], ['Độ lệch (skewness) lý thuyết', number(2 / Math.sqrt(n), 2)], ['Ngoài vùng vẽ', outside]];
     }
 
@@ -1105,11 +1106,11 @@
       plot.line(curve(pdf, -5, 5));
       for (const edge of [-limit, limit]) {
         plot.line([[edge, 0], [edge, .36]], 'accent', dashed);
-        g.text(number(edge).replace('-', '−'), plot.x(edge) - Math.sign(edge) * 5, plot.y(.38), { align: edge > 0 ? 'right' : 'left', color: 'accent' });
+        g.text(number(edge), plot.x(edge) - Math.sign(edge) * 5, plot.y(.38), { align: edge > 0 ? 'right' : 'left', color: 'accent' });
       }
       plot.line([[z, 0], [z, .44]], 'ink', dashed);
       const flip = z > 2.5;
-      g.text('Z = ' + number(z).replace('-', '−'), plot.x(z) + (flip ? -6 : 6), plot.y(.465), { color: 'ink', weight: 600, align: flip ? 'right' : 'left' });
+      g.text('Z = ' + number(z), plot.x(z) + (flip ? -6 : 6), plot.y(.465), { color: 'ink', weight: 600, align: flip ? 'right' : 'left' });
       if (absZ >= .3) {
         for (const side of [-1, 1]) g.text(percentage(p / 2), plot.x(side * Math.min(absZ + 1.25, 4.2)), plot.y(.075), { align: 'center', color: 'green', weight: 600 });
       }
@@ -1342,7 +1343,7 @@
         const half = label.length * 3.7;
         g.text(label, clamp(plot.x(effect), left + half, right - half), plot.y(y), { align: 'center', color: 'ink', weight: 600 });
       };
-      const show = value => number(value).replace('-', '−');
+      const show = value => number(value);
       place('95%: ' + show(low) + ' → ' + show(high), .64);
       place('B − A = ' + show(effect), .27);
       const verdict = low > 1 ? 'Đáng triển khai: cả khoảng trên 1 đpt' : low > 0 ? 'B tốt hơn, chưa chắc vượt 1 đpt' :
@@ -1506,7 +1507,7 @@
       // Bottom: every statistic as the far value slides from 23 to 100 minutes.
       const path = range(78, i => [23 + i, commuteSummary(23 + i)]);
       const ceiling = Math.ceil(commuteSummary(100).sd / 5) * 5;
-      const bottom = g.axes({ x: [23, 100], y: [0, ceiling], xLabel: 'Số phút của bạn ở xa', yLabel: 'Giá trị (phút)', bounds: [left, split + 34, right, g.height - 47] });
+      const bottom = g.axes({ x: [23, 100], y: [0, ceiling], xLabel: 'Số phút của học sinh ở xa', yLabel: 'Giá trị (phút)', bounds: [left, split + 34, right, g.height - 47] });
       bottom.line(path.map(([x, s]) => [x, s.mean]), 'accent', { lineWidth: 2 });
       bottom.line(path.map(([x, s]) => [x, s.median]), 'green', { lineWidth: 2 });
       bottom.line(path.map(([x, s]) => [x, s.sd]), 'accent', dashed);
@@ -1695,7 +1696,7 @@
       return [['Có thứ tự P(n, k)', countText(groups.length * orders.length)], ['Không thứ tự C(n, k)', countText(groups.length)], ['Mỗi nhóm có k!', countText(orders.length) + ' cách xếp']];
     }
 
-    // Independence: 200 emails, half arrive in the morning (A). B = spam. A mosaic: column width = P(A), fill height = P(B | column).
+    // Independence: emails, half arrive in the morning (A). B = spam. A mosaic: column width = P(A), fill height = P(B | column).
     const morningSpam = { independent: null, dependent: .8, exclusive: 0 };
     function independencePlot(g, { other, relation }) {
       const morning = morningSpam[relation] ?? other;
@@ -2010,7 +2011,7 @@
       other.forEach((p, k) => p > 0 && plot.line([[k - .42, p], [k + .42, p]], 'ink-2', { dash: [4, 3], lineWidth: 2 }));
       const average = sum(masses.map((p, k) => p * k));
       const variance = sum(masses.map((p, k) => p * (k - average) ** 2));
-      g.legend([['green', 'Một cặp (xúc xắc 1 + xúc xắc 2)', 'box'], ['ink-2', relation === 'independent' ? 'Cách kia: một lần tính hai lần' : 'Cách kia: hai lần độc lập', 'dash'],
+      g.legend([['green', 'Một cặp (xúc xắc 1 + xúc xắc 2)', 'box'], ['ink-2', relation === 'independent' ? 'Luật kia: tung một lần, dùng lại kết quả' : 'Luật kia: tung hai lần độc lập', 'dash'],
         ['accent', 'Kỳ vọng 7', 'dash']]);
       return [['E[X + Y]', number(average)], ['Var(X + Y)', number(variance)], ['SD', number(Math.sqrt(variance))],
         ['Cov(X, Y)', number(relation === 'independent' ? 0 : 35 / 12)]];
@@ -2090,7 +2091,7 @@
       plot.line(curve(x => pdf(x, heightMean, heightSD), low, high, 200), 'ink-2', dashed);
       plot.line(curve(x => pdf(x, heightMean, se), low, high, 300), 'green', dashed);
       g.legend([['ink-2', 'Từng học sinh', 'soft'], ['green', 'Trung bình của nhóm n học sinh', 'soft'],
-        ['ink-2', 'N(160, 8): SD = 8 cm', 'dash'], ['green', 'N(160, 8/√n): SE', 'dash']]);
+        ['ink-2', 'N(160, 8²): SD = 8 cm', 'dash'], ['green', 'N(160, 8²/n): SE = 8/√n', 'dash']]);
       return [['SD từng học sinh', '8 cm'], ['SE = 8/√n', number(se, 2) + ' cm'], ['SD đo được của 660 trung bình', number(Math.sqrt(varianceOf(means)), 2) + ' cm'],
         ['SD đo được của 660 học sinh', number(Math.sqrt(varianceOf(single)), 2) + ' cm']];
     }
@@ -2150,7 +2151,7 @@
       const high = Math.max(10, Math.ceil(Math.max(wald[1], wilson[1]) + 2));
       const plot = g.axes({ x: [low, high], y: [0, 3], yTicks: [], xLabel: 'Tỷ lệ mua thật p (%)' });
       plot.line([[0, 0], [0, 3]], 'ink-2', { lineWidth: 1 });
-      const show = ([a, b]) => percentage(a / 100).replace('-', '−') + ' → ' + percentage(b / 100).replace('-', '−');
+      const show = ([a, b]) => percentage(a / 100) + ' → ' + percentage(b / 100);
       intervalRow(g, plot, 2, wilson, 'green', 'Wilson 95%: ' + show(wilson));
       intervalRow(g, plot, 1, wald, 'accent', 'Wald 95%: ' + show(wald));
       for (const y of [1, 2]) plot.dot(100 * p, y, 5, 'ink');
@@ -2228,7 +2229,7 @@
       });
       return plot;
     }
-    const signed = (value, digits = 1) => (value > 0 ? '+' : '') + number(value, digits).replace('-', '−');
+    const signed = (value, digits = 1) => (value > 0 ? '+' : '') + number(value, digits);
     function tSummary(a, b, mode) {
       if (mode !== 'welch') {
         const differences = mode === 'paired' ? b.map((value, i) => value - a[i]) : b;
@@ -2343,7 +2344,7 @@
         xLabel: wide ? 'Khoảng độ lệch (g); mỗi khoảng có xác suất 1/6 nếu máy đúng N(0, 1)' : 'Khoảng độ lệch 1 → 6 (g)' });
       plot.bars(counts.map((c, i) => [i + .62, i + 1.38, c]), 'green', .75);
       horizontal(plot, 10, .5, 6.5, 'ink');
-      const edge = v => number(v).replace('-', '−');
+      const edge = v => number(v);
       const names = [['< ' + edge(limits[0])], ...range(4, i => [edge(limits[i]) + ' → ' + edge(limits[i + 1])]), ['> ' + edge(limits[4])]];
       counts.forEach((count, i) => {
         g.text(String(count), plot.x(i + 1), plot.y(count) - 9, { align: 'center', color: 'green', weight: 600 });
@@ -2476,7 +2477,7 @@
       if (n) plot.line(pd, 'accent', { lineWidth: 1.5 });
       plot.line(p2, 'green', { lineWidth: 2.5 });
       g.legend([['ink-2', 'Prior: tin trước khi thử, Beta(' + a + ', ' + b + ')', 'dash'], ...(n ? [['accent', 'Chỉ dữ liệu: ' + k + ' / ' + n + ' khách thích', 'line']] : []),
-        ['green', 'Posterior: Beta(' + aa + ', ' + bb + ')', 'line'], ['green', 'Khoảng tin cậy 95% của posterior', 'soft']]);
+        ['green', 'Posterior: Beta(' + aa + ', ' + bb + ')', 'line'], ['green', 'Khoảng khả tín 95% của posterior', 'soft']]);
       return [['Khách thích', k + ' / ' + n], ['Posterior', 'Beta(' + aa + ', ' + bb + ')'], ['Posterior mean', number(aa / (aa + bb), 3)],
         ['Tỷ lệ thô k / n', n ? number(k / n, 3) : 'Chưa có'], ['Credible interval 95%', number(low, 3) + ' → ' + number(high, 3)]];
     }
@@ -2573,8 +2574,9 @@
       return [['Entropy H(P)', number(h, 3)], ['Cross-entropy H(P, Q)', number(c, 3)], ['KL(P‖Q)', number(Math.max(0, c - h), 3)]];
     }
     // 36 rows: weeks of sales (time order) or 12 customers × 3 visits. One strip per validation round.
-    function validationPlot(g, { mode, fold }) {
+    function validationPlot(g, { mode, fold: chosen }) {
       const rounds = mode === 'kfold' ? 4 : 3;
+      const fold = Math.min(chosen, rounds);
       const roleOf = (round, i) => {
         const block = Math.floor(i / 9);
         if (mode === 'time') return block === round ? 'validation' : block < round ? 'train' : 'future';
@@ -2730,8 +2732,8 @@
       independent: { leaf: 0, test: 'Welch t-test', unit: 'Từng khách, mỗi khách thuộc một nhóm' },
       paired: { leaf: 1, test: 'Paired t-test', unit: 'Từng khách, cho một hiệu Sau − Trước' },
       many: { leaf: 2, test: 'One-way ANOVA', unit: 'Từng khách, mỗi khách xem một trang' },
-      rate: { leaf: 3, test: 'Two-proportion z-test', unit: 'Từng khách: mua hoặc không' },
-      small: { leaf: 4, test: 'Fisher’s exact test', unit: 'Từng khách: mua hoặc không' }
+      rate: { leaf: 3, test: 'Two-proportion z-test', unit: 'Từng khách, mỗi khách thuộc một nhóm' },
+      small: { leaf: 4, test: 'Fisher’s exact test', unit: 'Từng khách, mỗi khách thuộc một nhóm' }
     };
     function selectionPlot(g, { scenario }) {
       const { leaf, test, unit } = selectionCases[scenario];
@@ -2974,7 +2976,7 @@
     const labs = {
 
       'sampling-bias': { controls: [select('design', 'Cách lấy mẫu', 'biased', { representative: 'Chọn ngẫu nhiên mọi người dùng', biased: 'Gửi qua bản tin (89% khách quen)' }), slider('n', 'Cỡ mẫu n', 100, 20, 2000, 10), reroll], render: samplingBiasPlot },
-      'descriptive-statistics': { controls: [slider('extreme', 'Số phút của bạn ở xa', 45, 23, 100)], render: descriptivePlot },
+      'descriptive-statistics': { controls: [slider('extreme', 'Số phút của học sinh ở xa', 45, 23, 100)], render: descriptivePlot },
       ecdf: { controls: [slider('q', 'Phân vị q (%)', 95, 1, 99)], render: ecdfPlot },
       'distribution-moments': { controls: [select('shape', 'Dữ liệu', 'normal', { normal: 'Chiều cao (gần chuẩn)', skew: 'Thời gian chờ xe buýt (lệch phải)' }), slider('outlier', 'Giá trị nhập nhầm (đơn vị SD)', 4, 0, 13, .1)], render: momentsPlot },
       'missing-data': { controls: [select('mechanism', 'Cơ chế thiếu', 'mnar', { mcar: 'MCAR: phiếu thất lạc ngẫu nhiên', mar: 'MAR: lớp B ít nộp phiếu', mnar: 'MNAR: điểm thấp ngại báo' }), slider('strength', 'Mức thiếu', .75, 0, 1, .05, percentage)], render: missingPlot },
@@ -2999,14 +3001,14 @@
       'type-errors': { controls: [slider('alpha','Mức α (%)',5,1,20),slider('effect','Hiệu ứng thật: tâm của Z dưới H₁',2.5,.2,5,.1)], render: errorsPlot },
       't-tests': { controls: [select('mode','Cách thu dữ liệu','welch',{one:'Một nhóm so với mốc 300',paired:'Cùng khách, trước và sau',welch:'Hai nhóm khách khác nhau'}),slider('delta','Mức tăng thật của B (nghìn đồng)',14,-50,50)], render: tTestPlot },
       'two-proportions': { controls: [slider('n','Số khách mỗi nhóm',800,200,4000,100),slider('delta','Chênh lệch B − A (đpt)',2,-5,7,.5)], render: twoProportionPlot },
-      'chi-square-fisher': { controls: [slider('m','Cỡ mẫu: số lần 10 khách mỗi nhóm',1,1,10),slider('shift','Số khách mua thêm ở nhóm B',3,0,8)], render: chiSquarePlot },
+      'chi-square-fisher': { controls: [slider('m','Cỡ mẫu (× 10 khách mỗi nhóm)',1,1,10),slider('shift','Số khách mua thêm ở nhóm B',3,0,8)], render: chiSquarePlot },
       'normality-checks': { controls: [slider('shift','Độ lệch trung bình thật của máy (g)',.4,-2,2,.1),slider('spread','Độ lệch chuẩn thật (g)',1,.4,2,.1),{...reroll,label:'Cân 60 gói mới'}], render: goodnessPlot },
       anova: { controls: [slider('delta','Mức tăng thật của trang C (nghìn đồng)',25,0,90)], render: anovaPlot },
       'permutation-rank': { controls: [select('mode','Thống kê so sánh','mean',{mean:'Chênh lệch trung bình',rank:'Chênh lệch hạng trung bình'}),slider('delta','Số món thêm ở nhóm B',1,-2,5)], render: permutationPlot },
       'multiple-testing': { controls: [select('mode','Cách quyết định bác bỏ','bh',{raw:'Ngưỡng thô α',bonf:'Bonferroni α/m (FWER)',bh:'Benjamini–Hochberg (FDR)'}),slider('m','Số chỉ số kiểm m',20,4,60),slider('alpha','α hoặc q (%)',5,1,20)], render: multiplePlot },
       'experiment-design': { controls: [slider('looks','Số lần xem kết quả',8,1,20),{...reroll,label:'Mô phỏng lại'}], render: peekingPlot },
       confounding: { controls: [slider('share','Tỷ lệ khách quảng cáo ở nhóm nút B',.9,0,1,.01,percentage)], render: confoundingPlot },
-      'test-selection': { controls: [select('scenario','Tình huống','independent',{independent:'Giá trị đơn · nút A với nút B',paired:'Giá trị đơn · cùng khách trước và sau',many:'Giá trị đơn · ba mẫu trang A, B, C',rate:'Tỷ lệ mua · 800 khách mỗi nút',small:'Tỷ lệ mua · 10 khách mỗi nút'})], render: selectionPlot },
+      'test-selection': { controls: [select('scenario','Tình huống','independent',{independent:'Giá trị đơn · nút A với nút B',paired:'Giá trị đơn · cùng khách trước và sau',many:'Giá trị đơn · ba cách bày trang A, B, C',rate:'Tỷ lệ mua · 800 khách mỗi nút',small:'Tỷ lệ mua · 10 khách mỗi nút'})], render: selectionPlot },
       'posterior-beta': { controls: [slider('a','Prior a: số khách thích giả định',2,1,14),slider('b','Prior b: số khách không thích giả định',2,1,14),slider('n','Số khách đã thử n',10,0,100),slider('rate','Tỷ lệ khách thích (%)',70,0,100)], render: betaUpdatingPlot },
       'bayes-prediction': { controls: [slider('seen','Số khách đã khảo sát',10,0,200,5),slider('n','Số khách sắp tới',12,1,26)], render: predictivePlot },
       'confusion-matrix': { controls: [slider('threshold','Ngưỡng mời khám thêm',.5,0,1,.01),select('balance','Tỷ lệ có bệnh','9',{1:'50%',9:'10%',49:'2%'})], render: matrixLabPlot },
@@ -3027,7 +3029,7 @@
         render: coinPlot
       },
       'conditional-probability': {
-        controls: [select('mode', 'Nhóm đang xét (mẫu số)', 'all', { all: 'Cả 100 email', flagged: 'Chỉ thư mục Spam', spam: 'Chỉ email spam thật' })],
+        controls: [select('mode', 'Nhóm đang xét (mẫu số)', 'all', { all: 'Cả 100 email', folder: 'Chỉ thư mục Spam', spam: 'Chỉ email spam thật' })],
         render: conditionalPlot
       },
       bayes: {
@@ -3083,7 +3085,7 @@
       },
       'central-limit-theorem': {
         controls: [slider('n', 'Số lần chờ mỗi mẫu n', 1, 1, 80),
-          select('scale', 'Trục ngang', 'raw', { raw: 'Phút chờ trung bình', standard: 'Trung bình chuẩn hoá' }), reroll],
+          select('scale', 'Trục ngang', 'raw', { raw: 'Phút chờ trung bình', standard: 'Trung bình chuẩn hóa' }), reroll],
         render: cltPlot
       },
       'confidence-interval': {
@@ -3340,7 +3342,6 @@
       const formula = asList(lesson.formula);
       byId('formula').replaceChildren(...formula.map(text => node('div', text)));
       byId('formula-block').hidden = !formula.length;
-      byId('detail-title').textContent = lesson.vi;
       fillParagraphs('problem', lesson.problem);
       fillItems('read', lesson.read);
       fillItems('try', lesson.try);

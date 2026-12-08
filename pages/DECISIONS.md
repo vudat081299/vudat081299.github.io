@@ -28,6 +28,7 @@ Quyết định chủ trang đã chốt cho từng trang trong `pages/`. Quyết
 - PAGES-023 · Trang sách: nắm đủ tư duy với ít thời gian đọc nhất · `pages/books-in-brief.html`, `pages/seeing-like-a-state.html`, `pages/the-art-of-doing-science-and-engineering.html`, `pages/a-short-history-of-nearly-everything.html`, `pages/how-to-lie-with-statistics.html`, `pages/how-to-win-every-argument.html`, `pages/the-little-blue-reasoning-book.html`, `pages/how-money-works.html`
 - PAGES-024 · finance-econ-rulebook: màu trang chủ · `pages/finance-econ-rulebook.html`
 - PAGES-025 · finance-econ-rulebook: từ hiểu kinh tế tới hành động với tiền · `pages/finance-econ-rulebook.html`
+- PAGES-026 · probability-statistics: bên ngoài để ôn, chi tiết để học · `pages/probability-statistics.html`, `pages/data/probability-statistics.json`
 <!-- index:end -->
 
 ## PAGES-001 · Trang giải thích dễ hiểu mà đủ kiến thức
@@ -193,3 +194,11 @@ Giữ `web-builder.css` và class `wb-*`; màu chỉ đổi qua token của tran
 Mục đích: người đọc hiểu nền kinh tế, rồi kinh tế Việt Nam, BĐS, vàng, cổ phiếu, USD, dầu, tiền gửi, rồi biết khi nào mua gì và khi nào giữ tiền chờ.
 Trang phải có đủ công cụ của NHNN và các thực thể khác tác động nền kinh tế, mỗi cái nói kéo biến nào, tới tài sản nào, trễ bao lâu, đọc ở đâu.
 Tín hiệu hành động gắn nhãn độ tin, nói rõ giới hạn; số hiện hành ghi nguồn và ngày.
+
+## PAGES-026 · probability-statistics: bên ngoài để ôn, chi tiết để học
+08/12/2026 · `pages/probability-statistics.html`, `pages/data/probability-statistics.json`
+
+Ngoại lệ của REPO-026 cho trang này. Bên ngoài mỗi bài chỉ có bối cảnh 1–2 câu, biểu đồ, ý chính và công
+thức: đủ cho người đã biết vào ôn, và đủ ngữ cảnh để người mới hiểu biểu đồ nói gì. Bài toán đầy đủ, cách
+đọc, thử, giải thích, ví dụ tính tay, điều kiện, ứng dụng và tự kiểm nằm trong Chi tiết bài, mở bên cạnh
+biểu đồ. Không câu nào in hai lần giữa bên ngoài và Chi tiết bài; cổng kiến thức kiểm.

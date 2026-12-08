@@ -22,7 +22,21 @@ assert.deepEqual(lessons.map(lesson => lesson.id).sort(), Object.keys(labs).sort
 for (const lesson of lessons) {
   // A text field is a string or a list of strings.
   const filled = value => (Array.isArray(value) ? value.length && value.every(filled) : typeof value === 'string' && value.trim());
-  for (const field of ['name', 'vi', 'line', 'problem', 'read', 'try', 'explain', 'example', 'detail', 'use', 'question', 'answer']) assert.ok(filled(lesson[field]), lesson.id + ' ' + field);
+  for (const field of ['name', 'vi', 'brief', 'line', 'problem', 'read', 'try', 'explain', 'example', 'detail', 'use', 'question', 'answer']) assert.ok(filled(lesson[field]), lesson.id + ' ' + field);
+  assert.ok(typeof lesson.formula === 'string' || filled(lesson.formula), lesson.id + ' formula');
+  // The outside view stays short: context and key idea fit in a glance.
+  assert.ok(lesson.brief.length <= 200, lesson.id + ' brief dài ' + lesson.brief.length);
+  assert.ok(lesson.line.length <= 180, lesson.id + ' line dài ' + lesson.line.length);
+  // No sentence is printed twice: the detail panel adds to the outside view, never repeats it.
+  const sentences = new Map();
+  for (const field of ['brief', 'line', 'formula', 'problem', 'read', 'try', 'explain', 'example', 'detail', 'use', 'answer']) {
+    for (const text of [].concat(lesson[field])) {
+      for (const sentence of text.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s.length > 30)) {
+        assert.ok(!sentences.has(sentence) || sentences.get(sentence) === field, lesson.id + ': câu lặp ở ' + sentences.get(sentence) + ' và ' + field + ': ' + sentence);
+        sentences.set(sentence, field);
+      }
+    }
+  }
 }
 function near(actual, expected, tolerance = 1e-8) {
   assert.ok(Math.abs(actual - expected) < tolerance, actual + ' != ' + expected);
@@ -82,7 +96,7 @@ const sample = (id, patch = {}) => {
 };
 assert.equal(sample('binomial', {n: 1, p: .5})['Cột cao nhất'], 'k = 0 và 1 · 50,0%');
 assert.equal(sample('conditional-probability', {mode: 'all'})['Xác suất'], '16,0%');
-assert.equal(sample('conditional-probability', {mode: 'flagged'})['Xác suất'], '50,0%');
+assert.equal(sample('conditional-probability', {mode: 'folder'})['Xác suất'], '50,0%');
 assert.equal(sample('conditional-probability', {mode: 'spam'})['Xác suất'], '75,0%');
 // Random variables, EDA and sampling labs: the numbers the lesson text quotes.
 assert.equal(sample('pdf-cdf')['F(x) = P(X ≤ x)'], '0,8413');
@@ -115,7 +129,7 @@ assert.equal(sample('box-plot', {extreme: 28})['Ngoài hàng rào A'], 0);
 assert.equal(sample('scatter-correlation', {shape: 'curve'})['Pearson r'], '0,00');
 assert.equal(sample('correlation-heatmap')['r(Giờ tự học, Điểm thi)'], '0,73');
 assert.equal(sample('lag-plot', {shape: 'seasonal', lag: 12})['ACF mẫu (12)'], '0,85');
-assert.equal(sample('lag-plot', {shape: 'seasonal', lag: 6})['ACF mẫu (6)'], '-0,88');
+assert.equal(sample('lag-plot', {shape: 'seasonal', lag: 6})['ACF mẫu (6)'], '−0,88');
 assert.deepEqual(contourDescent(.7, 1)[1].map(v => +v.toFixed(9)), [.7, -3.5]);
 assert.equal(sample('contour-plot', {rho: .7})['Số bước để J < 0,01'], 11);
 assert.equal(sample('contour-plot', {rho: 0})['Số bước để J < 0,01'], 1);
@@ -231,7 +245,7 @@ assert.equal(sample('validation-resampling', {mode: 'kfold', fold: 1})['Train l�
 assert.equal(sample('validation-resampling', {mode: 'time', fold: 1})['Không dùng'], 18);
 assert.equal(sample('validation-resampling', {mode: 'time', fold: 3})['Train lấy từ tương lai'], 0);
 assert.equal(sample('posterior-beta', {}).Posterior, 'Beta(9, 5)');
-assert.equal(sample('logistic-regression', {})['MLE: b / w'], '-6,69 / 0,96');
+assert.equal(sample('logistic-regression', {})['MLE: b / w'], '−6,69 / 0,96');
 assert.equal(sample('roc-pr', {})['AUC ROC'], '0,899');
 assert.equal(sample('roc-pr', {balance: '49'})['AUC ROC'], '0,899');
 assert.equal(sample('roc-pr', {balance: '49'}).Precision, '8,5%');
