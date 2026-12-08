@@ -44,7 +44,8 @@
       --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
       --r-xs: 4px; --r-sm: 8px; --r: 12px; --r-lg: 16px; --r-pill: 999px;
       --h-xs: 20px; --h-sm: 32px; --h: 40px; --h-touch: 44px;
-      --dur: .16s; --ease: cubic-bezier(.2, .7, .2, 1); --dur-sheet: .26s;
+      --dur: .16s; --ease: cubic-bezier(.2, .7, .2, 1);
+      --dur-sheet: .32s; --dur-close: .2s; --ease-sheet: cubic-bezier(.32, .72, 0, 1);
       --ring-w: 2px;
       --sa-r: env(safe-area-inset-right, 0px); --sa-b: env(safe-area-inset-bottom, 0px); --sa-l: env(safe-area-inset-left, 0px);
       --grip: radial-gradient(circle closest-side, var(--ink-4) 92%, transparent) calc(50% - 16px) var(--s2) / 4px 4px no-repeat border-box,
@@ -248,8 +249,10 @@
     .lesson-links { margin-left: auto; display: flex; gap: var(--s2); }
 
     /* HỘP THOẠI — khung của md-annotate (css/dialogs.css): <dialog> phủ trọn khung nhìn, nền là lớp mờ, thẻ là con.
-       Mặc định là tấm đáy: trồi từ đáy, cao theo nội dung tới --sheet-h, không chạm đỉnh trang, rộng --sheet-w.
-       Nội dung ngắn thì JS gắn --center: hộp giữa màn hình. Chỉ thân (.ma-dlg__b) cuộn. */
+       Mặc định là tấm đáy: trồi từ đáy, cao theo nội dung tới --sheet-h (không chạm đỉnh trang), rộng --sheet-w.
+       Nội dung ngắn thì JS gắn --center: hộp giữa màn hình. Chỉ thân (.ma-dlg__b) cuộn, lề hai bên bằng nhau.
+       Mở: lớp mờ hiện dần, thẻ trồi lên (hộp giữa: nổi lên); đóng (.is-closing): ngược lại rồi mới đóng hẳn.
+       .is-measure: lúc JS đo cao nội dung, chưa vẽ, chưa chạy chuyển động. */
     .ma-dlg {
       position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
       margin: 0; padding: 0; border: 0; overflow: hidden; overscroll-behavior: contain;
@@ -263,32 +266,44 @@
       padding-top: var(--s4); background: var(--grip), var(--surface);
       border: 1px solid var(--line); border-bottom: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--shadow);
     }
-    .ma-dlg__h { flex: none; display: flex; align-items: center; gap: var(--s2); padding: var(--s2) var(--s2) var(--s2) var(--s4); border-bottom: 1px solid var(--line); }
+    .ma-dlg__h { flex: none; display: flex; align-items: center; gap: var(--s2); padding: var(--s1) var(--s3) var(--s3) var(--s5); border-bottom: 1px solid var(--line); }
     .ma-dlg__h h2 { margin: 0; flex: 1; font: 600 var(--fs-lg)/var(--lh-tight) var(--display); letter-spacing: 0; }
     .ma-dlg__b {
-      flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable;
-      padding: var(--s4) var(--s4) calc(var(--s5) + var(--sa-b));
+      flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain;
+      padding: var(--s4) var(--s5) calc(var(--s5) + var(--sa-b));
     }
     .ma-dlg--center .ma-dlg__in {
       width: min(600px, calc(100vw - 2 * var(--s4))); max-height: min(80vh, 720px); margin: auto;
       padding-top: 0; background: var(--surface); border-bottom: 1px solid var(--line); border-radius: var(--r-lg);
     }
+    .ma-dlg--center .ma-dlg__h { padding-top: var(--s3); }
     .ma-dlg--center .ma-dlg__b { padding-bottom: 0; border-bottom: var(--r-lg) solid transparent; }
+    .ma-dlg.is-measure, .ma-dlg.is-measure .ma-dlg__in { visibility: hidden; animation: none; }
     @media (prefers-reduced-motion: no-preference) {
-      .ma-dlg[open]:not(.ma-dlg--center) .ma-dlg__in { animation: sheet-in var(--dur-sheet) var(--ease); }
-      .ma-dlg--center[open] .ma-dlg__in { animation: pop-in var(--dur) var(--ease); }
+      .ma-dlg[open] { animation: scrim-in var(--dur-sheet) ease-out; }
+      .ma-dlg[open] .ma-dlg__in { animation: sheet-in var(--dur-sheet) var(--ease-sheet); }
+      .ma-dlg--center[open] .ma-dlg__in { animation: pop-in var(--dur-sheet) var(--ease-sheet); }
+      .ma-dlg.is-closing { animation: scrim-out var(--dur-close) ease-in forwards; }
+      .ma-dlg.is-closing .ma-dlg__in { animation: sheet-out var(--dur-close) ease-in forwards; }
+      .ma-dlg--center.is-closing .ma-dlg__in { animation: pop-out var(--dur-close) ease-in forwards; }
     }
+    @keyframes scrim-in { from { background-color: transparent; } }
+    @keyframes scrim-out { to { background-color: transparent; } }
     @keyframes sheet-in { from { transform: translateY(100%); } }
-    @keyframes pop-in { from { transform: translateY(12px); opacity: 0; } }
+    @keyframes sheet-out { to { transform: translateY(100%); } }
+    @keyframes pop-in { from { transform: translateY(12px) scale(.98); opacity: 0; } }
+    @keyframes pop-out { to { transform: translateY(8px) scale(.98); opacity: 0; } }
     @media (max-width: 720px) {
       .ma-dlg__in { width: 100vw; border-inline: 0; }
+      .ma-dlg__h { padding-left: var(--s4); }
+      .ma-dlg__b { padding-inline: var(--s4); }
     }
 
     /* CHỮ TRONG HỘP THOẠI: bài toán, đọc biểu đồ, giải thích, ví dụ, điều kiện, ứng dụng, tự kiểm */
-    .lesson-text { max-width: 78ch; }
     .lesson-text p, .lesson-text li { color: var(--ink-2); }
     .lesson-text p { margin: 0 0 var(--s2); }
     .lesson-text ul, .lesson-text ol { margin: 0; padding-left: 21px; display: grid; gap: var(--s2); }
+    .lesson-text > :first-child { margin-top: 0; }
     .block { margin-top: var(--s5); }
     .block h3, .problem h3 { margin: 0 0 var(--s2); font: 600 var(--fs-lg)/var(--lh-tight) var(--display); color: var(--ink); }
     .problem { padding: var(--s3) var(--s4); border-left: 3px solid var(--done-edge); background: var(--accent-soft); }
@@ -3447,26 +3462,40 @@
       fillParagraphs('answer-body', lesson.answer);
       byId('answer').open = false;
     }
-    // Overlays close with ×, Esc (native) or a click on the dismiss layer: the <dialog> itself, around its card.
+    // Overlays close with ×, Esc or a click on the dismiss layer (the <dialog> itself, around its card).
+    // Closing plays the exit motion first; reduced motion closes at once.
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    function closeOverlay(dialog) {
+      if (!dialog.open || dialog.classList.contains('is-closing')) return;
+      if (reducedMotion.matches) return dialog.close();
+      dialog.classList.add('is-closing');
+      const done = () => { clearTimeout(timer); dialog.classList.remove('is-closing'); dialog.close(); };
+      const timer = setTimeout(done, 400);
+      dialog.querySelector('.ma-dlg__in').addEventListener('animationend', done, { once: true });
+    }
     for (const dialog of document.querySelectorAll('dialog.ma-dlg')) {
-      dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+      dialog.addEventListener('click', event => { if (event.target === dialog) closeOverlay(dialog); });
+      dialog.addEventListener('cancel', event => { event.preventDefault(); closeOverlay(dialog); });
       dialog.addEventListener('close', () => document.documentElement.classList.remove('lock', 'lock-gutter'));
     }
-    for (const button of document.querySelectorAll('[data-close]')) button.addEventListener('click', () => button.closest('dialog').close());
+    for (const button of document.querySelectorAll('[data-close]')) button.addEventListener('click', () => closeOverlay(button.closest('dialog')));
     // A dialog opens as a bottom sheet; content that would fill less than SHORT_SHARE of the screen opens as a centred popup.
+    // The height is measured hidden, before any motion starts, so the opening animation never switches midway.
     const SHORT_SHARE = .45;
     function openOverlay(dialog) {
       hideTooltip();
-      dialog.classList.remove('ma-dlg--center');
       const root = document.documentElement;
       root.classList.toggle('lock-gutter', innerWidth > root.clientWidth);
       root.classList.add('lock');
+      dialog.classList.remove('ma-dlg--center', 'is-closing');
+      dialog.classList.add('is-measure');
       dialog.showModal();
       const card = dialog.querySelector('.ma-dlg__in');
       const body = dialog.querySelector('.ma-dlg__b');
       body.scrollTop = 0;
       const natural = card.offsetHeight - body.clientHeight + body.scrollHeight;
       dialog.classList.toggle('ma-dlg--center', natural < innerHeight * SHORT_SHARE);
+      dialog.classList.remove('is-measure');
     }
     byId('open-detail').addEventListener('click', () => openOverlay(byId('detail-panel')));
     byId('open-check').addEventListener('click', () => {
