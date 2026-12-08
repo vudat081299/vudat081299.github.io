@@ -132,7 +132,6 @@
     .lesson-context { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin-bottom: 7px; }
     .lesson-context .mono { margin: 0; }
     .hero .course-links { display: flex; flex-wrap: wrap; gap: 5px 14px; align-items: baseline; margin-top: 8px; color: var(--ink-3); }
-    .hero .course-links a { color: var(--green); display: inline-flex; align-items: center; min-height: 28px; }
     @media (min-width: 761px) {
       .path { position: sticky; top: calc(var(--bar) + 12px); max-height: calc(100dvh - var(--bar) - 26px); overflow-y: auto; }
     }
@@ -243,7 +242,6 @@
       <p>Mỗi bài mở bằng một bài toán cụ thể, rồi tới biểu đồ để kéo thử, cách đọc biểu đồ, lời giải thích và một ví dụ tính tay. Công thức đầy đủ, ứng dụng trong Data Science và câu tự kiểm nằm trong các khối gập cuối bài; nút Đọc liền mở tất cả.</p>
       <div class="course-links mono" id="course-links" hidden>
         <span id="course-count"></span>
-        <a id="classification-link">TP · FP · TN · FN</a>
       </div>
     </div>
 
@@ -3275,7 +3273,6 @@
         byId('chapters').append(group);
       }
       byId('course-count').textContent = chapters.length + ' chương · ' + catalogue.length + ' bài';
-      byId('classification-link').href = '#confusion-matrix';
       byId('course-links').hidden = false;
     }
     function focusLesson() {
