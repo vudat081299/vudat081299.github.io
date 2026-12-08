@@ -200,5 +200,7 @@ Tín hiệu hành động gắn nhãn độ tin, nói rõ giới hạn; số hi�
 
 Ngoại lệ của REPO-026 cho trang này. Bên ngoài mỗi bài chỉ có bối cảnh 1–2 câu, biểu đồ, ý chính và công
 thức: đủ cho người đã biết vào ôn, và đủ ngữ cảnh để người mới hiểu biểu đồ nói gì. Bài toán đầy đủ, cách
-đọc, thử, giải thích, ví dụ tính tay, điều kiện, ứng dụng và tự kiểm nằm trong Chi tiết bài, mở bên cạnh
-biểu đồ. Không câu nào in hai lần giữa bên ngoài và Chi tiết bài; cổng kiến thức kiểm.
+đọc, thử, giải thích, ví dụ tính tay, điều kiện và ứng dụng nằm trong Chi tiết bài; câu tự kiểm mở riêng.
+Cả hai là lớp phủ: hiện đè lên trang, không làm dịch bố cục, đóng bằng nút × hoặc bấm lớp phủ phía sau.
+Kiểu lớp phủ chọn theo nội dung: bài dài trượt từ cạnh trái, nội dung ngắn hiện giữa màn hình.
+Không câu nào in hai lần giữa bên ngoài và Chi tiết bài; cổng kiến thức kiểm.

@@ -31,6 +31,7 @@
       --green: #0a7a3c; --green-hi: #16a34a; --green-soft: rgba(22, 163, 74, .09);
       --green-line: rgba(10, 122, 60, .32); --on-green: #fff;
       --accent: #c2410c; --blue: #2563eb;
+      --scrim: rgba(11, 15, 12, .42);
       --shadow: 0 24px 60px -18px rgba(11, 15, 12, .35), 0 2px 6px rgba(11, 15, 12, .06);
       --display: 'Space Grotesk', system-ui, sans-serif;
       --sans: 'Be Vietnam Pro', system-ui, sans-serif;
@@ -46,7 +47,7 @@
       --green: #5be08f; --green-hi: #5be08f; --green-soft: rgba(91, 224, 143, .09);
       --green-line: rgba(91, 224, 143, .30); --on-green: #04130a;
       --accent: #fb923c; --blue: #7aa7ff;
-      --shadow: 0 30px 80px -20px rgba(0, 0, 0, .9);
+      --scrim: rgba(0, 0, 0, .62); --shadow: 0 30px 80px -20px rgba(0, 0, 0, .9);
     }
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
@@ -184,16 +185,27 @@
     .lab-footer { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
     .lesson-links { margin-left: auto; display: flex; gap: 7px; }
     .open-detail { border-color: var(--green-line); color: var(--green); }
-    .open-detail[aria-expanded=true] { background: var(--green-soft); }
 
-    /* Detail panel: full lesson text beside the chart (overlay on narrow screens) */
-    .detail-panel { min-width: 0; border: 1px solid var(--line); border-radius: var(--round); background: var(--surface); }
-    .detail-panel[hidden] { display: none; }
-    .detail-head {
+    /* Overlays: lesson detail slides in from the left edge, the self-check is a centred popup.
+       Both sit above a dismiss layer and never move the page underneath. */
+    html:has(.sheet[open]) { overflow: hidden; }
+    .sheet { padding: 0; border: 1px solid var(--line); background: var(--surface); color: var(--ink); box-shadow: var(--shadow); overflow-y: auto; overscroll-behavior: contain; }
+    .sheet::backdrop { background: var(--scrim); }
+    .drawer { position: fixed; inset: 0 auto 0 0; margin: 0; width: min(560px, calc(100% - 48px)); max-width: none; height: 100dvh; max-height: 100dvh; border-width: 0 1px 0 0; }
+    .popup { width: min(560px, calc(100% - 2 * var(--pad))); max-height: min(82dvh, 720px); border-radius: var(--round); }
+    .drawer[open] { animation: drawer-in .24s ease-out; }
+    .popup[open] { animation: popup-in .18s ease-out; }
+    .sheet[open]::backdrop { animation: fade-in .2s ease-out; }
+    @keyframes drawer-in { from { transform: translateX(-100%); } }
+    @keyframes popup-in { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+    @keyframes fade-in { from { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .sheet[open], .sheet[open]::backdrop { animation: none; } }
+    .drawer .sheet-body { min-height: 100%; }
+    .sheet-head {
       position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 14px 16px 12px; border-bottom: 1px solid var(--line); background: var(--surface);
+      padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--surface);
     }
-    .detail-head h2 { font-size: 21px; letter-spacing: -.02em; }
+    .sheet-head h2 { font-size: 21px; letter-spacing: -.02em; }
     .close { min-width: var(--target); flex: none; font: 500 20px/1 var(--mono); }
     .detail-body { padding: 14px 16px 20px; }
     .lesson-text p, .lesson-text li { color: var(--ink-2); }
@@ -207,18 +219,6 @@
     .problem p:last-child { margin-bottom: 0; }
     .example li { font-variant-numeric: tabular-nums; }
     .answer summary { min-height: var(--target); display: flex; align-items: center; color: var(--green); font-weight: 600; }
-    @media (min-width: 1101px) {
-      .workspace.detail-open { grid-template-columns: minmax(0, 1fr) minmax(340px, 420px); }
-      .workspace.detail-open .path { display: none; }
-      .detail-panel { position: sticky; top: calc(var(--bar) + 12px); max-height: calc(100dvh - var(--bar) - 26px); overflow-y: auto; }
-    }
-    @media (max-width: 1100px) {
-      .detail-panel {
-        position: fixed; z-index: 8; inset: 0 0 0 auto; width: min(480px, 100%); overflow-y: auto;
-        border-radius: 0; border-width: 0 0 0 1px; box-shadow: var(--shadow);
-      }
-      .detail-lock { overflow: hidden; }
-    }
 
     /* Tooltip and references */
     .tooltip {
@@ -256,7 +256,7 @@
     <div class="wrap hero">
       <p class="mono eyebrow" lang="en">Data &amp; AI / Visual Lab</p>
       <h1 lang="en">Probability &amp; Statistics</h1>
-      <p>Mỗi bài là một biểu đồ kéo thử, kèm bối cảnh ngắn, ý chính và công thức để ôn. Bài toán đầy đủ, cách đọc, giải thích, ví dụ tính tay và câu tự kiểm nằm trong Chi tiết bài.</p>
+      <p>Mỗi bài là một biểu đồ kéo thử, kèm bối cảnh ngắn, ý chính và công thức để ôn. Bài toán đầy đủ, cách đọc, giải thích và ví dụ tính tay nằm trong Chi tiết bài; câu hỏi ôn nằm ở Tự kiểm.</p>
       <div class="course-links mono" id="course-links" hidden>
         <span id="course-count"></span>
       </div>
@@ -296,7 +296,8 @@
           <section id="formula-block" aria-labelledby="formula-title"><h3 id="formula-title">Công thức</h3><div class="formula" id="formula"></div></section>
         </div>
         <footer class="lab-footer">
-          <button class="button open-detail" id="open-detail" type="button" aria-expanded="false" aria-controls="detail-panel">Chi tiết bài</button>
+          <button class="button open-detail" id="open-detail" type="button" aria-haspopup="dialog">Chi tiết bài</button>
+          <button class="button" id="open-check" type="button" aria-haspopup="dialog">Tự kiểm</button>
           <button class="button" id="reset" type="button">Đặt lại tham số</button>
           <nav class="lesson-links" aria-label="Chuyển bài học">
             <a class="button" id="previous">← Trước</a>
@@ -304,24 +305,6 @@
           </nav>
         </footer>
       </article>
-      <aside class="detail-panel" id="detail-panel" aria-labelledby="detail-title" hidden>
-        <header class="detail-head">
-          <h2 id="detail-title" tabindex="-1">Chi tiết bài</h2>
-          <button class="button close" id="close-detail" type="button" aria-label="Đóng chi tiết bài">×</button>
-        </header>
-        <div class="detail-body lesson-text">
-          <section class="problem" aria-labelledby="problem-title"><h3 id="problem-title">Bài toán</h3><div id="problem"></div></section>
-          <section class="block" aria-labelledby="read-title"><h3 id="read-title">Đọc biểu đồ</h3><ul id="read"></ul></section>
-          <section class="block" aria-labelledby="try-title"><h3 id="try-title">Thử</h3><ol id="try"></ol></section>
-          <section class="block" aria-labelledby="explain-title"><h3 id="explain-title">Giải thích</h3><div id="explain"></div></section>
-          <section class="block example" aria-labelledby="example-title"><h3 id="example-title">Ví dụ tính tay</h3><ol id="example"></ol></section>
-          <section class="block" aria-labelledby="detail-text-title"><h3 id="detail-text-title">Công thức và điều kiện</h3><div id="detail"></div></section>
-          <section class="block" aria-labelledby="use-title"><h3 id="use-title">Dùng trong Data Science và ML</h3><div id="use"></div></section>
-          <section class="block" aria-labelledby="check-title"><h3 id="check-title">Tự kiểm</h3>
-            <p id="question"></p><details class="answer" id="answer"><summary>Xem đáp án</summary><div id="answer-body"></div></details>
-          </section>
-        </div>
-      </aside>
     </div>
 
     <div class="wrap">
@@ -339,6 +322,35 @@
     </div>
   </main>
 
+  <dialog class="sheet drawer" id="detail-panel" aria-labelledby="detail-title">
+    <div class="sheet-body">
+      <header class="sheet-head">
+        <h2 id="detail-title">Chi tiết bài</h2>
+        <button class="button close" type="button" aria-label="Đóng chi tiết bài">×</button>
+      </header>
+      <div class="detail-body lesson-text">
+        <section class="problem" aria-labelledby="problem-title"><h3 id="problem-title">Bài toán</h3><div id="problem"></div></section>
+        <section class="block" aria-labelledby="read-title"><h3 id="read-title">Đọc biểu đồ</h3><ul id="read"></ul></section>
+        <section class="block" aria-labelledby="try-title"><h3 id="try-title">Thử</h3><ol id="try"></ol></section>
+        <section class="block" aria-labelledby="explain-title"><h3 id="explain-title">Giải thích</h3><div id="explain"></div></section>
+        <section class="block example" aria-labelledby="example-title"><h3 id="example-title">Ví dụ tính tay</h3><ol id="example"></ol></section>
+        <section class="block" aria-labelledby="detail-text-title"><h3 id="detail-text-title">Công thức và điều kiện</h3><div id="detail"></div></section>
+        <section class="block" aria-labelledby="use-title"><h3 id="use-title">Dùng trong Data Science và ML</h3><div id="use"></div></section>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="sheet popup" id="check-panel" aria-labelledby="check-title">
+    <div class="sheet-body">
+      <header class="sheet-head">
+        <h2 id="check-title">Tự kiểm</h2>
+        <button class="button close" type="button" aria-label="Đóng tự kiểm">×</button>
+      </header>
+      <div class="detail-body lesson-text">
+        <p id="question"></p>
+        <details class="answer" id="answer"><summary>Xem đáp án</summary><div id="answer-body"></div></details>
+      </div>
+    </div>
+  </dialog>
   <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
   <script>
 
@@ -3353,26 +3365,22 @@
       byId('question').textContent = lesson.question;
       fillParagraphs('answer-body', lesson.answer);
       byId('answer').open = false;
+    }
+    // Overlays close with ×, Esc (native) or a click on the dismiss layer, which targets the dialog itself.
+    for (const dialog of document.querySelectorAll('dialog.sheet')) {
+      dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+      dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+    }
+    byId('open-detail').addEventListener('click', () => {
+      hideTooltip();
+      byId('detail-panel').showModal();
       byId('detail-panel').scrollTop = 0;
-    }
-    // The detail panel sits beside the chart on wide screens and covers the page on narrow ones.
-    const detailKey = 'probability-detail';
-    const wide = matchMedia('(min-width: 1101px)');
-    function setDetail(open, focus = false) {
-      byId('detail-panel').hidden = !open;
-      byId('workspace').classList.toggle('detail-open', open);
-      byId('open-detail').setAttribute('aria-expanded', String(open));
-      document.documentElement.classList.toggle('detail-lock', open && !wide.matches);
-      if (wide.matches) try { localStorage.setItem(detailKey, open ? '1' : '0'); } catch {}
-      if (open && focus) byId('detail-title').focus({ preventScroll: wide.matches });
-      if (!open && focus) byId('open-detail').focus();
-    }
-    function savedDetail() {
-      try { return wide.matches && localStorage.getItem(detailKey) === '1'; } catch { return false; }
-    }
-    byId('open-detail').addEventListener('click', () => setDetail(byId('detail-panel').hidden, true));
-    byId('close-detail').addEventListener('click', () => setDetail(false, true));
-    wide.addEventListener('change', () => { if (!wide.matches) setDetail(false); });
+    });
+    byId('open-check').addEventListener('click', () => {
+      hideTooltip();
+      byId('answer').open = false;
+      byId('check-panel').showModal();
+    });
     function hideTooltip() {
       if (tooltipTarget) {
         tooltipTarget.removeAttribute('aria-describedby');
@@ -3442,11 +3450,7 @@
       if (target && target.matches(':focus-visible')) showTooltip(target);
     });
     document.addEventListener('focusout', event => { if (tooltipTarget === event.target) hideTooltip(); });
-    document.addEventListener('keydown', event => {
-      if (event.key !== 'Escape') return;
-      if (tooltipTarget) hideTooltip();
-      else if (!byId('detail-panel').hidden && !wide.matches) setDetail(false, true);
-    });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') hideTooltip(); });
     addEventListener('scroll', hideTooltip, { passive: true });
     addEventListener('resize', hideTooltip);
     byId('lesson-search').addEventListener('input', filterNavigation);
@@ -3471,7 +3475,6 @@
         byId('path').open = !mobile.matches;
         byId('workspace').hidden = false;
         showLesson(Math.max(0, indexForHash(location.hash)));
-        setDetail(savedDetail());
         notice.hidden = true;
       } catch (error) {
         byId('workspace').hidden = true;
