@@ -144,7 +144,7 @@
       text-decoration: underline dotted var(--green-line); text-underline-offset: .2em; overflow-wrap: anywhere;
     }
     .term:hover, .term[aria-expanded=true] { text-decoration-color: var(--green); }
-    .synopsis { margin: 10px 0 0; font-weight: 600; font-size: 16px; }
+    .brief { max-width: 74ch; margin: 0 0 14px; font-size: 15px; }
     .stage { margin: 0; border: 1px solid var(--line); border-radius: var(--round); background: var(--bg); overflow: hidden; }
     .legend {
       display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 10px 12px 0; list-style: none;
@@ -175,29 +175,51 @@
     }
     .notice { color: var(--ink-2); padding-bottom: 48px; }
 
-    /* Lesson text: problem, reading guide, explanation, folded detail */
-    .lesson-text { max-width: 74ch; }
+    /* Recall strip: key idea and formula under the chart */
+    .recall { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin-top: 18px; }
+    .recall section { min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--round-sm); background: var(--bg); }
+    .recall h3 { margin: 0 0 5px; color: var(--green); font: 500 12px/1.4 var(--mono); }
+    .recall p { margin: 0; font-weight: 600; }
+    .formula { display: grid; gap: 3px; font: 500 14px/1.5 var(--mono); overflow-wrap: anywhere; }
+    .lab-footer { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .lesson-links { margin-left: auto; display: flex; gap: 7px; }
+    .open-detail { border-color: var(--green-line); color: var(--green); }
+    .open-detail[aria-expanded=true] { background: var(--green-soft); }
+
+    /* Detail panel: full lesson text beside the chart (overlay on narrow screens) */
+    .detail-panel { min-width: 0; border: 1px solid var(--line); border-radius: var(--round); background: var(--surface); }
+    .detail-panel[hidden] { display: none; }
+    .detail-head {
+      position: sticky; top: 0; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      padding: 14px 16px 12px; border-bottom: 1px solid var(--line); background: var(--surface);
+    }
+    .detail-head .mono { margin: 0 0 4px; color: var(--green); }
+    .detail-head h2 { font-size: 21px; letter-spacing: -.02em; }
+    .close { min-width: var(--target); flex: none; font: 500 20px/1 var(--mono); }
+    .detail-body { padding: 14px 16px 20px; }
     .lesson-text p, .lesson-text li { color: var(--ink-2); }
     .lesson-text p { margin: 0 0 9px; }
     .lesson-text ul, .lesson-text ol { margin: 0; padding-left: 21px; display: grid; gap: 6px; }
-    .block { margin-top: 22px; }
-    .block h3, .deep summary { font: 600 17px/1.3 var(--display); letter-spacing: -.01em; margin: 0 0 8px; color: var(--ink); }
-    .problem { margin: 0 0 16px; padding: 14px 16px; border-left: 3px solid var(--green); background: var(--green-soft); }
-    .problem h3 { margin-bottom: 6px; color: var(--green); }
+    .block { margin-top: 20px; }
+    .block h3 { font: 600 16px/1.3 var(--display); letter-spacing: -.01em; margin: 0 0 8px; color: var(--ink); }
+    .problem { padding: 12px 14px; border-left: 3px solid var(--green); background: var(--green-soft); }
+    .problem h3 { margin: 0 0 6px; color: var(--green); font: 600 16px/1.3 var(--display); }
     .problem p { color: var(--ink); }
     .problem p:last-child { margin-bottom: 0; }
-    .guide { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 28px; }
-    .example ol { counter-reset: none; }
     .example li { font-variant-numeric: tabular-nums; }
-    .deep { margin-top: 14px; border-top: 1px solid var(--line); }
-    .deep summary { display: flex; align-items: center; justify-content: space-between; min-height: var(--target); margin: 0; padding-top: 10px; list-style: none; }
-    .deep summary::after { content: '+'; color: var(--ink-3); font-family: var(--mono); }
-    .deep[open] summary::after { content: '−'; }
-    .deep > div { padding: 4px 0 6px; }
     .answer summary { min-height: var(--target); display: flex; align-items: center; color: var(--green); font-weight: 600; }
-    .lab-footer { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
-    .lesson-links { margin-left: auto; display: flex; gap: 7px; }
-    .read-all[aria-pressed=true] { border-color: var(--green); color: var(--green); background: var(--green-soft); }
+    @media (min-width: 1101px) {
+      .workspace.detail-open { grid-template-columns: minmax(0, 1fr) minmax(340px, 420px); }
+      .workspace.detail-open .path { display: none; }
+      .detail-panel { position: sticky; top: calc(var(--bar) + 12px); max-height: calc(100dvh - var(--bar) - 26px); overflow-y: auto; }
+    }
+    @media (max-width: 1100px) {
+      .detail-panel {
+        position: fixed; z-index: 8; inset: 0 0 0 auto; width: min(480px, 100%); overflow-y: auto;
+        border-radius: 0; border-width: 0 0 0 1px; box-shadow: var(--shadow);
+      }
+      .detail-lock { overflow: hidden; }
+    }
 
     /* Tooltip and references */
     .tooltip {
@@ -226,7 +248,6 @@
     <div class="wrap">
       <a class="brand mono" href="../index.html"><span class="mark" aria-hidden="true"></span>vudat081299 / index</a>
       <div class="bar-actions">
-        <button class="button read-all" id="read-all" type="button" aria-pressed="false" title="Mở mọi khối gập của bài để đọc trọn">Đọc liền</button>
         <button class="button theme" id="theme" type="button" aria-label="Đổi giao diện sáng tối">◐</button>
       </div>
     </div>
@@ -236,7 +257,7 @@
     <div class="wrap hero">
       <p class="mono eyebrow" lang="en">Data &amp; AI / Visual Lab</p>
       <h1 lang="en">Probability &amp; Statistics</h1>
-      <p>Mỗi bài mở bằng một bài toán cụ thể, rồi tới biểu đồ để kéo thử, cách đọc biểu đồ, lời giải thích và một ví dụ tính tay. Công thức đầy đủ, ứng dụng trong Data Science và câu tự kiểm nằm trong các khối gập cuối bài; nút Đọc liền mở tất cả.</p>
+      <p>Mỗi bài là một biểu đồ kéo thử, kèm bối cảnh ngắn, ý chính và công thức để ôn. Bài toán đầy đủ, cách đọc, giải thích, ví dụ tính tay và câu tự kiểm nằm trong Chi tiết bài.</p>
       <div class="course-links mono" id="course-links" hidden>
         <span id="course-count"></span>
       </div>
@@ -263,30 +284,20 @@
           </div>
           <h2 id="lesson-title" tabindex="-1" lang="en"></h2>
           <p class="vi-name" id="lesson-vi"></p>
-          <p class="synopsis" id="synopsis"></p>
         </header>
-        <section class="problem lesson-text" aria-labelledby="problem-title">
-          <h3 id="problem-title">Bài toán</h3>
-          <div id="problem"></div>
-        </section>
+        <p class="brief" id="brief"></p>
         <figure class="stage">
           <ul class="legend" id="legend" aria-label="Chú giải biểu đồ"></ul>
-          <canvas id="plot" role="img" aria-label="Biểu đồ mô phỏng" aria-describedby="synopsis"></canvas>
+          <canvas id="plot" role="img" aria-label="Biểu đồ mô phỏng" aria-describedby="brief"></canvas>
           <figcaption aria-live="polite"><dl class="readouts" id="metrics"></dl></figcaption>
         </figure>
         <div class="controls" id="controls"></div>
-        <div class="guide lesson-text">
-          <section class="block" aria-labelledby="read-title"><h3 id="read-title">Đọc biểu đồ</h3><ul id="read"></ul></section>
-          <section class="block" aria-labelledby="try-title"><h3 id="try-title">Thử</h3><ol id="try"></ol></section>
+        <div class="recall">
+          <section aria-labelledby="key-title"><h3 id="key-title">Ý chính</h3><p id="synopsis"></p></section>
+          <section id="formula-block" aria-labelledby="formula-title"><h3 id="formula-title">Công thức</h3><div class="formula" id="formula"></div></section>
         </div>
-        <section class="block lesson-text" aria-labelledby="explain-title"><h3 id="explain-title">Giải thích</h3><div id="explain"></div></section>
-        <section class="block example lesson-text" aria-labelledby="example-title"><h3 id="example-title">Ví dụ tính tay</h3><ol id="example"></ol></section>
-        <details class="deep lesson-text"><summary>Công thức và điều kiện</summary><div id="detail"></div></details>
-        <details class="deep lesson-text"><summary>Dùng trong Data Science và ML</summary><div id="use"></div></details>
-        <details class="deep lesson-text"><summary>Tự kiểm</summary>
-          <div><p id="question"></p><details class="answer" id="answer"><summary>Xem đáp án</summary><div id="answer-body"></div></details></div>
-        </details>
         <footer class="lab-footer">
+          <button class="button open-detail" id="open-detail" type="button" aria-expanded="false" aria-controls="detail-panel">Chi tiết bài</button>
           <button class="button" id="reset" type="button">Đặt lại tham số</button>
           <nav class="lesson-links" aria-label="Chuyển bài học">
             <a class="button" id="previous">← Trước</a>
@@ -294,6 +305,24 @@
           </nav>
         </footer>
       </article>
+      <aside class="detail-panel" id="detail-panel" aria-labelledby="detail-title" hidden>
+        <header class="detail-head">
+          <div><p class="mono">Chi tiết bài</p><h2 id="detail-title" tabindex="-1"></h2></div>
+          <button class="button close" id="close-detail" type="button" aria-label="Đóng chi tiết bài">×</button>
+        </header>
+        <div class="detail-body lesson-text">
+          <section class="problem" aria-labelledby="problem-title"><h3 id="problem-title">Bài toán</h3><div id="problem"></div></section>
+          <section class="block" aria-labelledby="read-title"><h3 id="read-title">Đọc biểu đồ</h3><ul id="read"></ul></section>
+          <section class="block" aria-labelledby="try-title"><h3 id="try-title">Thử</h3><ol id="try"></ol></section>
+          <section class="block" aria-labelledby="explain-title"><h3 id="explain-title">Giải thích</h3><div id="explain"></div></section>
+          <section class="block example" aria-labelledby="example-title"><h3 id="example-title">Ví dụ tính tay</h3><ol id="example"></ol></section>
+          <section class="block" aria-labelledby="detail-text-title"><h3 id="detail-text-title">Công thức và điều kiện</h3><div id="detail"></div></section>
+          <section class="block" aria-labelledby="use-title"><h3 id="use-title">Dùng trong Data Science và ML</h3><div id="use"></div></section>
+          <section class="block" aria-labelledby="check-title"><h3 id="check-title">Tự kiểm</h3>
+            <p id="question"></p><details class="answer" id="answer"><summary>Xem đáp án</summary><div id="answer-body"></div></details>
+          </section>
+        </div>
+      </aside>
     </div>
 
     <div class="wrap">
@@ -3099,7 +3128,7 @@
       }
     };
 
-    // Navigation, language tooltips, lesson text and the read-all switch.
+    // Navigation, language tooltips, lesson text and the detail panel.
     const byId = id => document.getElementById(id);
     const canvas = byId('plot');
     const tooltip = byId('tooltip');
@@ -3272,7 +3301,6 @@
         const label = node('button', chapter.name, { type: 'button', class: 'term', 'data-translation': chapter.vi, 'aria-expanded': 'false', lang: 'en' });
         byId('lesson-chapter').replaceChildren(node('span', String(chapterNodes.indexOf(group) + 1).padStart(2, '0') + ' / '), label);
         byId('lesson-title').textContent = lesson.name;
-        byId('synopsis').textContent = lesson.line;
         byId('lesson-vi').textContent = lesson.vi;
         renderLessonText(lesson);
         byId('lesson-priority').hidden = !lesson.focus;
@@ -3307,6 +3335,12 @@
       byId(id).closest('section').hidden = !items.length;
     }
     function renderLessonText(lesson) {
+      byId('brief').textContent = lesson.brief;
+      byId('synopsis').textContent = lesson.line;
+      const formula = asList(lesson.formula);
+      byId('formula').replaceChildren(...formula.map(text => node('div', text)));
+      byId('formula-block').hidden = !formula.length;
+      byId('detail-title').textContent = lesson.vi;
       fillParagraphs('problem', lesson.problem);
       fillItems('read', lesson.read);
       fillItems('try', lesson.try);
@@ -3318,21 +3352,26 @@
       byId('question').textContent = lesson.question;
       fillParagraphs('answer-body', lesson.answer);
       byId('answer').open = false;
-      applyReadAll();
+      byId('detail-panel').scrollTop = 0;
     }
-    const readAllKey = 'probability-read-all';
-    function readAllOn() {
-      try { return localStorage.getItem(readAllKey) === '1'; } catch { return false; }
+    // The detail panel sits beside the chart on wide screens and covers the page on narrow ones.
+    const detailKey = 'probability-detail';
+    const wide = matchMedia('(min-width: 1101px)');
+    function setDetail(open, focus = false) {
+      byId('detail-panel').hidden = !open;
+      byId('workspace').classList.toggle('detail-open', open);
+      byId('open-detail').setAttribute('aria-expanded', String(open));
+      document.documentElement.classList.toggle('detail-lock', open && !wide.matches);
+      if (wide.matches) try { localStorage.setItem(detailKey, open ? '1' : '0'); } catch {}
+      if (open && focus) byId('detail-title').focus({ preventScroll: wide.matches });
+      if (!open && focus) byId('open-detail').focus();
     }
-    function applyReadAll() {
-      const on = readAllOn();
-      byId('read-all').setAttribute('aria-pressed', String(on));
-      for (const block of document.querySelectorAll('#lab details.deep')) block.open = on;
+    function savedDetail() {
+      try { return wide.matches && localStorage.getItem(detailKey) === '1'; } catch { return false; }
     }
-    byId('read-all').addEventListener('click', () => {
-      try { localStorage.setItem(readAllKey, readAllOn() ? '0' : '1'); } catch {}
-      applyReadAll();
-    });
+    byId('open-detail').addEventListener('click', () => setDetail(byId('detail-panel').hidden, true));
+    byId('close-detail').addEventListener('click', () => setDetail(false, true));
+    wide.addEventListener('change', () => { if (!wide.matches) setDetail(false); });
     function hideTooltip() {
       if (tooltipTarget) {
         tooltipTarget.removeAttribute('aria-describedby');
@@ -3402,7 +3441,11 @@
       if (target && target.matches(':focus-visible')) showTooltip(target);
     });
     document.addEventListener('focusout', event => { if (tooltipTarget === event.target) hideTooltip(); });
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') hideTooltip(); });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      if (tooltipTarget) hideTooltip();
+      else if (!byId('detail-panel').hidden && !wide.matches) setDetail(false, true);
+    });
     addEventListener('scroll', hideTooltip, { passive: true });
     addEventListener('resize', hideTooltip);
     byId('lesson-search').addEventListener('input', filterNavigation);
@@ -3427,6 +3470,7 @@
         byId('path').open = !mobile.matches;
         byId('workspace').hidden = false;
         showLesson(Math.max(0, indexForHash(location.hash)));
+        setDetail(savedDetail());
         notice.hidden = true;
       } catch (error) {
         byId('workspace').hidden = true;
