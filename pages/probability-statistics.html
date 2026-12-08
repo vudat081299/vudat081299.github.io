@@ -350,7 +350,7 @@
     <div class="wrap hero">
       <p class="ma-label eyebrow" lang="en">Data &amp; AI / Visual Lab</p>
       <h1 lang="en">Probability &amp; Statistics</h1>
-      <p>Mỗi bài là một biểu đồ kéo thử, kèm bối cảnh ngắn, ý chính và công thức để ôn. Bài toán đầy đủ, cách đọc, giải thích và ví dụ tính tay nằm trong Chi tiết bài; câu hỏi ôn nằm ở Tự kiểm.</p>
+      <p>Mỗi bài là một biểu đồ kéo thử, kèm bối cảnh ngắn, ý chính và công thức để ôn. Bài toán đầy đủ, cách đọc, giải thích và ví dụ tính tay nằm trong <span lang="en">Details</span>; câu hỏi ôn nằm ở <span lang="en">Self-check</span>.</p>
       <div class="course-links mono" id="course-links" hidden>
         <span id="course-count"></span>
       </div>
@@ -360,8 +360,8 @@
     <noscript><p class="wrap notice">Cần bật JavaScript để thử các mô phỏng.</p></noscript>
     <div class="wrap workspace" id="workspace" hidden>
       <details class="path" id="path">
-        <summary class="ma-label">Lộ trình</summary>
-        <p class="ma-label desktop-label">Lộ trình</p>
+        <summary class="ma-label" lang="en">Roadmap</summary>
+        <p class="ma-label desktop-label" lang="en">Roadmap</p>
         <div class="path-tools">
           <input class="ma-input" id="lesson-search" type="search" aria-label="Tìm bài học" placeholder="Tìm bài học">
           <label class="ma-check"><input id="focus-filter" type="checkbox">Chỉ hiện trọng tâm DS/ML</label>
@@ -390,12 +390,12 @@
           <section id="formula-block" aria-labelledby="formula-title"><h3 class="ma-label" id="formula-title">Công thức</h3><div class="formula" id="formula"></div></section>
         </div>
         <footer class="lab-footer">
-          <button class="ma-btn ma-btn--go" id="open-detail" type="button" aria-haspopup="dialog">Chi tiết bài</button>
-          <button class="ma-btn" id="open-check" type="button" aria-haspopup="dialog">Tự kiểm</button>
-          <button class="ma-btn ma-btn--quiet" id="reset" type="button">Đặt lại tham số</button>
+          <button class="ma-btn ma-btn--go" id="open-detail" type="button" aria-haspopup="dialog" lang="en">Details</button>
+          <button class="ma-btn" id="open-check" type="button" aria-haspopup="dialog" lang="en">Self-check</button>
+          <button class="ma-btn ma-btn--quiet" id="reset" type="button" lang="en">Reset</button>
           <nav class="lesson-links" aria-label="Chuyển bài học">
-            <a class="ma-btn" id="previous">← Trước</a>
-            <a class="ma-btn" id="next">Tiếp →</a>
+            <a class="ma-btn" id="previous" lang="en">← Previous</a>
+            <a class="ma-btn" id="next" lang="en">Next →</a>
           </nav>
         </footer>
       </article>
@@ -403,7 +403,7 @@
 
     <div class="wrap">
       <details class="sources">
-        <summary>Tài liệu tham khảo</summary>
+        <summary lang="en">References</summary>
         <ul>
           <li><a href="https://openstax.org/books/introductory-statistics-2e/pages/1-introduction" lang="en">OpenStax — Introductory Statistics</a></li>
           <li><a href="https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/readings/" lang="en">MIT OpenCourseWare — Introduction to Probability and Statistics</a></li>
@@ -419,7 +419,7 @@
   <dialog class="ma-dlg" id="detail-panel" aria-labelledby="detail-title">
     <div class="ma-dlg__in">
       <div class="ma-dlg__h">
-        <h2 id="detail-title">Chi tiết bài</h2>
+        <h2 id="detail-title" lang="en">Lesson details</h2>
         <button class="ma-icbtn ma-icbtn--bare" type="button" data-close aria-label="Đóng chi tiết bài"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
       <div class="ma-dlg__b lesson-text">
@@ -436,12 +436,12 @@
   <dialog class="ma-dlg" id="check-panel" aria-labelledby="check-title">
     <div class="ma-dlg__in">
       <div class="ma-dlg__h">
-        <h2 id="check-title">Tự kiểm</h2>
+        <h2 id="check-title" lang="en">Self-check</h2>
         <button class="ma-icbtn ma-icbtn--bare" type="button" data-close aria-label="Đóng tự kiểm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
       <div class="ma-dlg__b lesson-text">
         <p id="question"></p>
-        <details class="answer" id="answer"><summary>Xem đáp án</summary><div id="answer-body"></div></details>
+        <details class="answer" id="answer"><summary lang="en">Show answer</summary><div id="answer-body"></div></details>
       </div>
     </div>
   </dialog>
@@ -694,7 +694,7 @@
 
     const slider = (key, label, value, min, max, step = 1, format = tick) => ({ key, label, value, min, max, step, format, type: 'slider' });
     const select = (key, label, value, choices) => ({ key, label, value, choices, type: 'select' });
-    const reroll = { key: 'seed', label: 'Lấy mẫu mới', value: 1837, type: 'action' };
+    const reroll = { key: 'seed', label: 'New sample', value: 1837, type: 'action' };
 
 
     function coinPlot(g, { p, n, seed }) {
@@ -3197,11 +3197,11 @@
         render: cltPlot
       },
       'confidence-interval': {
-        controls: [slider('n', 'Số gói cân mỗi ngày n', 16, 4, 80), select('level', 'Mức tin cậy', '95', { 80: '80%', 90: '90%', 95: '95%', 99: '99%' }), { ...reroll, label: 'Lấy 32 ngày mới' }],
+        controls: [slider('n', 'Số gói cân mỗi ngày n', 16, 4, 80), select('level', 'Mức tin cậy', '95', { 80: '80%', 90: '90%', 95: '95%', 99: '99%' }), { ...reroll, label: 'New 32 days' }],
         render: confidencePlot
       },
       bootstrap: {
-        controls: [select('statistic', 'Thống kê cần ước lượng', 'mean', { mean: 'Trung bình (mean)', median: 'Trung vị (median)' }), { ...reroll, label: 'Chạy lại bootstrap' }],
+        controls: [select('statistic', 'Thống kê cần ước lượng', 'mean', { mean: 'Trung bình (mean)', median: 'Trung vị (median)' }), { ...reroll, label: 'Rerun bootstrap' }],
         render: bootstrapPlot
       },
       'hypothesis-test': {
@@ -3304,7 +3304,7 @@
       state = Object.fromEntries(lab.controls.map(spec => [spec.key, spec.value]));
       const controls = lab.controls.map(spec => {
         if (spec.type === 'action') {
-          const button = node('button', spec.label, { class: 'ma-btn', type: 'button' });
+          const button = node('button', spec.label, { class: 'ma-btn', type: 'button', lang: 'en' });
           button.addEventListener('click', () => {
             state[spec.key] = (state[spec.key] + 2789) >>> 0;
             frameRender();
@@ -3407,7 +3407,7 @@
         const { lesson, chapter, link, group } = catalogue[index];
         for (const entry of chapterNodes) entry.classList.toggle('active', entry === group);
         link.setAttribute('aria-current', 'step');
-        byId('path').querySelector('summary').textContent = 'Lộ trình · ' + (index + 1) + ' / ' + catalogue.length;
+        byId('path').querySelector('summary').textContent = 'Roadmap · ' + (index + 1) + ' / ' + catalogue.length;
         const label = node('button', chapter.name, { type: 'button', class: 'term', 'data-translation': chapter.vi, 'aria-expanded': 'false', lang: 'en' });
         byId('lesson-chapter').replaceChildren(node('span', String(chapterNodes.indexOf(group) + 1).padStart(2, '0') + ' / '), label);
         byId('lesson-title').textContent = lesson.name;

@@ -31,7 +31,7 @@
           "Mặc định (Gửi qua bản tin, n = 100): mẫu cho 30,0%, trong mẫu có 89,0% khách quen. Đường đậm dao động quanh đường cam, không quanh đường xanh.",
           "Kéo Cỡ mẫu n lên 2.000: đường đậm ổn định dần quanh 27,8%, điểm cuối 26,7%. Nhiễu giảm, nhưng khoảng cách tới 23% vẫn còn.",
           "Chọn \"Chọn ngẫu nhiên mọi người dùng\": đường cam biến mất vì đích trùng tổng thể. Với n = 2.000, mẫu cho 22,5% và có 65,1% khách quen.",
-          "Bấm Lấy mẫu mới vài lần ở n = 100: mỗi lần ra một đường khác. Đó là nhiễu ngẫu nhiên, thứ giảm được khi tăng n."
+          "Bấm “New sample” vài lần ở n = 100: mỗi lần ra một đường khác. Đó là nhiễu ngẫu nhiên, thứ giảm được khi tăng n."
         ],
         "explain": [
           "Sai số của một ước lượng có hai phần. Nhiễu (sai số ngẫu nhiên) là việc mỗi mẫu cho một con số hơi khác; nó nhỏ dần khi n tăng. Thiên lệch (bias) là khoảng cách giữa đích mà mẫu tiến tới và giá trị thật; nó không đổi theo n.",
@@ -1760,7 +1760,7 @@
           "Mặc định \"Chiều cao: gần chuẩn\": chấm bám nét đứt ở cả hai đầu. Lớn nhất 2,44 so với đường 2,23.",
           "Chọn \"Thời gian chờ: lệch phải\": đầu trái nằm phẳng phía trên đường (nhỏ nhất −0,98; thời gian chờ không âm nên sau khi trừ mean 1 không xuống dưới −1), đầu phải vọt lên (lớn nhất 4,61 so với đường 2,28). Hình cong như chữ J.",
           "Chọn \"Đuôi dày: Student t, df = 3\": phần giữa bám đường, hai đầu bẻ ra xa: lớn nhất 4,30 so với đường 1,66, nhỏ nhất −3,55. Hình chữ S nằm ngang.",
-          "Bấm \"Lấy mẫu mới\" vài lần với dữ liệu chuẩn: vài chấm ở đuôi lệch nhẹ khỏi đường là bình thường với 100 điểm."
+          "Bấm “New sample” vài lần với dữ liệu chuẩn: vài chấm ở đuôi lệch nhẹ khỏi đường là bình thường với 100 điểm."
         ],
         "explain": [
           "Sắp 100 quan sát từ nhỏ đến lớn. Quan sát thứ i được ghép với phân vị chuẩn tắc ở mức (i − 0,5)/100: chấm đầu ở mức 0,5%, chấm cuối ở 99,5%. Nếu dữ liệu chuẩn, mỗi quan sát xấp xỉ μ + σ × phân vị chuẩn, nên các chấm nằm trên một đường thẳng.",
@@ -1878,7 +1878,7 @@
           "Mặc định (p = 50%, 250 lần): 129 mặt ngửa, tỷ lệ 51,6%, lệch 1,6 điểm %. Dải ở t = 250 rộng ±6,3 điểm %.",
           "Kéo \"Số lần tung\" về 10: 3/10 = 30,0%, lệch 20 điểm %, vẫn trong dải ±31,6 điểm %. Mẫu nhỏ lệch nhiều là bình thường.",
           "Kéo lên 1.200: 600/1.200 = 50,0%, dải còn ±2,9 điểm %. Muốn dải hẹp một nửa cần gấp 4 lần số lần tung.",
-          "Bấm \"Lấy mẫu mới\" vài lần: đoạn đầu của đường thay đổi nhiều, nhưng khi t lớn đường bị ép về p cùng với dải. Đổi \"Xác suất p\" thành 20%: đường hội tụ về 20%."
+          "Bấm “New sample” vài lần: đoạn đầu của đường thay đổi nhiều, nhưng khi t lớn đường bị ép về p cùng với dải. Đổi \"Xác suất p\" thành 20%: đường hội tụ về 20%."
         ],
         "explain": [
           "Tỷ lệ mặt ngửa sau t lần là trung bình của t biến Bernoulli (1 nếu ngửa, 0 nếu sấp). Trung bình này có kỳ vọng p và độ lệch chuẩn √(p(1 − p)/t).",
@@ -2163,7 +2163,7 @@
           "Mặc định n = 16, mức 95%: 30/32 khoảng chứa μ (93,8%), nửa độ rộng 0,490 g. Hai ngày hụt; điều đó bình thường.",
           "Chọn \"Mức tin cậy\" 99%: nửa độ rộng tăng lên 0,644 g, cả 32 khoảng chứa μ. Chọn 80%: còn 0,320 g và 25/32 (78,1%) chứa μ. Khoảng hẹp hơn thì hụt nhiều hơn.",
           "Kéo \"Số gói cân mỗi ngày n\" lên 64: nửa độ rộng còn 0,245 g, bằng một nửa so với n = 16. Muốn khoảng hẹp đi một nửa phải cân gấp bốn.",
-          "Bấm \"Lấy 32 ngày mới\" vài lần: số khoảng chứa μ đổi qua lại quanh 30 trên 32, tức quanh 95%."
+          "Bấm “New 32 days” vài lần: số khoảng chứa μ đổi qua lại quanh 30 trên 32, tức quanh 95%."
         ],
         "explain": [
           "Trung bình mẫu x̄ dao động từ ngày này sang ngày khác. Theo bài phân phối mẫu, x̄ có độ lệch chuẩn σ/√n, gọi là sai số chuẩn (standard error, SE). Với σ = 1 g và n = 16: SE = 1/4 = 0,25 g.",
@@ -2342,7 +2342,7 @@
         "try": [
           "Mặc định \"Trung bình (mean)\": trung bình gốc 89,3, khoảng 95% là 69,7 → 112,7 nghìn đồng. Khoảng kéo dài về bên phải nhiều hơn, vì vài đơn rất lớn có thể được rút nhiều lần.",
           "Chọn \"Trung vị (median)\": trung vị gốc 72,5, khoảng 60,0 → 96,0 nghìn đồng. Histogram lởm chởm vì trung vị chỉ nhận ít giá trị: một đơn gốc, hoặc trung bình của hai đơn gốc.",
-          "Bấm \"Chạy lại bootstrap\": khoảng đổi nhẹ (lần đầu thành 68,5 → 116,7 với trung bình) vì 800 lần rút cũng ngẫu nhiên. Muốn ổn định hơn thì tăng số lần rút."
+          "Bấm “Rerun bootstrap”: khoảng đổi nhẹ (lần đầu thành 68,5 → 116,7 với trung bình) vì 800 lần rút cũng ngẫu nhiên. Muốn ổn định hơn thì tăng số lần rút."
         ],
         "explain": [
           "Nếu mở được thêm nhiều tuần, ta sẽ tính trung bình mỗi tuần và xem chúng tản ra bao nhiêu. Không có tuần nào khác, bootstrap coi 18 đơn gốc là hình thu nhỏ của mọi đơn hàng, và rút các \"tuần giả\" từ đó.",
@@ -3603,7 +3603,7 @@
           "Mặc định k = 3: đường cam gần trùng nét đứt, các đường xanh nhạt xòe vừa phải. Tổng sai số kỳ vọng 3,68 °C².",
           "Kéo “Số láng giềng k” về 1: đường cam gần như trùng đường thật (Bias² 0,06) nhưng các đường nhạt xòe rộng (Variance 2,65). Tổng 4,96.",
           "Kéo k lên 20: mọi mô hình thành đường ngang ở mức trung bình ngày, sát nhau (Variance 0,39) nhưng sai hẳn hình dạng (Bias² 8,00). Tổng 10,64.",
-          "Thử k từ 1 tới 10: tổng thấp nhất ở k = 3. Bấm “Lấy mẫu mới”: các con số đổi nhẹ theo mẫu, nhưng hình dạng đánh đổi giữ nguyên."
+          "Thử k từ 1 tới 10: tổng thấp nhất ở k = 3. Bấm “New sample”: các con số đổi nhẹ theo mẫu, nhưng hình dạng đánh đổi giữ nguyên."
         ],
         "explain": [
           "Sai số khi đoán một lần đo mới chia được thành ba phần. Bias (độ chệch) là mô hình trung bình lệch khỏi sự thật bao xa: lỗi của cách học. Variance (phương sai) là mô hình đổi bao nhiêu khi đổi tập train: lỗi do tập train cụ thể. Nhiễu σ² là sai số của chính nhiệt kế: không mô hình nào bỏ được.",
@@ -3779,7 +3779,7 @@
           "Mặc định “Quá tự tin”: nhóm được báo 2,8% thật có 18,7% bệnh; nhóm được báo 97,1% thật chỉ 80,8%. Các chấm đi thoải hơn đường chéo. ECE 15,8%, Brier 0,221.",
           "Chọn “Kiểu mô hình” là “Gần hiệu chỉnh đúng”: mười chấm bám đường chéo, ECE còn 3,4%, Brier 0,195.",
           "Chọn “Thiếu tự tin”: mọi dự đoán dồn vào khoảng 22–78%, các chấm đi dốc hơn đường chéo. ECE 7,7%.",
-          "Bấm “Lấy mẫu mới”: nhãn bệnh được rút lại ngẫu nhiên, chấm rung nhẹ quanh vị trí cũ. Nhóm nhỏ rung nhiều hơn nhóm to."
+          "Bấm “New sample”: nhãn bệnh được rút lại ngẫu nhiên, chấm rung nhẹ quanh vị trí cũ. Nhóm nhỏ rung nhiều hơn nhóm to."
         ],
         "explain": [
           "Một mô hình có thể xếp hạng hoàn hảo mà xác suất vẫn sai. Ba chế độ của lab dùng cùng một thứ tự nguy cơ, chỉ đổi con số báo bằng một hàm tăng. Thứ tự không đổi nên đường ROC và AUC giống hệt nhau ở ba chế độ.",
@@ -4084,7 +4084,7 @@
           "Mặc định 500 phi tiêu: 393 trong cung, π ≈ 3,1440, sai thật 0,0024, SE 0,073. Lần chạy này may: sai thật nhỏ hơn nhiều so với SE.",
           "Kéo “Số phi tiêu” xuống 50: π ≈ 3,04, SE 0,24.",
           "Kéo lên 2.000: π ≈ 3,1340, SE 0,037. Gấp 4 lần số phi tiêu, SE chỉ giảm một nửa.",
-          "Bấm “Lấy mẫu mới” vài lần ở 500 phi tiêu: π ước lượng nhảy quanh 3,14, thường lệch không quá khoảng 0,15 (hai lần SE)."
+          "Bấm “New sample” vài lần ở 500 phi tiêu: π ước lượng nhảy quanh 3,14, thường lệch không quá khoảng 0,15 (hai lần SE)."
         ],
         "explain": [
           "Mỗi phi tiêu là một phép thử Bernoulli: trúng cung với xác suất p = π/4. Tỷ lệ trúng p̂ là trung bình của n phép thử. Theo luật số lớn, p̂ tiến về p khi n tăng.",
@@ -4103,7 +4103,7 @@
           "Ước lượng Monte Carlo: θ = E[g(X)] ≈ (1/n) Σ g(Xᵢ), với Xᵢ rút độc lập từ phân phối của X.",
           "Ở đây X = (x, y) đều trên hình vuông đơn vị, g = 4 · 1{x² + y² ≤ 1}, nên θ = π.",
           "SE ước tính thay p bằng p̂: 4√(p̂(1 − p̂) / n). Nó là ước lượng, nên chính nó cũng dao động.",
-          "Lab dùng bộ sinh số ngẫu nhiên có seed: cùng seed cho cùng các phi tiêu. Nút “Lấy mẫu mới” đổi seed.",
+          "Lab dùng bộ sinh số ngẫu nhiên có seed: cùng seed cho cùng các phi tiêu. Nút “New sample” đổi seed.",
           "Có cách giảm phương sai mà không cần thêm mẫu: biến đối (antithetic), biến điều khiển (control variates), lấy mẫu phân tầng, lấy mẫu theo trọng số (importance sampling)."
         ],
         "use": [
@@ -4162,7 +4162,7 @@
           "Ký hiệu: ∇yₜ = yₜ − yₜ₋₁ (lag 1); ∇₁₂yₜ = yₜ − yₜ₋₁₂ (lag 12). Có thể kết hợp ∇∇₁₂.",
           "Dừng yếu: E[yₜ] = μ với mọi t, và Cov(yₜ, yₜ₊ₕ) chỉ phụ thuộc h.",
           "Kiểm định chính thức: ADF (giả thuyết không là có nghiệm đơn vị, tức chưa dừng); KPSS (giả thuyết không là dừng). Dùng cả hai để đối chiếu.",
-          "Lab: 84 tháng, mức nền 10, xu hướng là giá trị thanh trượt chia 10 mỗi tháng, mùa vụ hình sin chu kỳ 12, nhiễu chuẩn SD 0,45. Nút “Lấy mẫu mới” rút lại nhiễu."
+          "Lab: 84 tháng, mức nền 10, xu hướng là giá trị thanh trượt chia 10 mỗi tháng, mùa vụ hình sin chu kỳ 12, nhiễu chuẩn SD 0,45. Nút “New sample” rút lại nhiễu."
         ],
         "use": [
           "Mô hình ARIMA / SARIMA: chữ I là số lần sai phân, phần S là sai phân mùa vụ.",

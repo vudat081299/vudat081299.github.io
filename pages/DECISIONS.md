@@ -200,9 +200,9 @@ Tín hiệu hành động gắn nhãn độ tin, nói rõ giới hạn; số hi�
 
 Ngoại lệ của REPO-026 cho trang này. Bên ngoài mỗi bài chỉ có bối cảnh 1–2 câu, biểu đồ, ý chính và công
 thức: đủ cho người đã biết vào ôn, và đủ ngữ cảnh để người mới hiểu biểu đồ nói gì. Bài toán đầy đủ, cách
-đọc, thử, giải thích, ví dụ tính tay, điều kiện và ứng dụng nằm trong Chi tiết bài; câu tự kiểm mở riêng.
+đọc, thử, giải thích, ví dụ tính tay, điều kiện và ứng dụng nằm trong Details; câu tự kiểm mở riêng ở Self-check.
 Cả hai là lớp phủ: hiện đè lên trang, không làm dịch bố cục, đóng bằng nút × hoặc bấm lớp phủ phía sau.
 Mặc định là tấm đáy trồi từ dưới lên: cao theo nội dung, tối đa 90% màn hình (không chạm đỉnh), cuộn bên trong,
 rộng khoảng 50–60% màn hình máy tính. Nội dung ngắn không đáng một tấm đáy thì mở thành hộp giữa màn hình.
-Component giao diện chép từ md-annotate.
-Không câu nào in hai lần giữa bên ngoài và Chi tiết bài; cổng kiến thức kiểm.
+Component giao diện chép từ md-annotate. Mọi nút, nhãn bấm và tiêu đề lớp phủ viết bằng tiếng Anh.
+Không câu nào in hai lần giữa bên ngoài và Details; cổng kiến thức kiểm.
