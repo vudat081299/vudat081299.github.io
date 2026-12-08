@@ -25,13 +25,12 @@
     /* Theme tokens shared with the index */
     :root {
       color-scheme: light;
-      --bg: #f5f6f3; --surface: #fff; --surface-2: #eceee9;
+      --bg: #f5f6f3; --surface: #fff;
       --ink: #0b0f0c; --ink-2: #464e48; --ink-3: #5b645e;
       --line: #d6dad4; --line-2: #e6e9e4;
       --green: #0a7a3c; --green-hi: #16a34a; --green-soft: rgba(22, 163, 74, .09);
       --green-line: rgba(10, 122, 60, .32); --on-green: #fff;
-      --accent: #c2410c; --accent-soft: rgba(194, 65, 12, .08); --blue: #2563eb;
-      --scrim: rgba(11, 15, 12, .38);
+      --accent: #c2410c; --blue: #2563eb;
       --shadow: 0 24px 60px -18px rgba(11, 15, 12, .35), 0 2px 6px rgba(11, 15, 12, .06);
       --display: 'Space Grotesk', system-ui, sans-serif;
       --sans: 'Be Vietnam Pro', system-ui, sans-serif;
@@ -41,13 +40,13 @@
     }
     html.dark {
       color-scheme: dark;
-      --bg: #090b0a; --surface: #101412; --surface-2: #171c19;
+      --bg: #090b0a; --surface: #101412;
       --ink: #eef2ed; --ink-2: #a9b3ac; --ink-3: #8d9891;
       --line: #262d29; --line-2: #1a201c;
       --green: #5be08f; --green-hi: #5be08f; --green-soft: rgba(91, 224, 143, .09);
       --green-line: rgba(91, 224, 143, .30); --on-green: #04130a;
-      --accent: #fb923c; --accent-soft: rgba(251, 146, 60, .10); --blue: #7aa7ff;
-      --scrim: rgba(0, 0, 0, .62); --shadow: 0 30px 80px -20px rgba(0, 0, 0, .9);
+      --accent: #fb923c; --blue: #7aa7ff;
+      --shadow: 0 30px 80px -20px rgba(0, 0, 0, .9);
     }
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
@@ -66,8 +65,6 @@
       background: var(--surface); font-weight: 600; font-size: 13px; text-decoration: none;
     }
     .button:hover { border-color: var(--green-line); color: var(--green); }
-    .button.primary { background: var(--green); color: var(--on-green); border-color: var(--green); }
-    .button.primary:hover { box-shadow: 0 0 0 3px var(--green-soft); }
 
     /* Header and introduction */
     .bar { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line); background: var(--bg); }
@@ -264,7 +261,7 @@
             <p class="mono" id="lesson-chapter"></p>
             <span class="priority" id="lesson-priority" hidden>Trọng tâm DS/ML</span>
           </div>
-          <h2 id="lesson-title" tabindex="-1"><button class="term" id="term" type="button" aria-expanded="false" lang="en"></button></h2>
+          <h2 id="lesson-title" tabindex="-1" lang="en"></h2>
           <p class="vi-name" id="lesson-vi"></p>
           <p class="synopsis" id="synopsis"></p>
         </header>
@@ -1401,14 +1398,6 @@
       Math.exp(d1 / 2 * Math.log(d1 / d2) + (d1 / 2 - 1) * Math.log(x) - (d1 + d2) / 2 * Math.log1p(d1 * x / d2) - logBeta(d1 / 2, d2 / 2));
     const gammaPDF = (x, shape, rate) => x <= 0 ? shape === 1 ? rate : 0 :
       Math.exp(shape * Math.log(rate) + (shape - 1) * Math.log(x) - rate * x - logGamma(shape));
-    function categoryPlot(g, rows, unit, high, colors = ['green', 'ink-2', 'green-hi']) {
-      const top = high ?? Math.max(.1, ...rows.map(([, value]) => value)) * 1.16;
-      const plot = g.axes({ x: [-.5, rows.length - .5], y: [0, top], xTicks: [], yLabel: unit });
-      rows.forEach(([label, value], i) => {
-        plot.bars([[i - .31, i + .31, value]], colors[i % colors.length]);
-        g.text(label, plot.x(i), plot.y(0) + 16, { align: 'center', size: g.width < 380 ? 9 : 11 });
-      });
-    }
     function pmfChart(g, values, { reference = [], label = 'Giá trị k', top } = {}) {
       const end = values.length - 1;
       const cap = top ?? Math.max(.12, ...values, ...reference) * 1.14;
@@ -1416,15 +1405,6 @@
       plot.bars(values.map((p, i) => [i - .36, i + .36, p]));
       if (reference.length) plot.line(reference.map((p, i) => [i, p]), 'ink-2', dashed);
       return plot;
-    }
-    function histChart(g, xs, low, high, label, { density = false, reference, bins = 28 } = {}) {
-      const bars = histogram(xs, low, high, bins, density);
-      const points = reference ? curve(reference, low, high, 230) : [];
-      const top = 1.12 * Math.max(...bars.map(b => b[2]), ...points.map(p => p[1]), .01);
-      const plot = g.axes({ x: [low, high], y: [0, top], xLabel: label, yLabel: density ? 'Mật độ' : 'Số quan sát' });
-      plot.bars(bars);
-      if (reference) plot.line(points, 'ink-2', dashed);
-      return { plot, top };
     }
     // A label beside a vertical marker line: to the right unless it would leave the canvas.
     function sideLabel(g, x, y, label, color) {
@@ -3006,7 +2986,7 @@
       'validation-resampling': { controls: [select('mode','Cách chia dữ liệu','time',{time:'Theo thời gian',kfold:'K-fold (4 khối)',group:'Theo khách hàng'}),slider('fold','Lượt đang xem',2,1,4)], render: validationPlot },
       'bias-variance-ml': { controls: [slider('k','Số láng giềng k',3,1,20),reroll], render: biasVariancePlot },
       pca: { controls: [slider('scale','Hệ số đơn vị Y (1 = °C, 1,8 = °F)',1.8,.3,3,.1), select('standard','Chuẩn hóa','no',{no:'Chỉ trừ trung bình',yes:'Trừ trung bình, chia SD'})], render: pcaPlot },
-      'good-exercise': { controls: [slider('falseNegativeCost','Chi phí bỏ sót 1 người bệnh (FP = 1)',5,1,45),slider('threshold','Ngưỡng đang thử',.5,0,1,.01)], render: classificationCostPlot },
+      'classification-case': { controls: [slider('falseNegativeCost','Chi phí bỏ sót 1 người bệnh (FP = 1)',5,1,45),slider('threshold','Ngưỡng đang thử',.5,0,1,.01)], render: classificationCostPlot },
       'probability-inequalities': { controls: [select('kind','Bất đẳng thức','markov',{markov:'Markov: chỉ biết trung bình',chebyshev:'Chebyshev: biết thêm SD'}),slider('k','Ngưỡng k (bội của 10 phút)',2,1,6,.25)], render: inequalityPlot },
       'moment-generating-functions': { controls: [slider('p','Xác suất mua p',.4,.05,.95,.05,percentage),slider('n','Số khách n',3,1,6),slider('t','Điểm t',.5,-1,1,.05)], render: mgfPlot },
       'monte-carlo': { controls: [slider('n','Số phi tiêu',500,50,2000,10),reroll], render: monteCarloPlot },
@@ -3291,8 +3271,7 @@
         byId('path').querySelector('summary').textContent = 'Lộ trình · ' + (index + 1) + ' / ' + catalogue.length;
         const label = node('button', chapter.name, { type: 'button', class: 'term', 'data-translation': chapter.vi, 'aria-expanded': 'false', lang: 'en' });
         byId('lesson-chapter').replaceChildren(node('span', String(chapterNodes.indexOf(group) + 1).padStart(2, '0') + ' / '), label);
-        byId('term').textContent = lesson.name;
-        byId('term').dataset.translation = lesson.vi;
+        byId('lesson-title').textContent = lesson.name;
         byId('synopsis').textContent = lesson.line;
         byId('lesson-vi').textContent = lesson.vi;
         renderLessonText(lesson);
