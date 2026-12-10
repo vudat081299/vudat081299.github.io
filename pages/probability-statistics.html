@@ -1675,7 +1675,7 @@
       const bars = histogram(base, low, high, Math.round((high - low) / width));
       const reference = x => base.length * width * pdf(x, without.average, without.sd);
       const top = Math.max(...bars.map(b => b[2])) * 1.18;
-      const plot = g.axes({ x: [low, high], y: [0, top], xLabel: 'Độ lệch so với trung bình (SD)', yLabel: 'Số quan sát' });
+      const plot = g.axes({ x: [low, high], y: [0, top], xLabel: 'z: độ lệch so với trung bình (số SD)', yLabel: 'Số quan sát' });
       plot.bars(bars);
       plot.line(curve(reference, low, high, 200), 'ink-2', dashed);
       plot.line([[outlier, 0], [outlier, top * .93]], 'accent', { lineWidth: 2.5 });
