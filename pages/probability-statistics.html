@@ -225,6 +225,7 @@
     .swatch.soft { opacity: .45; }
     .swatch.line { height: 0; border-radius: 0; border-top: 2.5px solid var(--c); background: none; }
     .swatch.dash { height: 0; border-radius: 0; border-top: 2px dashed var(--c); background: none; }
+    .swatch.dotted { height: 0; border-radius: 0; border-top: 2.5px dotted var(--c); background: none; }
     .swatch.dot { width: 10px; height: 10px; border-radius: 50%; }
     canvas { display: block; width: 100%; height: clamp(300px, 38vw, 400px); }
     .readouts {
@@ -469,6 +470,8 @@
     const number = (v, digits = 2) => grouped((Math.abs(v) < .5 * 10 ** -digits ? 0 : v).toFixed(digits).replace('.', ','));
     const percentage = v => number(100 * v, 1) + '%';
     const tick = v => grouped(String(+v.toFixed(2)).replace('.', ','));
+    // Axis labels keep up to 4 decimals so steps like 0,025 are not rounded to 0,03.
+    const axisTick = v => grouped(String(+v.toFixed(4)).replace('.', ','));
     const sortNumbers = xs => [...xs].sort((a, b) => a - b);
     const countText = value => new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1 }).format(value);
     function quantile(sorted, q) {
@@ -605,7 +608,7 @@
 
     // Chart colours are theme tokens. A lab names them; the legend above the canvas uses the same names.
     // Chart colour keys: data colours read the --c-* palette, the rest read the theme tokens.
-    const chartColors = ['ink', 'ink-2', 'green', 'green-hi', 'line', 'surface', 'accent', 'blue'];
+    const chartColors = ['ink', 'ink-2', 'green', 'green-hi', 'line', 'surface', 'accent', 'blue', 'bg'];
     const chartVar = key => (['green', 'green-hi', 'accent', 'blue'].includes(key) ? '--c-' : '--') + key;
     function graphics(canvas) {
       const width = canvas.clientWidth;
@@ -624,12 +627,19 @@
         ctx.fillRect(x, y, w, h);
         ctx.globalAlpha = 1;
       }
-      function text(value, x, y, { color = 'ink-2', size = 12, align = 'left', weight = 500 } = {}) {
+      function text(value, x, y, { color = 'ink-2', size = 12, align = 'left', weight = 500, halo = false } = {}) {
         ctx.font = weight + ' ' + size + 'px ' + css.getPropertyValue('--mono').trim();
         ctx.fillStyle = colors[color];
         ctx.textAlign = align;
         ctx.textBaseline = 'middle';
         const plain = String(value).replace(/[\u0302\u0304]/gu, '');
+        // halo: an outline in the chart background colour keeps a label readable where a curve runs under it.
+        if (halo) {
+          ctx.lineWidth = 4;
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = colors.bg;
+          ctx.strokeText(plain, x, y);
+        }
         ctx.fillText(plain, x, y);
         // Bars and hats (x̄, p̂) are drawn as strokes: the fonts place a combining mark beside the letter.
         if (plain.length === String(value).length) return;
@@ -690,11 +700,11 @@
         const y = value => bottom - (value - domainY[0]) * (bottom - top) / (domainY[1] - domainY[0]);
         for (const value of yTicks ?? ticks(domainY)) {
           path([[left, y(value)], [right, y(value)]], 'line', { lineWidth: 1 });
-          text(tick(value), left - 6, y(value), { align: 'right', size: 11 });
+          text(axisTick(value), left - 6, y(value), { align: 'right', size: 11 });
         }
         for (const value of xTicks ?? ticks(domainX, width < 420 ? 4 : 6)) {
           path([[x(value), top], [x(value), bottom]], 'line', { lineWidth: 1 });
-          text(tick(value), x(value), bottom + 13, { align: 'center', size: 11 });
+          text(axisTick(value), x(value), bottom + 13, { align: 'center', size: 11 });
         }
         path([[left, top], [left, bottom], [right, bottom]], 'ink-2', { lineWidth: 1 });
         if (yLabel) text(yLabel, left, top - 13);
@@ -919,8 +929,10 @@
       const onRight = cutoff < (low + high) / 2;
       const labelX = upper.x(cutoff) + (onRight ? 8 : -8);
       g.text((g.width < 520 ? 'tô = ' : 'diện tích tô = ') + number(probability, 3), labelX, top + 10, { align: onRight ? 'left' : 'right', color: 'green', weight: 600 });
-      g.text(number(probability, 3), lower.x(cutoff) + (onRight ? 8 : -8), lower.y(probability) + (probability > .85 ? 12 : -12),
-        { align: onRight ? 'left' : 'right', color: 'accent', weight: 600 });
+      // CDF readout sits left of the dot (the rising curve stays below it there); right only when the axis leaves no room.
+      const roomLeft = lower.x(cutoff) - lower.x(low) > 52;
+      g.text(number(probability, 3), lower.x(cutoff) + (roomLeft ? -8 : 8), lower.y(probability) + (probability > .85 ? 12 : -12),
+        { align: roomLeft ? 'right' : 'left', color: 'accent', weight: 600 });
       g.legend([['green', 'PDF f(x): mật độ', 'line'], ['green', 'Diện tích bên trái x', 'soft'], ['blue', 'CDF F(x)', 'line'],
         ['accent', 'F tại ngưỡng = diện tích tô', 'dot'], ['ink-2', 'Ngưỡng x', 'dash']]);
       return [['Ngưỡng x', tick(cutoff) + ' phút'], ['Mật độ f(x)', number(density(cutoff), 4) + ' / phút'],
@@ -1332,7 +1344,7 @@
         const fits = errors.map(([x]) => x);
         const pad = .06 * (Math.max(...fits) - Math.min(...fits));
         const reach = 1.12 * Math.max(...errors.map(([, e]) => Math.abs(e)));
-        const plot = g.axes({ x: [Math.min(...fits) - pad, Math.max(...fits) + pad], y: [-reach, reach], xLabel: 'Số ly dự đoán ŷ (chục ly)', yLabel: 'Phần dư y − ŷ' });
+        const plot = g.axes({ x: [Math.min(...fits) - pad, Math.max(...fits) + pad], y: [-reach, reach], xLabel: 'Số ly dự đoán ŷ (chục ly)', yLabel: 'Phần dư y − ŷ (chục ly)' });
         horizontal(plot, 0, Math.min(...fits) - pad, Math.max(...fits) + pad);
         errors.forEach(([x, e]) => plot.dot(x, e, 3.2, 'green', .72));
         plot.line(groups, 'accent', { lineWidth: 2.5 });
@@ -1421,7 +1433,12 @@
           // The curve runs down-right (PR) or up-right (ROC): put the label in the empty corner beside the dot.
           const flip = plot.x(x) > g.width * .7;
           const up = pr !== flip;
-          const dy = clamp(plot.y(y) + (up ? -16 : 16), 40, g.plotBounds[3] - 10) - plot.y(y);
+          let dy = clamp(plot.y(y) + (up ? -16 : 16), 40, g.plotBounds[3] - 10) - plot.y(y);
+          // PR at low precision: below the dot is the base-rate line, so lift the label over the curve to its left.
+          if (pr && flip && plot.y(y) + 24 > plot.y(baseRate)) {
+            const reach = x - 110 / (plot.x(1) - plot.x(0));
+            dy = plot.y(Math.max(y, ...points.filter(([px]) => px >= reach && px <= x).map(([, py]) => py))) - 14 - plot.y(y);
+          }
           g.text('ngưỡng ' + number(threshold), plot.x(x) + (flip ? -12 : 12), plot.y(y) + dy, { align: flip ? 'right' : 'left', color: 'accent', weight: 600 });
         }
         g.legend([['green', 'Mô hình ở mọi ngưỡng', 'line'], ['ink-2', pr ? 'Mời ngẫu nhiên: precision = tỷ lệ có bệnh' : 'Mời ngẫu nhiên: Recall = FPR', 'dash'], ['accent', 'Ngưỡng đang chọn', 'dot']]);
@@ -1609,8 +1626,8 @@
       plot.line(running, 'ink', { lineWidth: 1.5 });
       plot.dot(n, 100 * buyers / n, 4.5, 'ink');
       const [, , right] = g.plotBounds;
-      g.text('Tổng thể ' + percentage(truth), right - 4, plot.y(100 * truth) + 11, { align: 'right', color: 'green' });
-      if (design === 'biased') g.text('Mẫu tiến tới ' + percentage(target), right - 4, plot.y(100 * target) - 11, { align: 'right', color: 'accent' });
+      g.text('Tổng thể ' + percentage(truth), right - 4, plot.y(100 * truth) + 11, { align: 'right', color: 'green', halo: true });
+      if (design === 'biased') g.text('Mẫu tiến tới ' + percentage(target), right - 4, plot.y(100 * target) - 11, { align: 'right', color: 'accent', halo: true });
       g.legend([
         ['ink', 'Tỷ lệ mua trong mẫu, tính lại sau mỗi người', 'line'],
         ['green', 'Tỷ lệ mua thật của mọi người dùng', 'line'],
@@ -1682,9 +1699,9 @@
       vertical(plot, cutoff, 0, q, 'accent');
       plot.dot(cutoff, 100 * (i + 1) / n, 5, 'accent');
       const toRight = plot.x(cutoff) < (g.plotBounds[0] + g.plotBounds[2]) / 2;
-      g.text('p' + q + ' = ' + number(cutoff, 0) + ' giây', plot.x(cutoff) + (toRight ? 9 : -9), plot.y(q) + 14, { align: toRight ? 'left' : 'right', color: 'accent', weight: 600 });
+      g.text('p' + q + ' = ' + number(cutoff, 0) + ' giây', plot.x(cutoff) + (toRight ? 9 : -9), plot.y(q) + 14, { align: toRight ? 'left' : 'right', color: 'accent', weight: 600, halo: true });
       g.legend([
-        ['green', 'ECDF: % khách chờ không quá x giây', 'line'], ['green', 'Khách chờ ≤ ngưỡng (vạch dưới trục)', 'box'],
+        ['green', 'ECDF: % khách chờ không quá x giây', 'line'], ['green', 'Khách chờ ≤ ngưỡng (vạch sát trục ngang)', 'box'],
         ['ink-2', 'Khách chờ lâu hơn ngưỡng', 'box'], ['accent', 'Đường tra phân vị q', 'dash']
       ]);
       return [['Phân vị', 'p' + q], ['Ngưỡng', number(cutoff, 0) + ' giây'], ['Khách chờ ≤ ngưỡng', (i + 1) + ' / ' + n]];
@@ -1717,7 +1734,7 @@
       plot.dot(outlier, top * .93, 5, 'accent');
       const toLeft = plot.x(outlier) > g.width * .62;
       g.text('điểm nhập nhầm', plot.x(outlier) + (toLeft ? -9 : 9), plot.y(top * .93), { align: toLeft ? 'right' : 'left', color: 'accent', weight: 600 });
-      g.legend([['green', '200 quan sát (số lượng trong mỗi khoảng 0,5)', 'box'], ['ink-2', 'Đường chuông chuẩn cùng mean và SD', 'dash'], ['accent', 'Một giá trị nhập nhầm (kéo được)', 'line']]);
+      g.legend([['green', '200 quan sát (số lượng trong mỗi khoảng 0,5 SD)', 'box'], ['ink-2', 'Đường chuông chuẩn cùng mean và SD', 'dash'], ['accent', 'Một giá trị nhập nhầm (kéo được)', 'line']]);
       return [['Skewness', number(all.skew, 2) + ' (bỏ điểm: ' + number(without.skew, 2) + ')'],
         ['Excess kurtosis', number(all.kurt, 2) + ' (bỏ điểm: ' + number(without.kurt, 2) + ')'],
         ['Phần của tổng z⁴ do một điểm', percentage(share)]];
@@ -1750,7 +1767,7 @@
       if (Number.isFinite(adjusted)) plot.line([[adjusted, 0], [adjusted, 1e3]], 'blue', { dash: [2, 4], lineWidth: 2.5 });
       g.legend([
         ['line', 'Mọi bài (gồm phiếu bị thiếu)', 'box'], ['green', 'Phiếu thu được', 'box'], ['ink', 'Mean thật của 340 bài', 'dash'],
-        ['accent', 'Mean sau khi bỏ phiếu thiếu', 'line'], ['blue', 'Mean điều chỉnh theo lớp = (mean A + mean B) / 2', 'dash']
+        ['accent', 'Mean sau khi bỏ phiếu thiếu', 'line'], ['blue', 'Mean điều chỉnh theo lớp = (mean A + mean B) / 2', 'dotted']
       ]);
       return [['Mean thật', number(full, 1)], ['Mean bỏ phiếu thiếu', number(kept, 1)],
         ['Mean điều chỉnh theo lớp', Number.isFinite(adjusted) ? number(adjusted, 1) : 'Không tính được'], ['Phiếu bị thiếu', percentage(1 - seen.length / examScores.length)],
@@ -1872,13 +1889,14 @@
       const total = known + stranger;
       const plot = g.axes({ x: [0, 1.32], y: [0, 100], xTicks: [], yLabel: 'Tỷ lệ spam (%)' });
       const split = 1 - share;
+      const rateLabels = [];
       const column = (x0, x1, rate, color, label) => {
         if (x1 - x0 < .005) return;
         plot.bars([[x0 + .004, x1 - .004, 100]], 'line', .55);
         plot.bars([[x0 + .004, x1 - .004, 100 * rate]], color, .85);
         if (x1 - x0 >= .16) {
           g.text(label, plot.x((x0 + x1) / 2), plot.y(0) + 16, { align: 'center', color: 'ink' });
-          g.text(percentage(rate), plot.x((x0 + x1) / 2), plot.y(100 * rate) - 11, { align: 'center', color, weight: 600 });
+          rateLabels.push([percentage(rate), plot.x((x0 + x1) / 2), plot.y(100 * rate) - 11, color]);
         }
       };
       column(0, split, senderSpam.known, 'blue', 'Quen ' + Math.round(100 * (1 - share)) + '%');
@@ -1889,6 +1907,7 @@
       g.text('Cả hộp', plot.x(1.2), plot.y(0) + 16, { align: 'center', color: 'ink' });
       g.text(percentage(total), plot.x(1.2), plot.y(100 * total) - 11, { align: 'center', color: 'ink', weight: 600 });
       plot.line([[0, 100 * total], [1.3, 100 * total]], 'ink', dashed);
+      for (const [value, x, y, color] of rateLabels) g.text(value, x, y, { align: 'center', color, weight: 600, halo: true });
       g.legend([['blue', 'Spam từ người quen', 'box'], ['accent', 'Spam từ người lạ', 'box'], ['line', 'Không phải spam', 'box'], ['ink', 'P(spam) của cả hộp thư', 'dash']]);
       return [['Đóng góp người quen', Math.round(100 * (1 - share)) + '% × 8% = ' + percentage(known)],
         ['Đóng góp người lạ', Math.round(100 * share) + '% × 40% = ' + percentage(stranger)], ['P(spam)', percentage(total)],
@@ -1921,7 +1940,7 @@
       const end = masses.length - 1;
       const mu = r / p;
       const top = Math.max(...masses) * 100 * 1.2;
-      const plot = g.axes({ x: [-.6, end + .6], y: [0, top], xLabel: 'Số cú ném K', yLabel: 'P(K = k) (%)', xTicks: ticks([0, end], g.width < 420 ? 4 : 8).filter(Number.isInteger) });
+      const plot = g.axes({ x: [-.6, end + .6], y: [0, top], xLabel: 'Số cú ném k', yLabel: 'P(K = k) (%)', xTicks: ticks([0, end], g.width < 420 ? 4 : 8).filter(Number.isInteger) });
       plot.bars(masses.map((mass, k) => [k - .38, k + .38, 100 * mass]));
       if (mu <= end) {
         plot.line([[mu, 0], [mu, top]], 'accent', dashed);
@@ -1961,7 +1980,7 @@
       });
       const over = 1 - sum(masses.slice(0, counterLimit + 1));
       const top = 100 * Math.max(...masses) * 1.2;
-      const plot = g.axes({ x: [-.6, end + .6], y: [0, top], xLabel: 'Số khách K trong 10 phút', yLabel: 'P(K = k) (%)', xTicks: ticks([0, end], g.width < 420 ? 4 : 8).filter(Number.isInteger) });
+      const plot = g.axes({ x: [-.6, end + .6], y: [0, top], xLabel: 'Số khách k trong 10 phút', yLabel: 'P(K = k) (%)', xTicks: ticks([0, end], g.width < 420 ? 4 : 8).filter(Number.isInteger) });
       plot.bars(masses.slice(0, counterLimit + 1).map((mass, k) => [k - .38, k + .38, 100 * mass]));
       plot.bars(masses.slice(counterLimit + 1).map((mass, i) => [i + counterLimit + 1 - .38, i + counterLimit + 1 + .38, 100 * mass]), 'accent', .7);
       plot.line([[lambda, 0], [lambda, top]], 'ink', dashed);
@@ -2028,8 +2047,11 @@
       const average = mean(raw);
       const sd = Math.sqrt(varianceOf(raw));
       const xs = raw.map(x => transform === 'log' ? Math.log(x) : transform === 'z' ? (x - average) / sd : x);
-      const low = Math.min(Math.floor(Math.min(...xs)), 0);
-      const high = Math.ceil(Math.max(...xs));
+      // Z-score bins are the raw bins mapped through (x − mean) / SD, so the bars are exactly the raw histogram.
+      const rawLow = Math.min(Math.floor(Math.min(...raw)), 0);
+      const rawHigh = Math.ceil(Math.max(...raw));
+      const [low, high] = transform === 'z' ? [(rawLow - average) / sd, (rawHigh - average) / sd]
+        : [Math.min(Math.floor(Math.min(...xs)), 0), Math.ceil(Math.max(...xs))];
       const bars = histogram(xs, low, high, 32);
       const top = 1.12 * Math.max(...bars.map(bar => bar[2]));
       const label = { raw: 'Hoá đơn (trăm nghìn đồng)', z: 'Z-score = (x − mean) / SD', log: 'ln(số tiền)' }[transform];
@@ -2145,6 +2167,7 @@
       const plot = g.axes({ x: [1.4, 12.6], y: [0, .2], xLabel: 'Tổng hai xúc xắc', yLabel: 'Xác suất', xTicks: range(11, i => i + 2), yTicks: [0, .05, .1, .15, .2] });
       // Each bar is a stack of the pairs that give that total: the convolution, drawn block by block.
       vertical(plot, 7, 0, .2, 'accent');
+      other.forEach((p, k) => p > 0 && plot.line([[k - .42, p], [k + .42, p]], 'ink-2', { dash: [4, 3], lineWidth: 2 }));
       const stacked = range(13, () => 0);
       const half = Math.min(.36, 22 / (plot.x(1) - plot.x(0)));
       for (const [x, y, p] of pairs) {
@@ -2155,7 +2178,6 @@
         if (x1 - x0 >= 30 && y0 - y1 >= 16) g.text(x + '+' + y, (x0 + x1) / 2, (y0 + y1) / 2, { align: 'center', color: 'surface', size: 11, weight: 600 });
         stacked[s] += p;
       }
-      other.forEach((p, k) => p > 0 && plot.line([[k - .42, p], [k + .42, p]], 'ink-2', { dash: [4, 3], lineWidth: 2 }));
       const average = sum(masses.map((p, k) => p * k));
       const variance = sum(masses.map((p, k) => p * (k - average) ** 2));
       g.legend([['green', 'Một cặp (xúc xắc 1 + xúc xắc 2)', 'box'], ['ink-2', relation === 'independent' ? 'Luật kia: tung một lần, dùng lại kết quả' : 'Luật kia: tung hai lần độc lập', 'dash'],
@@ -2208,9 +2230,9 @@
       for (const x of student ? [-cut, cut] : [cut]) vertical(plot, x, 0, top, 'accent');
       const name = student ? 't' : family === 'chi' ? 'χ²' : 'F';
       const labelLeft = plot.x(cut) > plot.x(low) + .7 * (plot.x(high) - plot.x(low));
-      if (cut < high) g.text(name + ' = ' + number(cut), plot.x(cut) + (labelLeft ? -5 : 5), plot.y(top * .9), { color: 'accent', weight: 600, align: labelLeft ? 'right' : 'left' });
+      if (cut < high) g.text(name + ' = ' + number(cut, 3), plot.x(cut) + (labelLeft ? -5 : 5), plot.y(top * .9), { color: 'accent', weight: 600, align: labelLeft ? 'right' : 'left' });
       if (student) {
-        for (const x of [-critical95, critical95]) plot.line([[x, 0], [x, top * .7]], 'ink-2', { dash: [2, 3], lineWidth: 1.5 });
+        for (const x of [-critical95, critical95]) plot.line([[x, 0], [x, top * .7]], 'ink-2', dashed);
       }
       g.legend([['green', student ? 'Student t(' + df + ')' : family === 'chi' ? 'Chi-square χ²(' + df + ')' : 'F(' + df + ', 10)', 'line'],
         ...(student ? [['ink-2', 'Chuẩn tắc N(0, 1) và ngưỡng ±1,96 của nó', 'dash']] : []), ['accent', student ? 'Hai đuôi, mỗi bên 2,5%' : 'Đuôi phải 5%', 'soft']]);
@@ -2275,10 +2297,10 @@
         ['MSE trên 700 mẫu', number(empirical, 3)], ['MSE x̄ / MSE 0,6·x̄', number(mean1.mse, 3) + ' / ' + number(shrunk.mse, 3)]];
     }
     // Proportion lesson: horizontal interval rows with a label above each bar.
-    function intervalRow(g, plot, y, [low, high], color, label) {
+    function intervalRow(g, plot, y, [low, high], color, label, align = 'left') {
       plot.line([[low, y], [high, y]], color, { lineWidth: 5 });
       for (const edge of [low, high]) plot.line([[edge, y - .13], [edge, y + .13]], color, { lineWidth: 2 });
-      g.text(label, g.plotBounds[0] + 6, plot.y(y) - 22, { color, weight: 600 });
+      g.text(label, align === 'right' ? g.plotBounds[2] - 6 : g.plotBounds[0] + 6, plot.y(y) - 22, { color, weight: 600, align });
     }
     function wilsonBounds(k, n) {
       const p = k / n;
@@ -2299,8 +2321,8 @@
       const plot = g.axes({ x: [low, high], y: [0, 3], yTicks: [], xLabel: 'Tỷ lệ mua thật p (%)' });
       plot.line([[0, 0], [0, 3]], 'ink-2', { lineWidth: 1 });
       const show = ([a, b]) => percentage(a / 100) + ' → ' + percentage(b / 100);
-      intervalRow(g, plot, 2, wilson, 'green', 'Wilson 95%: ' + show(wilson));
-      intervalRow(g, plot, 1, wald, 'accent', 'Wald 95%: ' + show(wald));
+      intervalRow(g, plot, 2, wilson, 'green', 'Wilson 95%: ' + show(wilson), 'right');
+      intervalRow(g, plot, 1, wald, 'accent', 'Wald 95%: ' + show(wald), 'right');
       for (const y of [1, 2]) plot.dot(100 * p, y, 5, 'ink');
       if (k === 0) g.text('độ rộng 0', plot.x(0) + 12, plot.y(1), { color: 'accent' });
       g.legend([['green', 'Khoảng Wilson 95%', 'line'], ['accent', 'Khoảng Wald 95%', 'line'], ['ink', 'p̂ = k/n, tỷ lệ quan sát', 'dot']]);
@@ -2431,7 +2453,7 @@
         const y = 2 - i;
         const rate = 100 * count / n;
         plot.line([[0, y], [rate, y]], i ? 'green' : 'ink-2', { lineWidth: 10 });
-        g.text(number(rate, 1) + '%', plot.x(rate) + 6, plot.y(y), { color: 'ink', weight: 600 });
+        g.text(number(rate, 1) + '%', plot.x(Math.max(rate, 100 * pooled)) + 6, plot.y(y), { color: 'ink', weight: 600 });
         g.text('AB'[i], rateBounds[0] - 6, plot.y(y), { align: 'right', color: 'ink' });
       });
       plot.line([[100 * pooled, .4], [100 * pooled, 2.6]], 'accent', dashed);
@@ -2488,7 +2510,7 @@
       const p = twoSidedP(Math.sqrt(stat)) + Math.exp(-t) * (Math.sqrt(t) / Math.exp(logGamma(1.5)) + t ** 1.5 / Math.exp(logGamma(2.5)));
       const wide = g.width >= 680;
       const plot = g.axes({ x: [.5, 6.5], y: [0, Math.max(...counts, 10) * 1.25], xTicks: [], yLabel: 'Số gói trong khoảng',
-        xLabel: wide ? 'Khoảng độ lệch (g); mỗi khoảng có xác suất 1/6 nếu máy đúng N(0, 1)' : 'Khoảng độ lệch 1 → 6 (g)' });
+        xLabel: wide ? 'Khoảng độ lệch (g); mỗi khoảng có xác suất 1/6 nếu máy đúng N(0, 1)' : 'Khoảng thứ 1 → 6 (nhẹ → nặng)' });
       plot.bars(counts.map((c, i) => [i + .62, i + 1.38, c]), 'green', .75);
       horizontal(plot, 10, .5, 6.5, 'ink');
       const edge = v => number(v);
@@ -2742,7 +2764,7 @@
       const top = Math.max(18, (g.height - rounds * pitch - 36) / 2);
       const weeks = (from, to) => 'tuần ' + (9 * from + 1) + '–' + 9 * to;
       const caption = round => mode === 'time' ? 'fit ' + weeks(0, round) + ', chấm ' + weeks(round, round + 1)
-        : mode === 'kfold' ? 'chấm ' + weeks(round - 1, round) + (round < 4 ? ', fit có ' + 9 * (4 - round) + ' tuần sau đó' : ', fit toàn tuần trước đó')
+        : mode === 'kfold' ? 'chấm ' + weeks(round - 1, round) + (round < 4 ? ', fit có ' + 9 * (4 - round) + ' tuần sau đó' : ', fit 27 tuần trước đó')
         : 'chấm khách ' + [0, 1, 2, 3].map(j => round + 3 * j).join(', ');
       for (let round = 1; round <= rounds; round++) {
         const active = round === fold;
@@ -2791,7 +2813,7 @@
       plot.line(hours.map(h => [h, dayTemperature(h)]), 'ink', dashed);
       plot.line(averages.map((value, i) => [hours[i], value]), 'accent', { lineWidth: 2.5 });
       g.legend([['ink', 'Nhiệt độ thật', 'dash'], ['ink-2', '20 lần đo của ngày 1', 'dot'], ['green', 'Mô hình học từ ngày 1', 'line'],
-        ['green', '44 mô hình của 44 ngày khác', 'soft'], ['accent', 'Trung bình của 45 mô hình', 'line']]);
+        ['green', '44 mô hình của 44 ngày khác', 'line soft'], ['accent', 'Trung bình của 45 mô hình', 'line']]);
       const bias = mean(hours.map((h, i) => (averages[i] - dayTemperature(h)) ** 2));
       const variance = mean(hours.map((_, i) => varianceOf(predictions.map(values => values[i]), 0)));
       return [['Bias²', number(bias, 2)], ['Variance', number(variance, 2)], ['Nhiễu σ²', '2,25'], ['Sai số kỳ vọng ≈ tổng ba phần', number(bias + variance + 2.25, 2)]];
@@ -2846,12 +2868,13 @@
       vertical(plot, threshold, 0, top, 'ink');
       plot.dot(threshold, now.total, 6, 'ink');
       const best = optima[Math.floor((optima.length - 1) / 2)];
+      const bestText = optima.length > 1 ? number(optima[0]) + ' → ' + number(optima.at(-1)) : number(optima[0]);
       plot.dot(best, minimum, 8, 'surface');
       plot.dot(best, minimum, 6, 'green');
       g.legend([['green', 'Tổng chi phí', 'line'], ['blue', 'Chi phí FP: người khỏe khám thêm', 'dash'], ['accent', 'Chi phí FN: bỏ sót người bệnh', 'dash'],
-        ['ink', 'Ngưỡng đang thử', 'dot'], ['green', 'Ngưỡng rẻ nhất: ' + number(best) + ', chi phí ' + countText(minimum), 'dot']]);
+        ['ink', 'Ngưỡng đang thử', 'dot'], ['green', 'Ngưỡng rẻ nhất: ' + bestText + ', chi phí ' + countText(minimum), 'dot']]);
       return [['FP / FN tại ngưỡng thử', countText(now.fp) + ' / ' + countText(now.fn)], ['Chi phí tại ngưỡng thử', countText(now.total)],
-        ['Chi phí thấp nhất', countText(minimum)], ['Ngưỡng rẻ nhất', optima.length > 1 ? number(optima[0]) + ' → ' + number(optima.at(-1)) : number(optima[0])]];
+        ['Chi phí thấp nhất', countText(minimum)], ['Ngưỡng rẻ nhất', bestText]];
     }
     function confoundingPlot(g, { share }) {
       // Buy rates by customer type: regular customers buy easily, ad visitors rarely. B beats A by 5 points in both.
@@ -2867,13 +2890,13 @@
           const value = 100 * (j === 2 ? pooled(key) : rates[key][j]);
           const x0 = j - .34 + k * .36;
           plot.bars([[x0, x0 + .32, value]], k ? 'green' : 'ink-2', k ? .75 : .45);
-          g.text(narrow ? Math.round(value) + '%' : number(value, 1) + '%', plot.x(x0 + .16), plot.y(value) - 10, { align: 'center', color: 'ink', size: narrow ? 10 : 12, weight: 600 });
+          g.text(tick(value) + '%', plot.x(x0 + .16), plot.y(value) - 10, { align: 'center', color: 'ink', size: narrow ? 10 : 12, weight: 600 });
         });
         g.text(label, plot.x(j), plot.y(0) + 15, { align: 'center', color: 'ink', weight: j === 2 ? 600 : 500 });
       });
       g.legend([['ink-2', 'Nút A (cũ)', 'soft'], ['green', 'Nút B (mới)', 'box']]);
       return [['B − A trong từng loại khách', '+5,0 đpt'], ['B − A gộp', signed(100 * (pooled('B') - pooled('A')), 2) + ' đpt'],
-        ['Khách quảng cáo ở A / B', '55% / ' + percentage(share)]];
+        ['Khách quảng cáo ở A / B', '55,0% / ' + percentage(share)]];
     }
     const selectionCases = {
       independent: { leaf: 0, test: 'Welch t-test', unit: 'Từng khách, mỗi khách thuộc một nhóm' },
@@ -2977,8 +3000,8 @@
         boundY -= actualY - floor;
         actualY = floor;
       }
-      g.text('cận ' + percentage(bound(k)), plot.x(10 * k) + (flip ? -9 : 9), boundY, { color: 'green', weight: 600, align: flip ? 'right' : 'left' });
-      g.text('thật ' + percentage(actual(k)), plot.x(10 * k) + (flip ? -9 : 9), actualY, { color: 'accent', weight: 600, align: flip ? 'right' : 'left' });
+      g.text('cận ' + percentage(bound(k)), plot.x(10 * k) + (flip ? -9 : 9), boundY, { color: 'green', weight: 600, align: flip ? 'right' : 'left', halo: true });
+      g.text('thật ' + percentage(actual(k)), plot.x(10 * k) + (flip ? -9 : 9), actualY, { color: 'accent', weight: 600, align: flip ? 'right' : 'left', halo: true });
       g.legend([['green', markov ? 'Cận Markov: E[X] / a = 10 / a' : 'Cận Chebyshev: σ² / d² = 100 / d²', 'line'],
         ['green', 'Mọi phân phối cùng ' + (markov ? 'trung bình' : 'trung bình và SD') + ' có xác suất trong vùng này', 'soft'],
         ['accent', 'Xác suất thật nếu thời gian chờ theo phân phối mũ', 'line']]);
@@ -2995,7 +3018,9 @@
       plot.line(curve(one, -1, 1), 'ink-2', { lineWidth: 1.5 });
       plot.line(curve(total, -1, 1), 'green', { lineWidth: 2.5 });
       plot.dot(0, 1, 5, 'ink');
-      g.text('M(0) = 1', plot.x(0) + 8, plot.y(1) + 14, { color: 'ink', size: 11 });
+      // Below the dot unless that hits the t axis (large n stretches the y range); for t < 0 every curve is under 1, so above-left is free.
+      const low = plot.y(1) + 22 > plot.y(0);
+      g.text('M(0) = 1', plot.x(0) + (low ? -8 : 8), plot.y(1) + (low ? -14 : 14), { color: 'ink', size: 11, align: low ? 'right' : 'left' });
       plot.dot(t, total(t), 5.5, 'green');
       g.legend([['ink-2', 'MGF một khách: 1 − p + p·eᵗ', 'line'], ['green', 'MGF của X (tổng ' + n + ' khách) = (1 − p + p·eᵗ)^' + n, 'line'],
         ['accent', 'Tiếp tuyến tại t = 0, độ dốc = E[X]', 'dash'], ['green', 'Điểm t đang chọn', 'dot']]);
@@ -3019,7 +3044,7 @@
       plot.line(curve(x => Math.sqrt(1 - x * x), 0, 1, 240), 'ink', { lineWidth: 2 });
       g.legend([['green', 'Phi tiêu trong cung: x² + y² ≤ 1', 'dot'], ['accent', 'Phi tiêu ngoài cung', 'dot'], ['ink', 'Cung tròn bán kính 1 (diện tích π/4)', 'line']]);
       const share = hits / n;
-      return [['Trong cung', hits + ' / ' + n], ['π ước lượng = 4 × tỷ lệ', number(4 * share, 4)], ['Sai số thật', number(Math.abs(4 * share - Math.PI), 4)],
+      return [['Trong cung', countText(hits) + ' / ' + countText(n)], ['π ước lượng = 4 × tỷ lệ', number(4 * share, 4)], ['Sai số thật', number(Math.abs(4 * share - Math.PI), 4)],
         ['Sai số chuẩn ước tính', number(4 * Math.sqrt(share * (1 - share) / n), 4)]];
     }
     // Monthly ice-cream sales (million đồng) over 7 years: level 10, linear trend, 12-month season, noise.
@@ -3164,7 +3189,7 @@
       'validation-resampling': { controls: [select('mode','Cách chia dữ liệu','time',{time:'Theo thời gian',kfold:'K-fold (4 khối)',group:'Theo khách hàng'}),slider('fold','Lượt đang xem',2,1,4)], render: validationPlot },
       'bias-variance-ml': { controls: [slider('k','Số láng giềng k',3,1,20),reroll], render: biasVariancePlot },
       pca: { controls: [slider('scale','Hệ số đơn vị Y (1 = °C, 1,8 = °F)',1.8,.3,3,.1), select('standard','Chuẩn hóa','no',{no:'Chỉ trừ trung bình',yes:'Trừ trung bình, chia SD'})], render: pcaPlot },
-      'classification-case': { controls: [slider('falseNegativeCost','Chi phí bỏ sót 1 người bệnh (FP = 1)',5,1,45),slider('threshold','Ngưỡng đang thử',.5,0,1,.01)], render: classificationCostPlot },
+      'classification-case': { controls: [slider('falseNegativeCost','Chi phí bỏ sót 1 người bệnh (c_FP = 1)',5,1,45),slider('threshold','Ngưỡng đang thử',.5,0,1,.01)], render: classificationCostPlot },
       'probability-inequalities': { controls: [select('kind','Bất đẳng thức','markov',{markov:'Markov: chỉ biết trung bình',chebyshev:'Chebyshev: biết thêm SD'}),slider('k','Ngưỡng k (bội của 10 phút)',2,1,6,.25)], render: inequalityPlot },
       'moment-generating-functions': { controls: [slider('p','Xác suất mua p',.4,.05,.95,.05,percentage),slider('n','Số khách n',3,1,6),slider('t','Điểm t',.5,-1,1,.05)], render: mgfPlot },
       'monte-carlo': { controls: [slider('n','Số phi tiêu',500,50,2000,10),reroll], render: monteCarloPlot },

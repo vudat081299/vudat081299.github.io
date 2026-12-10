@@ -14,7 +14,7 @@
         "line": "Mẫu lớn chỉ làm con số bớt nhiễu; cách chọn mẫu quyết định con số tiến tới đâu.",
         "formula": [
           "đích của mẫu = (1 − s)·10% + s·30%, s = tỷ trọng khách quen trong mẫu",
-          "nhiễu ≈ √(p(1 − p)/n); thiên lệch = đích − 23%, không đổi theo n"
+          "nhiễu ≈ √(đích·(1 − đích)/n); thiên lệch = đích − 23%, không đổi theo n"
         ],
         "problem": [
           "Một app muốn biết trong tháng có bao nhiêu phần trăm người dùng mua hàng. Mỗi người dùng là một đơn vị quan sát; với mỗi người ta ghi có mua hay không.",
@@ -47,7 +47,7 @@
         "detail": [
           "Mô phỏng: mỗi người trả lời là khách quen với xác suất s (0,65 nếu chọn ngẫu nhiên, 0,89 nếu qua bản tin), rồi mua với xác suất 30% nếu là khách quen, 10% nếu là khách mới. Các lượt độc lập.",
           "Tỷ lệ mẫu p̂ hội tụ về E[p̂] = (1 − s)·10% + s·30% khi n → ∞. Đích này chỉ trùng tỷ lệ tổng thể 23% khi s = 0,65, đúng tỷ trọng thật.",
-          "Sai số chuẩn của tỷ lệ mẫu là √(p(1 − p)/n), giảm theo √n. Thiên lệch E[p̂] − p không phụ thuộc n.",
+          "Sai số chuẩn của tỷ lệ mẫu là √(E[p̂](1 − E[p̂])/n), giảm theo √n. Thiên lệch E[p̂] − p, với p = 23% là tỷ lệ tổng thể, không phụ thuộc n.",
           "Sửa khi biết cơ chế: ước lượng tỷ lệ mua trong từng nhóm rồi lấy trung bình theo tỷ trọng tổng thể (post-stratification, gán trọng số): 0,35 × p̂(khách mới) + 0,65 × p̂(khách quen). Cần đủ người trong mỗi nhóm và cần biết tỷ trọng thật."
         ],
         "use": [
@@ -130,7 +130,7 @@
         "line": "ECDF đọc từ ngưỡng ra tỷ lệ, phân vị đọc ngược từ tỷ lệ ra ngưỡng; phân vị đuôi như p95 chỉ dựa vào vài quan sát nên dễ dao động.",
         "formula": [
           "F̂(x) = (số quan sát ≤ x) / n",
-          "Q(q) = quan sát ở hạng ⌈nq⌉ khi xếp từ nhỏ tới lớn"
+          "Q(q) = quan sát ở hạng ⌈nq⌉ khi xếp từ nhỏ tới lớn, q viết dạng tỷ lệ (p95: q = 0,95)"
         ],
         "problem": [
           "Một quán cà phê ghi thời gian chờ của 80 khách, tính từ lúc gọi món tới lúc nhận đồ uống. Ngắn nhất 62 giây, dài nhất 450 giây.",
@@ -456,7 +456,7 @@
         ],
         "explain": [
           "\"Biết rằng email nằm trong thư mục Spam\" nghĩa là ta không còn xét cả 100 email nữa, chỉ xét 24 email ấy. Xác suất có điều kiện (conditional probability) là tỷ lệ đếm lại bên trong nhóm đã thu hẹp.",
-          "Ký hiệu P(A | B) đọc là \"xác suất A khi biết B\". B là điều kiện, quyết định mẫu số; A là điều ta hỏi, nằm ở tử số và phải thuộc nhóm B.",
+          "Ký hiệu P(A | B) đọc là \"xác suất A khi biết B\". B là điều kiện, quyết định mẫu số; A là điều ta hỏi; tử số chỉ đếm phần của A nằm trong B, tức A ∩ B.",
           "Đổi chỗ A và B là đổi hẳn câu hỏi. P(spam | vào Spam) = 50% trả lời \"email trong thư mục Spam có đáng tin là spam không\". P(vào Spam | spam) = 75% trả lời \"bộ lọc bắt được bao nhiêu phần spam\". Nhầm hai số này là lỗi hay gặp."
         ],
         "example": [
@@ -617,7 +617,7 @@
           "Câu hỏi: một người nhận kết quả dương tính thì khả năng người đó thật sự có bệnh là bao nhiêu? Câu trả lời trực giác thường là gần 90% hoặc 95%."
         ],
         "read": [
-          "Bên trái là cây đếm trên 100.000 người, theo số kỳ vọng. Tầng hai tách người có bệnh và không bệnh theo tỷ lệ mắc. Tầng ba tách mỗi nhóm theo kết quả xét nghiệm. Số ghi trên nhánh là tỷ lệ dùng để tách.",
+          "Bên trái là cây đếm trên 100.000 người, theo số kỳ vọng. Tầng hai tách người có bệnh và không bệnh theo tỷ lệ mắc. Tầng ba tách mỗi nhóm theo kết quả xét nghiệm. Số ghi trên nhánh (chỉ có trên màn hình rộng) là tỷ lệ dùng để tách.",
           "Số cam: người dương tính và có bệnh thật. Số xanh dương: người dương tính nhưng không bệnh (báo động giả). Số xám: người âm tính.",
           "Bên phải (bên dưới khi màn hình hẹp) là 100 ô cho 100 người có kết quả dương tính, mỗi ô 1%. Ô cam là người có bệnh thật, ô xanh dương là báo động giả. Ô cam cuối có thể chỉ tô một phần."
         ],
@@ -787,7 +787,7 @@
         "line": "Kỳ vọng là điểm cân bằng của phân phối; phương sai là trung bình của bình phương khoảng cách tới điểm ấy, đo độ phân tán.",
         "formula": [
           "E[X] = Σ x·P(X = x)",
-          "Var(X) = E[(X − μ)²] = E[X²] − μ²",
+          "Var(X) = E[(X − μ)²] = E[X²] − μ², với μ = E[X]",
           "Binomial: E = np, Var = np(1 − p)"
         ],
         "problem": [
@@ -902,7 +902,7 @@
         "brief": "Hộp 30 viên bi có m viên đỏ, rút n viên. Biểu đồ đặt số bi đỏ rút được khi không bỏ lại cạnh khi có bỏ lại, để thấy cách nào dao động ít hơn.",
         "line": "Rút không trả lại từ một hộp hữu hạn thì mỗi lần rút làm đổi tỷ lệ còn lại; số thành công có phân phối siêu bội, hẹp hơn nhị thức.",
         "formula": [
-          "P(K = k) = C(m, k)·C(N − m, n − k) / C(N, n)",
+          "P(K = k) = C(m, k)·C(N − m, n − k) / C(N, n), N = 30 bi trong hộp",
           "E[K] = n·m/N;  Var(K) = n·(m/N)(1 − m/N)·(N − n)/(N − 1)"
         ],
         "problem": [
@@ -925,7 +925,7 @@
           "Rút không trả lại, mỗi viên đỏ đã ra làm hộp còn ít đỏ hơn, nên lần sau khó ra đỏ hơn; mỗi viên trắng đã ra làm lần sau dễ ra đỏ hơn. Hộp tự kéo kết quả về gần tỷ lệ 8/30, nên K ít dao động hơn.",
           "Đếm: có C(30, 15) cách chọn 15 viên từ 30, đồng khả năng. Số cách có đúng k viên đỏ là C(8, k) × C(22, 15 − k): chọn k viên trong 8 viên đỏ, phần còn lại trong 22 viên trắng. Chia hai số được P(K = k).",
           "Kỳ vọng không đổi: xét riêng từng lần rút, khả năng ra đỏ vẫn là 8/30, nên E[K] = 15 × 8/30 = 4 ở cả hai cách.",
-          "Phương sai nhân thêm hệ số hiệu chỉnh hữu hạn (N − n)/(N − 1) = 15/29 ≈ 0,52. Rút càng gần hết hộp, hệ số càng gần 0."
+          "Phương sai nhân thêm hệ số hiệu chỉnh hữu hạn (N − n)/(N − 1), với N = 30 bi trong hộp: 15/29 ≈ 0,52. Rút càng gần hết hộp, hệ số càng gần 0."
         ],
         "example": [
           "Tổng số cách chọn 15 viên: C(30, 15) = 155.117.520.",
@@ -1386,7 +1386,7 @@
         "try": [
           "\"Tung hai lần độc lập\": 36 cặp, mỗi cặp 1/36. Cột 7 cao nhất với 6 khối: 6/36 ≈ 0,167. Var(X + Y) = 5,83, SD = 2,42.",
           "\"Tung một lần, dùng lại kết quả\": chỉ còn 6 cặp (1+1, 2+2, …, 6+6), mỗi cặp 1/6. Tổng luôn chẵn nên tổng 7 có xác suất 0. E vẫn 7,00 nhưng Var = 11,67, SD = 3,42.",
-          "Dòng số: Cov(X, Y) = 0,00 ở luật thường và 2,92 ở luật lười. Phần chênh phương sai 11,67 − 5,83 = 5,83 đúng bằng 2 × 2,92."
+          "Dòng số: Cov(X, Y) = 0,00 ở luật thường và 2,92 ở luật lười. Phần chênh phương sai 35/3 − 35/6 = 35/6 ≈ 5,83 đúng bằng 2Cov = 2 × 35/12."
         ],
         "explain": [
           "Tổng X + Y bằng s khi có một cặp (x, y) với x + y = s. Xác suất của s là tổng xác suất các cặp ấy. Khi X và Y độc lập, xác suất mỗi cặp là tích P(X = x) · P(Y = y). Phép \"nhân rồi cộng các cặp cùng tổng\" này là tích chập (convolution).",
@@ -1436,7 +1436,7 @@
         ],
         "read": [
           "Trục ngang là giá trị của thống kê (t, χ² hoặc F). Trục dọc là mật độ.",
-          "Đường xanh lá là phân phối đang chọn với bậc tự do df trên thanh trượt. Với t, nét đứt xám là chuẩn tắc N(0, 1) để so, và hai vạch chấm xám là ±1,96 của nó.",
+          "Đường xanh lá là phân phối đang chọn với bậc tự do df trên thanh trượt. Với t, nét đứt xám là chuẩn tắc N(0, 1) để so, và hai vạch đứt xám ngắn là ±1,96 của nó.",
           "Vùng tô cam là 5% diện tích ở đuôi: hai đuôi, mỗi bên 2,5%, với t; đuôi phải 5% với χ² và F.",
           "Nét đứt cam là ngưỡng cắt, giá trị ghi ngay trên hình. Thống kê vượt ngưỡng này được coi là hiếm ở mức 5%."
         ],
@@ -1852,9 +1852,9 @@
           "J giảm từ 19 xuống 9,31, tức nhân với 0,49 = ρ². Mỗi bước sau cũng nhân đúng 0,49, nên số bước để J < 0,01 là ln(0,01/19) / ln 0,49 ≈ 10,6, làm tròn lên 11 bước như dòng số."
         ],
         "detail": [
-          "J(w) = (w − w*)ᵀ Σ (w − w*), với Σ = [[1, ρ], [ρ, 1]] là ma trận tương quan của hai đặc trưng. Đây là phần MSE vượt mức tốt nhất của hồi quy tuyến tính trên tổng thể; cần |ρ| < 1 để đáy duy nhất.",
+          "J(w) = (w − w*)ᵀ Σ (w − w*), với w* là bộ hệ số tốt nhất (gốc trên hình) và Σ = [[1, ρ], [ρ, 1]] là ma trận tương quan của hai đặc trưng. Đây là phần MSE vượt mức tốt nhất của hồi quy tuyến tính trên tổng thể; cần |ρ| < 1 để đáy duy nhất.",
           "Trị riêng của Σ là 1 + ρ (hướng (1, 1)) và 1 − ρ (hướng (1, −1)). Đường J = c là elip với hai bán trục √(c/(1 + ρ)) và √(c/(1 − ρ)).",
-          "Gradient descent: w ← w − η∇J, với ∇J = 2Σw. Hội tụ khi η < 1/(1 + |ρ|). η = 0,5 là bước cố định tốt nhất cho hàm này; khi đó mỗi bước nhân khoảng cách tới đáy theo mỗi hướng riêng với |ρ|, nên J giảm theo hệ số ρ² mỗi bước.",
+          "Gradient descent: w ← w − η∇J, với η là learning rate và ∇J = 2Σ(w − w*). Hội tụ khi η < 1/(1 + |ρ|). η = 0,5 là bước cố định tốt nhất cho hàm này; khi đó mỗi bước nhân khoảng cách tới đáy theo mỗi hướng riêng với |ρ|, nên J giảm theo hệ số ρ² mỗi bước.",
           "Số điều kiện κ = (1 + |ρ|)/(1 − |ρ|). Với bước cố định tốt nhất, tốc độ hội tụ là (κ − 1)/(κ + 1), ở đây đúng bằng |ρ|: κ càng lớn càng chậm."
         ],
         "use": [
@@ -2232,7 +2232,7 @@
         "line": "Khoảng Wald suy biến khi tỷ lệ quan sát bằng 0; khoảng Wilson vẫn cho một cận trên hợp lý.",
         "formula": [
           "Wald: p̂ ± z · √[p̂(1 − p̂)/n]",
-          "Wilson: [p̂ + z²/2n ± z · √(p̂(1 − p̂)/n + z²/4n²)] / (1 + z²/n)"
+          "Wilson: [p̂ + z²/(2n) ± z · √(p̂(1 − p̂)/n + z²/(4n²))] / (1 + z²/n)"
         ],
         "problem": [
           "Tổng thể là mọi khách sẽ xem trang. Tham số cần ước lượng là tỷ lệ mua thật p của họ; p chưa biết. Mô hình: mỗi khách mua độc lập với cùng xác suất p, nên số người mua k trong n khách theo Binomial(n, p).",
@@ -2255,7 +2255,7 @@
         "explain": [
           "Wald lấy p̂ làm tâm và ước lượng sai số chuẩn từ chính p̂: √[p̂(1 − p̂)/n]. Khi p̂ = 0, sai số chuẩn này bằng 0, nên khoảng co về một điểm. Lỗi nằm ở chỗ dùng p̂ để đo độ nhiễu, đúng lúc p̂ kém tin cậy nhất.",
           "Wilson đi theo chiều ngược lại: thử từng giá trị p, tính sai số chuẩn từ chính p đó, √[p(1 − p)/n], rồi giữ p nếu p̂ cách p không quá 1,96 sai số chuẩn ấy. Tập các p được giữ là khoảng Wilson. Sai số chuẩn tính từ p đem thử chứ không từ p̂, nên khi p̂ = 0 khoảng vẫn có độ rộng.",
-          "Khoảng Wilson không đối xứng quanh p̂ khi p̂ gần 0 hoặc 1: nó bị kéo về phía 50%. Tâm của nó là (p̂ + z²/2n)/(1 + z²/n).",
+          "Khoảng Wilson không đối xứng quanh p̂ khi p̂ gần 0 hoặc 1: nó bị kéo về phía 50%. Tâm của nó là (p̂ + z²/(2n))/(1 + z²/n).",
           "Quy tắc nhanh khi k = 0: cận trên 95% xấp xỉ 3/n (quy tắc số 3). Với n = 50: 3/50 = 6%, cùng cỡ với 7,1% của Wilson."
         ],
         "example": [
@@ -2388,7 +2388,7 @@
         ],
         "detail": [
           "Mẫu bootstrap có cùng cỡ n với mẫu gốc và rút có hoàn lại. Lab dùng n = 18 và 800 lần lấy lại; thực tế thường dùng 1.000 đến 10.000 lần.",
-          "Khoảng percentile [q₂,₅%, q₉₇,₅%] là khoảng bootstrap đơn giản nhất. Khi phân phối bootstrap lệch hoặc thống kê bị chệch, các biến thể BCa hay bootstrap-t thường phủ đúng hơn.",
+          "Khoảng percentile [q(2,5%); q(97,5%)] là khoảng bootstrap đơn giản nhất. Khi phân phối bootstrap lệch hoặc thống kê bị chệch, các biến thể BCa hay bootstrap-t thường phủ đúng hơn.",
           "Bootstrap giả định các quan sát độc lập cùng phân phối. Dữ liệu có cụm (nhiều đơn của cùng một khách) thì lấy lại theo khách; chuỗi thời gian thì lấy lại theo khối liên tiếp (block bootstrap).",
           "Bootstrap kém tin cậy với mẫu rất nhỏ và với thống kê ở đuôi như max, min hay phân vị 99%: mẫu gốc không chứa thông tin về phần đuôi chưa quan sát."
         ],
@@ -2685,7 +2685,7 @@
         ],
         "explain": [
           "Mỗi tỷ lệ quan sát dao động quanh tỷ lệ thật với phương sai p(1 − p)/n. Hai nhóm độc lập nên phương sai của chênh lệch là tổng hai phương sai.",
-          "Dưới H₀, hai nhóm có chung một tỷ lệ p. Ước lượng tốt nhất cho p chung là gộp hai nhóm: (96 + 112)/1.600 = 13,0%. Dùng tỷ lệ gộp đó cho cả hai nhóm: SE = √[p(1 − p)(1/n_A + 1/n_B)].",
+          "Dưới H₀, hai nhóm có chung một tỷ lệ p. Ước lượng tốt nhất cho p chung là tỷ lệ gộp p̄ = (x_A + x_B)/(n_A + n_B), với x là số người mua: (96 + 112)/1.600 = 13,0%. Dùng p̄ cho cả hai nhóm: SE = √[p̄(1 − p̄)(1/n_A + 1/n_B)].",
           "Z = (p̂_B − p̂_A)/SE. Dưới H₀ và với số đếm đủ lớn, Z xấp xỉ chuẩn tắc, nên p-value đọc như bài Hypothesis Test.",
           "SE gộp chỉ dùng để kiểm định. Khi lập khoảng tin cậy cho chênh lệch (bài A/B Test), không giả định H₀ đúng, nên dùng SE không gộp: √[p̂_A(1 − p̂_A)/n_A + p̂_B(1 − p̂_B)/n_B]."
         ],
@@ -2939,7 +2939,7 @@
           "Với hạng: tổng hạng A = 19,5, B = 35,5. Chênh lệch hạng trung bình = (35,5 − 19,5)/5 = 3,2. Thống kê Mann–Whitney U của B = 35,5 − 5 × 6/2 = 20,5."
         ],
         "detail": [
-          "Kiểm định hoán vị cho hai nhóm: tính thống kê T trên mọi cách gán lại nhãn (hoặc trên B cách ngẫu nhiên); p = #{|T*| ≥ |T_obs|}/số cách. Với B cách ngẫu nhiên, dùng (1 + #)/(1 + B) để p không bao giờ bằng 0.",
+          "Kiểm định hoán vị cho hai nhóm: tính thống kê T trên mọi cách gán lại nhãn (hoặc trên M cách ngẫu nhiên); p = #{|T*| ≥ |T_obs|}/số cách. Với M cách ngẫu nhiên, dùng (1 + #)/(1 + M) để p không bao giờ bằng 0.",
           "Điều kiện: dưới H₀, các nhãn hoán đổi được. Đúng khi nhóm được chia ngẫu nhiên và H₀ là \"không có tác dụng với bất kỳ ai\". Hai nhóm có phương sai khác nhau thì kiểm định hoán vị với chênh lệch trung bình có thể sai α.",
           "Mann–Whitney (Wilcoxon rank-sum) kiểm việc một nhóm có xu hướng cho giá trị lớn hơn nhóm kia: P(X_B > X_A) ≠ 1/2. Chỉ đọc nó như so sánh trung vị khi hai phân phối có cùng hình dạng, chỉ dịch vị trí.",
           "Dữ liệu ghép cặp: không tráo nhãn giữa các hàng; chỉ đổi dấu hiệu của từng cặp. Kiểm định hạng tương ứng là Wilcoxon signed-rank. Ba nhóm trở lên: Kruskal–Wallis."
@@ -3361,7 +3361,7 @@
           "Với 12 khách: phương sai Binomial = 12 × 0,4 × 0,6 = 2,88; Beta–Binomial = 2,88 × (15 + 12) / (15 + 1) = 4,86. Căn bậc hai: 1,70 và 2,20 khách."
         ],
         "detail": [
-          "Posterior predictive: p(ỹ | dữ liệu) = ∫ p(ỹ | p) · p(p | dữ liệu) dp. Với likelihood Binomial(n, p) và posterior Beta(a, b), tích phân cho Beta–Binomial(n, a, b): P(K = k) = C(n, k) · B(k + a, n − k + b) / B(a, b), trong đó B là hàm Beta.",
+          "Posterior predictive: P(ỹ | dữ liệu) = ∫ P(ỹ | p) · f(p | dữ liệu) dp, với f là mật độ posterior của p. Với likelihood Binomial(n, p) và posterior Beta(a, b), tích phân cho Beta–Binomial(n, a, b): P(K = k) = C(n, k) · B(k + a, n − k + b) / B(a, b), trong đó B là hàm Beta.",
           "Kỳ vọng = n · μ với μ = a / (a + b), giống Binomial. Phương sai = n · μ(1 − μ) · (a + b + n) / (a + b + 1): lớn hơn phương sai Binomial theo hệ số (a + b + n) / (a + b + 1).",
           "Khi n = 1, Beta–Binomial là Bernoulli với xác suất bằng posterior mean: hai cách cho cùng một số. Khi a + b → ∞ (p đã biết chắc), Beta–Binomial tiến về Binomial.",
           "Lab dùng prior Beta(2, 3) và giả sử đúng 40% số khách khảo sát thích, nên posterior luôn có mean 40%: Beta(2 + 0,4N, 3 + 0,6N), với N là số khách đã khảo sát.",
@@ -3943,10 +3943,10 @@
           "Vạch đứt đậm và chấm đậm là ngưỡng đang thử, chỉnh bằng thanh “Ngưỡng đang thử”."
         ],
         "try": [
-          "Mặc định (FN = 5): ngưỡng 0,5 tốn 162 + 5 × 18 = 252. Ngưỡng rẻ nhất là 0,58, chi phí 239.",
+          "Mặc định (c_FN = 5): ngưỡng 0,5 tốn 162 + 5 × 18 = 252. Ngưỡng rẻ nhất là 0,58, chi phí 239.",
           "Kéo “Ngưỡng đang thử” tới 0,58: chấm đậm trùng chấm xanh. Kéo tới 0,8: FP chỉ còn 9 nhưng FN là 69, chi phí 9 + 345 = 354.",
-          "Kéo “Chi phí bỏ sót 1 người bệnh (FP = 1)” về 1 (hai loại sai ngang giá): ngưỡng rẻ nhất lên 0,79. Kéo lên 20: xuống 0,38. Lên 45: xuống 0,31.",
-          "Đặt chi phí FN = 9: chi phí thấp nhất 324 đạt ở cả đoạn 0,49 → 0,51. Ngưỡng tối ưu có thể không duy nhất."
+          "Kéo “Chi phí bỏ sót 1 người bệnh (c_FP = 1)” về 1 (hai loại sai ngang giá): ngưỡng rẻ nhất lên 0,79. Kéo lên 20: xuống 0,38. Lên 45: xuống 0,31.",
+          "Đặt c_FN = 9: chi phí thấp nhất 324 đạt ở cả đoạn 0,49 → 0,51. Ngưỡng tối ưu có thể không duy nhất."
         ],
         "explain": [
           "Tăng ngưỡng là đổi FP lấy FN: bớt mời người khỏe, nhưng bỏ sót thêm người bệnh. Đường xanh dương đi xuống, đường cam đi lên, nên tổng của chúng có đáy.",
