@@ -1699,11 +1699,13 @@
         return u > strength * (.2 + .8 * signal);
       });
       const classMean = (rows, a) => mean(rows.filter(row => row.classA === a).map(row => row.score));
-      const adjusted = (classMean(seen, true) + classMean(seen, false)) / 2;
-      return { seen, full: mean(examScores.map(row => row.score)), kept: mean(seen.map(row => row.score)), adjusted };
+      const classA = classMean(seen, true), classB = classMean(seen, false);
+      const adjusted = (classA + classB) / 2;
+      return { seen, full: mean(examScores.map(row => row.score)), kept: mean(seen.map(row => row.score)), adjusted, classA, classB };
     }
     function missingPlot(g, { mechanism, strength }) {
-      const { seen, full, kept, adjusted } = missingSummary(mechanism, strength);
+      const { seen, full, kept, adjusted, classA, classB } = missingSummary(mechanism, strength);
+      const countA = seen.filter(row => row.classA).length;
       const all = histogram(examScores.map(row => row.score), 0, 100, 20);
       const plot = g.axes({ x: [0, 100], y: [0, Math.max(...all.map(b => b[2])) * 1.15], xLabel: 'Điểm thi thử (thang 100)', yLabel: 'Số học sinh' });
       plot.bars(all, 'line', .9);
@@ -1713,10 +1715,12 @@
       if (Number.isFinite(adjusted)) plot.line([[adjusted, 0], [adjusted, 1e3]], 'blue', { dash: [2, 4], lineWidth: 2.5 });
       g.legend([
         ['line', 'Mọi bài (gồm phiếu bị thiếu)', 'box'], ['green', 'Phiếu thu được', 'box'], ['ink', 'Mean thật của 340 bài', 'dash'],
-        ['accent', 'Mean sau khi bỏ phiếu thiếu', 'line'], ['blue', 'Mean điều chỉnh theo lớp', 'dash']
+        ['accent', 'Mean sau khi bỏ phiếu thiếu', 'line'], ['blue', 'Mean điều chỉnh theo lớp = (mean A + mean B) / 2', 'dash']
       ]);
       return [['Mean thật', number(full, 1)], ['Mean bỏ phiếu thiếu', number(kept, 1)],
-        ['Mean điều chỉnh theo lớp', Number.isFinite(adjusted) ? number(adjusted, 1) : 'Không tính được'], ['Phiếu bị thiếu', percentage(1 - seen.length / examScores.length)]];
+        ['Mean điều chỉnh theo lớp', Number.isFinite(adjusted) ? number(adjusted, 1) : 'Không tính được'], ['Phiếu bị thiếu', percentage(1 - seen.length / examScores.length)],
+        ['Phiếu thu được A / B', countA + ' / ' + (seen.length - countA)],
+        ['Mean A / B từ phiếu thu được', (Number.isFinite(classA) ? number(classA, 1) : '–') + ' / ' + (Number.isFinite(classB) ? number(classB, 1) : '–')]];
     }
 
     // Event algebra: the 100 emails of conditional-probability on a 10 × 10 grid, so F and S are two overlapping rectangles.
@@ -3087,7 +3091,7 @@
       'descriptive-statistics': { controls: [slider('extreme', 'Số phút của học sinh ở xa', 45, 23, 100)], render: descriptivePlot },
       ecdf: { controls: [slider('q', 'Phân vị q (%)', 95, 1, 99)], render: ecdfPlot },
       'distribution-moments': { controls: [select('shape', 'Dữ liệu', 'normal', { normal: 'Chiều cao (gần chuẩn)', skew: 'Thời gian chờ xe buýt (lệch phải)' }), slider('outlier', 'Giá trị nhập nhầm (đơn vị SD)', 4, 0, 13, .1)], render: momentsPlot },
-      'missing-data': { controls: [select('mechanism', 'Cơ chế thiếu', 'mnar', { mcar: 'MCAR: phiếu thất lạc ngẫu nhiên', mar: 'MAR: lớp B ít nộp phiếu', mnar: 'MNAR: điểm thấp ngại báo' }), slider('strength', 'Mức thiếu', .75, 0, 1, .05, percentage)], render: missingPlot },
+      'missing-data': { controls: [select('mechanism', 'Cơ chế thiếu', 'mar', { mcar: 'MCAR: phiếu thất lạc ngẫu nhiên', mar: 'MAR: lớp B ít nộp phiếu', mnar: 'MNAR: điểm thấp ngại báo' }), slider('strength', 'Mức thiếu', .75, 0, 1, .05, percentage)], render: missingPlot },
       'event-algebra': { controls: [select('operation', 'Biến cố cần tô', 'or', { s: 'S: spam thật', f: 'F: vào thư mục Spam', and: 'S và F (S ∩ F)', or: 'S hoặc F (S ∪ F)', not: 'Không phải spam (Sᶜ)', fOnly: 'F nhưng không phải spam' })], render: eventPlot },
       combinatorics: { controls: [slider('n', 'Số bạn trong lớp n', 5, 2, 7), slider('k', 'Số bạn được chọn k', 3, 1, countingMax)], render: countingPlot },
       independence: { controls: [select('relation', 'Spam đến lúc nào', 'independent', { independent: 'Đều cả ngày (độc lập)', dependent: 'Dồn vào buổi sáng (phụ thuộc)', exclusive: 'Buổi sáng không có spam (xung khắc)' }), slider('other', 'Tỷ lệ spam chiều tối P(B | Aᶜ)', .3, .05, .75, .05, percentage)], render: independencePlot },

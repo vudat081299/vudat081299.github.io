@@ -249,7 +249,7 @@
         "vi": "Cơ chế dữ liệu bị thiếu",
         "focus": true,
         "tags": "MCAR MAR MNAR imputation missing values complete-case dropna",
-        "brief": "340 học sinh hai lớp tự báo điểm thi thử, nhiều phiếu không được nộp. Biểu đồ so mean thật với mean tính từ phiếu thu được, dưới ba lý do thiếu khác nhau.",
+        "brief": "340 học sinh hai lớp tự báo điểm thi thử, nhiều phiếu không được nộp. Biểu đồ so mean thật với mean từ phiếu thu được, và với mean sửa lại khi biết lớp của từng bạn.",
         "line": "Bỏ hàng thiếu chỉ an toàn khi việc thiếu không liên quan tới giá trị bị thiếu; cơ chế thiếu quyết định có sửa được hay không.",
         "formula": [
           "MCAR: P(R | X, Y) = P(R)",
@@ -266,25 +266,28 @@
           "Trục ngang là điểm thi (thang 100). Trục dọc là số học sinh trong mỗi khoảng 5 điểm.",
           "Cột xám: mọi bài thi, kể cả phiếu không nộp (ngoài đời không nhìn thấy phần này). Cột xanh: các phiếu thu được. Phần xám lộ ra phía trên là phiếu bị thiếu.",
           "Nét đứt đậm: mean thật của 340 bài. Vạch cam: mean sau khi bỏ phiếu thiếu.",
-          "Nét chấm xanh dương: mean điều chỉnh theo lớp, tức tính mean từng lớp từ phiếu thu được rồi lấy trung bình hai lớp (hai lớp nặng như nhau vì đều 170 bạn)."
+          "Nét chấm xanh dương: mean điều chỉnh theo lớp. Tính mean của từng lớp chỉ từ phiếu thu được, rồi lấy trung bình cộng hai số ấy. Lấy trung bình cộng vì hai lớp thật sự đông như nhau (170 bạn), dù số phiếu thu được của hai lớp chênh nhau.",
+          "Hai dòng cuối dưới hình là nguyên liệu của nét xanh dương: số phiếu thu được và mean từ phiếu của từng lớp."
         ],
         "try": [
-          "Mặc định (MNAR: điểm thấp ngại báo, Mức thiếu 75%): thiếu 45,9% phiếu. Mean bỏ phiếu thiếu 66,4, cao hơn mean thật 61,0. Điều chỉnh theo lớp được 64,3, vẫn lệch.",
-          "Chọn \"MAR: lớp B ít nộp phiếu\": mean bỏ phiếu thiếu 66,0, vì lớp B học kém hơn bị mất nhiều phiếu. Điều chỉnh theo lớp được 60,9, gần như đúng.",
+          "Mặc định (MAR: lớp B ít nộp phiếu, Mức thiếu 75%): thu được 147 phiếu lớp A nhưng chỉ 32 phiếu lớp B. Mean bỏ phiếu thiếu 66,0, cao hơn mean thật 61,0, vì lớp A học khá chiếm phần lớn số phiếu. Mean điều chỉnh theo lớp 60,9, gần như đúng.",
+          "Nhìn mean từng lớp: 68,9 và 52,9, đều gần mean thật của lớp (69,7 và 52,4). Lớp B ít phiếu nhưng phiếu không lệch, nên chỉ cần ghép lại đúng tỷ trọng 50/50.",
+          "Chọn \"MNAR: điểm thấp ngại báo\": mean bỏ phiếu thiếu 66,4, điều chỉnh theo lớp 64,3, vẫn lệch. Mean từng lớp giờ đã cao quá: 71,4 so với 69,7 và 57,3 so với 52,4. Sửa tỷ trọng không cứu được mean lớp đã lệch.",
           "Chọn \"MCAR: phiếu thất lạc ngẫu nhiên\": mean bỏ phiếu thiếu 61,0, không lệch dù mất 51,5% phiếu. Chỉ mất cỡ mẫu.",
-          "Kéo Mức thiếu về 0: ba vạch trùng nhau. Kéo lên 100% với MAR: lớp B mất hết phiếu, không còn gì để điều chỉnh."
+          "Kéo Mức thiếu về 0: ba vạch trùng nhau. Chọn lại MAR và kéo lên 100%: lớp B mất hết phiếu, nét xanh dương biến mất vì không còn mean lớp B để ghép."
         ],
         "explain": [
           "MCAR (Missing Completely At Random, thiếu hoàn toàn ngẫu nhiên): phiếu mất như rút thăm, không liên quan tới điểm hay lớp. Phần còn lại vẫn là một mẫu ngẫu nhiên, nên bỏ hàng thiếu không làm lệch, chỉ làm nhiễu hơn.",
-          "MAR (Missing At Random, thiếu ngẫu nhiên khi đã biết biến quan sát được): lớp B nộp ít hơn, nhưng trong cùng một lớp, bạn điểm cao hay thấp nộp như nhau. Bỏ hàng thiếu làm lệch vì lớp B bị đại diện thiếu. Biết lớp thì sửa được: tính mean từng lớp rồi ghép theo đúng tỷ trọng lớp.",
-          "MNAR (Missing Not At Random, thiếu không ngẫu nhiên): bạn điểm thấp ngại báo, ngay trong cùng một lớp. Việc thiếu phụ thuộc chính giá trị bị thiếu. Điều chỉnh theo lớp chỉ sửa phần lệch giữa hai lớp; phần lệch trong từng lớp vẫn còn, vì các bạn điểm thấp vắng mặt ở cả hai lớp.",
+          "MAR (Missing At Random, thiếu ngẫu nhiên khi đã biết biến quan sát được): lớp B nộp ít hơn, nhưng trong cùng một lớp, bạn điểm cao hay thấp nộp như nhau. Mean chung là trung bình có trọng số của hai lớp; bỏ hàng thiếu làm lệch vì trọng số bị sai, lớp A nặng hơn thực tế. Trong mỗi lớp, phiếu còn lại vẫn là một mẫu ngẫu nhiên của lớp ấy, nên mean lớp tính từ phiếu vẫn đúng. Biết lớp của mọi bạn là biết trọng số thật, nên ghép lại được. Cách sửa này gọi là hậu phân tầng (post-stratification).",
+          "MNAR (Missing Not At Random, thiếu không ngẫu nhiên): bạn điểm thấp ngại báo, ngay trong cùng một lớp. Việc thiếu phụ thuộc chính giá trị bị thiếu. Trong mỗi lớp, phiếu còn lại nghiêng về bạn điểm cao, nên chính mean lớp đã lệch. Điều chỉnh theo lớp chỉ sửa được trọng số; phần lệch trong từng lớp vẫn còn, vì các bạn điểm thấp vắng mặt ở cả hai lớp.",
           "Dữ liệu đã thu không tự cho biết là MAR hay MNAR: phiếu không nộp thì không có điểm để so. Phải dựa vào hiểu biết về cách dữ liệu được ghi."
         ],
         "example": [
           "Lấy MAR, mức thiếu 75%: phiếu lớp B mất với xác suất 0,75 × (0,2 + 0,8 × 1) = 75%, lớp A với xác suất 0,75 × (0,2 + 0,8 × 0) = 15%.",
           "Thu được 147 phiếu lớp A (mean 68,9) và 32 phiếu lớp B (mean 52,9).",
           "Bỏ phiếu thiếu: (147 × 68,9 + 32 × 52,9) / 179 = 66,0. Lớp A chiếm 82% số phiếu thay vì 50%.",
-          "Điều chỉnh theo lớp: (68,9 + 52,9) / 2 = 60,9, gần mean thật 61,0. Mean từng lớp tính từ phiếu thu được vẫn gần mean thật của lớp: 68,9 so với 69,7; 52,9 so với 52,4."
+          "Điều chỉnh theo lớp: hai lớp thật sự đều 170 bạn, nên mỗi lớp nặng 50%: 0,5 × 68,9 + 0,5 × 52,9 = 60,9, gần mean thật 61,0.",
+          "Cách này đúng vì trong mỗi lớp phiếu mất ngẫu nhiên: mean từ phiếu gần mean thật của lớp (68,9 so với 69,7; 52,9 so với 52,4). Nếu hai lớp đông khác nhau, ví dụ 200 và 140 bạn, thì trọng số là 200/340 và 140/340 thay cho 50/50."
         ],
         "detail": [
           "Mô phỏng: điểm lớp A là 68 + 13·Z, lớp B là 52 + 13·Z (Z chuẩn tắc), cắt vào [0; 100]. Mỗi phiếu thiếu với xác suất m·(0,2 + 0,8·t), m là Mức thiếu. MCAR dùng t = 0,5; MAR dùng t = 1 cho lớp B và 0 cho lớp A; MNAR dùng t = (80 − điểm) / 40, cắt vào [0; 1].",

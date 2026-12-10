@@ -210,6 +210,10 @@ assert.equal(sample('distribution-moments', {outlier: 13})['Phần của tổng 
   assert.ok(mar.kept - mar.full > 4 && Math.abs(mar.adjusted - mar.full) < .5);
   assert.ok(mnar.adjusted - mnar.full > 3);
   assert.ok(Math.abs(missingSummary('mcar', .75).kept - mar.full) < .5);
+  // The default (MAR) shows the two class means the blue line averages, as the text cites them.
+  assert.equal(sample('missing-data')['Phiếu thu được A / B'], '147 / 32');
+  assert.equal(sample('missing-data')['Mean A / B từ phiếu thu được'], '68,9 / 52,9');
+  assert.equal(sample('missing-data', {mechanism: 'mnar'})['Mean A / B từ phiếu thu được'], '71,4 / 57,3');
 }
 assert.equal(sample('event-algebra', {operation: 'or'})['Số email'], '28 / 100');
 assert.equal(sample('event-algebra', {operation: 'and'})['Số email'], '12 / 100');
