@@ -183,7 +183,7 @@
         "focus": false,
         "tags": "moments skewness excess kurtosis outlier heavy tails",
         "brief": "Skewness đo dữ liệu lệch về phía nào, kurtosis đo đuôi nặng cỡ nào so với phân phối chuẩn. Có 200 giá trị và một giá trị nhập nhầm: kéo nó ra xa để xem hai số này đổi bao nhiêu.",
-        "line": "Skewness đo độ nghiêng, kurtosis đo độ nặng của đuôi; vì dùng lũy thừa bậc ba, bậc bốn, một điểm xa có thể quyết định gần hết giá trị của chúng.",
+        "line": "Skewness cho biết đuôi dài nằm bên nào (dương: bên phải), kurtosis cho biết đuôi nặng cỡ nào; vì dùng mũ 3, mũ 4, một điểm xa có thể quyết định gần hết giá trị của chúng.",
         "formula": [
           "z = (x − x̄) / SD: cách trung bình bao nhiêu SD, có dấu",
           "skewness = trung bình của z³",
@@ -206,6 +206,7 @@
           "Chọn \"Thời gian chờ xe buýt\" và kéo về 0: skewness 2,74 và excess kurtosis 9,33 đến từ chính hình dạng lệch phải, không từ một điểm."
         ],
         "explain": [
+          "Hình dạng trước, con số sau. Lệch phải (right-skewed) nghĩa là phần lớn giá trị dồn về phía nhỏ, còn vài giá trị rất lớn kéo thành một đuôi dài sang phải, như thời gian chờ xe buýt: đa số chờ vài phút, thỉnh thoảng chờ rất lâu. Tên gọi theo phía của đuôi, không theo phía của đỉnh: đỉnh của dữ liệu lệch phải thường nằm bên trái. Lệch trái thì ngược lại.",
           "Viết mỗi giá trị thành z = (x − x̄) / SD: nó cách trung bình bao nhiêu SD, dương nếu nằm bên phải. Đổi sang z thì đơn vị (cm, phút) biến mất, nên hai số dưới đây so được giữa các cột dữ liệu khác nhau.",
           "Skewness là trung bình của z³. Lập phương giữ dấu: điểm bên phải cho số dương, bên trái cho số âm. Nó còn phóng to điểm xa: z = 1 góp 1, z = 3 góp 27. Đuôi phải dài nghĩa là có vài z lớn và dương; chúng thắng phần âm nên skewness dương. Hai bên cân nhau thì triệt tiêu, skewness gần 0.",
           "Excess kurtosis là trung bình của z⁴ trừ 3. Mũ 4 biến mọi số thành dương và phóng điểm xa còn mạnh hơn: z = 4 góp 4⁴ = 256, z = 1 chỉ góp 1. Với phân phối chuẩn, trung bình của z⁴ bằng 3; trừ 3 để phân phối chuẩn được 0. Số dương nghĩa là giá trị xa trung bình xuất hiện nhiều hơn ở phân phối chuẩn.",
@@ -219,7 +220,10 @@
           "Phương sai m₂ = (3,24 + 3,24 + 0,04 + 0,04 + 10,24) / 5 = 3,36, nên SD = √3,36 ≈ 1,833 phút.",
           "Chia từng độ lệch cho SD: z ≈ −0,98; −0,98; 0,11; 0,11; 1,75.",
           "z³ ≈ −0,947; −0,947; 0,001; 0,001; 5,320. Tổng 3,429, chia 5: skewness ≈ 0,69. Số dương vì một lượt 9 phút thắng hai lượt 4 phút.",
-          "z⁴ ≈ 0,930; 0,930; 0,000; 0,000; 9,288. Tổng 11,148, chia 5 được 2,23. Excess kurtosis = 2,23 − 3 = −0,77.",
+          "Đổi lượt lạ thành một lượt rất ngắn: 2, 5, 5, 7, 7 phút. Trung bình 5,2; độ lệch −3,2; −0,2; −0,2; 1,8; 1,8, đúng là bộ độ lệch cũ đổi dấu. Mọi z³ đổi dấu theo, nên skewness ≈ −0,69: đuôi nằm bên trái.",
+          "Cho hai bên cân nhau: 3, 4, 6, 8, 9 phút. Trung bình 6; độ lệch −3, −2, 0, 2, 3; lập phương −27, −8, 0, 8, 27. Tổng bằng 0, nên skewness = 0.",
+          "Ba bộ số cho thấy: dấu của skewness chỉ phía của đuôi, độ lớn cho biết đuôi ấy kéo mạnh cỡ nào so với SD.",
+          "Quay lại bộ 4, 4, 6, 6, 9: z⁴ ≈ 0,930; 0,930; 0,000; 0,000; 9,288. Tổng 11,148, chia 5 được 2,23. Excess kurtosis = 2,23 − 3 = −0,77.",
           "Riêng lượt 9 phút góp 9,288 / 11,148 ≈ 83% tổng z⁴, và gần như toàn bộ phần dương của tổng z³."
         ],
         "detail": [
