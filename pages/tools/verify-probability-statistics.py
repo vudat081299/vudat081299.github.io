@@ -83,6 +83,8 @@ const context = {
     assert.doesNotMatch(String(label), /NaN|Infinity|undefined/);
     messages.push(String(label));
   },
+  // Rough text metrics: enough to place the bar or hat of x̄ / p̂ at a finite position.
+  measureText: label => ({ width: 7 * String(label).length, actualBoundingBoxAscent: 8 }),
   fill() {}, stroke() {}, closePath() {}, setLineDash() {}, save() {}, restore() {}, clip() {}
 };
 globalThis.window = { devicePixelRatio: 1 };

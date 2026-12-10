@@ -245,6 +245,16 @@
     .recall h3 { margin-bottom: var(--s1); }
     .recall p { margin: 0; font-weight: 600; }
     .formula { display: grid; gap: 3px; font: 500 var(--fs-md)/1.5 var(--mono); overflow-wrap: anywhere; }
+
+    /* Dấu gạch và dấu mũ trên một chữ (x̄, p̂, θ̂): font đặt dấu ghép lệch khỏi chữ, nên CSS vẽ dấu, marked() bọc chữ. */
+    .acc { position: relative; display: inline-block; line-height: 1; }
+    .acc::after { content: ''; position: absolute; pointer-events: none; }
+    .acc-bar::after { top: .13em; left: .06em; right: .06em; height: .075em; background: currentColor; }
+    .acc-bar.acc-tall::after { top: -.13em; }
+    .acc-hat::after { top: .1em; left: 50%; width: .24em; height: .24em; margin-left: -.12em; border: solid currentColor; border-width: .075em 0 0 .075em; transform: rotate(45deg); }
+    .acc-hat.acc-tall::after { top: -.1em; }
+    .acc-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
     .lab-footer { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s4); padding-top: var(--s4); border-top: 1px solid var(--line); }
     .lesson-links { margin-left: auto; display: flex; gap: var(--s2); }
 
@@ -619,7 +629,32 @@
         ctx.fillStyle = colors[color];
         ctx.textAlign = align;
         ctx.textBaseline = 'middle';
-        ctx.fillText(value, x, y);
+        const plain = String(value).replace(/[\u0302\u0304]/gu, '');
+        ctx.fillText(plain, x, y);
+        // Bars and hats (x̄, p̂) are drawn as strokes: the fonts place a combining mark beside the letter.
+        if (plain.length === String(value).length) return;
+        const measure = part => ctx.measureText(part);
+        const full = measure(plain).width;
+        const start = x - (align === 'center' ? full / 2 : align === 'right' ? full : 0);
+        let index = 0;
+        for (const char of String(value)) {
+          if (char !== '\u0302' && char !== '\u0304') { index++; continue; }
+          const left = start + measure(plain.slice(0, index - 1)).width;
+          const letter = measure(plain[index - 1]);
+          const top = y - letter.actualBoundingBoxAscent - size * .16;
+          const stroke = Math.max(1, size * .08);
+          ctx.fillStyle = ctx.strokeStyle = colors[color];
+          if (char === '\u0304') {
+            ctx.fillRect(left + letter.width * .12, top, letter.width * .76, stroke);
+          } else {
+            ctx.lineWidth = stroke;
+            ctx.beginPath();
+            ctx.moveTo(left + letter.width * .22, top + size * .1);
+            ctx.lineTo(left + letter.width * .5, top - size * .05);
+            ctx.lineTo(left + letter.width * .78, top + size * .1);
+            ctx.stroke();
+          }
+        }
       }
       function path(points, color = 'green', { dash = [], lineWidth = 2, fill = false, alpha = 1 } = {}) {
         if (!points.length) return;
@@ -3107,7 +3142,7 @@
       'sum-of-variables': { controls: [select('relation','Quan hệ giữa hai xúc xắc','independent',{independent:'Tung hai lần độc lập',same:'Tung một lần, dùng lại kết quả'})], render: sumsPlot },
       'reference-distributions': { controls: [select('family','Phân phối','student',{student:'Student’s t',chi:'Chi-square',f:'F (df₂ = 10)'}),slider('df','Bậc tự do df (df₁ với F)',4,2,32)], render: referencePlot },
       'sampling-distribution': { controls: [slider('n','Số học sinh mỗi nhóm n',9,1,80),reroll], render: samplingDistributionPlot },
-      'estimator-properties': { controls: [select('method','Cách ước lượng','mean',{mean:'Trung bình mẫu x̄',shrink:'Co về 0: 0,6 × x̄'}),slider('n','Số học sinh mỗi mẫu n',12,2,80),reroll], render: estimationPlot },
+      'estimator-properties': { controls: [select('method','Cách ước lượng','mean',{mean:'Trung bình mẫu',shrink:'Co về 0: 0,6 × trung bình mẫu'}),slider('n','Số học sinh mỗi mẫu n',12,2,80),reroll], render: estimationPlot },
       'proportion-interval': { controls: [slider('n','Số khách xem trang n',50,10,500),slider('goal','Tỷ lệ mua quan sát (%)',0,0,25)], render: proportionPlot },
       'prediction-interval': { controls: [slider('n','Số gói đã cân n',12,2,100),{...reroll,label:'Weigh new batch'}], render: predictionPlot },
       'type-errors': { controls: [slider('alpha','Mức α (%)',5,1,20),slider('effect','Hiệu ứng thật: tâm của Z dưới H₁',2.5,.2,5,.1)], render: errorsPlot },
@@ -3255,9 +3290,30 @@
     let tooltipTarget = null;
     let tooltipPinned = false;
 
+    // A bar or hat typed as a combining mark (x̄, p̂) floats beside the letter in the page fonts.
+    // marked() wraps the letter so CSS draws the mark; screen readers get the original text.
+    const MARKED = /(\S[\u0302\u0304])/u;
+    function marked(text) {
+      const value = String(text);
+      if (!MARKED.test(value)) return document.createTextNode(value);
+      const fragment = document.createDocumentFragment();
+      for (const part of value.split(MARKED).filter(Boolean)) {
+        if (!MARKED.test(part)) { fragment.append(part); continue; }
+        const tall = /[A-Zbdfhklt\u0391-\u03a9θδλβζξ]/u.test(part[0]);
+        const letter = document.createElement('span');
+        letter.className = 'acc ' + (part[1] === '\u0304' ? 'acc-bar' : 'acc-hat') + (tall ? ' acc-tall' : '');
+        letter.textContent = part[0];
+        letter.setAttribute('aria-hidden', 'true');
+        const spoken = document.createElement('span');
+        spoken.className = 'acc-text';
+        spoken.textContent = part;
+        fragment.append(letter, spoken);
+      }
+      return fragment;
+    }
     function node(tag, label, attributes = {}) {
       const element = document.createElement(tag);
-      if (label != null) element.textContent = label;
+      if (label != null) element.append(marked(label));
       for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
       return element;
     }
@@ -3273,7 +3329,7 @@
           const item = node('li');
           const swatch = node('span', null, { class: 'swatch ' + kind, 'aria-hidden': 'true' });
           swatch.style.setProperty('--c', 'var(' + chartVar(color) + ')');
-          item.append(swatch, label);
+          item.append(swatch, node('span', label));
           return item;
         }));
         const items = metrics.map(([label, value]) => {
@@ -3449,8 +3505,8 @@
       byId(id).closest('section').hidden = !items.length;
     }
     function renderLessonText(lesson) {
-      byId('brief').textContent = lesson.brief;
-      byId('synopsis').textContent = lesson.line;
+      byId('brief').replaceChildren(marked(lesson.brief));
+      byId('synopsis').replaceChildren(marked(lesson.line));
       const formula = asList(lesson.formula);
       byId('formula').replaceChildren(...formula.map(text => node('div', text)));
       byId('formula-block').hidden = !formula.length;
@@ -3462,7 +3518,7 @@
       fillItems('example', lesson.example);
       fillParagraphs('detail', lesson.detail);
       fillParagraphs('use', lesson.use);
-      byId('question').textContent = lesson.question;
+      byId('question').replaceChildren(marked(lesson.question));
       fillParagraphs('answer-body', lesson.answer);
       byId('answer').open = false;
     }

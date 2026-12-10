@@ -2068,7 +2068,7 @@
         ],
         "try": [
           "Mặc định (x̄, n = 12): bias 0,000, variance 0,083, MSE 0,083. Histogram nằm quanh đường đậm.",
-          "Chọn \"Co về 0: 0,6 × x̄\": histogram hẹp hơn (variance 0,030) nhưng tâm lệch về 0,6 (bias −0,400). MSE = 0,030 + 0,16 = 0,190, tệ hơn x̄.",
+          "Chọn \"Co về 0: 0,6 × trung bình mẫu\": histogram hẹp hơn (variance 0,030) nhưng tâm lệch về 0,6 (bias −0,400). MSE = 0,030 + 0,16 = 0,190, tệ hơn x̄.",
           "Kéo \"Số học sinh mỗi mẫu n\" về 2: MSE x̄ = 0,500, MSE 0,6·x̄ = 0,340. Ít dữ liệu thì cách co thắng. Ở n = 4 hai cách bằng nhau (0,250).",
           "Kéo n lên 80 với cách co: variance còn 0,004 nhưng MSE vẫn 0,165, vì bias −0,4 không giảm theo n. Ước lượng co với hệ số cố định không nhất quán (inconsistent)."
         ],
