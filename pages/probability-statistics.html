@@ -1685,7 +1685,7 @@
       g.legend([['green', '200 quan sát (số lượng trong mỗi khoảng 0,5)', 'box'], ['ink-2', 'Đường chuông chuẩn cùng mean và SD', 'dash'], ['accent', 'Một giá trị nhập nhầm (kéo được)', 'line']]);
       return [['Skewness', number(all.skew, 2) + ' (bỏ điểm: ' + number(without.skew, 2) + ')'],
         ['Excess kurtosis', number(all.kurt, 2) + ' (bỏ điểm: ' + number(without.kurt, 2) + ')'],
-        ['Phần của m₄ do một điểm', percentage(share)]];
+        ['Phần của tổng z⁴ do một điểm', percentage(share)]];
     }
 
     // Missing data: 340 practice-exam scores, classes A and B; students self-report, some reports go missing.

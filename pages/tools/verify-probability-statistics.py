@@ -201,8 +201,8 @@ assert.deepEqual(sample('descriptive-statistics', {extreme: 100}), {Mean: '24,50
 assert.equal(sample('ecdf').Ngưỡng, '365 giây');
 assert.equal(sample('ecdf')['Khách chờ ≤ ngưỡng'], '76 / 80');
 assert.equal(sample('ecdf', {q: 50}).Ngưỡng, '132 giây');
-assert.equal(sample('distribution-moments')['Phần của m₄ do một điểm'], '33,7%');
-assert.equal(sample('distribution-moments', {outlier: 13})['Phần của m₄ do một điểm'], '98,2%');
+assert.equal(sample('distribution-moments')['Phần của tổng z⁴ do một điểm'], '33,7%');
+assert.equal(sample('distribution-moments', {outlier: 13})['Phần của tổng z⁴ do một điểm'], '98,2%');
 {
   // MAR: adjusting by class recovers the true mean; MNAR: it does not.
   const mar = missingSummary('mar', .75);
