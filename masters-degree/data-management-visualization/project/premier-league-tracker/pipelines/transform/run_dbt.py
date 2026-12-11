@@ -32,11 +32,12 @@ GOLD_TABLES = (
     "dataset_meta",
 )
 
-TRANSFORM_SOURCE_IDS = "DS-01,DS-08"
+TRANSFORM_SOURCE_IDS = "DS-01,DS-02,DS-08"
 
 # records_in of a table = rows of the table it is built from (telemetry-spec.md row flow); other tables: records_out
 RECORDS_IN_FROM = {
     "silver.fact_match": "bronze.zenodo_epl_matches_raw",
+    "silver.fact_match_odds": "bronze.football_data_odds_raw",
     "silver.fact_team_match": "silver.fact_match",
     "silver.fact_team_season_summary": "silver.fact_team_match",
     "gold_staging.bq1_match_outliers": "silver.fact_match",

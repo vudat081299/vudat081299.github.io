@@ -1,0 +1,213 @@
+table_name: bq1_match_outliers
+schema: gold
+main_dttm_col: match_date
+description: Multi-source BQ-1 Match Outlier Detection (9,880 EPL matches, 2000-01..2025-26, DS-01 match stats + DS-02 pre-match market odds; no xG per DQI-008)
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: b1000001-e910-4b10-a001-000000000001
+database_uuid: 39b913e8-f9c7-486b-9aed-f64624a25f00
+version: 1.0.0
+metrics:
+- metric_name: count
+  verbose_name: Matches
+  metric_type: count
+  expression: COUNT(*)
+- metric_name: multi_axis_outlier_count
+  verbose_name: 4-Axis Outliers
+  metric_type: null
+  expression: SUM(CASE WHEN is_multi_axis_outlier THEN 1 ELSE 0 END)
+- metric_name: multi_axis_outlier_rate_pct
+  verbose_name: 4-Axis Rate (%)
+  metric_type: null
+  expression: ROUND(100.0 * SUM(CASE WHEN is_multi_axis_outlier THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0), 2)
+- metric_name: multi_axis_5_count
+  verbose_name: 5-Axis Outliers
+  metric_type: null
+  expression: SUM(CASE WHEN is_multi_axis_5 THEN 1 ELSE 0 END)
+- metric_name: multi_axis_5_rate_pct
+  verbose_name: 5-Axis Rate (%)
+  metric_type: null
+  expression: ROUND(100.0 * SUM(CASE WHEN is_multi_axis_5 THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0), 2)
+- metric_name: upset_outlier_count
+  verbose_name: Market Upsets
+  metric_type: null
+  expression: SUM(CASE WHEN is_upset_outlier THEN 1 ELSE 0 END)
+- metric_name: avg_multi_axis_score
+  verbose_name: Avg RMS Score
+  metric_type: null
+  expression: ROUND(AVG(multi_axis_score), 3)
+- metric_name: max_multi_axis_score
+  verbose_name: Peak RMS Score
+  metric_type: null
+  expression: ROUND(MAX(multi_axis_score), 2)
+columns:
+- {column_name: match_id, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: season_id, verbose_name: Season, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: era_label, verbose_name: Era (code), type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: match_date, verbose_name: Match Date, type: DATE, groupby: true, filterable: true, is_dttm: true}
+- {column_name: home_team_name, verbose_name: Home Team, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: away_team_name, verbose_name: Away Team, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: home_goals, verbose_name: Home Goals, type: INTEGER, groupby: false, filterable: true, is_dttm: false}
+- {column_name: away_goals, verbose_name: Away Goals, type: INTEGER, groupby: false, filterable: true, is_dttm: false}
+- {column_name: scoreline, verbose_name: Score, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: referee_name, verbose_name: Referee, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: is_derby, verbose_name: Is Derby, type: BOOLEAN, groupby: true, filterable: true, is_dttm: false}
+- {column_name: crowd_regime, verbose_name: Crowd Regime, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: total_goals, verbose_name: Goals, type: INTEGER, groupby: false, filterable: true, is_dttm: false}
+- {column_name: abs_goal_diff, verbose_name: Margin, type: INTEGER, groupby: false, filterable: true, is_dttm: false}
+- {column_name: total_shots, verbose_name: Shots, type: INTEGER, groupby: false, filterable: true, is_dttm: false}
+- {column_name: total_sot, verbose_name: Shots on Target, type: INTEGER, groupby: false, filterable: true, is_dttm: false}
+- {column_name: xg_total, verbose_name: xG Total (NULL per DQI-008), type: DOUBLE, groupby: false, filterable: false, is_dttm: false}
+- {column_name: has_xg_data, verbose_name: Has xG Data, type: BOOLEAN, groupby: true, filterable: true, is_dttm: false}
+- {column_name: total_fouls, verbose_name: Fouls, type: INTEGER, groupby: false, filterable: true, is_dttm: false}
+- {column_name: total_yellow, verbose_name: Yellows, type: INTEGER, groupby: false, filterable: true, is_dttm: false}
+- {column_name: total_red, verbose_name: Reds, type: INTEGER, groupby: false, filterable: true, is_dttm: false}
+- {column_name: z_goals, verbose_name: Z Goals (raw), type: DOUBLE, groupby: false, filterable: true, is_dttm: false}
+- {column_name: z_shots_xg, verbose_name: Z SoT (raw), type: DOUBLE, groupby: false, filterable: true, is_dttm: false}
+- {column_name: z_cards, verbose_name: Z Cards (raw), type: DOUBLE, groupby: false, filterable: true, is_dttm: false}
+- {column_name: z_fouls, verbose_name: Z Fouls (raw), type: DOUBLE, groupby: false, filterable: true, is_dttm: false}
+- {column_name: multi_axis_score, verbose_name: 4-Axis RMS Score (raw), type: DOUBLE, groupby: false, filterable: true, is_dttm: false}
+- {column_name: axes_flagged_count, verbose_name: On-Pitch Axes Flagged, type: INTEGER, groupby: true, filterable: true, is_dttm: false}
+- {column_name: is_multi_axis_outlier, verbose_name: 4-Axis Outlier, type: BOOLEAN, groupby: true, filterable: true, is_dttm: false}
+- {column_name: outlier_rank, verbose_name: 4-Axis Rank, type: BIGINT, groupby: false, filterable: true, is_dttm: false}
+- {column_name: outlier_reason, verbose_name: 4-Axis Reason (code), type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: odds_source, verbose_name: Odds Source, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: implied_prob_home, verbose_name: Implied Home Prob, type: DOUBLE, groupby: false, filterable: false, is_dttm: false}
+- {column_name: implied_prob_draw, verbose_name: Implied Draw Prob, type: DOUBLE, groupby: false, filterable: false, is_dttm: false}
+- {column_name: implied_prob_away, verbose_name: Implied Away Prob, type: DOUBLE, groupby: false, filterable: false, is_dttm: false}
+- {column_name: implied_prob_actual, verbose_name: Actual Result Prob (raw), type: DOUBLE, groupby: false, filterable: true, is_dttm: false}
+- {column_name: upset_surprisal, verbose_name: Upset Bits (raw), type: DOUBLE, groupby: false, filterable: true, is_dttm: false}
+- {column_name: is_underdog_win, verbose_name: Underdog Win, type: BOOLEAN, groupby: true, filterable: true, is_dttm: false}
+- {column_name: z_upset, verbose_name: Z Upset (raw), type: DOUBLE, groupby: false, filterable: true, is_dttm: false}
+- {column_name: is_upset_outlier, verbose_name: Market Upset Flag, type: BOOLEAN, groupby: true, filterable: true, is_dttm: false}
+- {column_name: axes_flagged_5, verbose_name: 5-Axis Flagged Count, type: INTEGER, groupby: true, filterable: true, is_dttm: false}
+- {column_name: is_multi_axis_5, verbose_name: 5-Axis Outlier, type: BOOLEAN, groupby: true, filterable: true, is_dttm: false}
+- {column_name: is_stat_and_upset_outlier, verbose_name: On-Pitch + Market Upset, type: BOOLEAN, groupby: true, filterable: true, is_dttm: false}
+- {column_name: multi_axis_score_5, verbose_name: 5-Axis RMS Score (raw), type: DOUBLE, groupby: false, filterable: true, is_dttm: false}
+- {column_name: outlier_rank_5, verbose_name: Rank, type: BIGINT, groupby: false, filterable: true, is_dttm: false}
+- {column_name: outlier_reason_5, verbose_name: 5-Axis Reason (code), type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- column_name: era_display
+  verbose_name: Era
+  type: VARCHAR
+  expression: "CASE era_label WHEN 'pre_xg' THEN '2000-18 Pre-xG (18s)' WHEN 'xg_pre_var' THEN '2018-19 xG Pre-VAR (1s)' WHEN 'var_covid_restart' THEN '2019-20 VAR+Restart (1s)' WHEN 'covid_season' THEN '2020-21 COVID Fanless (1s)' WHEN 'post_covid_var' THEN '2021-26 Post-COVID VAR (5s)' ELSE era_label END"
+  is_dttm: false
+  groupby: true
+  filterable: true
+- column_name: derby_label
+  verbose_name: Derby Match
+  type: VARCHAR
+  expression: "CASE WHEN is_derby THEN 'Derby' ELSE 'Non-Derby' END"
+  is_dttm: false
+  groupby: true
+  filterable: true
+- column_name: outlier_reason_display
+  verbose_name: Flagged Stats (4-Axis)
+  type: VARCHAR
+  expression: "CASE WHEN outlier_reason IS NULL THEN 'Normal (0 stats)' ELSE '[' || CAST(axes_flagged_count AS VARCHAR) || 'x] ' || REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(outlier_reason, 'shots_on_target', 'Shots on Target'), 'goals', 'Goals'), 'cards', 'Cards'), 'fouls', 'Fouls'), '; ', ' + ') END"
+  is_dttm: false
+  groupby: true
+  filterable: true
+- column_name: outlier_reason_5_display
+  verbose_name: Flagged Stats (5-Axis)
+  type: VARCHAR
+  expression: "CASE WHEN outlier_reason_5 IS NULL THEN 'Normal (0 stats)' ELSE '[' || CAST(axes_flagged_5 AS VARCHAR) || 'x] ' || REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(outlier_reason_5, 'shots_on_target', 'Shots on Target'), 'market_upset', 'Market Upset'), 'goals', 'Goals'), 'cards', 'Cards'), 'fouls', 'Fouls'), '; ', ' + ') END"
+  is_dttm: false
+  groupby: true
+  filterable: true
+- column_name: match_label
+  verbose_name: Match
+  type: VARCHAR
+  expression: "home_team_name || ' ' || scoreline || ' ' || away_team_name || ' (' || season_id || ', ' || CAST(match_date AS VARCHAR) || ')'"
+  is_dttm: false
+  groupby: true
+  filterable: true
+- column_name: outlier_tier
+  verbose_name: Flagged Stats (4-Axis)
+  type: VARCHAR
+  expression: "CASE WHEN axes_flagged_count >= 3 THEN '3 stats flagged' WHEN axes_flagged_count = 2 THEN '2 stats flagged' WHEN axes_flagged_count = 1 THEN '1 stat flagged' ELSE '0 stats (normal)' END"
+  is_dttm: false
+  groupby: true
+  filterable: true
+- column_name: outlier_tier_5
+  verbose_name: Flagged Stats
+  type: VARCHAR
+  expression: "CASE WHEN axes_flagged_5 >= 3 THEN '3 stats flagged' WHEN axes_flagged_5 = 2 THEN '2 stats flagged' WHEN axes_flagged_5 = 1 THEN '1 stat flagged' ELSE '0 stats (normal)' END"
+  is_dttm: false
+  groupby: true
+  filterable: true
+- column_name: cross_source_group
+  verbose_name: Outlier Group
+  type: VARCHAR
+  expression: "CASE WHEN is_stat_and_upset_outlier THEN 'On-Pitch + Upset' WHEN is_multi_axis_5 AND is_upset_outlier THEN '1 Stat + Upset' WHEN is_multi_axis_outlier THEN 'On-Pitch Only' WHEN is_upset_outlier THEN 'Upset Only' ELSE 'Normal' END"
+  is_dttm: false
+  groupby: true
+  filterable: true
+- column_name: prob_actual_pct
+  verbose_name: Win Prob (%)
+  type: DOUBLE
+  expression: ROUND(implied_prob_actual * 100.0, 1)
+  is_dttm: false
+  groupby: false
+  filterable: false
+- column_name: z_goals_r
+  verbose_name: Z Goals
+  type: DOUBLE
+  expression: ROUND(z_goals, 2)
+  is_dttm: false
+  groupby: false
+  filterable: false
+- column_name: z_sot_r
+  verbose_name: Z SoT
+  type: DOUBLE
+  expression: ROUND(z_shots_xg, 2)
+  is_dttm: false
+  groupby: false
+  filterable: false
+- column_name: z_cards_r
+  verbose_name: Z Cards
+  type: DOUBLE
+  expression: ROUND(z_cards, 2)
+  is_dttm: false
+  groupby: false
+  filterable: false
+- column_name: z_fouls_r
+  verbose_name: Z Fouls
+  type: DOUBLE
+  expression: ROUND(z_fouls, 2)
+  is_dttm: false
+  groupby: false
+  filterable: false
+- column_name: z_upset_r
+  verbose_name: Z Upset
+  type: DOUBLE
+  expression: ROUND(z_upset, 2)
+  is_dttm: false
+  groupby: false
+  filterable: false
+- column_name: score_r
+  verbose_name: 4-Axis Score
+  type: DOUBLE
+  expression: ROUND(multi_axis_score, 2)
+  is_dttm: false
+  groupby: false
+  filterable: false
+- column_name: score_5_r
+  verbose_name: 5-Axis Score
+  type: DOUBLE
+  expression: ROUND(multi_axis_score_5, 2)
+  is_dttm: false
+  groupby: false
+  filterable: false
+- column_name: season_month
+  verbose_name: Season Month
+  type: VARCHAR
+  expression: "CASE EXTRACT(MONTH FROM match_date) WHEN 8 THEN '01 · Aug' WHEN 9 THEN '02 · Sep' WHEN 10 THEN '03 · Oct' WHEN 11 THEN '04 · Nov' WHEN 12 THEN '05 · Dec' WHEN 1 THEN '06 · Jan' WHEN 2 THEN '07 · Feb' WHEN 3 THEN '08 · Mar' WHEN 4 THEN '09 · Apr' WHEN 5 THEN '10 · May' ELSE '11 · Jun-Jul (COVID)' END"
+  is_dttm: false
+  groupby: true
+  filterable: true

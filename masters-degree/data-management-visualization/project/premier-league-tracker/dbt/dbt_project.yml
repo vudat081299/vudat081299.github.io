@@ -17,7 +17,7 @@ clean-targets: ["target", "dbt_packages"]
 models:
   epl_lakehouse:
     staging:
-      +materialized: view
+      +materialized: "{{ 'ephemeral' if target.name == 'dev' else 'view' }}"
       +schema: staging
     silver:
       +materialized: iceberg_table

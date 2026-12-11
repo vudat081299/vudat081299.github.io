@@ -1,0 +1,60 @@
+table_name: bq1_club_chaos_dna
+schema: gold
+main_dttm_col: null
+description: Top 12 Premier League clubs by appearances in 5-axis outlier matches (DS-01 + DS-02), split by Goals or Shots, Cards, and Includes Market Upset
+sql: |-
+  WITH club_outliers AS (
+    SELECT home_team_name AS team, outlier_reason_5 AS reason
+    FROM gold.bq1_match_outliers
+    WHERE is_multi_axis_5 = TRUE
+    UNION ALL
+    SELECT away_team_name AS team, outlier_reason_5 AS reason
+    FROM gold.bq1_match_outliers
+    WHERE is_multi_axis_5 = TRUE
+  ),
+  classified AS (
+    SELECT
+      team,
+      CASE
+        WHEN reason LIKE '%market_upset%' THEN 'Includes Market Upset'
+        WHEN reason LIKE '%cards%' THEN 'Cards'
+        ELSE 'Goals or Shots'
+      END AS chaos_type
+    FROM club_outliers
+  ),
+  ranked AS (
+    SELECT
+      team,
+      COUNT(*) AS total_outliers,
+      ROW_NUMBER() OVER (ORDER BY COUNT(*) DESC, team ASC) AS club_rank
+    FROM classified
+    GROUP BY team
+    ORDER BY club_rank ASC
+    LIMIT 12
+  )
+  SELECT
+    r.team || ' (' || CAST(r.total_outliers AS VARCHAR) || ')' AS club_label,
+    c.chaos_type,
+    COUNT(*) AS freak_matches
+  FROM classified c
+  JOIN ranked r ON c.team = r.team
+  GROUP BY club_label, c.chaos_type
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: b1000001-e910-4b10-a001-000000000004
+database_uuid: 39b913e8-f9c7-486b-9aed-f64624a25f00
+version: 1.0.0
+metrics:
+- metric_name: total_freak_matches
+  verbose_name: 5-Axis Outliers
+  metric_type: null
+  expression: SUM(freak_matches)
+columns:
+- {column_name: club_label, verbose_name: Club, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: chaos_type, verbose_name: Outlier Type, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: freak_matches, verbose_name: Matches, type: BIGINT, groupby: false, filterable: true, is_dttm: false}

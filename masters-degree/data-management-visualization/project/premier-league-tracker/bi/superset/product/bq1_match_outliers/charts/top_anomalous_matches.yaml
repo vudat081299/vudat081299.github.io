@@ -1,0 +1,41 @@
+slice_name: Top 500 Ranked Matches
+description: Top 500 Premier League matches ordered by 5-axis RMS score (DS-01 match stats + DS-02 pre-match market odds), with exact scorelines, referees, derby flag, implied win probability, and all five Z-scores.
+viz_type: table
+params:
+  viz_type: table
+  query_mode: raw
+  all_columns:
+  - outlier_rank_5
+  - season_id
+  - match_date
+  - home_team_name
+  - scoreline
+  - away_team_name
+  - referee_name
+  - derby_label
+  - total_sot
+  - total_fouls
+  - total_yellow
+  - total_red
+  - prob_actual_pct
+  - z_goals_r
+  - z_sot_r
+  - z_cards_r
+  - z_fouls_r
+  - z_upset_r
+  - score_5_r
+  - odds_source
+  - outlier_reason_5_display
+  order_by_cols:
+  - '["outlier_rank_5", true]'
+  adhoc_filters: []
+  row_limit: 500
+  server_pagination: false
+  page_length: 20
+  include_search: true
+  show_cell_bars: false
+  table_timestamp_format: '%Y-%m-%d'
+cache_timeout: null
+uuid: b1000002-e910-4b10-a002-000000000110
+dataset_uuid: b1000001-e910-4b10-a001-000000000001
+version: 1.0.0

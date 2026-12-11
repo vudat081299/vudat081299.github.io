@@ -1,0 +1,42 @@
+slice_name: Outlier Rate (%) by Era
+description: Share of matches flagged on two or more of the 5 stats in each era, with season counts shown in labels against the 1.75% league average.
+viz_type: echarts_timeseries_bar
+params:
+  viz_type: echarts_timeseries_bar
+  x_axis: era_display
+  x_axis_sort: multi_axis_5_rate_pct
+  x_axis_sort_asc: true
+  metrics:
+  - multi_axis_5_rate_pct
+  groupby: []
+  adhoc_filters: []
+  annotation_layers:
+  - name: 26-Season Avg (1.75%)
+    annotationType: FORMULA
+    sourceType: ''
+    style: dashed
+    value: '1.75'
+    color: '#333333'
+    opacity: ''
+    width: 1.5
+    show: true
+    showLabel: true
+    showMarkers: false
+    hideLine: false
+    overrides:
+      time_range: null
+  orientation: horizontal
+  row_limit: 50
+  truncate_metric: true
+  show_legend: false
+  y_axis_title: Outlier Rate (%)
+  y_axis_title_margin: 30
+  y_axis_format: '.2f'
+  y_axis_bounds: [0, 3.8]
+  rich_tooltip: true
+  show_value: true
+  zoomable: false
+cache_timeout: null
+uuid: b1000002-e910-4b10-a002-000000000107
+dataset_uuid: b1000001-e910-4b10-a001-000000000001
+version: 1.0.0

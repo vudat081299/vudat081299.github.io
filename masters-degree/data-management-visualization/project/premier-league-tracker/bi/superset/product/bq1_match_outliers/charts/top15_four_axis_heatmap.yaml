@@ -1,0 +1,28 @@
+slice_name: Top 15 Ranked Matches Across All 5 Stats
+description: Within-season Z-scores on all five stats (DS-01 Goals, Shots on Target, Weighted Cards, Fouls plus DS-02 Market Upset) for the 15 highest-ranked matches.
+viz_type: heatmap_v2
+params:
+  viz_type: heatmap_v2
+  x_axis: axis_name
+  groupby: match_rank_label
+  metric: avg_z_value
+  adhoc_filters: []
+  row_limit: 100
+  sort_x_axis: alpha_asc
+  sort_y_axis: alpha_desc
+  normalize_across: heatmap
+  legend_type: continuous
+  linear_color_scheme: blue_white_yellow
+  xscale_interval: 1
+  yscale_interval: 1
+  left_margin: auto
+  bottom_margin: auto
+  value_bounds: [-3.0, 5.0]
+  y_axis_format: '.2f'
+  show_legend: true
+  show_percentage: false
+  show_values: true
+cache_timeout: null
+uuid: b1000002-e910-4b10-a002-000000000112
+dataset_uuid: b1000001-e910-4b10-a001-000000000003
+version: 1.0.0

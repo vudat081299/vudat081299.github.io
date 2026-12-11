@@ -1,0 +1,53 @@
+slice_name: 5-Axis Outliers by Season (2000/01 to 2025/26)
+description: Number of 5-axis outlier matches per season (DS-01 + DS-02), colored by era with the 26-season average (6.65 per season).
+viz_type: echarts_timeseries_bar
+params:
+  viz_type: echarts_timeseries_bar
+  x_axis: season_id
+  x_axis_sort: season_id
+  x_axis_sort_asc: true
+  metrics:
+  - count
+  groupby:
+  - era_display
+  adhoc_filters:
+  - clause: WHERE
+    expressionType: SQL
+    sqlExpression: is_multi_axis_5 = TRUE
+    filterOptionName: filter_multi_axis_true
+    isExtra: false
+    isNew: false
+  annotation_layers:
+  - name: 26-Season Avg (6.65)
+    annotationType: FORMULA
+    sourceType: ''
+    style: dashed
+    value: '6.65'
+    color: '#333333'
+    opacity: ''
+    width: 1.5
+    show: true
+    showLabel: true
+    showMarkers: false
+    hideLine: false
+    overrides:
+      time_range: null
+  orientation: vertical
+  stack: Stack
+  row_limit: 1000
+  truncate_metric: true
+  show_legend: true
+  legendType: scroll
+  legendOrientation: top
+  x_axis_title: Season
+  x_axis_title_margin: 30
+  y_axis_title: 5-Axis Outliers
+  y_axis_title_margin: 30
+  y_axis_format: ',d'
+  rich_tooltip: true
+  show_value: true
+  zoomable: false
+cache_timeout: null
+uuid: b1000002-e910-4b10-a002-000000000106
+dataset_uuid: b1000001-e910-4b10-a001-000000000001
+version: 1.0.0

@@ -226,3 +226,17 @@ rules:
     guards: []
     implemented_by: dbt/tests/test_dq030_season_volume.sql
     status: draft
+
+  - id: DQ-031
+    dataset: silver.fact_match_odds
+    columns: [match_id, odds_source, implied_prob_actual, upset_surprisal, score_matches_ds01, date_matches_ds01]
+    dimension: consistency
+    description: >-
+      100% 1:1 coverage and score/date parity between DS-01 (silver.fact_match) and DS-02 (silver.fact_match_odds) across
+      all 26 seasons (9,880 matches), with valid vig-normalized market implied probabilities on every row.
+    check: missing match_id in fact_match_odds OR NOT score_matches_ds01 OR NOT date_matches_ds01 OR implied_prob_actual IS NULL
+    severity: error
+    expected_violations: 0
+    guards: []
+    implemented_by: dbt/tests/test_dq031_ds02_odds_coverage.sql  # full-season coverage; uniqueness & score/date parity in dbt/models/silver/schema.yml
+    status: active

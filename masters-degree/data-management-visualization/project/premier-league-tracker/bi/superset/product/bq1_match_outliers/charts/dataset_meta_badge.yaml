@@ -1,0 +1,31 @@
+slice_name: Dataset Freshness & Coverage (gold.dataset_meta)
+description: Freshness timestamp, row count, season span, and raw xG coverage for gold.bq1_match_outliers from gold.dataset_meta.
+viz_type: table
+params:
+  viz_type: table
+  query_mode: raw
+  all_columns:
+  - table_name
+  - last_updated_ts
+  - row_count
+  - seasons_covered
+  - xg_non_null_pct
+  adhoc_filters:
+  - clause: WHERE
+    expressionType: SIMPLE
+    subject: table_name
+    operator: ==
+    comparator: gold.bq1_match_outliers
+    filterOptionName: filter_table_name_bq1
+    isExtra: false
+    isNew: false
+  row_limit: 5
+  server_pagination: false
+  page_length: 0
+  include_search: false
+  show_cell_bars: false
+  table_timestamp_format: '%Y-%m-%d %H:%M UTC'
+cache_timeout: null
+uuid: b1000002-e910-4b10-a002-000000000105
+dataset_uuid: b1000001-e910-4b10-a001-000000000002
+version: 1.0.0

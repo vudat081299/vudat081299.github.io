@@ -1,0 +1,32 @@
+slice_name: Most Common Stat Combinations (173 Matches)
+description: Count of all 5-axis stat combinations across the 173 flagged matches (DS-01 on-pitch stats + DS-02 market upset), showing 2-stat [2x] and 3-stat [3x] groups.
+viz_type: echarts_timeseries_bar
+params:
+  viz_type: echarts_timeseries_bar
+  x_axis: outlier_reason_5_display
+  x_axis_sort: count
+  x_axis_sort_asc: true
+  metrics:
+  - count
+  groupby: []
+  adhoc_filters:
+  - clause: WHERE
+    expressionType: SQL
+    sqlExpression: is_multi_axis_5 = TRUE
+    filterOptionName: filter_multi_axis_reason
+    isExtra: false
+    isNew: false
+  orientation: horizontal
+  row_limit: 50
+  truncate_metric: true
+  show_legend: false
+  y_axis_title: Matches
+  y_axis_title_margin: 30
+  y_axis_format: ',d'
+  rich_tooltip: true
+  show_value: true
+  zoomable: false
+cache_timeout: null
+uuid: b1000002-e910-4b10-a002-000000000109
+dataset_uuid: b1000001-e910-4b10-a001-000000000001
+version: 1.0.0

@@ -17,7 +17,7 @@ from dagster import (
 from pipelines.common.config import LakehouseConfig
 from pipelines.common.iceberg import connect_polaris
 from pipelines.common.telemetry import record_dq_event
-from pipelines.ingestion import ingest_wiki_managers, ingest_zenodo
+from pipelines.ingestion import ingest_football_data, ingest_wiki_managers, ingest_zenodo
 from pipelines.ingestion.base import IngestSummary
 from pipelines.maintenance.iceberg_maintenance import run_iceberg_maintenance
 from pipelines.transform.run_dbt import (
@@ -52,6 +52,17 @@ def bronze_zenodo_epl_matches(context: AssetExecutionContext) -> dict:
 
 
 @asset(group_name="bronze")
+def bronze_football_data_odds(context: AssetExecutionContext) -> dict:
+    """Ingest DS-02 Football-Data.co.uk historical odds into bronze.football_data_odds_raw."""
+    cfg = LakehouseConfig.from_env()
+    con = connect_polaris("svc_ingest", cfg=cfg, alias="lake")
+    try:
+        return _bronze_asset_result(context, ingest_football_data.ingest(con, cfg, run_id=context.run_id)[0])
+    finally:
+        con.close()
+
+
+@asset(group_name="bronze")
 def bronze_wiki_manager_changes(context: AssetExecutionContext) -> dict:
     """Parse cached DS-08 Wikipedia pages (pinned revisions) into bronze.wiki_manager_changes."""
     cfg = LakehouseConfig.from_env()
@@ -62,7 +73,10 @@ def bronze_wiki_manager_changes(context: AssetExecutionContext) -> dict:
         con.close()
 
 
-@asset(group_name="silver_gold_staging", deps=[bronze_zenodo_epl_matches, bronze_wiki_manager_changes])
+@asset(
+    group_name="silver_gold_staging",
+    deps=[bronze_zenodo_epl_matches, bronze_football_data_odds, bronze_wiki_manager_changes],
+)
 def dbt_silver_and_gold_staging(context: AssetExecutionContext) -> str:
     """Run dbt models: staging -> silver.* -> gold_staging.* (ops.pipeline_runs row per table)."""
     rc = dbt_run_stage(run_id=context.run_id)
@@ -105,6 +119,7 @@ season_refresh_job = define_asset_job(
     name="season_refresh_job",
     selection=[
         bronze_zenodo_epl_matches,
+        bronze_football_data_odds,
         bronze_wiki_manager_changes,
         dbt_silver_and_gold_staging,
         gold_bq3_team_cusum_staging,
@@ -162,6 +177,7 @@ def pipeline_alert_sensor(context: RunFailureSensorContext) -> None:
 defs = Definitions(
     assets=[
         bronze_zenodo_epl_matches,
+        bronze_football_data_odds,
         bronze_wiki_manager_changes,
         dbt_silver_and_gold_staging,
         gold_bq3_team_cusum_staging,

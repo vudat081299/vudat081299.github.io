@@ -225,15 +225,24 @@ datasets:
     producer: dbt/models/silver/fact_team_season_summary.sql
     status: draft
 
+  - name: silver.fact_match_odds
+    phase: 1
+    layer: silver
+    format: iceberg-v2
+    partitioning: [season_id]
+    inputs: [bronze.football_data_odds_raw, silver.fact_match]
+    producer: dbt/models/silver/fact_match_odds.sql
+    status: active
+
   # --- Gold (promoted from gold_staging.* after dbt test WAP gate) ---
   - name: gold.bq1_match_outliers
     phase: 1
     layer: gold
     format: iceberg-v2
     partitioning: [season_id]
-    inputs: [silver.fact_match, silver.dim_season, silver.dim_team]
+    inputs: [silver.fact_match, silver.fact_match_odds, silver.dim_season, silver.dim_team, silver.dim_referee]
     producer: dbt/models/gold/bq1_match_outliers.sql
-    status: draft
+    status: active
 
   - name: gold.bq2_referee_anom
     phase: 1

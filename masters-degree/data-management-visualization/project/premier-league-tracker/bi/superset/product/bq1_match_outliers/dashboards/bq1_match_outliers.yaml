@@ -1,0 +1,525 @@
+dashboard_title: 'BQ-1: Match Outlier Detection'
+description: 'Multi-source outlier analysis across 9,880 Premier League matches (2000/01 to 2025/26), combining DS-01 on-pitch match stats with DS-02 pre-match bookmaker odds.'
+css: ''
+slug: bq1-match-outliers
+certified_by: null
+certification_details: null
+published: true
+uuid: b1000000-e910-4b10-a000-000000000001
+version: 1.0.0
+metadata:
+  color_scheme: ''
+  refresh_frequency: 0
+  expanded_slices: {}
+  label_colors:
+    'Goals or Shots': '#0072B2'
+    'Cards': '#E69F00'
+    'Includes Market Upset': '#D55E00'
+    'On-Pitch + Upset': '#D55E00'
+    '1 Stat + Upset': '#CC79A7'
+    'On-Pitch Only': '#0072B2'
+    'Upset Only': '#E69F00'
+    '3 stats flagged': '#D55E00'
+    '2 stats flagged': '#E69F00'
+    '1 stat flagged': '#56B4E9'
+    '0 stats (normal)': '#999999'
+    '2000-18 Pre-xG (18s)': '#0072B2'
+    '2018-19 xG Pre-VAR (1s)': '#56B4E9'
+    '2019-20 VAR+Restart (1s)': '#E69F00'
+    '2020-21 COVID Fanless (1s)': '#D55E00'
+    '2021-26 Post-COVID VAR (5s)': '#009E73'
+    multi_axis_5_rate_pct: '#0072B2'
+    multi_axis_outlier_rate_pct: '#0072B2'
+    count: '#0072B2'
+  shared_label_colors: {}
+  color_scheme_domain: []
+  timed_refresh_immune_slices: []
+  cross_filters_enabled: true
+  default_filters: '{}'
+  chart_configuration: {}
+  native_filter_configuration:
+  - id: NATIVE_FILTER-bq1-season
+    name: Season
+    filterType: filter_select
+    targets:
+    - column: {name: season_id}
+      datasetUuid: b1000001-e910-4b10-a001-000000000001
+    defaultDataMask: {extraFormData: {}, filterState: {}, ownState: {}}
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    cascadeParentIds: []
+    scope:
+      rootPath: [ROOT_ID]
+      excluded: [105, 111, 112]
+    type: NATIVE_FILTER
+    description: Filter by EPL season (2000-01 to 2025-26)
+  - id: NATIVE_FILTER-bq1-era
+    name: Era
+    filterType: filter_select
+    targets:
+    - column: {name: era_display}
+      datasetUuid: b1000001-e910-4b10-a001-000000000001
+    defaultDataMask: {extraFormData: {}, filterState: {}, ownState: {}}
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    cascadeParentIds: []
+    scope:
+      rootPath: [ROOT_ID]
+      excluded: [105, 111, 112]
+    type: NATIVE_FILTER
+    description: Filter by regulatory or COVID era (season count shown in parentheses)
+  - id: NATIVE_FILTER-bq1-tier
+    name: Flagged Stats
+    filterType: filter_select
+    targets:
+    - column: {name: outlier_tier_5}
+      datasetUuid: b1000001-e910-4b10-a001-000000000001
+    defaultDataMask: {extraFormData: {}, filterState: {}, ownState: {}}
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    cascadeParentIds: []
+    scope:
+      rootPath: [ROOT_ID]
+      excluded: [105, 111, 112]
+    type: NATIVE_FILTER
+    description: Filter by how many of the 5 stats triggered (0 normal to 3 flagged)
+  - id: NATIVE_FILTER-bq1-reason
+    name: Stat Combination
+    filterType: filter_select
+    targets:
+    - column: {name: outlier_reason_5_display}
+      datasetUuid: b1000001-e910-4b10-a001-000000000001
+    defaultDataMask: {extraFormData: {}, filterState: {}, ownState: {}}
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    cascadeParentIds: []
+    scope:
+      rootPath: [ROOT_ID]
+      excluded: [105, 111, 112]
+    type: NATIVE_FILTER
+    description: Filter by which of the 5 stats triggered together
+  - id: NATIVE_FILTER-bq1-home-team
+    name: Home Team
+    filterType: filter_select
+    targets:
+    - column: {name: home_team_name}
+      datasetUuid: b1000001-e910-4b10-a001-000000000001
+    defaultDataMask: {extraFormData: {}, filterState: {}, ownState: {}}
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    cascadeParentIds: []
+    scope:
+      rootPath: [ROOT_ID]
+      excluded: [105, 111, 112]
+    type: NATIVE_FILTER
+    description: Filter by canonical home club
+  - id: NATIVE_FILTER-bq1-away-team
+    name: Away Team
+    filterType: filter_select
+    targets:
+    - column: {name: away_team_name}
+      datasetUuid: b1000001-e910-4b10-a001-000000000001
+    defaultDataMask: {extraFormData: {}, filterState: {}, ownState: {}}
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    cascadeParentIds: []
+    scope:
+      rootPath: [ROOT_ID]
+      excluded: [105, 111, 112]
+    type: NATIVE_FILTER
+    description: Filter by canonical away club
+  - id: NATIVE_FILTER-bq1-referee
+    name: Referee
+    filterType: filter_select
+    targets:
+    - column: {name: referee_name}
+      datasetUuid: b1000001-e910-4b10-a001-000000000001
+    defaultDataMask: {extraFormData: {}, filterState: {}, ownState: {}}
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    cascadeParentIds: []
+    scope:
+      rootPath: [ROOT_ID]
+      excluded: [105, 111, 112]
+    type: NATIVE_FILTER
+    description: Filter by match referee (canonical name from silver.dim_referee)
+  - id: NATIVE_FILTER-bq1-derby
+    name: Derby Match
+    filterType: filter_select
+    targets:
+    - column: {name: derby_label}
+      datasetUuid: b1000001-e910-4b10-a001-000000000001
+    defaultDataMask: {extraFormData: {}, filterState: {}, ownState: {}}
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    cascadeParentIds: []
+    scope:
+      rootPath: [ROOT_ID]
+      excluded: [105, 111, 112]
+    type: NATIVE_FILTER
+    description: Filter by Derby vs Non-Derby fixture
+position:
+  DASHBOARD_VERSION_KEY: v2
+  ROOT_ID: {id: ROOT_ID, type: ROOT, children: [GRID_ID]}
+  HEADER_ID: {id: HEADER_ID, type: HEADER, meta: {text: 'BQ-1: Premier League Match Outliers (DS-01 Stats + DS-02 Market Odds)'}}
+  GRID_ID:
+    id: GRID_ID
+    type: GRID
+    parents: [ROOT_ID]
+    children:
+    - ROW-hero
+    - ROW-ch1-hdr
+    - ROW-ch1
+    - ROW-ch2-hdr
+    - ROW-ch2-upset
+    - ROW-ch2-bubbles
+    - ROW-ch2-heatmap
+    - ROW-ch3-hdr
+    - ROW-ch3-seasons
+    - ROW-ch3-month
+    - ROW-ch4-hdr
+    - ROW-ch4
+    - ROW-gov-hdr
+    - ROW-gov
+  ROW-hero:
+    id: ROW-hero
+    type: ROW
+    parents: [ROOT_ID, GRID_ID]
+    children: [MARKDOWN-hero, CHART-total-matches, CHART-multi-outliers, CHART-multi-rate]
+    meta: {background: BACKGROUND_TRANSPARENT}
+  MARKDOWN-hero:
+    id: MARKDOWN-hero
+    type: MARKDOWN
+    parents: [ROOT_ID, GRID_ID, ROW-hero]
+    children: []
+    meta:
+      width: 6
+      height: 40
+      code: |-
+        ### Across 9,880 Premier League matches, 173 (1.75%) stood out on two or more stats at once when combining on-pitch metrics with pre-match betting odds.
+
+        We join **DS-01** match stats (**Goals**, **Shots on Target**, **Cards**, **Fouls**) with **DS-02** market odds (**Market Upset** surprise) across all 26 seasons (100% matched). That captures **139** multi-stat on-pitch games plus **34** single-stat extremes that were also major betting upsets, including **5** matches that broke both.
+  CHART-total-matches:
+    id: CHART-total-matches
+    type: CHART
+    parents: [ROOT_ID, GRID_ID, ROW-hero]
+    children: []
+    meta: {chartId: 101, uuid: b1000002-e910-4b10-a002-000000000101, sliceName: Total Matches, width: 2, height: 40}
+  CHART-multi-outliers:
+    id: CHART-multi-outliers
+    type: CHART
+    parents: [ROOT_ID, GRID_ID, ROW-hero]
+    children: []
+    meta: {chartId: 102, uuid: b1000002-e910-4b10-a002-000000000102, sliceName: 5-Axis Outliers, width: 2, height: 40}
+  CHART-multi-rate:
+    id: CHART-multi-rate
+    type: CHART
+    parents: [ROOT_ID, GRID_ID, ROW-hero]
+    children: []
+    meta: {chartId: 103, uuid: b1000002-e910-4b10-a002-000000000103, sliceName: Outlier Share (%), width: 2, height: 40}
+  ROW-ch1-hdr:
+    id: ROW-ch1-hdr
+    type: ROW
+    parents: [ROOT_ID, GRID_ID]
+    children: [MARKDOWN-ch1-hdr]
+    meta: {background: BACKGROUND_TRANSPARENT}
+  MARKDOWN-ch1-hdr:
+    id: MARKDOWN-ch1-hdr
+    type: MARKDOWN
+    parents: [ROOT_ID, GRID_ID, ROW-ch1-hdr]
+    children: []
+    meta:
+      width: 12
+      height: 16
+      code: |-
+        ### 1. Which clubs show up most, and which stats trigger together?
+        Arsenal (26) and Man City (26) tie for first overall, while Chelsea (22) leads every club in market-upset outliers with 10.
+  ROW-ch1:
+    id: ROW-ch1
+    type: ROW
+    parents: [ROOT_ID, GRID_ID]
+    children: [CHART-club-dna, CHART-reason-breakdown]
+    meta: {background: BACKGROUND_TRANSPARENT}
+  CHART-club-dna:
+    id: CHART-club-dna
+    type: CHART
+    parents: [ROOT_ID, GRID_ID, ROW-ch1]
+    children: []
+    meta: {chartId: 111, uuid: b1000002-e910-4b10-a002-000000000111, sliceName: Top 12 Clubs in 5-Axis Outliers, width: 6, height: 58}
+  CHART-reason-breakdown:
+    id: CHART-reason-breakdown
+    type: CHART
+    parents: [ROOT_ID, GRID_ID, ROW-ch1]
+    children: []
+    meta: {chartId: 109, uuid: b1000002-e910-4b10-a002-000000000109, sliceName: Most Common Stat Combinations (173 Matches), width: 6, height: 58}
+  ROW-ch2-hdr:
+    id: ROW-ch2-hdr
+    type: ROW
+    parents: [ROOT_ID, GRID_ID]
+    children: [MARKDOWN-ch2-hdr]
+    meta: {background: BACKGROUND_TRANSPARENT}
+  MARKDOWN-ch2-hdr:
+    id: MARKDOWN-ch2-hdr
+    type: MARKDOWN
+    parents: [ROOT_ID, GRID_ID, ROW-ch2-hdr]
+    children: []
+    meta:
+      width: 12
+      height: 16
+      code: |-
+        ### 2. On-pitch extremes vs. pre-match market expectations (DS-01 + DS-02)
+        Comparing DS-01 match stats against DS-02 odds separates expected heavy wins from genuine betting shocks and the rare games that hit both.
+  ROW-ch2-upset:
+    id: ROW-ch2-upset
+    type: ROW
+    parents: [ROOT_ID, GRID_ID]
+    children: [CHART-upset-vs-onpitch, MARKDOWN-upset-spotlight]
+    meta: {background: BACKGROUND_TRANSPARENT}
+  CHART-upset-vs-onpitch:
+    id: CHART-upset-vs-onpitch
+    type: CHART
+    parents: [ROOT_ID, GRID_ID, ROW-ch2-upset]
+    children: []
+    meta: {chartId: 115, uuid: b1000002-e910-4b10-a002-000000000115, sliceName: On-Pitch Score (DS-01) vs. Market Upset (DS-02), width: 7, height: 68}
+  MARKDOWN-upset-spotlight:
+    id: MARKDOWN-upset-spotlight
+    type: MARKDOWN
+    parents: [ROOT_ID, GRID_ID, ROW-ch2-upset]
+    children: []
+    meta:
+      width: 5
+      height: 68
+      code: |-
+        #### The 5 matches that broke both on-pitch stats and market odds
+        - **QPR 1-0 Chelsea** (Oct 2011, Rank #3): 10.6% pre-match win odds, 34 fouls, 9 yellows, 2 reds.
+        - **Aston Villa 7-2 Liverpool** (Oct 2020, Rank #6): 10.2% win odds, 9 goals, 23 shots on target.
+        - **Chelsea 0-1 Southampton** (Feb 2023, Rank #11): 10.2% win odds, heavy fouls and cards.
+        - **Arsenal 1-3 Aston Villa** (Aug 2013, Rank #16): 12.0% win odds, cards and fouls flagged.
+        - **Chelsea 2-5 West Brom** (Apr 2021, Rank #24): 6.4% win odds, goals and shots on target flagged.
+
+        #### Why the two sources disagree
+        - **Expected heavy wins (bottom-right):** **Man United 9-0 Southampton** (66.5% win odds) and **Liverpool 6-1 Watford** (75.1%) were extreme on stats, while the favorite won.
+        - **Pure betting shocks (top-left):** **Man United 2-3 Blackburn** (Dec 2011, 4.1% win odds) and **Man City 0-2 Wolves** (Oct 2019, 4.5%) shocked the market with ordinary match totals.
+  ROW-ch2-bubbles:
+    id: ROW-ch2-bubbles
+    type: ROW
+    parents: [ROOT_ID, GRID_ID]
+    children: [CHART-bubble-map, CHART-sot-fouls-bubble]
+    meta: {background: BACKGROUND_TRANSPARENT}
+  CHART-bubble-map:
+    id: CHART-bubble-map
+    type: CHART
+    parents: [ROOT_ID, GRID_ID, ROW-ch2-bubbles]
+    children: []
+    meta: {chartId: 108, uuid: b1000002-e910-4b10-a002-000000000108, sliceName: Goals vs. Cards Z-Scores (173 Matches), width: 6, height: 62}
+  CHART-sot-fouls-bubble:
+    id: CHART-sot-fouls-bubble
+    type: CHART
+    parents: [ROOT_ID, GRID_ID, ROW-ch2-bubbles]
+    children: []
+    meta: {chartId: 114, uuid: b1000002-e910-4b10-a002-000000000114, sliceName: Shots on Target vs. Fouls Z-Scores (173 Matches), width: 6, height: 62}
+  ROW-ch2-heatmap:
+    id: ROW-ch2-heatmap
+    type: ROW
+    parents: [ROOT_ID, GRID_ID]
+    children: [CHART-top15-heatmap, COLUMN-paradox]
+    meta: {background: BACKGROUND_TRANSPARENT}
+  CHART-top15-heatmap:
+    id: CHART-top15-heatmap
+    type: CHART
+    parents: [ROOT_ID, GRID_ID, ROW-ch2-heatmap]
+    children: []
+    meta: {chartId: 112, uuid: b1000002-e910-4b10-a002-000000000112, sliceName: Top 15 Ranked Matches Across All 5 Stats, width: 7, height: 68}
+  COLUMN-paradox:
+    id: COLUMN-paradox
+    type: COLUMN
+    parents: [ROOT_ID, GRID_ID, ROW-ch2-heatmap]
+    children: [MARKDOWN-paradox-low, MARKDOWN-paradox-high]
+    meta: {background: BACKGROUND_TRANSPARENT, width: 5}
+  MARKDOWN-paradox-low:
+    id: MARKDOWN-paradox-low
+    type: MARKDOWN
+    parents: [ROOT_ID, GRID_ID, ROW-ch2-heatmap, COLUMN-paradox]
+    children: []
+    meta:
+      width: 5
+      height: 33
+      code: |-
+        #### Low-scoring matches that still ranked high
+        - **QPR 1-0 Chelsea** (Oct 2011, Rank #3): 34 fouls, 9 yellows, 2 reds, and a 10.6% win probability.
+        - **Arsenal 1-0 Huddersfield** (Dec 2018): flagged on **3 on-pitch stats** with only 2 shots on target, 33 fouls, and 9 yellows.
+        - **Chelsea 1-2 Sunderland** (Apr 2014): added by DS-02 odds (6.7% win odds, 3.05 Z-score on shots on target).
+  MARKDOWN-paradox-high:
+    id: MARKDOWN-paradox-high
+    type: MARKDOWN
+    parents: [ROOT_ID, GRID_ID, ROW-ch2-heatmap, COLUMN-paradox]
+    children: []
+    meta:
+      width: 5
+      height: 33
+      code: |-
+        #### 10-goal matches that did not qualify
+        - **West Brom 5-5 Man United** (May 2013), **Tottenham 9-1 Wigan** (Nov 2009), and **Arsenal 7-3 Newcastle** (Dec 2012) only crossed the threshold on **1 stat** (goals).
+        - Shots on target, fouls, cards, and market odds were all inside normal ranges, so they stay excluded from multi-axis outliers.
+  ROW-ch3-hdr:
+    id: ROW-ch3-hdr
+    type: ROW
+    parents: [ROOT_ID, GRID_ID]
+    children: [MARKDOWN-ch3-hdr]
+    meta: {background: BACKGROUND_TRANSPARENT}
+  MARKDOWN-ch3-hdr:
+    id: MARKDOWN-ch3-hdr
+    type: MARKDOWN
+    parents: [ROOT_ID, GRID_ID, ROW-ch3-hdr]
+    children: []
+    meta:
+      width: 12
+      height: 16
+      code: |-
+        ### 3. Patterns by season, era, and time of year
+        Five-axis outliers average 6.65 per season (1.75%), peaking in 2020/21 (13) and 2013/14 (12).
+  ROW-ch3-seasons:
+    id: ROW-ch3-seasons
+    type: ROW
+    parents: [ROOT_ID, GRID_ID]
+    children: [CHART-seasonal-outliers, CHART-era-rate]
+    meta: {background: BACKGROUND_TRANSPARENT}
+  CHART-seasonal-outliers:
+    id: CHART-seasonal-outliers
+    type: CHART
+    parents: [ROOT_ID, GRID_ID, ROW-ch3-seasons]
+    children: []
+    meta: {chartId: 106, uuid: b1000002-e910-4b10-a002-000000000106, sliceName: 5-Axis Outliers by Season (2000/01 to 2025/26), width: 7, height: 56}
+  CHART-era-rate:
+    id: CHART-era-rate
+    type: CHART
+    parents: [ROOT_ID, GRID_ID, ROW-ch3-seasons]
+    children: []
+    meta: {chartId: 107, uuid: b1000002-e910-4b10-a002-000000000107, sliceName: Outlier Rate (%) by Era, width: 5, height: 56}
+  ROW-ch3-month:
+    id: ROW-ch3-month
+    type: ROW
+    parents: [ROOT_ID, GRID_ID]
+    children: [CHART-monthly-rhythm, MARKDOWN-ch3-note]
+    meta: {background: BACKGROUND_TRANSPARENT}
+  CHART-monthly-rhythm:
+    id: CHART-monthly-rhythm
+    type: CHART
+    parents: [ROOT_ID, GRID_ID, ROW-ch3-month]
+    children: []
+    meta: {chartId: 113, uuid: b1000002-e910-4b10-a002-000000000113, sliceName: Outlier Rate (%) by Month of the Season, width: 7, height: 54}
+  MARKDOWN-ch3-note:
+    id: MARKDOWN-ch3-note
+    type: MARKDOWN
+    parents: [ROOT_ID, GRID_ID, ROW-ch3-month]
+    children: []
+    meta:
+      width: 5
+      height: 54
+      code: |-
+        #### Timing, derbies, and crowd context (`L-01`)
+
+        - **Spring drop:** Five-axis rates run highest from **Aug to Oct** (`2.40%`) and stay elevated in **December** (`1.91%`), then drop in **Mar to Apr** (`1.22%`) before rising in **May** (`1.70%`).
+        - **Derbies & crowds:** Derbies (`834` matches) flag at **`2.16%`** (`3.48%` market upsets) vs. **`1.71%`** (`2.75%` upsets) for non-derbies. Closed-doors matches (`387`) hit **`2.58%`** vs. **`1.69%`** with normal crowds.
+        - **2020/21 peak:** `2020/21` recorded `13` five-axis outliers (`3.42%`), including `Aston Villa 7-2 Liverpool` and `Chelsea 2-5 West Brom`. **BQ-4 (SPRT)** tests COVID home advantage directly.
+  ROW-ch4-hdr:
+    id: ROW-ch4-hdr
+    type: ROW
+    parents: [ROOT_ID, GRID_ID]
+    children: [MARKDOWN-ch4-hdr]
+    meta: {background: BACKGROUND_TRANSPARENT}
+  MARKDOWN-ch4-hdr:
+    id: MARKDOWN-ch4-hdr
+    type: MARKDOWN
+    parents: [ROOT_ID, GRID_ID, ROW-ch4-hdr]
+    children: []
+    meta:
+      width: 12
+      height: 16
+      code: |-
+        ### 4. Search the top 500 matches
+        Filter by club, referee, derby, season, or stat combination using the left panel, or search the table directly.
+  ROW-ch4:
+    id: ROW-ch4
+    type: ROW
+    parents: [ROOT_ID, GRID_ID]
+    children: [CHART-top-matches]
+    meta: {background: BACKGROUND_TRANSPARENT}
+  CHART-top-matches:
+    id: CHART-top-matches
+    type: CHART
+    parents: [ROOT_ID, GRID_ID, ROW-ch4]
+    children: []
+    meta: {chartId: 110, uuid: b1000002-e910-4b10-a002-000000000110, sliceName: Top 500 Ranked Matches, width: 12, height: 76}
+  ROW-gov-hdr:
+    id: ROW-gov-hdr
+    type: ROW
+    parents: [ROOT_ID, GRID_ID]
+    children: [MARKDOWN-gov-hdr]
+    meta: {background: BACKGROUND_TRANSPARENT}
+  MARKDOWN-gov-hdr:
+    id: MARKDOWN-gov-hdr
+    type: MARKDOWN
+    parents: [ROOT_ID, GRID_ID, ROW-gov-hdr]
+    children: []
+    meta:
+      width: 12
+      height: 12
+      code: '### Method, Data Freshness & Caveats'
+  ROW-gov:
+    id: ROW-gov
+    type: ROW
+    parents: [ROOT_ID, GRID_ID]
+    children: [CHART-dataset-meta, MARKDOWN-caveats]
+    meta: {background: BACKGROUND_TRANSPARENT}
+  CHART-dataset-meta:
+    id: CHART-dataset-meta
+    type: CHART
+    parents: [ROOT_ID, GRID_ID, ROW-gov]
+    children: []
+    meta: {chartId: 105, uuid: b1000002-e910-4b10-a002-000000000105, sliceName: Dataset Freshness & Coverage (gold.dataset_meta), width: 7, height: 46}
+  MARKDOWN-caveats:
+    id: MARKDOWN-caveats
+    type: MARKDOWN
+    parents: [ROOT_ID, GRID_ID, ROW-gov]
+    children: []
+    meta:
+      width: 5
+      height: 46
+      code: |-
+        - **Sources (`DS-01` + `DS-02`):** Joins Zenodo match stats (`silver.fact_match`) with Football-Data.co.uk pre-match market odds (`silver.fact_match_odds`), verified 9,880/9,880 with zero score or date mismatches (`DQ-031`).
+        - **Scoring:** 5-axis RMS Z-score using `Goals`, `Shots on Target`, `Weighted Cards` (`yellow + 2*red`), `Fouls`, and `Market Upset` (`-log2(p_actual)`). On-pitch stats flag at `|z| >= 2.0` or Tukey upper fence; market upset flags on the upper tail (`z >= 2.0` or upper fence).
+        - **`DQI-008` (No xG) & `DQI-014` (Within-season scaling):** xG is excluded; all means, standard deviations, and quartiles are computed within each season.
+        - **`L-01` (Observational):** Read-only `svc_bi` view over `gold.*`. Flagged patterns are descriptive and do not establish cause.

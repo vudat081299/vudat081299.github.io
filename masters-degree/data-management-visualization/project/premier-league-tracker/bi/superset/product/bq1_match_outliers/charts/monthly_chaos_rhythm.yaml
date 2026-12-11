@@ -1,0 +1,44 @@
+slice_name: Outlier Rate (%) by Month of the Season
+description: Share of matches flagged on two or more of the 5 stats by calendar month (August to May, plus the June-July 2020 restart), compared to the 1.75% average.
+viz_type: echarts_timeseries_bar
+params:
+  viz_type: echarts_timeseries_bar
+  x_axis: season_month
+  x_axis_sort: season_month
+  x_axis_sort_asc: true
+  metrics:
+  - multi_axis_5_rate_pct
+  groupby: []
+  adhoc_filters: []
+  annotation_layers:
+  - name: 26-Season Avg (1.75%)
+    annotationType: FORMULA
+    sourceType: ''
+    style: dashed
+    value: '1.75'
+    color: '#333333'
+    opacity: ''
+    width: 1.5
+    show: true
+    showLabel: true
+    showMarkers: false
+    hideLine: false
+    overrides:
+      time_range: null
+  orientation: vertical
+  row_limit: 50
+  truncate_metric: true
+  show_legend: false
+  x_axis_title: Month
+  x_axis_title_margin: 30
+  y_axis_title: Outlier Rate (%)
+  y_axis_title_margin: 30
+  y_axis_format: '.2f'
+  y_axis_bounds: [0, 2.8]
+  rich_tooltip: true
+  show_value: true
+  zoomable: false
+cache_timeout: null
+uuid: b1000002-e910-4b10-a002-000000000113
+dataset_uuid: b1000001-e910-4b10-a001-000000000001
+version: 1.0.0

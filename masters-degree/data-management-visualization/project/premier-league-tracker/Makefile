@@ -1,7 +1,7 @@
 COMPOSE := docker compose --env-file .env -f infra/docker-compose.yml
 COMPOSE_STREAM := $(COMPOSE) -f infra/docker-compose.streaming.yml
 
-.PHONY: help validate-infra up up-streaming down ps logs init-polaris backup-catalog fetch-data ingest-bronze transform dbt-parse test-ingestion test-transform test-analytics test-bi test-all
+.PHONY: help validate-infra start up up-streaming down ps logs init-polaris backup-catalog fetch-data ingest-bronze transform dbt-parse test-ingestion test-transform test-analytics test-bi test-all
 
 help: ## List available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-16s %s\n", $$1, $$2}'
@@ -9,9 +9,12 @@ help: ## List available targets
 validate-infra: ## Validate Compose config and infra scripts (no containers started)
 	@docker compose --env-file .env.example -f infra/docker-compose.yml config -q
 	@docker compose --env-file .env.example -f infra/docker-compose.yml -f infra/docker-compose.streaming.yml --profile streaming config -q
-	@sh -n infra/postgres/init-dbs.sh infra/minio/init.sh infra/superset/init_superset.sh
+	@sh -n infra/postgres/init-dbs.sh infra/minio/init.sh infra/superset/init_superset.sh infra/scripts/boot.sh
 	@python3 -m py_compile infra/polaris/init_polaris.py infra/superset/superset_config.py pipelines/dagster/definitions.py
 	@echo "infra validation OK"
+
+start: ## One-line bring-up: stack + data pipeline + dashboard URL (skips pipeline when gold is already promoted)
+	@sh infra/scripts/boot.sh
 
 fetch-data: ## Download DS-01..DS-06, DS-08 into gitignored data/raw/ (WIKI_USER_AGENT from env or .env)
 	@set -a; [ -f .env ] && . ./.env; set +a; python3 pipelines/ingestion/fetch_data.py

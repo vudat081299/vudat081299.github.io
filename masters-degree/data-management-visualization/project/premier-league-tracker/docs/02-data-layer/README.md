@@ -16,8 +16,7 @@ docs/02-data-layer/
 ├── provenance.md         # DL-04 — provenance envelope, quarantine/, lineage, trace-back checks
 ├── telemetry-spec.md     # DL-06 — ops.* tables, structured logs, alerts
 ├── issues.md             # DL-08 — DQ issue log DQI-001..014 with reproduce queries
-├── acceptance-checks.md  # DL-09 — data acceptance checks AC-01..29 (withdrawn ids listed in the file) on BE's build
-└── BE-handoff.md         # Status page for BE (03): REQs done and where, what is left, how to run, open questions
+└── acceptance-checks.md  # DL-09 — data acceptance checks AC-01..29 (withdrawn ids listed in the file) on BE's build
 
 bi/superset/ops/          # DL-07 — Superset Data Health dashboard bundle, loaded by infra/superset/init_superset.sh
 ```

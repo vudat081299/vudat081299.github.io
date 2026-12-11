@@ -8,6 +8,15 @@ Append-only, newest first.
 - Impact: ...
 ```
 
+## ✨ 2026-12-07 · multi-source BQ-1 (DS-01 + DS-02) v0.7.0 · MINOR
+- Changes:
+  - Bronze/Dagster: wired `bronze_football_data_odds` (`DS-02` Football-Data.co.uk historical odds, 9,880 rows across all 26 seasons, 0 rejected) into `pipelines/dagster/definitions.py` (`season_refresh_job`), `pipelines/transform/run_dbt.py` (`TRANSFORM_SOURCE_IDS = "DS-01,DS-02,DS-08"`), and `pipelines/maintenance/iceberg_maintenance.py`.
+  - Staging/Silver: added `dbt/models/staging/stg_football_data_odds.sql` (team normalization, best-available 3-way odds priority `Avg > BbAv > B365 > WH > IW > LB > GB > SB > PS`, vig-normalized implied probabilities, Shannon `upset_surprisal = -log2(p_actual)`) and `dbt/models/silver/fact_match_odds.sql` (`9,880` rows, 1:1 with `silver.fact_match`, `0` score/date mismatches).
+  - DQ: added `DQ-031` (`dbt/tests/test_dq031_ds02_odds_coverage.sql` + `dbt/models/silver/schema.yml`) enforcing 100% DS-02 coverage and score/date parity with DS-01 (`PASS=80 WARN=3 ERROR=0`).
+  - Gold: enriched `dbt/models/gold/bq1_match_outliers.sql` additively (preserving all 24 existing 4-axis columns and `139` on-pitch multi-axis count unchanged) with `scoreline`, `referee_name`, `is_derby`, `crowd_regime`, and the 5th `DS-02` market-upset axis (`implied_prob_*`, `upset_surprisal`, `z_upset`, `is_upset_outlier`, `axes_flagged_5`, `is_multi_axis_5`, `is_stat_and_upset_outlier`, `multi_axis_score_5`, deterministic `outlier_rank_5`, `outlier_reason_5`).
+  - BI & Contracts: updated `contracts/{datasets,serving,dq-rules}.yaml`, `docs/02-data-layer/data-model.md`, `docs/04-dashboard/{spec,query-needs}.md`, `tests/transform/`, `tests/bi/test_bq1_dashboard.py`, and upgraded `bi/superset/product/bq1_match_outliers/` to 14 charts & 8 native filters featuring `On-Pitch Score (DS-01) vs. Market Upset (DS-02)` and the 5-axis Top-15 heatmap.
+- Impact: Additive interface extension on `gold.bq1_match_outliers`; all existing `REQ-01`/`REQ-02`/`DQ-010`/`DQ-016`/`DQ-027` checks remain green while BQ-1 now combines `DS-01` and `DS-02` across all 26 seasons.
+
 ## ✨ 2026-12-06 · data engineering v0.6.0 · MINOR
 - Changes:
   - `DS-08` ingestion: `pipelines/ingestion/ingest_wiki_managers.py` → `bronze.wiki_manager_changes`; `make fetch-data` fetches the pinned pages by `oldid`; new env var `WIKI_USER_AGENT` (`.env.example`); Dagster asset `bronze_wiki_manager_changes` in `season_refresh_job`; `beautifulsoup4`, `lxml`, `pandas` in `infra/dagster/Dockerfile` (`make up` rebuilds the image). `fetch_data.py` checks each page's `wgRevisionId`, re-downloads a stale cached page and fails with fewer than `26` pins; `make fetch-data` loads `.env`. A season whose pinned revision changes is appended again. Dagster `bronze_zenodo_epl_matches` now raises when ingestion fails.

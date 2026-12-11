@@ -10,7 +10,9 @@ from pipelines.common.telemetry import record_pipeline_run
 
 MANAGED_TABLES = [
     ("bronze", "zenodo_epl_matches_raw"),
+    ("bronze", "football_data_odds_raw"),
     ("silver", "fact_match"),
+    ("silver", "fact_match_odds"),
     ("silver", "fact_team_match"),
     ("silver", "fact_team_season_summary"),
     ("gold", "bq1_match_outliers"),

@@ -148,3 +148,44 @@ models:
         tests: [not_null]
       - name: team_id
         tests: [not_null]
+
+  - name: fact_match_odds
+    columns:
+      - name: match_id
+        tests:
+          - unique:
+              config: &dq031_cfg {severity: error, meta: {dq_id: DQ-031}}
+          - not_null:
+              config: *dq031_cfg
+          - relationships:
+              to: ref('fact_match')
+              field: match_id
+              config: *dq031_cfg
+      - name: odds_source
+        tests:
+          - not_null:
+              config: *dq031_cfg
+      - name: implied_prob_actual
+        tests:
+          - not_null:
+              config: *dq031_cfg
+      - name: upset_surprisal
+        tests:
+          - not_null:
+              config: *dq031_cfg
+      - name: score_matches_ds01
+        tests:
+          - accepted_values:
+              values: [true]
+              quote: false
+              config: *dq031_cfg
+      - name: date_matches_ds01
+        tests:
+          - accepted_values:
+              values: [true]
+              quote: false
+              config: *dq031_cfg
+      - name: _source_id
+        tests:
+          - not_null:
+              config: *dq031_cfg

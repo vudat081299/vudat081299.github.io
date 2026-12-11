@@ -1,0 +1,20 @@
+slice_name: Outlier Share (%)
+description: Share of matches in the active selection flagged on two or more of the 5 stats (26-season average 1.75%).
+viz_type: big_number_total
+params:
+  viz_type: big_number_total
+  metric:
+    expressionType: SQL
+    sqlExpression: ROUND(100.0 * SUM(CASE WHEN is_multi_axis_5 THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0), 2)
+    label: Outlier Share (%)
+    hasCustomLabel: true
+    optionName: metric_multi_axis_rate_kpi
+  adhoc_filters: []
+  subheader: 'of selected matches (avg 1.75%)'
+  header_font_size: 0.4
+  subheader_font_size: 0.15
+  y_axis_format: '.2f'
+cache_timeout: null
+uuid: b1000002-e910-4b10-a002-000000000103
+dataset_uuid: b1000001-e910-4b10-a001-000000000001
+version: 1.0.0

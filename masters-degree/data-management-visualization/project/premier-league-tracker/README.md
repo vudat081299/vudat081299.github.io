@@ -69,8 +69,11 @@ flowchart LR
 ## 🚀 Quickstart
 
 ```bash
-cp .env.example .env
-make help
+cp .env.example .env          # set passwords + WIKI_USER_AGENT for DS-08
+make up                       # start MinIO, Postgres, Polaris, Dagster, Superset
+make fetch-data               # download DS-01..DS-06, DS-08 into data/raw/
+make ingest-bronze            # validate & load Bronze tables into Polaris
+make transform                # dbt Silver/Gold + BQ-3 CUSUM + WAP gate promote
+make test-all                 # run ingestion, transform, analytics, BI tests
+make down                     # stop stack (volumes preserved)
 ```
-
-Stack and batch run (`make up`, `make fetch-data`, `make ingest-bronze`, `make transform`, `make down`): [`docs/02-data-layer/BE-handoff.md`](docs/02-data-layer/BE-handoff.md), section *How to run*.

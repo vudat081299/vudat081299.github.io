@@ -1,0 +1,27 @@
+table_name: dataset_meta
+schema: gold
+main_dttm_col: last_updated_ts
+description: Gold dataset freshness, season coverage, and active data-quality caveats (serves header badges)
+sql: null
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: b1000001-e910-4b10-a001-000000000002
+database_uuid: 39b913e8-f9c7-486b-9aed-f64624a25f00
+version: 1.0.0
+metrics:
+- metric_name: count
+  verbose_name: COUNT(*)
+  metric_type: count
+  expression: COUNT(*)
+columns:
+- {column_name: table_name, verbose_name: Dataset, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: last_updated_ts, verbose_name: Last Updated (UTC), type: TIMESTAMP, groupby: true, filterable: true, is_dttm: true}
+- {column_name: row_count, verbose_name: Rows, type: BIGINT, groupby: false, filterable: true, is_dttm: false}
+- {column_name: seasons_covered, verbose_name: Seasons Covered, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: xg_non_null_pct, verbose_name: Raw xG Non-Null (%), type: DOUBLE, groupby: false, filterable: true, is_dttm: false}
+- {column_name: active_caveats, verbose_name: Active Caveats, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}

@@ -135,8 +135,8 @@ def test_record_dbt_run_telemetry_rows_and_failed_model(tmp_path: Path):
         " FROM ops.pipeline_runs ORDER BY dataset"
     ).fetchall()
     assert rows == [
-        ("silver.fact_match", "silver", "DS-01,DS-08", "success", 4, 3, 0, None),  # records_in = Bronze rows
-        ("silver.fact_team_match", "silver", "DS-01,DS-08", "failed", 0, 0, 0, "Binder Error: column x not found"),
+        ("silver.fact_match", "silver", "DS-01,DS-02,DS-08", "success", 4, 3, 0, None),  # records_in = Bronze rows
+        ("silver.fact_team_match", "silver", "DS-01,DS-02,DS-08", "failed", 0, 0, 0, "Binder Error: column x not found"),
     ]
 
 

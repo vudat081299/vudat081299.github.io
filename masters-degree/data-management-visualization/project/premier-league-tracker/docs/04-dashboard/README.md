@@ -1,20 +1,20 @@
 # 📊 04 · Product Dashboard (Apache Superset)
 
-Builds **Apache Superset** dashboards over `gold.*` Iceberg tables for league overview, rolling form (`UC-01`), and anomalies (`UC-02`).
+Builds **Apache Superset** product dashboards over read-only `gold.*` Iceberg marts (`svc_bi`) answering the four match-level Business Questions (`BQ-1` Match Outliers, `BQ-2` Referee ANOM, `BQ-3` Team/Manager CUSUM, `BQ-4` Home Advantage SPRT).
 
 ## 📦 Artifacts
 ```text
 docs/04-dashboard/
 ├── AGENTS.md             # Domain scope, I/O, rules, DoD
-├── spec.md               # DB-01 — pages, charts, metrics, views, caveats
+├── spec.md               # DB-01 — 4-BQ pages, charts, views, caveats
 └── query-needs.md        # DB-02 — SQL filters, aggregations, latency targets
 
-bi/superset/product/      # DB-03 — exported Superset dashboard YAML/ZIP bundles
-tests/bi/                 # Serving SQL & read-only RBAC smoke tests
+bi/superset/product/      # DB-03 — auto-imported Superset YAML bundles (bq1_match_outliers active)
+tests/bi/                 # Serving SQL, bundle integrity, and svc_bi RBAC smoke tests
 ```
 
 ## 🐾 Workflow
-1. Map charts in `spec.md` (question → `M-xxx` → `gold.*` view → `L-xx` caveat).
-2. Log missing filters or views in `query-needs.md` for `contracts/serving.yaml`.
-3. Build dashboards against read-only `gold.*` (`svc_bi`) and export bundles to `bi/superset/product/`.
-4. Pass `tests/bi/` smoke tests and review against `docs/01-problem-framing/problem-statement.md`.
+1. Map charts in `spec.md` (question → `gold.*` view → visual encoding → `DQI-xx` / `L-xx` caveat).
+2. Declare serving queries and filters in `query-needs.md` aligned to `contracts/serving.yaml`.
+3. Build version-controlled YAML bundles under `bi/superset/product/<bundle>/` using the shared `EPL Lakehouse (svc_bi)` database and `gold.dataset_meta` header disclosure.
+4. Verify Superset auto-import, live chart execution, and `make test-bi`.

@@ -38,8 +38,29 @@ views:
       - is_multi_axis_outlier
       - outlier_rank
       - outlier_reason
+      - home_goals
+      - away_goals
+      - scoreline
+      - referee_name
+      - is_derby
+      - crowd_regime
+      - odds_source  # DS-02 consensus priority: Avg > BbAv > B365 > WH > IW > ...
+      - implied_prob_home
+      - implied_prob_draw
+      - implied_prob_away
+      - implied_prob_actual
+      - upset_surprisal  # -log2(implied_prob_actual) in bits
+      - is_underdog_win
+      - z_upset  # within-season Z-score of upset_surprisal (DS-02)
+      - is_upset_outlier
+      - axes_flagged_5  # 4 on-pitch axes + DS-02 market_upset (0..5)
+      - is_multi_axis_5
+      - is_stat_and_upset_outlier
+      - multi_axis_score_5
+      - outlier_rank_5
+      - outlier_reason_5
     serves: [BQ-1]
-    status: draft
+    status: active
 
   - name: gold.bq2_referee_anom
     phase: 1

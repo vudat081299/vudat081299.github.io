@@ -1,0 +1,55 @@
+slice_name: On-Pitch Score (DS-01) vs. Market Upset (DS-02)
+description: Compares 4-axis on-pitch RMS score (DS-01 Zenodo) against within-season market upset Z-score (DS-02 Football-Data odds) across all 412 multi-axis or market-upset matches.
+viz_type: bubble_v2
+params:
+  viz_type: bubble_v2
+  series: cross_source_group
+  entity: match_label
+  x:
+    expressionType: SIMPLE
+    column: {column_name: multi_axis_score}
+    aggregate: AVG
+    label: 4-Axis On-Pitch RMS Score (DS-01)
+    hasCustomLabel: true
+    optionName: metric_avg_onpitch_score
+  y:
+    expressionType: SIMPLE
+    column: {column_name: z_upset}
+    aggregate: AVG
+    label: Market Upset Z-Score (DS-02; flag z >= 2.0)
+    hasCustomLabel: true
+    optionName: metric_avg_z_upset
+  size:
+    expressionType: SIMPLE
+    column: {column_name: multi_axis_score_5}
+    aggregate: AVG
+    label: 5-Axis RMS Score
+    hasCustomLabel: true
+    optionName: metric_avg_score_5
+  adhoc_filters:
+  - clause: WHERE
+    expressionType: SQL
+    sqlExpression: is_multi_axis_5 = TRUE OR is_upset_outlier = TRUE
+    filterOptionName: filter_cross_source_bubble
+    isExtra: false
+    isNew: false
+  order_desc: true
+  row_limit: 500
+  show_legend: true
+  legendType: plain
+  legendOrientation: top
+  max_bubble_size: '24'
+  tooltipSizeFormat: '.2f'
+  opacity: 0.78
+  x_axis_title: '4-Axis On-Pitch Score (DS-01)'
+  x_axis_title_margin: 35
+  xAxisFormat: '.2f'
+  y_axis_title: 'Market Upset Z-Score (DS-02, z >= 2.0)'
+  y_axis_title_margin: 40
+  y_axis_format: '.2f'
+  truncateXAxis: false
+  y_axis_bounds: [null, null]
+cache_timeout: null
+uuid: b1000002-e910-4b10-a002-000000000115
+dataset_uuid: b1000001-e910-4b10-a001-000000000001
+version: 1.0.0

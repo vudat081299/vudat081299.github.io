@@ -1,0 +1,15 @@
+slice_name: 5-Axis Outliers
+description: Matches flagged on 2 or more of the 5 within-season stats (Goals, Shots on Target, Weighted Cards, Fouls, and DS-02 Market Upset).
+viz_type: big_number_total
+params:
+  viz_type: big_number_total
+  metric: multi_axis_5_count
+  adhoc_filters: []
+  subheader: flagged on 2+ of 5 stats
+  header_font_size: 0.4
+  subheader_font_size: 0.15
+  y_axis_format: ',d'
+cache_timeout: null
+uuid: b1000002-e910-4b10-a002-000000000102
+dataset_uuid: b1000001-e910-4b10-a001-000000000001
+version: 1.0.0

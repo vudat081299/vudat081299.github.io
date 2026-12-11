@@ -1,0 +1,30 @@
+slice_name: Top 12 Clubs in 5-Axis Outliers
+description: Top 12 clubs by appearances in 5-axis outlier matches across 26 seasons (DS-01 + DS-02), split by Goals or Shots, Cards, and Includes Market Upset.
+viz_type: echarts_timeseries_bar
+params:
+  viz_type: echarts_timeseries_bar
+  x_axis: club_label
+  x_axis_sort_series: sum
+  x_axis_sort_series_ascending: true
+  metrics:
+  - total_freak_matches
+  groupby:
+  - chaos_type
+  adhoc_filters: []
+  orientation: horizontal
+  stack: Stack
+  row_limit: 100
+  truncate_metric: true
+  show_legend: true
+  legendType: scroll
+  legendOrientation: top
+  y_axis_title: 5-Axis Outliers
+  y_axis_title_margin: 30
+  y_axis_format: ',d'
+  rich_tooltip: true
+  show_value: true
+  zoomable: false
+cache_timeout: null
+uuid: b1000002-e910-4b10-a002-000000000111
+dataset_uuid: b1000001-e910-4b10-a001-000000000004
+version: 1.0.0

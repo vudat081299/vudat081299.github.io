@@ -1,0 +1,47 @@
+table_name: bq1_top15_axes_heatmap
+schema: gold
+main_dttm_col: null
+description: Unpivoted 5-axis Z-scores (DS-01 on-pitch stats + DS-02 market upset) for the top 15 matches in gold.bq1_match_outliers
+sql: |-
+  WITH top15 AS (
+    SELECT
+      LPAD(CAST(outlier_rank_5 AS VARCHAR), 2, '0')
+        || ' · ' || home_team_name || ' ' || scoreline || ' ' || away_team_name
+        || ' (' || season_id || ')' AS match_rank_label,
+      z_goals,
+      z_shots_xg,
+      z_cards,
+      z_fouls,
+      z_upset
+    FROM gold.bq1_match_outliers
+    ORDER BY outlier_rank_5 ASC
+    LIMIT 15
+  )
+  SELECT match_rank_label, '1 · Goals' AS axis_name, ROUND(z_goals, 2) AS z_value FROM top15
+  UNION ALL
+  SELECT match_rank_label, '2 · SoT' AS axis_name, ROUND(z_shots_xg, 2) AS z_value FROM top15
+  UNION ALL
+  SELECT match_rank_label, '3 · Cards' AS axis_name, ROUND(z_cards, 2) AS z_value FROM top15
+  UNION ALL
+  SELECT match_rank_label, '4 · Fouls' AS axis_name, ROUND(z_fouls, 2) AS z_value FROM top15
+  UNION ALL
+  SELECT match_rank_label, '5 · Upset' AS axis_name, ROUND(z_upset, 2) AS z_value FROM top15
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: b1000001-e910-4b10-a001-000000000003
+database_uuid: 39b913e8-f9c7-486b-9aed-f64624a25f00
+version: 1.0.0
+metrics:
+- metric_name: avg_z_value
+  verbose_name: Z-Score (within season)
+  metric_type: null
+  expression: ROUND(AVG(z_value), 2)
+columns:
+- {column_name: match_rank_label, verbose_name: Ranked Match, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: axis_name, verbose_name: Stat Axis, type: VARCHAR, groupby: true, filterable: true, is_dttm: false}
+- {column_name: z_value, verbose_name: Z-Score, type: DOUBLE, groupby: false, filterable: true, is_dttm: false}
