@@ -121,7 +121,35 @@
       transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
     }
     .ma-input:focus { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px var(--accent-soft); }
-    select.ma-input { padding-right: var(--s2); }
+
+    /* Ô CHỌN TỰ VẼ: nút mở giống .ma-input, danh sách kiểu .ma-menu của md-annotate; buildControls() dựng, selectControl() điều khiển. */
+    .ma-select { position: relative; }
+    .ma-select__btn {
+      display: flex; align-items: center; justify-content: space-between; gap: var(--s2);
+      padding: 0 var(--s2) 0 var(--s3); text-align: left; cursor: pointer;
+    }
+    .ma-select__btn > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ma-select__btn svg { flex: none; width: 16px; height: 16px; margin-right: var(--s1); color: var(--ink-3); transition: transform var(--dur) var(--ease); }
+    .ma-select__btn[aria-expanded=true] { border-color: var(--ring); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .ma-select__btn[aria-expanded=true] svg { transform: rotate(180deg); }
+    @media (hover: hover) { .ma-select__btn:hover { border-color: var(--ink-4); } }
+    .ma-select__list {
+      position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + var(--s1)); margin: 0; padding: var(--s1);
+      display: none; flex-direction: column; gap: 1px; list-style: none;
+      max-height: min(50vh, 320px); overflow: auto; overscroll-behavior: contain;
+      background: var(--surface); border-radius: var(--r); box-shadow: var(--shadow-pop); outline: 1px solid var(--line); outline-offset: -1px;
+    }
+    .ma-select.is-open .ma-select__list { display: flex; }
+    .ma-select.is-up .ma-select__list { top: auto; bottom: calc(100% + var(--s1)); }
+    .ma-select__opt {
+      display: flex; align-items: center; gap: var(--s2); min-height: var(--h-sm); padding: var(--s1) var(--s2);
+      border-radius: var(--r-sm); font-size: var(--fs-md); line-height: var(--lh-tight); color: var(--ink-2); cursor: pointer;
+    }
+    .ma-select__opt > span { flex: 1; min-width: 0; }
+    .ma-select__opt svg { flex: none; width: 14px; height: 14px; color: var(--accent); visibility: hidden; }
+    .ma-select__opt[aria-selected=true] { color: var(--ink); font-weight: 600; }
+    .ma-select__opt[aria-selected=true] svg { visibility: visible; }
+    .ma-select__opt.is-active { background: var(--chip); color: var(--ink); }
     .ma-check { display: flex; align-items: center; gap: var(--s3); min-height: var(--h); font-size: var(--fs-md); color: var(--ink-2); cursor: pointer; }
     .ma-check input[type=checkbox] {
       -webkit-appearance: none; appearance: none; flex: none; width: 14px; height: 14px; margin: 0;
@@ -3385,6 +3413,81 @@
       if (id === 'combinatorics') limitSlider('k', Math.min(countingMax, state.n));
       if (id === 'validation-resampling') limitSlider('fold', state.mode === 'kfold' ? 4 : 3);
     }
+    // Custom select: a button showing the choice and a listbox under it (above it when the page has no room below).
+    // Keys: Enter, Space or ↓ open; ↑ ↓ Home End move; Enter or Space pick; Esc or Tab close.
+    const CHEVRON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>';
+    function selectControl(spec, id) {
+      const entries = Object.entries(spec.choices);
+      const button = node('button', null, { id, type: 'button', class: 'ma-input ma-select__btn', 'aria-haspopup': 'listbox', 'aria-expanded': 'false', 'aria-controls': id + '-list' });
+      const current = node('span');
+      button.append(current);
+      button.insertAdjacentHTML('beforeend', CHEVRON);
+      const list = node('ul', null, { id: id + '-list', class: 'ma-select__list', role: 'listbox', tabindex: '-1', 'aria-labelledby': id });
+      const options = entries.map(([value, text], index) => {
+        const option = node('li', null, { id: id + '-' + index, role: 'option', class: 'ma-select__opt', 'aria-selected': 'false' });
+        option.append(node('span', text));
+        option.insertAdjacentHTML('beforeend', TICK);
+        option.addEventListener('pointermove', () => activate(index));
+        option.addEventListener('click', () => { pick(index); close(true); });
+        return option;
+      });
+      list.append(...options);
+      let active = 0;
+      const wrapper = () => button.parentElement;
+      const isOpen = () => wrapper().classList.contains('is-open');
+      function show(index) {
+        entries.forEach((_, i) => options[i].setAttribute('aria-selected', String(i === index)));
+        current.replaceChildren(marked(entries[index][1]));
+      }
+      function activate(index) {
+        active = Math.max(0, Math.min(entries.length - 1, index));
+        options.forEach((option, i) => option.classList.toggle('is-active', i === active));
+        list.setAttribute('aria-activedescendant', options[active].id);
+        options[active].scrollIntoView({ block: 'nearest' });
+      }
+      function pick(index) {
+        show(index);
+        if (state[spec.key] === entries[index][0]) return;
+        state[spec.key] = entries[index][0];
+        updateAvailableControls();
+        frameRender();
+      }
+      function open() {
+        if (button.disabled) return;
+        const below = innerHeight - button.getBoundingClientRect().bottom;
+        wrapper().classList.toggle('is-up', below < Math.min(320, 44 * entries.length + 16) && button.getBoundingClientRect().top > below);
+        wrapper().classList.add('is-open');
+        button.setAttribute('aria-expanded', 'true');
+        activate(entries.findIndex(([value]) => value === state[spec.key]));
+        list.focus({ preventScroll: true });
+        document.addEventListener('pointerdown', outside, true);
+      }
+      function close(refocus) {
+        if (!isOpen()) return;
+        wrapper().classList.remove('is-open');
+        button.setAttribute('aria-expanded', 'false');
+        document.removeEventListener('pointerdown', outside, true);
+        if (refocus) button.focus();
+      }
+      function outside(event) {
+        if (!wrapper().contains(event.target)) close(false);
+      }
+      button.addEventListener('click', () => (isOpen() ? close(true) : open()));
+      button.addEventListener('keydown', event => {
+        if (['ArrowDown', 'ArrowUp'].includes(event.key)) { event.preventDefault(); open(); }
+      });
+      list.addEventListener('keydown', event => {
+        const moves = { ArrowDown: active + 1, ArrowUp: active - 1, Home: 0, End: entries.length - 1 };
+        if (event.key in moves) { event.preventDefault(); activate(moves[event.key]); }
+        else if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); pick(active); close(true); }
+        else if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); close(true); }
+        else if (event.key === 'Tab') close(false);
+      });
+      list.addEventListener('focusout', event => { if (!wrapper().contains(event.relatedTarget)) close(false); });
+      show(Math.max(0, entries.findIndex(([value]) => value === spec.value)));
+      return [button, list];
+    }
     function buildControls(lab) {
       state = Object.fromEntries(lab.controls.map(spec => [spec.key, spec.value]));
       const controls = lab.controls.map(spec => {
@@ -3399,7 +3502,12 @@
         const wrapper = node('div', null, { class: 'control' });
         const id = 'parameter-' + spec.key;
         const label = node('label', spec.label, { for: id });
-        const input = node(spec.type === 'slider' ? 'input' : 'select', null, { id, class: spec.type === 'slider' ? 'ma-range' : 'ma-input' });
+        if (spec.type === 'select') {
+          wrapper.classList.add('ma-select');
+          wrapper.append(label, ...selectControl(spec, id));
+          return wrapper;
+        }
+        const input = node('input', null, { id, class: 'ma-range' });
         let output;
         if (spec.type === 'slider') {
           input.type = 'range';
@@ -3409,12 +3517,10 @@
           output = node('output', spec.format(spec.value), { for: id, class: 'mono', 'aria-hidden': 'true' });
           label.append(output);
           input.setAttribute('aria-valuetext', output.textContent);
-        } else {
-          input.append(...Object.entries(spec.choices).map(([value, text]) => node('option', text, { value })));
         }
         input.value = spec.value;
-        input.addEventListener(spec.type === 'slider' ? 'input' : 'change', () => {
-          state[spec.key] = spec.type === 'slider' ? input.valueAsNumber : input.value;
+        input.addEventListener('input', () => {
+          state[spec.key] = input.valueAsNumber;
           if (output) {
             output.value = spec.format(state[spec.key]);
             input.setAttribute('aria-valuetext', output.value);
