@@ -19,22 +19,53 @@ const assert = require('node:assert/strict');
 const chapters = PS_LESSONS;
 const lessons = chapters.flatMap(chapter => chapter.lessons);
 assert.deepEqual(lessons.map(lesson => lesson.id).sort(), Object.keys(labs).sort());
+// Lesson text may hold math as $…$; formula entries and formulas[].tex are TeX alone.
+const DIACRITIC = /[À-ɏḀ-ỿ]/u;
+function checkTex(tex, where) {
+  assert.ok(!tex.includes('$'), where + ': TeX chứa $: ' + tex);
+  let depth = 0;
+  for (const char of tex.replace(/\\[{}]/g, '')) {
+    depth += char === '{' ? 1 : char === '}' ? -1 : 0;
+    assert.ok(depth >= 0, where + ': ngoặc nhọn lệch: ' + tex);
+  }
+  assert.equal(depth, 0, where + ': ngoặc nhọn lệch: ' + tex);
+  // A bare % starts a TeX comment and hides the rest of the formula.
+  assert.doesNotMatch(tex, /(^|[^\\])%/, where + ': % phải viết \\%: ' + tex);
+  // Words go in \text{…}: a bare Vietnamese letter in math is set as an italic variable.
+  const bare = tex.replace(/\\(?:text|mathrm|operatorname)\{[^{}]*\}/g, '');
+  assert.doesNotMatch(bare, DIACRITIC, where + ': chữ tiếng Việt ngoài \\text{}: ' + tex);
+}
+function checkText(text, where) {
+  assert.equal((text.match(/\$/g) || []).length % 2, 0, where + ': $ lẻ: ' + text);
+  for (const part of text.split(MATH_SPLIT)) if (/^\$[^$]+\$$/.test(part)) checkTex(part.slice(1, -1), where);
+}
+const TEXT_FIELDS = ['brief', 'line', 'problem', 'explain', 'example', 'read', 'try', 'use', 'question', 'answer'];
 for (const lesson of lessons) {
   // A text field is a string or a list of strings.
   const filled = value => (Array.isArray(value) ? value.length && value.every(filled) : typeof value === 'string' && value.trim());
-  for (const field of ['name', 'vi', 'brief', 'line', 'problem', 'read', 'try', 'explain', 'example', 'detail', 'use', 'question', 'answer']) assert.ok(filled(lesson[field]), lesson.id + ' ' + field);
-  assert.ok(typeof lesson.formula === 'string' || filled(lesson.formula), lesson.id + ' formula');
+  for (const field of ['name', 'vi', ...TEXT_FIELDS]) assert.ok(filled(lesson[field]), lesson.id + ' ' + field);
+  assert.ok(filled(lesson.formula), lesson.id + ' formula');
+  assert.ok(Array.isArray(lesson.concepts) && lesson.concepts.length, lesson.id + ' concepts');
+  assert.ok(Array.isArray(lesson.formulas) && lesson.formulas.length, lesson.id + ' formulas');
+  for (const { term, text } of lesson.concepts) assert.ok(filled(term) && filled(text), lesson.id + ' concepts');
+  for (const { tex, text } of lesson.formulas) assert.ok(filled(tex) && filled(text), lesson.id + ' formulas');
+  assert.equal(lesson.detail, undefined, lesson.id + ': detail đã tách thành concepts và formulas');
+  for (const tex of [].concat(lesson.formula, lesson.formulas.map(f => f.tex))) checkTex(tex, lesson.id);
+  const texts = [];
+  for (const field of TEXT_FIELDS) for (const text of [].concat(lesson[field])) texts.push([field, text]);
+  for (const { term, text } of lesson.concepts) for (const t of [term].concat(text)) texts.push(['concepts', t]);
+  for (const { text } of lesson.formulas) for (const t of [].concat(text)) texts.push(['formulas', t]);
+  for (const [field, text] of texts) checkText(text, lesson.id + ' ' + field);
   // The outside view stays short: context and key idea fit in a glance.
-  assert.ok(lesson.brief.length <= 200, lesson.id + ' brief dài ' + lesson.brief.length);
-  assert.ok(lesson.line.length <= 180, lesson.id + ' line dài ' + lesson.line.length);
+  assert.ok(plainText(lesson.brief).length <= 200, lesson.id + ' brief dài ' + plainText(lesson.brief).length);
+  assert.ok(plainText(lesson.line).length <= 180, lesson.id + ' line dài ' + plainText(lesson.line).length);
   // No sentence is printed twice: the detail panel adds to the outside view, never repeats it.
   const sentences = new Map();
-  for (const field of ['brief', 'line', 'formula', 'problem', 'read', 'try', 'explain', 'example', 'detail', 'use', 'answer']) {
-    for (const text of [].concat(lesson[field])) {
-      for (const sentence of text.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s.length > 30)) {
-        assert.ok(!sentences.has(sentence) || sentences.get(sentence) === field, lesson.id + ': câu lặp ở ' + sentences.get(sentence) + ' và ' + field + ': ' + sentence);
-        sentences.set(sentence, field);
-      }
+  for (const [field, text] of texts) {
+    if (field === 'question') continue;
+    for (const sentence of plainText(text).split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s.length > 30)) {
+      assert.ok(!sentences.has(sentence) || sentences.get(sentence) === field, lesson.id + ': câu lặp ở ' + sentences.get(sentence) + ' và ' + field + ': ' + sentence);
+      sentences.set(sentence, field);
     }
   }
 }

@@ -198,9 +198,12 @@ Tín hiệu hành động gắn nhãn độ tin, nói rõ giới hạn; số hi�
 ## PAGES-026 · probability-statistics: bên ngoài để ôn, chi tiết để học
 08/12/2026 · `pages/probability-statistics.html`, `pages/data/probability-statistics.json`
 
-Ngoại lệ của REPO-026 cho trang này. Bên ngoài mỗi bài chỉ có bối cảnh 1–2 câu, biểu đồ, ý chính và công
-thức: đủ cho người đã biết vào ôn, và đủ ngữ cảnh để người mới hiểu biểu đồ nói gì. Bài toán đầy đủ, cách
-đọc, thử, giải thích, ví dụ tính tay, điều kiện và ứng dụng nằm trong Details; câu tự kiểm mở riêng ở Self-check.
+Ngoại lệ của REPO-026 cho trang này. Bên ngoài mỗi bài chỉ có bối cảnh 1–2 câu (tình huống và câu hỏi bài trả
+lời), biểu đồ, ý chính và công thức: đủ cho người đã biết vào ôn, và đủ ngữ cảnh để người mới hiểu biểu đồ nói gì.
+Ý chính nói bản thân khái niệm (nó là gì, điều cốt lõi), không nói một hệ quả riêng của demo.
+Details theo thứ tự: bài toán, khái niệm (định nghĩa từng thuật ngữ và ký hiệu), vì sao, công thức (giải thích từng
+ký hiệu và điều kiện), ví dụ tính tay, đọc biểu đồ, thử, ứng dụng. Câu tự kiểm mở riêng ở Self-check.
+Công thức viết bằng ký hiệu toán (TeX, KaTeX vẽ), không viết thành chữ thường.
 Cả hai là lớp phủ: hiện đè lên trang, không làm dịch bố cục, đóng bằng nút × hoặc bấm lớp phủ phía sau.
 Mặc định là tấm đáy trồi từ dưới lên: cao theo nội dung, tối đa 90% màn hình (không chạm đỉnh), cuộn bên trong,
 rộng khoảng 50–60% màn hình máy tính. Nội dung ngắn không đáng một tấm đáy thì mở thành hộp giữa màn hình.

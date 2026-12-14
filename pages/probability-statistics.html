@@ -21,6 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Be+Vietnam+Pro:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer id="katex-js" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <style>
     /* TOKEN: chép từ md-annotate/css/tokens.css (màu, chữ, khoảng, bo, cao, chuyển động), thêm bảng màu biểu đồ (--c-*)
        và kích thước riêng của trang. Một màu xanh giao diện: --accent, không làm chữ trên nền sáng. */
@@ -269,11 +271,24 @@
     .notice { color: var(--ink-2); padding-bottom: 48px; }
 
     /* PHẦN ÔN: ý chính và công thức dưới biểu đồ; chân bài */
-    .recall { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--s3); margin-top: var(--s4); }
+    .recall { display: grid; gap: var(--s3); margin-top: var(--s4); }
     .recall section { min-width: 0; padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); }
     .recall h3 { margin-bottom: var(--s1); }
     .recall p { margin: 0; font-weight: 600; }
-    .formula { display: grid; gap: 3px; font: 500 var(--fs-md)/1.5 var(--mono); overflow-wrap: anywhere; }
+    .formula { display: grid; gap: var(--s2); }
+
+    /* CÔNG THỨC: KaTeX vẽ $…$ trong câu và từng dòng công thức; công thức dài cuộn ngang trong khối của nó. */
+    .math .katex { font-size: 1.08em; }
+    .math .katex .mord.text { font-family: var(--sans); }
+    .math--display { overflow-x: auto; overflow-y: hidden; padding-block: 2px; }
+    .math--display .katex .base { margin-block: .3em; }
+    .formulas__item { display: grid; gap: var(--s2); padding-block: var(--s3); border-top: 1px solid var(--line); }
+    .formulas__item:first-child { padding-top: 0; border-top: 0; }
+    .formulas__item p { margin: 0; }
+    .concepts { display: grid; gap: var(--s1) 0; margin: 0; }
+    .concepts dt { font-weight: 600; color: var(--ink); }
+    .concepts dt:not(:first-child) { margin-top: var(--s2); }
+    .concepts dd { margin: 0; color: var(--ink-2); }
 
     /* Dấu gạch và dấu mũ trên một chữ (x̄, p̂, θ̂): font đặt dấu ghép lệch khỏi chữ, nên CSS vẽ dấu, marked() bọc chữ. */
     .acc { position: relative; display: inline-block; line-height: 1; }
@@ -389,7 +404,7 @@
     <div class="wrap hero">
       <p class="ma-label eyebrow" lang="en">Data &amp; AI / Visual Lab</p>
       <h1 lang="en">Probability &amp; Statistics</h1>
-      <p>Mỗi bài là một biểu đồ kéo thử, kèm bối cảnh ngắn, ý chính và công thức để ôn. Bài toán đầy đủ, cách đọc, giải thích và ví dụ tính tay nằm trong <span lang="en">Details</span>; câu hỏi ôn nằm ở <span lang="en">Self-check</span>.</p>
+      <p>Mỗi bài là một biểu đồ kéo thử, kèm bối cảnh ngắn, ý chính và công thức để ôn. Bài toán, khái niệm, giải thích từng công thức và ví dụ tính tay nằm trong <span lang="en">Details</span>; câu hỏi ôn nằm ở <span lang="en">Self-check</span>.</p>
       <div class="course-links mono" id="course-links" hidden>
         <span id="course-count"></span>
       </div>
@@ -463,11 +478,12 @@
       </div>
       <div class="ma-dlg__b lesson-text">
         <section class="problem" aria-labelledby="problem-title"><h3 id="problem-title">Bài toán</h3><div id="problem"></div></section>
+        <section class="block" aria-labelledby="concepts-title"><h3 id="concepts-title">Khái niệm</h3><dl class="concepts" id="concepts"></dl></section>
+        <section class="block" aria-labelledby="explain-title"><h3 id="explain-title">Vì sao</h3><div id="explain"></div></section>
+        <section class="block" aria-labelledby="formulas-title"><h3 id="formulas-title">Công thức, từng ký hiệu</h3><div class="formulas" id="formulas"></div></section>
+        <section class="block example" aria-labelledby="example-title"><h3 id="example-title">Ví dụ tính tay</h3><ol id="example"></ol></section>
         <section class="block" aria-labelledby="read-title"><h3 id="read-title">Đọc biểu đồ</h3><ul id="read"></ul></section>
         <section class="block" aria-labelledby="try-title"><h3 id="try-title">Thử</h3><ol id="try"></ol></section>
-        <section class="block" aria-labelledby="explain-title"><h3 id="explain-title">Giải thích</h3><div id="explain"></div></section>
-        <section class="block example" aria-labelledby="example-title"><h3 id="example-title">Ví dụ tính tay</h3><ol id="example"></ol></section>
-        <section class="block" aria-labelledby="detail-text-title"><h3 id="detail-text-title">Công thức và điều kiện</h3><div id="detail"></div></section>
         <section class="block" aria-labelledby="use-title"><h3 id="use-title">Dùng trong Data Science và ML</h3><div id="use"></div></section>
       </div>
     </div>
@@ -3330,6 +3346,49 @@
       }
     };
 
+    // Math in lesson text: $…$ inside a sentence, and each entry of `formula` is TeX on its own.
+    // KaTeX draws it; plainMath() is the text fallback (no network) and what the gate measures.
+    const MATH_SPLIT = /(\$[^$]+\$)/;
+    const TEX_MACROS = {
+      '\\E': '\\operatorname{E}', '\\Var': '\\operatorname{Var}', '\\Cov': '\\operatorname{Cov}',
+      '\\Corr': '\\operatorname{Corr}', '\\SD': '\\operatorname{SD}', '\\SE': '\\operatorname{SE}',
+      '\\logit': '\\operatorname{logit}',
+      // The bar of P(A | B) is set as a symbol, so a narrow screen never breaks a line inside P(…).
+      '\\mid': '\\;\\vert\\;'
+    };
+    // A Vietnamese decimal comma between digits must not get the list spacing TeX gives a comma.
+    const texSource = tex => tex.replace(/(\d),(?=\d)/g, '$1{,}');
+    const TEX_WORDS = {
+      cdot: '·', times: '×', mid: '|', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', approx: '≈',
+      sim: '~', to: '→', infty: '∞', sum: 'Σ', prod: 'Π', int: '∫', in: '∈', notin: '∉', cup: '∪', cap: '∩',
+      pm: '±', ldots: '…', dots: '…', cdots: '…', emptyset: '∅', varnothing: '∅', propto: '∝', partial: '∂',
+      alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Delta: 'Δ', epsilon: 'ε', varepsilon: 'ε', theta: 'θ',
+      lambda: 'λ', mu: 'μ', nu: 'ν', pi: 'π', rho: 'ρ', sigma: 'σ', Sigma: 'Σ', tau: 'τ', phi: 'φ', Phi: 'Φ',
+      chi: 'χ', omega: 'ω', Omega: 'Ω', quad: ' ', qquad: ' ', left: '', right: '', big: '', Big: '',
+      displaystyle: '', textstyle: '', limits: '', E: 'E', Var: 'Var', Cov: 'Cov', Corr: 'Corr', SD: 'SD', SE: 'SE', logit: 'logit'
+    };
+    function plainMath(tex) {
+      let text = tex;
+      const arg = '\\{([^{}]*)\\}';
+      for (let i = 0; i < 6; i++) {
+        text = text
+          .replace(new RegExp('\\\\[dt]?frac' + arg + arg, 'g'), '($1)/($2)')
+          .replace(new RegExp('\\\\[dt]?binom' + arg + arg, 'g'), 'C($1, $2)')
+          .replace(new RegExp('\\\\sqrt' + arg, 'g'), '√($1)')
+          .replace(new RegExp('\\\\(?:bar|overline)' + arg, 'g'), '$1̄')
+          .replace(new RegExp('\\\\(?:hat|widehat)' + arg, 'g'), '$1̂')
+          .replace(new RegExp('\\\\(?:text|mathrm|mathbf|mathit|operatorname|boldsymbol)' + arg, 'g'), '$1')
+          .replace(new RegExp('\\^' + arg, 'g'), '^($1)')
+          .replace(new RegExp('_' + arg, 'g'), '_$1');
+      }
+      return text
+        .replace(/\\([,;:! ])/g, ' ').replace(/\\([{}%$&#_])/g, '$1')
+        .replace(/\\([A-Za-z]+)/g, (all, word) => word in TEX_WORDS ? TEX_WORDS[word] : word)
+        .replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
+    }
+    // Lesson text with every $…$ turned into its plain reading.
+    const plainText = text => String(text).split(MATH_SPLIT).map(part => /^\$[^$]+\$$/.test(part) ? plainMath(part.slice(1, -1)) : part).join('');
+
     // Navigation, language tooltips, lesson text and the detail panel.
     const byId = id => document.getElementById(id);
     const canvas = byId('plot');
@@ -3346,8 +3405,30 @@
     // A bar or hat typed as a combining mark (x̄, p̂) floats beside the letter in the page fonts.
     // marked() wraps the letter so CSS draws the mark; screen readers get the original text.
     const MARKED = /(\S[\u0302\u0304])/u;
+    function mathNode(tex, display = false) {
+      const element = document.createElement(display ? 'div' : 'span');
+      element.className = display ? 'math math--display' : 'math';
+      if (window.katex) {
+        // Display formulas are set inline in \displaystyle: same size, but a long one can break after = or +.
+        // A brace label hangs below its line and would overlap the next one, so such a formula never breaks.
+        const source = display && /\\(?:under|over)brace/.test(tex) ? '{' + texSource(tex) + '}' : texSource(tex);
+        katex.render((display ? '\\displaystyle ' : '') + source, element, { throwOnError: false, strict: 'ignore', macros: { ...TEX_MACROS } });
+      } else {
+        element.append(accents(plainMath(tex)));
+      }
+      return element;
+    }
+    // Text with $…$ becomes text and math; a bar or hat outside math still gets its CSS mark.
     function marked(text) {
       const value = String(text);
+      if (!value.includes('$')) return accents(value);
+      const fragment = document.createDocumentFragment();
+      for (const part of value.split(MATH_SPLIT).filter(Boolean)) {
+        fragment.append(/^\$[^$]+\$$/.test(part) ? mathNode(part.slice(1, -1)) : accents(part));
+      }
+      return fragment;
+    }
+    function accents(value) {
       if (!MARKED.test(value)) return document.createTextNode(value);
       const fragment = document.createDocumentFragment();
       for (const part of value.split(MARKED).filter(Boolean)) {
@@ -3639,15 +3720,22 @@
       byId('brief').replaceChildren(marked(lesson.brief));
       byId('synopsis').replaceChildren(marked(lesson.line));
       const formula = asList(lesson.formula);
-      byId('formula').replaceChildren(...formula.map(text => node('div', text)));
+      byId('formula').replaceChildren(...formula.map(tex => mathNode(tex, true)));
       byId('formula-block').hidden = !formula.length;
       fillParagraphs('problem', lesson.problem);
-      fillItems('read', lesson.read);
-      fillItems('try', lesson.try);
+      byId('concepts').replaceChildren(...(lesson.concepts || []).flatMap(({ term, text }) => [node('dt', term), node('dd', text)]));
+      byId('concepts').closest('section').hidden = !(lesson.concepts || []).length;
       fillParagraphs('explain', lesson.explain);
       byId('explain').closest('section').hidden = !asList(lesson.explain).length;
+      byId('formulas').replaceChildren(...(lesson.formulas || []).map(({ tex, text }) => {
+        const item = node('div', null, { class: 'formulas__item' });
+        item.append(mathNode(tex, true), ...asList(text).map(line => node('p', line)));
+        return item;
+      }));
+      byId('formulas').closest('section').hidden = !(lesson.formulas || []).length;
       fillItems('example', lesson.example);
-      fillParagraphs('detail', lesson.detail);
+      fillItems('read', lesson.read);
+      fillItems('try', lesson.try);
       fillParagraphs('use', lesson.use);
       byId('question').replaceChildren(marked(lesson.question));
       fillParagraphs('answer-body', lesson.answer);
@@ -3780,10 +3868,19 @@
         notice.textContent = 'Mở trang qua HTTP. Tại thư mục gốc của repo, chạy python3 -m http.server rồi mở localhost:8000/pages/probability-statistics.html.';
         return;
       }
+      // KaTeX loads deferred; without it (offline) formulas fall back to plain text.
+      const script = byId('katex-js');
+      const mathReady = window.katex ? null : new Promise(resolve => {
+        script.addEventListener('load', resolve, { once: true });
+        script.addEventListener('error', resolve, { once: true });
+        setTimeout(resolve, 4000);
+      });
       try {
         const response = await fetch('data/probability-statistics.json');
         if (!response.ok) throw new Error('HTTP ' + response.status);
-        buildNavigation(await response.json());
+        const data = await response.json();
+        await mathReady;
+        buildNavigation(data);
         byId('path').open = !mobile.matches;
         byId('workspace').hidden = false;
         showLesson(Math.max(0, indexForHash(location.hash)));
