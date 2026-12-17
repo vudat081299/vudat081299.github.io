@@ -3,6 +3,7 @@
  * sách (#dlg-hand) có lối nhảy tới bên giao / bên nhận, phần Inputs / Outputs trong hộp sửa, hộp chọn đầu ra (#dlg-pick).
  * Logic thuần: core/handoffs.js. Chữ người dùng chỉ vào DOM qua text node.
  * Đầu ra bước chọn từ bước con: chip "Out n" đếm, danh sách nêu "from <bước con>"; phần chọn trong hộp sửa bước ở ui/sub-outs.js.
+ * Rê chuột lên hai chấm, mũi tên, ô mũi tên: tô hai đầu của nó (.hand-hover) tới khi chuột rời.
  * Xuất: initHand, tags, ioDots, rowMarker, gapItem, fadeGapNames, boardAct, jump, readEdit, paintEdit, focusEdit,
  *   repaintPlace, outsNote, alsoCheck, newlyHeld.
  * Dùng: core/handoffs.js, core/io.js, core/model.js, ui/board.js, ui/dialogs.js, ui/dom.js, ui/filter.js, ui/move.js,
@@ -14,7 +15,7 @@ import { labelsOf } from './board.js';
 import { focusField, showDlg } from './dialogs.js';
 import { $, focusFirst, h, icon, quote } from './dom.js';
 import { unfilter } from './filter.js';
-import { flashMs } from './move.js';
+import { pulse } from './move.js';
 import { cur, findWs } from './state.js';
 import { openStep } from './step-dialog.js';
 import { openSub } from './sub-dialog.js';
@@ -35,6 +36,7 @@ export function initHand() {
   wireList();
   for (const where of /** @type {('sub'|'step')[]} */ (['sub', 'step'])) wireEdit(where);
   wirePick();
+  wireHover();
 }
 
 /* ── Trên bảng ── */
@@ -239,13 +241,11 @@ function showPairs(ws, pairs, title, where) {
   openList('Handoff', `${title} · ${plural(pairs.length, 'link')}`, where, items, null);
 }
 
-let hiTimer = 0;
-/** Tô các bên một lúc (--flash-dur). @param {HTMLElement[]} els */
+/** Tô các bên một lúc (hiện, giữ, tắt: token --hi-* qua `pulse`); bên đang tô từ lần trước mà không nằm trong lần này thì thôi tô.
+ * Bấm lại khi lần trước chưa tắt hẳn: tô chạy lại từ đầu. @param {HTMLElement[]} els */
 function hilite(els) {
-  clearTimeout(hiTimer);
-  document.querySelectorAll('.hand-hi').forEach((e) => e.classList.remove('hand-hi'));
-  for (const e of els) e.classList.add('hand-hi');
-  hiTimer = window.setTimeout(() => els.forEach((e) => e.classList.remove('hand-hi')), flashMs());
+  document.querySelectorAll('.hand-hi').forEach((e) => { if (!els.includes(/** @type {HTMLElement} */ (e))) e.classList.remove('hand-hi'); });
+  pulse(els, 'hand-hi');
 }
 /** Một bên nằm ngoài chỗ nhìn thấy (khung nhìn dưới thanh trên, và khung cuộn ngang của hàng thẻ) thì ở hướng nào; trong
  * tầm nhìn (dù chỉ một phần) thì ''. @param {HTMLElement} el */
@@ -263,13 +263,14 @@ function targetTitle(t) {
   const sub = t.subId ? step?.subs.find((/** @type {any} */ x) => x.id === t.subId) : null;
   return (t.subId ? sub?.title : step?.title) || '';
 }
+/** Phần tử tô của một bên: thẻ bước con, hay đầu bước. @param {{stepId:string, subId:string|null}} t */
+const sel = (t) => (t.subId ? `.card[data-sub="${t.subId}"]` : `.step[data-step="${t.stepId}"] > .step-head`);
 const actSel = (/** @type {{subId:string|null}} */ t) => (t.subId ? '[data-act="edit-sub"]' : '[data-act="edit-step"]');
 /** Tới bên giao / bên nhận trên bảng: bỏ lọc nếu nó đang bị ẩn, cuộn tới, focus tên bên đầu, tô cả hai một lúc.
  * `scroll` false (dòng của danh sách cặp, hai bên đang ở trên bảng): không cuộn trang lẫn hàng thẻ, chỉ tô và focus; bên nào
  * nằm ngoài tầm nhìn thì toast nói nó ở hướng nào, nút "Show" mới cuộn tới (không bao giờ tự cuộn).
  * @param {{stepId:string, subId:string|null}[]} targets @param {{scroll?: boolean}} [opt] */
 export function jump(targets, { scroll = true } = {}) {
-  const sel = (/** @type {{stepId:string, subId:string|null}} */ t) => (t.subId ? `.card[data-sub="${t.subId}"]` : `.step[data-step="${t.stepId}"] > .step-head`);
   const find = () => targets.map((t) => /** @type {HTMLElement|null} */ (document.querySelector(sel(t))));
   let els = find();
   if (els.some((e) => !e)) { unfilter(); els = find(); }
@@ -294,6 +295,61 @@ export function jump(targets, { scroll = true } = {}) {
     hilite([el]);
     el.querySelector(actSel(first.t))?.focus({ preventScroll: true });
   }, '', false, 'Show');
+}
+
+/* ── Rê chuột: tô hai đầu (chuột thật, không chạm; không khi đang kéo) ── */
+
+/** Chỗ rê được: một chấm, cả cụm hai chấm, mũi tên trên bước, ô mũi tên giữa hai ô. */
+const HOVER_ZONE = '.io-dot, .io, .hand-row, .hand-gap';
+/** Các bên mà một chỗ rê nối. Mũi tên, ô mũi tên: bên giao và bên nhận của mọi cặp nó gộp. Chấm đầu vào: bên này và các
+ * bên giao; chấm đầu ra: bên này và các nơi dùng; cả cụm: cả hai phía. Chấm của đầu bước tính cả bước con của nó, bỏ các
+ * bên nằm trong chính bước (như ioStatus). @param {any} ws @param {Element} z @returns {Holder[]} */
+function endsOf(ws, z) {
+  const i = ws.steps.findIndex((/** @type {any} */ s) => s.id === /** @type {HTMLElement|null} */ (z.closest('[data-step]'))?.dataset.step);
+  if (i < 0) return [];
+  const step = ws.steps[i];
+  const hand = handoffs(ws);
+  const ofPairs = (/** @type {Pair[]} */ pairs) => pairs.flatMap((p) => [p.from, p.to]);
+  if (z.matches('.hand-row')) return ofPairs(hand.rows.get(i) || []);
+  if (z.matches('.hand-gap')) return ofPairs(hand.gaps.get(step.id)?.get(Number(/** @type {HTMLElement|null} */ (z.querySelector('[data-gap]'))?.dataset.gap)) || []);
+  const cardId = /** @type {HTMLElement|null} */ (z.closest('[data-sub]'))?.dataset.sub;
+  const sub = cardId ? step.subs.find((/** @type {any} */ x) => x.id === cardId) : null;
+  const owners = sub ? [sub] : [step, ...step.subs];
+  const inside = new Set(owners.map((o) => o.id));
+  const side = z.matches('.io-dot.in') ? 'in' : z.matches('.io-dot.out') ? 'out' : 'both';
+  /** @type {Holder[]} */
+  const ends = [{ h: sub || step, step, sub, i }];
+  if (side !== 'out') {
+    for (const o of owners) for (const id of o.ins) {
+      const src = hand.idx.get(id);
+      if (src && !inside.has(src.h.id)) ends.push(src);
+    }
+  }
+  if (side !== 'in') {
+    for (const o of owners) for (const out of o.outs) ends.push(...(hand.usedBy.get(out.id) || []).filter((x) => !inside.has(x.h.id)));
+  }
+  return ends;
+}
+function wireHover() {
+  const board = $('board');
+  /** @type {Element|null} */
+  let zone = null;
+  /** @type {Element[]} */
+  let lit = [];
+  const set = (/** @type {Element|null} */ z) => {
+    if (z === zone) return;
+    for (const e of lit) e.classList.remove('hand-hover');
+    zone = z;
+    lit = [];
+    const ws = cur();
+    if (!z || !ws || document.body.classList.contains('dragging-any')) return;
+    lit = [...new Set(endsOf(ws, z).map((hd) => document.querySelector(sel(target(hd)))).filter((e) => !!e))];
+    for (const e of lit) e.classList.add('hand-hover');
+  };
+  const zoneOf = (/** @type {EventTarget|null} */ t) => (t instanceof Element && board.contains(t) ? t.closest(HOVER_ZONE) : null);
+  board.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') set(zoneOf(e.target)); });
+  board.addEventListener('pointerout', (e) => { if (e.pointerType === 'mouse') set(zoneOf(e.relatedTarget)); });
+  board.addEventListener('pointerdown', () => set(null));
 }
 
 function wireList() {

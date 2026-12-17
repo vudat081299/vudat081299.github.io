@@ -65,14 +65,18 @@
 .hand-gap .hand-btn-name.cut { mask-image: linear-gradient(to right, var(--mask) calc(100% - var(--s5)), transparent); }
 /* Đang kéo: thu hẳn lại (drag.js cho các khối trượt khít vào), thả xong bảng vẽ lại. */
 .dragging-any :is(.hand-row, .hand-gap) { display: none; }
-/* Tô bên giao và bên nhận khi nhảy tới (js/ui/hand.js gỡ lớp sau --flash-dur). */
-@keyframes hand-head { from { background-color: var(--flash); box-shadow: 0 0 0 var(--s2) var(--flash); } to { background-color: transparent; box-shadow: 0 0 0 var(--s2) transparent; } }
-.card.hand-hi { animation: moved-card var(--flash-dur) var(--ease) both; }
-.step-head.hand-hi { border-radius: var(--r-xs); animation: hand-head var(--flash-dur) var(--ease) both; }
-@media (prefers-reduced-motion: reduce) {
-  .card.hand-hi, .step-head.hand-hi { animation: none; background-color: var(--flash); }
-  .card.hand-hi { border-color: var(--flash-ring); }
-}
+/* Tô hai đầu một bàn giao (js/ui/hand.js). Rê chuột lên hai chấm đầu vào / đầu ra, mũi tên trên bước, ô mũi tên giữa hai ô:
+   .hand-hover, hiện và tắt bằng transition (--hi-ease, đặt ở .card, .step-head). Chọn một dòng của hộp danh sách: .hand-hi, hiện
+   trong --hi-ease, giữ --hi-hold, tắt trong --hi-ease; hand.js gỡ lớp rồi gắn lại (ép reflow) để bấm lại là chạy lại từ đầu.
+   Lượt tắt chỉ có `from` nên mờ về đúng kiểu bên dưới (.next, hay vẫn đang rê). */
+@keyframes hi-card-on { to { background-color: var(--flash); border-color: var(--flash-ring); box-shadow: inset 0 0 0 calc(var(--mark-w) - var(--line-w)) var(--flash-ring), var(--shadow-1); } }
+@keyframes hi-head-on { to { background-color: var(--flash); box-shadow: 0 0 0 var(--s2) var(--flash); } }
+@keyframes hi-head-off { from { background-color: var(--flash); box-shadow: 0 0 0 var(--s2) var(--flash); } }
+.card.hand-hi { animation: hi-card-on var(--hi-ease) var(--hi-curve) both, moved-card var(--hi-ease) var(--hi-curve) calc(var(--hi-ease) + var(--hi-hold)) forwards; }
+.step-head.hand-hi { animation: hi-head-on var(--hi-ease) var(--hi-curve) both, hi-head-off var(--hi-ease) var(--hi-curve) calc(var(--hi-ease) + var(--hi-hold)) forwards; }
+/* .board và [data-sub]: thắng viền khi rê lên chính thẻ (cards.css) và viền của .next. */
+.board .card[data-sub].hand-hover { background-color: var(--flash); border-color: var(--flash-ring); box-shadow: inset 0 0 0 calc(var(--mark-w) - var(--line-w)) var(--flash-ring), var(--shadow-1); }
+.board .step-head.hand-hover { background-color: var(--flash); box-shadow: 0 0 0 var(--s2) var(--flash); }
 /* Hộp danh sách: mỗi đầu ra / mỗi cặp một khối; bên giao, bên nhận là nút nhảy tới thẻ. */
 .hand-list { display: flex; flex-direction: column; gap: var(--s3); }
 .hand-item {

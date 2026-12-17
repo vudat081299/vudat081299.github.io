@@ -105,7 +105,7 @@
 
 - Đầu ra khai ở bước / bước con tạo ra nó; nơi dùng chọn "Use existing output". Một đầu ra nhiều nơi dùng; liên kết theo id.
 - Bước không chọn được đầu ra của chính nó và các bước con của nó; có sẵn (dời bước con vào) thì không tính, hộp sửa ghi "inside this step" để gỡ. Inputs / Outputs lưu cùng Save.
-- Thẻ bước con không liệt kê đầu vào, đầu ra; xem và sửa trong hộp sửa. Bước có chip "In n" (mọi đầu vào, kể cả treo, mất nguồn), "Out n" (cả đầu ra chọn từ bước con).
+- Thẻ bước con không liệt kê đầu vào, đầu ra; xem và sửa trong hộp sửa. Rê lên chấm, mũi tên: tô hai đầu tới khi rời (PLAN-049); mọi lần tô dùng `--hi-*` qua `pulse` (`ui/move.js`). Bước có chip "In n" (mọi đầu vào, kể cả treo, mất nguồn), "Out n" (cả đầu ra chọn từ bước con).
 - Đầu ra bước chọn từ bước con (`subOuts`, PLAN-044): tham chiếu, chỉ trỏ vào bước con của chính bước (`normStep`); `commit` bỏ cái bước con đã rời hay đã xoá
   (`pruneSubOuts`), Hoàn tác xoá, dời gắn lại (`insBackup`, `subOutsBackup`); trạng thái, hộp chọn đầu vào tính nó một lần.
 - Thẻ và đầu bước hiện trạng thái đầu vào, đầu ra (`ioStatus`, PLAN-025): ổn, lỗi, không có; không có cả hai thì không hiện.

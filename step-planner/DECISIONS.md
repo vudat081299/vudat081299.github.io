@@ -45,6 +45,7 @@
 - PLAN-046 · Mẫu EPL tách tầng nền tảng và tầng câu hỏi: sổ BQ và công thức thêm BQ · `step-planner/data/templates.json`
 - PLAN-047 · Mẫu EPL mỏng: checklist và chỗ ghi, giải thích ở trang học · `step-planner/data/templates.json`
 - PLAN-048 · Hộp hỏi lại xác nhận ngay bằng Enter; Esc hay Close là thôi · `step-planner/`
+- PLAN-049 · Rê lên một bàn giao tô hai đầu của nó; tô bằng bấm giữ đủ lâu và bấm lại thì chạy lại · `step-planner/js/ui/hand.js`, `step-planner/js/ui/move.js`
 <!-- index:end -->
 
 ## PLAN-001 · Dự án là các bước có thứ tự, mỗi bước có bước con có thứ tự
@@ -269,3 +270,8 @@ Mẫu epl-performance-monitoring chỉ là checklist và chỗ người làm ghi
 02/12/2026 · `step-planner/`
 
 Mọi câu hỏi lại trước khi xoá hay bỏ chữ (xoá bước còn bước con, xoá dự án, bỏ chữ chưa lưu khi đóng hộp sửa) mở ra là sẵn sàng đồng ý: nhấn Enter là xoá hay bỏ ngay, không phải chọn nút trước; Esc hay Close là thôi, không mất gì. Các câu hỏi khác (đổi tên, trùng trường giữa hai tab, mục bị tab khác xoá) cũng vậy: Enter chọn câu trả lời chính. Lần nhấn Enter mở hộp không tính là đồng ý, giữ Enter không xoá thêm hay hoàn tác lại; mỗi lần đồng ý cần một lần nhấn mới. Chỗ nào có Hoàn tác (PLAN-006) thì vẫn hoàn tác được sau khi xoá; xoá dự án không hoàn tác được, câu hỏi nói rõ điều ấy.
+
+## PLAN-049 · Rê lên một bàn giao tô hai đầu của nó; tô bằng bấm giữ đủ lâu và bấm lại thì chạy lại
+17/12/2026 · `step-planner/js/ui/hand.js`, `step-planner/js/ui/move.js`
+
+Rê chuột lên chỗ nói về bàn giao trên bảng (hai chấm đầu vào / đầu ra, mũi tên trên bước, ô mũi tên giữa hai ô) thì bên giao và bên nhận của nó được tô, giữ tới khi chuột rời; chấm đầu vào tô bên này và các bên giao, chấm đầu ra tô bên này và các nơi dùng, cả cụm tô cả hai phía; chấm của bước tính cả bước con, bỏ bên nằm trong chính bước. Chạm và lúc đang kéo không tô. Mọi lần tô trên bảng (bấm dòng của hộp bàn giao, vừa dời, mục nhật ký) dùng chung một nhịp hiện, giữ, tắt: tô hiện đủ lâu để mắt tìm thấy rồi mới tắt. Tô lại một bên khi lần tô trước chưa tắt hẳn thì lần tô mới chạy lại từ đầu, không bị nuốt.

@@ -32,7 +32,7 @@
 @media (hover: hover) { .step-grip:hover { color: var(--ink-2); background: var(--chip); } }
 @media (pointer: coarse) { .card[data-sub] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } }
 
-/* ── Vừa dời: thẻ / hàng vừa di chuyển nổi lên rồi mờ dần; thẻ bị đổi chỗ với nó nhạt hơn ── */
+/* ── Vừa dời: thẻ / hàng vừa di chuyển nổi lên, giữ --hi-hold (độ trễ, fill backwards giữ `from`) rồi mờ trong --hi-ease; thẻ bị đổi chỗ với nó nhạt hơn ── */
 /* Vòng tô nằm trong viền thẻ (inset): hàng thẻ cuộn ngang cắt mọi thứ vẽ ra ngoài. Chỉ có `from` để mờ về đúng kiểu đang có (vd .next). */
 @keyframes moved-card {
   from { background-color: var(--flash); border-color: var(--flash-ring); box-shadow: inset 0 0 0 calc(var(--mark-w) - var(--line-w)) var(--flash-ring), var(--shadow-1); }
@@ -42,11 +42,11 @@
 }
 @keyframes moved-row { from { background-color: var(--flash); } to { background-color: transparent; } }
 @keyframes swapped-row { from { background-color: var(--flash-2); } to { background-color: transparent; } }
-.card.moved { animation: moved-card var(--flash-dur) var(--ease) both; }
-.card.swapped { animation: swapped-card var(--flash-dur) var(--ease) both; }
-.step.moved { animation: moved-row var(--flash-dur) var(--ease) both; }
-.step.swapped { animation: swapped-row var(--flash-dur) var(--ease) both; }
-/* Giảm chuyển động: đánh dấu đứng yên trong --flash-dur (js/ui/move.js gỡ lớp), không mờ dần. */
+.card.moved { animation: moved-card var(--hi-ease) var(--hi-curve) var(--hi-hold) both; }
+.card.swapped { animation: swapped-card var(--hi-ease) var(--hi-curve) var(--hi-hold) both; }
+.step.moved { animation: moved-row var(--hi-ease) var(--hi-curve) var(--hi-hold) both; }
+.step.swapped { animation: swapped-row var(--hi-ease) var(--hi-curve) var(--hi-hold) both; }
+/* Giảm chuyển động: đánh dấu đứng yên trong --hi-hold (js/ui/move.js gỡ lớp), không mờ dần. */
 @media (prefers-reduced-motion: reduce) {
   .card.moved, .card.swapped, .step.moved, .step.swapped { animation: none; }
   .card.moved { background-color: var(--flash); border-color: var(--flash-ring); box-shadow: inset 0 0 0 calc(var(--mark-w) - var(--line-w)) var(--flash-ring), var(--shadow-1); }

@@ -3172,6 +3172,18 @@ const check = (name, ok, detail = '') => {
     await hp.setViewportSize({ width: 1280, height: 1000 });
     check('bàn giao: nút giữa hai ô — cặp A → C, chọn dòng tô cả hai, focus bên nhận, không cuộn', /Build snapshot.*Quality report.*matches\.parquet/.test(pairTxt)
       && same(hi.hi, ['hA', 'hC']) && hi.focus === 'hC' && !hi.open && pos0.off.every((d) => d > 0) && same(pos1, pos0), JSON.stringify({ hi, pos0, pos1 }) + pairTxt);
+    // Bấm lại khi tô chưa tắt: tô chạy lại từ đầu (không bị nuốt). Rê lên ô mũi tên: tô hai đầu tới khi chuột rời.
+    const hiAge = () => hp.evaluate(() => Math.max(...document.querySelector('.card[data-sub="hA"]').getAnimations().map((a) => Number(a.currentTime))));
+    const age0 = await hiAge();
+    await hp.evaluate(() => { document.querySelector('[data-act="hand-gap"]').click(); document.querySelector('#hand-list .hand-pair').click(); });
+    await hp.waitForTimeout(50);
+    const age1 = await hiAge();
+    await hp.hover('.step[data-step="h1"] .hand-gap');
+    const hov = await hp.evaluate(() => [...document.querySelectorAll('.hand-hover')].map((e) => e.dataset.sub).sort());
+    await hp.mouse.move(1, 1);
+    const hovOff = await hp.evaluate(() => document.querySelectorAll('.hand-hover').length);
+    check('bàn giao: bấm lại khi đang tô thì tô chạy lại; rê lên ô mũi tên tô hai đầu, rời chuột thì thôi', age0 >= 250 && age1 < age0 && age1 < 250
+      && same(hov, ['hA', 'hC']) && hovOff === 0, JSON.stringify({ age0, age1, hov, hovOff }));
     // Mũi tên trên bước 2: đường dẫn (không phải link thì chữ mono), hợp đồng, hai bên.
     await hp.click('.step[data-step="h2"] [data-act="hand-row"]');
     const inInfo = await hp.evaluate(() => ({ t: document.getElementById('hand-list').textContent, links: document.querySelectorAll('#hand-list a').length,

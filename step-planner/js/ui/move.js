@@ -1,7 +1,7 @@
 // @ts-check
 /* Dời bước, bước con (moveStepTo, moveSubTo): lưu, vẽ, tô cái vừa dời và cái bị đổi chỗ (flash), toast "Moved …" có Hoàn
    tác (dời liền nhiều lần: về chỗ đầu), báo đầu vào vừa treo; nối kéo thả của ui/drag.js vào bảng.
-   Xuất: dragCtl, moveStep, moveSubTo, HELD_TAIL, heldNow, keepHeld, beginMove, endMove, flashMs, flash, initMove.
+   Xuất: dragCtl, moveStep, moveSubTo, HELD_TAIL, heldNow, keepHeld, beginMove, endMove, hiMs, pulse, flash, initMove.
    Dùng: core/board.js, core/handoffs.js, ui/clamp.js, ui/dom.js, ui/drag.js, ui/hand.js, ui/projects.js, ui/render.js,
      ui/state.js, ui/toast.js. */
 import { placeSub, slotsOf, subPlace } from '../core/board.js';
@@ -55,7 +55,6 @@ export function moveSubTo(ws, sub, to, focusSel = subSel(sub.id, 'edit-sub'), he
  * (sang bước khác thì bước cũ thôi chọn; Hoàn tác trả lại).
  * @type {null | {kind:'sub'|'step', id:string, wsId:string, from:any, fromStepId:string, redo:boolean, undo:null|(() => void), held:Set<string>, chosen:(w: any) => void}} */
 let lastMove = null;
-let flashTimer = 0;
 
 /** Chỗ hiện tại: bước con → Place, bước → chỉ số. @param {any} ws @param {'sub'|'step'} kind @param {string} id */
 const placeNow = (ws, kind, id) => (kind === 'step' ? ws.steps.findIndex((/** @type {any} */ s) => s.id === id) : subPlace(ws, id));
@@ -136,29 +135,50 @@ function undoMove(/** @type {any} */ m) {
   commit(m.kind === 'step' ? stepSel(m.id, 'edit-step') : subSel(m.id, 'edit-sub'));
   flash(m.kind, m.id, null);
 }
-/** Thời gian tô, đọc từ token --flash-dur (CSS là nguồn duy nhất). */
-export function flashMs() {
-  const v = getComputedStyle(document.documentElement).getPropertyValue('--flash-dur').trim();
-  const n = parseFloat(v);
-  return !n ? 2600 : v.endsWith('ms') ? n : n * 1000;
+/** Một token thời gian của :root ra ms ("0.2s", "200ms"). @param {string} name */
+function tokenMs(name) {
+  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const n = parseFloat(v) || 0;
+  return v.endsWith('ms') ? n : n * 1000;
 }
-/** Tô cái vừa dời (thẻ, hàng), quyết định vừa ghi, hay bước vừa nhảy tới. @param {'sub'|'step'|'log'} kind @param {string} id @param {string|null|undefined} swapId */
+/** Thời gian của một lần tô, đọc từ token (CSS là nguồn duy nhất): hiện --hi-ease, giữ --hi-hold, tắt --hi-ease. */
+export function hiMs() {
+  return tokenMs('--hi-hold') + 2 * tokenMs('--hi-ease');
+}
+/** Hẹn giờ gỡ lớp tô, theo phần tử và lớp: tô lại một phần tử thì huỷ hẹn giờ cũ của nó. @type {WeakMap<Element, Map<string, number>>} */
+const pulseTimers = new WeakMap();
+/** Gắn lớp tô `cls` (animation CSS) cho các phần tử rồi gỡ sau hiMs(). Phần tử đang tô dở thì chạy lại từ đầu: gỡ lớp, ép
+ * reflow, gắn lại (chỉ gỡ rồi gắn trong cùng một lượt thì trình duyệt không thấy đổi gì, animation không chạy lại).
+ * @param {Element[]} els @param {string} cls */
+export function pulse(els, cls) {
+  const ms = hiMs();
+  for (const el of els) {
+    const timers = pulseTimers.get(el) || new Map();
+    pulseTimers.set(el, timers);
+    clearTimeout(timers.get(cls));
+    if (el.classList.contains(cls)) {
+      el.classList.remove(cls);
+      void (/** @type {HTMLElement} */ (el).offsetWidth);
+    }
+    el.classList.add(cls);
+    timers.set(cls, window.setTimeout(() => { el.classList.remove(cls); timers.delete(cls); }, ms));
+  }
+}
+/** Tô cái vừa dời (thẻ, hàng), quyết định vừa ghi, hay bước vừa nhảy tới; cái đang tô từ lần trước thôi tô.
+ * @param {'sub'|'step'|'log'} kind @param {string} id @param {string|null|undefined} swapId */
 export function flash(kind, id, swapId) {
-  clearTimeout(flashTimer);
-  document.querySelectorAll('.moved, .swapped').forEach((el) => el.classList.remove('moved', 'swapped'));
   const sel = (/** @type {string} */ x) => (kind === 'sub' ? `.card[data-sub="${x}"]` : kind === 'log' ? `.log-item[data-log="${x}"]` : `.step[data-step="${x}"]`);
   const el = document.querySelector(sel(id));
-  if (!el) return;
   const sw = swapId ? document.querySelector(sel(swapId)) : null;
-  el.classList.add('moved');
-  if (sw) sw.classList.add('swapped');
+  for (const [cls, keep] of /** @type {[string, Element|null][]} */ ([['moved', el], ['swapped', sw]])) {
+    document.querySelectorAll('.' + cls).forEach((x) => { if (x !== keep) x.classList.remove(cls); });
+  }
+  if (!el) return;
+  pulse([el], 'moved');
+  if (sw) pulse([sw], 'swapped');
   /* Thẻ vừa dời trong tầm nhìn: cuộn hàng ngang (và trang, nếu cần) vừa đủ. */
   (kind === 'step' ? el.querySelector('.step-head') || el : el).scrollIntoView({ block: 'nearest', inline: 'nearest' });
   updateScrollCues();
-  flashTimer = window.setTimeout(() => {
-    el.classList.remove('moved');
-    if (sw) sw.classList.remove('swapped');
-  }, flashMs());
 }
 
 /** Gắn sự kiện, chạy một lần lúc khởi động (main.js gọi theo thứ tự). */

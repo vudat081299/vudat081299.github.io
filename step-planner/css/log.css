@@ -111,7 +111,7 @@
   .log-item:hover .log-acts, .log-item:focus-within .log-acts { opacity: 1; }
 }
 @media (hover: none), (pointer: coarse) { .log-acts [data-act="edit-log"] { display: none; } }
-.log-item.moved::after { background: var(--flash); animation: log-flash var(--flash-dur) var(--ease) both; }
+.log-item.moved::after { background: var(--flash); animation: log-flash var(--hi-ease) var(--hi-curve) var(--hi-hold) both; }
 @keyframes log-flash { from { opacity: 1; } to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .log-item.moved::after { animation: none; opacity: 1; } }
 /* Chưa có quyết định: nói nên ghi gì, kèm một ví dụ. */
