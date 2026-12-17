@@ -14,7 +14,8 @@
   background: var(--surface); border: var(--line-w) solid var(--line); border-radius: var(--r); padding: var(--s3);
   /* Vòng inset trong suốt: cùng dạng với vòng của .next và vòng tô (hand.css, drag.css), nên chuyển mượt giữa chúng. */
   box-shadow: inset 0 0 0 0 transparent, var(--shadow-1);
-  transition: border-color var(--dur) var(--ease), background-color var(--hi-ease) var(--hi-curve), box-shadow var(--hi-ease) var(--hi-curve);
+  /* Kiểu nền là lúc tắt tô (--hi-out); lúc bật dùng --hi-in, đặt ở .hand-hover (hand.css). */
+  transition: border-color var(--hi-out) var(--hi-curve-out), background-color var(--hi-out) var(--hi-curve-out), box-shadow var(--hi-out) var(--hi-curve-out);
 }
 @media (hover: hover) { .card[data-sub]:not(.next):hover { border-color: var(--ink-4); } }
 .card.open { max-height: none; }

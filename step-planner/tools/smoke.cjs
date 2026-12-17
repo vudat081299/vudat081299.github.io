@@ -3178,6 +3178,18 @@ const check = (name, ok, detail = '') => {
     await hp.evaluate(() => { document.querySelector('[data-act="hand-gap"]').click(); document.querySelector('#hand-list .hand-pair').click(); });
     await hp.waitForTimeout(50);
     const age1 = await hiAge();
+    // Lượt tắt mờ dần thật (giữa lượt tắt: nền nằm giữa màu tô và màu thẻ), không tô đứng rồi tắt phụt khi gỡ lớp.
+    const fade = await hp.evaluate(() => {
+      const el = document.querySelector('.card[data-sub="hC"]');
+      const ms = (n) => { const v = getComputedStyle(document.documentElement).getPropertyValue(n).trim(); return v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000; };
+      const bg = () => getComputedStyle(el).backgroundColor;
+      const anims = el.getAnimations();
+      const at = (t) => { anims.forEach((a) => { a.pause(); a.currentTime = t; }); return bg(); };
+      const r = { lit: at(ms('--hi-in') + ms('--hi-hold') / 2), mid: at(ms('--hi-in') + ms('--hi-hold') + ms('--hi-out') / 2), end: at(ms('--hi-in') + ms('--hi-hold') + ms('--hi-out')) };
+      anims.forEach((a) => a.play());
+      return r;
+    });
+    check('bàn giao: tô bằng bấm tắt mờ dần (giữa lượt tắt khác lúc tô và lúc hết)', fade.mid !== fade.lit && fade.mid !== fade.end && fade.lit !== fade.end, JSON.stringify(fade));
     await hp.hover('.step[data-step="h1"] .hand-gap');
     const hov = await hp.evaluate(() => [...document.querySelectorAll('.hand-hover')].map((e) => e.dataset.sub).sort());
     await hp.mouse.move(1, 1);

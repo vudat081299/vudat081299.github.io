@@ -11,7 +11,7 @@
 .step:last-child { border-bottom: var(--line-w) solid var(--line); }
 .step-head {
   min-width: 0; display: flex; flex-direction: column; gap: var(--s2); border-radius: var(--r-xs);
-  transition: background-color var(--hi-ease) var(--hi-curve), box-shadow var(--hi-ease) var(--hi-curve); /* tô bàn giao: hand.css */
+  transition: background-color var(--hi-out) var(--hi-curve-out), box-shadow var(--hi-out) var(--hi-curve-out); /* tắt tô; bật: hand.css */
 }
 @media (hover: hover) { .board:not(.filtering) .step-head { cursor: grab; } }
 .step-top { display: flex; gap: var(--s2); align-items: flex-start; }

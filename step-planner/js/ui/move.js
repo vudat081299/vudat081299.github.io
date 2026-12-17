@@ -141,9 +141,9 @@ function tokenMs(name) {
   const n = parseFloat(v) || 0;
   return v.endsWith('ms') ? n : n * 1000;
 }
-/** Thời gian của một lần tô, đọc từ token (CSS là nguồn duy nhất): hiện --hi-ease, giữ --hi-hold, tắt --hi-ease. */
+/** Thời gian của một lần tô, đọc từ token (CSS là nguồn duy nhất): hiện --hi-in, giữ --hi-hold, tắt --hi-out. */
 export function hiMs() {
-  return tokenMs('--hi-hold') + 2 * tokenMs('--hi-ease');
+  return tokenMs('--hi-in') + tokenMs('--hi-hold') + tokenMs('--hi-out');
 }
 /** Hẹn giờ gỡ lớp tô, theo phần tử và lớp: tô lại một phần tử thì huỷ hẹn giờ cũ của nó. @type {WeakMap<Element, Map<string, number>>} */
 const pulseTimers = new WeakMap();

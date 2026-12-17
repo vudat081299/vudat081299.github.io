@@ -100,9 +100,11 @@
   --prog-h: 6px;
   --dur: .16s; --ease: cubic-bezier(.2, .7, .2, 1);
   --dur-sheet: .22s;
-  /* Mọi lần tô trên bảng (vừa dời, hai đầu bàn giao khi rê hay bấm, mục nhật ký): hiện và tắt cùng --hi-ease theo --hi-curve,
-     tô bằng bấm giữ nguyên --hi-hold rồi mới tắt. js/ui/move.js (hiMs) đọc hai token thời gian. */
-  --hi-ease: .2s; --hi-curve: cubic-bezier(.42, 0, .58, 1);
+  /* Mọi lần tô trên bảng (vừa dời, hai đầu bàn giao khi rê hay bấm, mục nhật ký): hiện nhanh trong --hi-in theo --hi-curve-in,
+     tắt chậm hơn trong --hi-out theo --hi-curve-out (tắt nhanh như lúc hiện thì mắt thấy như tắt phụt); tô bằng bấm giữ --hi-hold
+     rồi mới tắt. js/ui/move.js (hiMs) đọc ba token thời gian. */
+  --hi-in: .18s; --hi-curve-in: cubic-bezier(.2, 0, 0, 1);
+  --hi-out: .6s; --hi-curve-out: cubic-bezier(.42, 0, .58, 1);
   --hi-hold: 2s;
   --fade: 40px;
 
@@ -237,4 +239,4 @@
   --sx-head: #6cb0ef; --sx-punct: #d49bd0; --sx-link: #4fc1ff; --sx-url: #5aa9ff; --sx-code: #dba088; --sx-tag: #4ec9b0; --sx-string: #d7ba7d;
 }
 /* Giảm chuyển động: tô hiện, tắt tức thì; vẫn giữ --hi-hold. */
-@media (prefers-reduced-motion: reduce) { :root { --hi-ease: 0s; } }
+@media (prefers-reduced-motion: reduce) { :root { --hi-in: 0s; --hi-out: 0s; } }
