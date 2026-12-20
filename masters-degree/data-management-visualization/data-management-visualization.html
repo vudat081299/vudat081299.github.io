@@ -3218,9 +3218,9 @@ html[data-mode="exam"] .nx{display:none!important}
   <div class="chap-head">
     <div class="chap-no">3.3</div>
     <div class="eyebrow">Bài 3.3 · Data lake</div>
-    <h2>Data lake: giữ mọi dữ liệu thô, định lược đồ lúc đọc</h2>
+    <h2>Data lake: giữ mọi dữ liệu thô, áp schema lúc đọc</h2>
     <p class="chap-q">Khi dữ liệu tới từ cảm biến, log, mạng xã hội nhanh hơn ETL kịp biến đổi, giữ nó ở đâu và phân tích ra sao?</p>
-    <p class="chap-links">Dựa vào: <a href="#b3-2">Bài 3.2</a> (kho dữ liệu, ETL), <a href="#b2-2">Bài 2.2</a> (HDFS làm tầng lưu) · Dùng lại ở: <a href="#b3">Bài 4</a> (làm sạch dữ liệu trước khi đưa vào vùng curated)</p>
+    <p class="chap-links">Dựa vào: <a href="#b3-2">Bài 3.2</a> (data warehouse, ETL), <a href="#b2-2">Bài 2.2</a> (HDFS làm tầng lưu) · Dùng lại ở: <a href="#b3">Bài 4</a> (làm sạch dữ liệu trước khi đưa vào vùng curated)</p>
   </div>
   <figure class="skel">
     <div class="lbl">Bản đồ bài</div>
@@ -3282,10 +3282,10 @@ html[data-mode="exam"] .nx{display:none!important}
 <text x="545" y="218" class="t-m t-c">dữ liệu giữ vô thời hạn</text>
 <path d="M360 8 L360 226" class="s-line dash"/>
 </svg>
-        </div><figcaption>Bước tô đậm bên trái là chỗ lược đồ bị áp khi ghi (schema-on-write); dữ liệu chưa cần ngay bị bỏ hoặc cất đi. Bên phải không bỏ gì.</figcaption></figure>
-        <p>Kho dữ liệu đi từ trên xuống (top-down, suy diễn): bắt đầu từ báo cáo người dùng cần, định lược đồ, rồi mới tìm và biến đổi đúng phần dữ liệu khớp lược đồ; phần chưa cần thì bỏ hoặc cất đi. Data lake đi từ dưới lên (bottom-up, quy nạp): nạp mọi dữ liệu trước, không cần yêu cầu, rồi quan sát tìm mẫu, đặt giả thuyết.</p>
+        </div><figcaption>Bước tô đậm bên trái là chỗ áp <span class="term" data-vi="lược đồ: bảng, cột, kiểu dữ liệu định sẵn">schema</span> ngay khi ghi (<span class="term" data-vi="định lược đồ trước khi ghi dữ liệu">schema-on-write</span>); dữ liệu chưa cần bị bỏ hoặc cất đi. Bên phải không bỏ gì.</figcaption></figure>
+        <p><span class="term" data-vi="kho dữ liệu">Data warehouse</span> đi <span class="term" data-vi="từ trên xuống, suy diễn: có giả thuyết rồi đi xác nhận">top-down</span>: bắt đầu từ báo cáo người dùng cần, định schema, rồi mới tìm và biến đổi đúng phần dữ liệu khớp schema. <span class="term" data-vi="hồ dữ liệu: giữ mọi dữ liệu ở dạng gốc">Data lake</span> đi <span class="term" data-vi="từ dưới lên, quy nạp: từ quan sát tới mẫu, giả thuyết">bottom-up</span>: nạp mọi dữ liệu trước, chưa cần yêu cầu, rồi quan sát tìm mẫu, đặt giả thuyết.</p>
         <details class="more">
-          <summary>Bốn mức phân tích và các bước dựng kho trong slide</summary>
+          <summary>Bốn mức phân tích nằm đâu trên hai cách tiếp cận?</summary>
           <div class="more-body">
             <dl class="terms">
               <dt>Descriptive</dt><dd>Chuyện gì đã xảy ra?</dd>
@@ -3293,8 +3293,8 @@ html[data-mode="exam"] .nx{display:none!important}
               <dt>Predictive</dt><dd>Chuyện gì sẽ xảy ra?</dd>
               <dt>Prescriptive</dt><dd>Làm sao để nó xảy ra? Mức này giá trị cao nhất và cũng khó nhất.</dd>
             </dl>
-            <p>Slide đặt bốn mức trên hai trục giá trị và độ khó. Hai mức đầu hợp với cách từ trên xuống (có giả thuyết, đi xác nhận); hai mức sau cần cách từ dưới lên (đi từ quan sát tới mẫu, giả thuyết, lý thuyết).</p>
-            <p>Dựng kho từ trên xuống: hiểu chiến lược công ty → thu yêu cầu nghiệp vụ và kỹ thuật → mô hình chiều, thiết kế vật lý, thiết kế ETL, thiết kế báo cáo → dựng hạ tầng, phát triển ETL và báo cáo → cài đặt và tinh chỉnh.</p>
+            <p>Slide đặt bốn mức trên hai trục giá trị và độ khó: hai mức đầu nằm cạnh top-down (có giả thuyết, đi xác nhận), hai mức sau nằm cạnh bottom-up (từ quan sát tới mẫu, giả thuyết, lý thuyết).</p>
+            <p>Các bước dựng warehouse theo top-down: hiểu chiến lược công ty → thu yêu cầu nghiệp vụ và kỹ thuật → <span class="term" data-vi="mô hình chiều: bảng fact và bảng dimension">dimensional modeling</span>, physical design, ETL design, report design → dựng hạ tầng, phát triển ETL và báo cáo → cài đặt và tinh chỉnh.</p>
           </div>
         </details>
       </div>
@@ -3322,13 +3322,13 @@ html[data-mode="exam"] .nx{display:none!important}
 <path d="M425 132 L454 132" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
 <path d="M580 132 L609 132" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
 </svg>
-        </div><figcaption>Cùng bốn bước, chỉ đổi chỗ bước áp lược đồ: trước khi lưu hay lúc đọc.</figcaption></figure>
-        <p>Data lake là kho tập trung chứa mọi dữ liệu có cấu trúc lẫn phi cấu trúc ở mọi quy mô, lưu gần như nguyên bản định dạng nguồn. Lake không định lược đồ trước: lược đồ và phép biến đổi được áp lúc truy vấn (schema-on-read), nên mỗi ứng dụng, mỗi người diễn giải dữ liệu theo cách của mình.</p>
+        </div><figcaption>Cùng bốn bước, chỉ đổi chỗ bước áp <span class="term" data-vi="lược đồ: bảng, cột, kiểu dữ liệu định sẵn">schema</span>: trước khi lưu hay lúc đọc.</figcaption></figure>
+        <p>Data lake là nơi lưu tập trung mọi dữ liệu, <span class="term" data-vi="có cấu trúc: bảng, hàng, cột">structured</span> lẫn <span class="term" data-vi="phi cấu trúc: văn bản, ảnh, log">unstructured</span>, ở mọi quy mô, gần như nguyên định dạng nguồn. Lake không định schema trước: schema và phép biến đổi áp lúc truy vấn (<span class="term" data-vi="áp lược đồ lúc đọc, không phải lúc ghi">schema-on-read</span>), nên mỗi ứng dụng diễn giải dữ liệu theo cách riêng.</p>
         <details class="more">
           <summary>Lake dành cho ai, và vì sao giữ cả dữ liệu chưa dùng?</summary>
           <div class="more-body">
-            <p>Theo Gartner, mục đích của lake là đưa một góc nhìn chưa tinh chế tới những nhà phân tích giỏi nhất, để họ thử cách tinh chế và phân tích riêng, không bị ràng bởi các thoả hiệp của hệ ghi nhận (system of record) như trong data mart hay kho.</p>
-            <p>Lối nghĩ dữ liệu lớn: mọi dữ liệu đều có thể có giá trị, nên tích trữ (data hoarding) và giữ vô thời hạn. Vòng làm việc là gom dữ liệu từ mọi nguồn → lưu vô thời hạn → phân tích → xem kết quả → lặp lại.</p>
+            <p>Theo Gartner, lake đưa dữ liệu chưa tinh chế tới những nhà phân tích giỏi nhất, để họ tự thử cách tinh chế và phân tích, không bị ràng bởi các thoả hiệp của <span class="term" data-vi="hệ ghi nhận: nơi giữ bản dữ liệu chính thức">system of record</span> như data mart hay warehouse.</p>
+            <p>Lối nghĩ big data: dữ liệu nào cũng có thể có giá trị, nên <span class="term" data-vi="tích trữ dữ liệu, chưa cần biết dùng vào việc gì">data hoarding</span> và giữ vô thời hạn. Vòng làm việc: gom từ mọi nguồn → lưu vô thời hạn → phân tích → xem kết quả → lặp lại.</p>
             <p class="slide-note">Câu định nghĩa trên slide ghép hai nguồn: vế “kho tập trung… mọi quy mô” là định nghĩa của AWS, vế “bản sao gần đúng định dạng nguồn” và mục đích là của Gartner IT Glossary; slide chỉ ghi Gartner.</p>
           </div>
         </details>
@@ -3357,13 +3357,13 @@ html[data-mode="exam"] .nx{display:none!important}
 <rect x="580" y="106" width="130" height="46" rx="8" class="f-surface s-line"/><text x="645" y="126" class="t-b t-c">BI, học máy</text><text x="645" y="143" class="t-m t-c">khám phá, dự báo</text>
 </svg>
         </div><figcaption>ELT: nạp trước, biến đổi sau, ngay trong lake. Kho vẫn còn, nhận các tập đã tinh chế.</figcaption></figure>
-        <p>Kho truyền thống giả định nguồn quan hệ gọn gàng, khối lượng và định dạng biết trước, ít đổi; phép biến đổi phức tạp, cứng, báo cáo trễ 24–48 giờ và có nhiều phiên bản sự thật. Khi nguồn, khối lượng và kiểu dữ liệu tăng, ETL không theo kịp. Cách mới là ELT (extract, load, transform): trích và nạp gần nguyên dạng vào lake, rồi “nhà máy lọc” (data refinery) biến đổi lúc đọc thành các tập đã tinh chế cho kho và BI.</p>
+        <p>Warehouse truyền thống giả định nguồn quan hệ gọn gàng, khối lượng và định dạng biết trước, ít đổi; biến đổi phức tạp, cứng, báo cáo trễ 24–48 giờ và có nhiều phiên bản sự thật. Khi nguồn, khối lượng và kiểu dữ liệu tăng, <span class="term" data-vi="extract, transform, load: trích, biến đổi rồi mới nạp">ETL</span> không theo kịp. Cách mới là <span class="term" data-vi="extract, load, transform: trích, nạp nguyên dạng rồi mới biến đổi">ELT</span>: nạp gần nguyên dạng vào lake, rồi <span class="term" data-vi="nhà máy lọc: bước biến đổi dữ liệu thô thành tập đã tinh chế">data refinery</span> biến đổi lúc đọc thành các tập đã tinh chế cho warehouse và BI.</p>
         <details class="more">
-          <summary>Kho hỏng dần theo chuỗi nào, và cách mới gỡ ra sao?</summary>
+          <summary>Warehouse hỏng dần theo chuỗi nào, và cách mới gỡ ra sao?</summary>
           <div class="more-body">
             <div class="cols">
-              <div class="card"><b>Kho truyền thống khi dữ liệu tăng</b><ul><li>Nguồn, khối lượng, kiểu dữ liệu đều tăng; dữ liệu phi quan hệ đổ về.</li><li>Động cơ nạp chịu sức ép; biến đổi cứng không theo kịp; bỏ cả giám sát.</li><li>Phải sửa, chỉnh, thiết kế lại ETL; báo cáo trễ hơn, sai hoặc không dùng được.</li><li>Người dùng “thiếu đói” dữ liệu nên tự xoay xở bằng file Excel riêng.</li></ul></div>
-              <div class="card"><b>Cách tiếp cận mới</b><ul><li>Xét mọi nguồn, kể cả nguồn tương lai, dữ liệu luồng, dữ liệu lớn.</li><li>Trích và nạp, biến đổi ít hoặc không; lưu gần nguyên dạng.</li><li>Điều phối (orchestration) và nhận dữ liệu luồng trở nên khả thi.</li><li>Nhà máy lọc tạo tập dữ liệu đã tinh chế để nạp vào kho; người dùng tìm tập đã công bố bằng công cụ quen thuộc.</li></ul></div>
+              <div class="card"><b>Warehouse truyền thống khi dữ liệu tăng</b><ul><li>Nguồn, khối lượng, kiểu dữ liệu đều tăng; dữ liệu phi quan hệ đổ về.</li><li>Động cơ nạp chịu sức ép; biến đổi cứng không theo kịp; bỏ cả giám sát.</li><li>Phải sửa, chỉnh, thiết kế lại ETL; báo cáo trễ hơn, sai hoặc không dùng được.</li><li>Người dùng “thiếu đói” dữ liệu nên tự xoay xở bằng file Excel riêng.</li></ul></div>
+              <div class="card"><b>Cách tiếp cận mới</b><ul><li>Xét mọi nguồn, kể cả nguồn tương lai, dữ liệu luồng, dữ liệu lớn.</li><li>Trích và nạp, biến đổi ít hoặc không; lưu gần nguyên dạng.</li><li><span class="term" data-vi="điều phối các luồng nạp và xử lý">Orchestration</span> và nhận dữ liệu luồng trở nên khả thi.</li><li>Data refinery tạo tập dữ liệu đã tinh chế để nạp vào warehouse; người dùng tìm tập đã công bố bằng công cụ quen thuộc.</li></ul></div>
             </div>
           </div>
         </details>
@@ -3416,22 +3416,22 @@ html[data-mode="exam"] .nx{display:none!important}
             <path d="M425 224 L425 118" class="s-acc dash" stroke-width="1.6" marker-end="url(#arr-a)"/>
             <text x="433" y="204" class="t-m">lọc, làm sạch, nạp tiếp</text>
           </svg>
-        </div><figcaption>Đường trên là kho (lát tô đậm trên khối là một slice, <a href="#b3-2-phep">3.2.8</a>); đường dưới là lake. Nét đứt dọc: phần đã sạch trong lake được nạp tiếp vào kho.</figcaption></figure>
-        <p>Kho giữ dữ liệu quan hệ đã tinh chế, lược đồ định trước, truy vấn nhanh nhất nhưng lưu đắt, phục vụ báo cáo và BI. Lake giữ mọi kiểu dữ liệu, cả thô, lược đồ định lúc phân tích, lưu rẻ, phục vụ học máy và khám phá dữ liệu. Hai thứ bổ sung nhau (better together): lake làm vùng chứa thô, phần đã sạch nạp vào kho.</p>
+        </div><figcaption>Đường trên là <span class="term" data-vi="kho dữ liệu">data warehouse</span> (lát tô đậm trên khối là một slice, <a href="#b3-2-phep">3.2.8</a>); đường dưới là lake. Nét đứt dọc: phần đã sạch trong lake được nạp tiếp vào warehouse.</figcaption></figure>
+        <p>Warehouse giữ dữ liệu quan hệ đã tinh chế, schema định trước, truy vấn nhanh nhất nhưng lưu đắt, phục vụ báo cáo và BI. Lake giữ mọi kiểu dữ liệu, cả thô, schema định lúc phân tích, lưu rẻ, phục vụ machine learning và khám phá dữ liệu. Slide gọi hai thứ là “better together”: lake làm vùng chứa thô, phần đã sạch nạp vào warehouse.</p>
         <details class="more">
           <summary>So từng mặt theo bảng trong slide</summary>
           <div class="more-body">
             <div class="tbl-wrap"><table class="tbl">
-              <tr><th></th><th>Kho dữ liệu</th><th>Data lake</th></tr>
-              <tr><td>Dữ liệu</td><td>Quan hệ, từ hệ giao dịch, CSDL vận hành, ứng dụng nghiệp vụ (LOB)</td><td>Phi quan hệ và quan hệ, từ IoT, web, ứng dụng di động, mạng xã hội, ứng dụng doanh nghiệp</td></tr>
-              <tr><td>Lược đồ</td><td>Định trước khi dựng kho (schema-on-write)</td><td>Viết lúc phân tích (schema-on-read)</td></tr>
+              <tr><th></th><th>Data warehouse</th><th>Data lake</th></tr>
+              <tr><td>Dữ liệu</td><td>Quan hệ, từ hệ giao dịch, CSDL vận hành, <span class="term" data-vi="line-of-business: ứng dụng nghiệp vụ của từng mảng">LOB application</span></td><td>Phi quan hệ và quan hệ, từ IoT, web, ứng dụng di động, mạng xã hội, ứng dụng doanh nghiệp</td></tr>
+              <tr><td>Schema</td><td>Định trước khi dựng warehouse (schema-on-write)</td><td>Viết lúc phân tích (schema-on-read)</td></tr>
               <tr><td>Giá / hiệu năng</td><td>Truy vấn nhanh nhất, lưu trữ đắt</td><td>Truy vấn ngày càng nhanh, lưu trữ rẻ</td></tr>
               <tr><td>Chất lượng</td><td>Tinh chế kỹ, là phiên bản sự thật trung tâm</td><td>Mọi dữ liệu, có thể chưa tinh chế (thô)</td></tr>
-              <tr><td>Người dùng</td><td>Nhà phân tích nghiệp vụ</td><td>Nhà khoa học dữ liệu, kỹ sư dữ liệu, nhà phân tích (dùng dữ liệu đã tinh chế)</td></tr>
-              <tr><td>Phân tích</td><td>Báo cáo theo lô, BI, trực quan hoá</td><td>Học máy, phân tích dự báo, khám phá và lập hồ sơ dữ liệu</td></tr>
+              <tr><td>Người dùng</td><td>Business analyst</td><td>Data scientist, data engineer, business analyst (dùng dữ liệu đã tinh chế)</td></tr>
+              <tr><td>Phân tích</td><td>Batch reporting, BI, visualization</td><td>Machine learning, predictive analytics, data discovery, <span class="term" data-vi="lập hồ sơ dữ liệu: thống kê kiểu, phân bố, giá trị thiếu">profiling</span></td></tr>
             </table></div>
-            <p>Thiếu metadata và quản trị (<a href="#b1-quy-trinh">1.5</a>) thì lake thành “đầm lầy dữ liệu” (data swamp): có dữ liệu mà không ai tìm được, không ai biết có tin được không.</p>
-            <p class="slide-note">Bảng trong slide trùng bảng so sánh của AWS (“What is a data lake?”). Kho đám mây hiện nay cũng nạp trước rồi biến đổi bằng SQL (ELT), nên ranh giới ETL cho kho, ELT cho lake không còn tuyệt đối.</p>
+            <p>Thiếu metadata và <span class="term" data-vi="quản trị dữ liệu: ai sở hữu, ai được dùng, theo luật nào">governance</span> (<a href="#b1-quy-trinh">1.5</a>) thì lake thành <span class="term" data-vi="đầm lầy dữ liệu">data swamp</span>: có dữ liệu mà không ai tìm được, không ai biết có tin được không.</p>
+            <p class="slide-note">Bảng trong slide trùng bảng so sánh của AWS (“What is a data lake?”). Warehouse đám mây hiện nay cũng nạp trước rồi biến đổi bằng SQL (ELT), nên ranh giới “ETL cho warehouse, ELT cho lake” không còn tuyệt đối.</p>
           </div>
         </details>
       </div>
@@ -3453,14 +3453,14 @@ html[data-mode="exam"] .nx{display:none!important}
 <rect x="110" y="148" width="440" height="40" rx="8" class="f-acc"/><text x="330" y="173" class="t-b t-on t-c">Lưu trữ: HDFS, Amazon S3, Azure ADLS</text>
 </svg>
         </div><figcaption>Tám thành phần chính trong slide: bốn tầng xếp chồng, bốn mục cắt ngang mọi tầng.</figcaption></figure>
-        <p>Một data lake gồm tám thành phần: lưu trữ, điều phối cùng quy trình ELT, engine phân tích, BI và AI, cộng bảo mật, quản trị, metadata, master data áp lên mọi tầng. Tầng lưu thường là HDFS (<a href="#b2-2">bài 2.2</a>) hay kho đối tượng đám mây như Amazon S3, Azure Data Lake Storage.</p>
+        <p>Một data lake gồm tám thành phần: data storage, orchestration + ELT, data analytic engine, BI &amp; AI, cộng security, governance, metadata, <span class="term" data-vi="dữ liệu gốc dùng chung: khách hàng, sản phẩm, nhân viên">master data</span> áp lên mọi tầng. Tầng lưu thường là HDFS (<a href="#b2-2">bài 2.2</a>) hay <span class="term" data-vi="kho đối tượng: lưu file kèm metadata, truy cập qua HTTP">object storage</span> đám mây như Amazon S3, Azure Data Lake Storage.</p>
         <details class="more">
           <summary>Dựng lake khó ở đâu?</summary>
           <div class="more-body">
             <dl class="terms">
               <dt>Hiệu năng và quy mô</dt><dd>Nghẽn ở tầng lưu; nguồn IoT ghi rất nhiều lần nhỏ; cân giá với hiệu năng; dữ liệu tăng không theo kế hoạch.</dd>
               <dt>Bảo mật</dt><dd>Tuân thủ quy định, kiểm soát truy cập hiệu quả, chính sách công ty.</dd>
-              <dt>Ốc đảo dữ liệu</dt><dd>Dữ liệu trải trên nhiều nguồn của mua hàng, marketing, bán hàng, vận hành; để chung chỗ cũng kém hiệu quả nếu không nối được.</dd>
+              <dt><span class="term" data-vi="ốc đảo dữ liệu: mỗi phòng ban giữ riêng">Data silo</span></dt><dd>Dữ liệu trải trên nhiều nguồn của mua hàng, marketing, bán hàng, vận hành; để chung chỗ cũng kém hiệu quả nếu không nối được.</dd>
               <dt>Giao diện mở</dt><dd>Nhiều công cụ phân tích khác nhau phải đọc được cùng dữ liệu.</dd>
             </dl>
           </div>
@@ -3468,7 +3468,7 @@ html[data-mode="exam"] .nx{display:none!important}
         <details class="more">
           <summary>Slide giới thiệu nền tảng nào, và còn dùng được không?</summary>
           <div class="more-body">
-            <p>Slide lấy Azure làm ví dụ chính: Azure Data Lake Store (HDFS cho đám mây, không giới hạn quy mô, lưu dữ liệu nguyên dạng, kiểm soát truy cập, mã hoá khi lưu), Azure Data Lake Analytics (dịch vụ phân tích trên YARN, ngôn ngữ U-SQL ghép SQL với C#), HDInsight (Hadoop và Spark được quản lý), SQL Data Warehouse, Data Factory, Event Hubs. Slide cũng nêu kiến trúc lake trên AWS (S3 làm tầng lưu) và hai nền tảng Kylo, Zaloni.</p>
+            <p>Slide lấy Azure làm ví dụ chính: Azure Data Lake Store (HDFS cho đám mây, không giới hạn quy mô, lưu nguyên dạng, kiểm soát truy cập, mã hoá khi lưu), Azure Data Lake Analytics (dịch vụ phân tích trên YARN, ngôn ngữ U-SQL ghép SQL với C#), HDInsight (Hadoop và Spark được quản lý), SQL Data Warehouse, Data Factory, Event Hubs. Slide cũng nêu kiến trúc lake trên AWS (S3 làm tầng lưu) và hai nền tảng Kylo, Zaloni.</p>
             <p class="slide-note">Azure Data Lake Storage Gen1 và Azure Data Lake Analytics (cùng U-SQL) đã ngừng hoạt động từ 29/2/2024; thay bằng Azure Data Lake Storage Gen2 và Spark trên Azure Synapse Analytics hay Microsoft Fabric (Microsoft Learn). SQL Data Warehouse nay là Azure Synapse Analytics. Con số “TCO thấp hơn 63%” của HDInsight là từ một nghiên cứu IDC do nhà cung cấp tài trợ, chỉ nên coi là quảng cáo.</p>
           </div>
         </details>
@@ -3494,17 +3494,17 @@ html[data-mode="exam"] .nx{display:none!important}
 <rect x="10" y="176" width="700" height="30" rx="6" class="f-sunk"/><text x="24" y="196" class="t-b">Sandbox: chỗ nhà phân tích, nhà khoa học dữ liệu tự thử dữ liệu mới, ít kiểm soát</text>
 </svg>
         </div><figcaption>Bảng thư mục và định dạng trong slide, mỗi dự án một nhánh. Đi sang phải, dữ liệu nhỏ đi và có cấu trúc hơn.</figcaption></figure>
-        <p>Lake chia vùng theo mức tinh chế: staging để nạp và di chuyển dữ liệu; raw giữ bản gốc nguyên dạng vô thời hạn; curated giữ dữ liệu đã biến đổi nhiều, có thể thành lược đồ sao; sandbox để nhà phân tích tự thử dữ liệu mới mà không cần kiểm soát chặt. Định dạng file đổi theo tầng: tầng thô giữ định dạng gốc để nạp nhanh, tầng nghiệp vụ dùng Parquet dạng cột để truy vấn tương tác.</p>
+        <p>Lake chia vùng theo mức tinh chế: <span class="term" data-vi="vùng đệm để nạp và di chuyển dữ liệu">staging</span>; <span class="term" data-vi="bản gốc nguyên dạng, giữ vô thời hạn">raw</span>; <span class="term" data-vi="dữ liệu đã biến đổi nhiều, có thể thành star schema">curated</span>; <span class="term" data-vi="vùng thử tự do cho nhà phân tích, không kiểm soát chặt">sandbox</span>. Định dạng file đổi theo tầng: tầng raw giữ định dạng gốc để nạp nhanh, tầng business dùng Parquet (<span class="term" data-vi="lưu theo cột">columnar</span>) để truy vấn tương tác.</p>
         <details class="more">
           <summary>Vì sao mỗi tầng chọn định dạng và kiểu nén ấy?</summary>
           <div class="more-body">
             <dl class="terms">
               <dt>Raw files: định dạng gốc + Gzip</dt><dd>Giữ đúng định dạng nguồn để nạp nhanh; Gzip nén tốt với hầu hết kiểu file.</dd>
-              <dt>Raw data: SequenceFile + Snappy</dt><dd>SequenceFile chia nhỏ được qua các DataNode nên xử lý song song kiểu MapReduce, và gộp được nhiều file nhỏ thành file lớn: đúng việc của tầng này (file nhỏ làm NameNode tốn bộ nhớ, <a href="#b2-2">bài 2.2</a>). Snappy nén không cao nhưng nén và giải nén rất nhanh.</dd>
+              <dt>Raw data: SequenceFile + Snappy</dt><dd>SequenceFile <span class="term" data-vi="chia nhỏ được để nhiều tác vụ đọc song song">splittable</span> qua các DataNode nên hợp MapReduce, và gộp được nhiều file nhỏ thành file lớn (file nhỏ làm NameNode tốn bộ nhớ, <a href="#b2-2">bài 2.2</a>). Snappy nén không cao nhưng nén và giải nén rất nhanh.</dd>
               <dt>Business data: Parquet + Snappy</dt><dd>Parquet lưu theo cột nên tự nén tốt; hợp truy vấn tương tác bằng Presto, Impala, hay PolyBase từ Azure Synapse Analytics.</dd>
             </dl>
             <p>Một cách chia tầng khác trong slide: raw → standardized → cleansed → application, kèm sandbox.</p>
-            <p class="slide-note">File Gzip không chia nhỏ (split) được: một file nén lớn chỉ một tác vụ đọc. Vì thế tầng thô hợp lưu trữ, còn tầng cần xử lý song song dùng định dạng chia được như SequenceFile hay Parquet.</p>
+            <p class="slide-note">File Gzip không splittable: một file nén lớn chỉ có một tác vụ đọc. Vì thế Gzip hợp tầng raw chỉ để lưu, còn tầng cần xử lý song song dùng định dạng splittable như SequenceFile hay Parquet.</p>
           </div>
         </details>
       </div>
@@ -3513,12 +3513,12 @@ html[data-mode="exam"] .nx{display:none!important}
     <article class="node" id="b3-3-rui-ro">
       <header class="node-h"><span class="node-k">3.3.7</span><h3 class="node-t">Lợi ích và rủi ro</h3></header>
       <div class="node-body">
-        <p>Lake đưa phân tích nâng cao vào vận hành thật, rút giá trị từ mọi kiểu dữ liệu kể cả thô, giảm chi phí sở hữu dài hạn, mở rộng rẻ và linh hoạt. Rủi ro là mất niềm tin (không biết dữ liệu nào đúng), mất đà khi không ai dùng, tăng rủi ro bảo mật, và nếu chỉ dựng bằng Hadoop thuần thì truy vấn chậm hơn CSDL quan hệ.</p>
+        <p>Lake đưa phân tích nâng cao vào vận hành thật, rút giá trị từ mọi kiểu dữ liệu kể cả thô, giảm <span class="term" data-vi="total cost of ownership: tổng chi phí sở hữu">TCO</span> dài hạn, mở rộng rẻ và linh hoạt. Rủi ro: <span class="term" data-vi="mất niềm tin: không biết dữ liệu nào đúng">loss of trust</span>, mất đà khi không ai dùng, tăng rủi ro bảo mật, và nếu chỉ dựng bằng Hadoop thuần thì truy vấn chậm hơn CSDL quan hệ.</p>
         <details class="more">
           <summary>Vì sao Hadoop thuần truy vấn kém CSDL quan hệ?</summary>
           <div class="more-body">
-            <p>Theo slide, Hadoop thuần thiếu bộ tối ưu truy vấn (query optimizer), toán tử chạy ngay trong CSDL, quản lý bộ nhớ nâng cao, điều khiển đồng thời, quản lý tải động và chỉ mục mạnh. Truy vấn phức tạp vì thế chậm và khó viết.</p>
-            <p>Các rủi ro này là lý do lakehouse (<a href="#b3-3-lakehouse">3.3.8</a>) thêm lớp metadata, giao dịch và chỉ mục lên trên file của lake.</p>
+            <p>Theo slide, Hadoop thuần thiếu <span class="term" data-vi="bộ tối ưu truy vấn: chọn cách chạy rẻ nhất">query optimizer</span>, in-database operators, quản lý bộ nhớ nâng cao, điều khiển đồng thời, quản lý tải động và chỉ mục mạnh. Truy vấn phức tạp vì thế chậm và khó viết.</p>
+            <p>Các rủi ro này là lý do lakehouse (<a href="#b3-3-lakehouse">3.3.8</a>) thêm lớp metadata, transaction và chỉ mục lên trên file của lake.</p>
           </div>
         </details>
       </div>
@@ -3547,13 +3547,13 @@ html[data-mode="exam"] .nx{display:none!important}
 <path d="M230 119 L244 119" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/><path d="M470 119 L484 119" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
 </svg>
         </div><figcaption>Ba thế hệ kiến trúc, theo hình trong slide. Lakehouse bỏ bản sao dữ liệu thứ hai trong kho.</figcaption></figure>
-        <p>Lakehouse đặt một lớp metadata có giao dịch lên file mở của lake, để một nơi lưu phục vụ cả BI lẫn học máy. Lớp ấy cho thêm vết kiểm toán (audit history), phiên bản dữ liệu (versioning), giao dịch ACID, đổi lược đồ linh hoạt (schema evolution), trên tính toán và lưu trữ phân tán.</p>
+        <p><span class="term" data-vi="lake + warehouse: một nơi lưu cho cả BI lẫn machine learning">Lakehouse</span> đặt một lớp metadata có transaction lên file mở của lake. Lớp ấy cho thêm <span class="term" data-vi="vết kiểm toán: ai đổi gì, lúc nào">audit history</span>, <span class="term" data-vi="giữ các phiên bản dữ liệu">data versioning</span>, <span class="term" data-vi="giao dịch nguyên tử, nhất quán, cô lập, bền vững">ACID transactions</span>, <span class="term" data-vi="đổi schema mà không phải dựng lại bảng">schema evolution</span>, trên tính toán và lưu trữ phân tán.</p>
         <details class="more">
           <summary>Delta Lake hiện thực lakehouse thế nào?</summary>
           <div class="more-body">
-            <p>Delta Lake lưu bảng dưới dạng file Parquet cộng một nhật ký giao dịch (<code>_delta_log</code>); mỗi lần ghi là một commit nguyên tử vào nhật ký, nên đọc luôn thấy một phiên bản nhất quán và quay lại được phiên bản cũ (time travel). Nó chạy trên HDFS, Amazon S3, Azure Data Lake Storage.</p>
-            <p>Dữ liệu thường xếp ba tầng: bronze (thô, nạp vào), silver (đã lọc, làm sạch, bổ sung), gold (tổng hợp cấp nghiệp vụ cho BI và học máy). Đây là cùng ý chia tầng ở <a href="#b3-3-vung">3.3.6</a>.</p>
-            <p class="slide-note">Slide chỉ liệt kê năm tính năng và một hình Delta Lake. Mốc năm và cơ chế nhật ký theo Armbrust và cộng sự, “Lakehouse”, CIDR 2021, và tài liệu Delta Lake; tên ba tầng bronze, silver, gold là kiến trúc medallion của Databricks.</p>
+            <p>Delta Lake lưu bảng dưới dạng file Parquet cộng một <span class="term" data-vi="nhật ký giao dịch">transaction log</span> (<code>_delta_log</code>); mỗi lần ghi là một commit nguyên tử vào log, nên đọc luôn thấy một phiên bản nhất quán và quay lại được phiên bản cũ (<span class="term" data-vi="đọc lại bảng ở một phiên bản cũ">time travel</span>). Nó chạy trên HDFS, Amazon S3, Azure Data Lake Storage.</p>
+            <p>Dữ liệu thường xếp ba tầng: bronze (thô, vừa nạp), silver (đã lọc, làm sạch, bổ sung), gold (tổng hợp cấp nghiệp vụ cho BI và machine learning). Cùng ý chia tầng ở <a href="#b3-3-vung">3.3.6</a>.</p>
+            <p class="slide-note">Slide chỉ liệt kê năm tính năng và một hình Delta Lake. Mốc năm trong hình theo bài “What is a Lakehouse?” của Databricks (2020); cơ chế log theo Armbrust và cộng sự, “Lakehouse”, CIDR 2021, và tài liệu Delta Lake; tên ba tầng bronze, silver, gold là kiến trúc medallion của Databricks.</p>
           </div>
         </details>
       </div>
@@ -3561,18 +3561,18 @@ html[data-mode="exam"] .nx{display:none!important}
 
   </div>
   <div class="recap"><h3>Mang theo</h3><ul>
-    <li>Kho đi từ trên xuống: yêu cầu → lược đồ → ETL (schema-on-write), bỏ dữ liệu chưa cần. Lake đi từ dưới lên: nạp mọi dữ liệu, lưu nguyên dạng, áp lược đồ lúc đọc (schema-on-read).</li>
+    <li>Warehouse đi top-down: yêu cầu → schema → ETL (schema-on-write), bỏ dữ liệu chưa cần. Lake đi bottom-up: nạp mọi dữ liệu, lưu nguyên dạng, áp schema lúc đọc (schema-on-read).</li>
     <li>Bốn mức phân tích: descriptive, diagnostic, predictive, prescriptive; giá trị và độ khó tăng dần.</li>
-    <li>ELT thay ETL: trích và nạp gần nguyên dạng, nhà máy lọc biến đổi lúc đọc thành tập đã tinh chế cho kho.</li>
-    <li>Kho: dữ liệu tinh chế, nhanh, lưu đắt, cho BI; lake: mọi dữ liệu, lưu rẻ, cho học máy và khám phá; hai thứ bổ sung nhau. Thiếu quản trị thì lake thành đầm lầy.</li>
-    <li>Vùng: staging, raw, curated, sandbox; tầng thô giữ định dạng gốc + Gzip, tầng nghiệp vụ dùng Parquet + Snappy.</li>
-    <li>Lakehouse: lớp metadata có ACID, phiên bản, vết kiểm toán, đổi lược đồ trên file mở của lake (vd Delta Lake).</li>
+    <li>ELT thay ETL: trích và nạp gần nguyên dạng, data refinery biến đổi lúc đọc thành tập đã tinh chế cho warehouse.</li>
+    <li>Warehouse: dữ liệu tinh chế, nhanh, lưu đắt, cho BI; lake: mọi dữ liệu, lưu rẻ, cho machine learning và khám phá; hai thứ bổ sung nhau. Thiếu governance thì lake thành data swamp.</li>
+    <li>Vùng: staging, raw, curated, sandbox; tầng raw giữ định dạng gốc + Gzip, tầng business dùng Parquet + Snappy.</li>
+    <li>Lakehouse: lớp metadata có ACID, versioning, audit history, schema evolution trên file mở của lake (vd Delta Lake).</li>
   </ul></div>
   <div class="quiz-list">
-    <details class="quiz"><summary>Công ty muốn lưu log nhấp chuột, ảnh sản phẩm và dữ liệu cảm biến mà chưa biết sẽ phân tích gì. Chọn kho dữ liệu hay data lake? Vì sao?</summary><div>Data lake. Kho cần lược đồ định trước từ yêu cầu báo cáo (schema-on-write) và chỉ nhận dữ liệu khớp lược đồ, chủ yếu là quan hệ. Lake nhận mọi kiểu dữ liệu ở dạng gốc với chi phí lưu thấp, lược đồ áp lúc phân tích (schema-on-read), hợp khám phá và học máy về sau.</div></details>
-    <details class="quiz"><summary>ETL và ELT khác nhau ở thứ tự nào, và vì sao lake chọn ELT?</summary><div>ETL biến đổi trước rồi mới nạp vào kho; ELT nạp nguyên dạng trước, biến đổi sau ngay trong nơi lưu. Lake chọn ELT vì không biết trước dữ liệu sẽ dùng thế nào: giữ bản gốc thì sau này biến đổi theo nhiều cách khác nhau, và nạp không phải chờ bước biến đổi cứng.</div></details>
+    <details class="quiz"><summary>Công ty muốn lưu log nhấp chuột, ảnh sản phẩm và dữ liệu cảm biến mà chưa biết sẽ phân tích gì. Chọn data warehouse hay data lake? Vì sao?</summary><div>Data lake. Warehouse cần schema định trước từ yêu cầu báo cáo (schema-on-write) và chỉ nhận dữ liệu khớp schema, chủ yếu là quan hệ. Lake nhận mọi kiểu dữ liệu ở dạng gốc với chi phí lưu thấp, schema áp lúc phân tích (schema-on-read), hợp khám phá và machine learning về sau.</div></details>
+    <details class="quiz"><summary>ETL và ELT khác nhau ở thứ tự nào, và vì sao lake chọn ELT?</summary><div>ETL biến đổi trước rồi mới nạp vào warehouse; ELT nạp nguyên dạng trước, biến đổi sau ngay trong nơi lưu. Lake chọn ELT vì không biết trước dữ liệu sẽ dùng thế nào: giữ bản gốc thì sau này biến đổi theo nhiều cách khác nhau, và nạp không phải chờ bước biến đổi cứng.</div></details>
     <details class="quiz"><summary>Tầng raw data dùng SequenceFile + Snappy, tầng business data dùng Parquet + Snappy. Vì sao không dùng Gzip cho mọi tầng?</summary><div>Gzip nén tốt nhưng chậm và file Gzip không chia nhỏ được, nên một file lớn chỉ một tác vụ đọc, mất xử lý song song. SequenceFile chia được và gộp được file nhỏ; Parquet dạng cột hợp truy vấn tương tác; Snappy nén kém hơn nhưng nén, giải nén rất nhanh.</div></details>
-    <details class="quiz"><summary>Lake của công ty sau hai năm có hàng nghìn bảng mà không ai biết bảng nào đúng. Đó là gì, và lakehouse hay quản trị giúp được gì?</summary><div>Đó là đầm lầy dữ liệu (data swamp): rủi ro mất niềm tin. Cần metadata, danh mục dữ liệu và chủ sở hữu (quản trị), chia vùng raw → curated rõ ràng; lakehouse thêm giao dịch ACID, phiên bản và vết kiểm toán nên biết bảng đổi khi nào, do ai, và quay lại được.</div></details>
+    <details class="quiz"><summary>Lake của công ty sau hai năm có hàng nghìn bảng mà không ai biết bảng nào đúng. Đó là gì, và lakehouse hay quản trị giúp được gì?</summary><div>Đó là data swamp: rủi ro loss of trust. Cần metadata, data catalog và chủ sở hữu (governance), chia vùng raw → curated rõ ràng; lakehouse thêm ACID transactions, versioning và audit history nên biết bảng đổi khi nào, do ai, và quay lại được.</div></details>
   </div>
 </section>
 
