@@ -4067,7 +4067,7 @@ html[data-mode="exam"] .nx{display:none!important}
     <div class="eyebrow">Bài 5.1 · Exploratory data analysis</div>
     <h2>Nhìn dữ liệu trước khi kết luận</h2>
     <p class="chap-q">Trước khi lập mô hình, soi dữ liệu thế nào để bắt lỗi, thấy mẫu và nảy ra giả thuyết?</p>
-    <p class="chap-links">Dựa vào: <a href="#b3">Bài 4</a> (dữ liệu đã gộp và làm sạch) · Dùng lại ở: <a href="#b5">Bài 5.2</a> (đặc trưng chọn theo kiểu biến), <a href="#b7-kieu-du-lieu">Bài 7</a> (kiểu dữ liệu N, O, Q), <a href="#b8-mot-phan-phoi">Bài 8</a> (vẽ phân phối), <a href="#b9-chong-lap">Bài 9</a> (scatter khi điểm chồng lấp)</p>
+    <p class="chap-links">Dựa vào: <a href="#b3">Bài 4</a> (dữ liệu đã gộp và làm sạch) · Dùng lại ở: <a href="#b5">Bài 5.2</a> (đặc trưng chọn theo kiểu biến), <a href="#b7-kieu-du-lieu">Bài 7</a> (kiểu dữ liệu N, O, Q), <a href="#b8-mot-phan-phoi">Bài 9</a> (vẽ phân phối), <a href="#b9-chong-lap">Bài 11</a> (scatter khi điểm chồng lấp)</p>
   </div>
   <figure class="skel">
     <div class="lbl">Bản đồ bài</div>
@@ -4443,7 +4443,7 @@ html[data-mode="exam"] .nx{display:none!important}
     <rect x="665" y="132" width="26" height="62" class="f-acc" stroke-width="1" style="stroke:var(--surface)"/>
     </svg>
             </div><figcaption>Sáu dạng histogram hay gặp, số liệu tự đặt. Hai đỉnh (như chữ U) thường cho thấy dữ liệu trộn từ hai nhóm khác nhau.</figcaption></figure>
-            <p>Bài 8 học cách chọn và vẽ đúng các biểu đồ này: <a href="#b8-mot-phan-phoi">một phân phối</a> và <a href="#b8-nhieu-phan-phoi">so nhiều phân phối</a>.</p>
+            <p>Bài 9 học cách chọn và vẽ đúng các biểu đồ này: <a href="#b8-mot-phan-phoi">một phân phối</a> và <a href="#b8-nhieu-phan-phoi">so nhiều phân phối</a>.</p>
           </div>
         </details>
         <details class="more">
@@ -4929,7 +4929,7 @@ html[data-mode="exam"] .nx{display:none!important}
         <details class="more">
           <summary>Độ biến thiên của Y đổi theo X gọi là gì; điểm chồng nhau thì sao?</summary>
           <div class="more-body">
-            <p>Hai biến liên tục ở đây là thang khoảng hay tỉ lệ (xem <a href="#b4-bien">5.1.2</a>). Độ biến thiên của Y không đổi theo X gọi là homoscedastic, đổi theo X là heteroscedastic. Khi điểm quá dày và chồng lên nhau, xem cách xử lý ở <a href="#b9-chong-lap">bài 9</a>.</p>
+            <p>Hai biến liên tục ở đây là thang khoảng hay tỉ lệ (xem <a href="#b4-bien">5.1.2</a>). Độ biến thiên của Y không đổi theo X gọi là homoscedastic, đổi theo X là heteroscedastic. Khi điểm quá dày và chồng lên nhau, xem cách xử lý ở <a href="#b9-chong-lap">bài 11</a>.</p>
           </div>
         </details>
         <p>Lag plot vẽ mỗi giá trị theo giá trị liền trước (Yᵢ theo Yᵢ₋₁) để xem dữ liệu có ngẫu nhiên không; contour plot vẽ mặt z = f(x, y) lên mặt phẳng bằng các đường cùng z.</p>
@@ -6315,7 +6315,7 @@ html[data-mode="exam"] .nx{display:none!important}
     <div class="eyebrow">Bài 5.2 · Feature engineering</div>
     <h2>Biến dữ liệu thô thành đặc trưng</h2>
     <p class="chap-q">Biến đổi dữ liệu thô thế nào để mô hình học tốt hơn trên dữ liệu nó chưa từng thấy?</p>
-    <p class="chap-links">Dựa vào: <a href="#b4-bien">5.1.2</a> (kiểu biến), <a href="#b3-tien-xu-ly">4.7</a> (chuẩn hoá) · Dùng lại ở: <a href="#b11-duong-ong">Bài 11</a> (đường ống văn bản cho trực quan hoá)</p>
+    <p class="chap-links">Dựa vào: <a href="#b4-bien">5.1.2</a> (kiểu biến), <a href="#b3-tien-xu-ly">4.7</a> (chuẩn hoá) · Dùng lại ở: <a href="#b11-duong-ong">Bài 16</a> (đường ống văn bản cho trực quan hoá)</p>
   </div>
   <figure class="skel">
     <div class="lbl">Bản đồ bài</div>
@@ -6767,7 +6767,7 @@ html[data-mode="exam"] .nx{display:none!important}
               <dt>Chunking</dt><dd>Chia câu thành cụm từ có nghĩa ngữ pháp như cụm danh từ, cụm động từ; mức trên token, dưới cả câu.</dd>
               <dt>Lọc</dt><dd>Bỏ stopword; lọc theo tần suất (từ phổ biến riêng của kho); bỏ từ hiếm (từ lạ hay lỗi chính tả); stemming chặt đuôi từ về gốc, lemmatization đưa từ về dạng từ điển.</dd>
             </dl>
-            <p>Bài 11 đi lại đường ống này (tách token, stop word, stemming, bag of words) để trực quan hoá văn bản: xem <a href="#b11-duong-ong">đường ống văn bản</a>.</p>
+            <p>Bài 16 đi lại đường ống này (tách token, stop word, stemming, bag of words) để trực quan hoá văn bản: xem <a href="#b11-duong-ong">đường ống văn bản</a>.</p>
             <p class="slide-note">Slide có bước bỏ dấu (convert accented characters) vì viết cho tiếng Anh. Tiếng Việt thì đừng bỏ dấu: ma, má, mà là ba từ khác nhau. Chỉ đưa văn bản về một dạng Unicode (NFC) và một kiểu đặt dấu (hoà hay hòa).</p>
           </div>
         </details>
@@ -12865,19 +12865,38 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <section id="nguon" class="chap">
   <div class="chap-head"><div class="chap-no">··</div><div class="eyebrow">Cuối trang</div><h2>Nguồn</h2></div>
   <ul class="src">
-    <li>Bộ slide của môn IT5425, mười ba file, theo thứ tự trên trang này.</li>
+    <li>Bộ slide của môn IT5425, mười bảy file (1, 2.1, 2.2, 3.2, 3.3, 4, 5.1, 5.2, 6, 7, 8, 10, 11, 14, 15, 16, 17), theo thứ tự trên trang này; bài của trang mang số file. File 9 không có trong bộ đã đọc: phần đầu của bài 9 (hệ trục, thang màu, lượng, phân bố) dựng từ bộ cũ và từ lời mở đầu của file 10.</li>
     <li>Đề cương học phần IT5425 Data management and visualization.</li>
     <li>Knaflic, C. N. <i>Storytelling with Data: A Data Visualization Guide for Business Professionals</i>. Wiley, 2015.</li>
-    <li>Wilke, C. O. <i>Fundamentals of Data Visualization</i>. O'Reilly, 2019 — nguồn của bài 8 và bài 9. Bản online ở <a href="https://clauswilke.com/dataviz/">clauswilke.com/dataviz</a>, giấy phép CC BY-NC-ND 4.0.</li>
-    <li>Munzner, T. <i>Visualization Analysis and Design</i>. CRC Press, 2014 — khung marks &amp; channels của bài 7.</li>
+    <li>Wilke, C. O. <i>Fundamentals of Data Visualization</i>. O'Reilly, 2019 — nguồn của bài 9 và bài 11. Bản online ở <a href="https://clauswilke.com/dataviz/">clauswilke.com/dataviz</a>, giấy phép CC BY-NC-ND 4.0.</li>
+    <li>Munzner, T. <i>Visualization Analysis and Design</i>. CRC Press, 2014 — khung marks &amp; channels ở bài 7, mười kênh độ lớn ở bài 8.</li>
     <li>Van Essen, D. C. Organization of visual areas in macaque and human cerebral cortex. Trong Chalupa, L., Werner, J. (chủ biên), <i>The Visual Neurosciences</i>. MIT Press, 2004 — tỉ lệ vỏ não thị giác ở bài 6.</li>
     <li>Paivio, A., Csapo, K. Picture superiority in free recall: Imagery or dual coding? <i>Cognitive Psychology</i> 5(2), 1973, tr. 176–206 — hình dễ nhớ hơn chữ ở bài 6.</li>
     <li>Report of the Presidential Commission on the Space Shuttle Challenger Accident (Ủy ban Rogers), 1986, tập 1 — nhiệt độ lúc phóng ở bài 6.</li>
     <li>Mackinlay, J. Automating the design of graphical presentations of relational information. <i>ACM Transactions on Graphics</i> 5(2), 1986 — xếp hạng kênh ở bài 7.</li>
-    <li>Byron, L., Wattenberg, M. Stacked Graphs – Geometry &amp; Aesthetics. <i>IEEE Transactions on Visualization and Computer Graphics</i> 14(6), 2008 — miền chồng và ThemeRiver ở bài 8, bài 11. Bản PDF ở <a href="https://leebyron.com/streamgraph/stackedgraphs_byron_wattenberg.pdf">leebyron.com/streamgraph</a>.</li>
+    <li>Byron, L., Wattenberg, M. Stacked Graphs – Geometry &amp; Aesthetics. <i>IEEE Transactions on Visualization and Computer Graphics</i> 14(6), 2008 — miền chồng và ThemeRiver ở bài 9, bài 16. Bản PDF ở <a href="https://leebyron.com/streamgraph/stackedgraphs_byron_wattenberg.pdf">leebyron.com/streamgraph</a>.</li>
+    <li>Han, J., Kamber, M., Pei, J. <i>Data Mining: Concepts and Techniques</i>, bản 3. Morgan Kaufmann, 2011 — chương 4 (kho dữ liệu, khối dữ liệu, OLAP) ở bài 3.2.</li>
+    <li>Kimball, R., Ross, M. <i>The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling</i>, bản 3. Wiley, 2013 — lược đồ sao và bảng fact ở bài 3.2.</li>
+    <li>Inmon, W. H. <i>Building the Data Warehouse</i>, bản 4. Wiley, 2005 — bốn đặc trưng của kho dữ liệu ở bài 3.2.</li>
+    <li>Armbrust, M., Ghodsi, A., Xin, R., Zaharia, M. Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics. <i>CIDR</i>, 2021 — lakehouse ở bài 3.3.</li>
+    <li>Microsoft Learn. <a href="https://learn.microsoft.com/en-us/answers/a/782990">Azure Data Lake Analytics Retirement – Frequently Asked Questions</a> — Azure Data Lake Analytics và Storage Gen1 ngừng ngày 29/2/2024, ở bài 3.3.</li>
+    <li>Apache Hadoop. <a href="https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/hdfs-default.xml">hdfs-default.xml</a> (bản stable) — giá trị mặc định của HDFS ở bài 2.2 (khối 128 MB, ba bản sao, nhịp tim 3 giây, báo cáo khối 6 giờ, checksum 512 byte).</li>
+    <li>Cleveland, W. S., McGill, R. Graphical perception: Theory, experimentation, and application to the development of graphical methods. <i>Journal of the American Statistical Association</i> 79(387), 1984, tr. 531–554 — sáu tác vụ cảm nhận và thứ hạng độ chính xác ở bài 8.</li>
+    <li>Stevens, S. S. On the psychophysical law. <i>Psychological Review</i> 64(3), 1957, tr. 153–181; <i>Psychophysics</i>. Wiley, 1975 — luật luỹ thừa và các số mũ ở bài 8.</li>
+    <li>Fechner, G. T. <i>Elemente der Psychophysik</i>. Breitkopf &amp; Härtel, 1860 — luật Weber–Fechner ở bài 8.</li>
+    <li>Flannery, J. J. The relative effectiveness of some common graduated point symbols in the presentation of quantitative data. <i>The Canadian Cartographer</i> 8(2), 1971, tr. 96–109 — bù cỡ vòng tròn ở bài 8.</li>
+    <li>Harrison, L., Yang, F., Franconeri, S., Chang, R. Ranking visualizations of correlation using Weber's law. <i>IEEE Transactions on Visualization and Computer Graphics</i> 20(12), 2014, tr. 1943–1952; Kay, M., Heer, J. Beyond Weber's law: A second look at ranking visualizations of correlation. <i>IEEE TVCG</i> 22(1), 2016, tr. 469–478 (trình bày ở InfoVis 2015) — cảm nhận tương quan ở bài 8.</li>
+    <li>Heer, J., Bostock, M. Crowdsourcing graphical perception: Using Mechanical Turk to assess visualization design. <i>Proceedings of CHI</i>, 2010 — lặp lại thí nghiệm của Cleveland và McGill ở bài 8.</li>
+    <li>Treisman, A. M., Gelade, G. A feature-integration theory of attention. <i>Cognitive Psychology</i> 12(1), 1980, tr. 97–136; Healey, C. G. <a href="https://www.csc.ncsu.edu/faculty/healey/PP/">Perception in Visualization</a> — thuộc tính tiền chú ý và tìm kiếm ghép ở bài 8.</li>
+    <li>Palmer, S., Rock, I. Rethinking perceptual organization: The role of uniform connectedness. <i>Psychonomic Bulletin &amp; Review</i> 1(1), 1994, tr. 29–55 — nguyên lý Gestalt về liên kết ở bài 8.</li>
+    <li>Rensink, R. A., O'Regan, J. K., Clark, J. J. To see or not to see: The need for attention to perceive changes in scenes. <i>Psychological Science</i> 8(5), 1997, tr. 368–373 — mù thay đổi ở bài 8.</li>
+    <li>Tufte, E. R. <i>The Visual Display of Quantitative Information</i>. Graphics Press, 1983 — định nghĩa graphical excellence ở bài 8.</li>
+    <li>Ware, C. <i>Information Visualization: Perception for Design</i>, bản 2. Morgan Kaufmann, 2004 — cảm nhận thị giác ở bài 8.</li>
+    <li>Heath, C., Heath, D. <i>Made to Stick</i>. Random House, 2007 — quan sát lớp học về nhớ câu chuyện ở bài 17.</li>
+    <li>Bach, B., Henry Riche, N., Carpendale, S., Pfister, H. The emerging genre of data comics. <i>IEEE Computer Graphics and Applications</i> 37(3), 2017, tr. 6–13 — chuỗi hình kể chuyện ở bài 17.</li>
     <li>White, T. <a href="https://www.cloudera.com/blog/technical/the-small-files-problem.html">The Small Files Problem</a>. Cloudera Blog, 2009 — con số ~150 byte mỗi đối tượng trong RAM Namenode ở 2.2.2.</li>
-    <li>scikit-learn User Guide: <a href="https://scikit-learn.org/stable/modules/clustering.html">Clustering</a> và <a href="https://scikit-learn.org/stable/modules/feature_selection.html">Feature selection</a> — giả định cụm của k-means, chi phí AHC, chọn đặc trưng bằng L1 và bằng cây (mục 4.7, 5.8).</li>
-    <li>Wikipedia: <a href="https://en.wikipedia.org/wiki/Hierarchical_clustering">Hierarchical clustering</a> (độ phức tạp AHC), <a href="https://en.wikipedia.org/wiki/Lasso_(statistics)">Lasso (statistics)</a> (Ridge không đưa hệ số về 0), <a href="https://en.wikipedia.org/wiki/K-vertex-connected_graph">k-vertex-connected graph</a> (song liên thông cần ít nhất 3 đỉnh, bài 10).</li>
+    <li>scikit-learn User Guide: <a href="https://scikit-learn.org/stable/modules/clustering.html">Clustering</a> và <a href="https://scikit-learn.org/stable/modules/feature_selection.html">Feature selection</a> — giả định cụm của k-means, chi phí AHC, chọn đặc trưng bằng L1 và bằng cây (mục 5.1.7, 5.2.8).</li>
+    <li>Wikipedia: <a href="https://en.wikipedia.org/wiki/Hierarchical_clustering">Hierarchical clustering</a> (độ phức tạp AHC), <a href="https://en.wikipedia.org/wiki/Lasso_(statistics)">Lasso (statistics)</a> (Ridge không đưa hệ số về 0), <a href="https://en.wikipedia.org/wiki/K-vertex-connected_graph">k-vertex-connected graph</a> (song liên thông cần ít nhất 3 đỉnh, bài 14).</li>
   </ul>
   <h3>Đọc thêm: sách tham khảo của đề cương, trang chưa dựa vào</h3>
   <ul class="src">
@@ -13507,7 +13526,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
   draw();
 })();
 
-/* Bài 3 · ba cách chuẩn hoá */
+/* Bài 4 · ba cách chuẩn hoá */
 (function(){
   var box = document.getElementById('b3-norm');
   if (!box) return;
@@ -13566,7 +13585,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
   show('minmax');
 })();
 
-/* Bài 4 · trung bình chạy theo ngoại lai, trung vị đứng yên */
+/* Bài 5.1 · trung bình chạy theo ngoại lai, trung vị đứng yên */
 (function(){
   var box = document.getElementById('b4-mean');
   if (!box) return;
@@ -13615,7 +13634,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
   draw();
 })();
 
-/* Bài 5 · các cách mã hoá biến phân loại (dữ liệu theo ví dụ target mean của slide) */
+/* Bài 5.2 · các cách mã hoá biến phân loại (dữ liệu theo ví dụ target mean của slide) */
 (function(){
   var box = document.getElementById('b5-enc');
   if (!box) return;
@@ -13660,7 +13679,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
   Array.prototype.forEach.call(btns, function(b){ b.addEventListener('click', function(){ show(b.dataset.k); }); });
   show('label');
 })();
-/* ═══ Phần B · tương tác (bài 6 – 12). Mỗi khối một IIFE, chỉ chạm phần tử có id b6… b12. ═══ */
+/* ═══ Phần B · tương tác (bài 6 – 17). Mỗi khối một IIFE, chỉ chạm phần tử có id b6… b12. ═══ */
 
 /* b6 · Bộ tứ Anscombe: tính lại thống kê từ 11 điểm của bộ đang chọn. */
 (function(){
