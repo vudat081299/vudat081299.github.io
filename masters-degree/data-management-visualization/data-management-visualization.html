@@ -11551,7 +11551,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     <div class="eyebrow">Bài 15 · Map visualization</div>
     <h2>Đặt dữ liệu lên bản đồ</h2>
     <p class="chap-q">Trái Đất tròn mà giấy phẳng: vẽ dữ liệu lên bản đồ thì cái gì bị méo, và tô màu theo vùng có lừa mắt không?</p>
-    <p class="chap-links">Dựa vào: <a href="#b6-ba-nhanh">vị trí cho sẵn ở Bài 6</a>, <a href="#b8-thang-mau">thang màu ở Bài 9</a>, <a href="#b13-stevens">diện tích bị đọc nhỏ ở Bài 8</a> · Dùng lại ở: <a href="#b10">Bài 14</a> (đồ thị luồng), <a href="#b12">Bài 17</a> (kể chuyện bằng bản đồ)</p>
+    <p class="chap-links">Dựa vào: <a href="#b6-ba-nhanh">vị trí cho sẵn ở Bài 6</a>, <a href="#b13-stevens">diện tích bị đọc nhỏ ở Bài 8</a>, <a href="#b8-thang-mau">color scale ở Bài 9</a>, <a href="#b10">graph ở Bài 14</a> (cho flow map) · Dùng lại ở: <a href="#b12">Bài 17</a> (kể chuyện bằng bản đồ)</p>
   </div>
   <figure class="skel">
     <div class="lbl">Bản đồ bài</div>
@@ -11590,7 +11590,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
   <div class="nodes">
 
     <article class="node" id="b14-du-lieu">
-      <header class="node-h"><span class="node-k">15.1</span><h3 class="node-t">Dữ liệu bản đồ và mục tiêu</h3></header>
+      <header class="node-h"><span class="node-k">15.1</span><h3 class="node-t">Map data và mục tiêu</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 170" role="img" aria-label="Bốn việc người xem làm với bản đồ: tìm vị trí, tìm đường đi, đọc thuộc tính của một nơi, so sánh hai nơi">
           <g class="f-surface s-line" stroke-width="1"><rect x="20" y="20" width="150" height="110" rx="8"/><rect x="195" y="20" width="150" height="110" rx="8"/><rect x="370" y="20" width="150" height="110" rx="8"/><rect x="545" y="20" width="135" height="110" rx="8"/></g>
@@ -11601,18 +11601,18 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
           <rect x="565" y="60" width="36" height="50" class="f-c2"/><rect x="620" y="80" width="36" height="30" class="f-c3"/>
           <g class="t-m t-c"><text x="95" y="152">tìm vị trí</text><text x="270" y="152">tìm đường đi</text><text x="445" y="152">đọc thuộc tính một vùng</text><text x="612" y="152">so sánh</text></g>
         </svg></div><figcaption>Bốn mục tiêu theo slide; vị trí trên bản đồ là thứ cho sẵn, người vẽ chỉ chọn cách chiếu và cách mã hoá thuộc tính.</figcaption></figure>
-        <p>Bản đồ là dạng đặc biệt của dữ liệu không gian: mỗi mục dữ liệu đã có sẵn vị trí địa lý, nên kênh vị trí, kênh mạnh nhất, bị chiếm cho toạ độ. Người xem dùng bản đồ để tìm vị trí, tìm đường đi, đọc thuộc tính của một nơi và so sánh các nơi.</p>
+        <p>Bản đồ là dạng đặc biệt của <span class="term" data-vi="dữ liệu không gian: mỗi mục gắn với một vị trí">spatial data</span>: mỗi mục dữ liệu đã có sẵn vị trí địa lý, nên kênh vị trí, kênh mạnh nhất, bị chiếm cho toạ độ. Bốn mục tiêu theo slide: finding locations, finding paths, finding attributes, comparison.</p>
         <details class="more">
           <summary>Vì sao bản đồ khó mã hoá thêm số liệu?</summary>
           <div class="more-body">
-            <p>Vị trí đã dành cho kinh độ, vĩ độ, nên giá trị cần vẽ phải đi bằng kênh hạng thấp hơn: màu (bản đồ vùng), diện tích (ký hiệu tỉ lệ, cartogram), độ rộng nét (bản đồ luồng). Mỗi lựa chọn kéo theo một kiểu đọc sai riêng mà các mục sau nêu; xếp hạng kênh ở <a href="#b13-xep-hang">8.4</a> giải thích vì sao.</p>
+            <p>Vị trí đã dành cho kinh độ, vĩ độ, nên giá trị cần vẽ phải đi bằng kênh hạng thấp hơn: màu (choropleth), diện tích (ký hiệu tỉ lệ, cartogram), độ rộng nét (flow map). Mỗi lựa chọn kéo theo một kiểu đọc sai riêng mà các mục sau nêu; xếp hạng kênh ở <a href="#b13-xep-hang">8.4</a> giải thích vì sao.</p>
           </div>
         </details>
       </div>
     </article>
 
     <article class="node" id="b14-phep-chieu">
-      <header class="node-h"><span class="node-k">15.2</span><h3 class="node-t">Phép chiếu bản đồ</h3></header>
+      <header class="node-h"><span class="node-k">15.2</span><h3 class="node-t">Map projection</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 250" role="img" aria-label="Trái: lưới Mercator bán cầu bắc, vĩ tuyến giãn dần về phía cực; ba vòng tròn vốn bằng nhau trên quả cầu ở vĩ độ 15, 45, 70 độ to dần, diện tích nhân 1,07, 2 và 8,5 lần. Phải: diện tích thật, châu Phi 30,4 triệu kilômét vuông gấp khoảng 14 lần Greenland 2,2 triệu">
           <text x="40" y="30" class="t-b">Lưới Mercator, bán cầu bắc</text>
@@ -11628,16 +11628,16 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
           <rect x="600" y="170.6" width="29.4" height="29.4" class="f-c3"/>
           <g class="t-m t-c"><text x="495" y="218">châu Phi</text><text x="495" y="234">30,4 triệu km²</text><text x="614.7" y="144">Greenland</text><text x="614.7" y="160">2,2 triệu km²</text></g>
         </svg></div><figcaption>Toạ độ tính bằng công thức Mercator. Trên quả cầu ba vòng bằng nhau; trên Mercator diện tích phóng theo 1/cos²(vĩ độ).</figcaption></figure>
-        <p>Mặt cầu không trải phẳng được mà không méo, nên mỗi phép chiếu (projection) chọn giữ một tính chất và hy sinh tính chất khác: góc và hình dạng cục bộ, diện tích, khoảng cách hay hướng. Mercator (Gerardus Mercator, 1569) là phép chiếu hình trụ giữ góc, đúng gần xích đạo nhưng phóng diện tích lên rất mạnh về phía cực: Greenland trông xấp xỉ châu Phi dù nhỏ hơn khoảng 14 lần.</p>
+        <p>Mặt cầu không trải phẳng được mà không méo, nên mỗi <span class="term" data-vi="phép chiếu: cách trải mặt cầu lên mặt phẳng">projection</span> chọn giữ một tính chất và hy sinh tính chất khác: góc và hình dạng cục bộ, diện tích, khoảng cách hay hướng. Mercator (Gerardus Mercator, 1569) là phép chiếu hình trụ <span class="term" data-vi="giữ góc, nên giữ hình dạng cục bộ">conformal</span>, đúng gần xích đạo nhưng phóng diện tích lên rất mạnh về phía cực: Greenland trông xấp xỉ châu Phi dù nhỏ hơn khoảng 14 lần.</p>
         <details class="more">
           <summary>Các phép chiếu trên slide giữ gì, hy sinh gì?</summary>
           <div class="more-body">
             <div class="tbl-wrap"><table class="tbl">
-              <tr><th>Phép chiếu</th><th>Mặt chiếu</th><th>Giữ</th><th>Dùng cho</th></tr>
+              <tr><th>Projection</th><th>Mặt chiếu</th><th>Giữ</th><th>Dùng cho</th></tr>
               <tr><td><b>Mercator</b> (1569)</td><td>trụ</td><td>góc (conformal): đường đi giữ nguyên hướng la bàn là đường thẳng</td><td>hải đồ; bản đồ web dùng biến thể Web Mercator</td></tr>
-              <tr><td><b>Goode homolosine</b> (1923)</td><td>ngắt quãng (interrupted)</td><td>diện tích (equal-area), cắt đại dương để giảm méo hình lục địa</td><td>bản đồ thế giới so diện tích</td></tr>
-              <tr><td><b>Phương vị</b> (azimuthal)</td><td>mặt phẳng tiếp xúc quả cầu</td><td>hướng từ tâm chiếu tới mọi điểm</td><td>bản đồ vùng cực, đường bay từ một điểm</td></tr>
-              <tr><td><b>Winkel tripel</b> (1921)</td><td>dung hoà</td><td>không giữ trọn tính chất nào; giảm tổng ba loại méo: diện tích, hướng, khoảng cách</td><td>bản đồ thế giới phổ thông</td></tr>
+              <tr><td><b>Goode homolosine</b> (1923)</td><td>interrupted (ngắt quãng)</td><td>diện tích (<span class="term" data-vi="giữ đúng tỉ lệ diện tích">equal-area</span>), cắt đại dương để giảm méo hình lục địa</td><td>bản đồ thế giới so diện tích</td></tr>
+              <tr><td><b><span class="term" data-vi="phương vị: chiếu lên mặt phẳng tiếp xúc quả cầu">Azimuthal</span></b></td><td>mặt phẳng tiếp xúc quả cầu</td><td>hướng từ tâm chiếu tới mọi điểm</td><td>bản đồ vùng cực, đường bay từ một điểm</td></tr>
+              <tr><td><b>Winkel tripel</b> (1921)</td><td><span class="term" data-vi="dung hoà: không giữ trọn tính chất nào">compromise</span></td><td>không giữ trọn tính chất nào; giảm tổng ba loại méo: diện tích, hướng, khoảng cách</td><td>bản đồ thế giới phổ thông</td></tr>
               <tr><td><b>Lambert conformal conic</b> (1772)</td><td>nón</td><td>góc; đúng nhất dọc các vĩ tuyến chuẩn</td><td>vùng trải theo chiều đông – tây ở vĩ độ trung bình</td></tr>
             </table></div>
             <p>Phép chiếu là một bước của đường ống vẽ bản đồ: thư viện D3 có module d3-geo và d3-geo-projection với hàng chục phép chiếu, nhận dữ liệu GeoJSON hay TopoJSON. Thư viện bản đồ web như Leaflet, Mapbox GL JS, OpenLayers lo phần nền, xếp lớp và phóng to.</p>
@@ -11648,7 +11648,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     </article>
 
     <article class="node" id="b14-choropleth">
-      <header class="node-h"><span class="node-k">15.3</span><h3 class="node-t">Bản đồ vùng (choropleth)</h3></header>
+      <header class="node-h"><span class="node-k">15.3</span><h3 class="node-t">Choropleth map</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 220" role="img" aria-label="Ba cách vẽ cùng sáu vùng. Bản đồ vùng: vùng R1 rộng nhất tô đậm nhất, chiếm mắt dù ít dân. Lưới ô đều: mỗi vùng một ô vuông bằng nhau, cùng màu. Cartogram: ô vuông có diện tích theo dân số, R1 thành ô nhỏ nhất">
           <g class="t-b t-c"><text x="120" y="24">Bản đồ vùng</text><text x="350" y="24">Lưới ô đều (cartogram heatmap)</text><text x="580" y="24">Cartogram theo dân số</text></g>
@@ -11669,12 +11669,12 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
             <rect x="503.00" y="67.00" width="22" height="22" fill-opacity="0.9"/><rect x="555.40" y="53.40" width="49.2" height="49.2" fill-opacity="0.55"/><rect x="619.05" y="51.05" width="53.9" height="53.9" fill-opacity="0.25"/><rect x="494.95" y="124.95" width="38.1" height="38.1" fill-opacity="0.25"/><rect x="560.95" y="124.95" width="38.1" height="38.1" fill-opacity="0.55"/><rect x="619.05" y="117.05" width="53.9" height="53.9" fill-opacity="0.4"/></g>
           <g class="t-m t-c"><text x="120" y="204">vùng rộng chiếm mắt</text><text x="350" y="204">mỗi vùng một ô</text><text x="580" y="204">diện tích = dân số</text></g>
         </svg></div><figcaption>Số giả lập. Cùng một màu cho cùng một giá trị ở cả ba cách; chỉ diện tích đổi. Ở hai hình phải, ô vẫn xếp gần đúng vị trí địa lý.</figcaption></figure>
-        <p>Bản đồ vùng (choropleth) tô màu mỗi vùng hành chính theo giá trị của vùng đó, như thu nhập trung vị theo hạt hay theo bang. Nó dễ đọc ai cao ai thấp, nhưng vùng rộng chiếm mắt dù ít người: diện tích vùng không liên quan tới dữ liệu mà vẫn bị mắt đọc như trọng số.</p>
+        <p><span class="term" data-vi="bản đồ vùng">Choropleth map</span> tô màu mỗi vùng hành chính theo giá trị của vùng đó, như thu nhập trung vị theo hạt hay theo bang. Nó dễ đọc ai cao ai thấp, nhưng vùng rộng chiếm mắt dù ít người: diện tích vùng không liên quan tới dữ liệu mà vẫn bị mắt đọc như trọng số.</p>
         <details class="more">
           <summary>Tô số tuyệt đối hay tỉ lệ; đơn vị vùng thay đổi kết quả ra sao?</summary>
           <div class="more-body">
-            <p>Chỉ tô giá trị đã chuẩn hoá (tỉ lệ, trên đầu người, trung vị), không tô số đếm: số ca bệnh theo tỉnh chủ yếu phản ánh dân số. Thang màu chọn theo kiểu dữ liệu: tuần tự (sequential) cho một chiều tăng, phân kỳ (diverging) khi có mốc giữa như trung bình cả nước (<a href="#b8-thang-mau">9.2</a>). Màu nhạt ở vùng nhỏ khó nhận, và độ sáng đọc so với vùng bên cạnh (tương phản đồng thời, <a href="#b13-weber">8.2</a>).</p>
-            <p>Cùng dữ liệu vẽ theo hạt và theo bang cho hai bức tranh khác nhau: gộp vùng làm mất biến động bên trong, và kết luận đổi theo cách chia ranh giới (vấn đề đơn vị diện tích thay đổi được, modifiable areal unit problem). Slide minh hoạ bằng thu nhập trung vị Mỹ theo hạt và theo bang.</p>
+            <p>Chỉ tô giá trị đã chuẩn hoá (tỉ lệ, trên đầu người, trung vị), không tô số đếm: số ca bệnh theo tỉnh chủ yếu phản ánh dân số. Color scale chọn theo kiểu dữ liệu: sequential cho một chiều tăng, diverging khi có mốc giữa như trung bình cả nước (<a href="#b8-thang-mau">9.2</a>). Màu nhạt ở vùng nhỏ khó nhận, và độ sáng đọc so với vùng bên cạnh (<span class="term" data-vi="tương phản đồng thời">simultaneous contrast</span>, <a href="#b13-weber">8.2</a>).</p>
+            <p>Cùng dữ liệu vẽ theo hạt và theo bang cho hai bức tranh khác nhau: gộp vùng làm mất biến động bên trong, và kết luận đổi theo cách chia ranh giới: <span class="term" data-vi="MAUP: vấn đề đơn vị diện tích thay đổi được">modifiable areal unit problem</span>. Slide minh hoạ bằng thu nhập trung vị Mỹ theo hạt và theo bang.</p>
           </div>
         </details>
       </div>
@@ -11683,24 +11683,24 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     <article class="node" id="b14-cartogram">
       <header class="node-h"><span class="node-k">15.4</span><h3 class="node-t">Cartogram</h3></header>
       <div class="node-body">
-        <p>Cartogram cố ý làm méo diện tích vùng theo một giá trị (thường là dân số) để diện tích nói đúng điều cần nói, như bản đồ nước Đức có các vùng phình co theo dân số. Đổi lại, hình dạng quen thuộc bị méo nên khó nhận ra vùng; cartogram heatmap đi đường giữa: mỗi vùng một ô bằng nhau, màu mang giá trị, như hai hình bên phải ở <a href="#b14-choropleth">15.3</a>.</p>
+        <p><span class="term" data-vi="bản đồ biến dạng">Cartogram</span> cố ý làm méo diện tích vùng theo một giá trị (thường là dân số) để diện tích nói đúng điều cần nói, như bản đồ nước Đức có các vùng phình co theo dân số. Đổi lại, hình dạng quen thuộc bị méo nên khó nhận ra vùng; <span class="term" data-vi="bản đồ nhiệt dạng lưới ô">cartogram heatmap</span> đi đường giữa: mỗi vùng một ô bằng nhau, màu mang giá trị, như hai hình bên phải ở <a href="#b14-choropleth">15.3</a>.</p>
         <details class="more">
           <summary>Có những kiểu cartogram nào; khi nào nên dùng?</summary>
           <div class="more-body">
             <dl class="terms">
-              <dt>Liền kề (contiguous)</dt><dd>Kéo giãn ranh giới nhưng giữ các vùng dính nhau; giữ được láng giềng, hình dạng méo mạnh.</dd>
-              <dt>Rời (non-contiguous)</dt><dd>Mỗi vùng co giãn quanh tâm của nó, giữ hình dạng nhưng tách khỏi láng giềng.</dd>
+              <dt>Contiguous</dt><dd>Liền kề: kéo giãn ranh giới nhưng giữ các vùng dính nhau; giữ được láng giềng, hình dạng méo mạnh.</dd>
+              <dt>Non-contiguous</dt><dd>Rời: mỗi vùng co giãn quanh tâm của nó, giữ hình dạng nhưng tách khỏi láng giềng.</dd>
               <dt>Dorling</dt><dd>Thay mỗi vùng bằng một hình tròn có diện tích theo giá trị, đặt gần vị trí thật.</dd>
-              <dt>Lưới ô (tile grid map, cartogram heatmap)</dt><dd>Mỗi vùng một ô vuông hay lục giác bằng nhau; diện tích không mang dữ liệu, chỉ màu mang.</dd>
+              <dt>Tile grid map, cartogram heatmap</dt><dd>Mỗi vùng một ô vuông hay lục giác bằng nhau; diện tích không mang dữ liệu, chỉ màu mang.</dd>
             </dl>
-            <p>Dùng cartogram khi điều cần đọc tỉ lệ với số người (phiếu bầu, ca bệnh), vì bản đồ vùng thường sẽ phóng đại các vùng rộng mà thưa dân. Diện tích lại là kênh bị đọc nhỏ (<a href="#b13-stevens">8.3</a>), nên khi cần so chính xác thì kèm nhãn số hay một biểu đồ cột.</p>
+            <p>Dùng cartogram khi điều cần đọc tỉ lệ với số người (phiếu bầu, ca bệnh), vì choropleth sẽ phóng đại các vùng rộng mà thưa dân. Diện tích lại là kênh bị đọc nhỏ (<a href="#b13-stevens">8.3</a>), nên khi cần so chính xác thì kèm nhãn số hay một biểu đồ cột.</p>
           </div>
         </details>
       </div>
     </article>
 
     <article class="node" id="b14-dang-tri">
-      <header class="node-h"><span class="node-k">15.5</span><h3 class="node-t">Bản đồ đường đẳng trị (contour)</h3></header>
+      <header class="node-h"><span class="node-k">15.5</span><h3 class="node-t">Contour map</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 220" role="img" aria-label="Ba đường khép kín lồng nhau, mỗi đường nối các điểm cùng giá trị 100, 200, 300; đường sát nhau ở bên trái nghĩa là giá trị đổi nhanh, giãn ở bên phải nghĩa là đổi chậm">
           <path d="M80 110 C80 40 200 20 300 30 C420 40 470 80 460 120 C450 170 360 200 260 195 C160 190 80 170 80 110 Z" class="f-none s-acc" stroke-width="1.5"/>
@@ -11709,18 +11709,18 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
           <g class="t-m t-c t-mono"><text x="420" y="124">100</text><text x="315" y="120">200</text><text x="188" y="114">300</text></g>
           <g class="t-m"><text x="500" y="70">mỗi đường nối các điểm</text><text x="500" y="88">cùng một giá trị</text><text x="500" y="128">đường sát nhau: đổi nhanh</text><text x="500" y="146">đường giãn: đổi chậm</text></g>
         </svg></div><figcaption>Minh hoạ. Đường đẳng trị vẽ trên một đại lượng liên tục, không theo ranh giới hành chính.</figcaption></figure>
-        <p>Bản đồ đẳng trị (contour map, isoline) nối các điểm có cùng giá trị bằng một đường, như đường đồng mức độ cao; khoảng giữa hai đường cho biết giá trị đổi nhanh hay chậm. Edmond Halley đã vẽ bản đồ gió mậu dịch năm 1686 và năm 1701 vẽ đường đẳng thiên (isogonic line), nối các điểm cùng độ lệch từ, trên Đại Tây Dương.</p>
+        <p><span class="term" data-vi="bản đồ đường đẳng trị">Contour map</span> nối các điểm có cùng giá trị bằng một <span class="term" data-vi="đường đẳng trị: nối các điểm cùng giá trị">isoline</span>, như đường đồng mức độ cao; khoảng giữa hai đường cho biết giá trị đổi nhanh hay chậm. Edmond Halley đã vẽ bản đồ gió mậu dịch năm 1686 và năm 1701 vẽ <span class="term" data-vi="đường đẳng thiên: nối các điểm cùng độ lệch từ">isogonic lines</span> trên Đại Tây Dương.</p>
         <details class="more">
-          <summary>Khi nào dùng đẳng trị thay bản đồ vùng?</summary>
+          <summary>Khi nào dùng contour map thay choropleth?</summary>
           <div class="more-body">
-            <p>Đẳng trị hợp với đại lượng biến thiên liên tục trong không gian (nhiệt độ, áp suất, độ cao, mật độ), không đổi đột ngột ở ranh giới hành chính như bản đồ vùng ngầm giả định. Có thể đi từ bản đồ vùng sang bản đồ mật độ đường đẳng trị: nội suy giá trị của các vùng lên một lưới đều rồi vẽ đường đẳng trị trên lưới (ví dụ "gridding map files" trên Observable mà slide dẫn); đổi lại, ranh giới thật bị làm mờ và phần nội suy là ước tính.</p>
+            <p>Contour map hợp với đại lượng biến thiên liên tục trong không gian (nhiệt độ, áp suất, độ cao, mật độ), không đổi đột ngột ở ranh giới hành chính như choropleth ngầm giả định. Có thể đi từ choropleth sang contour density map: nội suy giá trị của các vùng lên một lưới đều rồi vẽ isoline trên lưới (ví dụ "gridding map files" trên Observable mà slide dẫn); đổi lại, ranh giới thật bị làm mờ và phần nội suy là ước tính.</p>
           </div>
         </details>
       </div>
     </article>
 
     <article class="node" id="b14-luong">
-      <header class="node-h"><span class="node-k">15.6</span><h3 class="node-t">Bản đồ luồng và sơ đồ tàu điện</h3></header>
+      <header class="node-h"><span class="node-k">15.6</span><h3 class="node-t">Flow map và sơ đồ tàu điện</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 220" role="img" aria-label="Trái: bản đồ luồng, từ một nơi đi ra ba nơi, độ rộng dải theo lượng hàng. Phải: cùng một tuyến tàu vẽ theo địa lý với đường cong uốn lượn và theo kiểu Beck, đoạn thẳng ngang và chéo 45 độ, ga cách đều">
           <text x="20" y="24" class="t-b">Bản đồ luồng: độ rộng = lượng</text>
@@ -11738,11 +11738,11 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
           <g class="f-surface s-acc" stroke-width="2"><circle cx="400" cy="170" r="5"/><circle cx="460" cy="170" r="5"/><circle cx="520" cy="170" r="5"/><circle cx="600" cy="130" r="5"/><circle cx="660" cy="130" r="5"/></g>
           <text x="660" y="196" class="t-m t-e">kiểu Beck: thẳng, 45°, ga đều</text>
         </svg></div><figcaption>Minh hoạ, số giả lập. Bên phải: năm ga như nhau, chỉ cách vẽ đổi.</figcaption></figure>
-        <p>Bản đồ luồng (flow map) ghép bản đồ với đồ thị luồng để cho thấy vật đi từ nơi này sang nơi khác (di cư, hàng hoá), độ rộng dải mang lượng; bản đồ hành quân của Napoleon do Minard vẽ năm 1869 là ví dụ kinh điển. Sơ đồ tàu điện ngầm London của Harry Beck (1933) đi xa hơn: bỏ khoảng cách địa lý, nắn tuyến thành đoạn thẳng ngang, dọc, chéo 45° để nhấn thứ tự ga và chỗ đổi tuyến.</p>
+        <p><span class="term" data-vi="bản đồ luồng">Flow map</span> ghép bản đồ với <span class="term" data-vi="graph mà cạnh là lượng đi từ nơi này sang nơi khác">flow graph</span> để cho thấy vật đi từ nơi này sang nơi khác (di cư, hàng hoá), độ rộng dải mang lượng; bản đồ hành quân của Napoleon do Minard vẽ năm 1869 là ví dụ kinh điển. Sơ đồ tàu điện ngầm London của Harry Beck (1933) đi xa hơn: bỏ khoảng cách địa lý, nắn tuyến thành đoạn thẳng ngang, dọc, chéo 45° để nhấn thứ tự ga và chỗ đổi tuyến.</p>
         <details class="more">
           <summary>Bỏ địa lý thì mất gì, được gì?</summary>
           <div class="more-body">
-            <p>Hành khách tàu điện cần biết thứ tự ga, tuyến nào giao tuyến nào, đổi tàu ở đâu, nên Beck vẽ đồ thị (đỉnh là ga, cạnh là đoạn tuyến) đặt gần đúng vị trí tương đối, chứ không cần khoảng cách thật; đổi lại, người đi bộ có thể bị đánh lừa rằng hai ga xa nhau trong khi thực ra rất gần. Đây là cùng một quyết định như ở <a href="#b10-co-dinh">14.5</a>: chọn bố cục theo việc người xem cần làm. Minard được phân tích kênh mã hoá ở <a href="#b6-truyen-dat">6.6</a>.</p>
+            <p>Hành khách tàu điện cần biết thứ tự ga, tuyến nào giao tuyến nào, đổi tàu ở đâu, nên Beck vẽ graph (node là ga, edge là đoạn tuyến) đặt gần đúng vị trí tương đối, chứ không cần khoảng cách thật; đổi lại, người đi bộ có thể bị đánh lừa rằng hai ga xa nhau trong khi thực ra rất gần. Đây là cùng một quyết định như ở <a href="#b10-co-dinh">14.5</a>: chọn layout theo việc người xem cần làm. Minard được phân tích kênh mã hoá ở <a href="#b6-truyen-dat">6.6</a>.</p>
           </div>
         </details>
       </div>
@@ -11751,14 +11751,14 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
   </div>
   <div class="recap"><h3>Mang theo</h3><ul>
     <li>Bản đồ chiếm sẵn kênh vị trí cho toạ độ; giá trị phải đi bằng màu, diện tích hay độ rộng nét.</li>
-    <li>Mọi phép chiếu đều méo: Mercator giữ góc mà phóng diện tích về phía cực; Goode giữ diện tích; Winkel tripel dung hoà; Lambert nón giữ góc cho vùng vĩ độ trung bình.</li>
-    <li>Bản đồ vùng tô giá trị đã chuẩn hoá; vùng rộng chiếm mắt dù ít người. Cartogram đổi diện tích theo giá trị để sửa điều đó, đổi lại méo hình dạng.</li>
-    <li>Đẳng trị nối điểm cùng giá trị cho đại lượng liên tục; bản đồ luồng mã hoá lượng bằng độ rộng; sơ đồ Beck bỏ khoảng cách để giữ thứ tự và kết nối.</li>
+    <li>Mọi projection đều méo: Mercator giữ góc mà phóng diện tích về phía cực; Goode giữ diện tích; Winkel tripel dung hoà; Lambert nón giữ góc cho vùng vĩ độ trung bình.</li>
+    <li>Choropleth tô giá trị đã chuẩn hoá; vùng rộng chiếm mắt dù ít người. Cartogram đổi diện tích theo giá trị để sửa điều đó, đổi lại méo hình dạng.</li>
+    <li>Contour map nối điểm cùng giá trị cho đại lượng liên tục; flow map mã hoá lượng bằng độ rộng; sơ đồ Beck bỏ khoảng cách để giữ thứ tự và kết nối.</li>
   </ul></div>
   <div class="quiz-list">
     <details class="quiz"><summary>Vì sao trên bản đồ Mercator Greenland trông gần bằng châu Phi?</summary><div>Mercator giữ góc nên phải giãn cả hai chiều cùng hệ số 1/cos(vĩ độ); diện tích bị phóng theo 1/cos²(vĩ độ): 4 lần ở vĩ độ 60°, hơn 30 lần ở 80°, đúng dải Greenland nằm, trong khi châu Phi nằm quanh xích đạo gần như không bị phóng. Thật ra châu Phi lớn gấp khoảng 14 lần.</div></details>
-    <details class="quiz"><summary>Một bản đồ vùng tô số ca bệnh (số đếm) theo tỉnh. Sai ở đâu, sửa thế nào?</summary><div>Số đếm chủ yếu phản ánh dân số, và tỉnh rộng chiếm mắt. Tô tỉ lệ (ca trên 100.000 dân); nếu cần nói về số người thì dùng cartogram hoặc ký hiệu tỉ lệ đặt trên bản đồ.</div></details>
-    <details class="quiz"><summary>Cartogram khác bản đồ vùng ở điểm nào?</summary><div>Bản đồ vùng giữ hình dạng và diện tích địa lý, giá trị đi bằng màu. Cartogram làm méo diện tích vùng theo giá trị (thường là dân số) để diện tích mang dữ liệu; cartogram heatmap cho mỗi vùng một ô bằng nhau và để màu mang giá trị.</div></details>
+    <details class="quiz"><summary>Một choropleth map tô số ca bệnh (số đếm) theo tỉnh. Sai ở đâu, sửa thế nào?</summary><div>Số đếm chủ yếu phản ánh dân số, và tỉnh rộng chiếm mắt. Tô tỉ lệ (ca trên 100.000 dân); nếu cần nói về số người thì dùng cartogram hoặc ký hiệu tỉ lệ đặt trên bản đồ.</div></details>
+    <details class="quiz"><summary>Cartogram khác choropleth ở điểm nào?</summary><div>Choropleth giữ hình dạng và diện tích địa lý, giá trị đi bằng màu. Cartogram làm méo diện tích vùng theo giá trị (thường là dân số) để diện tích mang dữ liệu; cartogram heatmap cho mỗi vùng một ô bằng nhau và để màu mang giá trị.</div></details>
     <details class="quiz"><summary>Sơ đồ tàu điện London của Beck hy sinh gì để được gì?</summary><div>Hy sinh khoảng cách và hình dạng địa lý; được thứ tự ga, kết nối giữa các tuyến và chỗ đổi tàu rõ ràng nhờ đoạn thẳng ngang, dọc, chéo 45° và ga cách đều.</div></details>
   </div>
 </section>
