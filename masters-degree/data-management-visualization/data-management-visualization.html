@@ -1226,7 +1226,7 @@ html[data-mode="exam"] .nx{display:none!important}
   <figure class="skel">
     <div class="lbl">Bản đồ bài</div>
     <div class="dg-scroll">
-      <svg viewBox="0 0 720 250" role="img" aria-label="Bản đồ bài 2.1: file và hệ thống file cục bộ dẫn tới hệ thống file phân tán với hai mục tiêu trong suốt và sẵn sàng; tiếp theo là kiến trúc client–server hay ngang hàng, tiến hoá lưu trữ từ DAS, NAS, SAN tới thiết bị lưu đối tượng; cuối cùng là ba mục thiết kế: đặt tên, ngữ nghĩa chia sẻ, cache và bản sao">
+      <svg viewBox="0 0 720 250" role="img" aria-label="Bản đồ bài 2.1: file và hệ thống file cục bộ dẫn tới hệ thống file phân tán với hai mục tiêu là trong suốt và sẵn sàng; tiếp theo là kiến trúc client–server hay ngang hàng, rồi tiến hoá lưu trữ từ DAS, NAS, SAN tới thiết bị lưu đối tượng; cuối cùng là bốn vấn đề thiết kế: đặt tên và phân giải tên, ngữ nghĩa chia sẻ file, cache, bản sao">
         <a href="#b2-1-file" class="sk"><rect x="10" y="20" width="160" height="60" rx="10" class="f-surface s-line"/>
         <text x="24" y="42" class="t-m t-acc t-mono">2.1.1</text><text x="24" y="64" class="t-h">File, FS cục bộ</text></a>
         <a href="#b2-1-phan-tan" class="sk"><rect x="200" y="20" width="200" height="60" rx="10" class="f-acc-soft s-acc"/>
@@ -1239,18 +1239,18 @@ html[data-mode="exam"] .nx{display:none!important}
         <text x="10" y="114" class="t-m t-mono">LƯU Ở ĐÂU</text>
         <a href="#b2-1-das-nas-san" class="sk"><rect x="10" y="122" width="330" height="50" rx="10" class="f-surface s-line"/>
         <text x="24" y="144" class="t-m t-acc t-mono">2.1.4</text><text x="80" y="144" class="t-h">DAS → NAS → SAN</text>
-        <text x="80" y="162" class="t-m">mạng cắt chồng phần mềm ở đâu</text></a>
+        <text x="80" y="162" class="t-m">mạng chen vào tầng nào</text></a>
         <a href="#b2-1-osd" class="sk"><rect x="380" y="122" width="330" height="50" rx="10" class="f-surface s-line"/>
         <text x="394" y="144" class="t-m t-acc t-mono">2.1.5</text><text x="450" y="144" class="t-h">Thiết bị lưu đối tượng</text>
-        <text x="450" y="162" class="t-m">OSD + máy chủ metadata</text></a>
+        <text x="450" y="162" class="t-m">OSD + máy chủ MDS</text></a>
         <path d="M340 147 L374 147" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
-        <text x="10" y="200" class="t-m t-mono">THIẾT KẾ</text>
+        <text x="10" y="200" class="t-m t-mono">4 VẤN ĐỀ THIẾT KẾ</text>
         <a href="#b2-1-ngu-nghia" class="sk"><rect x="10" y="208" width="220" height="36" rx="10" class="f-sunk"/>
-        <text x="24" y="231" class="t-m t-acc t-mono">2.1.6</text><text x="76" y="231" class="t-b">Đặt tên</text></a>
+        <text x="24" y="231" class="t-m t-acc t-mono">2.1.6</text><text x="76" y="231" class="t-b">Đặt tên</text><text x="222" y="231" class="t-m t-mono t-e">1/4</text></a>
         <a href="#b2-1-chia-se" class="sk"><rect x="245" y="208" width="220" height="36" rx="10" class="f-sunk"/>
-        <text x="259" y="231" class="t-m t-acc t-mono">2.1.7</text><text x="311" y="231" class="t-b">Ngữ nghĩa chia sẻ</text></a>
+        <text x="259" y="231" class="t-m t-acc t-mono">2.1.7</text><text x="311" y="231" class="t-b">Ngữ nghĩa chia sẻ</text><text x="457" y="231" class="t-m t-mono t-e">2/4</text></a>
         <a href="#b2-1-cache" class="sk"><rect x="480" y="208" width="230" height="36" rx="10" class="f-sunk"/>
-        <text x="494" y="231" class="t-m t-acc t-mono">2.1.8</text><text x="546" y="231" class="t-b">Cache</text></a>
+        <text x="494" y="231" class="t-m t-acc t-mono">2.1.8</text><text x="546" y="231" class="t-b">Cache &amp; replicas</text><text x="702" y="231" class="t-m t-mono t-e">3–4/4</text></a>
         <path d="M300 80 L300 116" class="s-ink" marker-end="url(#arr)"/>
       </svg>
     </div>
@@ -1282,18 +1282,25 @@ html[data-mode="exam"] .nx{display:none!important}
             <rect x="510" y="62" width="30" height="24" class="f-acc" fill-opacity=".8"/><rect x="544" y="62" width="30" height="24" class="f-sunk s-line"/><rect x="578" y="62" width="30" height="24" class="f-acc" fill-opacity=".8"/><rect x="612" y="62" width="30" height="24" class="f-sunk s-line"/>
             <rect x="510" y="90" width="30" height="24" class="f-sunk s-line"/><rect x="544" y="90" width="30" height="24" class="f-acc" fill-opacity=".8"/><rect x="578" y="90" width="30" height="24" class="f-sunk s-line"/><rect x="612" y="90" width="30" height="24" class="f-sunk s-line"/>
             <text x="510" y="140" class="t-m">khối của file nằm rải,</text>
-            <text x="510" y="156" class="t-m">metadata biết chúng ở đâu</text>
+            <text x="510" y="156" class="t-m">metadata ghi vị trí đó</text>
             <text x="340" y="194" class="t-m t-c t-mono">Thao tác chính: CREATE · READ(offset, size) · WRITE(offset, size) · DELETE</text>
           </svg>
         </div><figcaption>Đường dẫn ví dụ theo kiểu cây UNIX.</figcaption></figure>
-        <p>File là dãy bit lưu bền vững, kèm tên và metadata; <span class="term" data-vi="hệ thống file">file system</span> (FS) kiểm soát cách file được cất và lấy ra. FS cục bộ gắn với một máy; FS phân tán cho nhiều máy cùng phục vụ một không gian file.</p>
+        <p>File là dãy bit lưu bền vững (tắt máy vẫn còn), kèm tên và <span class="term" data-vi="dữ liệu mô tả file">metadata</span>. <span class="term" data-vi="hệ thống file">File system</span> (FS) là lớp che thiết bị lưu: ứng dụng chỉ dùng tên và bốn thao tác (CREATE, READ, WRITE, DELETE), FS tự đổi chúng thành việc đọc ghi khối trên đĩa. FS cục bộ phục vụ một máy; FS phân tán đưa chính lớp ấy cho tiến trình ở máy khác dùng qua mạng.</p>
         <details class="more">
-          <summary>Bền vững nghĩa là gì, và ví dụ từng loại FS?</summary>
+          <summary>Trong UNIX, tên file và metadata nằm ở đâu?</summary>
           <div class="more-body">
-            <p>Bền vững: tắt máy vẫn còn, lúc nào cũng truy cập lại được. Thư mục gom file thành nhóm riêng.</p>
+            <p>Thư mục là bảng ánh xạ tên → số <span class="term" data-vi="nút chỉ mục của file">inode</span>. Inode giữ metadata (chủ, quyền, kích thước, thời gian) và con trỏ tới các khối dữ liệu, nhưng không giữ tên; vì thế một inode có thể có nhiều tên (hard link). Hình trên vẽ gộp: tên → metadata → khối.</p>
+            <p class="slide-note">Slide chỉ liệt kê metadata, gồm ánh xạ tới vị trí vật lý. Inode là cách UNIX và ext hiện thực ý đó (Silberschatz, <i>Operating System Concepts</i>).</p>
+          </div>
+        </details>
+        <details class="more">
+          <summary>Thư mục để làm gì, và ví dụ từng loại FS?</summary>
+          <div class="more-body">
+            <p>Thư mục gom file thành các nhóm riêng; đường dẫn từ thư mục gốc là tên đầy đủ của file.</p>
             <div class="cols">
               <div class="card"><b>FS cục bộ</b>FAT32, NTFS, ext4.</div>
-              <div class="card acc"><b>FS phân tán</b>NFS (Network File System, hệ thống file mạng của Sun), GFS (Google File System, 2003; HDFS làm theo thiết kế của GFS, khởi đầu trong dự án Nutch), HDFS, PVFS.</div>
+              <div class="card acc"><b>FS phân tán</b>NFS (Network File System, hệ thống file mạng của Sun), GFS (Google File System, 2003; HDFS làm theo thiết kế của GFS, khởi đầu trong dự án Nutch), HDFS, PVFS (Parallel Virtual File System).</div>
             </div>
           </div>
         </details>
@@ -1301,40 +1308,97 @@ html[data-mode="exam"] .nx{display:none!important}
     </article>
 
     <article class="node" id="b2-1-phan-tan">
-      <header class="node-h"><span class="node-k">2.1.2</span><h3 class="node-t">FS phân tán và hai mục tiêu</h3></header>
+      <header class="node-h"><span class="node-k">2.1.2</span><h3 class="node-t">FS phân tán: hai mục tiêu, trong suốt và sẵn sàng</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll">
-          <svg viewBox="0 0 680 220" role="img" aria-label="Người dùng thấy một cây tên duy nhất; tên tệp không chứa vị trí máy chủ; tệp được chuyển từ máy chủ A sang máy chủ B mà tên vẫn giữ nguyên">
-            <rect x="10" y="20" width="200" height="170" rx="10" class="f-surface s-line"/>
-            <text x="24" y="44" class="t-b t-acc">Client thấy</text>
-            <text x="24" y="72" class="t-b t-mono">/data/</text>
-            <text x="40" y="94" class="t-b t-mono">sales.csv</text>
-            <text x="40" y="116" class="t-b t-mono">log.txt</text>
-            <text x="24" y="150" class="t-m">tên không có</text>
-            <text x="24" y="166" class="t-m">“máy nào, ổ nào”</text>
-            <rect x="300" y="30" width="150" height="70" rx="10" class="f-sunk s-line"/>
-            <text x="375" y="56" class="t-b t-c" font-weight="600">Server A</text>
-            <text x="375" y="80" class="t-m t-c t-mono">sales.csv (cũ)</text>
-            <rect x="300" y="130" width="150" height="70" rx="10" class="f-acc-soft s-acc"/>
-            <text x="375" y="156" class="t-b t-c" font-weight="600">Server B</text>
-            <text x="375" y="180" class="t-m t-c t-mono">sales.csv (mới)</text>
-            <path d="M375 100 L375 124" class="s-acc dash" stroke-width="1.6" marker-end="url(#arr-a)"/>
-            <text x="384" y="118" class="t-m">chuyển đi</text>
-            <path d="M150 94 C230 94 240 64 294 64" class="f-none s-ink dash" marker-end="url(#arr)"/>
-            <path d="M150 94 C230 94 240 164 294 164" class="f-none s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
-            <text x="480" y="60" class="t-b">Location transparency</text>
-            <text x="480" y="78" class="t-m">tên không lộ vị trí vật lý</text>
-            <text x="480" y="150" class="t-b">Location independence</text>
-            <text x="480" y="168" class="t-m">đổi chỗ mà không phải</text>
-            <text x="480" y="184" class="t-m">sửa tham chiếu tới file</text>
+          <svg viewBox="0 0 700 262" role="img" aria-label="Ba tính chất của việc dùng file ở xa. Bên trái, access transparency: ứng dụng dùng cùng lời gọi read cho đĩa cục bộ và cho server ở xa. Bên phải, hai vòng lồng nhau: vòng ngoài là location transparency, tên không cho biết file nằm máy nào, chứa ví dụ NFS mount; vòng trong là location independence, chuyển file sang máy khác mà client không phải sửa gì, chứa ví dụ AFS. Ngoài hai vòng là tên có dạng srvA:/export/sales.csv vì tên lộ máy">
+            <rect x="10" y="20" width="200" height="196" rx="10" class="f-surface s-line"/>
+            <text x="24" y="44" class="t-b t-acc">Access transparency</text>
+            <text x="24" y="64" class="t-m">cùng lời gọi, file ở đâu</text>
+            <text x="24" y="80" class="t-m">cũng được</text>
+            <rect x="24" y="104" width="72" height="40" rx="6" class="f-sunk s-line"/><text x="60" y="129" class="t-b t-c t-mono">read(f)</text>
+            <rect x="132" y="96" width="66" height="26" rx="6" class="f-surface s-line"/><text x="165" y="114" class="t-m t-c">đĩa máy</text>
+            <rect x="132" y="136" width="66" height="26" rx="6" class="f-acc-soft s-acc"/><text x="165" y="154" class="t-m t-c">server xa</text>
+            <path d="M96 118 L126 109" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
+            <path d="M96 130 L126 148" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
+            <text x="24" y="190" class="t-m">ứng dụng không phân biệt</text>
+            <rect x="240" y="20" width="450" height="196" rx="12" class="f-acc-soft s-acc"/>
+            <text x="256" y="44" class="t-b t-acc">Location transparency</text>
+            <text x="256" y="62" class="t-m">tên không cho biết file nằm máy nào</text>
+            <text x="256" y="106" class="t-b">NFS mount</text>
+            <text x="256" y="124" class="t-m t-mono">/data → server7:/export</text>
+            <text x="256" y="148" class="t-m">chuyển file sang máy khác:</text>
+            <text x="256" y="164" class="t-m">sửa bảng mount ở mọi client</text>
+            <rect x="450" y="80" width="226" height="122" rx="10" class="f-surface s-acc"/>
+            <text x="466" y="104" class="t-b t-acc">Location independence</text>
+            <text x="466" y="122" class="t-m">chuyển file sang máy khác,</text>
+            <text x="466" y="138" class="t-m">client không phải sửa gì</text>
+            <text x="466" y="166" class="t-b">AFS</text>
+            <text x="466" y="184" class="t-m">tra vị trí ở location database</text>
+            <text x="240" y="246" class="t-m"><tspan class="t-bad t-mono">srvA:/export/sales.csv</tspan> nằm ngoài cả hai vòng: tên lộ máy</text>
           </svg>
-        </div><figcaption>Độc lập vị trí kéo theo trong suốt vị trí; điều ngược lại không chắc đúng.</figcaption></figure>
-        <p>FS phân tán nhắm hai đích. Một là <span class="term" data-vi="trong suốt: dùng file ở xa như file cục bộ">transparency</span>: tên không lộ máy chứa (<span class="term" data-vi="trong suốt vị trí">location transparency</span>), mạnh hơn là đổi máy mà giữ tên (<span class="term" data-vi="độc lập vị trí">location independence</span>); làm được nhờ đặt tên và <span class="term" data-vi="gắn">mount</span>. Hai là <span class="term" data-vi="sẵn sàng">availability</span> dù đông người hay hỏng máy, nhờ replication.</p>
+        </div><figcaption>Access và location là hai chiều riêng. Ở chiều location, mỗi vòng thêm một điều kiện lên tên; ví dụ ở từng vòng là các cách đặt tên ở 2.1.6.</figcaption></figure>
+        <p>FS phân tán nhắm hai đích: <span class="term" data-vi="trong suốt">transparency</span> (dùng file ở xa như file trên ổ của mình) và <span class="term" data-vi="sẵn sàng">availability</span> (file vẫn dùng được khi đông người hay máy hỏng, chủ yếu nhờ <span class="term" data-vi="nhân bản">replication</span>). Transparency có hai lớp: <span class="term" data-vi="trong suốt truy cập">access transparency</span> là cùng lời gọi cho file cục bộ lẫn file ở xa, <span class="term" data-vi="trong suốt vị trí">location transparency</span> là tên file không cho biết file nằm ở máy nào. Mạnh hơn nữa là <span class="term" data-vi="độc lập vị trí">location independence</span>: chuyển file sang máy khác mà phía client không phải sửa gì; độc lập kéo theo trong suốt, còn trong suốt chưa chắc độc lập (<span class="term" data-vi="gắn thư mục ở xa vào cây cục bộ">mount</span> kiểu <span class="term" data-vi="Network File System, hệ thống file mạng của Sun">NFS</span> là ví dụ).</p>
+        <p>Trong suốt và độc lập vị trí không tự có: chúng do cách đặt tên và phân giải tên quyết định, xem <a href="#b2-1-ngu-nghia">2.1.6</a>.</p>
         <details class="more">
-          <summary>FS phân tán đem lại gì, và “trong suốt” chia mấy loại?</summary>
+          <summary>Tên không lộ máy rồi, sao vẫn chưa độc lập vị trí? So NFS với AFS</summary>
           <div class="more-body">
-            <p>Hệ thống file là lớp trừu tượng che thiết bị lưu; bản phân tán đưa lớp ấy cho tiến trình ở xa dùng. Lợi ích: chia sẻ file, mọi client thấy cùng một hệ thống, quản trị tập trung. <span class="term" data-vi="trong suốt mạng">Network transparency</span> gồm trong suốt truy cập (cùng thao tác cho file cục bộ và file ở xa) và trong suốt vị trí; sẵn sàng là availability, nhân bản là replication.</p>
-            <p class="slide-note">Slide gộp truy cập và vị trí làm một mục tiêu. Giáo trình hệ phân tán (Tanenbaum và van Steen) tách thành access transparency và location transparency, và còn kể trong suốt di trú, nhân bản, đồng thời, lỗi.</p>
+            <figure class="dg"><div class="dg-scroll">
+              <svg viewBox="0 0 700 250" role="img" aria-label="Chuyển file từ server7 sang server8. Bên trái, NFS mount: mỗi trong ba client giữ bảng mount ghi cứng server7 nên cả ba phải sửa. Bên phải, AFS: ba client hỏi một location database, chỉ database đó được sửa">
+                <text x="10" y="20" class="t-b t-acc">NFS mount: trong suốt, chưa độc lập</text>
+                <rect x="20" y="36" width="150" height="46" rx="8" class="f-bad-soft s-bad"/><text x="32" y="56" class="t-b">client 1</text><text x="32" y="73" class="t-m t-bad">sửa: /data → server8</text>
+                <rect x="20" y="96" width="150" height="46" rx="8" class="f-bad-soft s-bad"/><text x="32" y="116" class="t-b">client 2</text><text x="32" y="133" class="t-m t-bad">sửa: /data → server8</text>
+                <rect x="20" y="156" width="150" height="46" rx="8" class="f-bad-soft s-bad"/><text x="32" y="176" class="t-b">client 3</text><text x="32" y="193" class="t-m t-bad">sửa: /data → server8</text>
+                <rect x="250" y="36" width="84" height="46" rx="8" class="f-sunk s-line dash"/><text x="292" y="56" class="t-b t-c">server7</text><text x="292" y="73" class="t-m t-c">vị trí cũ</text>
+                <rect x="250" y="156" width="84" height="46" rx="8" class="f-acc-soft s-acc"/><text x="292" y="176" class="t-b t-c">server8</text><text x="292" y="193" class="t-m t-c">vị trí mới</text>
+                <path d="M292 82 L292 150" class="s-acc dash" stroke-width="1.6" marker-end="url(#arr-a)"/><text x="284" y="122" class="t-m t-e">chuyển file</text>
+                <path d="M170 66 L244 170" class="s-ink" marker-end="url(#arr)"/>
+                <path d="M170 156 L244 176" class="s-ink" marker-end="url(#arr)"/>
+                <path d="M170 186 L244 186" class="s-ink" marker-end="url(#arr)"/>
+                <line x1="350" y1="14" x2="350" y2="214" class="s-line dash"/>
+                <text x="366" y="20" class="t-b t-acc">AFS: độc lập vị trí</text>
+                <rect x="366" y="36" width="100" height="46" rx="8" class="f-surface s-line"/><text x="378" y="56" class="t-b">client 1</text><text x="378" y="73" class="t-m">không sửa gì</text>
+                <rect x="366" y="96" width="100" height="46" rx="8" class="f-surface s-line"/><text x="378" y="116" class="t-b">client 2</text><text x="378" y="133" class="t-m">không sửa gì</text>
+                <rect x="366" y="156" width="100" height="46" rx="8" class="f-surface s-line"/><text x="378" y="176" class="t-b">client 3</text><text x="378" y="193" class="t-m">không sửa gì</text>
+                <rect x="506" y="90" width="90" height="58" rx="8" class="f-acc s-acc"/><text x="551" y="115" class="t-b t-on t-c">Location</text><text x="551" y="132" class="t-b t-on t-c">database</text>
+                <rect x="620" y="36" width="70" height="46" rx="8" class="f-sunk s-line dash"/><text x="655" y="56" class="t-b t-c">server7</text><text x="655" y="73" class="t-m t-c">vị trí cũ</text>
+                <rect x="620" y="156" width="70" height="46" rx="8" class="f-acc-soft s-acc"/><text x="655" y="176" class="t-b t-c">server8</text><text x="655" y="193" class="t-m t-c">vị trí mới</text>
+                <path d="M466 59 L500 105" class="s-ink" marker-end="url(#arr)"/>
+                <path d="M466 119 L500 119" class="s-ink" marker-end="url(#arr)"/>
+                <path d="M466 179 L500 133" class="s-ink" marker-end="url(#arr)"/>
+                <path d="M596 134 L614 166" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
+                <text x="10" y="238" class="t-b t-bad">Sửa 3 bảng mount, mỗi client một bảng</text>
+                <text x="366" y="238" class="t-b t-acc">Sửa 1 dòng trong location database</text>
+              </svg>
+            </div><figcaption>Chuyển một file từ server7 sang server8: NFS sửa ở từng client, AFS sửa một nơi.</figcaption></figure>
+            <p>Với NFS, client mount <code>server7:/export</code> vào <code>/data</code>. Người dùng chỉ thấy <code>/data/sales.csv</code>, không thấy server7, nên tên trong suốt. Nhưng nơi ghi <code>/data</code> nằm ở máy nào lại là bảng mount của riêng từng client.</p>
+            <p>Chuyển dữ liệu sang server8 thì phải sửa bảng mount ở mọi client: đường dẫn người dùng gõ vẫn thế, nhưng ràng buộc tên → máy thì đổi, và nó nằm rải ở mọi client. Vậy NFS trong suốt nhưng chưa độc lập.</p>
+            <p><span class="term" data-vi="Andrew File System">AFS</span> giữ ánh xạ volume → server ở một volume location database; client tra database khi cần và tra lại khi volume đã chuyển. Chuyển volume chỉ cập nhật database, client không phải làm gì, nên AFS độc lập vị trí.</p>
+            <p>Chiều xuôi luôn đúng: nếu tên chứa tên máy thì chuyển file là đổi tên, nên một tên sống sót qua việc chuyển máy thì không thể chứa vị trí. Cách nhớ: độc lập khi ánh xạ tên → máy do hệ thống giữ và cập nhật ở một chỗ, thay vì nằm cứng ở từng client.</p>
+            <p class="slide-note">Slide chỉ nêu quan hệ này, không kèm ví dụ. Ví dụ NFS và AFS theo Silberschatz (<i>Operating System Concepts</i>, phần Distributed File Systems) và Levy–Silberschatz (<i>Distributed File Systems: Concepts and Examples</i>, ACM Computing Surveys, 1990). Đó là NFS mount kiểu cổ điển; NFSv4 có thêm referral để máy chủ chỉ client sang máy mới, nên bản hiện đại đã nhích về phía độc lập.</p>
+          </div>
+        </details>
+        <details class="more">
+          <summary>Sẵn sàng đòi hỏi gì, và FS phân tán đem lại lợi ích gì?</summary>
+          <div class="more-body">
+            <p>Availability: file phải truy cập được dễ và nhanh; số người dùng, hỏng máy hay hệ quả khác của việc phân tán không được làm hỏng điều đó. Cách chính là replication, xem <a href="#b2-1-cache">2.1.8</a>.</p>
+            <p>Lợi ích chung của FS phân tán: chia sẻ file; mọi client thấy cùng một hệ thống (<span class="term" data-vi="góc nhìn thống nhất">uniform view</span>); quản trị tập trung.</p>
+          </div>
+        </details>
+        <details class="more">
+          <summary>Giáo trình chuẩn chia trong suốt thành những loại nào?</summary>
+          <div class="more-body">
+            <p>Tanenbaum và van Steen kể bảy loại. Location independence gần với migration transparency; trong bài này replication ở <a href="#b2-1-cache">2.1.8</a> và concurrency ở ngữ nghĩa chia sẻ <a href="#b2-1-chia-se">2.1.7</a>.</p>
+            <dl class="terms">
+              <dt>Access</dt><dd>Ẩn khác biệt về cách biểu diễn dữ liệu và cách truy cập đối tượng.</dd>
+              <dt>Location</dt><dd>Ẩn đối tượng nằm ở đâu.</dd>
+              <dt>Migration</dt><dd>Ẩn việc đối tượng có thể chuyển sang chỗ khác.</dd>
+              <dt>Relocation</dt><dd>Ẩn việc đối tượng bị chuyển chỗ khi đang được dùng.</dd>
+              <dt>Replication</dt><dd>Ẩn việc đối tượng có nhiều bản sao.</dd>
+              <dt>Concurrency</dt><dd>Ẩn việc nhiều người dùng chung một đối tượng.</dd>
+              <dt>Failure</dt><dd>Ẩn việc đối tượng hỏng rồi hồi phục.</dd>
+            </dl>
+            <p class="slide-note">Slide gọi chung là Network (Access) Transparency và gộp hai ý: dùng file ở xa như file cục bộ, và không cần biết vị trí file. Giáo trình hệ phân tán tách thành access transparency và location transparency, như trong hình.</p>
           </div>
         </details>
       </div>
@@ -1364,11 +1428,20 @@ html[data-mode="exam"] .nx{display:none!important}
             <text x="520" y="111" class="t-m t-c">mỗi nút vừa là</text><text x="520" y="127" class="t-m t-c">client vừa là server</text>
           </svg>
         </div><figcaption><span class="term" data-vi="bảng băm phân tán">DHT</span>: băm khoá để biết nút nào giữ dữ liệu.</figcaption></figure>
-        <p>Client–server: file nằm trên đĩa của một hoặc vài file server, client gửi yêu cầu thao tác file tới đó; NFS dùng một server cho cả tên lẫn dữ liệu. GFS (Google File System) và HDFS (<a href="#b2-2">bài 2.2</a>) tách hai vai: một máy giữ metadata, nhiều máy giữ dữ liệu, client đọc ghi dữ liệu thẳng với máy giữ dữ liệu (như OSD ở <a href="#b2-1-osd">2.1.5</a>). <span class="term" data-vi="ngang hàng">P2P</span>: phân tán hoàn toàn, không có điểm trung tâm.</p>
+        <p>Client–server tập trung việc lưu và quản lý: file nằm trên đĩa của một hoặc vài file server, client gửi yêu cầu thao tác file tới đó. NFS dùng một server cho cả tên lẫn dữ liệu; GFS và HDFS (<a href="#b2-2">bài 2.2</a>) tách hai vai: một máy giữ metadata, nhiều máy giữ dữ liệu, client đọc ghi dữ liệu thẳng với máy giữ dữ liệu (như OSD ở <a href="#b2-1-osd">2.1.5</a>). <span class="term" data-vi="ngang hàng">P2P</span> phân tán cả hai: không có điểm trung tâm, mỗi nút vừa là client vừa là server.</p>
         <details class="more">
-          <summary>Hệ thống file ngang hàng thật trông thế nào?</summary>
+          <summary>NFS có nhớ client nào đang mở file nào không?</summary>
           <div class="more-body">
-            <p class="muted">DHT (distributed hash table) không cần máy chủ trung tâm. Slide gọi kiến trúc ngang hàng là symmetric. Chord: một giao thức DHT xếp các nút thành vòng. Ivy: hệ thống file ngang hàng đọc ghi được, lưu khối dữ liệu trên Chord.</p>
+            <p>NFS phiên bản 2 và 3 thì không: server không giữ trạng thái (stateless). Mỗi yêu cầu tự chứa đủ thông tin (file handle, offset, số byte), nên server sập rồi khởi động lại là client chỉ việc gửi lại yêu cầu.</p>
+            <p>Đổi lại, khoá file phải có giao thức riêng và ngữ nghĩa chia sẻ yếu hơn UNIX semantics; NFSv4 chuyển sang có trạng thái.</p>
+            <p class="slide-note">Slide chỉ nêu NFS là ví dụ client–server. Stateless là kiến thức chuẩn ngoài slide (Silberschatz; RFC 1813).</p>
+          </div>
+        </details>
+        <details class="more">
+          <summary>DHT, Chord và Ivy hoạt động ra sao?</summary>
+          <div class="more-body">
+            <p>DHT (distributed hash table) là bảng băm chia cho nhiều nút: khoá được băm thành một số, và số ấy cho biết nút nào giữ giá trị, nên không cần máy chủ trung tâm. Chord là một giao thức DHT: các nút xếp thành vòng theo ID, khoá do nút đứng đầu tiên sau nó trên vòng giữ, và tìm một khoá mất khoảng log N bước. Ivy là hệ thống file ngang hàng đọc ghi được: dữ liệu file và nhật ký thay đổi của từng người dùng đều lưu thành khối trên Chord.</p>
+            <p class="slide-note">Slide gọi kiến trúc ngang hàng hoàn toàn là symmetric, lấy Ivy (dùng Chord DHT) làm ví dụ, và nêu client–server tập trung lưu trữ và quản lý, P2P thì phân tán. Cách Chord, Ivy hoạt động là kiến thức chuẩn ngoài slide.</p>
           </div>
         </details>
       </div>
@@ -1406,16 +1479,21 @@ html[data-mode="exam"] .nx{display:none!important}
             <path d="M590 120 L590 142" class="s-ink"/><path d="M590 170 L590 186" class="s-ink" marker-end="url(#arr)"/>
             <text x="590" y="252" class="t-m t-c">máy chủ + máy chủ lưu trữ</text>
           </svg>
-        </div><figcaption>Vạch đứt là mạng. NAS chia sẻ file; SAN chia sẻ khối đĩa thô.</figcaption></figure>
-        <p>Ba mô hình khác nhau ở chỗ mạng cắt chồng phần mềm: DAS (direct attached storage) cắm đĩa thẳng vào máy chủ; NAS (network attached storage) cắt phía trên hệ thống file, client gửi lệnh theo file qua mạng IP; SAN (storage area network) cắt phía dưới, mạng riêng chỉ chở khối, hệ thống file vẫn ở máy chủ.</p>
+        </div><figcaption>Vạch đứt là mạng. NAS chở lệnh theo file; SAN chở khối đĩa thô.</figcaption></figure>
+        <p>Cả ba đều xếp ba tầng ứng dụng → hệ thống file → kho khối, và khác nhau ở chỗ mạng chen vào giữa hai tầng nào. <span class="term" data-vi="direct attached storage: lưu trữ gắn trực tiếp">DAS</span> không có mạng (đĩa cắm thẳng vào máy chủ); <span class="term" data-vi="network attached storage: lưu trữ gắn mạng">NAS</span> chen mạng IP phía trên hệ thống file nên client gửi lệnh theo file; <span class="term" data-vi="storage area network: mạng lưu trữ">SAN</span> chen mạng lưu trữ phía dưới hệ thống file nên mạng chỉ chở khối. Vì thế ở NAS hệ thống file chạy trên máy NAS, còn ở SAN nó vẫn chạy trên máy chủ ứng dụng.</p>
         <details class="more">
-          <summary>DAS, NAS, SAN mạnh yếu ra sao, và đặt file system lên SAN theo hai cách nào?</summary>
+          <summary>DAS, NAS, SAN mạnh yếu ra sao?</summary>
           <div class="more-body">
             <div class="cols">
-              <div class="card"><b>DAS</b>Nhanh, đơn giản, khó chia sẻ.</div>
-              <div class="card"><b>NAS</b>Chia sẻ file dễ qua mạng IP, nhưng mọi byte đi qua máy NAS nên dễ nghẽn.</div>
-              <div class="card"><b>SAN</b>Mạng riêng là Fibre Channel hoặc iSCSI, nối máy chủ với kho khối. Chỉ chở khối, không tự chia sẻ file.</div>
+              <div class="card"><b>DAS</b>Nhanh, đơn giản, nhưng khó chia sẻ: đĩa thuộc về một máy chủ.</div>
+              <div class="card"><b>NAS</b>Chia sẻ file dễ qua mạng IP, bằng giao thức NFS (UNIX, Linux) hay SMB/CIFS (Windows), nhưng mọi byte đi qua máy NAS nên dễ nghẽn.</div>
+              <div class="card"><b>SAN</b>Chở khối qua Fibre Channel hoặc iSCSI (chạy trên IP), nối máy chủ với kho khối. Tách kho khỏi máy chủ, nhưng không tự chia sẻ file.</div>
             </div>
+          </div>
+        </details>
+        <details class="more">
+          <summary>Muốn nhiều client dùng chung kho khối trên SAN, đặt file system lên đó theo cách nào?</summary>
+          <div class="more-body">
             <figure class="dg"><div class="dg-scroll">
               <svg viewBox="0 0 700 260" role="img" aria-label="Hai cách đặt hệ thống file lên SAN: bên trái NAS gateway, client gửi file I/O qua mạng IP tới máy chủ file, máy chủ file đọc ghi khối qua SAN; bên phải SAN file system, client hỏi máy chủ metadata, còn dữ liệu đi thẳng giữa client và thiết bị khối qua SAN, máy chủ lo quản lý thiết bị">
                 <text x="20" y="20" class="t-b t-acc">NAS gateway trên SAN</text>
@@ -1441,6 +1519,7 @@ html[data-mode="exam"] .nx{display:none!important}
             </div><figcaption>Bên trái mọi byte đi qua máy chủ file; bên phải máy chủ chỉ trả lời metadata.</figcaption></figure>
             <p>SAN chỉ chở khối: hai máy chủ cùng gắn một đĩa SAN mà mỗi máy chạy hệ thống file cục bộ riêng thì mỗi máy cấp phát khối theo bảng của mình và ghi đè lên nhau. Muốn nhiều client dùng chung kho khối thì cần một tầng điều phối việc cấp phát, thường là máy chủ metadata như hình.</p>
             <p>Cả hai cách đều để kho khối trên SAN; chúng khác nhau ở chỗ ai chạy file system. NAS gateway: một file server chạy file system, client gửi file I/O qua mạng IP như với NAS thường, file server đọc ghi kho khối qua SAN. SAN file system (shared-disk file system): mỗi client tự gắn vào SAN, chỉ hỏi máy chủ metadata xem file nằm ở khối nào, rồi tự đọc ghi dữ liệu thẳng trên thiết bị khối.</p>
+            <p class="slide-note">Slide chỉ ghi “Combined technologies”, không kèm chữ giải thích; hai cách ghép ở đây là kiến thức bổ sung chuẩn.</p>
           </div>
         </details>
       </div>
@@ -1471,18 +1550,24 @@ html[data-mode="exam"] .nx{display:none!important}
             <text x="350" y="150" class="t-m t-c">chuyển xuống</text>
           </svg>
         </div><figcaption>Thiết bị tự cấp phát chỗ cho đối tượng; hệ thống file không còn quản lý từng khối.</figcaption></figure>
-        <p><span class="term" data-vi="thiết bị lưu đối tượng">OSD</span> nhận phần lưu trữ của hệ thống file: thiết bị tự quản khối và chỉ cho thấy đối tượng (dãy byte dài tuỳ ý, có ID và thuộc tính). Máy chủ chỉ còn giữ metadata (file nằm ở đối tượng nào); client hỏi máy chủ rồi đọc ghi thẳng thiết bị, nên dữ liệu không đi qua máy chủ, khác NAS.</p>
+        <p><span class="term" data-vi="thiết bị lưu đối tượng">OSD</span> nhận về phần lưu trữ của hệ thống file: thiết bị tự quản khối và chỉ cho thấy <span class="term" data-vi="đối tượng">object</span> (dãy byte dài tuỳ ý, có ID và thuộc tính). Máy chủ file, nay gọi là <span class="term" data-vi="máy chủ metadata">MDS</span> (metadata server), chỉ còn giữ metadata: file nằm ở đối tượng nào. Client hỏi MDS rồi đọc ghi thẳng OSD, nên dữ liệu không đi qua máy chủ, khác NAS.</p>
         <details class="more">
-          <summary>OSD khác đĩa thường ra sao, và vì sao đọc thẳng vẫn an toàn?</summary>
+          <summary>OSD khác đĩa thường ra sao?</summary>
           <div class="more-body">
             <p>Giao diện khối được thay bằng giao diện đối tượng.</p>
             <div class="tbl-wrap"><table class="tbl">
               <tr><th></th><th>Đĩa thường</th><th>OSD</th></tr>
-              <tr><td>Lưu</td><td>Mảng khối cố định</td><td>Nhiều đối tượng dài tuỳ ý, định danh bằng Object ID 64 bit</td></tr>
+              <tr><td>Lưu</td><td>Mảng khối cố định</td><td>Nhiều đối tượng dài tuỳ ý, mỗi đối tượng có Object ID</td></tr>
               <tr><td>Thao tác</td><td>Đọc khối, ghi khối, format</td><td>Đọc, ghi, tạo, liệt kê đối tượng</td></tr>
               <tr><td>Bảo mật</td><td>Zoning, LUN masking cả đĩa</td><td>Từng đối tượng, bằng capability</td></tr>
               <tr><td>Truyền</td><td>FC SCSI, iSCSI</td><td>FC SCSI, iSCSI, RPC</td></tr>
             </table></div>
+            <p class="slide-note">Slide chỉ ghi “many objects of variable size”. Object ID dài 64 bit là chi tiết của chuẩn T10 OSD (SCSI Object-Based Storage Device Commands), không có trong slide.</p>
+          </div>
+        </details>
+        <details class="more">
+          <summary>Vì sao client đọc ghi thẳng OSD mà vẫn an toàn?</summary>
+          <div class="more-body">
             <figure class="dg"><div class="dg-scroll">
               <svg viewBox="0 0 680 220" role="img" aria-label="Hệ thống file dựa trên đối tượng: client trao đổi metadata với máy quản lý, máy quản lý điều khiển các thiết bị OSD, còn dữ liệu đi thẳng giữa client và OSD kèm capability do máy quản lý cấp">
                 <rect x="30" y="24" width="140" height="40" rx="8" class="f-surface s-line"/><text x="100" y="49" class="t-b t-c" font-weight="600">Clients</text>
@@ -1497,63 +1582,92 @@ html[data-mode="exam"] .nx{display:none!important}
                 <text x="360" y="200" class="t-m">OSD kiểm capability rồi mới cho đọc ghi</text>
               </svg>
             </div><figcaption>Máy quản lý không nằm trên đường đi của dữ liệu.</figcaption></figure>
+            <p>MDS cấp cho client một capability: vé có chữ ký, ghi rõ client được làm gì trên đối tượng nào. Chữ ký làm bằng khoá bí mật mà MDS và OSD cùng giữ, nên OSD kiểm được vé; OSD kiểm vé rồi mới cho đọc ghi.</p>
+          </div>
+        </details>
+        <details class="more">
+          <summary>So với NAS và SAN, hệ thống file dựa trên đối tượng hơn ở đâu?</summary>
+          <div class="more-body">
             <ul>
-              <li>Client truy cập thẳng thiết bị để đọc ghi dữ liệu file một cách an toàn, nhờ capability: vé có chữ ký do máy chủ metadata cấp, ghi rõ client được làm gì trên đối tượng nào; OSD kiểm vé rồi mới phục vụ.</li>
-              <li>Máy chủ file đổi tên thành <span class="term" data-vi="máy chủ metadata">MDS</span>: chỉ trả lời “file ở đối tượng nào”.</li>
+              <li>So với NAS: dữ liệu đi thẳng giữa client và OSD, không qua máy chủ, nên máy chủ không còn là nút nghẽn.</li>
+              <li>So với SAN: SAN cho client truy cập khối trực tiếp nhưng chỉ bảo vệ ở mức LUN (cả đĩa), và việc cấp phát khối do client hay file system dùng chung tự lo. OSD vẫn cho truy cập trực tiếp, nhưng thiết bị tự cấp phát chỗ và chỉ cho truy cập từng đối tượng, bằng capability do MDS cấp.</li>
               <li>Một hệ thống file trải trên nhiều OSD (mở rộng tốt); nhiều hệ thống file dùng chung OSD (gộp kho thật sự).</li>
+              <li>Ví dụ thực tế: Lustre tách máy chủ metadata (MDS) khỏi các máy chủ và đích lưu đối tượng (OSS, OST).</li>
             </ul>
+            <p class="slide-note">Slide nêu hai câu hỏi “Contrast with SAN? Contrast with NAS?” mà không kèm đáp án; các ý trên suy từ bảng so sánh OSD với đĩa và từ ý của chính slide về truy cập thẳng. Lustre là ví dụ ngoài slide (Lustre Operations Manual).</p>
           </div>
         </details>
       </div>
     </article>
 
     <article class="node" id="b2-1-ngu-nghia">
-      <header class="node-h"><span class="node-k">2.1.6</span><h3 class="node-t">Đặt tên và phân giải tên</h3></header>
+      <header class="node-h"><span class="node-k">2.1.6</span><h3 class="node-t">Đặt tên và phân giải tên: cách hiện thực trong suốt</h3></header>
       <div class="node-body">
+        <p><span class="pill">Vấn đề thiết kế 1/4</span></p>
         <figure class="dg"><div class="dg-scroll">
-          <svg viewBox="0 0 700 210" role="img" aria-label="Ba cách đặt tên file trong hệ phân tán: ghép tên máy vào đường dẫn như srvA:/export/sales.csv nên lộ máy chủ; gắn thư mục /export của máy chủ vào thư mục /mnt/data của client; một cây thư mục toàn cục mà mọi client cùng thấy">
+          <svg viewBox="0 0 700 236" role="img" aria-label="Ba cách đặt tên file trong hệ phân tán và nấc trong suốt của từng cách: ghép tên máy vào đường dẫn như srvA:/export/sales.csv nên lộ máy chủ, không trong suốt; gắn thư mục /export của máy chủ vào thư mục /data của client, trong suốt nhưng chưa độc lập vì bảng mount ghi cứng máy; một cây thư mục chung mà mọi client cùng thấy, vị trí do hệ thống tra, trong suốt và độc lập">
             <text x="10" y="20" class="t-b t-acc">① Tên máy + đường dẫn</text>
-            <rect x="10" y="32" width="216" height="160" rx="10" class="f-surface s-line"/>
+            <rect x="10" y="32" width="216" height="192" rx="10" class="f-surface s-line"/>
             <text x="24" y="62" class="t-b t-mono"><tspan class="t-acc">srvA:</tspan>/export/sales.csv</text>
             <path d="M48 70 L48 94" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
             <rect x="24" y="100" width="110" height="30" rx="6" class="f-sunk s-line"/><text x="79" y="120" class="t-m t-c">Server A</text>
-            <text x="24" y="160" class="t-m">tên lộ máy chủ: chuyển</text>
-            <text x="24" y="176" class="t-m t-bad">file sang máy khác là đổi tên</text>
-            <text x="242" y="20" class="t-b t-acc">② Mount</text>
-            <rect x="242" y="32" width="216" height="160" rx="10" class="f-surface s-line"/>
+            <text x="24" y="176" class="t-m">chuyển file sang máy</text>
+            <text x="24" y="192" class="t-m t-bad">khác là phải đổi tên</text>
+            <text x="24" y="214" class="t-b t-bad" font-weight="600">Không trong suốt</text>
+            <text x="242" y="20" class="t-b t-acc">② Mount (NFS)</text>
+            <rect x="242" y="32" width="216" height="192" rx="10" class="f-surface s-line"/>
             <text x="256" y="58" class="t-b t-mono">/</text>
             <text x="268" y="78" class="t-b t-mono">home/</text>
-            <text x="268" y="98" class="t-b t-mono">mnt/</text>
-            <text x="280" y="118" class="t-b t-mono t-acc">data/</text>
-            <path d="M324 114 L358 114" class="s-acc dash" stroke-width="1.6" marker-end="url(#arr-a)"/>
-            <text x="342" y="106" class="t-m t-c">mount</text>
-            <rect x="364" y="90" width="84" height="48" rx="6" class="f-sunk s-line"/>
-            <text x="406" y="110" class="t-m t-c">Server A</text><text x="406" y="128" class="t-m t-c t-mono">/export</text>
-            <text x="256" y="160" class="t-m">mỗi client tự gắn, nên</text>
-            <text x="256" y="176" class="t-m">cùng file có thể khác tên</text>
-            <text x="474" y="20" class="t-b t-acc">③ Thư mục toàn cục</text>
-            <rect x="474" y="32" width="216" height="160" rx="10" class="f-surface s-line"/>
+            <text x="268" y="98" class="t-b t-mono t-acc">data/</text>
+            <path d="M318 94 L358 94" class="s-acc dash" stroke-width="1.6" marker-end="url(#arr-a)"/>
+            <text x="338" y="86" class="t-m t-c">mount</text>
+            <rect x="364" y="70" width="84" height="48" rx="6" class="f-sunk s-line"/>
+            <text x="406" y="90" class="t-m t-c">Server A</text><text x="406" y="108" class="t-m t-c t-mono">/export</text>
+            <text x="256" y="176" class="t-m">tên không lộ máy, nhưng</text>
+            <text x="256" y="192" class="t-m">bảng mount ghi cứng máy</text>
+            <text x="256" y="214" class="t-b t-ink" font-weight="600">Trong suốt, chưa độc lập</text>
+            <text x="474" y="20" class="t-b t-acc">③ Cây chung (AFS)</text>
+            <rect x="474" y="32" width="216" height="192" rx="10" class="f-surface s-line"/>
             <rect x="522" y="42" width="120" height="74" rx="8" class="f-acc-soft s-acc"/>
             <text x="536" y="62" class="t-b t-mono">/</text>
             <text x="548" y="82" class="t-b t-mono">data/</text>
             <text x="560" y="102" class="t-m t-mono">sales.csv</text>
-            <rect x="486" y="138" width="84" height="24" rx="6" class="f-sunk s-line"/><text x="528" y="155" class="t-m t-c">client 1</text>
-            <rect x="594" y="138" width="84" height="24" rx="6" class="f-sunk s-line"/><text x="636" y="155" class="t-m t-c">client 2</text>
-            <path d="M535.5 138 L558.3 119.7" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
-            <path d="M628.5 138 L605.7 119.7" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
-            <text x="582" y="182" class="t-m t-c">mọi máy thấy cùng một cây</text>
+            <rect x="486" y="134" width="84" height="24" rx="6" class="f-sunk s-line"/><text x="528" y="151" class="t-m t-c">client 1</text>
+            <rect x="594" y="134" width="84" height="24" rx="6" class="f-sunk s-line"/><text x="636" y="151" class="t-m t-c">client 2</text>
+            <path d="M535.5 134 L558.3 119.7" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
+            <path d="M628.5 134 L605.7 119.7" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
+            <text x="488" y="176" class="t-m">mọi máy thấy cùng một cây,</text>
+            <text x="488" y="192" class="t-m">vị trí do hệ thống tra</text>
+            <text x="488" y="214" class="t-b t-acc">Trong suốt và độc lập</text>
           </svg>
-        </div><figcaption>Từ trái sang phải, tên càng ít lộ vị trí vật lý.</figcaption></figure>
-        <p>Phân giải tên ánh xạ tên sang đối tượng thật, theo ba cách: ghép tên máy vào đường dẫn, mount thư mục ở xa vào cây cục bộ, hoặc một cây chung cho mọi máy.</p>
+        </div><figcaption>Từ trái sang phải, tên càng ít lộ vị trí vật lý, và việc chuyển file càng ít phải sửa phía client.</figcaption></figure>
+        <p>Sau mục tiêu (<a href="#b2-1-phan-tan">2.1.2</a>), kiến trúc (<a href="#b2-1-kien-truc">2.1.3</a>) và chỗ lưu (<a href="#b2-1-das-nas-san">2.1.4</a>, <a href="#b2-1-osd">2.1.5</a>), giờ tới bốn vấn đề thiết kế của FS phân tán: đặt tên, ngữ nghĩa chia sẻ, cache và bản sao. Đặt tên đứng đầu vì nó hiện thực tính trong suốt ở mục tiêu.</p>
+        <p>Người dùng chỉ cầm trong tay cái tên, nên trong suốt hay không do cách đặt tên quyết định: <span class="term" data-vi="không gian tên">name space</span> là tập các tên, <span class="term" data-vi="phân giải tên">name resolution</span> là việc ánh xạ một tên sang đối tượng thật. Có ba cách truyền thống: ghép tên máy vào đường dẫn, <span class="term" data-vi="gắn thư mục ở xa vào cây cục bộ">mount</span> thư mục ở xa vào cây cục bộ, hoặc dùng một cây thư mục chung. Đặt lên các nấc ở <a href="#b2-1-phan-tan">2.1.2</a>: ghép tên máy không trong suốt; mount trong suốt nhưng chưa độc lập vị trí; cây chung độc lập khi ánh xạ tên → máy do hệ thống giữ và cập nhật (như <span class="term" data-vi="Andrew File System">AFS</span>).</p>
         <details class="more">
-          <summary>Mỗi cách được gì, mất gì?</summary>
+          <summary>Ba cách khác nhau ở đâu: lộ máy, chuyển máy, tên giữa các client?</summary>
           <div class="more-body">
-            <p><span class="term" data-vi="không gian tên">Name space</span> là tập các tên.</p>
-            <dl class="terms">
-              <dt><code>host:/path</code></dt><dd>Ghép tên máy vào tên file. Đơn giản nhưng lộ vị trí, nên không trong suốt.</dd>
-              <dt>Mount</dt><dd>Gắn thư mục ở xa vào cây thư mục cục bộ, như NFS. Trong suốt với người dùng, nhưng mỗi client gắn ở chỗ riêng.</dd>
-              <dt>Cây toàn cục</dt><dd>Một thư mục gốc chung cho mọi máy. Trong suốt nhất, nhưng khó giữ khi hệ lớn và nhiều bên quản lý.</dd>
-            </dl>
+            <div class="tbl-wrap"><table class="tbl">
+              <tr><th></th><th>Tên máy + đường dẫn</th><th>Mount (NFS)</th><th>Cây chung (AFS)</th></tr>
+              <tr><td>Ví dụ tên</td><td><code>srvA:/export/sales.csv</code></td><td><code>/data/sales.csv</code>, với <code>/data</code> gắn vào <code>server7:/export</code></td><td><code>/afs/lab/data/sales.csv</code></td></tr>
+              <tr><td>Tên có lộ máy?</td><td>Có</td><td>Không</td><td>Không</td></tr>
+              <tr><td>Chuyển file sang máy khác</td><td>Tên phải đổi</td><td>Tên giữ; sửa bảng mount ở mọi client</td><td>Tên giữ; chỉ cập nhật bảng tra vị trí</td></tr>
+              <tr><td>Cùng file, cùng tên ở mọi client?</td><td>Có, vì tên gồm tên máy</td><td>Không: mỗi client gắn ở chỗ riêng</td><td>Có</td></tr>
+              <tr><td>Nấc</td><td>Không trong suốt</td><td>Trong suốt vị trí</td><td>Trong suốt và độc lập vị trí</td></tr>
+              <tr><td>Hạn chế</td><td>Lộ máy; chuyển máy là đổi tên</td><td>Tên không đồng nhất giữa các client; sửa nhiều chỗ khi chuyển</td><td>Khó giữ khi hệ lớn và nhiều bên quản lý</td></tr>
+            </table></div>
+            <p class="slide-note">Slide chỉ liệt kê ba cách. Việc xếp chúng lên các nấc trong suốt theo Levy–Silberschatz (1990) và Silberschatz, <i>Operating System Concepts</i>. Cây chung không tự động độc lập: độc lập đến từ chỗ ánh xạ tên → máy là bảng động do hệ thống giữ.</p>
+          </div>
+        </details>
+        <details class="more">
+          <summary>Phân giải <code>/data/sales.csv</code> diễn ra từng bước thế nào?</summary>
+          <div class="more-body">
+            <p>Giả sử client đã mount <code>server7:/export</code> vào <code>/data</code>, rồi mở <code>/data/sales.csv</code>.</p>
+            <ol>
+              <li>Client tra <code>data</code> trong thư mục gốc cục bộ và thấy đây là điểm mount của <code>server7:/export</code>.</li>
+              <li>Client hỏi server7: trong <code>/export</code> có <code>sales.csv</code> không.</li>
+              <li>Server7 trả về định danh của file (file handle); từ đó client đọc ghi file qua định danh ấy.</li>
+            </ol>
+            <p>Bước 1 là chỗ bảng mount của client được dùng: đổi máy chứa dữ liệu thì chỉ bước này sai, và nó sai ở mọi client.</p>
           </div>
         </details>
       </div>
@@ -1562,6 +1676,7 @@ html[data-mode="exam"] .nx{display:none!important}
     <article class="node" id="b2-1-chia-se">
       <header class="node-h"><span class="node-k">2.1.7</span><h3 class="node-t">Ngữ nghĩa chia sẻ file</h3></header>
       <div class="node-body">
+        <p><span class="pill">Vấn đề thiết kế 2/4</span></p>
         <figure class="dg"><div class="dg-scroll">
           <svg viewBox="0 0 700 250" role="img" aria-label="Ví dụ chia sẻ file: tiến trình A ghi thêm chữ c vào file ab; trên một máy, tiến trình B đọc ngay được abc; trong hệ phân tán có cache phía client, B vẫn đọc ab từ máy chủ">
             <text x="20" y="20" class="t-b t-acc">(a) Một máy</text>
@@ -1592,7 +1707,20 @@ html[data-mode="exam"] .nx{display:none!important}
             <path d="M530 150 L530 176" class="s-ink" marker-end="url(#arr)"/>
           </svg>
         </div><figcaption>Bản ghi “c” mới nằm trong cache của client 1, chưa về server.</figcaption></figure>
-        <p>Khi client có cache, lần ghi có thể chưa tới máy chủ nên người khác đọc ra bản cũ. Mô hình ngữ nghĩa chia sẻ file quy định ai thấy lần ghi lúc nào: UNIX semantics cho mọi lần đọc thấy ngay lần ghi cuối cùng; session semantics chỉ cho các phiên mở sau khi người ghi đóng file thấy thay đổi; immutable files không cho sửa, chỉ tạo file mới thay file cũ; transaction gói thao tác thành giao dịch, mọi giao dịch như chạy lần lượt.</p>
+        <p>Trên một máy, lần ghi của tiến trình này hiện ngay cho tiến trình khác. Khi client có cache, lần ghi có thể còn nằm ở client, chưa tới máy chủ, nên người khác đọc ra bản cũ. Mô hình ngữ nghĩa chia sẻ file quy định ai thấy lần ghi lúc nào: UNIX semantics cho mọi lần đọc thấy ngay lần ghi cuối cùng; session semantics chỉ cho các phiên mở sau khi người ghi đóng file thấy thay đổi; immutable files không cho sửa file và không cho dùng lại tên, muốn đổi thì tạo file mới với tên khác; transaction gói thao tác thành giao dịch theo kiểu tất cả hoặc không gì (all-or-nothing), nên mọi giao dịch như chạy lần lượt.</p>
+        <details class="more">
+          <summary>Bốn ngữ nghĩa so nhau thế nào: ai thấy lần ghi, dễ hay khó cài?</summary>
+          <div class="more-body">
+            <div class="tbl-wrap"><table class="tbl">
+              <tr><th>Ngữ nghĩa</th><th>Ai thấy lần ghi, lúc nào</th><th>Cài đặt trong hệ phân tán</th></tr>
+              <tr><td>UNIX</td><td>Mọi tiến trình đang mở file, ngay lập tức</td><td>Dễ nếu một server và không cache; còn không thì mỗi lần ghi phải về server và vô hiệu mọi cache</td></tr>
+              <tr><td>Session</td><td>Chỉ các phiên mở sau khi người ghi đóng file; phiên đang mở không thấy</td><td>Vừa: chỉ đẩy thay đổi khi đóng file (AFS dùng kiểu này)</td></tr>
+              <tr><td>Immutable files</td><td>Không có lần ghi vào file đã chia sẻ; muốn đổi nội dung phải tạo file mới, tên mới</td><td>Rất dễ: file không đổi nên cache không bao giờ cũ</td></tr>
+              <tr><td>Transaction</td><td>Chỉ thấy kết quả trọn vẹn của giao dịch (all-or-nothing), như thể các giao dịch chạy lần lượt; W1, R1, R2, W2 bị cấm khi P1 = W1; W2 và P2 = R1; R2</td><td>Tốn: cần quản lý giao dịch (khoá hoặc phát hiện xung đột)</td></tr>
+            </table></div>
+            <p class="slide-note">Slide nêu bốn mô hình; immutable ghi “file names cannot be reused”, nên bài theo đó (một số giáo trình cho phép thay file mới vào tên cũ). Slide cũng nhận xét UNIX dễ cài khi một server không cache. Cột cài đặt và việc AFS dùng session semantics là kiến thức chuẩn (Tanenbaum và van Steen; Silberschatz) ngoài slide.</p>
+          </div>
+        </details>
         <details class="more">
           <summary>Thử: B và C đọc ra gì theo từng ngữ nghĩa?</summary>
           <div class="more-body">
@@ -1633,8 +1761,9 @@ html[data-mode="exam"] .nx{display:none!important}
     <article class="node" id="b2-1-cache">
       <header class="node-h"><span class="node-k">2.1.8</span><h3 class="node-t">Cache và bản sao</h3></header>
       <div class="node-body">
+        <p><span class="pill">Vấn đề thiết kế 3/4 và 4/4</span></p>
         <figure class="dg"><div class="dg-scroll">
-          <svg viewBox="0 0 700 210" role="img" aria-label="Ba vị trí đặt cache: bộ nhớ của máy chủ, bộ nhớ của client và đĩa cục bộ của client; càng gần client càng giảm lưu lượng mạng nhưng càng khó giữ nhất quán">
+          <svg viewBox="0 0 700 244" role="img" aria-label="Ba vị trí đặt cache: bộ nhớ của máy chủ, bộ nhớ của client và đĩa cục bộ của client; cache ở máy chủ không gây lệch giữa các client, cache ở client giảm lưu lượng mạng nhưng phải giữ nhất quán">
             <rect x="20" y="40" width="200" height="120" rx="10" class="f-sunk s-line"/>
             <text x="120" y="62" class="t-b t-c" font-weight="600">Server</text>
             <rect x="40" y="76" width="160" height="34" rx="6" class="f-acc-soft s-acc"/><text x="120" y="98" class="t-b t-c">① cache trong RAM</text>
@@ -1645,22 +1774,47 @@ html[data-mode="exam"] .nx{display:none!important}
             <text x="420" y="62" class="t-b t-c" font-weight="600">Client</text>
             <rect x="340" y="76" width="160" height="34" rx="6" class="f-acc-soft s-acc"/><text x="420" y="98" class="t-b t-c">② cache trong RAM</text>
             <rect x="340" y="118" width="160" height="30" rx="6" class="f-acc-soft s-acc"/><text x="420" y="138" class="t-b t-c">③ cache trên đĩa</text>
-            <text x="540" y="70" class="t-m">① vẫn chậm vì trễ mạng;</text>
-            <text x="540" y="86" class="t-m">dùng ở máy tìm kiếm web</text>
-            <text x="540" y="108" class="t-m">② nhanh; tranh RAM với</text>
-            <text x="540" y="124" class="t-m">bộ nhớ ảo; máy không đĩa</text>
-            <text x="540" y="146" class="t-m">③ cache được file lớn;</text>
-            <text x="540" y="162" class="t-m">mất mạng vẫn làm việc</text>
-            <path d="M40 186 L656.3 186" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
-            <text x="40" y="204" class="t-m">càng gần client: ít lưu lượng mạng hơn, nhưng bài toán nhất quán cache càng khó</text>
+            <text x="540" y="58" class="t-m">① vẫn chậm vì trễ mạng;</text>
+            <text x="540" y="74" class="t-m">dùng ở máy chủ tìm kiếm</text>
+            <text x="540" y="90" class="t-m">web hiệu năng cao</text>
+            <text x="540" y="116" class="t-m">② nhanh; tranh RAM với</text>
+            <text x="540" y="132" class="t-m">bộ nhớ ảo; hợp máy</text>
+            <text x="540" y="148" class="t-m">không đĩa</text>
+            <text x="540" y="174" class="t-m">③ cache được file lớn;</text>
+            <text x="540" y="190" class="t-m">bộ nhớ ảo đơn giản hơn;</text>
+            <text x="540" y="206" class="t-m">mất mạng vẫn làm việc</text>
+            <text x="20" y="196" class="t-m">① không gây lệch giữa các client</text>
+            <text x="20" y="214" class="t-m">② ③ giảm mạng hơn ①, nhưng phải giữ</text>
+            <text x="20" y="230" class="t-m">nhất quán với bản gốc và các client khác</text>
           </svg>
         </div><figcaption>Ba vị trí cache và đánh đổi của từng chỗ.</figcaption></figure>
-        <p>Cache bớt truy cập xa, nhưng phải giữ các bản cache khớp nhau, ghi càng nhiều càng tốn; <span class="term" data-vi="bản sao">replication</span> tăng tin cậy, sẵn sàng, chia tải, và cũng phải giữ nhất quán. Cache là bản tạm (ở bộ nhớ server, bộ nhớ hay đĩa client); khi đã khớp với bản gốc trên đĩa server thì bỏ được bất cứ lúc nào; bản sao là bản đầy đủ, bền, nằm trên server khác, nên một server hỏng vẫn phục vụ được.</p>
+        <p><span class="term" data-vi="bộ nhớ đệm">Cache</span> là bản tạm đặt gần nơi dùng (RAM của server, RAM hoặc đĩa của client) để bớt truy cập xa; cái giá là phải giữ các bản cache khớp với bản gốc, và ghi càng nhiều càng tốn. <span class="term" data-vi="bản sao">Replication</span> là nhiều bản đầy đủ, bền, nằm trên các server khác nhau: tăng tin cậy và availability (một server hỏng vẫn còn server khác phục vụ), chia tải, nhưng cũng phải giữ các bản sao nhất quán. Khác nhau chính: cache khớp bản gốc thì bỏ lúc nào cũng được, còn bản sao thì không, vì nó là chỗ giữ dữ liệu.</p>
         <details class="more">
-          <summary>Cache còn được gì, và bản sao vướng câu hỏi khó nào?</summary>
+          <summary>Cache được lợi gì, và vì sao ghi nhiều thì thiệt?</summary>
           <div class="more-body">
-            <p>Bớt truy cập xa nghĩa là bớt lưu lượng mạng và tải server; nhất quán cache là nhược điểm chính. Cache còn được hai điều: truyền một khối lớn rẻ hơn nhiều câu trả lời lẻ, và đĩa tối ưu tốt hơn cho yêu cầu lớn so với khối ngẫu nhiên.</p>
-            <p>Với bản sao: làm sao để người dùng không thấy có bản sao (trong suốt nhân bản)? Làm sao giữ các bản sao nhất quán khi một server hỏng không kịp cập nhật, hay mạng bị chia cắt?</p>
+            <p>Bớt truy cập xa nghĩa là bớt lưu lượng mạng và tải server. Cache còn được hai điều: truyền một khối lớn rẻ hơn nhiều câu trả lời lẻ, và đĩa tối ưu tốt hơn cho yêu cầu lớn so với khối ngẫu nhiên.</p>
+            <p>Nhược điểm chính là nhất quán cache: nếu ghi thường xuyên, chi phí giữ các bản khớp nhau trở nên đáng kể.</p>
+            <p class="slide-note">Slide gắn mỗi chỗ đặt cache với đặc điểm riêng (hình ghi lại đúng): cache RAM của server vẫn chậm vì trễ mạng và dùng ở máy chủ của công cụ tìm kiếm web hiệu năng cao; cache RAM của client hợp máy không đĩa nhưng tranh RAM với bộ nhớ ảo; cache đĩa của client cache được file lớn, làm bộ nhớ ảo đơn giản hơn và cho làm việc khi mất mạng. Phần “không gây lệch giữa các client” ở cache của server là suy luận: chỉ có một bản, ở server.</p>
+          </div>
+        </details>
+        <details class="more">
+          <summary>Khi nào đẩy bản ghi trong cache về server, và ai báo cache đã cũ?</summary>
+          <div class="more-body">
+            <dl class="terms">
+              <dt>Write-through</dt><dd>Ghi về server ngay mỗi lần: chắc, nhưng mỗi lần ghi đều chờ mạng.</dd>
+              <dt>Delayed-write</dt><dd>Ghi vào cache, gom lại rồi đẩy sau (write-back): nhanh, nhưng client sập thì mất những gì chưa đẩy.</dd>
+              <dt>Write-on-close</dt><dd>Đẩy khi đóng file: cách cài session semantics ở <a href="#b2-1-chia-se">2.1.7</a>.</dd>
+              <dt>Client hỏi</dt><dd>Client hỏi server xem bản cache còn mới không (client-initiated validation): tốn lượt hỏi.</dd>
+              <dt>Server báo</dt><dd>Server nhớ ai đang giữ bản nào và báo khi có thay đổi (server-initiated, callback như AFS): tốn trạng thái ở server.</dd>
+            </dl>
+            <p class="slide-note">Slide không nêu các chính sách này; theo Silberschatz, <i>Operating System Concepts</i>, phần Distributed File Systems.</p>
+          </div>
+        </details>
+        <details class="more">
+          <summary>Bản sao tăng sẵn sàng được bao nhiêu, và vướng hai câu hỏi khó nào?</summary>
+          <div class="more-body">
+            <p>Nếu mỗi server hỏng độc lập và vắng mặt 10% thời gian, thì cả ba bản cùng vắng chỉ 0,1 × 0,1 × 0,1 = 0,1%: file dùng được 99,9% thời gian, thay vì 90% với một bản. Con số chỉ đúng khi các server hỏng độc lập, nên bản sao thường đặt ở máy hay rack khác nhau.</p>
+            <p>Hai câu hỏi khó: làm sao để người dùng không thấy có bản sao (<span class="term" data-vi="trong suốt nhân bản">replication transparency</span>)? Làm sao giữ các bản sao nhất quán khi một server hỏng nên chưa kịp cập nhật, hay khi mạng bị chia cắt?</p>
           </div>
         </details>
       </div>
@@ -1668,16 +1822,18 @@ html[data-mode="exam"] .nx{display:none!important}
 
   </div>
   <div class="recap"><h3>Mang theo</h3><ul>
-    <li>Hệ thống file phân tán nhắm hai đích: trong suốt (đặt tên, mount) và sẵn sàng (nhân bản).</li>
-    <li>Độc lập vị trí mạnh hơn trong suốt vị trí: đổi chỗ file mà không đổi tên.</li>
-    <li>NAS cắt chồng phần mềm phía trên hệ thống file (truyền file); SAN cắt phía dưới (truyền khối).</li>
-    <li>OSD đẩy phần lưu trữ của hệ thống file xuống thiết bị; máy chủ chỉ còn giữ metadata.</li>
-    <li>Bốn vấn đề thiết kế: đặt tên, ngữ nghĩa chia sẻ, cache, bản sao; cache và bản sao đều đổi hiệu năng lấy bài toán nhất quán.</li>
+    <li>Hệ thống file che đĩa sau tên và bốn thao tác; hệ thống file phân tán đưa lớp ấy ra mạng.</li>
+    <li>Hai đích: trong suốt (dùng file ở xa như file cục bộ) và sẵn sàng (nhờ nhân bản).</li>
+    <li>Trong suốt vị trí: tên không lộ máy. Độc lập vị trí: chuyển file mà client không phải sửa gì. Độc lập kéo theo trong suốt, ngược lại không chắc: mount kiểu NFS chỉ trong suốt, AFS mới độc lập.</li>
+    <li>Đặt tên là cách hiện thực trong suốt: ghép tên máy (không trong suốt) → mount (trong suốt) → cây chung có bảng tra vị trí (độc lập).</li>
+    <li>NAS cắt chồng phần mềm phía trên hệ thống file (truyền file); SAN cắt phía dưới (truyền khối). OSD đẩy phần lưu trữ của hệ thống file xuống thiết bị; máy chủ chỉ còn giữ metadata.</li>
+    <li>Bốn vấn đề thiết kế: đặt tên, ngữ nghĩa chia sẻ (ai thấy lần ghi lúc nào), cache, bản sao; cache và bản sao đều đổi hiệu năng, sẵn sàng lấy bài toán nhất quán.</li>
   </ul></div>
   <div class="quiz-list">
-    <details class="quiz"><summary>So sánh NAS và SAN: hệ thống file nằm ở đâu, mạng truyền gì?</summary><div>NAS: hệ thống file chạy trên máy NAS, client gửi yêu cầu theo file qua mạng IP. SAN: hệ thống file chạy trên máy chủ ứng dụng, mạng riêng FC/iSCSI chỉ truyền khối đĩa thô. Vì vậy NAS dễ chia sẻ file giữa nhiều client, còn SAN cho máy chủ thấy đĩa ở xa như đĩa cắm trực tiếp.</div></details>
+    <details class="quiz"><summary>So sánh NAS và SAN: hệ thống file nằm ở đâu, mạng truyền gì?</summary><div>NAS: hệ thống file chạy trên máy NAS, client gửi yêu cầu theo file qua mạng IP. SAN: hệ thống file chạy trên máy chủ ứng dụng, mạng lưu trữ (FC hoặc iSCSI) chỉ truyền khối đĩa thô. Vì vậy NAS dễ chia sẻ file giữa nhiều client, còn SAN cho máy chủ thấy đĩa ở xa như đĩa cắm trực tiếp.</div></details>
     <details class="quiz"><summary>Vì sao session semantics dễ cài trong hệ phân tán hơn UNIX semantics?</summary><div>UNIX semantics đòi mọi lần ghi hiện ngay với mọi người đang mở file, nên mỗi lần ghi phải đẩy về server và vô hiệu mọi cache. Session semantics chỉ cần đẩy thay đổi khi đóng file; client được làm việc trên bản cache suốt phiên, ít trao đổi mạng hơn.</div></details>
-    <details class="quiz"><summary>Location transparency có kéo theo location independence không? Cho ví dụ.</summary><div>Không. Tên <code>/data/sales.csv</code> có thể không lộ máy chủ (trong suốt), nhưng nếu tên ấy được gắn cố định với server A thì chuyển file sang B vẫn phải đổi cấu hình hay tham chiếu (không độc lập). Ngược lại, độc lập vị trí luôn kéo theo trong suốt vị trí.</div></details>
+    <details class="quiz"><summary>Location transparency có kéo theo location independence không? Cho ví dụ.</summary><div>Không. Client mount <code>server7:/export</code> vào <code>/data</code> (NFS): tên <code>/data/sales.csv</code> không lộ server7 nên trong suốt vị trí. Nhưng bảng mount ghi cứng server7 ở từng client; chuyển dữ liệu sang server8 thì phải sửa bảng mount ở mọi client, nên không độc lập. AFS giữ volume location database: chuyển volume chỉ cập nhật database nên độc lập. Chiều ngược lại luôn đúng: một tên sống sót qua việc chuyển máy thì không thể chứa tên máy.</div></details>
+    <details class="quiz"><summary>Xếp ba cách đặt tên (tên máy + đường dẫn, mount, cây chung có bảng tra vị trí) lên các nấc trong suốt và độc lập.</summary><div>Tên máy + đường dẫn (<code>srvA:/export/sales.csv</code>): tên lộ máy, không trong suốt, và chuyển file là đổi tên. Mount: trong suốt vị trí, chưa độc lập vì mỗi client giữ bảng mount ghi cứng máy; cùng file còn có thể mang tên khác nhau ở các client. Cây chung kiểu AFS: trong suốt và độc lập, vì ánh xạ tên → máy do hệ thống giữ và cập nhật ở một chỗ; nhược điểm là khó giữ khi hệ lớn và nhiều bên quản lý.</div></details>
   </div>
 </section>
 

@@ -367,8 +367,8 @@
     "Neither property implies the other"
    ],
    "answer": 2,
-   "explain": "If a file can move without changing its name, the name cannot encode the location, so independence implies transparency. A transparent name can still be bound to one server, so the reverse fails.",
-   "explain_vi": "Đổi chỗ mà không đổi tên thì tên không thể chứa vị trí, nên độc lập kéo theo trong suốt; ngược lại không chắc.",
+   "explain": "If a file can move without changing its name, the name cannot encode the location, so independence implies transparency. A transparent name can still be bound to one server, so the reverse fails. Example: an NFS mount of server7:/export at /data hides the server (transparent), but moving the data to server8 means editing the mount table on every client (not independent); AFS looks locations up in a volume location database, so it is independent.",
+   "explain_vi": "Đổi chỗ mà không đổi tên thì tên không thể chứa vị trí, nên độc lập kéo theo trong suốt; ngược lại không chắc. Ví dụ: NFS mount server7:/export vào /data không lộ server (trong suốt), nhưng chuyển dữ liệu sang server8 thì phải sửa bảng mount ở mọi client (không độc lập); AFS tra vị trí ở volume location database nên độc lập.",
    "src": "slide 2.1 p.6"
   },
   {
@@ -1007,8 +1007,8 @@
     "Global hashing; file names change automatically whenever files are moved"
    ],
    "answer": 1,
-   "explain": "NFS uses mounting, which is transparent to users, but since each client chooses its own mount points, the same file can appear under different paths.",
-   "explain_vi": "NFS dùng mount; mỗi client gắn ở chỗ riêng nên cùng một file có thể mang tên khác nhau.",
+   "explain": "NFS uses mounting, which is transparent to users, but since each client chooses its own mount points, the same file can appear under different paths. It is location transparent but not location independent: moving the export to another server means editing the mount table on every client.",
+   "explain_vi": "NFS dùng mount; mỗi client gắn ở chỗ riêng nên cùng một file có thể mang tên khác nhau. Mount cho trong suốt vị trí nhưng chưa độc lập vị trí: chuyển dữ liệu sang server khác thì phải sửa bảng mount ở mọi client.",
    "src": "slide 2.1 p.18"
   },
   {
