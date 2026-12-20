@@ -11770,7 +11770,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     <div class="eyebrow">Bài 16 · Visualization for text data</div>
     <h2>Trực quan hoá văn bản</h2>
     <p class="chap-q">Làm sao nắm được nội dung của hàng nghìn tài liệu mà không phải đọc hết?</p>
-    <p class="chap-links">Dựa vào: <a href="#b10">Bài 14</a> (đồ thị), <a href="#b8-mien-chong">Bài 9</a> (miền chồng: các chuỗi tô miền xếp lớp lên nhau theo thời gian, dáng gốc của ThemeRiver), <a href="#b5-van-ban">5.2.6</a> (token, túi từ; <a href="#b11-duong-ong">16.4</a> nhắc lại, không bắt buộc đọc trước)</p>
+    <p class="chap-links">Dựa vào: <a href="#b10">Bài 14</a> (graph), <a href="#b8-mien-chong">Bài 9</a> (stacked area, dáng gốc của ThemeRiver), <a href="#b5-van-ban">5.2.6</a> (token, bag of words; <a href="#b11-duong-ong">16.4</a> nhắc lại, không bắt buộc đọc trước)</p>
   </div>
   <figure class="skel">
     <div class="lbl">Bản đồ bài</div>
@@ -11824,7 +11824,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
             <text x="612" y="132" class="t-b t-c t-acc">Correlation</text><text x="612" y="152" class="t-m t-c">đối chiếu văn bản với</text><text x="612" y="168" class="t-m t-c">dữ liệu khác</text>
           </g>
         </svg></div><figcaption>Hai tag cloud trong ô so sánh là hai diễn văn về y tế, năm 1993 và 2009.</figcaption></figure>
-        <p>Trực quan hoá văn bản nhằm bốn mục tiêu: nắm ý chính một tài liệu, gom nhóm tài liệu, so sánh các bộ tài liệu hay một bộ qua thời gian, và đối chiếu văn bản với dữ liệu khác. Đối tượng là một tài liệu hay cả một bộ tài liệu.</p>
+        <p>Text visualization nhằm bốn mục tiêu: <span class="term" data-vi="nắm ý chính một tài liệu">understanding</span>, <span class="term" data-vi="gom nhóm tài liệu">grouping</span>, <span class="term" data-vi="so sánh các bộ tài liệu, hay một bộ qua thời gian">comparison</span>, <span class="term" data-vi="đối chiếu văn bản với dữ liệu khác">correlation</span>. Đối tượng là một tài liệu hay cả một <span class="term" data-vi="bộ tài liệu">corpus</span>.</p>
         <details class="more">
           <summary>Văn bản kiểu gì được coi là dữ liệu?</summary>
           <div class="more-body">
@@ -11837,14 +11837,14 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
         <details class="more">
           <summary>Hai tag cloud 1993 và 2009 cho thấy gì?</summary>
           <div class="more-body">
-            <p>Ví dụ slide là cải cách y tế ở Mỹ qua tin tức, diễn văn, văn bản luật; hai tag cloud diễn văn về y tế trước Quốc hội cho thấy trọng tâm dịch chuyển. Clinton 1993: lớn nhất là "health", rồi "care", "will", "system", "people". Obama 2009: "insurance" lớn nhất, vượt cả "health", kèm "will", "care", "plan", "companies", "coverage".</p>
+            <p>Ví dụ slide là cải cách y tế ở Mỹ qua tin tức, diễn văn, văn bản luật; hai <span class="term" data-vi="đám mây từ: cỡ chữ theo tần suất">tag cloud</span> diễn văn về y tế trước Quốc hội cho thấy trọng tâm dịch chuyển. Clinton 1993: lớn nhất là "health", rồi "care", "will", "system", "people". Obama 2009: "insurance" lớn nhất, vượt cả "health", kèm "will", "care", "plan", "companies", "coverage".</p>
           </div>
         </details>
       </div>
     </article>
 
     <article class="node" id="b11-thach-thuc">
-      <header class="node-h"><span class="node-k">16.2</span><h3 class="node-t">Thách thức: hình vẽ mô hình, không vẽ chữ</h3></header>
+      <header class="node-h"><span class="node-k">16.2</span><h3 class="node-t">Thách thức: hình vẽ model, không vẽ chữ</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 190" role="img" aria-label="Chuỗi: văn bản qua mô hình ngôn ngữ như đếm từ, chuỗi từ, chủ đề, rồi thành hình; bên dưới là các câu hỏi của khoảng cách đánh giá giữa mô hình và hình">
           <rect x="20" y="30" width="150" height="56" rx="8" class="f-surface s-line" stroke-width="1"/><text x="95" y="54" class="t-b t-c">Văn bản</text><text x="95" y="72" class="t-m t-c">câu, đoạn, tài liệu</text>
@@ -11861,14 +11861,14 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
           <path d="M60 150 Q355 190 650 150" class="f-none s-ink dash" stroke-width="1.5"/>
           <text x="355" y="176" class="t-m t-c">khoảng cách đánh giá: quãng từ hình về tới văn bản gốc</text>
         </svg></div><figcaption>Khoảng cách đánh giá (gulf of evaluation, theo Norman): quãng người xem phải vượt để từ hình hiểu ra điều mô hình nói về văn bản.</figcaption></figure>
-        <p>Hình văn bản thường vẽ đầu ra của một mô hình ngôn ngữ (đếm từ, chuỗi từ, chủ đề), không phải chính văn bản; người xem phải hỏi có tin được mô hình không và có đọc ngược từ hình về văn bản được không.</p>
+        <p>Hình văn bản thường vẽ đầu ra của một <span class="term" data-vi="mô hình ngôn ngữ: đếm từ, chuỗi từ, chủ đề">language model</span> chứ không phải chính văn bản; người xem phải hỏi có tin được model không và có đọc ngược từ hình về văn bản được không.</p>
         <details class="more">
-          <summary>Ba thách thức: nhiều chiều, ngữ cảnh, mức trừu tượng</summary>
+          <summary>Ba thách thức: high dimensionality, context, modeling abstraction</summary>
           <div class="more-body">
             <dl class="terms">
-              <dt>Nhiều chiều</dt><dd>Mỗi từ là một chiều (hàng chục nghìn). Hễ được thì dùng chính chữ để biểu diễn chữ; câu hỏi là từ nào mô tả tốt nhất.</dd>
-              <dt>Ngữ cảnh, ngữ nghĩa</dt><dd>Cung cấp ngữ cảnh cho người đọc; cho xem hoặc cho truy cập văn bản gốc.</dd>
-              <dt>Mức trừu tượng của mô hình</dt><dd>Xác định nhiệm vụ phân tích, hiểu mô hình ngôn ngữ trừu tượng hoá đến đâu, rồi ghép nhiệm vụ với công cụ và mô hình phù hợp.</dd>
+              <dt>High dimensionality</dt><dd>Mỗi từ là một chiều (hàng chục nghìn). Hễ được thì dùng chính chữ để biểu diễn chữ; câu hỏi là từ nào mô tả tốt nhất.</dd>
+              <dt>Context, semantics</dt><dd>Cung cấp ngữ cảnh cho người đọc; cho xem hoặc cho truy cập văn bản gốc.</dd>
+              <dt>Modeling abstraction</dt><dd>Xác định nhiệm vụ phân tích, hiểu mô hình ngôn ngữ trừu tượng hoá đến đâu, rồi ghép nhiệm vụ với công cụ và mô hình phù hợp.</dd>
             </dl>
           </div>
         </details>
@@ -11876,7 +11876,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     </article>
 
     <article class="node" id="b11-quan-he-tu">
-      <header class="node-h"><span class="node-k">16.3</span><h3 class="node-t">Từ và quan hệ giữa các từ</h3></header>
+      <header class="node-h"><span class="node-k">16.3</span><h3 class="node-t">Words và quan hệ giữa các từ</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 190" role="img" aria-label="Word embedding chiếu xuống hai chiều: các tháng nằm một cụm, các môn thể thao một cụm, các thành phố một cụm, từ đàn piano lạc khỏi cụm thể thao">
           <rect x="10" y="10" width="680" height="170" rx="8" class="f-surface s-line" stroke-width="1"/>
@@ -11896,7 +11896,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <circle cx="450" cy="152" r="5" class="f-c4"/><text x="459" y="156" class="t-m">Piano</text>
 <text x="130" y="150" class="t-m t-c">thứ tự</text><text x="335" y="150" class="t-m t-c">thành viên nhóm</text><text x="580" y="160" class="t-m t-c">tương quan</text>
         </svg></div><figcaption>Vị trí minh hoạ.</figcaption></figure>
-        <p>Từ vựng quá lớn để vẽ hết nên phải chọn hoặc gộp từ; từ còn có quan hệ với nhau (thứ tự, cùng nhóm, đồng nghĩa…). Word embedding biến mỗi từ thành một vector học từ ngữ cảnh: từ hay đứng trong những câu giống nhau có vector gần nhau. Chiếu xuống 2D (bằng một phép chiếu như t-SNE) thì từ cùng loại gom thành cụm, nhưng “gần” là dùng giống nhau chứ không chắc đồng nghĩa (nóng và lạnh cũng gần), và khoảng cách giữa hai cụm xa trên hình không mang nghĩa.</p>
+        <p>Từ vựng quá lớn để vẽ hết nên phải chọn hoặc gộp từ; từ còn có quan hệ với nhau (thứ tự, cùng nhóm, đồng nghĩa…). <span class="term" data-vi="biến mỗi từ thành một vector học từ ngữ cảnh">Word embedding</span>: từ hay đứng trong những câu giống nhau có vector gần nhau. Chiếu xuống 2D (bằng <span class="term" data-vi="một phép giảm chiều giữ láng giềng gần">t-SNE</span>) thì từ cùng loại gom thành cụm, nhưng “gần” là dùng giống nhau chứ không chắc đồng nghĩa (nóng và lạnh cũng gần), và khoảng cách giữa hai cụm xa trên hình không mang nghĩa.</p>
         <details class="more">
           <summary>Từ có những kiểu quan hệ nào?</summary>
           <div class="more-body">
@@ -11907,7 +11907,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     </article>
 
     <article class="node" id="b11-duong-ong">
-      <header class="node-h"><span class="node-k">16.4</span><h3 class="node-t">Đường ống xử lý: từ chữ tới ma trận</h3></header>
+      <header class="node-h"><span class="node-k">16.4</span><h3 class="node-t">Text pipeline: từ chữ tới ma trận</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 720 150" role="img" aria-label="Đường ống năm bước: văn bản thô, tách token, bỏ stop word, gộp biến thể bằng stemming hoặc lemmatization, đếm thành túi từ và ma trận tài liệu từ">
           <rect x="10" y="24" width="128" height="58" rx="8" class="f-surface s-line" stroke-width="1"/>
@@ -11931,7 +11931,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <text x="642" y="110" class="t-m t-c t-mono">{visual: 3}</text>
 <text x="360" y="138" class="t-m t-c">dòng dưới: một mẩu ví dụ đi qua từng bước</text>
         </svg></div><figcaption>Năm bước của đường ống, từ văn bản thô tới ma trận.</figcaption></figure>
-        <p>Đường ống biến chữ thành số: tách văn bản thành token, bỏ stop word (a, the, of…), gộp biến thể (stemming cắt hậu tố, lemmatization đưa về dạng từ điển, như went → go mà cắt hậu tố không làm được), rồi đếm thành túi từ (bag of words): mỗi tài liệu một vector, gộp lại thành ma trận tài liệu–từ.</p>
+        <p>Pipeline biến chữ thành số: <span class="term" data-vi="tách văn bản thành token">tokenization</span>, bỏ <span class="term" data-vi="từ quá phổ biến, ít nghĩa: a, the, of…">stop word</span>, gộp biến thể (<span class="term" data-vi="cắt hậu tố theo luật">stemming</span>; <span class="term" data-vi="đưa về dạng từ điển bằng ngữ pháp">lemmatization</span>, như went → go mà cắt hậu tố không làm được), rồi đếm thành <span class="term" data-vi="túi từ: đếm từ, bỏ thứ tự">bag of words</span>: mỗi tài liệu một vector, gộp lại thành <span class="term" data-vi="ma trận tài liệu–từ: hàng là tài liệu, cột là từ">document–term matrix</span>.</p>
         <details class="more">
           <summary>Thử bỏ stop word và gộp hậu tố</summary>
           <div class="more-body">
@@ -11955,11 +11955,11 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
               <dt>Tokenization</dt><dd>Cắt văn bản thành term. Phải quyết: bỏ stop word (a, an, the, of, to, be)? giữ số và ký hiệu (#gocard, @stanfordfball)? nhận thực thể nhiều chữ (San Francisco, O'Connor, U.S.A.)?</dd>
               <dt>Stemming</dt><dd>Porter stemmer biến visualization(s), visualize(s), visually thành visual.</dd>
               <dt>Lemmatization</dt><dd>Dùng cả ngữ pháp: goes, went, gone → go.</dd>
-              <dt>Bag of words</dt><dd>Bỏ qua thứ tự trong văn bản; mỗi chiều của vector là một term (10.000+), giá trị là độ liên quan, đơn giản nhất là số lần xuất hiện. Ma trận tài liệu–từ còn gọi là mô hình không gian vector.</dd>
+              <dt>Bag of words</dt><dd>Bỏ qua thứ tự trong văn bản; mỗi chiều của vector là một term (10.000+), giá trị là độ liên quan, đơn giản nhất là số lần xuất hiện. Document–term matrix còn gọi là <span class="term" data-vi="mô hình không gian vector">vector space model</span>.</dd>
             </dl>
           </div>
         </details>
-        <p>Các bước này trùng với phần <a href="#b5-van-ban">dữ liệu văn bản ở Bài 5.2</a>: ở đó ma trận tài liệu–từ là đặc trưng đưa vào mô hình, ở đây nó là đầu vào để vẽ.</p>
+        <p>Các bước này trùng với phần <a href="#b5-van-ban">dữ liệu text ở Bài 5.2</a>: ở đó document–term matrix là feature đưa vào mô hình, ở đây nó là đầu vào để vẽ.</p>
         <details class="more">
           <summary>Ma trận của sáu vở Shakespeare trông thế nào?</summary>
           <div class="more-body">
@@ -11973,15 +11973,15 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
               <tr><td>mercy</td><td style="text-align:right">2</td><td style="text-align:right">0</td><td style="text-align:right">3</td><td style="text-align:right">5</td><td style="text-align:right">5</td><td style="text-align:right">1</td></tr>
               <tr><td>worser</td><td style="text-align:right">2</td><td style="text-align:right">0</td><td style="text-align:right">1</td><td style="text-align:right">1</td><td style="text-align:right">1</td><td style="text-align:right">0</td></tr>
             </table></div>
-            <p>Ma trận từ–tài liệu (term–document) của sáu vở Shakespeare (số lần xuất hiện, theo slide). Mỗi cột là vector của một vở: hai vở La Mã giống nhau ở Antony, Caesar; "mercy" rải đều nên ít phân biệt.</p>
-            <p class="slide-note">Slide gọi bảng này là "Document-Term Matrix", nhưng hàng là từ, cột là vở, tức ma trận từ–tài liệu. Chuyển vị thì ra ma trận tài liệu–từ, mỗi hàng một tài liệu như kết quả của demo ở trên.</p>
+            <p><span class="term" data-vi="ma trận từ–tài liệu: hàng là từ, cột là tài liệu">Term–document matrix</span> của sáu vở Shakespeare (số lần xuất hiện, theo slide). Mỗi cột là vector của một vở: hai vở La Mã giống nhau ở Antony, Caesar; "mercy" rải đều nên ít phân biệt.</p>
+            <p class="slide-note">Slide gọi bảng này là "Document-Term Matrix", nhưng hàng là từ, cột là vở, tức term–document matrix. Chuyển vị thì ra document–term matrix, mỗi hàng một tài liệu như kết quả của demo ở trên.</p>
           </div>
         </details>
       </div>
     </article>
 
     <article class="node" id="b11-tu">
-      <header class="node-h"><span class="node-k">16.5</span><h3 class="node-t">Trực quan hoá từ</h3></header>
+      <header class="node-h"><span class="node-k">16.5</span><h3 class="node-t">Visualizing words</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 720 230" role="img" aria-label="Trái: word tree với gốc là cụm trực quan hoá, các nhánh là những cụm từ theo sau trong văn bản. Phải: sơ đồ cung nối các đoạn lặp lại trong một chuỗi văn bản">
           <text x="200" y="20" class="t-h t-c">Word tree</text>
@@ -12028,14 +12028,14 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <path d="M566 164 A34 34 0 0 1 634 164" class="f-none s-acc" stroke-width="2" stroke-opacity="0.7"/>
 <text x="565" y="196" class="t-m t-c">mỗi ô một câu; cung nối câu lặp lại</text>
         </svg></div><figcaption>Văn bản minh hoạ. Word tree: Wattenberg &amp; Viégas (2008).</figcaption></figure>
-        <p>Word cloud đặt cỡ chữ theo tần suất: dễ làm nhưng cỡ chữ là kênh kém chính xác, từ dài trông to hơn, và mất ngữ cảnh. Word tree, PhraseNet và arc diagram giữ ngữ cảnh: cụm theo sau một từ gốc, cặp từ theo một mẫu như "X and Y", cung nối các đoạn lặp lại.</p>
+        <p><span class="term" data-vi="đám mây từ">Word cloud</span> đặt cỡ chữ theo tần suất: dễ làm nhưng cỡ chữ là kênh kém chính xác, từ dài trông to hơn, và mất ngữ cảnh. <span class="term" data-vi="cây từ">Word tree</span>, <span class="term" data-vi="mạng cụm từ">PhraseNet</span> và <span class="term" data-vi="biểu đồ cung">arc diagram</span> giữ ngữ cảnh: cụm theo sau một từ gốc, cặp từ theo một mẫu như "X and Y", cung nối các đoạn lặp lại.</p>
         <details class="more">
           <summary>Mỗi kỹ thuật đọc thế nào?</summary>
           <div class="more-body">
             <dl class="terms">
               <dt>Word count, word cloud</dt><dd>Bắt mắt; mất cả thứ tự. N-gram cloud vẽ cụm nhiều từ.</dd>
-              <dt>WordTree</dt><dd>Chọn một từ hoặc cụm làm gốc, vẽ cây các cụm theo sau nó trong văn bản; cỡ chữ theo số lần. Một bảng tra ngữ cảnh (concordance) trực quan, tương tác.</dd>
-              <dt>PhraseNet</dt><dd>Đồ thị từ theo mẫu quan hệ như "X and Y", "X of Y": đỉnh là từ, cạnh là số lần cặp xuất hiện theo mẫu.</dd>
+              <dt>WordTree</dt><dd>Chọn một từ hoặc cụm làm gốc, vẽ cây các cụm theo sau nó trong văn bản; cỡ chữ theo số lần. Một <span class="term" data-vi="bảng tra ngữ cảnh của một từ">concordance</span> trực quan, tương tác.</dd>
+              <dt>PhraseNet</dt><dd>Graph từ theo mẫu quan hệ như "X and Y", "X of Y": node là từ, edge là số lần cặp xuất hiện theo mẫu.</dd>
               <dt>Arc diagram</dt><dd>Văn bản trải thành một trục; cung nối các đoạn lặp lại lộ cấu trúc như điệp khúc.</dd>
             </dl>
           </div>
@@ -12044,7 +12044,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     </article>
 
     <article class="node" id="b11-chu-de">
-      <header class="node-h"><span class="node-k">16.6</span><h3 class="node-t">Trực quan hoá chủ đề</h3></header>
+      <header class="node-h"><span class="node-k">16.6</span><h3 class="node-t">Visualizing topics</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 720 220" role="img" aria-label="Trái: ThemeRiver, bốn dòng chủ đề kinh tế, y tế, giáo dục, môi trường chảy theo thời gian, độ dày theo mức độ. Phải: ma trận Termite với hàng là từ, cột là chủ đề, vòng tròn to khi từ quan trọng trong chủ đề">
 <path d="M40,70 C68.6,70 68.6,66.4 97.1,66.4 C125.7,66.4 125.7,59.1 154.3,59.1 C182.9,59.1 182.9,44.5 211.4,44.5 C240,44.5 240,44.5 268.6,44.5 C297.1,44.5 297.1,40.9 325.7,40.9 C354.3,40.9 354.3,37.3 382.9,37.3 C411.4,37.3 411.4,30 440,30 L440,51.8 C411.4,51.8 411.4,66.4 382.9,66.4 C354.3,66.4 354.3,77.3 325.7,77.3 C297.1,77.3 297.1,95.5 268.6,95.5 C240,95.5 240,110 211.4,110 C182.9,110 182.9,102.7 154.3,102.7 C125.7,102.7 125.7,95.5 97.1,95.5 C68.6,95.5 68.6,91.8 40,91.8 Z" class="f-c1 s-surface" stroke-width="1"/>
@@ -12091,7 +12091,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <circle cx="662" cy="195" r="5.9" class="f-c4" fill-opacity="0.8"/>
 <text x="610" y="216" class="t-m t-c">cỡ vòng: trọng số từ trong chủ đề</text>
         </svg></div><figcaption>Số liệu minh hoạ. Termite theo Chuang và cộng sự (2012).</figcaption></figure>
-        <p>Mô hình chủ đề (topic model, ví dụ LDA, Latent Dirichlet Allocation) nhận ma trận tài liệu–từ ở <a href="#b11-duong-ong">16.4</a> và gom các từ hay cùng xuất hiện trong một tài liệu thành chủ đề: mỗi chủ đề là một tập từ có trọng số, mỗi tài liệu là hỗn hợp các chủ đề. Mô hình không đặt tên: nhãn như “y tế” là người xem các từ nặng nhất rồi tự gán, nên cần kiểm lại. ThemeRiver vẽ chủ đề chảy theo thời gian, độ dày dòng là cường độ; Termite vẽ ma trận từ × chủ đề và lọc từ bằng saliency (tần suất nhân độ đặc trưng của từ).</p>
+        <p><span class="term" data-vi="mô hình chủ đề">Topic model</span>, ví dụ <span class="term" data-vi="Latent Dirichlet Allocation">LDA</span>, nhận document–term matrix ở <a href="#b11-duong-ong">16.4</a> và gom các từ hay cùng xuất hiện trong một tài liệu thành <span class="term" data-vi="chủ đề: một tập từ có trọng số">topic</span>: mỗi chủ đề là một tập từ có trọng số, mỗi tài liệu là hỗn hợp các chủ đề. Mô hình không đặt tên: nhãn như “y tế” là người xem các từ nặng nhất rồi tự gán, nên cần kiểm lại. <span class="term" data-vi="dòng sông chủ đề: stacked area đối xứng theo thời gian">ThemeRiver</span> vẽ topic chảy theo thời gian, độ dày dòng là cường độ; <span class="term" data-vi="ma trận từ × chủ đề">Termite</span> vẽ ma trận từ × topic và lọc từ bằng <span class="term" data-vi="độ nổi bật: tần suất nhân độ đặc trưng của từ">saliency</span>.</p>
         <details class="more">
           <summary>Có những nhóm công cụ chủ đề nào?</summary>
           <div class="more-body">
@@ -12115,7 +12115,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     </article>
 
     <article class="node" id="b11-khac">
-      <header class="node-h"><span class="node-k">16.7</span><h3 class="node-t">Kỹ thuật khác: dòng sự kiện, cảm xúc, thẻ tài liệu</h3></header>
+      <header class="node-h"><span class="node-k">16.7</span><h3 class="node-t">Kỹ thuật khác: StoryFlow, EmotionWatch, Document Cards</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 210" role="img" aria-label="Trái: storyline, bốn đường nhân vật chạy ngang, chụm lại khi cùng xuất hiện trong một cảnh và tách ra khi rời nhau. Phải: bánh xe cảm xúc với các nan dài ngắn theo số tweet mỗi cảm xúc">
           <text x="230" y="20" class="t-h t-c">Storyline (StoryFlow)</text>
@@ -12164,15 +12164,15 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 
   </div>
   <div class="recap"><h3>Mang theo</h3><ul>
-    <li>Bốn mục tiêu: hiểu, nhóm, so sánh, tương quan; đối tượng là một tài liệu hay một bộ tài liệu.</li>
-    <li>Hình văn bản vẽ đầu ra của mô hình ngôn ngữ: phải hỏi có tin mô hình và có đọc ngược được về văn bản không.</li>
-    <li>Đường ống: tokenization → stop word → stemming/lemmatization → bag of words → ma trận tài liệu–từ.</li>
+    <li>Bốn mục tiêu: understanding, grouping, comparison, correlation; đối tượng là một tài liệu hay một corpus.</li>
+    <li>Hình văn bản vẽ đầu ra của language model: phải hỏi có tin mô hình và có đọc ngược được về văn bản không.</li>
+    <li>Pipeline: tokenization → stop word → stemming/lemmatization → bag of words → document–term matrix.</li>
     <li>Từ: cloud (đếm), tree và arc (ngữ cảnh, lặp), embedding (nghĩa). Chủ đề: ThemeRiver theo thời gian, Termite dạng ma trận với saliency.</li>
   </ul></div>
   <div class="quiz-list">
     <details class="quiz"><summary>Word cloud có những hạn chế gì so với biểu đồ cột tần suất từ?</summary><div>Cỡ chữ (diện tích) là kênh kém chính xác hơn độ dài; từ dài nhiều ký tự trông to hơn dù tần suất bằng nhau; vị trí không mang nghĩa; mất ngữ cảnh và thứ tự. Cột xếp theo tần suất cho so sánh chính xác; word cloud chỉ hợp để gợi ấn tượng chung.</div></details>
     <details class="quiz"><summary>Phân biệt stemming và lemmatization, kèm ví dụ.</summary><div>Stemming cắt hậu tố theo luật, nhanh nhưng thô: visualization, visualize, visually → visual (Porter). Lemmatization dùng từ điển và ngữ pháp để về dạng gốc đúng: went, gone → go, điều mà cắt hậu tố không làm được.</div></details>
-    <details class="quiz"><summary>Muốn xem chủ đề tin tức thay đổi ra sao trong 12 tháng. Chọn kỹ thuật nào?</summary><div>ThemeRiver (biểu đồ dòng chảy chủ đề): trục ngang là thời gian, mỗi dòng một chủ đề, độ dày là cường độ, nên thấy chủ đề nổi lên và lặng đi. Nếu cần soi từ nào làm nên chủ đề thì kèm Termite.</div></details>
+    <details class="quiz"><summary>Muốn xem chủ đề tin tức thay đổi ra sao trong 12 tháng. Chọn kỹ thuật nào?</summary><div>ThemeRiver: trục ngang là thời gian, mỗi dòng một chủ đề, độ dày là cường độ, nên thấy chủ đề nổi lên và lặng đi. Nếu cần soi từ nào làm nên chủ đề thì kèm Termite.</div></details>
   </div>
 </section>
 
