@@ -46,6 +46,8 @@
   --green:#5be08f; --green-hi:#5be08f;
   --good:#5be08f; --good-soft:#122a1b; --bad:#f2877c; --bad-soft:#341815; --warn:#e3c45c; --warn-soft:#2c260f;
   --c1:#6fcf97; --c2:#9fb0cc; --c3:#e0b45a; --c4:#d99abb; --c5:#8d9891; --c6:#7cc0cc;
+  /* Nền hộp trong hình: --sunk, --a-soft gần trùng --inset ở theme tối nên hình dùng bản nhấc sáng hơn. */
+  --fig-sunk:#1b221d; --fig-a-soft:#1a2c20;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -18px rgba(0,0,0,.8); --scrim:rgba(0,0,0,.35);
 }
 .part-a{--acc:var(--a);--acc-soft:var(--a-soft)}
@@ -245,6 +247,7 @@ figure.dg figcaption{font-size:14.5px;color:var(--ink-2);margin-top:10px;line-he
 svg text{font-family:var(--font)}
 /* Lớp màu cho SVG — dùng lớp, không ghi mã màu */
 .f-surface{fill:var(--surface)} .f-bg{fill:var(--inset)} .f-sunk{fill:var(--sunk)} .f-line{fill:var(--line)} .f-ink{fill:var(--ink)} .f-ink3{fill:var(--ink-3)} .f-none{fill:none}
+[data-theme="dark"] .f-sunk{fill:var(--fig-sunk)} [data-theme="dark"] .f-acc-soft,[data-theme="dark"] .f-a-soft{fill:var(--fig-a-soft)}
 .f-acc{fill:var(--acc)} .f-acc-soft{fill:var(--acc-soft)} .f-a{fill:var(--a)} .f-a-soft{fill:var(--a-soft)} .f-b{fill:var(--b)} .f-b-soft{fill:var(--b-soft)}
 .f-good{fill:var(--good)} .f-good-soft{fill:var(--good-soft)} .f-bad{fill:var(--bad)} .f-bad-soft{fill:var(--bad-soft)} .f-warn{fill:var(--warn)} .f-warn-soft{fill:var(--warn-soft)}
 .f-c1{fill:var(--c1)} .f-c2{fill:var(--c2)} .f-c3{fill:var(--c3)} .f-c4{fill:var(--c4)} .f-c5{fill:var(--c5)} .f-c6{fill:var(--c6)}
@@ -457,7 +460,8 @@ input[type=range]{accent-color:var(--green-hi)}
     --a:#173d29; --a-soft:#eaf3ed; --b:#0b0f0c; --b-soft:#eef1ec;
     --green:#0a7a3c; --green-hi:#16a34a;
     --good:#0a7a3c; --good-soft:#e4f2e8; --bad:#b42318; --bad-soft:#fbe6e3; --warn:#7a5f00; --warn-soft:#f2f0e8;
-    --c1:#2f7a52; --c2:#3b4a63; --c3:#8f6516; --c4:#8c4a6b; --c5:#6b756f; --c6:#376f7b; --shadow:none}
+    --c1:#2f7a52; --c2:#3b4a63; --c3:#8f6516; --c4:#8c4a6b; --c5:#6b756f; --c6:#376f7b; --shadow:none;
+    --fig-sunk:#eef1ec; --fig-a-soft:#eaf3ed}
   @page{margin:16mm 14mm}
   html{scroll-behavior:auto}
   body{font-size:11pt;line-height:1.5;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -559,7 +563,7 @@ html[data-mode="exam"] .nx{display:none!important}
 .ex-navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
 .ex-n{min-height:36px;padding:0;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);color:var(--ink);font:500 13px var(--mono);cursor:pointer;position:relative;font-variant-numeric:tabular-nums}
 .ex-n:hover{border-color:var(--acc)}
-.ex-n.ans{background:var(--sunk);border-color:var(--stroke)}
+.ex-n.ans{background:var(--line);border-color:var(--stroke)}
 .ex-n.cur{outline:2px solid var(--acc);outline-offset:1px}
 .ex-n.mk::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--warn)}
 .ex-n.ok{background:var(--good-soft);border-color:var(--good);color:var(--good)}
@@ -609,6 +613,8 @@ html[data-mode="exam"] .nx{display:none!important}
   .ex-score .big{font-size:40px}
   .ex-sets{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ex-ctl .btn{flex:1 1 auto}
+  .ex-meter{min-width:48px}
+  .ex-tbl th,.ex-tbl td{padding:7px 5px}
 }
 @media print{
   .ex-bar,.ex-ctl,.ex-filter,.ex-navcard,.ex-menu,.ex-noprint,.mode-sw,.exam-banner{display:none!important}
@@ -2563,9 +2569,9 @@ html[data-mode="exam"] .nx{display:none!important}
 <text x="64" y="100" class="t-m t-e">Q2</text>
 <text x="64" y="124" class="t-m t-e">Q3</text>
 <text x="64" y="148" class="t-m t-e">Q4</text>
-<text x="77" y="56" class="t-m t-e">U.S.A</text>
-<text x="99" y="40" class="t-m t-e">Canada</text>
-<text x="121" y="24" class="t-m t-e">U.K.</text>
+<text x="69" y="54" class="t-m t-e">U.S.A</text>
+<text x="91" y="38" class="t-m t-e">Canada</text>
+<text x="113" y="22" class="t-m t-e">U.K.</text>
 <text x="130" y="190" class="t-m t-c">sản phẩm</text><text x="24" y="112" class="t-m t-c">quý</text><text x="264" y="16" class="t-m">nước</text>
 <rect x="510" y="12" width="80" height="28" rx="6" class="f-acc-soft s-acc"/><text x="550" y="31" class="t-b t-c">all</text>
 <rect x="410" y="72" width="80" height="28" rx="6" class="f-surface s-line"/><text x="450" y="91" class="t-b t-c">product</text>
@@ -3391,10 +3397,10 @@ html[data-mode="exam"] .nx{display:none!important}
             <rect x="10" y="36" width="120" height="84" rx="10" class="f-surface s-line"/>
             <text x="70" y="58" class="t-b t-c" font-weight="600">Nguồn OLTP</text>
             <text x="70" y="78" class="t-m t-c">bán hàng</text><text x="70" y="94" class="t-m t-c">kho hàng</text><text x="70" y="110" class="t-m t-c">CRM</text>
-            <path d="M130 78 L154 78" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
-            <rect x="160" y="52" width="96" height="52" rx="8" class="f-acc"/>
+            <path d="M130 78 L150 78" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
+            <rect x="156" y="52" width="104" height="52" rx="8" class="f-acc"/>
             <text x="208" y="75" class="t-b t-on t-c">ETL</text><text x="208" y="93" class="t-m t-on t-c">làm sạch, khớp</text>
-            <path d="M256 78 L280 78" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
+            <path d="M260 78 L280 78" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
             <rect x="286" y="44" width="150" height="68" rx="10" class="f-acc-soft s-acc"/>
             <text x="361" y="70" class="t-b t-c" font-weight="600">Kho dữ liệu</text>
             <text x="361" y="88" class="t-m t-c">lược đồ sao</text><text x="361" y="104" class="t-m t-c">dữ liệu lịch sử</text>
@@ -8074,8 +8080,8 @@ html[data-mode="exam"] .nx{display:none!important}
             <text x="30" y="200">5. Thể tích, độ cong</text>
             <text x="30" y="236">6. Đổ bóng, độ bão hoà màu</text>
           </g>
-          <path d="M340 272 L340 50" class="s-acc" stroke-width="2" marker-end="url(#arr)"/>
-          <text x="340" y="36" class="t-m t-c">chính xác hơn</text>
+          <path d="M340 272 L340 58" class="s-acc" stroke-width="2" marker-end="url(#arr)"/>
+          <text x="340" y="30" class="t-m t-c">chính xác</text><text x="340" y="44" class="t-m t-c">hơn</text>
           <text x="380" y="24" class="t-b t-acc">Munzner (2014), kênh độ lớn</text>
           <g class="t-m">
             <text x="380" y="52">1. Vị trí trên thang chung</text>
@@ -8231,7 +8237,7 @@ html[data-mode="exam"] .nx{display:none!important}
           <g class="f-c3"><circle cx="146" cy="95" r="5"/><circle cx="146" cy="135" r="5"/><circle cx="166" cy="95" r="5"/><circle cx="166" cy="135" r="5"/><circle cx="186" cy="95" r="5"/><circle cx="186" cy="135" r="5"/><circle cx="206" cy="95" r="5"/><circle cx="206" cy="135" r="5"/></g>
           <g class="s-acc" stroke-width="2"><line x1="268" y1="64" x2="316" y2="64"/><line x1="268" y1="92" x2="316" y2="92"/><line x1="268" y1="120" x2="316" y2="120"/><line x1="268" y1="148" x2="316" y2="148"/></g>
           <g class="f-ink3"><circle cx="268" cy="64" r="5"/><circle cx="268" cy="92" r="5"/><circle cx="268" cy="120" r="5"/><circle cx="268" cy="148" r="5"/><circle cx="316" cy="64" r="5"/><circle cx="316" cy="92" r="5"/><circle cx="316" cy="120" r="5"/><circle cx="316" cy="148" r="5"/></g>
-          <rect x="370" y="52" width="34" height="108" rx="8" class="f-acc-soft"/>
+          <rect x="370" y="52" width="34" height="108" rx="8" class="f-acc-soft s-line"/>
           <g class="f-ink3"><circle cx="387" cy="70" r="5"/><circle cx="387" cy="106" r="5"/><circle cx="387" cy="142" r="5"/><circle cx="429" cy="70" r="5"/><circle cx="429" cy="106" r="5"/><circle cx="429" cy="142" r="5"/></g>
           <path d="M476 150 C510 150 538 60 572 60" class="f-none s-ink" stroke-width="2.5"/>
           <path d="M476 60 C510 60 538 150 572 150" class="f-none s-ink" stroke-width="2.5"/>
