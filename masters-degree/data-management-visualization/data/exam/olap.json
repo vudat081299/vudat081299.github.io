@@ -119,7 +119,7 @@
    "id": "olap-008",
    "set": 6,
    "level": 3,
-   "q": "A company keeps customer data as JSON documents in a CRM and order data in a relational ERP system. The difficulty of combining them because they use different data models is a challenge of:",
+   "q": "A company's CRM and ERP are both relational databases, but they model 'customer' with different tables, keys and column names. The difficulty of combining them because of these different schemas is a challenge of:",
    "options": [
     "Physical systems",
     "Logical structures",
@@ -127,8 +127,8 @@
     "Data volume"
    ],
    "answer": 1,
-   "explain": "Different data models and schemas are logical-structure challenges; physical challenges concern hardware, formats and deployment.",
-   "explain_vi": "Khác mô hình dữ liệu (tài liệu JSON vs quan hệ) là thách thức về cấu trúc logic.",
+   "explain": "Different data models and different schemas are logical-structure challenges; physical challenges concern hardware, data formats and deployment.",
+   "explain_vi": "Khác lược đồ (và khác mô hình dữ liệu) là thách thức cấu trúc logic; thách thức vật lý nói về phần cứng, định dạng dữ liệu và triển khai.",
    "src": "slide 3.2 p.5"
   },
   {
@@ -529,7 +529,7 @@
    "answer": 0,
    "explain": "ELT loads raw data first and transforms it inside the target (warehouse or lake), using its compute power; ETL transforms before loading.",
    "explain_vi": "ELT nạp thô trước rồi biến đổi ngay trong hệ đích; ETL biến đổi trước khi nạp.",
-   "src": "std: ETL vs ELT (e.g. Kimball Group; IBM 'ELT vs ETL')"
+   "src": "slide 3.3 p.12 (ELT not ETL); std: ETL vs ELT (e.g. Kimball Group; IBM 'ELT vs ETL')"
   },
   {
    "id": "olap-034",

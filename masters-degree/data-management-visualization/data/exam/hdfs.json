@@ -1375,9 +1375,9 @@
     "hdfs fsck / -files"
    ],
    "answer": 2,
-   "explain": "dfsadmin -report prints cluster capacity and per-DataNode status.",
-   "explain_vi": "dfsadmin -report in dung lượng cụm và trạng thái từng Datanode.",
-   "src": "slide 2.2 p.19; std: Apache Hadoop docs, HDFS Commands Guide"
+   "explain": "dfsadmin -report prints cluster capacity and per-DataNode status (live or dead). The lecture's Administration slide lists other dfsadmin commands (-safemode, -refreshNodes), not -report.",
+   "explain_vi": "dfsadmin -report in dung lượng cụm và trạng thái từng Datanode (sống hay chết). Slide Administration chỉ liệt kê các lệnh dfsadmin khác (-safemode, -refreshNodes).",
+   "src": "std: Apache Hadoop docs, HDFS Commands Guide (dfsadmin -report)"
   },
   {
    "id": "hdfs-087",
@@ -2065,7 +2065,7 @@
    "answer": 3,
    "explain": "A node listed in the exclude file is decommissioned: the NameNode copies its blocks elsewhere, then the node can be removed without data loss.",
    "explain_vi": "Decommission: Namenode chép hết khối của node sang nơi khác rồi mới cho gỡ node.",
-   "src": "std: Apache Hadoop docs, HDFS Commands Guide (dfsadmin -refreshNodes)"
+   "src": "slide 2.2 p.19 (-refreshNodes: decommissioned or recommissioned); std: Apache Hadoop docs, HDFS Commands Guide (dfsadmin -refreshNodes)"
   },
   {
    "id": "hdfs-130",

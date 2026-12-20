@@ -135,16 +135,16 @@
    "id": "intro-009",
    "set": 9,
    "level": 2,
-   "q": "The slogan 'Data is the new oil' in the lecture mainly conveys that:",
+   "q": "The slide 'Data is the new oil' shows The Economist cover 'The world's most valuable resource' beside Dubai in 1990 and in 2015. What does it mainly convey?",
    "options": [
     "data is a finite resource that will run out unless organizations conserve it",
     "data should always be stored in a few centralized reserves, like oil fields",
-    "raw data has great value, but only after it is refined through processing and analysis",
+    "data has become the most valuable resource, as oil once was, and is reshaping competition",
     "the cost of storing data grows steadily, like the price of crude oil"
    ],
    "answer": 2,
-   "explain": "Like crude oil, raw data must be refined (cleaned, integrated, analyzed) before it produces value. Data is not a finite resource that runs out.",
-   "explain_vi": "Giống dầu thô, dữ liệu thô phải được 'lọc' (làm sạch, tích hợp, phân tích) mới tạo ra giá trị. Dữ liệu không cạn kiệt như dầu.",
+   "explain": "The cover reads 'The world's most valuable resource: data and the new rules of competition', and the Dubai 1990 vs 2015 photos show how a resource (oil) can transform an economy. The slide does not say data runs out, must be centralized, or has a rising storage cost.",
+   "explain_vi": "Bìa The Economist ghi dữ liệu là “tài nguyên quý nhất thế giới”, ảnh Dubai 1990 và 2015 cho thấy một tài nguyên (dầu) đổi được cả nền kinh tế. Slide không nói dữ liệu cạn kiệt, phải tập trung hay tốn kém lưu trữ.",
    "src": "slide 1 p.15"
   },
   {
@@ -208,7 +208,7 @@
    ],
    "answer": 2,
    "explain": "The definition slide lists collection, storage, use, protection, archiving and deletion. 'Plan, collect, assure, describe...' is the separate data life cycle model presented later in the chapter.",
-   "explain_vi": "Slide định nghĩa liệt kê thu thập, lưu trữ, sử dụng, bảo vệ, lưu trữ dài hạn và xoá. Chuỗi Plan–Collect–Assure… là mô hình vòng đời dữ liệu ở phần sau.",
+   "explain_vi": "Slide định nghĩa liệt kê thu thập, lưu trữ (storage), sử dụng, bảo vệ, lưu kho (archiving) và xoá. Chuỗi Plan–Collect–Assure… là mô hình vòng đời dữ liệu ở phần sau.",
    "src": "slide 1 p.20"
   },
   {
@@ -272,7 +272,7 @@
    ],
    "answer": 2,
    "explain": "Data management covers the technical lifecycle work: cleansing and standardization, masking and encryption, archiving and deletion. The other options are governance (decision and policy) activities.",
-   "explain_vi": "Quản lý dữ liệu gồm việc kỹ thuật: làm sạch và chuẩn hoá, che và mã hoá, lưu trữ và xoá. Các phương án khác là việc của quản trị.",
+   "explain_vi": "Quản lý dữ liệu gồm việc kỹ thuật: làm sạch và chuẩn hoá, che và mã hoá, lưu kho (archive) và xoá. Các phương án khác là việc của quản trị.",
    "src": "slide 1 p.21"
   },
   {
@@ -593,7 +593,7 @@
    "answer": 3,
    "explain": "A data steward takes care of data on a daily basis (definitions, quality, correct use). The accountable executive is usually called the data owner; infrastructure work belongs to IT custodians.",
    "explain_vi": "Data steward chăm sóc dữ liệu hằng ngày (định nghĩa, chất lượng, dùng đúng). Người chịu trách nhiệm sau cùng là data owner; hạ tầng là việc của IT.",
-   "src": "std: DAMA-DMBOK2 (2017), ch.3 Data Governance"
+   "src": "slide 1 p.36–37 (owners, stewardship); std: DAMA-DMBOK2 (2017), ch.3 Data Governance"
   },
   {
    "id": "intro-038",
@@ -743,17 +743,17 @@
    "id": "intro-047",
    "set": 7,
    "level": 1,
-   "q": "Which sequence lists the stages of the data governance maturity model in the lecture, from least to most mature?",
+   "q": "The lecture's four-stage data governance maturity model (the reward-versus-risk diagram with technology adoption and business capabilities) lists which stages, from least to most mature?",
    "options": [
     "Reactive, Undisciplined, Governed, Proactive",
-    "Initial, Managed, Defined, Optimizing",
+    "Initial, Managed, Defined, Quantitatively Managed, Optimizing",
     "Undisciplined, Reactive, Proactive, Governed",
     "Undisciplined, Proactive, Reactive, Governed"
    ],
    "answer": 2,
-   "explain": "The model goes Undisciplined, Reactive, Proactive, Governed. 'Initial, Managed, Defined...' resembles the CMMI scale, which is not the model in the lecture.",
-   "explain_vi": "Mô hình: Undisciplined → Reactive → Proactive → Governed. 'Initial, Managed…' là thang kiểu CMMI, không phải mô hình trong bài.",
-   "src": "slide 1 p.41"
+   "explain": "The DataFlux diagram on the 'The data governance maturity model' slide has four stages: Undisciplined, Reactive, Proactive, Governed. Option B is the separate five-level Data Governance Maturity Model on the previous slide (Initial, Managed, Defined, Quantitatively Managed, Optimizing). It is also in the lecture, but it has five levels and is a different scale.",
+   "explain_vi": "Sơ đồ DataFlux ở slide 47 có bốn bậc: Undisciplined → Reactive → Proactive → Governed. Phương án B là mô hình năm bậc riêng ở slide 46 (Initial, Managed, Defined, Quantitatively Managed, Optimizing), cũng có trong bài nhưng là thang khác.",
+   "src": "slide 1 p.41 (DataFlux); p.40 (five-level model)"
   },
   {
    "id": "intro-048",
@@ -1207,7 +1207,7 @@
    "id": "intro-076",
    "set": 6,
    "level": 1,
-   "q": "The lecture notes that people now have a digital interaction roughly once every:",
+   "q": "The lecture's IDC chart 'The Number of Interactions/Capita/Day' projects that by 2025 each connected person will have a digital interaction roughly once every:",
    "options": [
     "18 minutes",
     "1.8 seconds",
@@ -1215,8 +1215,8 @@
     "3 minutes"
    ],
    "answer": 2,
-   "explain": "The slide 'More kinds of data are collected' cites one digital interaction every eighteen seconds per connected person.",
-   "explain_vi": "Slide nêu cứ 18 giây mỗi người có một tương tác số.",
+   "explain": "The chart gives 4,909 interactions per person per day for 2025 (IDC, Data Age 2025), and the slide states it as one interaction every eighteen seconds (86,400 s / 4,909 ≈ 17.6 s).",
+   "explain_vi": "Biểu đồ IDC dự báo 4.909 tương tác số mỗi người mỗi ngày vào 2025, slide ghi là cứ 18 giây một lần (86.400 s / 4.909 ≈ 17,6 s).",
    "src": "slide 1 p.11"
   },
   {
