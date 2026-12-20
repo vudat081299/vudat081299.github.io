@@ -10829,9 +10829,9 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
   <div class="chap-head">
     <div class="chap-no">14</div>
     <div class="eyebrow">Bài 14 · Visualization for graphs</div>
-    <h2>Vẽ quan hệ: đồ thị và cây</h2>
+    <h2>Vẽ quan hệ: graph và tree</h2>
     <p class="chap-q">Làm sao vẽ một mạng quan hệ mà người xem vẫn đọc ra được cấu trúc của nó?</p>
-    <p class="chap-links">Dựa vào: <a href="#b7-marks-channels">mark nối và chứa ở Bài 7</a> · Dùng lại ở: <a href="#b11-tu">Bài 16</a> (PhraseNet là một đồ thị từ)</p>
+    <p class="chap-links">Dựa vào: <a href="#b7-marks-channels">mark nối và chứa ở Bài 7</a> · Dùng lại ở: <a href="#b11-tu">Bài 16</a> (PhraseNet là một graph của các từ)</p>
   </div>
   <figure class="skel">
     <div class="lbl">Bản đồ bài</div>
@@ -10863,7 +10863,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
   <div class="nodes">
 
     <article class="node" id="b10-du-lieu">
-      <header class="node-h"><span class="node-k">14.1</span><h3 class="node-t">Dữ liệu đồ thị</h3></header>
+      <header class="node-h"><span class="node-k">14.1</span><h3 class="node-t">Graph data</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 200" role="img" aria-label="Ba đồ thị nhỏ: vô hướng như quan hệ bạn bè, có hướng như theo dõi, có trọng số với cạnh dày mỏng theo độ mạnh">
           <text x="110" y="20" class="t-b t-c">Vô hướng</text><text x="350" y="20" class="t-b t-c">Có hướng</text><text x="590" y="20" class="t-b t-c">Có trọng số</text>
@@ -10878,11 +10878,11 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
           <g class="f-acc"><circle cx="540" cy="60" r="10"/><circle cx="640" cy="60" r="10"/><circle cx="590" cy="140" r="10"/><circle cx="670" cy="130" r="10"/></g>
           <text x="590" y="180" class="t-m t-c">độ dày cạnh: độ mạnh quan hệ</text>
         </svg></div><figcaption>Vô hướng như quan hệ bạn bè, có hướng như theo dõi, có trọng số thì cạnh dày mỏng theo độ mạnh.</figcaption></figure>
-        <p>Đồ thị G(V, E): đỉnh (node) là thực thể, cạnh (edge) là quan hệ; cạnh có thể có hướng (quan hệ một chiều) và trọng số (độ mạnh của quan hệ). Đồ thị thường thưa: số cạnh nhỏ hơn rất nhiều so với số cặp đỉnh có thể.</p>
+        <p><span class="term" data-vi="đồ thị">Graph</span> G(V, E): <span class="term" data-vi="đỉnh: một thực thể">node</span> là thực thể, <span class="term" data-vi="cạnh: một quan hệ giữa hai đỉnh">edge</span> là quan hệ. Edge có thể <span class="term" data-vi="có hướng: quan hệ một chiều">directed</span> và có <span class="term" data-vi="trọng số: độ mạnh của quan hệ">weight</span>. Graph thường <span class="term" data-vi="thưa: số cạnh nhỏ hơn rất nhiều số cặp đỉnh có thể">sparse</span>.</p>
         <details class="more">
           <summary>Tên khác, số cặp có thể nối, kiểu trọng số</summary>
           <div class="more-body">
-            <p>Tên khác: đỉnh là vertex, cạnh là link; cạnh vô hướng là quan hệ hai chiều. Đồ thị vô hướng n đỉnh có n(n − 1)/2 cặp đỉnh. Trọng số là độ mạnh hay tầm quan trọng, có thể là số, khoảng cách, thời gian.</p>
+            <p>Tên khác: node là vertex, edge là link; edge vô hướng (undirected) là quan hệ hai chiều. Graph vô hướng n đỉnh có n(n − 1)/2 cặp đỉnh. Weight là độ mạnh hay tầm quan trọng, có thể là số, khoảng cách, thời gian.</p>
           </div>
         </details>
       </div>
@@ -11006,12 +11006,12 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <circle cx="636" cy="199" r="6" class="f-ink3"/>
 <circle cx="681" cy="199" r="6" class="f-acc"/>
         </svg></div><figcaption>Các khái niệm mô tả cấu trúc một đồ thị.</figcaption></figure>
-        <p>Ba khái niệm dùng nhiều về sau: liên thông (mọi cặp đỉnh đều có đường đi nối nhau), cây (liên thông và không có chu trình) và điểm khớp (cut vertex: đỉnh mà gỡ nó cùng các cạnh của nó thì đồ thị mất liên thông).</p>
+        <p>Ba khái niệm dùng nhiều về sau: <span class="term" data-vi="liên thông: mọi cặp đỉnh đều có đường đi nối nhau">connected</span>, <span class="term" data-vi="cây: liên thông và không có chu trình">tree</span>, và <span class="term" data-vi="điểm khớp: gỡ nó cùng các cạnh của nó thì graph mất liên thông">cut vertex</span>.</p>
         <details class="more">
-          <summary>Thử gỡ điểm khớp</summary>
+          <summary>Thử gỡ cut vertex</summary>
           <div class="more-body">
             <div class="demo" id="b10-art-demo">
-              <p class="try"><b>Thử:</b> đỉnh tô đỏ là điểm khớp. Đoán xem gỡ D thì đồ thị vỡ thành mấy phần, rồi bấm D; sau đó thử gỡ một đỉnh xanh.</p>
+              <p class="try"><b>Thử:</b> đỉnh tô đỏ là cut vertex. Đoán xem gỡ D thì đồ thị vỡ thành mấy phần, rồi bấm D; sau đó thử gỡ một đỉnh xanh.</p>
               <div class="dg-scroll"><svg id="b10-art-svg" viewBox="0 0 600 200" role="img" aria-label="Đồ thị tám đỉnh A tới H; bấm một đỉnh để gỡ nó cùng các cạnh và xem đồ thị còn liên thông không" style="display:block;width:100%;height:auto"></svg></div>
               <div class="demo-out"><span id="b10-art-out" aria-live="polite"></span> <button type="button" class="btn" id="b10-art-reset">Khôi phục</button></div>
             </div>
@@ -11021,13 +11021,13 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
           <summary>Định nghĩa các khái niệm còn lại trong hình</summary>
           <div class="more-body">
             <dl class="terms">
-              <dt>Tập độc lập</dt><dd>Tập đỉnh mà không hai đỉnh nào kề nhau (stable set, coclique).</dd>
+              <dt>Independent set</dt><dd>Tập đỉnh mà không hai đỉnh nào kề nhau; còn gọi stable set, coclique.</dd>
               <dt>Clique</dt><dd>Tập đỉnh của đồ thị vô hướng mà mọi cặp đỉnh khác nhau đều kề nhau.</dd>
-              <dt>Cây</dt><dd>Định nghĩa tương đương: đồ thị vô hướng mà hai đỉnh bất kỳ nối nhau bằng đúng một đường đi.</dd>
-              <dt>Song liên thông (2-connected)</dt><dd>Có ít nhất 3 đỉnh, liên thông, và gỡ một đỉnh bất kỳ vẫn liên thông, tức không có điểm khớp. Đồ thị chỉ có hai đỉnh nối nhau bằng một cạnh không có điểm khớp nhưng thường không được coi là song liên thông.</dd>
-              <dt>Hai phía (bipartite)</dt><dd>Đỉnh chia được thành hai tập rời U, V sao cho mọi cạnh nối một đỉnh của U với một đỉnh của V.</dd>
-              <dt>Bậc deg(v)</dt><dd>Số cạnh gắn với đỉnh v.</dd>
-              <dt>Đường kính diam(G)</dt><dd>Khoảng cách (độ dài đường đi ngắn nhất) lớn nhất giữa mọi cặp đỉnh.</dd>
+              <dt>Tree</dt><dd>Định nghĩa tương đương: đồ thị vô hướng mà hai đỉnh bất kỳ nối nhau bằng đúng một đường đi.</dd>
+              <dt>2-connected</dt><dd>Có ít nhất 3 đỉnh, liên thông, và gỡ một đỉnh bất kỳ vẫn liên thông, tức không có cut vertex. Graph chỉ có hai đỉnh nối nhau bằng một cạnh không có cut vertex nhưng thường không được coi là 2-connected.</dd>
+              <dt>Bipartite</dt><dd>Đỉnh chia được thành hai tập rời U, V sao cho mọi cạnh nối một đỉnh của U với một đỉnh của V.</dd>
+              <dt>Degree deg(v)</dt><dd>Số cạnh gắn với đỉnh v.</dd>
+              <dt>Diameter diam(G)</dt><dd>Khoảng cách (độ dài đường đi ngắn nhất) lớn nhất giữa mọi cặp đỉnh.</dd>
             </dl>
           </div>
         </details>
@@ -11102,7 +11102,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <circle cx="565" cy="230" r="6" class="f-acc"/>
 <circle cx="495" cy="230" r="6" class="f-acc"/>
         </svg></div><figcaption>Hàng trên: ba cách biểu diễn; hàng dưới: cùng đồ thị lập phương vẽ với 28 và 0 chỗ cắt.</figcaption></figure>
-        <p>Đồ thị vẽ được ba cách: tường minh bằng nút và cạnh (node-link), bằng ma trận kề, hoặc ngầm bằng lồng nhau; node-link dùng mark nối, lồng nhau dùng mark chứa ở <a href="#b7-marks-channels">7.3</a>, còn ma trận biến mỗi cạnh thành một ô đặt theo hàng–cột. Vẽ node-link thì cần ít cạnh cắt nhau nhất, cạnh đều, đối xứng; các tiêu chí của một bố cục đẹp xung đột nhau, nên thuật toán bố cục là bài toán tối ưu có thoả hiệp.</p>
+        <p>Graph vẽ được ba cách: <span class="term" data-vi="vẽ tường minh bằng nút và đường nối">node-link</span>, <span class="term" data-vi="ma trận kề: hàng và cột là đỉnh, ô tô màu là có cạnh">adjacency matrix</span>, hoặc <span class="term" data-vi="ngầm: quan hệ cha–con thể hiện bằng lồng nhau">implicit</span>. Node-link dùng mark nối, implicit dùng mark chứa ở <a href="#b7-marks-channels">7.3</a>, còn matrix biến mỗi cạnh thành một ô. Vẽ node-link thì cần ít <span class="term" data-vi="cạnh cắt nhau">edge crossing</span> nhất, cạnh đều, đối xứng; các tiêu chí ấy xung đột nhau, nên <span class="term" data-vi="bố cục: cách đặt toạ độ cho các đỉnh">layout</span> là bài toán tối ưu có thoả hiệp.</p>
         <details class="more">
           <summary>Một bố cục node-link tốt còn cần gì?</summary>
           <div class="more-body">
@@ -11111,14 +11111,14 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
               <li>Cạnh dài gần bằng nhau; góc giữa các cạnh chung đỉnh càng lớn càng tốt.</li>
               <li>Đối xứng: đồ thị cùng cấu trúc phải trông giống nhau.</li>
             </ul>
-            <p>Ít cắt nhất chưa chắc đối xứng hay đều cạnh. Node-link có thể vẽ tự do (bố cục lực), theo kiểu (stylized), hoặc theo vị trí có sẵn của đỉnh (địa lý).</p>
+            <p>Ít cắt nhất chưa chắc đối xứng hay đều cạnh. Node-link có thể vẽ tự do (force-directed), stylized (theo khuôn), hoặc theo vị trí có sẵn của đỉnh (địa lý).</p>
           </div>
         </details>
       </div>
     </article>
 
     <article class="node" id="b10-luc">
-      <header class="node-h"><span class="node-k">14.4</span><h3 class="node-t">Bố cục lực và đồ thị lớn</h3></header>
+      <header class="node-h"><span class="node-k">14.4</span><h3 class="node-t">Force-directed layout và graph lớn</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 720 270" role="img" aria-label="Ba ảnh chụp của thuật toán bố cục lực trên cùng một đồ thị mười hai đỉnh: bước không ngẫu nhiên, bước tám đang gom, bước hai trăm cân bằng với ba cụm tách rõ. Bên dưới là ba bước của kỹ thuật đa mức: gộp đỉnh, bố cục đồ thị thu gọn, chiếu ngược và tinh chỉnh">
 <line x1="71.4" y1="135.3" x2="136.5" y2="106.1" class="s-ink" stroke-width="1.3"/>
@@ -11221,14 +11221,14 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <path d="M480 228 L514 228" class="s-ink" stroke-width="1.5" marker-end="url(#arr)"/>
           </g>
         </svg></div><figcaption>Bố cục lực tính thật trên đồ thị minh hoạ: ba cụm nối qua đỉnh xám.</figcaption></figure>
-        <p>Bố cục lực (force-directed) coi cạnh như lò xo kéo đỉnh kề lại gần, mọi cặp đỉnh đẩy nhau, lặp tới khi cân bằng. Đỉnh trong một nhóm nối dày bị nhiều lò xo kéo về nhau, giữa các nhóm ít cạnh nên lực đẩy thắng, vì thế cụm tự hiện ra; nhưng vị trí không có trục: chạy lại từ khởi đầu ngẫu nhiên khác thì hình xoay, lật hay đổi chỗ cụm, nên chỉ đọc “gần nhau, nối dày”. Đồ thị lớn thì dùng đa mức (gộp đỉnh, bố cục bản thu gọn rồi chiếu về đồ thị gốc), lấy mẫu, hoặc thu gọn cây con.</p>
+        <p><span class="term" data-vi="bố cục lực">Force-directed layout</span> coi cạnh như lò xo kéo đỉnh kề lại gần, mọi cặp đỉnh đẩy nhau, lặp tới khi cân bằng. Đỉnh trong một nhóm nối dày bị nhiều lò xo kéo về nhau, giữa các nhóm ít cạnh nên lực đẩy thắng, vì thế cụm tự hiện ra; nhưng vị trí không có trục: chạy lại từ khởi đầu ngẫu nhiên khác thì hình xoay, lật hay đổi chỗ cụm, nên chỉ đọc “gần nhau, nối dày”. Graph lớn thì dùng <span class="term" data-vi="đa mức: gộp đỉnh, bố cục bản thu gọn rồi chiếu về graph gốc">multi-level</span>, <span class="term" data-vi="lấy mẫu một phần graph">sampling</span>, hoặc <span class="term" data-vi="thu gọn: gập cây con lại">collapse</span> cây con.</p>
         <details class="more">
-          <summary>Thuật toán trong hình; lấy mẫu và thu gọn</summary>
+          <summary>Thuật toán trong hình; sampling và collapse</summary>
           <div class="more-body">
-            <p>Cân bằng ở đây là cân bằng cơ học. Hình dùng thuật toán Fruchterman–Reingold trên hai cụm bốn đỉnh và một cụm ba đỉnh. Đa mức (multi-level) có thể tính phân hoạch hay bố cục trên đồ thị thu gọn.</p>
+            <p>Cân bằng ở đây là cân bằng cơ học. Hình dùng thuật toán Fruchterman–Reingold trên hai cụm bốn đỉnh và một cụm ba đỉnh. Multi-level có thể tính phân hoạch hay layout trên graph thu gọn.</p>
             <div class="cols">
-              <div class="card"><b>Lấy mẫu (sampling)</b>Đồ thị lớn làm quá tải công cụ và người xem. Ngẫu nhiên; theo bậc (giữ các đỉnh bậc cao, tức hub); ego-network (một đỉnh và láng giềng); theo cộng đồng. Mỗi cách làm nổi một khía cạnh khác.</div>
-              <div class="card"><b>Thu gọn / mở rộng</b>Hợp với đồ thị phân cấp: gập hay mở từng cây con khi cần. Rõ hơn vì bớt rối; mở rộng được vì phần đang gập không phải vẽ.</div>
+              <div class="card"><b>Sampling</b>Graph lớn làm quá tải công cụ và người xem. Ngẫu nhiên; theo degree (giữ các đỉnh bậc cao, tức <span class="term" data-vi="đỉnh có rất nhiều cạnh">hub</span>); <span class="term" data-vi="một đỉnh và các láng giềng của nó">ego-network</span>; theo cộng đồng. Mỗi cách làm nổi một khía cạnh khác.</div>
+              <div class="card"><b>Collapse / expand</b>Hợp với graph phân cấp: gập hay mở từng cây con khi cần. Rõ hơn vì bớt rối; mở rộng được vì phần đang gập không phải vẽ.</div>
             </div>
           </div>
         </details>
@@ -11236,7 +11236,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     </article>
 
     <article class="node" id="b10-co-dinh">
-      <header class="node-h"><span class="node-k">14.5</span><h3 class="node-t">Bố cục cố định: vòng tròn, bó cạnh, cây</h3></header>
+      <header class="node-h"><span class="node-k">14.5</span><h3 class="node-t">Fixed layout: circular, edge bundling, tree</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 200" role="img" aria-label="Trái: mười bốn đỉnh xếp vòng tròn, cạnh thẳng đan chằng chịt. Giữa: cùng các cạnh được bó lại theo nhóm, đường cong gom thành bó. Phải: cây gọn với gốc ở trên, các con ở dưới">
 <line x1="186.9" y1="112.1" x2="173.6" y2="170" class="s-ink" stroke-width="1" stroke-opacity="0.45"/>
@@ -11371,23 +11371,23 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <circle cx="670" cy="160" r="6" class="f-acc"/>
 <text x="590" y="20" class="t-b t-c">Cây (tidy tree)</text><text x="590" y="190" class="t-m t-c">mỗi cấp một hàng</text>
         </svg></div><figcaption>14 đỉnh thuộc ba nhóm màu; bó cạnh ở đây là bản đơn giản hoá.</figcaption></figure>
-        <p>Bố cục cố định đặt đỉnh theo một khuôn định trước (vòng tròn, cây), không do lực quyết định như ở <a href="#b10-luc">14.4</a>. Edge bundling không xếp đỉnh: nó gom các cạnh đi cùng hướng thành bó cong để đỡ rối, dùng kèm với khuôn ấy.</p>
+        <p><span class="term" data-vi="bố cục cố định">Fixed layout</span> đặt đỉnh theo một khuôn (vòng tròn, cây), không do lực quyết định như ở <a href="#b10-luc">14.4</a>. <span class="term" data-vi="bó cạnh">Edge bundling</span> không xếp đỉnh: nó gom các cạnh đi cùng hướng thành bó cong để đỡ rối, dùng kèm với khuôn ấy.</p>
         <details class="more">
           <summary>Mỗi khuôn hợp với dữ liệu nào?</summary>
           <div class="more-body">
             <dl class="terms">
               <dt>Circos, vòng tròn</dt><dd>Đỉnh xếp trên vòng tròn, thường theo nhóm. Gọn, dùng được cho dữ liệu lớn và phức tạp; dễ thấy cụm và quan hệ; đẹp, hợp kể chuyện (ví dụ MizBee so sánh bộ gen).</dd>
               <dt>Edge bundling</dt><dd>Thường gom theo cây phân cấp của đỉnh; giảm rối, lộ ra luồng quan hệ chính giữa các nhóm.</dd>
-              <dt>Tree layout</dt><dd>Cây gọn (tidy tree) xếp cấp theo hàng; cây toả tròn (radial) đặt gốc ở tâm, mỗi cấp một vòng, chứa được nhiều lá hơn.</dd>
+              <dt>Tree layout</dt><dd>Tidy tree xếp mỗi cấp một hàng; radial tree đặt gốc ở tâm, mỗi cấp một vòng, chứa được nhiều lá hơn.</dd>
             </dl>
-            <p class="muted">Số liệu trong hình là minh hoạ. Bó cạnh trong hình: mọi cạnh giữa hai nhóm đi chung một đường cong qua điểm gom của mỗi nhóm.</p>
+            <p class="muted">Số liệu trong hình là minh hoạ. Edge bundling trong hình: mọi cạnh giữa hai nhóm đi chung một đường cong qua điểm gom của mỗi nhóm.</p>
           </div>
         </details>
       </div>
     </article>
 
     <article class="node" id="b10-ma-tran">
-      <header class="node-h"><span class="node-k">14.6</span><h3 class="node-t">Ma trận kề và bố cục lai</h3></header>
+      <header class="node-h"><span class="node-k">14.6</span><h3 class="node-t">Adjacency matrix và hybrid layout</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 240" role="img" aria-label="Đồ thị năm đỉnh A tới E nối thành hình ngôi nhà (ngũ giác thêm cạnh B–C), bên phải là ma trận kề năm nhân năm với các ô tô màu đúng ở vị trí có cạnh">
 <line x1="130" y1="40" x2="60" y2="95" class="s-acc" stroke-width="3"/>
@@ -11433,15 +11433,15 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <rect x="450" y="160" width="30" height="30" class="f-surface s-line" stroke-width="1"/>
 <text x="405.0" y="212" class="t-m t-c">ô (i, j) tô = có cạnh; đối xứng vì đồ thị vô hướng</text>
         </svg></div><figcaption>Cạnh: A–B, A–C, B–C, B–D, C–E, D–E, như ví dụ trong slide.</figcaption></figure>
-        <p>Ma trận kề lấy hàng và cột là đỉnh, ô tô màu là có cạnh: không có cạnh cắt nên không rối khi đồ thị dày, nhưng khó dò đường đi. Bố cục lai (kiểu NodeTrix) vẽ cụm dày thành ma trận nhỏ, nối các cụm bằng cạnh node-link.</p>
+        <p><span class="term" data-vi="ma trận kề">Adjacency matrix</span> lấy hàng và cột là đỉnh, ô tô màu là có cạnh: không có edge crossing nên không rối khi graph dày, nhưng khó dò đường đi. <span class="term" data-vi="bố cục lai: ma trận ở chỗ dày, node-link ở chỗ thưa">Hybrid layout</span> kiểu NodeTrix vẽ cụm dày thành ma trận nhỏ, nối các cụm bằng cạnh node-link.</p>
         <details class="more">
           <summary>Thứ tự hàng cột, nhược điểm khác, ví dụ lai</summary>
           <div class="more-body">
             <div class="cols">
-              <div class="card good"><b>Ưu</b>Biểu diễn được hầu hết đồ thị (trừ siêu đồ thị); tập trung vào cạnh thay vì đỉnh; không phải đặt toạ độ đỉnh. Nhưng thứ tự hàng và cột quyết định điều thấy được: sắp lại (seriation) thì cụm hiện thành khối vuông dọc đường chéo, sắp tuỳ ý thì gần như không thấy gì.</div>
+              <div class="card good"><b>Ưu</b>Biểu diễn được hầu hết đồ thị (trừ siêu đồ thị); tập trung vào cạnh thay vì đỉnh; không phải đặt toạ độ đỉnh. Nhưng thứ tự hàng và cột quyết định điều thấy được: sắp lại (<span class="term" data-vi="sắp lại thứ tự hàng, cột để cụm hiện ra">seriation</span>) thì cụm hiện thành khối vuông dọc đường chéo, sắp tuỳ ý thì gần như không thấy gì.</div>
               <div class="card bad"><b>Nhược</b>Khó nhận ra quan hệ như đường đi, chu trình; tốn diện tích n × n kể cả khi đồ thị thưa.</div>
             </div>
-            <p>Bố cục lai (hybrid) tận dụng ma trận ở chỗ dày và node-link ở chỗ thưa, như mạng đồng tác giả gồm vài nhóm nghiên cứu.</p>
+            <p>Hybrid layout tận dụng ma trận ở chỗ dày và node-link ở chỗ thưa, như mạng đồng tác giả gồm vài nhóm nghiên cứu.</p>
             <p class="slide-note">Slide ghi "không phải lo bố cục". Ma trận bỏ bài toán đặt toạ độ đỉnh nhưng thay bằng bài toán sắp thứ tự hàng và cột, như hai ma trận ở slide trước cho thấy.</p>
           </div>
         </details>
@@ -11449,7 +11449,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     </article>
 
     <article class="node" id="b10-ngam">
-      <header class="node-h"><span class="node-k">14.7</span><h3 class="node-t">Biểu diễn ngầm: treemap và sunburst</h3></header>
+      <header class="node-h"><span class="node-k">14.7</span><h3 class="node-t">Implicit: treemap và sunburst</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 230" role="img" aria-label="Cùng một cây ba nhánh A, B, C với các lá có giá trị vẽ ba cách: cây nút cạnh, treemap hình chữ nhật lồng nhau diện tích theo giá trị, sunburst các vòng đồng tâm">
           <text x="110" y="20" class="t-h t-c">Cây</text>
@@ -11517,7 +11517,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <text x="557.9" y="52.3" class="t-b t-c">c1</text>
 <text x="590" y="20" class="t-h t-c">Sunburst</text>
         </svg></div><figcaption>Số liệu minh hoạ, tổng 14. Treemap cắt dọc ở cấp 1, cắt ngang ở cấp 2 (slice-and-dice).</figcaption></figure>
-        <p>Treemap (hình chữ nhật lồng nhau, kích thước theo một biến) và sunburst (vòng giữa là gốc, mỗi vòng ngoài một cấp) vẽ quan hệ cha–con mà không vẽ cạnh. Đổi lại sự gọn gàng, chúng chỉ hợp với cây, không vẽ được cạnh tuỳ ý giữa hai nút khác nhánh, và cây nhiều cấp khó đọc vì ô con nhỏ dần.</p>
+        <p><span class="term" data-vi="bản đồ cây">Treemap</span> xếp hình chữ nhật lồng nhau, kích thước theo một biến; <span class="term" data-vi="biểu đồ hình tia: các vòng đồng tâm">sunburst</span> đặt gốc ở vòng giữa, mỗi vòng ngoài một cấp. Cả hai vẽ quan hệ cha–con mà không vẽ cạnh. Đổi lại sự gọn gàng, chúng chỉ hợp với cây, không vẽ được cạnh tuỳ ý giữa hai nút khác nhánh, và cây nhiều cấp khó đọc vì ô con nhỏ dần.</p>
         <details class="more">
           <summary>Màu, thứ tự, tương tác trong treemap và sunburst</summary>
           <div class="more-body">
@@ -11532,14 +11532,14 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 
   </div>
   <div class="recap"><h3>Mang theo</h3><ul>
-    <li>Đồ thị G(V, E) thường thưa; cạnh có hướng hoặc không, có thể có trọng số.</li>
-    <li>Ba họ biểu diễn: node-link, ma trận kề, ngầm (treemap, sunburst).</li>
-    <li>Node-link đẹp khi ít cắt, cạnh đều, đối xứng; bố cục lực tự gom cụm; đồ thị lớn cần đa mức, lấy mẫu, thu gọn.</li>
-    <li>Ma trận hợp đồ thị dày, kém ở dò đường đi; lai hai cách bằng NodeTrix.</li>
+    <li>Graph G(V, E) thường sparse; edge directed hoặc undirected, có thể có weight.</li>
+    <li>Ba họ biểu diễn: node-link, adjacency matrix, implicit (treemap, sunburst).</li>
+    <li>Node-link đẹp khi ít cắt, cạnh đều, đối xứng; force-directed tự gom cụm; graph lớn cần multi-level, sampling, collapse.</li>
+    <li>Matrix hợp graph dày, kém ở dò đường đi; lai hai cách bằng NodeTrix.</li>
   </ul></div>
   <div class="quiz-list">
-    <details class="quiz"><summary>Mạng 500 người, mật độ cạnh cao. Node-link hay ma trận kề? Vì sao?</summary><div>Ma trận kề: đồ thị dày vẽ node-link thành "búi tóc" vì cạnh cắt nhau dày đặc; ma trận không có cạnh cắt, sắp lại hàng cột thì cụm hiện thành khối. Nếu câu hỏi là dò đường đi giữa hai người thì node-link (kèm lọc, lấy mẫu ego-network) lại tốt hơn.</div></details>
-    <details class="quiz"><summary>Điểm khớp là gì và vì sao quan trọng khi phân tích mạng?</summary><div>Đỉnh mà gỡ đi thì đồ thị mất liên thông. Trong mạng thực, đó là nút "cầu nối" duy nhất giữa các phần (một router, một người môi giới); hỏng nó thì các phần bị cô lập. Đồ thị song liên thông (ít nhất 3 đỉnh, gỡ đỉnh nào cũng vẫn liên thông) thì không có điểm khớp.</div></details>
+    <details class="quiz"><summary>Mạng 500 người, mật độ cạnh cao. Node-link hay adjacency matrix? Vì sao?</summary><div>Adjacency matrix: graph dày vẽ node-link thành "búi tóc" vì cạnh cắt nhau dày đặc; ma trận không có cạnh cắt, sắp lại hàng cột thì cụm hiện thành khối. Nếu câu hỏi là dò đường đi giữa hai người thì node-link (kèm lọc, lấy mẫu ego-network) lại tốt hơn.</div></details>
+    <details class="quiz"><summary>Cut vertex là gì và vì sao quan trọng khi phân tích mạng?</summary><div>Đỉnh mà gỡ đi thì graph mất liên thông. Trong mạng thực, đó là nút "cầu nối" duy nhất giữa các phần (một router, một người môi giới); hỏng nó thì các phần bị cô lập. Graph 2-connected (ít nhất 3 đỉnh, gỡ đỉnh nào cũng vẫn liên thông) thì không có cut vertex.</div></details>
     <details class="quiz"><summary>So sánh treemap và cây node-link khi vẽ cấu trúc thư mục có kích thước file.</summary><div>Treemap dùng toàn bộ diện tích, diện tích tỉ lệ dung lượng nên thấy ngay thư mục nào chiếm chỗ; nhưng cấu trúc sâu khó đọc. Cây node-link cho thấy rõ cấp bậc và độ sâu nhưng tốn chỗ, và kích thước file phải mã hoá thêm bằng kênh khác.</div></details>
   </div>
 </section>
