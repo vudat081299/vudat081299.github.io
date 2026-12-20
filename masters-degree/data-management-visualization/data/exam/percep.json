@@ -255,9 +255,9 @@
     "Sixteen times as large, because area grows with the square"
    ],
    "answer": 2,
-   "explain": "With exponent about 0.7, 4^0.7 is about 2.6, so the larger bubble looks only about 2.6 times as big.",
-   "explain_vi": "Với số mũ 0.7, 4^0.7 ≈ 2.6: người xem thấy A chỉ lớn hơn khoảng 2.6 lần.",
-   "src": "slide 8 p.21"
+   "explain": "Area is underestimated. With the slide's area exponent ≈ 0.7, 4^0.7 ≈ 2.6; for circles Flannery measured ≈ 0.87, giving 4^0.87 ≈ 3.3. Either way the larger bubble looks less than four times as big.",
+   "explain_vi": "Diện tích bị đọc nhỏ: với số mũ 0,7 của slide, 4^0,7 ≈ 2,6; với số mũ 0,87 Flannery đo cho hình tròn, 4^0,87 ≈ 3,3. Cách nào cũng dưới 4 lần.",
+   "src": "slide 8 p.21-24"
   },
   {
    "id": "percep-017",
@@ -783,8 +783,8 @@
     "It is drawn larger and thicker than all the other lines in the panel"
    ],
    "answer": 1,
-   "explain": "Unlike a conjunction target, it has unique features (red, vertical) not shared by any distractor; redundant unique features make pop-out easy.",
-   "explain_vi": "Mục tiêu khác mọi phần tử nhiễu ở cả màu và hướng nên nổi bật.",
+   "explain": "Unlike a conjunction target, it has unique features (red, vertical) not shared by any distractor; each feature alone would pop out, so the redundant pair pops out too.",
+   "explain_vi": "Mục tiêu khác mọi phần tử nhiễu ở cả màu và hướng; mỗi đặc trưng riêng đã đủ để nổi nên nó pop-out.",
    "src": "slide 8 p.37"
   },
   {

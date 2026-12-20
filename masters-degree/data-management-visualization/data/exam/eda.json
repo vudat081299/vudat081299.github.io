@@ -721,7 +721,7 @@
    "answer": 0,
    "explain": "Shifting moves the location but not the spread.",
    "explain_vi": "Cộng hằng số: trung bình tăng 10, độ lệch chuẩn không đổi.",
-   "src": "std: properties of mean and variance"
+   "src": "std: properties of mean and variance; slide 5.1 p.21"
   },
   {
    "id": "eda-046",
@@ -1039,8 +1039,8 @@
     "How strongly two variables are linearly associated with each other"
    ],
    "answer": 1,
-   "explain": "High kurtosis: distinct peak, rapid decline, heavy tails; low kurtosis: flat top.",
-   "explain_vi": "Kurtosis đo độ nhọn/đuôi so với phân phối chuẩn.",
+   "explain": "This is the lecture's wording: high kurtosis means a distinct peak, rapid decline and heavy tails; low kurtosis a flat top. In the current understanding kurtosis mainly measures tail heaviness (outliers), not peakedness (Westfall, 2014).",
+   "explain_vi": "Kurtosis đo độ nhọn/đuôi so với phân phối chuẩn theo lời slide; theo cách hiểu hiện nay, kurtosis chủ yếu đo độ nặng của đuôi.",
    "src": "slide 5.1 p.30"
   },
   {
@@ -1055,8 +1055,8 @@
     "Two separate peaks of roughly equal height"
    ],
    "answer": 1,
-   "explain": "That is the lecture's description of high kurtosis; low kurtosis gives a flat top.",
-   "explain_vi": "Kurtosis cao: đỉnh nhọn, giảm nhanh, đuôi dày.",
+   "explain": "That is the lecture's description of high kurtosis; low kurtosis gives a flat top. In the current understanding kurtosis mainly reflects heavy tails (outliers); the peak shape matters little (Westfall, 2014).",
+   "explain_vi": "Kurtosis cao theo slide: đỉnh nhọn, giảm nhanh, đuôi dày. Theo cách hiểu hiện nay, kurtosis chủ yếu đo độ nặng của đuôi.",
    "src": "slide 5.1 p.30"
   },
   {

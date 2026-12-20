@@ -567,7 +567,7 @@
    "id": "vizintro-036",
    "set": 6,
    "level": 1,
-   "q": "John Snow's map led to the hypothesis that the cholera outbreak was caused by what?",
+   "q": "According to the lecture's example, John Snow's map of the 1854 cholera outbreak supported which hypothesis about its cause?",
    "options": [
     "The water pump on Broad Street",
     "Polluted air (miasma) near the river",
@@ -575,8 +575,8 @@
     "Infected food sold in local markets"
    ],
    "answer": 0,
-   "explain": "Deaths clustered around the Broad Street pump, supporting the hypothesis that contaminated water spread cholera.",
-   "explain_vi": "Bản đồ cho thấy ca tử vong tụ quanh vòi nước phố Broad, gợi ý nước bẩn là nguyên nhân.",
+   "explain": "Deaths clustered around the Broad Street pump, supporting the hypothesis that contaminated water from it spread cholera. Snow had proposed water-borne transmission in 1849; the map, presented in December 1854, illustrated and argued for it rather than first suggesting it.",
+   "explain_vi": "Ca tử vong dồn quanh vòi nước phố Broad, củng cố giả thuyết nước bẩn lây dịch tả. Snow đưa ra giả thuyết lây qua nước từ 1849; bản đồ trình tháng 12/1854 để thuyết phục, không phải để nảy ra giả thuyết.",
    "src": "slide 6 p.21"
   },
   {
@@ -687,7 +687,7 @@
     "Supporting reasoning by seeing data in context"
    ],
    "answer": 3,
-   "explain": "The slide labels the Snow map 'Support Reasoning – Seeing data in context': placing deaths on a map allowed a hypothesis to be formed.",
+   "explain": "The slide labels the Snow map 'Support Reasoning – Seeing data in context': placing deaths on a map made the cluster around the Broad Street pump visible, strongly supporting the water-borne hypothesis.",
    "explain_vi": "Bản đồ của Snow minh hoạ chức năng hỗ trợ suy luận: thấy dữ liệu trong ngữ cảnh.",
    "src": "slide 6 p.20"
   },
@@ -975,9 +975,9 @@
     "The Semiology of Graphics and its seven visual variables"
    ],
    "answer": 0,
-   "explain": "Tufte wrote The Visual Display of Quantitative Information (1983), introducing data-ink and chart integrity ideas. Bertin wrote the Semiology; Mackinlay built APT; Playfair invented bar and pie charts.",
+   "explain": "Tufte wrote The Visual Display of Quantitative Information (1983): graphical excellence (quoted in the Graphical Perception lecture) and the data-ink ratio (Principles of figure design lecture). Bertin wrote the Semiology; Mackinlay built APT; Playfair invented line, bar and pie charts.",
    "explain_vi": "Tufte nổi tiếng với các nguyên tắc 'graphical excellence', tỉ lệ data-ink.",
-   "src": "std: Tufte, The Visual Display of Quantitative Information (1983)"
+   "src": "slide 8 p.6; slide 11 p.74; std: Tufte, The Visual Display of Quantitative Information (1983)"
   },
   {
    "id": "vizintro-062",
@@ -1119,7 +1119,7 @@
     "Schroeder et al. (2002)"
    ],
    "answer": 3,
-   "explain": "The data visualization slide cites Schroeder et al. 2002 for the definition of an interdisciplinary field dealing with graphic representation of data.",
+   "explain": "The data visualization slide cites Schroeder et al. 2002 (spelled 'Shroeder' on the slide) for the definition of an interdisciplinary field dealing with the graphic representation of data. McCormick et al. 1987 and Bertin 1967 are cited for other definitions on p.4.",
    "explain_vi": "Định nghĩa data visualization trong slide trích Schroeder và cộng sự (2002).",
    "src": "slide 6 p.10"
   },
