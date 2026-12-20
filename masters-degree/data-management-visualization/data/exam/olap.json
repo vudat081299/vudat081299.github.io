@@ -423,7 +423,7 @@
    "id": "olap-027",
    "set": 10,
    "level": 2,
-   "q": "Why does a data warehouse not require transaction processing, recovery and concurrency control mechanisms?",
+   "q": "According to the lecture's non-volatility property, why does a data warehouse not require OLTP-style transaction processing, recovery and concurrency control mechanisms?",
    "options": [
     "It is fully normalized to 3NF, so update anomalies cannot occur during loading",
     "It always runs on a single machine, so no concurrent sessions ever access it",
@@ -431,8 +431,8 @@
     "Its data is read-only: users do not update, insert or delete existing records"
    ],
    "answer": 3,
-   "explain": "Non-volatility (read-only data, only loading and access) removes the need for OLTP-style transaction, recovery and concurrency mechanisms.",
-   "explain_vi": "Dữ liệu chỉ đọc nên kho không cần cơ chế giao dịch, khôi phục, điều khiển tương tranh.",
+   "explain": "In the textbook (Inmon) view, non-volatility (read-only data, only loading and access) removes the need for dense OLTP-style transaction, recovery and concurrency mechanisms. In practice, loads still need recovery, and modern warehouses (Snowflake, BigQuery, Delta Lake) offer ACID transactions.",
+   "explain_vi": "Theo giáo trình (Inmon), dữ liệu chỉ đọc nên kho không cần cơ chế giao dịch, khôi phục, điều khiển tương tranh dày đặc như OLTP. Thực tế lần nạp vẫn cần phục hồi, và kho hiện đại (Snowflake, BigQuery, Delta Lake) vẫn có giao dịch ACID.",
    "src": "slide 3.2 p.14"
   },
   {
@@ -447,8 +447,8 @@
     "Time-variant"
    ],
    "answer": 1,
-   "explain": "Historical data in a warehouse should never be altered; in-place updates break non-volatility.",
-   "explain_vi": "Ghi đè dữ liệu lịch sử vi phạm tính không thay đổi (non-volatile).",
+   "explain": "In the Inmon definition, historical data in a warehouse is not altered in place; overwriting it breaks non-volatility. (In practice, corrections and slowly changing dimensions exist, but history is kept, not silently overwritten.)",
+   "explain_vi": "Theo định nghĩa của Inmon, dữ liệu lịch sử không bị ghi đè tại chỗ; ghi đè vi phạm tính không thay đổi (non-volatile). Thực tế vẫn có sửa lỗi và SCD, nhưng lịch sử được giữ, không bị ghi đè âm thầm.",
    "src": "slide 3.2 p.14"
   },
   {

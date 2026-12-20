@@ -865,11 +865,11 @@ html[data-mode="exam"] .nx{display:none!important}
             </g>
           </svg>
         </div><figcaption>Bốn chữ V đầu mô tả dữ liệu; chữ V thứ năm là lý do phải quản nó.</figcaption></figure>
-        <p><span class="term" data-vi="dữ liệu lớn">Big data</span> là các tập dữ liệu lớn hoặc phức tạp tới mức phần mềm xử lý truyền thống không kham nổi. Sau con người, dữ liệu là tài sản giá trị nhất của tổ chức, nhưng chất lượng của nó không tự giữ được, mà giá trị chỉ đến khi dữ liệu đáng tin.</p>
+        <p><span class="term" data-vi="dữ liệu lớn">Big data</span> là các tập dữ liệu lớn hoặc phức tạp tới mức phần mềm xử lý truyền thống không kham nổi. Slide coi dữ liệu là tài sản giá trị nhất của tổ chức, chỉ sau con người; chất lượng của nó không tự giữ được, mà giá trị chỉ đến khi dữ liệu đáng tin.</p>
         <details class="more">
           <summary>Dữ liệu lớn đến từ đâu, và vì sao là tài sản mà lại dễ hỏng?</summary>
           <div class="more-body">
-            <p>Nguồn chính: thương mại điện tử, mạng xã hội, <span class="term" data-vi="Internet vạn vật">IoT</span> và các thí nghiệm nặng dữ liệu như tin sinh học, vật lý. Dữ liệu là tài sản vì mọi quy trình nghiệp vụ chạy trên nó; giữ chất lượng cần theo dõi và công sức liên tục. Khoa học dữ liệu được gọi là mô hình thứ tư (4th paradigm) của khám phá khoa học, sau thực nghiệm, lý thuyết và mô phỏng.</p>
+            <p>Nguồn chính: thương mại điện tử, mạng xã hội, <span class="term" data-vi="Internet vạn vật">IoT</span> và các thí nghiệm nặng dữ liệu như tin sinh học, vật lý. Dữ liệu là tài sản vì mọi quy trình nghiệp vụ chạy trên nó; giữ chất lượng cần theo dõi và công sức liên tục. Khám phá khoa học dựa trên dữ liệu chuyên sâu (<span class="term" data-vi="khoa học dựa trên dữ liệu chuyên sâu">data-intensive science</span>) được Jim Gray gọi là mô hình thứ tư (4th paradigm), sau thực nghiệm, lý thuyết và mô phỏng.</p>
           </div>
         </details>
       </div>
@@ -2089,10 +2089,10 @@ html[data-mode="exam"] .nx{display:none!important}
         </div><figcaption>Datanode gửi block report và heartbeat cho cả hai Namenode, vì vị trí khối chỉ nằm trong RAM; nhờ vậy Namenode <span class="term" data-vi="dự phòng">Standby</span> luôn biết khối ở đâu.</figcaption></figure>
         <p>Trong cụm không bật <span class="term" data-vi="high availability: sẵn sàng cao">HA</span>, Namenode là điểm hỏng duy nhất: nó chết thì không ai biết khối nằm đâu, cả cụm dừng dù Datanode còn sống. Secondary Namenode chỉ định kỳ gộp <span class="term" data-vi="ảnh chụp không gian tên">FsImage</span> với <span class="term" data-vi="nhật ký thay đổi sau ảnh chụp">EditLog</span>, việc gộp gọi là checkpoint, để Namenode khởi động lại nhanh.</p>
         <details class="more">
-          <summary>Checkpoint chạy khi nào, và slide nói sai ở đâu?</summary>
+          <summary>Checkpoint chạy khi nào, và Namenode có tự gộp lúc khởi động lại không?</summary>
           <div class="more-body">
-            <p>Khởi động lại là nạp FsImage rồi chạy lại EditLog. Nhờ checkpoint, EditLog không phình to. Secondary NN chỉ là trợ lý checkpoint, chạy theo <code>dfs.namenode.checkpoint.period</code>, mặc định 3600 giây, hoặc khi EditLog đủ số giao dịch.</p>
-            <p class="slide-note">Slide ghi việc gộp xảy ra “khi Namenode khởi động lại”: không đúng. Secondary NN làm checkpoint theo chu kỳ, để lúc Namenode khởi động lại chỉ phải chạy một EditLog ngắn.</p>
+            <p>Khởi động lại, Namenode nạp FsImage, chạy lại EditLog rồi ghi FsImage mới. Chỉ gộp lúc khởi động thì EditLog phình rất to và lần khởi động sau rất lâu; nhờ checkpoint định kỳ, EditLog giữ ngắn. Secondary NN chỉ là trợ lý checkpoint, chạy theo <code>dfs.namenode.checkpoint.period</code>, mặc định 3600 giây, hoặc khi EditLog đủ số giao dịch.</p>
+            <p class="slide-note">Slide chỉ nêu việc gộp “khi Namenode khởi động lại”. Việc ấy có thật, nhưng chưa đủ: checkpoint còn chạy theo chu kỳ (Secondary NN, hoặc Standby NN trong HA), để lần khởi động sau chỉ phải chạy một EditLog ngắn.</p>
           </div>
         </details>
         <p>Muốn thay thế tức thì cần cụm HA: Standby Namenode đọc cùng nhật ký qua nhóm <span class="term" data-vi="các máy cùng giữ nhật ký chung">Journal Node</span> và được <span class="term" data-vi="dịch vụ điều phối">ZooKeeper</span> chuyển lên khi Active Namenode hỏng.</p>
@@ -2208,7 +2208,7 @@ html[data-mode="exam"] .nx{display:none!important}
               <tr><td>Text (CSV, TSV, JSON)</td><td>dòng</td><td>không nén theo khối</td><td>Người đọc được, dễ trao đổi; truy vấn chậm. Hợp để bắt đầu, không đủ cho thực tế.</td></tr>
               <tr><td>SequenceFile</td><td>dòng, cặp khoá–giá trị nhị phân</td><td>nén; chia nhỏ được cả khi đã nén</td><td>Truyền dữ liệu giữa các job MapReduce; gói nhiều file nhỏ thành một.</td></tr>
               <tr><td>Avro</td><td>dòng</td><td>nén theo khối nhiều bản ghi; có sync marker nên chia nhỏ được</td><td>Schema JSON đi kèm file nên lược đồ linh hoạt; kiểu nguyên thuỷ và phức hợp; phát hiện hỏng dữ liệu.</td></tr>
-              <tr><td>Parquet</td><td>cột</td><td>nén theo page; chia nhỏ được</td><td>Tiết kiệm I/O khi chỉ đọc vài cột; hỗ trợ cột lồng nhau (Dremel). Mặc định (parquet-mr): row group 128 MB, page 1 MB, bật dictionary encoding, không nén; codec chọn được: SNAPPY, GZIP, LZO.</td></tr>
+              <tr><td>Parquet</td><td>cột</td><td>nén theo page; chia nhỏ được</td><td>Tiết kiệm I/O khi chỉ đọc vài cột; hỗ trợ cột lồng nhau (Dremel). Mặc định (parquet-mr): row group 128 MB, page 1 MB, bật dictionary encoding, không nén; codec chọn được: SNAPPY, GZIP, ZSTD, LZ4, LZO… (ZSTD nay rất phổ biến).</td></tr>
               <tr><td>ORC</td><td><span class="term" data-vi="nhóm dòng">stripe</span>, trong stripe lưu theo cột</td><td>nén theo khối; chia nhỏ theo stripe</td><td>Chỉ mục nhẹ với min, max, sum, count từng cột để bỏ qua khối dòng không liên quan. Kế thừa RCFile.</td></tr>
             </table></div>
             <p class="slide-note">Slide ghi Avro nén theo đối tượng (“object compression”). Theo đặc tả Avro, file chứa các khối, mỗi khối gồm nhiều bản ghi và được nén cả khối; sync marker giữa các khối cho phép chia nhỏ.</p>
@@ -2320,7 +2320,7 @@ html[data-mode="exam"] .nx{display:none!important}
               <dt>Hướng chủ đề</dt><dd>Tổ chức quanh chủ đề như bán hàng, marketing, phân phối, chứ không quanh các nghiệp vụ đang chạy hằng ngày; bỏ dữ liệu không giúp ra quyết định để có góc nhìn gọn quanh chủ đề.</dd>
               <dt>Tích hợp</dt><dd>Dựng từ nhiều nguồn không đồng nhất, áp làm sạch và tích hợp (<a href="#b3">bài 4</a>) để thống nhất cách đặt tên, cấu trúc mã hoá, đơn vị đo. Ví dụ giá phòng khách sạn: nguồn này tính theo USD có thuế, nguồn kia theo VND chưa thuế, có hay không kèm bữa sáng; dữ liệu được chuyển đổi khi vào kho.</dd>
               <dt>Gắn thời gian</dt><dd>CSDL vận hành giữ giá trị hiện tại; kho giữ lịch sử dài hơn nhiều, vd 5–10 năm. Mọi khoá trong kho chứa yếu tố thời gian, rõ ràng hay ngầm định, còn khoá dữ liệu vận hành thì có thể không. Kho được nạp theo ngày, giờ hay chu kỳ khác và không đổi trong chu kỳ ấy.</dd>
-              <dt>Không đổi</dt><dd>Dữ liệu lịch sử không bao giờ bị sửa, để biết chuyện gì đã xảy ra và khi nào. Chỉ có hai thao tác: nạp dữ liệu và đọc; không có xoá, sửa, chèn lẻ, nên kho không cần xử lý giao dịch, phục hồi và điều khiển đồng thời như OLTP.</dd>
+              <dt>Không đổi</dt><dd>Dữ liệu lịch sử không bao giờ bị sửa, để biết chuyện gì đã xảy ra và khi nào. Chỉ có hai thao tác: nạp dữ liệu và đọc; không có xoá, sửa, chèn lẻ, nên theo định nghĩa này kho không cần xử lý giao dịch, phục hồi và điều khiển đồng thời như OLTP. Thực tế kho hiện đại vẫn có giao dịch ACID, vẫn sửa dòng khi cần (<span class="term" data-vi="chiều thay đổi chậm">SCD</span>), và lần nạp lỗi vẫn cần phục hồi.</dd>
             </dl>
             <p class="slide-note">Slide còn nêu định nghĩa của Barry Devlin: kho là nơi chứa duy nhất, đầy đủ, nhất quán của dữ liệu lấy từ nhiều nguồn, đưa tới người dùng ở dạng họ hiểu và dùng được trong ngữ cảnh kinh doanh. Bốn đặc trưng là định nghĩa của Inmon (<i>Building the Data Warehouse</i>), slide không ghi tên.</p>
           </div>
@@ -2519,7 +2519,7 @@ html[data-mode="exam"] .nx{display:none!important}
             <dl class="terms">
               <dt>Atomicity</dt><dd>Trừ A xong mà lỗi trước khi cộng B thì huỷ cả hai.</dd>
               <dt>Consistency</dt><dd>Mọi ràng buộc (khoá, số dư không âm) vẫn đúng.</dd>
-              <dt>Isolation</dt><dd>Hai lệnh rút 80 từ tài khoản có 100 chạy cùng lúc: nếu cả hai đọc số dư 100 rồi mới ghi thì cả hai đều qua, rút được 160 mà số dư chỉ trừ 80. Mức serializable chặn điều này; nhiều CSDL mặc định mức yếu hơn (read committed), phải chọn mức khi cần.</dd>
+              <dt>Isolation</dt><dd>Hai lệnh rút 80 từ tài khoản có 100 chạy cùng lúc: nếu cả hai đọc số dư 100 rồi mới ghi thì cả hai đều qua, rút được 160 mà số dư chỉ trừ 80 (lỗi <span class="term" data-vi="mất bản cập nhật">lost update</span>). Chặn bằng khoá dòng khi đọc (<code>SELECT … FOR UPDATE</code>), hoặc gộp đọc và ghi thành một <code>UPDATE</code> có điều kiện (<code>… WHERE balance &gt;= 80</code>), hoặc đặt mức <span class="term" data-vi="mức cô lập cao nhất: kết quả như chạy lần lượt">serializable</span>. Nhiều CSDL mặc định mức yếu hơn (read committed), nên phải chọn khi cần.</dd>
               <dt>Durability</dt><dd>Xác nhận là commit; đã commit thì còn kể cả khi mất điện ngay sau đó.</dd>
             </dl>
             <p class="slide-note">Slide 3.2 chỉ nói OLTP dùng mô hình thực thể–liên kết, thường ở dạng chuẩn 3NF. Sơ đồ ER, khoá và ACID ở đây theo đề cương (chương III: mô hình dữ liệu, CSDL OLTP) và sách CSDL chuẩn; mô hình ER theo Chen (1976).</p>
@@ -3231,7 +3231,7 @@ html[data-mode="exam"] .nx{display:none!important}
     <details class="quiz"><summary>Doanh số Q1 của Mobile ở Vancouver là 605, ở Toronto là 395. Gộp theo nước được bao nhiêu, đó là phép gì, phép ngược lại là gì?</summary><div>Canada = 605 + 395 = 1000. Đó là roll-up trên chiều location, leo từ mức city lên country. Phép ngược là drill-down: từ nước xuống thành phố, hoặc như slide, từ quý xuống tháng.</div></details>
     <details class="quiz"><summary>Khối có bốn chiều time, item, location, supplier, không xét phân cấp. Có bao nhiêu cuboid, bao nhiêu cuboid hai chiều?</summary><div>2⁴ = 16 cuboid. Số cuboid hai chiều là tổ hợp chập 2 của 4 = 6: (time, item), (time, location), (time, supplier), (item, location), (item, supplier), (location, supplier).</div></details>
     <details class="quiz"><summary>Slice và dice khác nhau ra sao? Cho ví dụ trên khối (location, time, item).</summary><div>Slice chọn một giá trị trên một chiều, vd time = Q1: khối còn hai chiều location × item. Dice chọn tập giá trị trên từ hai chiều trở lên, vd location ∈ {Toronto, Vancouver}, time ∈ {Q1, Q2}, item ∈ {Mobile, Modem}: ra khối con ba chiều 2 × 2 × 2.</div></details>
-    <details class="quiz"><summary>Vì sao kho dữ liệu không cần điều khiển đồng thời và phục hồi giao dịch như CSDL OLTP?</summary><div>Kho <span class="term" data-vi="không đổi">non-volatile</span>: dữ liệu chỉ được nạp theo lô và đọc, không có sửa, xoá, chèn lẻ do người dùng. Không có nhiều giao dịch ghi chen nhau nên không cần khoá, phục hồi kiểu ACID cho từng dòng; lần nạp lỗi thì nạp lại cả lô.</div></details>
+    <details class="quiz"><summary>Vì sao kho dữ liệu không cần điều khiển đồng thời và phục hồi giao dịch như CSDL OLTP?</summary><div>Kho <span class="term" data-vi="không đổi">non-volatile</span>: dữ liệu chỉ được nạp theo lô và đọc, không có sửa, xoá, chèn lẻ do người dùng. Không có nhiều giao dịch ghi chen nhau nên theo giáo trình không cần khoá và phục hồi kiểu ACID cho từng dòng; lần nạp lỗi thì nạp lại cả lô. Thực tế kho hiện đại vẫn có giao dịch ACID, vẫn sửa dòng khi cần (SCD), và lần nạp vẫn cần phục hồi.</div></details>
   <details class="quiz"><summary>Chuỗi bán lẻ muốn xem doanh thu theo quý, vùng và nhóm hàng. Vì sao không chạy thẳng trên CSDL bán hàng? Nên thiết kế gì?</summary><div>CSDL bán hàng là OLTP, chuẩn hoá cho giao dịch ngắn; truy vấn tổng hợp hàng triệu dòng qua nhiều phép nối sẽ chậm và tranh tài nguyên với giao dịch. Dựng kho dữ liệu nạp bằng ETL theo lược đồ sao: fact Sales (qty, revenue) nối Dim_Date, Dim_Store, Dim_Product; roll-up từ tháng lên quý, từ cửa hàng lên vùng.</div></details>
     <details class="quiz"><summary>Vì sao chuyển khoản cần ACID, còn báo cáo doanh thu quý trên kho dữ liệu thì không đòi hỏi như vậy?</summary><div>Chuyển khoản ghi hai chỗ: dừng giữa chừng thì tiền mất hoặc tự sinh (cần atomicity), nhiều giao dịch cùng chạm một tài khoản (cần isolation), đã báo thành công thì không được mất (cần durability). Báo cáo quý chỉ đọc dữ liệu lịch sử đã nạp vào kho, không ghi gì, nên không có trạng thái dở dang phải bảo vệ; lỗi thì chạy lại.</div></details>
   </div>
@@ -3599,7 +3599,7 @@ html[data-mode="exam"] .nx{display:none!important}
   </div>
 </section>
 
-<section id="b3" class="chap part-a" data-no="4" data-short="Data Integration &amp; Preprocessing" data-map="Tích hợp">
+<section id="b3" class="chap part-a" data-no="4" data-short="Data Integration &amp; Preprocessing" data-map="Integration">
   <div class="chap-head">
     <div class="chap-no">4</div>
     <div class="eyebrow">Bài 4 · Data integration &amp; preprocessing</div>
@@ -4306,7 +4306,7 @@ html[data-mode="exam"] .nx{display:none!important}
             <text x="60" y="198" class="t-b">Râu kéo tới giá trị xa nhất còn nằm trong rào (17 và 23); điểm ngoài rào vẽ riêng.</text>
             <text x="60" y="220" class="t-m">Q1, Q3 lấy bằng trung vị của nửa dưới (17 19 21 22) và nửa trên (23 23 23 38).</text>
           </svg>
-        </div><figcaption>Dùng lại tám tuổi của demo 4.3. Phần mềm khác nhau có thể tính tứ phân vị hơi khác.</figcaption></figure>
+        </div><figcaption>Dùng lại tám tuổi của demo <a href="#b4-mean">5.1.3</a>. Phần mềm khác nhau có thể tính tứ phân vị hơi khác.</figcaption></figure>
         <p>Box plot gói một biến số vào trung vị, tứ phân vị Q1, Q3 và rào 1,5·IQR (IQR = Q3 − Q1); điểm ngoài rào được vẽ riêng như ứng viên ngoại lai: cần kiểm tra, chưa chắc là lỗi, vì dữ liệu phân phối chuẩn vẫn có khoảng 0,7% điểm ngoài rào, dữ liệu lệch hay đuôi nặng thường nhiều hơn.</p>
         <details class="more">
           <summary>Slide nói box plot hiện min và max: theo quy ước nào thì đúng?</summary>
@@ -6332,7 +6332,7 @@ html[data-mode="exam"] .nx{display:none!important}
   </div>
 </section>
 
-<section id="b5" class="chap part-a" data-no="5.2" data-short="Feature Engineering" data-map="Đặc trưng">
+<section id="b5" class="chap part-a" data-no="5.2" data-short="Feature Engineering" data-map="Features">
   <div class="chap-head">
     <div class="chap-no">5.2</div>
     <div class="eyebrow">Bài 5.2 · Feature engineering</div>
@@ -6410,7 +6410,7 @@ html[data-mode="exam"] .nx{display:none!important}
         <details class="more">
           <summary>Người làm nghề nói gì về feature engineering?</summary>
           <div class="more-body">
-            <p>Định nghĩa trên là của Jason Brownlee. Andrew Ng: applied machine learning về cơ bản là feature engineering, khó, tốn thời gian và cần hiểu biết chuyên môn. Peter Norvig: nhiều dữ liệu thắng thuật toán khéo, nhưng dữ liệu tốt hơn thắng nhiều dữ liệu.</p>
+            <p>Định nghĩa trên là của Jason Brownlee. Andrew Ng: applied machine learning về cơ bản là feature engineering, khó, tốn thời gian và cần hiểu biết chuyên môn. Bài “The Unreasonable Effectiveness of Data” (Halevy, Norvig và Pereira, 2009) nêu: mô hình đơn giản trên rất nhiều dữ liệu thường thắng mô hình công phu trên ít dữ liệu. Câu “dữ liệu tốt hơn thắng nhiều dữ liệu” hay được gán cho Peter Norvig nhưng không rõ nguồn.</p>
           </div>
         </details>
       </div>
@@ -6960,7 +6960,7 @@ html[data-mode="exam"] .nx{display:none!important}
   <p>Biến con số thành hình: mắt đọc kênh nào chính xác, loại dữ liệu nào hợp biểu đồ nào, và dựng một câu chuyện từ đó.</p>
 </div>
 
-<section id="b6" class="chap part-b" data-no="6" data-short="Intro to Data Visualization" data-map="Nhập môn">
+<section id="b6" class="chap part-b" data-no="6" data-short="Intro to Data Visualization" data-map="Intro">
   <div class="chap-head">
     <div class="chap-no">6</div>
     <div class="eyebrow">Bài 6 · Introduction to data visualization</div>
@@ -7046,7 +7046,7 @@ html[data-mode="exam"] .nx{display:none!important}
         <details class="more">
           <summary>Con số trong hình lấy từ đâu; hình có nhanh hơn chữ 600 lần?</summary>
           <div class="more-body">
-            <p>Ở người, vùng vỏ não chủ yếu làm việc thị giác chiếm khoảng 27% diện tích vỏ não, trong khi thính giác chiếm khoảng 8% (Van Essen, 2004, ước tính trên một bản đồ vỏ não người); bộ máy lớn ấy giúp mẫu hình, xu hướng và điểm ngoại lai hiện ra gần như tức thì. Hình cũng dễ nhớ hơn chữ: trong thí nghiệm nhớ lại tự do, người ta nhớ tranh tốt hơn nhớ từ (hiệu ứng ưu thế hình ảnh, Paivio và Csapo, 1973).</p>
+            <p>Ở người, vùng vỏ não chủ yếu làm việc thị giác chiếm cỡ một phần tư tới một phần ba diện tích vỏ não, hơn hẳn phần dành cho mỗi giác quan khác (slide nêu khoảng 30%; Van Essen, 2004, ước khoảng 27% trên một bản đồ vỏ não người); bộ máy lớn ấy giúp mẫu hình, xu hướng và điểm ngoại lai hiện ra gần như tức thì. Hình cũng dễ nhớ hơn chữ: trong thí nghiệm nhớ lại tự do, người ta nhớ tranh tốt hơn nhớ từ (hiệu ứng ưu thế hình ảnh, Paivio và Csapo, 1973).</p>
             <p>Nguồn số trong hình: 13 ms để nắm ý chung một ảnh (Potter và cộng sự, 2014); khoảng 150 ms để phân loại một ảnh (Thorpe và cộng sự, 1996); 150 – 300 ms mỗi từ ứng với đọc 200 – 400 từ/phút, quanh mức đọc thầm trung bình khoảng 240 từ/phút (Brysbaert, 2019).</p>
             <p class="slide-note">Slide nêu hình được xử lý nhanh hơn chữ 6 – 600 lần. Con số này (và bản "60.000 lần" hay gặp) không có nghiên cứu gốc rõ ràng; hình trên không chứng minh nó, vì hai việc đem so không cùng loại.</p>
           </div>
@@ -7199,7 +7199,7 @@ html[data-mode="exam"] .nx{display:none!important}
           <line x1="30" y1="105" x2="700" y2="105" class="s-ink" stroke-width="2"/>
           <g>
             <circle cx="50" cy="105" r="7" class="f-c1"/><text x="50" y="60" class="t-m t-c t-mono">6200 TCN</text><text x="50" y="76" class="t-m t-c">Çatalhöyük</text><line x1="50" y1="82" x2="50" y2="98" class="s-line" stroke-width="1"/>
-            <circle cx="120" cy="105" r="7" class="f-c1"/><text x="120" y="136" class="t-m t-c t-mono">1485</text><text x="120" y="152" class="t-m t-c">da Vinci</text>
+            <circle cx="120" cy="105" r="7" class="f-c1"/><text x="120" y="136" class="t-m t-c t-mono">~1490</text><text x="120" y="152" class="t-m t-c">da Vinci</text>
             <circle cx="190" cy="105" r="7" class="f-c1"/><text x="190" y="60" class="t-m t-c t-mono">1609</text><text x="190" y="76" class="t-m t-c">Galileo, Mặt Trăng</text>
             <circle cx="260" cy="105" r="7" class="f-c2"/><text x="260" y="136" class="t-m t-c t-mono">1765</text><text x="260" y="152" class="t-m t-c">Priestley</text>
             <circle cx="330" cy="105" r="7" class="f-c2"/><text x="330" y="60" class="t-m t-c t-mono">1786</text><text x="330" y="76" class="t-m t-c">Playfair</text>
@@ -7219,7 +7219,7 @@ html[data-mode="exam"] .nx{display:none!important}
           <summary>Mỗi chức năng gồm những việc gì, mốc 6200 TCN là gì?</summary>
           <div class="more-body">
             <div class="cols">
-              <div class="card"><b>Ghi lại</b>Bản vẽ kỹ thuật, ảnh chụp, địa chấn đồ. Ví dụ: chuỗi ảnh ngựa phi của Muybridge (1878).</div>
+              <div class="card"><b>Ghi lại</b>Bản vẽ kỹ thuật, ảnh chụp, địa chấn đồ. Ví dụ: bản vẽ giải phẫu và máy của da Vinci (khoảng 1490), chuỗi ảnh ngựa phi của Muybridge (1878).</div>
               <div class="card"><b>Phân tích, suy luận</b>Lập và kiểm giả thuyết; khám phá mẫu hình, tìm cái chưa biết; mở rộng trí nhớ.</div>
               <div class="card"><b>Truyền đạt</b>Giải thích và thuyết phục; chia sẻ và truyền cảm hứng.</div>
             </div>
@@ -7346,7 +7346,7 @@ html[data-mode="exam"] .nx{display:none!important}
         <details class="more">
           <summary>Biểu đồ hoa hồng là gì; ai vẽ biểu đồ tròn, dòng thời gian đầu tiên?</summary>
           <div class="more-body">
-            <p>Biểu đồ hoa hồng còn gọi là coxcomb hay polar area; Nightingale dùng nó để tác động qua mắt. Các biểu đồ năm 1786 của Playfair vẽ số liệu kinh tế; năm 1801 ông vẽ thêm biểu đồ tròn. Priestley (1765) vẽ biểu đồ dòng thời gian đầu tiên dùng thanh ngang cho tuổi thọ từng người.</p>
+            <p>Biểu đồ hoa hồng còn gọi là coxcomb hay polar area; Nightingale dùng nó để tác động qua mắt. Các biểu đồ năm 1786 của Playfair vẽ số liệu kinh tế; năm 1801 ông vẽ thêm biểu đồ tròn. Priestley (1765) vẽ một trong những biểu đồ dòng thời gian hiện đại đầu tiên: mỗi người một thanh ngang trên thang năm đều, dài bằng tuổi thọ.</p>
             <p class="slide-note">Slide ghi năm 1867 cho biểu đồ hoa hồng của Nightingale; bản đầu tiên in năm 1858.</p>
           </div>
         </details>
@@ -7405,7 +7405,7 @@ html[data-mode="exam"] .nx{display:none!important}
 </section>
 
 
-<section id="b7" class="chap part-b" data-no="7" data-short="Visual Model &amp; Encoding" data-map="Mã hoá">
+<section id="b7" class="chap part-b" data-no="7" data-short="Visual Model &amp; Encoding" data-map="Encoding">
   <div class="chap-head">
     <div class="chap-no">7</div>
     <div class="eyebrow">Bài 7 · Visual model &amp; visual encoding</div>
@@ -7522,7 +7522,7 @@ html[data-mode="exam"] .nx{display:none!important}
     <article class="node" id="b7-marks-channels">
       <header class="node-h"><span class="node-k">7.3</span><h3 class="node-t">Marks và channels</h3></header>
       <div class="node-body">
-        <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 260" role="img" aria-label="Hàng trên: các loại mark gồm điểm, đường, vùng cho mục dữ liệu và nối, chứa cho liên kết. Hàng dưới: bảy biến thị giác của Bertin gồm vị trí, kích thước, độ sáng, kết cấu, màu, hướng, hình dạng">
+        <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 260" role="img" aria-label="Hàng trên: các loại mark gồm điểm, đường, vùng cho mục dữ liệu và nối, chứa cho liên kết. Hàng dưới: bảy biến thị giác theo Bertin gồm vị trí, kích thước, độ sáng, kết cấu, màu, hướng, hình dạng">
           <text x="20" y="22" class="t-m t-mono">MARKS — biểu diễn item</text>
           <text x="440" y="22" class="t-m t-mono">MARKS — biểu diễn liên kết</text>
           <circle cx="60" cy="62" r="7" class="f-acc"/><text x="60" y="100" class="t-b t-c">điểm (0D)</text>
@@ -7531,7 +7531,7 @@ html[data-mode="exam"] .nx{display:none!important}
           <circle cx="460" cy="52" r="6" class="f-acc"/><circle cx="510" cy="72" r="6" class="f-acc"/><line x1="465.6" y1="54.2" x2="504.4" y2="69.8" class="s-acc" stroke-width="2.5"/><text x="485" y="100" class="t-b t-c">nối</text>
           <rect x="570" y="40" width="80" height="44" rx="6" class="f-none s-acc" stroke-width="2"/><rect x="580" y="50" width="30" height="24" rx="4" class="f-acc-soft s-acc" stroke-width="1.5"/><circle cx="632" cy="62" r="6" class="f-acc"/><text x="610" y="100" class="t-b t-c">chứa (lồng nhau)</text>
           <line x1="20" y1="120" x2="680" y2="120" class="s-line" stroke-width="1"/>
-          <text x="20" y="142" class="t-m t-mono">CHANNELS — bảy biến thị giác của Bertin</text>
+          <text x="20" y="142" class="t-m t-mono">CHANNELS — bảy biến thị giác theo Bertin (vị trí gộp hai chiều x, y)</text>
           <g>
             <line x1="25" y1="196" x2="95" y2="196" class="s-line" stroke-width="1"/><circle cx="32" cy="196" r="5" class="f-acc"/><circle cx="55" cy="196" r="5" class="f-acc"/><circle cx="90" cy="196" r="5" class="f-acc"/><text x="60" y="236" class="t-b t-c">vị trí</text>
             <rect x="120" y="190" width="10" height="10" class="f-acc"/><rect x="138" y="185" width="18" height="18" class="f-acc"/><rect x="164" y="178" width="26" height="26" class="f-acc"/><text x="155" y="236" class="t-b t-c">kích thước</text>
@@ -7541,8 +7541,8 @@ html[data-mode="exam"] .nx{display:none!important}
             <g class="s-acc" stroke-width="3" stroke-linecap="round"><line x1="510" y1="204" x2="510" y2="180"/><line x1="528" y1="204" x2="542" y2="182"/><line x1="552" y1="200" x2="578" y2="188"/></g><text x="544" y="236" class="t-b t-c">hướng</text>
             <circle cx="612" cy="192" r="9" class="f-acc"/><rect x="630" y="183" width="18" height="18" class="f-acc"/><polygon points="666,201 676,183 686,201" class="f-acc"/><text x="648" y="236" class="t-b t-c">hình dạng</text>
           </g>
-        </svg></div><figcaption>Hàng trên: các loại mark; hàng dưới: bảy biến thị giác của Bertin.</figcaption></figure>
-        <p><span class="term" data-vi="đối tượng biểu diễn">Mark</span> là phần tử đồ hoạ cơ bản (điểm, đường, vùng) đại diện cho một mục dữ liệu hoặc một liên kết (nối, chứa). <span class="term" data-vi="biến thị giác">Channel</span> thay đổi dáng vẻ của mark theo giá trị thuộc tính, nhờ đó mang thông tin; Bertin nêu bảy biến: vị trí, kích thước, độ sáng, kết cấu, <span class="term" data-vi="sắc màu">hue</span>, hướng, hình dạng.</p>
+        </svg></div><figcaption>Hàng trên: các loại mark; hàng dưới: bảy biến thị giác theo Bertin, vị trí là hai chiều x, y gộp lại.</figcaption></figure>
+        <p><span class="term" data-vi="đối tượng biểu diễn">Mark</span> là phần tử đồ hoạ cơ bản (điểm, đường, vùng) đại diện cho một mục dữ liệu hoặc một liên kết (nối, chứa). <span class="term" data-vi="biến thị giác">Channel</span> thay đổi dáng vẻ của mark theo giá trị thuộc tính, nhờ đó mang thông tin. Bertin nêu hai chiều của mặt phẳng (x, y) và sáu <span class="term" data-vi="biến võng mạc">retinal variable</span>; gộp x, y thành vị trí thì được bảy kênh như slide liệt kê: vị trí, kích thước, độ sáng, kết cấu, <span class="term" data-vi="sắc màu">hue</span>, hướng, hình dạng.</p>
         <details class="more">
           <summary>Bertin nhìn hình như một hệ ký hiệu thế nào?</summary>
           <div class="more-body">
@@ -7894,7 +7894,7 @@ html[data-mode="exam"] .nx{display:none!important}
 </section>
 
 
-<section id="b13" class="chap part-b" data-no="8" data-short="Graphical Perception" data-map="Cảm nhận">
+<section id="b13" class="chap part-b" data-no="8" data-short="Graphical Perception" data-map="Perception">
   <div class="chap-head">
     <div class="chap-no">8</div>
     <div class="eyebrow">Bài 8 · Graphical perception</div>
@@ -7987,7 +7987,7 @@ html[data-mode="exam"] .nx{display:none!important}
           <text x="190" y="66" class="t-m">chênh 16:</text><text x="190" y="84" class="t-m">thấy ngay</text>
           <rect x="30" y="136" width="60" height="60" class="f-ink" fill-opacity="0.459"/><rect x="110" y="136" width="60" height="60" class="f-ink" fill-opacity="0.475"/>
           <text x="60" y="214" class="t-m t-c t-mono">A 138</text><text x="140" y="214" class="t-m t-c t-mono">B 134</text>
-          <text x="190" y="162" class="t-m">chênh 4:</text><text x="190" y="180" class="t-m">khó nói ô nào</text><text x="190" y="196" class="t-m">sáng hơn</text>
+          <text x="190" y="162" class="t-m">chênh 4:</text><text x="190" y="180" class="t-m">khó thấy hơn</text><text x="190" y="196" class="t-m">(minh hoạ)</text>
           <line x1="400" y1="200" x2="670" y2="200" class="s-ink" stroke-width="1.5"/>
           <line x1="400" y1="200" x2="400" y2="40" class="s-ink" stroke-width="1.5"/>
           <line x1="400" y1="200" x2="660" y2="70" class="s-acc" stroke-width="2.5"/>
@@ -8000,9 +8000,9 @@ html[data-mode="exam"] .nx{display:none!important}
         </svg></div><figcaption>Ngưỡng nhận ra khác biệt tăng theo cường độ nền: điều quyết định là tỉ số ΔS/S, không phải hiệu tuyệt đối.</figcaption></figure>
         <p>Mắt không thấy mọi thay đổi liên tục mà thấy theo bậc: khác biệt nhỏ nhất nhận ra được gọi là <span class="term" data-vi="just noticeable difference: ngưỡng khác biệt">JND</span>, thường định nghĩa là mức người xem nhận ra 50% số lần. Luật Weber nói JND tỉ lệ với cường độ nền: ΔS/S = k, nên cùng một hiệu số dễ thấy trên nền nhỏ mà khó thấy trên nền lớn.</p>
         <details class="more">
-          <summary>Công thức trên slide là của Weber hay Fechner; vì sao hai ô 134 và 138 khó phân biệt?</summary>
+          <summary>Công thức trên slide là của Weber hay Fechner; vì sao cặp 134 và 138 khó thấy hơn cặp 128 và 144?</summary>
           <div class="more-body">
-            <p>Ở cặp dưới, hiệu chỉ 4 trên nền quanh 136, tức khoảng 3%, sát hoặc dưới ngưỡng; cặp trên chênh 16, khoảng 12%, vượt ngưỡng xa. Fechner lấy luật Weber làm vi phân dp = k·dS/S rồi tích phân ra p = k·ln(S/S₀): cảm nhận tăng theo logarit của cường độ. Hệ quả thiết kế: hai giá trị mã hoá bằng độ sáng phải cách nhau đủ xa thì mới đọc được là khác.</p>
+            <p>Ở cặp dưới, hiệu chỉ 4 trên nền quanh 136, tức khoảng 3% theo mức RGB; cặp trên chênh 16, khoảng 12%. Hiệu nhỏ hơn thì khó thấy hơn, đó là ý của ví dụ. Đừng đọc số như ngưỡng đo được: mức RGB mã hoá gamma nên không tỉ lệ với độ chói (134 và 138 lệch nhau khoảng 7% độ chói), và ngưỡng đo trong phòng thí nghiệm với hai ô sát nhau chỉ cỡ 1–2%. Fechner lấy luật Weber làm vi phân dp = k·dS/S rồi tích phân ra p = k·ln(S/S₀): cảm nhận tăng theo logarit của cường độ. Hệ quả thiết kế: hai giá trị mã hoá bằng độ sáng phải cách nhau đủ xa thì mới đọc được là khác.</p>
             <p class="slide-note">Slide ghi công thức dp = k·dS/S dưới tên "Weber's Law". Dạng ấy là bước Fechner (1860) dựng từ luật Weber; luật Weber chính nó là ΔS/S = k. Dạng logarit của Fechner nay thường được thay bằng luật lũy thừa của Stevens ở mục sau.</p>
           </div>
         </details>
@@ -8260,7 +8260,7 @@ html[data-mode="exam"] .nx{display:none!important}
               <li>Liên tục: mắt ưa đổi hướng mượt hơn gấp khúc, nên cạnh đồ thị vẽ bằng đường cong mượt dễ dõi hơn (Ware, 2004).</li>
               <li>Đối xứng: tháp dân số (population pyramid, tornado chart) đặt nam, nữ đối xứng hai bên trục tuổi; một vết lõm cùng độ tuổi ở cả hai bên hiện ra ngay.</li>
             </ul>
-            <p>Palmer và Rock (1994) gọi phần tử nối liền hay cùng vùng là uniform connectedness và cho rằng nó là bước gom nhóm sớm nhất. Bộ sáu nguyên lý dùng cho dọn rác thị giác ở <a href="#b12-bo-rac">17.5</a>.</p>
+            <p>Palmer và Rock (1994) gọi phần tử nối liền hay cùng vùng là uniform connectedness và cho rằng nó là bước gom nhóm sớm nhất. Mục <a href="#b12-bo-rac">17.5</a> (dọn rác thị giác) dùng bộ sáu của Knaflic, khác bộ này ở chỗ thay symmetry bằng closure.</p>
             <p class="slide-note">Slide viết "Uniformed Connectedness"; thuật ngữ gốc là uniform connectedness. Slide gắn câu hỏi "Korean War?" vào vết lõm của tháp dân số Mỹ 2017; chúng tôi không kiểm số liệu cho cách đọc ấy nên không đưa vào.</p>
           </div>
         </details>
@@ -8304,7 +8304,7 @@ html[data-mode="exam"] .nx{display:none!important}
   </ul></div>
   <div class="quiz-list">
     <details class="quiz"><summary>Hai vòng tròn, vòng B có diện tích gấp đôi vòng A. Người xem thường thấy B to gấp mấy lần, và vì sao?</summary><div>Khoảng 1,6 lần: theo luật Stevens, diện tích có số mũ khoảng 0,7, nên 2^0,7 ≈ 1,62. Diện tích bị đánh giá thấp một cách có hệ thống; vì thế muốn so số chính xác thì dùng vị trí hay độ dài, không dùng diện tích.</div></details>
-    <details class="quiz"><summary>Theo luật Weber, phân biệt mức xám 128 với 144 hay 134 với 138 dễ hơn? Vì sao?</summary><div>128 với 144: hiệu 16 trên nền quanh 136, khoảng 12%, vượt xa ngưỡng; 134 với 138 chỉ khoảng 3%. JND tỉ lệ với cường độ nền (ΔS/S = k), nên điều quyết định là tỉ số chứ không phải hiệu tuyệt đối.</div></details>
+    <details class="quiz"><summary>Theo luật Weber, phân biệt mức xám 128 với 144 hay 134 với 138 dễ hơn? Vì sao?</summary><div>128 với 144 dễ hơn: hiệu 16 trên nền quanh 136, khoảng 12%, còn 134 với 138 chỉ khoảng 3%. JND tỉ lệ với cường độ nền (ΔS/S = k), nên điều quyết định là tỉ số chứ không phải hiệu tuyệt đối. Số ở đây chỉ để minh hoạ vì mức RGB không tuyến tính với độ chói.</div></details>
     <details class="quiz"><summary>Theo Cleveland và McGill, vì sao biểu đồ cột thường tốt hơn biểu đồ tròn khi so các phần?</summary><div>Cột mã hoá bằng vị trí trên thang chung và độ dài, hai bậc chính xác nhất; biểu đồ tròn bắt mắt so góc và diện tích, bậc thấp hơn, các mảnh lại không chung đường gốc.</div></details>
     <details class="quiz"><summary>Tìm một chấm tròn đỏ giữa các ô vuông đỏ và chấm tròn xanh: có pop-out không?</summary><div>Không. Đích không có thuộc tính riêng nào, chỉ khác ở tổ hợp màu và hình (conjunction), nên không xử lý tiền chú ý được; thời gian tìm tăng theo số phần tử.</div></details>
     <details class="quiz"><summary>Redundancy gain và filtering interference khác nhau thế nào?</summary><div>Redundancy gain: đọc một chiều nhanh hơn khi chiều kia mang cùng thông tin (mã hoá dư). Filtering interference: khó bỏ qua chiều kia khi nó đổi độc lập với chiều cần đọc (mã hoá trực giao), làm chậm việc phân loại.</div></details>
@@ -8313,7 +8313,7 @@ html[data-mode="exam"] .nx{display:none!important}
 </section>
 
 
-<section id="b8" class="chap part-b" data-no="9" data-short="Visualizing Tabular Data" data-map="Dữ liệu bảng">
+<section id="b8" class="chap part-b" data-no="9" data-short="Visualizing Tabular Data" data-map="Tabular data">
   <div class="chap-head">
     <div class="chap-no">9</div>
     <div class="eyebrow">Bài 9 · Visualization for table data (phần 1, 2)</div>
@@ -9546,7 +9546,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 </section>
 
 
-<section id="b9" class="chap part-b" data-no="11" data-short="Principles of Figure Design" data-map="Thiết kế">
+<section id="b9" class="chap part-b" data-no="11" data-short="Principles of Figure Design" data-map="Design">
   <div class="chap-head">
     <div class="chap-no">11</div>
     <div class="eyebrow">Bài 11 · Principles of figure design</div>
@@ -10842,7 +10842,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 </section>
 
 
-<section id="b10" class="chap part-b" data-no="14" data-short="Graph Visualization" data-map="Đồ thị">
+<section id="b10" class="chap part-b" data-no="14" data-short="Graph Visualization" data-map="Graphs">
   <div class="chap-head">
     <div class="chap-no">14</div>
     <div class="eyebrow">Bài 14 · Visualization for graphs</div>
@@ -11562,7 +11562,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 </section>
 
 
-<section id="b14" class="chap part-b" data-no="15" data-short="Map Visualization" data-map="Bản đồ">
+<section id="b14" class="chap part-b" data-no="15" data-short="Map Visualization" data-map="Maps">
   <div class="chap-head">
     <div class="chap-no">15</div>
     <div class="eyebrow">Bài 15 · Map visualization</div>
@@ -11781,7 +11781,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 </section>
 
 
-<section id="b11" class="chap part-b" data-no="16" data-short="Text Visualization" data-map="Văn bản">
+<section id="b11" class="chap part-b" data-no="16" data-short="Text Visualization" data-map="Text">
   <div class="chap-head">
     <div class="chap-no">16</div>
     <div class="eyebrow">Bài 16 · Visualization for text data</div>
@@ -12194,7 +12194,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 </section>
 
 
-<section id="b12" class="chap part-b" data-no="17" data-short="Storytelling with Data" data-map="Kể chuyện">
+<section id="b12" class="chap part-b" data-no="17" data-short="Storytelling with Data" data-map="Storytelling">
   <div class="chap-head">
     <div class="chap-no">17</div>
     <div class="eyebrow">Bài 17 · Storytelling with data</div>
@@ -12271,7 +12271,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
               <div class="card"><b>Narrative (mối nối)</b>Bối cảnh, mạch và cấu trúc, kết nối cảm xúc, một thông điệp và mục đích rõ.</div>
             </div>
             <p>Slide dẫn Hans Rosling ("The best stats you've ever seen") làm ví dụ dùng yếu tố kể chuyện cho số liệu, và Bach và cộng sự (2017): một biểu đồ thường không đủ để giải thích, lôi cuốn người xem giải mã thông điệp, chia nhỏ điều phức tạp và dẫn đường.</p>
-            <p>Lý do slide nêu: câu chuyện huy động nhiều vùng não cùng lúc (ngôn ngữ, cảm giác, vận động, cảm xúc) và gắn với các hormone như oxytocin (tin cậy), dopamine (phần thưởng), cortisol (chú ý); nó gom thông tin phức tạp thành một mạch dễ nhớ và tạo đồng cảm.</p>
+            <p>Lý do slide nêu: câu chuyện huy động nhiều vùng não cùng lúc (ngôn ngữ, cảm giác, vận động, cảm xúc) và gắn với các hormone như oxytocin (tin cậy), dopamine (phần thưởng), cortisol (chú ý); bằng chứng về vai trò của hormone còn tranh cãi, một phần chưa lặp lại được. Nó gom thông tin phức tạp thành một mạch dễ nhớ và tạo đồng cảm.</p>
             <p class="slide-note">Slide ghi câu chuyện "dễ nhớ gấp 22 lần dữ kiện" và người ta nhớ 10% thống kê, 65 – 70% qua câu chuyện, 95% khi có cảm xúc. Chúng tôi không tìm thấy nghiên cứu gốc cho các con số ấy. Số có nguồn gần nhất là một bài tập trong lớp của Chip Heath (Made to Stick, 2007): sau các bài nói ngắn, 63% sinh viên nhớ câu chuyện, 5% nhớ một con số thống kê; đó là quan sát lớp học, không phải thí nghiệm có đối chứng.</p>
           </div>
         </details>
@@ -12436,7 +12436,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
           <div class="dg-scroll" style="margin-top:10px"><svg id="b12-dc-svg" viewBox="0 0 640 260" role="img" aria-label="Biểu đồ khảo sát lý do chọn nhà cung cấp, thay đổi theo từng bước bỏ rác"></svg></div>
           <figcaption id="b12-dc-cap">Số liệu minh hoạ: % người chọn mỗi tiêu chí khi chọn nhà cung cấp dịch vụ.</figcaption>
         </figure>
-        <p><span class="term" data-vi="rác thị giác">Clutter</span>: phần tử không giúp hiểu nào cũng tốn sức người xem. Mắt tự gom phần tử thành nhóm theo vài quy luật trước khi ta kịp nghĩ (<span class="term" data-vi="nguyên lý Gestalt: các quy luật mắt gom phần tử thành nhóm">Gestalt principles</span>: proximity, similarity, enclosure, closure, continuity, connection), nên thứ thừa trên hình tạo ra nhóm giả; bỏ clutter là để mắt chỉ gom đúng điều cần thấy.</p>
+        <p><span class="term" data-vi="rác thị giác">Clutter</span>: phần tử không giúp hiểu nào cũng tốn sức người xem. Mắt tự gom phần tử thành nhóm theo vài quy luật trước khi ta kịp nghĩ (<span class="term" data-vi="nguyên lý Gestalt: các quy luật mắt gom phần tử thành nhóm">Gestalt principles</span>: proximity, similarity, enclosure, closure, continuity, connection; bộ sáu của Knaflic, khác bộ ở <a href="#b13-gestalt">8.7</a> chỗ closure thay symmetry), nên thứ thừa trên hình tạo ra nhóm giả; bỏ clutter là để mắt chỉ gom đúng điều cần thấy.</p>
         <details class="more">
           <summary>Rác hay gặp là gì, chữa thế nào?</summary>
           <div class="more-body">
@@ -13089,10 +13089,10 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     stn('b6', X, 510, 's-b', null, 62, 515);
     stn('b7', X, 560, 's-b', null, 62, 565);
     lbl(62, 589, 'kênh'); lbl(166, 620, 'nhánh rẽ');
-    stn('b13', X, 620, 's-b', 'Cảm nhận', 62, 625);
-    stn('b8', X, 670, 's-b', 'Bảng', 62, 675);
-    stn('b9', X, 720, 's-b', 'Thiết kế', 62, 725);
-    stn('b12', X, 800, 's-b', 'Kể chuyện', 62, 805);
+    stn('b13', X, 620, 's-b', null, 62, 625);
+    stn('b8', X, 670, 's-b', 'Tables', 62, 675);
+    stn('b9', X, 720, 's-b', null, 62, 725);
+    stn('b12', X, 800, 's-b', null, 62, 805);
     stn('b10', 150, 640, 's-b', byId.b10 && byId.b10.dataset.map, 178, 645);
     stn('b14', 150, 700, 's-b', byId.b14 && byId.b14.dataset.map, 178, 705);
     stn('b11', 150, 760, 's-b', byId.b11 && byId.b11.dataset.map, 178, 765);

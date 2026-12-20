@@ -447,8 +447,8 @@
     "It scans every DataNode's disks for file names"
    ],
    "answer": 0,
-   "explain": "On startup the NameNode reads the FsImage, applies all transactions from the EditLog, and then waits for block reports in safe mode.",
-   "explain_vi": "Khởi động: nạp FsImage, chạy lại EditLog, rồi chờ block report trong safemode.",
+   "explain": "On startup the NameNode reads the FsImage, applies all transactions from the EditLog, writes out a new FsImage, and then waits for block reports in safe mode.",
+   "explain_vi": "Khởi động: nạp FsImage, chạy lại EditLog, ghi FsImage mới, rồi chờ block report trong safemode.",
    "src": "std: Apache Hadoop docs, HDFS Architecture"
   },
   {
@@ -1055,8 +1055,8 @@
     "Only when an administrator runs the hdfs balancer command on the cluster"
    ],
    "answer": 0,
-   "explain": "Checkpoints are periodic (dfs.namenode.checkpoint.period = 3600 s) or triggered by dfs.namenode.checkpoint.txns = 1,000,000. They are not tied to NameNode restarts, although the slide words it as 'when Namenode restarted'.",
-   "explain_vi": "Checkpoint chạy mỗi giờ hoặc khi EditLog đủ 1 triệu giao dịch, không phải lúc Namenode khởi động lại.",
+   "explain": "Checkpoints are periodic (dfs.namenode.checkpoint.period = 3600 s) or triggered by dfs.namenode.checkpoint.txns = 1,000,000. They do not wait for a restart. The NameNode also merges FsImage and EditLog when it starts, but relying on that alone would let the EditLog grow very large and make the next restart very slow.",
+   "explain_vi": "Checkpoint của Secondary NN chạy mỗi giờ hoặc khi EditLog đủ 1 triệu giao dịch, không chờ Namenode khởi động lại. Namenode có tự gộp lúc khởi động, nhưng chỉ dựa vào đó thì EditLog phình rất to.",
    "src": "slide 2.2 p.13; std: Apache Hadoop hdfs-default.xml (dfs.namenode.checkpoint.period, dfs.namenode.checkpoint.txns)"
   },
   {

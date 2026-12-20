@@ -36,7 +36,7 @@
   → `.nodes` (mỗi khái niệm một `article.node`, luôn mở) → `.recap` → `details.quiz`.
 - `p.chap-links`: "Dựa vào: … · Dùng lại ở: …", link tới bài hoặc mục khác.
 - Chữ hiện của điều hướng bằng tiếng Anh: thanh trên, mục lục, link bài trước/sau, khu thi thử; `data-short` là tên bài tiếng
-  Anh theo tiêu đề file slide. aria-label vẫn tiếng Việt (lint-pages). Thân bài, hero, bản đồ môn (`data-map`) giữ tiếng Việt.
+  Anh theo tiêu đề file slide. `data-map` là nhãn ga trên bản đồ môn, ngắn, tiếng Anh. aria-label vẫn tiếng Việt (lint-pages). Thân bài và hero giữ tiếng Việt.
 - Hộp trong `.skel` ứng với một mục thì bọc bằng `<a href="#<id mục>" class="sk">` (cả rect lẫn chữ).
 - Dòng đầu mỗi `.demo`: `<p class="try"><b>Thử:</b> …</p>`.
 - `figcaption` không tự ghi số; JS thêm "Hình <bài>.<k>" và id `hinh-<bài>-<k>` cho figure chưa có id.

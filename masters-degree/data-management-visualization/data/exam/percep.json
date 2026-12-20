@@ -31,8 +31,8 @@
     "Neither pair, because grays cannot be discriminated"
    ],
    "answer": 1,
-   "explain": "A difference of 16 on a base of about 128 is well above the JND; a difference of 4 on about 134 is near threshold.",
-   "explain_vi": "Cặp đầu: chênh lệch tương đối lớn hơn nên dễ phân biệt.",
+   "explain": "A difference of 16 is a larger share of the base level (about 12%) than a difference of 4 (about 3%), so it is easier to see. The numbers only illustrate the idea: RGB levels are gamma-encoded, not linear in luminance, and lab JNDs for adjacent patches are only about 1-2%.",
+   "explain_vi": "Cặp đầu: chênh 16 chiếm tỉ lệ lớn hơn so với nền (khoảng 12%, so với 3%) nên dễ thấy hơn. Số chỉ để minh hoạ: mức RGB mã hoá gamma, không tuyến tính với độ chói.",
    "src": "slide 8 p.12"
   },
   {

@@ -399,8 +399,8 @@
     "Hue, saturation, luminance, motion, flicker, depth, shape"
    ],
    "answer": 1,
-   "explain": "The lecture's image-model table lists position, size, value, texture, color, orientation and shape.",
-   "explain_vi": "Bảy biến thị giác của Bertin: vị trí, kích thước, độ sáng, kết cấu, màu, hướng, hình dạng.",
+   "explain": "The lecture's image-model table lists position, size, value, texture, color, orientation and shape. Bertin counts the two plane dimensions (x, y) plus six retinal variables; merging x and y into position gives seven.",
+   "explain_vi": "Bảy biến thị giác theo Bertin: vị trí, kích thước, độ sáng, kết cấu, màu, hướng, hình dạng. Bertin tính hai chiều x, y của mặt phẳng cộng sáu biến võng mạc; gộp x, y thành vị trí thì được bảy.",
    "src": "slide 7 p.15"
   },
   {
