@@ -259,6 +259,7 @@ rect.s-line,circle.s-line,ellipse.s-line,polygon.s-line{stroke:var(--stroke)}
 .t-h{fill:var(--ink);font-size:15px;font-weight:600}
 .t-b{fill:var(--ink-2);font-size:13px}
 .t-m{fill:var(--ink-3);font-size:12px}
+.t-ink{fill:var(--ink)}
 .t-acc{fill:var(--acc);font-weight:600}
 .t-on{fill:var(--on-acc);font-weight:600}
 .t-good{fill:var(--good)} .t-bad{fill:var(--bad)}
@@ -719,8 +720,9 @@ html[data-mode="exam"] .nx{display:none!important}
           <text x="80" y="55" class="t-m">ai sở hữu, chất lượng ra sao, giữ bao lâu, ai được xem</text>
         </a>
         <!-- tuyến A -->
-        <text x="880" y="92" class="t-m t-mono t-e" style="fill:var(--a)">TUYẾN A · QUẢN LÝ DỮ LIỆU</text>
-        <path d="M40 140 H780" class="f-none s-a" stroke-width="8" stroke-linecap="round"/>
+        <text x="880" y="92" class="t-m t-mono t-e" style="fill:var(--green)">TUYẾN A · QUẢN LÝ DỮ LIỆU</text>
+        <path d="M40 140 H780" class="f-none s-a nx" stroke-width="8" stroke-linecap="round"/>
+        <path d="M40 140 H680" class="f-none s-a exam-only" stroke-width="8" stroke-linecap="round"/>
         <text x="70" y="168" class="t-m t-c">file thô</text>
         <text x="270" y="168" class="t-m t-c">đã lưu</text>
         <text x="370" y="168" class="t-m t-c">kho, hồ</text>
@@ -729,11 +731,12 @@ html[data-mode="exam"] .nx{display:none!important}
         <text x="755" y="168" class="t-m t-c">đặc trưng</text>
         <text x="755" y="183" class="t-m t-c">cho mô hình</text>
         <!-- bài 4 → tuyến B -->
-        <path d="M620 156 L620 195 Q620 205 610 205 L110 205 Q100 205 100 215 L100 260 Q100 270 110 270 L115.6 270" class="f-none s-ink dash" stroke-width="2" marker-end="url(#arr)"/>
+        <path d="M620 156 L620 195 Q620 205 610 205 L110 205 Q100 205 100 215 L100 260 Q100 270 110 270 L117 270" class="f-none s-ink dash" stroke-width="2" marker-end="url(#arr)"/>
         <text x="335" y="198" class="t-m t-c">dữ liệu đã sạch, đã hiểu từ bài 5.1 · Phần B không cần bài 5.2</text>
         <!-- tuyến B: 6 → 7 → 8 → 9 → 11 → 17; nhánh rẽ 7 → 14 → 15 → 16 -->
         <text x="880" y="226" class="t-m t-mono t-e" style="fill:var(--b)">TUYẾN B · TRỰC QUAN HOÁ</text>
-        <path d="M140 270 H860" class="f-none s-b" stroke-width="8" stroke-linecap="round"/>
+        <path d="M140 270 H860" class="f-none s-b nx" stroke-width="8" stroke-linecap="round"/>
+        <path d="M140 270 H440" class="f-none s-b exam-only" stroke-width="8" stroke-linecap="round"/>
         <path d="M280 270 H330 Q350 270 350 290 V320 Q350 340 370 340 H640" class="f-none s-b" stroke-width="6" stroke-linecap="round"/>
         <text x="338" y="345" class="t-m t-e">nhánh rẽ: đồ thị, bản đồ, văn bản</text>
         <text x="322" y="258" class="t-m t-c">kênh</text>
@@ -960,9 +963,9 @@ html[data-mode="exam"] .nx{display:none!important}
             <line x1="139" y1="65" x2="221" y2="65" class="s-surface" stroke-width="2"/>
             <text x="180" y="59" class="t-m t-on t-c">HĐQT</text><text x="180" y="96" class="t-m t-on t-c">Ban lãnh đạo</text>
             <path d="M98 110 H262 L308 165 H52 Z" class="f-acc" fill-opacity=".35"/>
-            <text x="180" y="142" class="t-b t-c" font-weight="600">Quy trình nghiệp vụ</text>
+            <text x="180" y="142" class="t-b t-ink t-c" font-weight="600">Quy trình nghiệp vụ</text>
             <path d="M52 165 H308 L350 220 H10 Z" class="f-acc" fill-opacity=".3"/>
-            <text x="180" y="198" class="t-b t-c" font-weight="600">Hệ thống thông tin</text>
+            <text x="180" y="198" class="t-b t-ink t-c" font-weight="600">Hệ thống thông tin</text>
             <text x="290" y="70" class="t-b">Chiến lược</text>
             <text x="318" y="142" class="t-b">Chiến thuật</text>
             <text x="350" y="198" class="t-b">Vận hành</text>
@@ -1082,8 +1085,8 @@ html[data-mode="exam"] .nx{display:none!important}
             <text x="430" y="80" class="t-h t-c">Proactive</text>
             <text x="580" y="40" class="t-h t-c">Governed</text>
             <text x="130" y="200" class="t-m t-c">nghĩ cục bộ, làm cục bộ</text>
-            <text x="280" y="180" class="t-b t-c">nghĩ toàn cục,</text><text x="280" y="196" class="t-b t-c">làm cục bộ</text>
-            <text x="430" y="160" class="t-b t-c">nghĩ toàn cục,</text><text x="430" y="178" class="t-b t-c">làm tập thể</text>
+            <text x="280" y="180" class="t-b t-ink t-c">nghĩ toàn cục,</text><text x="280" y="196" class="t-b t-ink t-c">làm cục bộ</text>
+            <text x="430" y="160" class="t-b t-ink t-c">nghĩ toàn cục,</text><text x="430" y="178" class="t-b t-ink t-c">làm tập thể</text>
             <text x="580" y="130" class="t-b t-on t-c">nghĩ toàn cục,</text><text x="580" y="148" class="t-b t-on t-c">làm toàn cục</text>
             <line x1="40" y1="220" x2="40" y2="47.4" class="s-good" stroke-width="2" marker-end="url(#arr)"/>
             <text x="30" y="130" class="t-m t-good" transform="rotate(-90 30 130)" text-anchor="middle">phần thưởng</text>
@@ -1127,12 +1130,12 @@ html[data-mode="exam"] .nx{display:none!important}
         <figure class="dg"><div class="dg-scroll">
           <svg viewBox="0 0 720 256" role="img" aria-label="Vòng đời dữ liệu tám chặng theo chiều kim đồng hồ: lập kế hoạch, thu thập, đảm bảo chất lượng, mô tả, bảo quản, tìm thấy, tích hợp, phân tích, rồi quay lại lập kế hoạch">
 <line x1="422" y1="41.8" x2="468.9" y2="49.3" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
-<line x1="564.8" y1="86.1" x2="579.3" y2="99.5" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
-<line x1="582" y1="154" x2="567.5" y2="167.4" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
+<line x1="564.8" y1="86.1" x2="583.6" y2="103.5" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
+<line x1="582" y1="154" x2="563.1" y2="171.4" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
 <line x1="474.8" y1="205.7" x2="427.9" y2="213.2" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
 <line x1="298" y1="214.2" x2="251.1" y2="206.7" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
-<line x1="155.2" y1="169.9" x2="140.7" y2="156.5" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
-<line x1="138" y1="102" x2="152.5" y2="88.6" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
+<line x1="155.2" y1="169.9" x2="136.3" y2="152.5" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
+<line x1="138" y1="102" x2="156.9" y2="84.6" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
 <line x1="245.2" y1="50.3" x2="292.1" y2="42.8" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
 <rect x="298" y="12" width="124" height="40" rx="9" class="f-acc-soft s-acc"/>
 <text x="360" y="29" class="t-b t-c" font-weight="600">1 · Plan</text>
@@ -1893,7 +1896,7 @@ html[data-mode="exam"] .nx{display:none!important}
       <header class="node-h"><span class="node-k">2.2.4</span><h3 class="node-t">Đặt bản sao và cân bằng lại</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll">
-          <svg viewBox="0 0 680 220" role="img" aria-label="Chiến lược đặt ba bản sao theo rack: bản thứ nhất trên node cục bộ của rack 1, bản thứ hai trên một node của rack 2, bản thứ ba trên một node khác cũng ở rack 2">
+          <svg viewBox="0 -14 680 234" role="img" aria-label="Chiến lược đặt ba bản sao theo rack: bản thứ nhất trên node cục bộ của rack 1, bản thứ hai trên một node của rack 2, bản thứ ba trên một node khác cũng ở rack 2">
             <rect x="20" y="20" width="280" height="160" rx="10" class="f-bg s-line"/>
             <rect x="380" y="20" width="280" height="160" rx="10" class="f-bg s-line"/>
             <text x="160" y="200" class="t-b t-c">Rack 1</text><text x="520" y="200" class="t-b t-c">Rack 2</text>
@@ -1910,7 +1913,7 @@ html[data-mode="exam"] .nx{display:none!important}
             <rect x="440" y="132" width="30" height="20" class="f-acc"/><text x="455" y="147" class="t-m t-on t-c">3</text>
             <rect x="530" y="110" width="110" height="60" rx="8" class="f-surface s-line"/><text x="585" y="144" class="t-m t-c">node</text>
             <path d="M150 71.4 C250 0 330 10 395.4 63.5" class="f-none s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
-            <text x="300" y="20" class="t-m t-c">qua switch giữa rack: 1 lần</text>
+            <text x="300" y="6" class="t-m t-c">qua switch giữa rack: 1 lần</text>
             <path d="M455 100 L455 126" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
           </svg>
         </div><figcaption>Mũi tên cong đi qua switch giữa hai rack; mũi tên ngắn nằm trong một rack.</figcaption></figure>
@@ -2063,8 +2066,8 @@ html[data-mode="exam"] .nx{display:none!important}
             <rect x="570" y="168" width="120" height="34" rx="8" class="f-acc-soft s-acc"/><text x="630" y="190" class="t-b t-c">Standby NN</text>
             <path d="M430 74 L480 62" class="s-ink"/><path d="M630 74 L580 62" class="s-ink"/>
             <path d="M430 106 L430 168" class="s-ink dash"/><path d="M630 106 L630 168" class="s-ink dash"/>
-            <path d="M470 168 L496.1 159.3" class="s-acc" marker-end="url(#arr-a)"/><text x="470" y="164" class="t-m t-e">ghi</text>
-            <path d="M560 158 L591.7 166.5" class="s-acc" marker-end="url(#arr-a)"/><text x="596" y="164" class="t-m">đọc</text>
+            <path d="M470 168 L503.9 156.7" class="s-acc" marker-end="url(#arr-a)"/><text x="470" y="164" class="t-m t-e">ghi</text>
+            <path d="M560 158 L588.3 165.6" class="s-acc" marker-end="url(#arr-a)"/><text x="596" y="164" class="t-m">đọc</text>
             <rect x="370" y="226" width="90" height="26" rx="6" class="f-surface s-line"/><text x="415" y="244" class="t-m t-c">DataNode</text>
             <rect x="485" y="226" width="90" height="26" rx="6" class="f-surface s-line"/><text x="530" y="244" class="t-m t-c">DataNode</text>
             <rect x="600" y="226" width="90" height="26" rx="6" class="f-surface s-line"/><text x="645" y="244" class="t-m t-c">DataNode</text>
@@ -2115,7 +2118,7 @@ html[data-mode="exam"] .nx{display:none!important}
             <text x="466" y="192" class="t-m t-mono">-chmod, -chown</text><text x="590" y="192" class="t-m">quyền</text>
             <path d="M180 98 L444 98" class="s-acc" stroke-width="1.8" marker-end="url(#arr-a)"/>
             <text x="314" y="90" class="t-b t-c t-mono">-put, -copyFromLocal</text>
-            <path d="M450 130 L187.7 130" class="s-ink" stroke-width="1.6" marker-end="url(#arr)"/>
+            <path d="M450 130 L206 130" class="s-ink" stroke-width="1.6" marker-end="url(#arr)"/>
             <text x="314" y="122" class="t-b t-c t-mono">-get, -copyToLocal</text>
             <path d="M450 176 L186 176" class="s-ink dash" stroke-width="1.6" marker-end="url(#arr)"/>
             <text x="314" y="168" class="t-b t-c t-mono">-cat, -text</text>
@@ -3395,7 +3398,7 @@ html[data-mode="exam"] .nx{display:none!important}
             <rect x="286" y="44" width="150" height="68" rx="10" class="f-acc-soft s-acc"/>
             <text x="361" y="70" class="t-b t-c" font-weight="600">Kho dữ liệu</text>
             <text x="361" y="88" class="t-m t-c">lược đồ sao</text><text x="361" y="104" class="t-m t-c">dữ liệu lịch sử</text>
-            <path d="M436 78 L464.3 78" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
+            <path d="M436 78 L472 78" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
             <path d="M478 62 L496 48 H556 L538 62 Z" class="f-acc-soft s-acc"/>
             <path d="M538 62 L556 48 V98 L538 112 Z" class="f-acc-soft s-acc"/>
             <rect x="478" y="62" width="60" height="50" class="f-acc-soft s-acc"/>
@@ -4090,18 +4093,18 @@ html[data-mode="exam"] .nx{display:none!important}
         <text x="490" y="44" class="t-m">số liên tục, số rời rạc,</text><text x="490" y="62" class="t-m">thứ bậc, định danh</text>
         <text x="10" y="112" class="t-m t-mono">MỘT BIẾN</text>
         <a href="#b4-thong-ke" class="sk"><rect x="10" y="120" width="150" height="50" rx="10" class="f-surface s-line"/>
-        <text x="24" y="142" class="t-m t-acc t-mono">5.1.3</text><text x="54" y="142" class="t-h">Vị trí</text><text x="24" y="160" class="t-m">mean, median, mode</text></a>
+        <text x="24" y="142" class="t-m t-acc t-mono">5.1.3</text><text x="70" y="142" class="t-h">Vị trí</text><text x="24" y="160" class="t-m">mean, median, mode</text></a>
         <a href="#b4-phan-tan" class="sk"><rect x="175" y="120" width="150" height="50" rx="10" class="f-surface s-line"/>
-        <text x="189" y="142" class="t-m t-acc t-mono">5.1.4</text><text x="219" y="142" class="t-h">Phân tán</text><text x="189" y="160" class="t-m">phương sai, skewness</text></a>
+        <text x="189" y="142" class="t-m t-acc t-mono">5.1.4</text><text x="235" y="142" class="t-h">Phân tán</text><text x="189" y="160" class="t-m">phương sai, skewness</text></a>
         <a href="#b4-mot-bien" class="sk"><rect x="340" y="120" width="150" height="50" rx="10" class="f-surface s-line"/>
-        <text x="354" y="142" class="t-m t-acc t-mono">5.1.5</text><text x="384" y="142" class="t-h">Biểu đồ</text><text x="354" y="160" class="t-m">histogram, box plot</text></a>
+        <text x="354" y="142" class="t-m t-acc t-mono">5.1.5</text><text x="400" y="142" class="t-h">Biểu đồ</text><text x="354" y="160" class="t-m">histogram, box plot</text></a>
         <text x="515" y="112" class="t-m t-mono">NHIỀU BIẾN</text>
         <a href="#b4-quan-he" class="sk"><rect x="515" y="120" width="195" height="50" rx="10" class="f-surface s-line"/>
-        <text x="529" y="142" class="t-m t-acc t-mono">5.1.6</text><text x="559" y="142" class="t-h">Quan hệ</text><text x="529" y="160" class="t-m">scatter, lag, contour</text></a>
+        <text x="529" y="142" class="t-m t-acc t-mono">5.1.6</text><text x="575" y="142" class="t-h">Quan hệ</text><text x="529" y="160" class="t-m">scatter, lag, contour</text></a>
         <path d="M160 145 L169 145" class="s-ink" marker-end="url(#arr)"/>
         <path d="M325 145 L334 145" class="s-ink" marker-end="url(#arr)"/>
         <path d="M490 145 L509 145" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
-        <path d="M300 80 L114 115.2" class="s-ink" marker-end="url(#arr)"/>
+        <path d="M300 80 L99.7 117.9" class="s-ink" marker-end="url(#arr)"/>
         <text x="10" y="200" class="t-m t-mono">CẤU TRÚC ẨN</text>
         <a href="#b4-phan-cum" class="sk"><rect x="10" y="208" width="340" height="36" rx="10" class="f-sunk"/>
         <text x="24" y="231" class="t-m t-acc t-mono">5.1.7</text><text x="64" y="231" class="t-b">Tìm nhóm: phân cụm phân cấp, k-means</text></a>
@@ -6369,7 +6372,7 @@ html[data-mode="exam"] .nx{display:none!important}
       <header class="node-h"><span class="node-k">5.2.1</span><h3 class="node-t">Feature engineering là gì</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll">
-          <svg viewBox="0 0 700 200" role="img" aria-label="Mơ ước: dữ liệu thô đi thẳng thành bộ dữ liệu, mô hình, nhiệm vụ. Thực tế: dữ liệu thô phải qua bước tạo đặc trưng chưa rõ cách làm mới thành bộ dữ liệu sẵn cho học máy, rồi mới tới mô hình, và thường phải quay lại">
+          <svg viewBox="0 0 700 214" role="img" aria-label="Mơ ước: dữ liệu thô đi thẳng thành bộ dữ liệu, mô hình, nhiệm vụ. Thực tế: dữ liệu thô phải qua bước tạo đặc trưng chưa rõ cách làm mới thành bộ dữ liệu sẵn cho học máy, rồi mới tới mô hình, và thường phải quay lại">
             <text x="20" y="22" class="t-b t-acc">Mơ ước</text>
             <rect x="20" y="34" width="110" height="36" rx="8" class="f-surface s-line"/><text x="75" y="57" class="t-b t-c">Dữ liệu thô</text>
             <rect x="180" y="34" width="110" height="36" rx="8" class="f-surface s-line"/><text x="235" y="57" class="t-b t-c">Dataset</text>
@@ -6389,7 +6392,7 @@ html[data-mode="exam"] .nx{display:none!important}
 <path d="M450 142 L484 142" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
 <path d="M580 142 L604 142" class="s-acc" stroke-width="1.6" marker-end="url(#arr-a)"/>
             <path d="M535 160 C535 196 235 196 235 172" class="f-none s-acc dash" marker-end="url(#arr-a)"/>
-            <text x="385" y="194" class="t-m t-c">thử, đo, quay lại sửa đặc trưng</text>
+            <text x="385" y="208" class="t-m t-c">thử, đo, quay lại sửa đặc trưng</text>
           </svg>
         </div><figcaption>Phần tốn công nằm ở mũi tên giữa dữ liệu thô và bộ dữ liệu sẵn cho machine learning.</figcaption></figure>
         <p><span class="term" data-vi="kỹ thuật đặc trưng: biến dữ liệu thô thành đầu vào tốt cho mô hình">Feature engineering</span> biến dữ liệu thô thành <span class="term" data-vi="đặc trưng: một cột đầu vào của mô hình">feature</span> biểu diễn bài toán tốt hơn, để mô hình dự đoán chính xác hơn trên dữ liệu chưa thấy. Không có công thức chung: kỹ thuật chọn theo kiểu biến (<a href="#b4-bien">5.1.2</a>), theo mô hình và theo <span class="term" data-vi="hiểu biết về lĩnh vực của dữ liệu">domain knowledge</span>.</p>
@@ -6656,7 +6659,7 @@ html[data-mode="exam"] .nx{display:none!important}
         <figure class="dg"><div class="dg-scroll">
           <svg viewBox="0 0 700 200" role="img" aria-label="Chọn cách mã hoá biến phân loại: nếu hạng mục có thứ tự dùng mã hoá thứ bậc; nếu ít hạng mục và không thứ tự dùng one-hot; nếu rất nhiều hạng mục dùng mã hoá tần suất, xếp hạng theo số đếm, trung bình mục tiêu, băm đặc trưng hoặc bin-counting">
             <rect x="260" y="10" width="180" height="36" rx="8" class="f-acc"/><text x="350" y="33" class="t-b t-on t-c">Biến phân loại</text>
-            <path d="M350 48 V64 M110 64 H590 M110 64 V80 M350 64 V80 M590 64 V80" class="f-none s-ink" stroke-width="1.4"/>
+            <path d="M350 46 V64 M110 64 H590 M110 64 V82 M350 64 V82 M590 64 V82" class="f-none s-ink" stroke-width="1.4"/>
             <rect x="20" y="82" width="180" height="40" rx="8" class="f-acc-soft s-acc"/><text x="110" y="100" class="t-b t-c">có thứ tự</text><text x="110" y="116" class="t-m t-c">thấp &lt; vừa &lt; cao</text>
             <rect x="260" y="82" width="180" height="40" rx="8" class="f-acc-soft s-acc"/><text x="350" y="100" class="t-b t-c">ít hạng mục</text><text x="350" y="116" class="t-m t-c">desktop, tablet, mobile</text>
             <rect x="500" y="82" width="180" height="40" rx="8" class="f-acc-soft s-acc"/><text x="590" y="100" class="t-b t-c">rất nhiều hạng mục</text><text x="590" y="116" class="t-m t-c">User_ID, Document_ID</text>
@@ -7232,7 +7235,7 @@ html[data-mode="exam"] .nx{display:none!important}
             <rect x="118" y="100" width="5" height="10"/><rect x="186" y="110" width="5" height="9"/><rect x="230" y="122" width="5" height="6"/><rect x="60" y="120" width="5" height="5"/>
           </g>
           <circle cx="160" cy="118" r="7" class="f-surface s-ink1" stroke-width="2.5"/>
-          <text x="160" y="190" class="t-m t-c">● giếng bơm · cột đỏ: số ca tử vong mỗi nhà</text>
+          <text x="160" y="246" class="t-m t-c">● giếng bơm · cột đỏ: số ca tử vong mỗi nhà</text>
           <text x="530" y="20" class="t-h t-c">Hư hại vòng đệm O-ring</text>
           <line x1="380" y1="210" x2="690" y2="210" class="s-ink" stroke-width="1"/>
           <line x1="380" y1="40" x2="380" y2="210" class="s-ink" stroke-width="1"/>
@@ -7242,7 +7245,7 @@ html[data-mode="exam"] .nx{display:none!important}
           <g class="t-m t-c"><text x="380" y="226">20</text><text x="426.2" y="226">30</text><text x="472.3" y="226">40</text><text x="518.5" y="226">50</text><text x="564.6" y="226">60</text><text x="610.8" y="226">70</text><text x="656.9" y="226">80</text></g>
           <text x="535" y="244" class="t-m t-c">nhiệt độ khớp nối lúc phóng (°F)</text>
           <rect x="393.8" y="40" width="46.2" height="170" class="f-bad-soft"/>
-          <text x="416.9" y="64" class="t-m t-c t-bad">Challenger</text><text x="416.9" y="78" class="t-m t-c t-bad">khớp ước</text><text x="416.9" y="92" class="t-m t-c t-bad">28 ± 5</text>
+          <text x="446" y="66" class="t-m t-bad">Challenger</text><text x="446" y="80" class="t-m t-bad">khớp ước</text><text x="446" y="94" class="t-m t-bad">28 ± 5</text>
           <g class="f-acc"><circle cx="532.3" cy="63" r="5"/><circle cx="550.8" cy="154" r="5"/><circle cx="555.4" cy="154" r="5"/><circle cx="578.5" cy="180" r="5"/><circle cx="610.8" cy="154" r="5"/><circle cx="610.8" cy="180" r="5"/><circle cx="633.8" cy="154" r="5"/></g>
           <g class="f-ink3"><circle cx="592.3" cy="206" r="4"/><circle cx="596.9" cy="206" r="4"/><circle cx="596.9" cy="198" r="4"/><circle cx="596.9" cy="190" r="4"/><circle cx="601.5" cy="206" r="4"/><circle cx="606.2" cy="206" r="4"/><circle cx="610.8" cy="206" r="4"/><circle cx="610.8" cy="198" r="4"/><circle cx="620" cy="206" r="4"/><circle cx="624.6" cy="206" r="4"/><circle cx="633.8" cy="206" r="4"/><circle cx="638.5" cy="206" r="4"/><circle cx="638.5" cy="198" r="4"/><circle cx="647.7" cy="206" r="4"/><circle cx="652.3" cy="206" r="4"/><circle cx="661.5" cy="206" r="4"/></g>
           <text x="455" y="120" class="t-m">hư hại tăng</text><text x="455" y="134" class="t-m">khi trời lạnh</text>
@@ -7927,8 +7930,8 @@ html[data-mode="exam"] .nx{display:none!important}
         <path d="M230 61 L254 61" class="s-b" stroke-width="2" marker-end="url(#arr-b)"/>
         <path d="M470 61 L494 61" class="s-b" stroke-width="2" marker-end="url(#arr-b)"/>
         <rect x="500" y="196" width="200" height="60" rx="8" class="f-sunk"/>
-        <text x="600" y="218" class="t-m t-c">Câu trả lời của bài:</text>
-        <text x="600" y="238" class="t-b t-c">mắt không đọc số theo mệnh giá</text>
+        <text x="600" y="215" class="t-m t-c">Câu trả lời của bài:</text>
+        <text x="600" y="233" class="t-b t-c">mắt không đọc số</text><text x="600" y="249" class="t-b t-c">theo mệnh giá</text>
       </svg>
     </div>
   </figure>
@@ -7950,7 +7953,7 @@ html[data-mode="exam"] .nx{display:none!important}
           <rect x="520" y="40" width="140" height="70" rx="8" class="f-acc-soft"/>
           <text x="590" y="70" class="t-b t-c t-acc">Hiểu biết</text><text x="590" y="90" class="t-m t-c">giá trị, mẫu hình</text>
           <rect x="200" y="132" width="460" height="34" rx="8" class="f-sunk"/>
-          <text x="430" y="154" class="t-m t-c">giải mã = chú ý (attention) · nhận mẫu (pattern recognition) · ước lượng (estimation)</text>
+          <text x="430" y="154" class="t-m t-c">giải mã = attention · pattern recognition · estimation</text>
         </svg></div><figcaption>Bài 7 lo chiều mã hoá; bài này lo chiều giải mã, nơi mắt có thể đọc sai.</figcaption></figure>
         <p><span class="term" data-vi="cảm nhận đồ hoạ">Graphical perception</span> là khả năng của người xem giải mã bằng mắt thông tin đã được mã hoá trong biểu đồ. Việc giải mã ấy gồm nhiều năng lực cùng lúc: chú ý, nhận ra mẫu hình và ước lượng độ lớn.</p>
         <details class="more">
@@ -11247,7 +11250,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     <article class="node" id="b10-co-dinh">
       <header class="node-h"><span class="node-k">14.5</span><h3 class="node-t">Fixed layout: circular, edge bundling, tree</h3></header>
       <div class="node-body">
-        <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 200" role="img" aria-label="Trái: mười bốn đỉnh xếp vòng tròn, cạnh thẳng đan chằng chịt. Giữa: cùng các cạnh được bó lại theo nhóm, đường cong gom thành bó. Phải: cây gọn với gốc ở trên, các con ở dưới">
+        <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 214" role="img" aria-label="Trái: mười bốn đỉnh xếp vòng tròn, cạnh thẳng đan chằng chịt. Giữa: cùng các cạnh được bó lại theo nhóm, đường cong gom thành bó. Phải: cây gọn với gốc ở trên, các con ở dưới">
 <line x1="186.9" y1="112.1" x2="173.6" y2="170" class="s-ink" stroke-width="1" stroke-opacity="0.45"/>
 <line x1="145.8" y1="192.2" x2="171.4" y2="80" class="s-ink" stroke-width="1" stroke-opacity="0.45"/>
 <line x1="183" y1="107.2" x2="37" y2="107.2" class="s-ink" stroke-width="1" stroke-opacity="0.45"/>
@@ -11669,7 +11672,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
             <rect x="80" y="120" width="80" height="60" class="f-acc" fill-opacity="0.55"/>
             <rect x="160" y="120" width="60" height="60" class="f-acc" fill-opacity="0.4"/>
           </g>
-          <g class="t-m t-c"><text x="80" y="84">R1</text><text x="180" y="69">R2</text><text x="180" y="109">R3</text><text x="50" y="154">R4</text><text x="120" y="154">R5</text><text x="190" y="154">R6</text></g>
+          <g class="t-h t-c"><text x="80" y="85" class="t-on">R1</text><text x="180" y="69">R2</text><text x="180" y="109">R3</text><text x="50" y="154">R4</text><text x="120" y="154">R5</text><text x="190" y="154">R6</text></g>
           <g class="f-acc">
             <rect x="256" y="50" width="56" height="56" fill-opacity="0.9"/><rect x="322" y="50" width="56" height="56" fill-opacity="0.55"/><rect x="388" y="50" width="56" height="56" fill-opacity="0.25"/>
             <rect x="256" y="116" width="56" height="56" fill-opacity="0.25"/><rect x="322" y="116" width="56" height="56" fill-opacity="0.55"/><rect x="388" y="116" width="56" height="56" fill-opacity="0.4"/>
@@ -11855,7 +11858,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     <article class="node" id="b11-thach-thuc">
       <header class="node-h"><span class="node-k">16.2</span><h3 class="node-t">Thách thức: hình vẽ model, không vẽ chữ</h3></header>
       <div class="node-body">
-        <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 190" role="img" aria-label="Chuỗi: văn bản qua mô hình ngôn ngữ như đếm từ, chuỗi từ, chủ đề, rồi thành hình; bên dưới là các câu hỏi của khoảng cách đánh giá giữa mô hình và hình">
+        <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 196" role="img" aria-label="Chuỗi: văn bản qua mô hình ngôn ngữ như đếm từ, chuỗi từ, chủ đề, rồi thành hình; bên dưới là các câu hỏi của khoảng cách đánh giá giữa mô hình và hình">
           <rect x="20" y="30" width="150" height="56" rx="8" class="f-surface s-line" stroke-width="1"/><text x="95" y="54" class="t-b t-c">Văn bản</text><text x="95" y="72" class="t-m t-c">câu, đoạn, tài liệu</text>
           <rect x="270" y="30" width="170" height="56" rx="8" class="f-acc-soft"/><text x="355" y="54" class="t-b t-c">Mô hình ngôn ngữ</text><text x="355" y="72" class="t-m t-c">đếm từ, chuỗi từ, chủ đề</text>
           <rect x="540" y="30" width="140" height="56" rx="8" class="f-acc"/><text x="610" y="54" class="t-b t-c t-on">Hình</text><text x="610" y="72" class="t-m t-c t-on">cloud, tree, river</text>
@@ -11868,7 +11871,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
             <text x="440" y="138">Hình truyền đúng tính chất mô hình?</text>
           </g>
           <path d="M60 150 Q355 190 650 150" class="f-none s-ink dash" stroke-width="1.5"/>
-          <text x="355" y="176" class="t-m t-c">khoảng cách đánh giá: quãng từ hình về tới văn bản gốc</text>
+          <text x="355" y="188" class="t-m t-c">khoảng cách đánh giá: quãng từ hình về tới văn bản gốc</text>
         </svg></div><figcaption>Khoảng cách đánh giá (gulf of evaluation, theo Norman): quãng người xem phải vượt để từ hình hiểu ra điều mô hình nói về văn bản.</figcaption></figure>
         <p>Hình văn bản thường vẽ đầu ra của một <span class="term" data-vi="mô hình ngôn ngữ: đếm từ, chuỗi từ, chủ đề">language model</span> chứ không phải chính văn bản; người xem phải hỏi có tin được model không và có đọc ngược từ hình về văn bản được không.</p>
         <details class="more">
@@ -13065,20 +13068,22 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
       g.appendChild(svgEl('text', { x: 60, y: 43, 'class': 't-m' }, 'luật chơi bao trùm cả hai tuyến'));
       add(g);
     }
-    add(svgEl('text', { x: 20, y: 82, 'class': 't-m t-mono', style: 'fill:var(--a)' }, 'TUYẾN A · QUẢN LÝ DỮ LIỆU'));
-    add(svgEl('line', { x1: X, y1: 104, x2: X, y2: 422, 'class': 's-a', 'stroke-width': 7, 'stroke-linecap': 'round' }));
+    add(svgEl('text', { x: 20, y: 82, 'class': 't-m t-mono', style: 'fill:var(--green)' }, 'TUYẾN A · QUẢN LÝ DỮ LIỆU'));
+    add(svgEl('line', { x1: X, y1: 104, x2: X, y2: 422, 'class': 's-a nx', 'stroke-width': 7, 'stroke-linecap': 'round' }));
+    add(svgEl('line', { x1: X, y1: 104, x2: X, y2: 372, 'class': 's-a exam-only', 'stroke-width': 7, 'stroke-linecap': 'round' }));
     /* bài 5.1 → bài 6: đường đứt bên trái */
     add(svgEl('path', { d: 'M19 354 H6 V510 H9.5', 'class': 'f-none s-ink dash', 'stroke-width': 2, 'marker-end': 'url(#arr)' }));
     ['b2-1','b2-2','b3-2','b3-3','b3','b4','b5'].forEach(function(id, i){ stn(id, X, 104 + i * 50, 's-a', null, 62, 109 + i * 50); });
     lbl(62, 184, 'đã lưu'); lbl(62, 284, 'kho, hồ'); lbl(62, 334, 'đã gộp, sạch'); lbl(62, 384, 'đã hiểu'); lbl(62, 434, 'đặc trưng cho mô hình');
     lbl(24, 460, 'Phần B rẽ ra từ bài 5.1, không cần bài 5.2');
     add(svgEl('text', { x: 20, y: 488, 'class': 't-m t-mono', style: 'fill:var(--b)' }, 'TUYẾN B · TRỰC QUAN HOÁ'));
-    add(svgEl('path', { d: 'M' + X + ' 510 V800', 'class': 'f-none s-b', 'stroke-width': 7, 'stroke-linecap': 'round' }));
+    add(svgEl('path', { d: 'M' + X + ' 510 V800', 'class': 'f-none s-b nx', 'stroke-width': 7, 'stroke-linecap': 'round' }));
+    add(svgEl('path', { d: 'M' + X + ' 510 V640', 'class': 'f-none s-b exam-only', 'stroke-width': 7, 'stroke-linecap': 'round' }));
     /* nhánh rẽ sau bài 7: 14 → 15 → 16, không nhập lại tuyến chính */
     add(svgEl('path', { d: 'M34 584 Q34 596 46 596 H138 Q150 596 150 608 V760', 'class': 'f-none s-b', 'stroke-width': 5, 'stroke-linecap': 'round' }));
     stn('b6', X, 510, 's-b', null, 62, 515);
     stn('b7', X, 560, 's-b', null, 62, 565);
-    lbl(62, 589, 'kênh'); lbl(300, 589, 'nhánh rẽ: đồ thị, bản đồ, văn bản', 't-e');
+    lbl(62, 589, 'kênh'); lbl(166, 620, 'nhánh rẽ');
     stn('b13', X, 620, 's-b', 'Cảm nhận', 62, 625);
     stn('b8', X, 670, 's-b', 'Bảng', 62, 675);
     stn('b9', X, 720, 's-b', 'Thiết kế', 62, 725);
@@ -13827,6 +13832,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
   if (!svg || !out) return;
   var P = { A: [60, 60], B: [60, 150], C: [150, 105], D: [250, 105], E: [330, 45], F: [370, 150], G: [470, 105], H: [550, 105] };
   var E = [['A','B'],['A','C'],['B','C'],['C','D'],['D','E'],['E','F'],['D','F'],['F','G'],['G','H']];
+  var UP = { A: 1, E: 1 }; /* nhãn bậc đặt trên đỉnh để không đè cạnh */
   var removed = {};
   function alive(){ return Object.keys(P).filter(function(v){ return !removed[v]; }); }
   function nbrs(v, gone){ var r = []; E.forEach(function(e){ if (gone[e[0]] || gone[e[1]]) return; if (e[0] === v) r.push(e[1]); else if (e[1] === v) r.push(e[0]); }); return r; }
@@ -13844,7 +13850,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
       s += '<g data-v="' + v + '" tabindex="0" role="button" aria-label="Đỉnh ' + v + (gone ? ', đã gỡ, bấm để khôi phục' : ', bậc ' + deg + ', bấm để gỡ') + '" style="cursor:pointer">' +
         '<circle cx="' + x + '" cy="' + y + '" r="16" class="' + cls + '" stroke-width="2"' + (gone ? ' stroke-dasharray="4 3"' : '') + '/>' +
         '<text x="' + x + '" y="' + (y + 5) + '" class="t-b t-c' + (gone ? '' : ' t-on') + '">' + v + '</text>' +
-        (gone ? '' : '<text x="' + x + '" y="' + (y + 32) + '" class="t-m t-c">bậc ' + deg + '</text>') + '</g>'; });
+        (gone ? '' : '<text x="' + x + '" y="' + (UP[v] ? y - 24 : y + 32) + '" class="t-m t-c">bậc ' + deg + '</text>') + '</g>'; });
     svg.innerHTML = s;
     var vs = alive(), c = comps(removed), msg = '';
     if (last) msg = removed[last] ? ('Gỡ ' + last + ': ') : ('Khôi phục ' + last + ': ');
@@ -14084,6 +14090,8 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 
   /* Dòng meta ở hero và tiêu đề khối thẻ: tính lại cho chín bài. */
   function swapStats(m){
+    /* Bản đồ dọc: chế độ ôn thi dừng ở bài 8 nên cắt phần trống phía dưới. */
+    var mv = $('#mapV'); if (mv) mv.setAttribute('viewBox', m === 'exam' ? '0 0 320 660' : '0 0 320 850');
     var meta = $('#meta'), cardsH = $('#cards') && $('#cards').parentElement.querySelector('h2');
     if (!statsOrig) statsOrig = { meta: meta ? meta.textContent : '', cards: cardsH ? cardsH.textContent : '' };
     var ids = Object.keys(examSecs);
