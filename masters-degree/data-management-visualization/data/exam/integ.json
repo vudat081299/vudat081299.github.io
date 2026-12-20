@@ -1599,9 +1599,9 @@
     "When every value of the attribute is identical, so the range is 0"
    ],
    "answer": 1,
-   "explain": "Z-score does not depend on min/max, so it is robust when they are unknown or extreme outliers exist.",
-   "explain_vi": "Z-score dùng khi không biết min/max hoặc có ngoại lai.",
-   "src": "std: Han, Kamber & Pei 3e §3.5.2"
+   "explain": "Z-score needs only the mean and standard deviation, not the actual min and max, so it works when those are unknown. One extreme value does not squeeze every other value into a narrow band as it does with min-max, but μ and σ are still pulled by outliers; for a robust scale use (v − median)/IQR.",
+   "explain_vi": "Z-score chỉ cần μ và σ nên dùng được khi không biết min, max. Một ngoại lai không ép mọi giá trị khác vào khoảng hẹp như min-max, nhưng μ và σ vẫn bị ngoại lai kéo; muốn bền thì dùng (v − trung vị)/IQR.",
+   "src": "slide 4 p.52; std: Han, Kamber & Pei 3e §3.5.2"
   },
   {
    "id": "integ-101",
@@ -2139,12 +2139,12 @@
    "options": [
     "Accept independence, because the χ² value is positive in every cell of the table",
     "The test is invalid, because the χ² statistic cannot be applied to any 2 × 2 contingency table",
-    "Reject independence: liking science fiction and playing chess are strongly correlated in this group",
+    "Reject independence: liking science fiction and playing chess are associated (correlated) in this group",
     "Conclude that playing chess causes people to like science fiction in this group"
    ],
    "answer": 2,
-   "explain": "507.93 far exceeds 10.828, so independence is rejected; this shows correlation, not causation.",
-   "explain_vi": "507.93 > 10.828 nên bác bỏ độc lập: hai thuộc tính tương quan.",
+   "explain": "507.93 far exceeds 10.828, so independence is rejected; the slide says the two attributes are correlated in the group. χ² shows that an association exists, not how strong it is (Cramér's V ≈ 0.58 measures strength), and it is not causation.",
+   "explain_vi": "507.93 > 10.828 nên bác bỏ độc lập: hai thuộc tính có liên hệ. χ² chỉ cho biết có liên hệ, không đo độ mạnh (Cramér's V ≈ 0,58), và không phải nhân quả.",
    "src": "slide 4 p.65; std: Han, Kamber & Pei 3e §3.3.2"
   },
   {
@@ -2193,7 +2193,7 @@
    "answer": 2,
    "explain": "For an r × c table, df = (r - 1)(c - 1); a 2 × 2 table has 1.",
    "explain_vi": "Bậc tự do = (r - 1)(c - 1).",
-   "src": "std: Han, Kamber & Pei 3e §3.3.2"
+   "src": "slide 4 p.65; std: Han, Kamber & Pei 3e §3.3.2"
   },
   {
    "id": "integ-138",
@@ -2207,9 +2207,9 @@
     "The tuple duplication (redundant rows) problem"
    ],
    "answer": 2,
-   "explain": "Matching equivalent real-world entities and attributes across sources is the entity identification problem; metadata helps.",
-   "explain_vi": "Nhận ra hai thuộc tính cùng nghĩa là bài toán nhận dạng thực thể.",
-   "src": "std: Han, Kamber & Pei 3e §3.3.1"
+   "explain": "Recognizing that attributes or entities in different sources mean the same thing is the entity identification (schema matching) problem; it comes from sources having different schemas, and metadata helps.",
+   "explain_vi": "Nhận ra hai thuộc tính ở hai nguồn cùng nghĩa là bài toán nhận dạng thực thể (khớp lược đồ), sinh ra vì các nguồn khác lược đồ.",
+   "src": "slide 4 p.15; std: Han, Kamber & Pei 3e §3.3.1"
   },
   {
    "id": "integ-139",

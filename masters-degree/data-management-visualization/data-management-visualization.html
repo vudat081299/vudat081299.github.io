@@ -32,6 +32,8 @@
   /* Thang cầu vồng (jet) và xám cùng độ sáng cho hình ở `#b9-loi-mau`: màu của dữ liệu minh hoạ, giữ nguyên ở mọi theme. */
   --rb1:#000080; --rb2:#002aff; --rb3:#00d4ff; --rb4:#80ff80; --rb5:#ffd500; --rb6:#ff2a00; --rb7:#800000;
   --rbg1:#212121; --rbg2:#545454; --rbg3:#c3c3c3; --rbg4:#e4e4e4; --rbg5:#d8d8d8; --rbg6:#848484; --rbg7:#3c3c3c;
+  /* Bốn mức xám RGB của ví dụ Weber ở `#b13-weber`: chính là dữ liệu, giữ nguyên ở mọi theme. */
+  --g128:#808080; --g144:#909090; --g134:#868686; --g138:#8a8a8a;
   --shadow:0 1px 2px rgba(11,15,12,.05),0 12px 32px -14px rgba(11,15,12,.18); --scrim:rgba(0,0,0,.35);
   --display:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
   --font:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -252,6 +254,7 @@ svg text{font-family:var(--font)}
 .f-good{fill:var(--good)} .f-good-soft{fill:var(--good-soft)} .f-bad{fill:var(--bad)} .f-bad-soft{fill:var(--bad-soft)} .f-warn{fill:var(--warn)} .f-warn-soft{fill:var(--warn-soft)}
 .f-c1{fill:var(--c1)} .f-c2{fill:var(--c2)} .f-c3{fill:var(--c3)} .f-c4{fill:var(--c4)} .f-c5{fill:var(--c5)} .f-c6{fill:var(--c6)}
 .f-rb1{fill:var(--rb1)} .f-rb2{fill:var(--rb2)} .f-rb3{fill:var(--rb3)} .f-rb4{fill:var(--rb4)} .f-rb5{fill:var(--rb5)} .f-rb6{fill:var(--rb6)} .f-rb7{fill:var(--rb7)}
+.f-g128{fill:var(--g128)} .f-g144{fill:var(--g144)} .f-g134{fill:var(--g134)} .f-g138{fill:var(--g138)}
 .f-rbg1{fill:var(--rbg1)} .f-rbg2{fill:var(--rbg2)} .f-rbg3{fill:var(--rbg3)} .f-rbg4{fill:var(--rbg4)} .f-rbg5{fill:var(--rbg5)} .f-rbg6{fill:var(--rbg6)} .f-rbg7{fill:var(--rbg7)}
 .s-line{stroke:var(--line-2)} .s-ink{stroke:var(--ink-3)} .s-ink1{stroke:var(--ink)} .s-acc{stroke:var(--acc)} .s-a{stroke:var(--a)} .s-b{stroke:var(--b)}
 /* Viền hộp cần đạt 3:1 với nền; đường lưới (path, line) giữ --line-2. */
@@ -3669,9 +3672,10 @@ html[data-mode="exam"] .nx{display:none!important}
             <p>Truy cập đồng nhất (uniform) tới nguồn <span class="term" data-vi="tự trị">autonomous</span>, <span class="term" data-vi="không đồng nhất">heterogeneous</span>, <span class="term" data-vi="phân tán">distributed</span> nhằm gộp các hệ thống bổ sung cho nhau thành nền rộng hơn để ra quyết định, cải thiện trải nghiệm khách hàng, tăng năng suất, dự báo.</p>
             <div class="cols">
               <div class="card"><b>Hệ thống vật lý</b>Phần cứng, chuẩn khác nhau; triển khai phân tán; định dạng dữ liệu khác nhau.</div>
-              <div class="card"><b>Cấu trúc logic</b>Mô hình dữ liệu khác nhau; <span class="term" data-vi="lược đồ">schema</span> khác nhau.</div>
+              <div class="card"><b>Cấu trúc logic</b>Mô hình dữ liệu khác nhau; <span class="term" data-vi="lược đồ">schema</span> khác nhau, nên phải nhận ra thuộc tính hay thực thể nào ở hai nguồn là một (vd <code>customer_id</code> và <code>cust_number</code>): bài toán <span class="term" data-vi="nhận dạng thực thể; còn gọi schema matching, khớp lược đồ">entity identification</span>.</div>
               <div class="card"><b>Tổ chức</b>Bảo mật và quyền riêng tư; quy tắc nghiệp vụ; mỗi phòng ban một vùng quản trị.</div>
             </div>
+            <p class="slide-note">Slide nói nguồn khác lược đồ (tr. 15) nhưng không gọi tên bài toán khớp chúng; “entity identification” là tên trong Han, Kamber &amp; Pei, §3.3.1.</p>
           </div>
         </details>
       </div>
@@ -3742,7 +3746,7 @@ html[data-mode="exam"] .nx{display:none!important}
             </g>
           </svg>
         </div><figcaption>Mỗi câu hỏi: tìm nguồn có dữ liệu, hỏi từng nguồn, gộp kết quả.</figcaption></figure>
-        <p>Tích hợp ảo để dữ liệu tại nguồn: <span class="term" data-vi="bộ trung gian">mediator</span> nhận câu hỏi trên <span class="term" data-vi="lược đồ trung gian">mediated schema</span> rồi dùng <span class="term" data-vi="viết lại câu hỏi">reformulation</span> để đổi nó thành câu hỏi cho từng nguồn; <span class="term" data-vi="chương trình đổi định dạng gốc của một nguồn sang dạng mediator hiểu">wrapper</span> đổi định dạng của mỗi nguồn. Dữ liệu luôn tươi, nhưng chậm theo nguồn chậm nhất và khó tối ưu câu hỏi.</p>
+        <p>Tích hợp ảo để dữ liệu tại nguồn: <span class="term" data-vi="bộ trung gian">mediator</span> nhận câu hỏi trên <span class="term" data-vi="lược đồ trung gian">mediated schema</span> rồi dùng <span class="term" data-vi="viết lại câu hỏi">reformulation</span> để đổi nó thành câu hỏi cho từng nguồn; <span class="term" data-vi="chương trình đổi định dạng gốc của một nguồn sang dạng mediator hiểu">wrapper</span> đổi định dạng của mỗi nguồn. Dữ liệu tươi như nguồn tại lúc hỏi (trừ phần lấy từ cache), nhưng chậm theo nguồn chậm nhất và khó tối ưu câu hỏi.</p>
         <details class="more">
           <summary>Viết lại câu hỏi thế nào, và bộ trung gian cần biết gì về nguồn?</summary>
           <div class="more-body">
@@ -3750,8 +3754,8 @@ html[data-mode="exam"] .nx{display:none!important}
               <dt>Lược đồ trung gian</dt><dd>Khó thiết kế vì mỗi nguồn một lược đồ.</dd>
               <dt>GAV và LAV</dt><dd>Hai cách mô tả quan hệ giữa lược đồ trung gian và nguồn. GAV (global-as-view): mỗi quan hệ của lược đồ trung gian là một view trên các nguồn; viết lại câu hỏi chỉ là thay định nghĩa vào (unfolding), nhưng thêm nguồn thì phải sửa định nghĩa. LAV (local-as-view): mỗi nguồn là một view trên lược đồ trung gian; thêm nguồn dễ, nhưng viết lại câu hỏi khó hơn (trả lời câu hỏi bằng view).</dd>
               <dt>Wrapper</dt><dd>Chương trình riêng cho từng nguồn, đổi định dạng gốc (HTML) sang dạng trung gian (XML); đặt ở phía nguồn hay phía mediator đều được; nguồn đổi giao diện thì phải sửa.</dd>
-              <dt>Catalog</dt><dd>Metadata về nguồn: nội dung, khả năng, độ đầy đủ, thống kê, độ tin cậy.</dd>
-              <dt>Khó khăn</dt><dd>Thống kê nguồn thiếu hay cũ; mạng chập chờn; nguồn chồng lấn, mâu thuẫn. Nguồn tự chạy được câu hỏi thì gửi câu hỏi con (query shipping).</dd>
+              <dt>Catalog</dt><dd>Metadata về nguồn: nội dung, khả năng, độ đầy đủ, đặc tính vật lý của nguồn và mạng, thống kê, độ tin cậy, nguồn bản sao (mirror), tần suất cập nhật.</dd>
+              <dt>Khó khăn</dt><dd>Tối ưu: thống kê nguồn thiếu hay cũ; mô hình chi phí phải tính cả chi phí mạng; nhiều nguồn để chọn. Thực thi: mạng chập chờn; có cache kết quả không, cache gì. Nguồn thiếu: dữ liệu mỗi nguồn có thể thiếu, chồng lấn, mâu thuẫn, nên phải chọn hỏi nguồn nào, bao nhiêu nguồn, theo thứ tự nào. Nguồn tự chạy được câu hỏi thì gửi câu hỏi con (query shipping).</dd>
             </dl>
             <p class="slide-note">Slide hỏi “How would we do the reformulation?” và không trả lời; GAV và LAV là câu trả lời thường gặp (xem Lenzerini, “Data Integration: A Theoretical Perspective”, PODS 2002).</p>
           </div>
@@ -3762,7 +3766,7 @@ html[data-mode="exam"] .nx{display:none!important}
             <div class="tbl-wrap"><table class="tbl">
               <tr><th></th><th>Kho dữ liệu (vật lý)</th><th>Tích hợp ảo</th></tr>
               <tr><td>Dữ liệu ở đâu</td><td>Chép về kho</td><td>Để nguyên tại nguồn</td></tr>
-              <tr><td>Độ mới</td><td>Theo chu kỳ nạp</td><td>Tươi tại lúc hỏi</td></tr>
+              <tr><td>Độ mới</td><td>Theo chu kỳ nạp</td><td>Như nguồn tại lúc hỏi, trừ phần lấy từ cache</td></tr>
               <tr><td>Tốc độ hỏi</td><td>Nhanh, đã tổng hợp sẵn</td><td>Phụ thuộc mạng và nguồn chậm nhất</td></tr>
               <tr><td>Chi phí chính</td><td>Làm sạch và chỗ chứa</td><td>Viết lại, tối ưu câu hỏi; bảo trì wrapper</td></tr>
             </table></div>
@@ -3816,7 +3820,7 @@ html[data-mode="exam"] .nx{display:none!important}
               <tr><td>Subnet</td><td>Process group</td><td>Gói một cụm processor thành thành phần mới, giao tiếp qua cổng</td></tr>
             </table></div>
             <dl class="terms">
-              <dt>Tính năng</dt><dd>Bảo đảm giao nhận · hàng đợi có ưu tiên · QoS theo luồng (trễ hay thông lượng, chịu mất hay không) · đẩy và kéo · giao diện kéo thả · template (NiFi 2 bỏ template XML, thay bằng định nghĩa luồng JSON) · bảo mật đa người dùng · mở rộng được, chạy cụm.</dd>
+              <dt>Tính năng</dt><dd>Bảo đảm giao nhận · hàng đợi có ưu tiên · QoS theo luồng (trễ hay thông lượng, chịu mất hay không) · data provenance · đẩy và kéo · khôi phục nhờ nhật ký cuộn (rolling log) ghi lịch sử chi tiết · giao diện kéo thả · template (NiFi 2 bỏ template XML, thay bằng định nghĩa luồng JSON) · bảo mật đa người dùng · mở rộng được, chạy cụm.</dd>
               <dt>Hệ sinh thái</dt><dd>Hơn 260 processor và 48 controller service có sẵn (số trong slide).</dd>
             </dl>
           </div>
@@ -3828,7 +3832,7 @@ html[data-mode="exam"] .nx{display:none!important}
       <header class="node-h"><span class="node-k">4.5</span><h3 class="node-t">Chất lượng dữ liệu</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll">
-          <svg viewBox="0 0 760 270" role="img" aria-label="Bảng khách hàng và bảng địa chỉ có đánh dấu lỗi, mỗi lỗi kèm nhãn của slide: uniqueness là trùng mã khách, representation là tên viết hai kiểu, incorrect value là ngày sinh không có thật và tên nữ mà giới tính nam, missing value là số điện thoại giả, ref. integrity là mã bưu chính không có trong bảng địa chỉ, duplicates và contradictions là hai dòng cùng một người nhưng tuổi lệch, typo là lỗi chính tả, incorrect value là tên nước đặt vào cột nơi chốn">
+          <svg viewBox="0 0 760 290" role="img" aria-label="Bảng khách hàng và bảng địa chỉ có đánh dấu lỗi, mỗi lỗi kèm nhãn của slide: uniqueness là trùng mã khách, representation là tên viết hai kiểu, incorrect value là ngày sinh không có thật và tên nữ mà giới tính nam, missing value là số điện thoại giả, ref. integrity là mã bưu chính không có trong bảng địa chỉ, duplicates là dòng 1 và dòng 3 cùng một người, contradictions là cùng ngày sinh mà tuổi ghi 37 ở dòng 1 và 27 ở dòng 3, typo là lỗi chính tả, incorrect value là tên nước đặt vào cột nơi chốn">
             <text x="20" y="22" class="t-b t-acc">CUST</text>
             <g>
               <rect x="20" y="30" width="520" height="24" class="f-sunk"/>
@@ -3849,6 +3853,7 @@ html[data-mode="exam"] .nx{display:none!important}
             <ellipse cx="350" cy="92" rx="16" ry="11" class="f-none s-c1" stroke-width="1.6"/>
             <ellipse cx="425" cy="68" rx="44" ry="11" class="f-none s-c1" stroke-width="1.6"/>
             <ellipse cx="505" cy="92" rx="28" ry="11" class="f-none s-c1" stroke-width="1.6"/>
+            <ellipse cx="265" cy="66" rx="74" ry="11" class="f-none s-c1" stroke-width="1.6"/>
             <text x="560" y="40" class="t-m t-acc" font-weight="600">① Uniqueness</text>
             <text x="574" y="55" class="t-m">trùng khoá CNr 1234</text>
             <text x="560" y="72" class="t-m t-acc" font-weight="600">② Representation</text>
@@ -3861,8 +3866,10 @@ html[data-mode="exam"] .nx{display:none!important}
             <text x="574" y="183" class="t-m">999999999 giả làm giá trị</text>
             <text x="560" y="200" class="t-m t-acc" font-weight="600">⑥ Ref. integrity</text>
             <text x="574" y="215" class="t-m">55555 không có ở ADDRESS</text>
-            <text x="560" y="232" class="t-m t-acc" font-weight="600">⑦ Duplicates + Contradictions</text>
-            <text x="574" y="247" class="t-m">hai dòng đỏ: tuổi 37 và 27</text>
+            <text x="560" y="232" class="t-m t-acc" font-weight="600">⑦ Duplicates</text>
+            <text x="574" y="247" class="t-m">dòng 1 và 3 (tô đỏ): một người</text>
+            <text x="560" y="264" class="t-m t-acc" font-weight="600">⑧ Contradictions</text>
+            <text x="574" y="279" class="t-m">cùng ngày sinh, tuổi 37 và 27</text>
             <text x="20" y="160" class="t-b t-acc">ADDRESS</text>
             <rect x="20" y="168" width="200" height="24" class="f-sunk"/>
             <text x="60" y="185" class="t-m t-c" font-weight="600">ZIP</text><text x="150" y="185" class="t-m t-c" font-weight="600">Place</text>
@@ -3871,8 +3878,8 @@ html[data-mode="exam"] .nx{display:none!important}
             <text x="60" y="257" class="t-m t-c t-mono">1024</text><text x="150" y="257" class="t-m t-c">Portugal</text>
             <ellipse cx="150" cy="229" rx="34" ry="11" class="f-none s-c1" stroke-width="1.6"/>
             <ellipse cx="150" cy="253" rx="38" ry="11" class="f-none s-c1" stroke-width="1.6"/>
-            <text x="240" y="233" class="t-m"><tspan class="t-acc" font-weight="600">⑧ Typo</tspan>: lỗi chính tả</text>
-            <text x="240" y="257" class="t-m"><tspan class="t-acc" font-weight="600">⑨ Incorrect value</tspan>: Portugal là nước, không phải nơi</text>
+            <text x="240" y="233" class="t-m"><tspan class="t-acc" font-weight="600">⑨ Typo</tspan>: lỗi chính tả</text>
+            <text x="240" y="257" class="t-m"><tspan class="t-acc" font-weight="600">⑩ Incorrect value</tspan>: Portugal là nước, không phải nơi</text>
           </svg>
         </div><figcaption>Dữ liệu ví dụ kiểu bảng khách hàng ở Bồ Đào Nha; vòng tròn đánh dấu chỗ lỗi; chữ đậm là nhãn loại lỗi trong slide, đề thi hay hỏi theo các nhãn này.</figcaption></figure>
         <p>Dữ liệu thật thường thiếu, nhiễu (lỗi hay ngoại lai), mâu thuẫn (vd vi phạm phụ thuộc hàm: một mã bưu chính ứng với hai nơi) và trùng. Chất lượng đo theo sáu chiều (đủ, hợp lệ, chính xác, nhất quán, toàn vẹn, kịp thời); lỗi xếp theo năm mức, từ giá trị, cột, bản ghi, quan hệ tới nhiều bảng. Mức là phạm vi phải nhìn để thấy lỗi: một giá trị, cả cột, một dòng, nhiều dòng của một bảng, hay nhiều bảng.</p>
@@ -4018,6 +4025,7 @@ html[data-mode="exam"] .nx{display:none!important}
               <div class="card acc"><b>Rút gọn dữ liệu</b><ul><li>Giảm chiều: chọn đặc trưng (vd giải thuật di truyền) hoặc trích đặc trưng, vd PCA (phân tích thành phần chính, xem <a href="#b4-pca">5.1.8</a>).</li><li>Nén: biểu diễn gọn hơn, có hoặc không mất mát (vd mã hoá từ điển đổi chữ thành số nguyên; wavelet, PCA).</li><li>Phân cụm: thay nhóm điểm bằng đại diện (phân cụm ở <a href="#b4-phan-cum">5.1.7</a>).</li><li>Rời rạc hoá: liên tục thành hạng mục, vd tuổi trong [0, 12) → 1, [12, 25) → 2.</li></ul></div>
             </div>
             <p class="slide-note">Ví dụ rời rạc hoá trong slide ghi [0, 12] và [12, 25], chồng nhau ở 12; ở đây dùng khoảng nửa mở.</p>
+            <p class="slide-note">Slide xếp thêm “attribute (feature) engineering” và “data wrapping” vào rút gọn, không giải thích. “Data wrapping” không phải thuật ngữ thông dụng; có lẽ ý là chọn đặc trưng kiểu wrapper (thử tập con đặc trưng bằng chính mô hình, xem <a href="#b5-chon">5.2.8</a>).</p>
             <p class="slide-note">Slide ghi nén là “đổi chữ thành số”. Đổi chữ thành số nói chung là mã hoá thuộc tính (xem <a href="#b5-ma-hoa">5.2.4</a>) và có thể làm dữ liệu to ra (one-hot); nó chỉ là nén khi dữ liệu nhỏ đi.</p>
           </div>
         </details>
@@ -4052,7 +4060,7 @@ html[data-mode="exam"] .nx{display:none!important}
                 <text x="20" y="208" class="t-m">Ô 250 so với kỳ vọng 90 đóng góp nhiều nhất: người thích viễn tưởng chơi cờ nhiều hơn hẳn mức “độc lập”.</text>
               </svg>
             </div><figcaption>Số trong ngoặc: số đếm kỳ vọng nếu hai biến độc lập.</figcaption></figure>
-            <p>Với 1 bậc tự do, 507,93 vượt xa ngưỡng 10,83 (mức 0,001), nên hai biến không độc lập. χ² lớn chưa nói liên hệ mạnh: nhân đôi mọi ô thì χ² gấp đôi dù quan hệ y hệt. Độ mạnh đo bằng Cramér's V = √(χ²/(N·(min(số hàng, số cột) − 1))) = √(507,93/1500) ≈ 0,58: liên hệ khá mạnh (với bảng 2×2, trên 0,5 thường coi là mạnh), nhưng chưa tới mức một cột thay được cột kia (trong 450 người thích viễn tưởng, chỉ 250 người, 56%, chơi cờ).</p>
+            <p>Bảng r × c có (r − 1)(c − 1) bậc tự do; bảng 2×2 này có 1. Với 1 bậc tự do, 507,93 vượt xa ngưỡng 10,83 (mức 0,001), nên hai biến không độc lập. χ² lớn chưa nói liên hệ mạnh: nhân đôi mọi ô thì χ² gấp đôi dù quan hệ y hệt. Độ mạnh đo bằng Cramér's V = √(χ²/(N·(min(số hàng, số cột) − 1))) = √(507,93/1500) ≈ 0,58: liên hệ khá mạnh (với bảng 2×2, trên 0,5 thường coi là mạnh), nhưng chưa tới mức một cột thay được cột kia (trong 450 người thích viễn tưởng, chỉ 250 người, 56%, chơi cờ).</p>
           </div>
         </details>
         <p>r = 0 chỉ là không có tương quan tuyến tính, chưa phải độc lập; và tương quan không phải nhân quả.</p>
@@ -4071,14 +4079,14 @@ html[data-mode="exam"] .nx{display:none!important}
 
   </div>
   <div class="recap"><h3>Mang theo</h3><ul>
-    <li>Tích hợp: kho dữ liệu chép dữ liệu về qua ETL (nhanh hỏi, tốn làm sạch, chậm tươi); tích hợp ảo để dữ liệu tại nguồn qua mediator và wrapper (tươi, khó tối ưu).</li>
+    <li>Tích hợp: kho dữ liệu chép dữ liệu về qua ETL (nhanh hỏi, tốn làm sạch, chậm tươi); tích hợp ảo để dữ liệu tại nguồn qua mediator và wrapper (tươi như nguồn lúc hỏi, khó tối ưu).</li>
     <li>NiFi: processor nối qua connection-hàng đợi, FlowFile đi qua, provenance ghi lại từng bước.</li>
-    <li>Chất lượng dữ liệu có sáu chiều; lỗi xếp theo năm mức từ giá trị tới nhiều bảng, và sửa theo đúng thứ tự ấy.</li>
+    <li>Slide đo chất lượng dữ liệu theo sáu chiều; lỗi xếp theo năm mức từ giá trị tới nhiều bảng, và sửa theo đúng thứ tự ấy.</li>
     <li>Thiếu: điền trung bình, theo lớp (không dùng khi huấn luyện mô hình đoán chính nhãn ấy) hay bằng mô hình; nhiễu: chia thùng, phân cụm, hồi quy.</li>
     <li>Chuẩn hoá min-max, z-score, decimal scaling, đều tuyến tính nên giữ hình dạng phân phối và bị ngoại lai kéo; rút gọn bằng giảm chiều, nén, phân cụm, rời rạc hoá.</li>
   </ul></div>
   <div class="quiz-list">
-    <details class="quiz"><summary>Công ty có năm hệ thống nguồn đổi dữ liệu liên tục, người dùng cần số liệu tươi theo giờ và ít câu hỏi lặp lại. Chọn kho dữ liệu hay tích hợp ảo? Vì sao?</summary><div>Tích hợp ảo: dữ liệu để tại nguồn nên câu trả lời luôn tươi, không phải nạp lại theo chu kỳ, không tốn chỗ chứa mọi thứ. Đổi lại phải chịu tốc độ của nguồn chậm nhất và chi phí viết lại câu hỏi. Nếu câu hỏi phân tích nặng và lặp nhiều, kho dữ liệu sẽ hợp hơn.</div></details>
+    <details class="quiz"><summary>Công ty có năm hệ thống nguồn đổi dữ liệu liên tục, người dùng cần số liệu tươi theo giờ và ít câu hỏi lặp lại. Chọn kho dữ liệu hay tích hợp ảo? Vì sao?</summary><div>Tích hợp ảo: dữ liệu để tại nguồn nên câu trả lời tươi như nguồn tại lúc hỏi (trừ phần lấy từ cache), không phải nạp lại theo chu kỳ, không tốn chỗ chứa mọi thứ. Đổi lại phải chịu tốc độ của nguồn chậm nhất và chi phí viết lại câu hỏi. Nếu câu hỏi phân tích nặng và lặp nhiều, kho dữ liệu sẽ hợp hơn.</div></details>
     <details class="quiz"><summary>Cột lương có một giá trị 1 tỷ giữa hàng nghìn giá trị cỡ chục triệu. Chuẩn hoá min-max cho ra gì, z-score có cứu được không?</summary><div>Min-max dựa vào đúng hai điểm cực trị: max = 1 tỷ nên mọi giá trị khác dồn vào khoảng [0; 0,1], gần như không phân biệt được. Z-score cũng là biến đổi tuyến tính, μ và σ cũng bị ngoại lai kéo lên, nên không xoá được ảnh hưởng ấy. Phải xử lý ngoại lai trước: kiểm tra và sửa, hoặc cắt ngưỡng (giá trị vượt một mức thì đặt bằng mức ấy). Cũng có thể co giãn theo trung vị và IQR, (v − trung vị)/IQR, ít bị ngoại lai kéo hơn (IQR = Q3 − Q1, khoảng tứ phân vị, xem <a href="#b4-mot-bien">5.1.5</a>).</div></details>
     <details class="quiz"><summary>Bản ghi (2765-175, Estoril) và (2765-175, Oeiras) là lỗi ở mức nào? Cách phát hiện?</summary><div>Mức quan hệ: vi phạm phụ thuộc hàm zip → place (một mã bưu chính phải ứng với một nơi). Phát hiện bằng cách gom theo zip và đếm số place khác nhau; sửa theo nguồn tham chiếu ngoài như danh mục bưu chính.</div></details>
   </div>
@@ -4161,6 +4169,7 @@ html[data-mode="exam"] .nx{display:none!important}
               <div class="card"><b>Vì sao phải làm</b>Bắt lỗi · thấy mẫu · phát hiện vi phạm giả định thống kê · nảy giả thuyết. Bỏ qua thì gặp rắc rối về sau.</div>
               <div class="card"><b>Bộ công cụ</b>Thống kê tóm tắt · trực quan hoá · phân cụm và phát hiện bất thường · giảm chiều.</div>
             </div>
+            <p>Kỹ thuật đồ hoạ slide liệt kê: scatter plot, <span class="term" data-vi="biểu đồ vẽ bằng ký tự, vd stem-and-leaf">character plot</span>, box plot, histogram, probability plot, <span class="term" data-vi="biểu đồ phần dư: sai số của mô hình theo x hay theo giá trị dự đoán, để kiểm giả định">residual plot</span>, <span class="term" data-vi="biểu đồ trung bình từng nhóm, để xem vị trí có dịch giữa các nhóm không">mean plot</span>. Phụ lục thêm lag plot (<a href="#b4-quan-he">5.1.6</a>) và <span class="term" data-vi="biểu đồ khối: so các mức của yếu tố chính trong từng khối của yếu tố phụ">block plot</span>.</p>
             <p class="muted">Câu hỏi EDA điển hình: giá trị tiêu biểu là bao nhiêu, bất định quanh nó ra sao, phân phối nào khớp, yếu tố nào có ảnh hưởng, có tách được tín hiệu khỏi nhiễu không, có ngoại lai không.</p>
           </div>
         </details>
@@ -4256,6 +4265,7 @@ html[data-mode="exam"] .nx{display:none!important}
           <div class="more-body">
             <dl class="terms">
               <dt>Phương sai</dt><dd>Tổng thể: trung bình các bình phương độ lệch, <code>σ² = Σ(xᵢ − μ)² / n</code>. Mẫu: chia n − 1 thay cho n, <code>s² = Σ(xᵢ − x̄)² / (n − 1)</code>. Chia n − 1 vì x̄ tính từ chính mẫu nên tổng bình phương độ lệch quanh x̄ luôn ≤ tổng quanh μ thật (x̄ là điểm làm tổng ấy nhỏ nhất); chia n − 1 bù lại, cho ước lượng không chệch của σ² (hiệu chỉnh Bessel). pandas mặc định chia n − 1, numpy mặc định chia n; demo z-score ở <a href="#b3-tien-xu-ly">4.7</a> dùng σ tổng thể.</dd>
+              <dt>Cộng, nhân hằng số</dt><dd>Cộng c vào mọi giá trị: trung bình tăng c, độ lệch chuẩn giữ nguyên. Nhân mọi giá trị với a: trung bình nhân a, độ lệch chuẩn nhân |a|, phương sai nhân a². Vì vậy đổi đơn vị (°C sang °F, mét sang centimét) chỉ đổi thang, không đổi hình dạng phân phối.</dd>
             </dl>
           </div>
         </details>
@@ -4314,7 +4324,7 @@ html[data-mode="exam"] .nx{display:none!important}
             <p class="slide-note">Chữ ở slide 26 nói box plot hiện giá trị nhỏ nhất và lớn nhất; hình cùng slide và hình trên dùng quy ước Tukey: râu dừng ở giá trị xa nhất còn trong rào 1,5·IQR, điểm ngoài rào vẽ riêng.</p>
           </div>
         </details>
-        <p>Run sequence hợp dữ liệu theo thời gian, bar chart hợp biến phân loại, histogram và box plot hợp phân phối biến số, Q-Q plot so dữ liệu với phân phối chuẩn.</p>
+        <p>Run sequence hợp dữ liệu theo thời gian, bar chart hợp biến phân loại, histogram và box plot hợp phân phối biến số, Q-Q plot so dữ liệu với một phân phối lý thuyết (ở đây là phân phối chuẩn).</p>
         <details class="more">
           <summary>Các biểu đồ ấy trông ra sao, trả lời gì; histogram có mấy dạng?</summary>
           <div class="more-body">
@@ -4428,7 +4438,7 @@ html[data-mode="exam"] .nx{display:none!important}
     <rect x="373" y="64.1" width="26" height="27.9" class="f-acc" stroke-width="1" style="stroke:var(--surface)"/>
     <rect x="399" y="80.8" width="26" height="11.2" class="f-acc" stroke-width="1" style="stroke:var(--surface)"/>
     <rect x="425" y="87.7" width="26" height="4.3" class="f-acc" stroke-width="1" style="stroke:var(--surface)"/>
-    <text x="500" y="16" class="t-b t-acc">Chữ U (hai đỉnh)</text>
+    <text x="500" y="16" class="t-b t-acc">Chữ U (dồn hai biên)</text>
     <line x1="500" y1="92" x2="700" y2="92" class="s-line"/>
     <rect x="509" y="30" width="26" height="62" class="f-acc" stroke-width="1" style="stroke:var(--surface)"/>
     <rect x="535" y="69.7" width="26" height="22.3" class="f-acc" stroke-width="1" style="stroke:var(--surface)"/>
@@ -4465,7 +4475,7 @@ html[data-mode="exam"] .nx{display:none!important}
     <rect x="639" y="156.8" width="26" height="37.2" class="f-acc" stroke-width="1" style="stroke:var(--surface)"/>
     <rect x="665" y="132" width="26" height="62" class="f-acc" stroke-width="1" style="stroke:var(--surface)"/>
     </svg>
-            </div><figcaption>Sáu dạng histogram hay gặp, số liệu tự đặt. Hai đỉnh (như chữ U) thường cho thấy dữ liệu trộn từ hai nhóm khác nhau.</figcaption></figure>
+            </div><figcaption>Sáu dạng histogram hay gặp, số liệu tự đặt. Chữ U dồn về hai biên hay gặp khi giá trị bị chặn hai đầu hoặc ý kiến phân cực; còn hai đỉnh tách rời nằm bên trong miền giá trị thường gợi ý dữ liệu trộn từ hai nhóm.</figcaption></figure>
             <p>Bài 9 học cách chọn và vẽ đúng các biểu đồ này: <a href="#b8-mot-phan-phoi">một phân phối</a> và <a href="#b8-nhieu-phan-phoi">so nhiều phân phối</a>.</p>
           </div>
         </details>
@@ -6164,7 +6174,7 @@ html[data-mode="exam"] .nx{display:none!important}
             </div><figcaption>Dấu × là tâm. Bảng ③ là kết quả sau khi hội tụ; mũi tên nối tâm ban đầu với tâm cuối. Số liệu tự sinh.</figcaption></figure>
             <p>K-means cần: thước đo khoảng cách, số cụm k, và tâm khởi đầu. Kết quả là tâm cuối cùng và nhãn cụm của từng điểm; thường chạy nhiều lần với tâm khởi đầu khác nhau.</p>
             <p>K-means chọn tâm sao cho tổng bình phương khoảng cách Euclid từ mỗi điểm tới tâm cụm của nó (inertia) nhỏ nhất; thuật toán luôn hội tụ nhưng có thể chỉ tới một cực tiểu cục bộ. Chọn k: vẽ inertia theo k rồi tìm <span class="term" data-vi="chỗ gãy">elbow</span>, hoặc dùng hệ số silhouette. Co giãn các biến trước khi chạy, vì khoảng cách Euclid nhạy thang đo (xem <a href="#b5-co-gian">5.2.3</a>).</p>
-            <p>K-means chạy tốt trên số mẫu rất lớn, nhưng tiêu chí inertia giả định các cụm lồi, đẳng hướng (trải đều mọi hướng, gần tròn) và có độ phân tán tương đương. Cụm dài, cong hay lồng vào nhau thì k-means cắt sai; khi đó AHC liên kết single thường tách đúng hơn.</p>
+            <p>K-means chạy tốt trên số mẫu rất lớn, nhưng tiêu chí inertia giả định các cụm lồi, đẳng hướng (trải đều mọi hướng, gần tròn) và có độ phân tán tương đương. Cụm dài, cong hay lồng vào nhau thì k-means cắt sai; khi đó AHC liên kết single có thể tách đúng nếu các cụm tách rời rõ, nhưng dễ gộp nhầm khi một dải điểm nhiễu nối hai cụm (chaining).</p>
             <p class="slide-note">Hình luật liên kết ở slide 59 vẽ khoảng cách giữa hai tâm nhưng gọi là average; đó là centroid linkage. Slide ghi k-means cần một “thước đo khoảng cách”, nhưng k-means chuẩn (tâm là trung bình) gắn với bình phương khoảng cách Euclid; dùng thước đo khác thì cần biến thể như k-medoids.</p>
           </div>
         </details>
@@ -6310,6 +6320,7 @@ html[data-mode="exam"] .nx{display:none!important}
               <dt>Chọn k</dt><dd>Mỗi thành phần giữ một phần phương sai bằng trị riêng của nó chia tổng các trị riêng (<code>explained_variance_ratio_</code> trong scikit-learn). Chọn k nhỏ nhất sao cho phần giữ lại cộng dồn đạt mức mong muốn, vd 95% (<code>PCA(n_components=0.95)</code>), hoặc nhìn scree plot: phương sai từng thành phần theo thứ tự, cắt ở chỗ đường gãy.</dd>
             </dl>
             <p class="muted">Trước PCA: trừ trung bình mỗi cột (bắt buộc), và co giãn nếu các cột khác đơn vị, nếu không biến có số lớn sẽ chiếm hướng chính.</p>
+            <p>PCA khác hồi quy tuyến tính dù cả hai đều vẽ một đường qua đám điểm: PCA không có biến mục tiêu, coi mọi biến như nhau và làm nhỏ khoảng cách vuông góc từ điểm tới đường; hồi quy đoán y từ x và làm nhỏ sai số theo chiều y.</p>
             <p>Bài 4 đã nhắc PCA như một cách rút gọn dữ liệu: xem <a href="#b3-tien-xu-ly">4.7</a>.</p>
           </div>
         </details>
@@ -7053,14 +7064,15 @@ html[data-mode="exam"] .nx{display:none!important}
         </details>
         <p>Card và cộng sự gọi mục đích ấy là <span class="term" data-vi="khuếch đại nhận thức">amplify cognition</span>.</p>
         <details class="more">
-          <summary>Ba định nghĩa học thuật nói gì?</summary>
+          <summary>Các định nghĩa học thuật nói gì?</summary>
           <div class="more-body">
             <dl class="terms">
               <dt>McCormick và cộng sự, 1987</dt><dd>Chuyển cái ký hiệu thành cái hình học: con số trừu tượng thành hình khối.</dd>
               <dt>Bertin, 1967</dt><dd>Tìm "bộ nhớ nhân tạo" hợp nhất với cách tri giác tự nhiên của người: thiết kế theo cách mắt vốn đọc.</dd>
               <dt>Card, Mackinlay &amp; Shneiderman, 1999</dt><dd>Dùng biểu diễn trực quan của dữ liệu, có máy tính hỗ trợ và tương tác được, để amplify cognition.</dd>
+              <dt>Schroeder và cộng sự, 2002</dt><dd>Data visualization là lĩnh vực liên ngành về biểu diễn dữ liệu bằng đồ hoạ: biểu diễn tập dữ liệu có cấu trúc để lộ mẫu, xu hướng, hiểu biết cho việc ra quyết định; ví dụ biểu đồ, đồ thị, dashboard.</dd>
             </dl>
-            <p class="slide-note">Slide trích định nghĩa của Card và cộng sự thiếu cụm "computer-supported, interactive"; dòng trên dịch đủ.</p>
+            <p class="slide-note">Slide trích định nghĩa của Card và cộng sự thiếu cụm "computer-supported, interactive"; dòng trên dịch đủ. Slide ghi tên “Shroeder”; đúng là Schroeder.</p>
           </div>
         </details>
       </div>
@@ -7510,7 +7522,7 @@ html[data-mode="exam"] .nx{display:none!important}
             <dl class="terms">
               <dt>Nominal</dt><dd>Không có thứ tự; không phép toán số học nào có nghĩa, chỉ so được bằng hay khác. Nam/nữ, màu mắt, mẫu xe.</dd>
               <dt>Ordinal</dt><dd>Khoảng cách giữa các bậc không xác định. Về nhất, nhì, ba; {không, thấp, vừa, cao}.</dd>
-              <dt>Interval</dt><dd>Hiệu số đều trên cả thang (60→61 °F bằng 100→101 °F), nhưng không nhân chia được.</dd>
+              <dt>Interval</dt><dd>Hiệu số đều trên cả thang (60→61 °F bằng 100→101 °F), cộng trừ và lấy trung bình được, nhưng tỉ số giữa hai giá trị không có nghĩa (80 °F không “nóng gấp đôi” 40 °F).</dd>
               <dt>Ratio</dt><dd>Cả hiệu lẫn tỉ đều có nghĩa: 20 tuổi gấp đôi 10 tuổi như 80 gấp đôi 40. Kelvin là thang tỉ lệ; °C và °F là thang khoảng.</dd>
             </dl>
             <p>Phép tính ở đây là phép thống kê được dùng. Ví dụ biểu đồ: cột cho dữ liệu thứ bậc, histogram cho dữ liệu khoảng. Bốn mức đo chính là các <a href="#b4-bien">kiểu biến ở Bài 5.1</a> gọi theo Stevens: định danh là N, thứ bậc là O, biến số (liên tục hay rời rạc) là Q.</p>
@@ -7556,7 +7568,8 @@ html[data-mode="exam"] .nx{display:none!important}
             <ul>
               <li>Bertin: vị trí đồng thời cho ba quan hệ — giống/khác (A, B, C phân biệt được), thứ tự (B nằm giữa A và C), tỉ lệ (BC dài gấp đôi AB).</li>
               <li>Kích thước (dài, diện tích, thể tích) tốt cho so sánh 1D, 2D.</li>
-              <li>Bản đồ tô bảy, tám màu cầu vồng cho một biến liên tục là ví dụ xấu: <span class="term" data-vi="sắc màu: đỏ, lục, lam…, khác với độ sáng">hue</span> không có thứ tự, mắt không đọc ra lớn hay nhỏ.</li>
+              <li>Bản đồ 13 lớp màu ở slide là ví dụ xấu (“Not good”): quá nhiều màu khó phân biệt và khó dò chú giải, và <span class="term" data-vi="sắc màu: đỏ, lục, lam…, khác với độ sáng">hue</span> không có thứ tự nên mắt không đọc ra lớp nào lớn hơn. Slide khuyên giới hạn số màu.</li>
+              <li>Giá trị có mốc giữa và hai chiều (lãi và lỗ, tương quan từ −1 tới +1) thì ghép hue cho dấu với độ sáng cho độ lớn, như Map of the Market ở <a href="#b7-giai-phau">7.4</a>: đó là thang <span class="term" data-vi="thang phân kỳ: hai thang tuần tự ghép tại một màu trung tính">diverging</span>, học kỹ ở <a href="#b8-thang-mau">9.2</a>.</li>
             </ul>
             <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 600 150" role="img" aria-label="Dãy năm ô độ sáng tăng dần được cảm nhận là có thứ tự; dãy năm ô màu sắc khác nhau không có thứ tự tự nhiên">
               <text x="20" y="24" class="t-b">Độ sáng: mắt tự xếp thứ tự</text>
@@ -7587,7 +7600,7 @@ html[data-mode="exam"] .nx{display:none!important}
           <path d="M40 120 C90 110 120 130 160 118 C200 108 230 80 290 50" class="f-none s-c2" stroke-width="2.5"/>
           <path d="M40 135 C90 140 120 150 160 140 C200 128 240 110 290 90" class="f-none s-c1" stroke-width="2.5"/>
           <text x="295" y="54" class="t-m">xuất</text><text x="295" y="94" class="t-m">nhập</text>
-          <text x="165" y="190" class="t-m t-c">x: năm (Q) · y: tiền (Q) · màu: xuất/nhập (N)</text>
+          <text x="165" y="190" class="t-m t-c">x: năm (Q) · y: tiền (Q) · màu đường: xuất/nhập (N)</text>
           <text x="520" y="20" class="t-h t-c">Map of the Market</text>
           <g class="s-surface" stroke-width="2">
             <rect x="380" y="32" width="150" height="80" class="f-good"/><rect x="530" y="32" width="90" height="50" class="f-bad" fill-opacity="0.55"/><rect x="620" y="32" width="45" height="50" class="f-good" fill-opacity="0.45"/>
@@ -7603,7 +7616,7 @@ html[data-mode="exam"] .nx{display:none!important}
           <div class="more-body">
             <div class="tbl-wrap"><table class="tbl">
               <tr><th>Hình</th><th>Mark</th><th>Kênh → thuộc tính (kiểu)</th></tr>
-              <tr><td>Playfair 1786, xuất nhập khẩu Anh – Đan Mạch, Na Uy</td><td>đường, vùng</td><td>x → năm (Q); y → tiền (Q); nhãn trên đường → xuất hay nhập (N); vùng giữa hai đường: độ cao → cán cân thương mại (Q), màu → cán cân có lợi hay bất lợi cho Anh (N)</td></tr>
+              <tr><td>Playfair 1786, xuất nhập khẩu Anh – Đan Mạch, Na Uy</td><td>đường, vùng</td><td>x → năm (Q); y → tiền (Q); màu đường (kèm nhãn) → xuất hay nhập (N), như slide; vùng giữa hai đường: độ cao → cán cân thương mại (Q), màu vùng → cán cân có lợi hay bất lợi cho Anh (N)</td></tr>
               <tr><td>Wattenberg, Map of the Market</td><td>vùng (hình chữ nhật)</td><td>diện tích → vốn hoá (Q); vị trí → ngành (N), vốn hoá (Q); hue → lãi/lỗ (N); độ đậm → mức lãi lỗ (Q)</td></tr>
               <tr><td>Minard 1869</td><td>đường, có độ rộng mang quân số</td><td>x, y → kinh độ, vĩ độ (Q); độ rộng → quân số (Q); màu → đi/về (N); biểu đồ dưới: y → nhiệt độ (Q), x → kinh độ (Q) / thời gian (O)</td></tr>
             </table></div>
@@ -7785,7 +7798,7 @@ html[data-mode="exam"] .nx{display:none!important}
             <ul>
               <li>Với Q: vị trí &gt; độ dài &gt; góc &gt; độ dốc &gt; diện tích &gt; thể tích &gt; độ sáng &gt; độ bão hoà &gt; hue, rồi kết cấu, nối, chứa, hình dạng.</li>
               <li>Density của Mackinlay là <span class="term" data-vi="độ sáng">value</span> của Bertin: hạng 7 với Q, hạng 2 với O, hạng 6 với N.</li>
-              <li>Munzner chia kênh thành hai nhóm: kênh độ lớn (magnitude: vị trí, độ dài, góc, diện tích, độ sáng, độ bão hoà, độ cong, thể tích) và kênh định danh (identity: vùng không gian, hue, chuyển động, hình dạng).</li>
+              <li>Munzner (2014), bảng trên slide tr. 26 của bài này, chia kênh thành hai nhóm. Kênh độ lớn (magnitude) cho thuộc tính có thứ tự, từ tốt tới kém: vị trí trên thang chung, vị trí trên thang không thẳng hàng, độ dài, độ nghiêng/góc, diện tích, độ sâu (vị trí 3D), độ sáng ngang độ bão hoà, độ cong ngang thể tích. Kênh định danh (identity) cho thuộc tính phân loại: vùng không gian, hue, chuyển động, hình dạng. Hình ở <a href="#b13-xep-hang">8.4</a> vẽ lại cột kênh độ lớn.</li>
             </ul>
           </div>
         </details>
@@ -7794,7 +7807,7 @@ html[data-mode="exam"] .nx{display:none!important}
           <summary>Cleveland và McGill xếp sáu bậc nào, và thực sự kiểm những gì?</summary>
           <div class="more-body">
             <p>Cleveland và McGill (1984) xếp độ chính xác khi đọc giá trị thành sáu bậc: (1) vị trí trên thang chung, (2) vị trí trên các thang cùng loại nhưng không thẳng hàng, (3) độ dài, hướng, góc, (4) diện tích, (5) thể tích, độ cong, (6) đổ bóng, độ bão hoà màu. Thứ tự này là giả thuyết; hai thí nghiệm của họ chỉ kiểm vị trí, độ dài và góc (biểu đồ cột và biểu đồ tròn).</p>
-            <p class="slide-note">Bộ slide dạy phần này ở bài riêng, Graphical Perception (<a href="#b13">Bài 8</a>); <a href="#b13-xep-hang">8.4</a> vẽ lại bảng xếp hạng của Munzner trên slide ấy.</p>
+            <p class="slide-note">Slide bài này đưa bảng của Mackinlay (hình trên) và bảng của Munzner (tr. 26); sáu bậc của Cleveland và McGill được dạy ở bài Graphical Perception (<a href="#b13">Bài 8</a>), vẽ cạnh bảng Munzner ở <a href="#b13-xep-hang">8.4</a>.</p>
           </div>
         </details>
       </div>
@@ -7836,7 +7849,7 @@ html[data-mode="exam"] .nx{display:none!important}
     <article class="node" id="b7-tieu-chi">
       <header class="node-h"><span class="node-k">7.8</span><h3 class="node-t">Tiêu chí thiết kế của Mackinlay</h3></header>
       <div class="node-body">
-        <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 300" role="img" aria-label="Hai ví dụ vi phạm tính biểu đạt: biểu đồ cột cho quốc tịch xe khiến độ dài bị đọc thành số lượng; một trục chấm điểm duy nhất làm chồng các thuộc tính lên nhau. Bên dưới là luồng thuật toán APT">
+        <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 300" role="img" aria-label="Hai ví dụ vi phạm tính biểu đạt: biểu đồ cột cho quốc tịch xe khiến độ dài bị đọc thành số lượng; một trục chấm điểm duy nhất làm các xe trùng giá trị chồng chấm lên nhau và giấu quan hệ giữa các thuộc tính. Bên dưới là luồng thuật toán APT">
           <text x="170" y="20" class="t-h t-c">Nói điều dữ liệu không có</text>
           <g class="t-m t-e"><text x="80" y="46">Accord</text><text x="80" y="68">Civic</text><text x="80" y="90">Golf</text><text x="80" y="112">Volvo</text><text x="80" y="134">Mustang</text></g>
           <g class="f-bad" fill-opacity="0.7"><rect x="88" y="36" width="150" height="14"/><rect x="88" y="58" width="150" height="14"/><rect x="88" y="80" width="200" height="14"/><rect x="88" y="102" width="250" height="14"/><rect x="88" y="124" width="60" height="14"/></g>
@@ -7845,9 +7858,11 @@ html[data-mode="exam"] .nx{display:none!important}
           <text x="530" y="20" class="t-h t-c">Không nói hết sự thật</text>
           <line x1="400" y1="80" x2="680" y2="80" class="s-ink" stroke-width="1"/>
           <g fill-opacity="0.6"><circle cx="420" cy="80" r="5" class="f-c1"/><circle cx="440" cy="80" r="5" class="f-c2"/><circle cx="455" cy="80" r="5" class="f-c1"/><circle cx="470" cy="80" r="5" class="f-c3"/><circle cx="500" cy="80" r="5" class="f-c2"/><circle cx="512" cy="80" r="5" class="f-c3"/><circle cx="540" cy="80" r="5" class="f-c1"/><circle cx="560" cy="80" r="5" class="f-c2"/><circle cx="590" cy="80" r="5" class="f-c3"/><circle cx="610" cy="80" r="5" class="f-c1"/><circle cx="640" cy="80" r="5" class="f-c3"/><circle cx="660" cy="80" r="5" class="f-c2"/></g>
-          <text x="540" y="110" class="t-m t-c">nhiều thuộc tính dồn chung một trục:</text>
-          <text x="540" y="126" class="t-m t-c">quan hệ giữa chúng không hiện ra</text>
-          <text x="540" y="148" class="t-m t-c t-good">chữa: mỗi nhóm một hàng riêng</text>
+          <circle cx="593" cy="80" r="5" class="f-c1" fill-opacity="0.6"/>
+          <text x="540" y="106" class="t-m t-c">mọi xe dồn chung một trục: xe trùng</text>
+          <text x="540" y="122" class="t-m t-c">giá trị thì chấm chồng lên nhau, và</text>
+          <text x="540" y="138" class="t-m t-c">quan hệ giữa các thuộc tính không hiện ra</text>
+          <text x="540" y="164" class="t-m t-c t-good">chữa: mỗi nhóm một hàng riêng</text>
           <line x1="20" y1="190" x2="680" y2="190" class="s-line" stroke-width="1"/>
           <text x="20" y="212" class="t-b">APT (A Presentation Tool), Mackinlay 1986</text>
           <g>
@@ -7980,13 +7995,13 @@ html[data-mode="exam"] .nx{display:none!important}
     <article class="node" id="b13-weber">
       <header class="node-h"><span class="node-k">8.2</span><h3 class="node-t">Phát hiện khác biệt: JND và luật Weber</h3></header>
       <div class="node-body">
-        <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 230" role="img" aria-label="Trái: hai cặp ô xám, cặp trên mức xám 128 và 144 chênh 16, cặp dưới 138 và 134 chênh 4. Phải: đồ thị luật Weber, ngưỡng khác biệt tăng tỉ lệ thuận với cường độ nền">
+        <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 230" role="img" aria-label="Trái: hai cặp ô xám, cặp trên mức xám 128 và 144 chênh 16, cặp dưới 134 và 138 chênh 4. Phải: đồ thị luật Weber, ngưỡng khác biệt tăng tỉ lệ thuận với cường độ nền">
           <text x="30" y="24" class="t-b">Hai cặp ô xám, số là mức xám RGB 0 – 255</text>
-          <rect x="30" y="40" width="60" height="60" class="f-ink" fill-opacity="0.498"/><rect x="110" y="40" width="60" height="60" class="f-ink" fill-opacity="0.435"/>
+          <rect x="30" y="40" width="60" height="60" class="f-g128"/><rect x="110" y="40" width="60" height="60" class="f-g144"/>
           <text x="60" y="118" class="t-m t-c t-mono">A 128</text><text x="140" y="118" class="t-m t-c t-mono">B 144</text>
           <text x="190" y="66" class="t-m">chênh 16:</text><text x="190" y="84" class="t-m">thấy ngay</text>
-          <rect x="30" y="136" width="60" height="60" class="f-ink" fill-opacity="0.459"/><rect x="110" y="136" width="60" height="60" class="f-ink" fill-opacity="0.475"/>
-          <text x="60" y="214" class="t-m t-c t-mono">A 138</text><text x="140" y="214" class="t-m t-c t-mono">B 134</text>
+          <rect x="30" y="136" width="60" height="60" class="f-g134"/><rect x="110" y="136" width="60" height="60" class="f-g138"/>
+          <text x="60" y="214" class="t-m t-c t-mono">A 134</text><text x="140" y="214" class="t-m t-c t-mono">B 138</text>
           <text x="190" y="162" class="t-m">chênh 4:</text><text x="190" y="180" class="t-m">khó thấy hơn</text><text x="190" y="196" class="t-m">(minh hoạ)</text>
           <line x1="400" y1="200" x2="670" y2="200" class="s-ink" stroke-width="1.5"/>
           <line x1="400" y1="200" x2="400" y2="40" class="s-ink" stroke-width="1.5"/>
@@ -8002,7 +8017,7 @@ html[data-mode="exam"] .nx{display:none!important}
         <details class="more">
           <summary>Công thức trên slide là của Weber hay Fechner; vì sao cặp 134 và 138 khó thấy hơn cặp 128 và 144?</summary>
           <div class="more-body">
-            <p>Ở cặp dưới, hiệu chỉ 4 trên nền quanh 136, tức khoảng 3% theo mức RGB; cặp trên chênh 16, khoảng 12%. Hiệu nhỏ hơn thì khó thấy hơn, đó là ý của ví dụ. Đừng đọc số như ngưỡng đo được: mức RGB mã hoá gamma nên không tỉ lệ với độ chói (134 và 138 lệch nhau khoảng 7% độ chói), và ngưỡng đo trong phòng thí nghiệm với hai ô sát nhau chỉ cỡ 1–2%. Fechner lấy luật Weber làm vi phân dp = k·dS/S rồi tích phân ra p = k·ln(S/S₀): cảm nhận tăng theo logarit của cường độ. Hệ quả thiết kế: hai giá trị mã hoá bằng độ sáng phải cách nhau đủ xa thì mới đọc được là khác.</p>
+            <p>Ở cặp dưới, hiệu chỉ 4 trên nền quanh 136, tức khoảng 3% theo mức RGB; cặp trên chênh 16, khoảng 12%. Hiệu nhỏ hơn thì khó thấy hơn, đó là ý của ví dụ. Đừng đọc số như ngưỡng đo được: mức RGB mã hoá gamma, gần với độ sáng cảm nhận hơn là với cường độ vật lý, nên không tỉ lệ với độ chói (134 và 138 lệch nhau khoảng 7% độ chói), và ngưỡng đo trong phòng thí nghiệm với hai ô sát nhau chỉ cỡ 1–2%. Fechner lấy luật Weber làm vi phân dp = k·dS/S rồi tích phân ra p = k·ln(S/S₀): cảm nhận tăng theo logarit của cường độ. Hệ quả thiết kế: hai giá trị mã hoá bằng độ sáng phải cách nhau đủ xa thì mới đọc được là khác.</p>
             <p class="slide-note">Slide ghi công thức dp = k·dS/S dưới tên "Weber's Law". Dạng ấy là bước Fechner (1860) dựng từ luật Weber; luật Weber chính nó là ΔS/S = k. Dạng logarit của Fechner nay thường được thay bằng luật lũy thừa của Stevens ở mục sau.</p>
           </div>
         </details>
@@ -8043,11 +8058,11 @@ html[data-mode="exam"] .nx{display:none!important}
           <text x="566" y="208" class="t-m">p = 1: không lệch</text>
           <text x="566" y="226" class="t-m">p &lt; 1: đọc nhỏ đi</text>
         </svg></div><figcaption>S = I^p vẽ thật với số mũ theo hình của Munzner (2014); số mũ đo bằng thực nghiệm.</figcaption></figure>
-        <p>Stevens đo được rằng độ lớn cảm nhận S tăng theo lũy thừa của cường độ vật lý I: S = k·I^p, với số mũ p riêng cho từng loại kích thích. Độ dài có p ≈ 1 nên đọc gần đúng; diện tích p ≈ 0,7 nên hình tròn to gấp đôi trông chỉ to hơn khoảng 1,6 lần; độ bão hoà p ≈ 1,7 thì ngược lại, bị phóng đại.</p>
+        <p>Stevens đo được rằng độ lớn cảm nhận S tăng theo lũy thừa của cường độ vật lý I: S = k·I^p, với số mũ p riêng cho từng loại kích thích. Độ dài có p ≈ 1 nên đọc gần đúng; diện tích (Stevens đo với hình vuông) có p ≈ 0,7 nên diện tích gấp đôi trông chỉ to hơn khoảng 1,6 lần, với hình tròn Flannery đo p ≈ 0,87, khoảng 1,8 lần; số nào thì diện tích vẫn bị đọc nhỏ. Độ bão hoà p ≈ 1,7 thì ngược lại, bị phóng đại.</p>
         <details class="more">
           <summary>Bảng số mũ; "dự đoán độ lệch, không phải độ chính xác" nghĩa là gì?</summary>
           <div class="more-body">
-            <p>Số 1,6 ở trên là 2^0,7 ≈ 1,62. Số mũ của Stevens (1957, 1975): độ dài đoạn thẳng 1,0; diện tích hình vuông 0,7; độ sáng 0,33 với vùng 5° trong tối và 0,5 với nguồn điểm; độ bão hoà đỏ 1,7; điện giật 3,5. Hình của Munzner dùng độ sáng 0,5 và độ sâu 0,67. Thể tích bị đọc nhỏ hơn cả diện tích; Munzner xếp nó cuối bảng kênh độ lớn.</p>
+            <p>Số 1,6 ở trên là 2^0,7 ≈ 1,62; số 1,8 là 2^0,87 ≈ 1,83. Số mũ của Stevens (1957, 1975): độ dài đoạn thẳng 1,0; diện tích hình vuông 0,7; độ sáng 0,33 với vùng 5° trong tối và 0,5 với nguồn điểm; độ bão hoà đỏ 1,7; điện giật 3,5. Hình của Munzner dùng độ sáng 0,5 và độ sâu 0,67. Thể tích bị đọc nhỏ hơn cả diện tích; Munzner xếp nó cuối bảng kênh độ lớn.</p>
             <p>Luật lũy thừa dự đoán <span class="term" data-vi="độ lệch có hệ thống">bias</span> của trung bình nhiều lần ước lượng, không nói mỗi lần đọc sai bao nhiêu: một kênh không lệch như độ dài vẫn có thể bị đọc lệch ngẫu nhiên. <span class="term" data-vi="độ chính xác">Accuracy</span> là chuyện của thí nghiệm Cleveland và McGill ở mục sau.</p>
           </div>
         </details>
@@ -8101,7 +8116,7 @@ html[data-mode="exam"] .nx{display:none!important}
             <text x="380" y="268">10. Thể tích (ngang 9)</text>
           </g>
         </svg></div><figcaption>Hai bảng cùng chiều: vị trí đứng đầu, diện tích và màu ở nửa dưới.</figcaption></figure>
-        <p>Cleveland và McGill (1984) cho người xem ước lượng "giá trị nhỏ bằng bao nhiêu phần trăm giá trị lớn" trên nhiều kiểu biểu đồ: so vị trí trên một thang chung chính xác nhất, rồi tới độ dài, góc, sau cùng là diện tích, thể tích, màu. Munzner (2014) gộp các kết quả ấy thành thứ hạng <span class="term" data-vi="kênh độ lớn">magnitude channel</span> dùng để mã hoá số; quy tắc rút ra là dữ liệu quan trọng nhất đặt lên vị trí.</p>
+        <p>Cleveland và McGill (1984) xếp sáu bậc độ chính xác khi đọc giá trị: vị trí trên một thang chung đứng đầu, rồi tới độ dài, góc, sau cùng là diện tích, thể tích, màu. Thí nghiệm của họ (người xem ước lượng "giá trị nhỏ bằng bao nhiêu phần trăm giá trị lớn") chỉ kiểm vị trí, độ dài, góc; các bậc dưới suy từ tài liệu tâm lý học. Munzner (2014) gộp các kết quả ấy thành thứ hạng <span class="term" data-vi="kênh độ lớn">magnitude channel</span> dùng để mã hoá số; quy tắc rút ra là dữ liệu quan trọng nhất đặt lên vị trí.</p>
         <details class="more">
           <summary>Họ thực sự đo gì; vì sao biểu đồ tròn khó đọc?</summary>
           <div class="more-body">
@@ -8132,7 +8147,7 @@ html[data-mode="exam"] .nx{display:none!important}
 <rect x="580" y="138.6" width="28" height="61.4" class="f-c2"/><text x="594" y="216" class="t-m t-c">G</text>
 <rect x="620" y="56.8" width="28" height="143.2" class="f-c2"/><text x="634" y="216" class="t-m t-c">H</text>
             </svg></div><figcaption>Cùng tám giá trị. Mảnh lớn thứ ba là mảnh nào? Biểu đồ cột cho câu trả lời ngay: F.</figcaption></figure>
-            <p>Hai thí nghiệm của họ chỉ kiểm vị trí, độ dài và góc: biểu đồ cột (vị trí trên thang chung, độ dài) và biểu đồ tròn so với cột (góc so với vị trí); sai số đo bằng log₂(|đoán − thật| + 1/8). Bậc diện tích, thể tích, màu là phần họ suy từ tài liệu tâm lý học. Heer và Bostock (2010) lặp lại thí nghiệm trên Mechanical Turk và ra cùng thứ tự.</p>
+            <p>Hai thí nghiệm ấy là biểu đồ cột (vị trí trên thang chung, độ dài) và biểu đồ tròn so với cột (góc so với vị trí); sai số đo bằng log₂(|đoán − thật| + 1/8). Heer và Bostock (2010) lặp lại thí nghiệm trên Mechanical Turk và ra cùng thứ tự.</p>
             <p>Biểu đồ tròn bắt mắt so góc và diện tích, hai kênh hạng thấp; các mảnh lại không chung đường gốc. Cột đặt các giá trị trên một thang chung nên so thứ hạng gần như tức thì. Munzner còn tách nhóm <span class="term" data-vi="kênh định danh">identity channel</span> cho dữ liệu N: vùng không gian, hue, chuyển động, hình dạng; xếp hạng ở đây chỉ áp cho dữ liệu số.</p>
             <p class="slide-note">Slide ghi nguồn "T. Munzer 2014"; tên đúng là Tamara Munzner, sách Visualization Analysis and Design (2014). Bảng xếp hạng đầy đủ hơn theo kiểu dữ liệu (Mackinlay) ở <a href="#b7-xep-hang">7.6</a>.</p>
           </div>
@@ -8189,9 +8204,9 @@ html[data-mode="exam"] .nx{display:none!important}
         </details>
         <p>Đích tạo bởi tổ hợp các thuộc tính không riêng (conjunction target), như chấm tròn vàng giữa các ô vuông vàng và chấm tròn xám, thường không tìm được bằng tiền chú ý: mắt phải dò từng phần tử.</p>
         <details class="more">
-          <summary>Vì sao tổ hợp lại phải dò; thiết kế rút ra gì?</summary>
+          <summary>Vì sao tổ hợp lại phải dò, đích khác ở hai thuộc tính thì sao; thiết kế rút ra gì?</summary>
           <div class="more-body">
-            <p>Theo <span class="term" data-vi="lý thuyết tích hợp đặc trưng">feature integration theory</span> của Treisman và Gelade (1980), mỗi đặc trưng được xử lý song song trên cả thị trường, còn gắn các đặc trưng vào cùng một vật cần chú ý, từng vật một; vì thế thời gian tìm đích tổ hợp tăng gần tuyến tính theo số phần tử. Thiết kế rút ra: thứ cần người xem thấy ngay thì cho nó một thuộc tính riêng (một màu nhấn, một hình khác), và chỉ dùng một thuộc tính nhấn cho mỗi lần dẫn chú ý; <a href="#b12-chu-y">Bài 17</a> áp đúng ý này.</p>
+            <p>Theo <span class="term" data-vi="lý thuyết tích hợp đặc trưng">feature integration theory</span> của Treisman và Gelade (1980), mỗi đặc trưng được xử lý song song trên cả thị trường, còn gắn các đặc trưng vào cùng một vật cần chú ý, từng vật một; vì thế thời gian tìm đích tổ hợp tăng gần tuyến tính theo số phần tử. Ô thứ ba trên slide, <span class="term" data-vi="tìm đích khác nhiễu ở cả hai đặc trưng">double feature search</span>, ngược lại: vạch đỏ đứng giữa các vạch xanh ngang khác mọi phần tử nhiễu ở cả màu lẫn hướng, mỗi đặc trưng riêng đã đủ để nổi, nên nó vẫn pop-out (mã hoá dư thừa, xem <a href="#b13-nhieu-kenh">8.6</a>). Thiết kế rút ra: thứ cần người xem thấy ngay thì cho nó một thuộc tính riêng (một màu nhấn, một hình khác), và chỉ dùng một thuộc tính nhấn cho mỗi lần dẫn chú ý; <a href="#b12-chu-y">Bài 17</a> áp đúng ý này.</p>
           </div>
         </details>
       </div>
@@ -8303,8 +8318,8 @@ html[data-mode="exam"] .nx{display:none!important}
     <li>Mắt tự gom theo gần, giống, nối, bao, liên tục, đối xứng; và bỏ sót thay đổi nếu không được dẫn chú ý.</li>
   </ul></div>
   <div class="quiz-list">
-    <details class="quiz"><summary>Hai vòng tròn, vòng B có diện tích gấp đôi vòng A. Người xem thường thấy B to gấp mấy lần, và vì sao?</summary><div>Khoảng 1,6 lần: theo luật Stevens, diện tích có số mũ khoảng 0,7, nên 2^0,7 ≈ 1,62. Diện tích bị đánh giá thấp một cách có hệ thống; vì thế muốn so số chính xác thì dùng vị trí hay độ dài, không dùng diện tích.</div></details>
-    <details class="quiz"><summary>Theo luật Weber, phân biệt mức xám 128 với 144 hay 134 với 138 dễ hơn? Vì sao?</summary><div>128 với 144 dễ hơn: hiệu 16 trên nền quanh 136, khoảng 12%, còn 134 với 138 chỉ khoảng 3%. JND tỉ lệ với cường độ nền (ΔS/S = k), nên điều quyết định là tỉ số chứ không phải hiệu tuyệt đối. Số ở đây chỉ để minh hoạ vì mức RGB không tuyến tính với độ chói.</div></details>
+    <details class="quiz"><summary>Hai vòng tròn, vòng B có diện tích gấp đôi vòng A. Người xem thường thấy B to gấp mấy lần, và vì sao?</summary><div>Khoảng 1,6 tới 1,8 lần: số mũ diện tích 0,7 của Stevens (đo với hình vuông) cho 2^0,7 ≈ 1,62; Flannery đo riêng vòng tròn được 0,87, cho 2^0,87 ≈ 1,83. Số nào thì diện tích cũng bị đánh giá thấp một cách có hệ thống; vì thế muốn so số chính xác thì dùng vị trí hay độ dài, không dùng diện tích.</div></details>
+    <details class="quiz"><summary>Theo luật Weber, phân biệt mức xám 128 với 144 hay 134 với 138 dễ hơn? Vì sao?</summary><div>128 với 144 dễ hơn: tính trên mã RGB, hiệu 16 trên nền quanh 136 là khoảng 12%, còn 134 với 138 chỉ khoảng 3%. JND tỉ lệ với cường độ nền (ΔS/S = k), nên điều quyết định là tỉ số chứ không phải hiệu tuyệt đối. Số ở đây chỉ để minh hoạ vì mức RGB không tuyến tính với độ chói.</div></details>
     <details class="quiz"><summary>Theo Cleveland và McGill, vì sao biểu đồ cột thường tốt hơn biểu đồ tròn khi so các phần?</summary><div>Cột mã hoá bằng vị trí trên thang chung và độ dài, hai bậc chính xác nhất; biểu đồ tròn bắt mắt so góc và diện tích, bậc thấp hơn, các mảnh lại không chung đường gốc.</div></details>
     <details class="quiz"><summary>Tìm một chấm tròn đỏ giữa các ô vuông đỏ và chấm tròn xanh: có pop-out không?</summary><div>Không. Đích không có thuộc tính riêng nào, chỉ khác ở tổ hợp màu và hình (conjunction), nên không xử lý tiền chú ý được; thời gian tìm tăng theo số phần tử.</div></details>
     <details class="quiz"><summary>Redundancy gain và filtering interference khác nhau thế nào?</summary><div>Redundancy gain: đọc một chiều nhanh hơn khi chiều kia mang cùng thông tin (mã hoá dư). Filtering interference: khó bỏ qua chiều kia khi nó đổi độc lập với chiều cần đọc (mã hoá trực giao), làm chậm việc phân loại.</div></details>

@@ -799,8 +799,8 @@
     "The trading partner's economic size (ordinal)"
    ],
    "answer": 2,
-   "explain": "Deconstruction: x-axis year (Q), y-axis currency (Q), color imports vs exports (N).",
-   "explain_vi": "Trong biểu đồ của Playfair, màu phân biệt nhập khẩu và xuất khẩu (định danh).",
+   "explain": "Deconstruction on the slide: x-axis year (Q), y-axis currency (Q), color imports vs exports (N): the two lines have different colors. In Playfair's original the area between the lines is also shaded by whether the balance favours England.",
+   "explain_vi": "Trong biểu đồ của Playfair, màu đường phân biệt nhập khẩu và xuất khẩu (định danh); màu vùng giữa hai đường cho biết cán cân có lợi hay bất lợi.",
    "src": "slide 7 p.30"
   },
   {
@@ -1407,7 +1407,7 @@
     "Overlapping dots hide items, so some facts cannot be expressed"
    ],
    "answer": 3,
-   "explain": "In Mackinlay's example, items with equal values overlap on a single axis, and the relation among attributes cannot be shown; the chart cannot express all the facts.",
+   "explain": "In Mackinlay's example, cars with equal values fall on the same spot of a single axis, so their dots overlap and the relation among attributes cannot be shown; the chart cannot express all the facts.",
    "explain_vi": "Các chấm chồng lên nhau che mất item, nên không thể hiện đủ sự thật.",
    "src": "slide 7 p.52"
   },
@@ -1591,7 +1591,7 @@
    "id": "encoding-100",
    "set": 10,
    "level": 1,
-   "q": "Which of the following is NOT a category in the lecture's taxonomy of datasets?",
+   "q": "Which of the following is NOT one of the category names on the lecture's 'Taxonomy of datasets' slide?",
    "options": [
     "Temporal",
     "Trees (hierarchies)",
@@ -1599,8 +1599,8 @@
     "Text documents"
    ],
    "answer": 3,
-   "explain": "The taxonomy (after Shneiderman, 1996) lists 1D sets and sequences, temporal, 2D maps, 3D shapes, nD relational, trees and networks. Text documents are not one of its categories.",
-   "explain_vi": "Phân loại tập dữ liệu gồm 1D, thời gian, 2D bản đồ, 3D hình khối, nD quan hệ, cây, mạng; không có 'văn bản'.",
+   "explain": "The slide (after Shneiderman, 1996) names 1D (sets and sequences), temporal, 2D (maps), 3D (shapes), nD (relational), trees (hierarchies) and networks (graphs). 'Text documents' is not a category name there; Shneiderman files text under 1D.",
+   "explain_vi": "Slide ghi các loại: 1D, thời gian, 2D bản đồ, 3D hình khối, nD quan hệ, cây, mạng; không có tên 'văn bản' (Shneiderman xếp văn bản vào 1D).",
    "src": "slide 7 p.6"
   },
   {
@@ -1745,7 +1745,7 @@
    "answer": 1,
    "explain": "Correlation has a meaningful midpoint (0) and two directions; a diverging scheme uses hue for the sign (as in the Map of the Market) and lightness for the magnitude.",
    "explain_vi": "Dữ liệu có điểm giữa 0 và hai chiều nên dùng thang phân kỳ hai màu.",
-   "src": "slide 7 p.23"
+   "src": "slide 7 p.23, p.32; slide 11 p.36-37"
   },
   {
    "id": "encoding-110",
