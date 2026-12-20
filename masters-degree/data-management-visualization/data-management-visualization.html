@@ -12224,7 +12224,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
   <div class="nodes">
 
     <article class="node" id="b12-kham-pha">
-      <header class="node-h"><span class="node-k">17.1</span><h3 class="node-t">Từ khám phá sang giải thích</h3></header>
+      <header class="node-h"><span class="node-k">17.1</span><h3 class="node-t">Từ exploratory sang explanatory</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 200" role="img" aria-label="Chuỗi dữ liệu, phát hiện, thông điệp; dưới đoạn đầu là đặc điểm phân tích khám phá, dưới đoạn sau là đặc điểm trực quan hoá giải thích">
           <text x="80" y="40" class="t-h t-c">Dữ liệu</text><text x="320" y="40" class="t-h t-c">Phát hiện</text><text x="580" y="40" class="t-h t-c">Thông điệp</text>
@@ -12237,11 +12237,11 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
           <g class="t-m"><text x="380" y="102">· lấy con người làm trung tâm</text><text x="380" y="120">· người xem: công chúng</text><text x="380" y="138">· mục đích: truyền đạt</text><text x="380" y="156">· ngoài màn hình, ngoài đời thực</text></g>
           <text x="350" y="190" class="t-m t-c">infographic và storytelling (Hans Rosling) đều thuộc nửa phải</text>
         </svg></div><figcaption>Dữ liệu → phát hiện → thông điệp; dưới mỗi đoạn là đặc điểm của khám phá và của giải thích.</figcaption></figure>
-        <p>Khám phá là để mình tìm ra insight (điều mới hiểu ra từ dữ liệu); giải thích là để người khác nhận được thông điệp. Bài này đi qua bảy bước giải thích, phần lớn theo Knaflic: hiểu bối cảnh, chọn hình, mã hoá dư, bỏ rác, dẫn chú ý, thêm lời giải thích, kể chuyện.</p>
+        <p><span class="term" data-vi="khám phá">Exploratory</span> là để mình tìm ra <span class="term" data-vi="điều mới hiểu ra từ dữ liệu">insight</span>; <span class="term" data-vi="giải thích">explanatory</span> là để người khác nhận được thông điệp. Bài này đi qua bảy bước giải thích, phần lớn theo Knaflic: hiểu context, chọn hình, redundant coding, bỏ clutter, dẫn chú ý, thêm lời giải thích, kể chuyện.</p>
         <details class="more">
           <summary>Bảy bước nối Bài 7 – 11 và Knaflic ra sao?</summary>
           <div class="more-body">
-            <p>Bài 7 – 11 lo cho hình đúng (expressive) và dễ giải mã (effective); bài này lo truyền insight cho người khác. Slide gom hướng dẫn thực hành thành bảy bước, phần lớn lấy từ Knaflic (Storytelling with Data).</p>
+            <p>Bài 7 – 11 lo cho hình expressive (đúng) và effective (dễ giải mã); bài này lo truyền insight cho người khác. Slide gom hướng dẫn thực hành thành bảy bước, phần lớn lấy từ Knaflic (Storytelling with Data).</p>
             <p class="slide-note">Knaflic có sáu bài học: hiểu bối cảnh, chọn hình hiệu quả, bỏ rác, dẫn chú ý, nghĩ như nhà thiết kế, kể chuyện. Slide giữ năm bài, thêm bước mã hoá dư, và rút bài "nghĩ như nhà thiết kế" còn một trang về thẩm mỹ. Bước "thêm lời giải thích" (chú thích, tiêu đề) ứng với phần dùng chữ trong bài ấy.</p>
           </div>
         </details>
@@ -12249,9 +12249,9 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
           <summary>Ba trụ cột của kể chuyện bằng dữ liệu là gì; vì sao câu chuyện dễ nhớ?</summary>
           <div class="more-body">
             <div class="cols">
-              <div class="card"><b>Dữ liệu (nền móng)</b>Số liệu, phân tích thống kê, insight, bằng chứng. Phải chính xác, liên quan, cập nhật, đủ; tránh chọn số có lợi (cherry-picking), tương quan gây hiểu lầm, thiếu ngữ cảnh, số cũ. "Hài lòng tăng 25% sau khi đổi dịch vụ" tốt hơn "hài lòng tăng".</div>
-              <div class="card"><b>Hình (lăng kính)</b>Chọn biểu đồ hợp kiểu dữ liệu và thông điệp, thứ bậc thị giác rõ, phong cách nhất quán, màu dùng đúng chỗ, ít rác; thêm tương tác khi cần: lọc, đào sâu (drill-down), làm nổi, hoạt hoạ.</div>
-              <div class="card"><b>Lời kể (mối nối)</b>Bối cảnh, mạch và cấu trúc, kết nối cảm xúc, một thông điệp và mục đích rõ.</div>
+              <div class="card"><b>Data (nền móng)</b>Số liệu, phân tích thống kê, insight, bằng chứng. Phải chính xác, liên quan, cập nhật, đủ; tránh <span class="term" data-vi="chỉ chọn số có lợi cho mình">cherry-picking</span>, tương quan gây hiểu lầm, thiếu ngữ cảnh, số cũ. "Hài lòng tăng 25% sau khi đổi dịch vụ" tốt hơn "hài lòng tăng".</div>
+              <div class="card"><b>Visuals (lăng kính)</b>Chọn biểu đồ hợp kiểu dữ liệu và thông điệp, thứ bậc thị giác rõ, phong cách nhất quán, màu dùng đúng chỗ, ít clutter; thêm tương tác khi cần: lọc, <span class="term" data-vi="đào sâu vào chi tiết">drill-down</span>, làm nổi, hoạt hoạ.</div>
+              <div class="card"><b>Narrative (mối nối)</b>Bối cảnh, mạch và cấu trúc, kết nối cảm xúc, một thông điệp và mục đích rõ.</div>
             </div>
             <p>Slide dẫn Hans Rosling ("The best stats you've ever seen") làm ví dụ dùng yếu tố kể chuyện cho số liệu, và Bach và cộng sự (2017): một biểu đồ thường không đủ để giải thích, lôi cuốn người xem giải mã thông điệp, chia nhỏ điều phức tạp và dẫn đường.</p>
             <p>Lý do slide nêu: câu chuyện huy động nhiều vùng não cùng lúc (ngôn ngữ, cảm giác, vận động, cảm xúc) và gắn với các hormone như oxytocin (tin cậy), dopamine (phần thưởng), cortisol (chú ý); nó gom thông tin phức tạp thành một mạch dễ nhớ và tạo đồng cảm.</p>
@@ -12262,7 +12262,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     </article>
 
     <article class="node" id="b12-boi-canh">
-      <header class="node-h"><span class="node-k">17.2</span><h3 class="node-t">Hiểu bối cảnh</h3></header>
+      <header class="node-h"><span class="node-k">17.2</span><h3 class="node-t">Understand the context</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 220" role="img" aria-label="Hai đường cắt nhau: đi từ trình bày trực tiếp sang tài liệu gửi email, mức kiểm soát của người trình bày giảm dần còn mức chi tiết cần có trong hình tăng dần">
           <line x1="80" y1="180" x2="640" y2="180" class="s-ink" stroke-width="1"/>
@@ -12277,9 +12277,9 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
           <text x="640" y="198" class="t-m t-e">tài liệu, email</text>
           <text x="72" y="40" class="t-m t-e">cao</text><text x="72" y="178" class="t-m t-e">thấp</text>
         </svg></div><figcaption>Vẽ lại ý của slide: khi bạn đứng nói, bạn dẫn dắt nên hình cần ít chi tiết; khi tài liệu tự đi một mình, hình phải tự nói hết.</figcaption></figure>
-        <p>Giải thích (explanatory) nghĩa là đã có một điều cụ thể muốn nói, đừng trưng ra mọi thứ đã khám phá. Trước khi vẽ, trả lời: nói với ai, muốn họ biết hay làm gì, qua kênh nào, giọng nào, dữ liệu nào chứng minh.</p>
+        <p><span class="term" data-vi="giải thích">Explanatory</span> nghĩa là đã có một điều cụ thể muốn nói, đừng trưng ra mọi thứ đã khám phá. Trước khi vẽ, trả lời năm câu: Who (nói với ai), What (muốn họ biết hay làm gì), Mechanism (qua kênh nào), Tone (giọng nào), How (dữ liệu nào chứng minh).</p>
         <details class="more">
-          <summary>Năm câu hỏi bối cảnh, hỏi cụ thể tới đâu?</summary>
+          <summary>Năm câu hỏi context, hỏi cụ thể tới đâu?</summary>
           <div class="more-body">
             <dl class="terms">
               <dt>Who</dt><dd>Nói với ai? Càng cụ thể càng tốt.</dd>
@@ -12294,7 +12294,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     </article>
 
     <article class="node" id="b12-chon-hinh">
-      <header class="node-h"><span class="node-k">17.3</span><h3 class="node-t">Chọn hình hiệu quả</h3></header>
+      <header class="node-h"><span class="node-k">17.3</span><h3 class="node-t">Choose an effective visual</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 720 240" role="img" aria-label="Ba hình: một con số hai mươi phần trăm viết to kèm vài chữ; slopegraph phản hồi nhân viên năm 2014 và 2015 với một hạng mục giảm được tô màu; hai cột cùng số liệu, một cột cắt trục phóng đại khác biệt, một cột từ không">
           <text x="110" y="20" class="t-b t-c">Chữ đơn giản</text>
@@ -12341,14 +12341,14 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <text x="683" y="54" class="t-m t-c">39,6%</text>
 <text x="665" y="208" class="t-m t-c t-good">trục từ 0</text>
         </svg></div><figcaption>Một con số viết to; slopegraph hai năm; cùng cặp cột vẽ cắt trục và vẽ từ 0.</figcaption></figure>
-        <p>Chọn hình theo dữ liệu và điều muốn so: chỉ một hai con số thì để con số thật nổi bật kèm vài chữ; bảng thì heatmap tô ô theo độ lớn; tăng giảm giữa hai thời điểm thì slopegraph, thấy cả giá trị lẫn độ dốc; cột thì trục từ 0.</p>
+        <p>Chọn hình theo dữ liệu và điều muốn so: chỉ một hai con số thì <span class="term" data-vi="để con số thật nổi bật kèm vài chữ">simple text</span>; bảng thì heatmap tô ô theo độ lớn; tăng giảm giữa hai thời điểm thì <span class="term" data-vi="mỗi hạng mục một đoạn thẳng nối hai thời điểm">slopegraph</span>, thấy cả giá trị lẫn độ dốc; cột thì trục từ 0.</p>
         <details class="more">
           <summary>Thêm kiểu nào? Mỗi kiểu cần lưu ý gì?</summary>
           <div class="more-body">
             <dl class="terms">
-              <dt>Chữ đơn giản</dt><dd>Đừng vẽ biểu đồ hai cột cho một hai con số.</dd>
+              <dt>Simple text</dt><dd>Đừng vẽ biểu đồ hai cột cho một hai con số.</dd>
               <dt>Heatmap</dt><dd>Giữ dạng bảng, tô ô theo độ bão hoà; mắt tìm ra điểm đáng chú ý nhanh hơn đọc từng số.</dd>
-              <dt>Phân tán + màu nhấn</dt><dd>Chỉ tô màu các điểm cần nói (chi phí mỗi dặm trên mức trung bình), còn lại xám.</dd>
+              <dt>Scatterplot + màu nhấn</dt><dd>Chỉ tô màu các điểm cần nói (chi phí mỗi dặm trên mức trung bình), còn lại xám.</dd>
               <dt>Slopegraph</dt><dd>So cho nhiều hạng mục; tô màu hạng mục duy nhất giảm.</dd>
               <dt>Cột</dt><dd>Cột không quá mảnh, không quá dày (khoảng trống giữa cột vừa phải).</dd>
             </dl>
@@ -12359,7 +12359,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     </article>
 
     <article class="node" id="b12-ma-hoa-du">
-      <header class="node-h"><span class="node-k">17.4</span><h3 class="node-t">Mã hoá dư: dữ liệu và thông điệp</h3></header>
+      <header class="node-h"><span class="node-k">17.4</span><h3 class="node-t">Redundant coding: dữ liệu và thông điệp</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 720 240" role="img" aria-label="Cùng biểu đồ tỉ lệ tham gia lao động nữ so với nam của bốn nước: bản gốc chỉ có cột; bản dư thừa có nhãn phần trăm trên cột, tô màu nhấn Trung Quốc và Ấn Độ, tiêu đề nêu thông điệp">
           <text x="30" y="22" class="t-m t-mono">GỐC</text><text x="30" y="44" class="t-b">Bình đẳng giới trong lao động</text>
@@ -12393,7 +12393,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <text x="637" y="149.8" class="t-b t-c">34%</text>
 <text x="535" y="234" class="t-m t-c">tỉ lệ nữ / nam tham gia lực lượng lao động</text>
         </svg></div><figcaption>Tỉ lệ tham gia lực lượng lao động nữ so với nam, 2013: bản gốc và bản mã hoá dư.</figcaption></figure>
-        <p>Mã hoá dư ở đây rộng hơn ở <a href="#b9-ma-hoa-du">11.4</a>: nhắc lại dữ liệu bằng một kênh khác (nhãn số trên cột), và nhắc lại thông điệp bằng chữ và hình (tiêu đề câu khẳng định, chú thích, biểu tượng). Nó giúp người xem nhớ thông điệp lâu hơn, nhưng thêm quá tay lại thành rác.</p>
+        <p><span class="term" data-vi="mã hoá dư">Redundant coding</span> ở đây rộng hơn ở <a href="#b9-ma-hoa-du">11.4</a>: nhắc lại dữ liệu bằng một kênh khác (nhãn số trên cột), và nhắc lại thông điệp bằng chữ và hình (tiêu đề câu khẳng định, chú thích, biểu tượng). Nó giúp người xem nhớ thông điệp lâu hơn, nhưng thêm quá tay lại thành <span class="term" data-vi="rác thị giác: phần tử không giúp hiểu">clutter</span>.</p>
         <details class="more">
           <summary>Thêm ví dụ dư dữ liệu và dư thông điệp</summary>
           <div class="more-body">
@@ -12409,7 +12409,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     </article>
 
     <article class="node" id="b12-bo-rac">
-      <header class="node-h"><span class="node-k">17.5</span><h3 class="node-t">Bỏ rác thị giác</h3></header>
+      <header class="node-h"><span class="node-k">17.5</span><h3 class="node-t">Eliminate clutter</h3></header>
       <div class="node-body">
         <figure class="dg" id="b12-dc-fig">
           <p class="try"><b>Thử:</b> nhìn hình gốc và đoán tiêu chí nào được chọn nhiều nhất, mất bao lâu để chắc. Rồi bấm lần lượt năm bước và so.</p>
@@ -12419,7 +12419,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
           <div class="dg-scroll" style="margin-top:10px"><svg id="b12-dc-svg" viewBox="0 0 640 260" role="img" aria-label="Biểu đồ khảo sát lý do chọn nhà cung cấp, thay đổi theo từng bước bỏ rác"></svg></div>
           <figcaption id="b12-dc-cap">Số liệu minh hoạ: % người chọn mỗi tiêu chí khi chọn nhà cung cấp dịch vụ.</figcaption>
         </figure>
-        <p>Phần tử không giúp hiểu đều tốn sức người xem. Mắt tự gom phần tử thành nhóm theo vài quy luật trước khi ta kịp nghĩ (nguyên lý Gestalt: gần nhau, giống nhau, bao quanh, khép kín, liên tục, kết nối), nên thứ thừa trên hình tạo ra nhóm giả; bỏ rác là để mắt chỉ gom đúng điều cần thấy.</p>
+        <p><span class="term" data-vi="rác thị giác">Clutter</span>: phần tử không giúp hiểu nào cũng tốn sức người xem. Mắt tự gom phần tử thành nhóm theo vài quy luật trước khi ta kịp nghĩ (<span class="term" data-vi="nguyên lý Gestalt: các quy luật mắt gom phần tử thành nhóm">Gestalt principles</span>: proximity, similarity, enclosure, closure, continuity, connection), nên thứ thừa trên hình tạo ra nhóm giả; bỏ clutter là để mắt chỉ gom đúng điều cần thấy.</p>
         <details class="more">
           <summary>Rác hay gặp là gì, chữa thế nào?</summary>
           <div class="more-body">
@@ -12431,7 +12431,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
           </div>
         </details>
         <details class="more">
-          <summary>Sáu nguyên lý Gestalt ứng với từng bước ra sao?</summary>
+          <summary>Sáu Gestalt principles ứng với từng bước ra sao?</summary>
           <div class="more-body">
             <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 720 176" role="img" aria-label="Sáu nguyên lý Gestalt. Gần nhau: mười hai chấm chia hai cụm cách xa, mắt thấy hai nhóm. Giống nhau: lưới chấm hàng màu xen hàng xám, mắt thấy các hàng. Bao quanh: nền nhạt bao hai cột chấm đầu, chúng thành một nhóm. Khép kín: vòng tròn đứt đoạn vẫn được thấy là vòng tròn. Liên tục: hai đường cong cắt nhau được thấy là hai đường trơn. Kết nối: chấm cách đều nhưng cặp nào nối bằng đường thì thành một cặp">
     <rect x="10" y="30" width="110" height="118" rx="8" class="f-surface s-line" stroke-width="1"/>
@@ -12459,12 +12459,12 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     <g class="f-acc"><circle cx="620" cy="72" r="6"/><circle cx="620" cy="108" r="6"/><circle cx="644" cy="72" r="6"/><circle cx="644" cy="108" r="6"/><circle cx="668" cy="72" r="6"/><circle cx="668" cy="108" r="6"/><circle cx="692" cy="72" r="6"/><circle cx="692" cy="108" r="6"/></g>
     </svg></div><figcaption>Sáu nguyên lý Gestalt mà Knaflic (2015, chương 3) dùng để giải thích bước bỏ rác.</figcaption></figure>
             <dl class="terms">
-              <dt>Gần nhau</dt><dd>Phần tử đặt gần nhau được đọc là một nhóm. Trong demo, nhãn và số đặt sát cột nên bỏ được chú giải.</dd>
-              <dt>Giống nhau</dt><dd>Cùng màu, cùng hình thì được đọc là cùng nhóm. Bước gốc tô bảy màu nên mắt tưởng có bảy nhóm; bước "Một màu nhấn" chỉ để cột cần nói khác màu.</dd>
-              <dt>Bao quanh</dt><dd>Một vùng nền nhạt gom các phần tử bên trong thành nhóm, như tô nền một giai đoạn hay vùng dự báo. Không cần khung đậm.</dd>
-              <dt>Khép kín</dt><dd>Mắt tự nối chỗ hở thành hình trọn, nên bỏ khung quanh biểu đồ mà hình vẫn đứng được (bước "Bỏ khung, lưới").</dd>
-              <dt>Liên tục</dt><dd>Mắt đi theo đường trơn và mép thẳng hàng. Các cột ngang căn thẳng một mép trái nên bỏ được trục (bước "Sắp xếp, nhãn trực tiếp").</dd>
-              <dt>Kết nối</dt><dd>Phần tử nối bằng đường được đọc là liên quan, mạnh hơn cả cùng màu, cùng cỡ hay cùng hình (theo Knaflic). Vì thế biểu đồ đường nối các điểm cùng một chuỗi.</dd>
+              <dt><span class="term" data-vi="gần nhau">Proximity</span></dt><dd>Phần tử đặt gần nhau được đọc là một nhóm. Trong demo, nhãn và số đặt sát cột nên bỏ được chú giải.</dd>
+              <dt><span class="term" data-vi="giống nhau">Similarity</span></dt><dd>Cùng màu, cùng hình thì được đọc là cùng nhóm. Bước gốc tô bảy màu nên mắt tưởng có bảy nhóm; bước "Một màu nhấn" chỉ để cột cần nói khác màu.</dd>
+              <dt><span class="term" data-vi="bao quanh">Enclosure</span></dt><dd>Một vùng nền nhạt gom các phần tử bên trong thành nhóm, như tô nền một giai đoạn hay vùng dự báo. Không cần khung đậm.</dd>
+              <dt><span class="term" data-vi="khép kín">Closure</span></dt><dd>Mắt tự nối chỗ hở thành hình trọn, nên bỏ khung quanh biểu đồ mà hình vẫn đứng được (bước "Bỏ khung, lưới").</dd>
+              <dt><span class="term" data-vi="liên tục">Continuity</span></dt><dd>Mắt đi theo đường trơn và mép thẳng hàng. Các cột ngang căn thẳng một mép trái nên bỏ được trục (bước "Sắp xếp, nhãn trực tiếp").</dd>
+              <dt><span class="term" data-vi="kết nối">Connection</span></dt><dd>Phần tử nối bằng đường được đọc là liên quan, mạnh hơn cả cùng màu, cùng cỡ hay cùng hình (theo Knaflic). Vì thế biểu đồ đường nối các điểm cùng một chuỗi.</dd>
             </dl>
           </div>
         </details>
@@ -12472,7 +12472,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     </article>
 
     <article class="node" id="b12-chu-y">
-      <header class="node-h"><span class="node-k">17.6</span><h3 class="node-t">Dẫn chú ý và thêm lời giải thích</h3></header>
+      <header class="node-h"><span class="node-k">17.6</span><h3 class="node-t">Focus attention và thêm lời giải thích</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 720 190" role="img" aria-label="Tám ô thuộc tính tiền chú ý, mỗi ô có một phần tử khác biệt hiện ra ngay: hướng, hình dạng, độ dài, độ dày, kích thước, màu, cường độ, bao quanh">
           <rect x="8" y="8" width="84" height="174" rx="8" class="f-surface s-line" stroke-width="1"/><text x="50" y="28" class="t-m t-c">hướng</text>
@@ -12581,18 +12581,18 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <line x1="673" y1="146" x2="673" y2="166" class="s-ink" stroke-width="3" stroke-linecap="round"/>
 <line x1="697" y1="146" x2="697" y2="166" class="s-ink" stroke-width="3" stroke-linecap="round"/>
         </svg></div><figcaption>Mỗi ô có đúng một phần tử khác; mắt thấy nó trước khi kịp cố tìm.</figcaption></figure>
-        <p>Thuộc tính tiền chú ý (preattentive), như màu, kích thước, hướng, là thứ mắt nhận ra không cần cố gắng; một màu nhấn trên nền xám dẫn mắt tới điều cần thấy trước khi người xem biết mình đang thấy. Hiệu ứng này chỉ có khi phần tử cần thấy mang một giá trị riêng mà không phần tử nào khác có (một màu, một hướng); tô nhiều màu nhấn, hay bắt mắt tìm phần tử vừa đỏ vừa tròn giữa đám đỏ vuông và xanh tròn, thì mắt lại phải dò từng cái.</p>
+        <p><span class="term" data-vi="thuộc tính tiền chú ý: mắt nhận ra trước khi kịp chú ý">Preattentive attributes</span>, như màu, kích thước, hướng, là thứ mắt nhận ra không cần cố gắng; một màu nhấn trên nền xám dẫn mắt tới điều cần thấy trước khi người xem biết mình đang thấy. Hiệu ứng này chỉ có khi phần tử cần thấy mang một giá trị riêng mà không phần tử nào khác có (một màu, một hướng); tô nhiều màu nhấn, hay bắt mắt tìm phần tử vừa đỏ vừa tròn giữa đám đỏ vuông và xanh tròn, thì mắt lại phải dò từng cái.</p>
         <details class="more">
           <summary>Tô cầu vồng cả bảng thì sao? Thứ bậc thông tin?</summary>
           <div class="more-body">
             <ul>
-              <li>Danh sách thuộc tính tiền chú ý: hướng, hình dạng, độ dài, độ dày, kích thước, độ cong, dấu thêm, bao quanh, màu, cường độ, vị trí, chuyển động.</li>
+              <li>Danh sách preattentive attributes: hướng, hình dạng, độ dài, độ dày, kích thước, độ cong, dấu thêm, bao quanh, màu, cường độ, vị trí, chuyển động.</li>
               <li>Dùng màu tiết kiệm. Tô cầu vồng cho cả bảng hạng bán của 14 nước × 5 loại thuốc (hạng 1 màu đỏ, hạng 10 trở đi màu tím đậm) thì không gì nổi lên; bản sửa tô xanh cho hạng 1–4 (hạng 1 xanh đậm nhất, hạng 4 nhạt nhất) và để hạng 5 trở đi màu xám. Lỗi thang cầu vồng ở <a href="#b9-loi-mau">11.3</a>.</li>
-              <li>Tạo thứ bậc thông tin: cỡ chữ, độ đậm và màu dẫn người xem từ ý lớn tới chi tiết. Thiết kế đẹp (canh lề, khoảng trắng) làm người xem kiên nhẫn hơn với hình.</li>
+              <li>Tạo <span class="term" data-vi="thứ bậc thông tin trên hình">visual hierarchy</span>: cỡ chữ, độ đậm và màu dẫn người xem từ ý lớn tới chi tiết. Thiết kế đẹp (canh lề, khoảng trắng) làm người xem kiên nhẫn hơn với hình.</li>
             </ul>
           </div>
         </details>
-        <p>Lời giải thích nằm ngay trong hình: chú thích trực tiếp các điểm quan trọng, và tiêu đề là câu nói ra thông điệp, không chỉ là tên biến.</p>
+        <p>Lời giải thích nằm ngay trong hình: <span class="term" data-vi="chú thích đặt trực tiếp lên hình">annotation</span> cho các điểm quan trọng, và tiêu đề là câu nói ra thông điệp, không chỉ là tên biến.</p>
         <details class="more">
           <summary>Tiêu đề chung chung và tiêu đề thông điệp khác gì?</summary>
           <div class="more-body">
@@ -12652,7 +12652,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     </article>
 
     <article class="node" id="b12-ke-chuyen">
-      <header class="node-h"><span class="node-k">17.7</span><h3 class="node-t">Vì sao kể chuyện, quy trình và cấu trúc</h3></header>
+      <header class="node-h"><span class="node-k">17.7</span><h3 class="node-t">Vì sao storytelling, quy trình và cấu trúc</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 720 250" role="img" aria-label="Quy trình kể chuyện bằng dữ liệu của Lee và cộng sự năm 2015: nhà phân tích khám phá dữ liệu ra các trích đoạn, người viết kịch bản xếp thành mạch truyện, người biên tập dựng tư liệu, người trình bày chia sẻ câu chuyện và khán giả cảm nhận rồi phản hồi; yếu tố bên ngoài là khán giả mục tiêu, bối cảnh và phương tiện">
           <rect x="10" y="8" width="700" height="26" rx="6" class="f-sunk"/>
@@ -12694,7 +12694,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
             </ul>
           </div>
         </details>
-        <p>Chuyện có cấu trúc mở – thân – kết, dùng nhiều biểu đồ nối nhau để lần lượt bộc lộ từng mặt của dữ liệu.</p>
+        <p>Chuyện có cấu trúc beginning – middle – end (mở – thân – kết), dùng nhiều biểu đồ nối nhau để lần lượt bộc lộ từng mặt của dữ liệu.</p>
         <details class="more">
           <summary>Mở – thân – kết bằng nhiều hình trông thế nào?</summary>
           <div class="more-body">
@@ -12725,7 +12725,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     </article>
 
     <article class="node" id="b12-the-loai">
-      <header class="node-h"><span class="node-k">17.8</span><h3 class="node-t">Kiểu dẫn dắt và bảy thể loại</h3></header>
+      <header class="node-h"><span class="node-k">17.8</span><h3 class="node-t">Author-driven, reader-driven và bảy genre</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 720 176" role="img" aria-label="Thang kiểu dẫn dắt: đầu trái là tác giả dẫn với thứ tự cảnh cố định, thông điệp nói rõ và dày, không tương tác; đầu phải là người đọc dẫn với không thứ tự định sẵn, không áp thông điệp, tương tác tự do; ở giữa là ba kiểu lai: martini glass thiên về tác giả, interactive slideshow cân bằng, drill-down story thiên về người đọc">
 <rect x="30" y="36" width="660" height="14" rx="7" class="f-acc" fill-opacity="0.2"/><rect x="30" y="36" width="90" height="14" rx="7" class="f-acc"/><rect x="600" y="36" width="90" height="14" rx="7" class="f-c1"/>
@@ -12736,17 +12736,17 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <g class="t-m t-c"><text x="360" y="80">martini glass: dẫn vài cảnh đầu rồi thả</text><text x="360" y="100">slideshow: mỗi cảnh cho tương tác</text><text x="360" y="120">drill-down: người đọc chọn ví dụ đào sâu</text></g>
 <text x="360" y="160" class="t-m t-c">video, slide ← · · · → công cụ khám phá</text>
         </svg></div><figcaption>Phổ kiểu dẫn dắt và ba cấu trúc lai theo Segel &amp; Heer (2010).</figcaption></figure>
-        <p>Kể chuyện trải trên một phổ: tác giả dẫn (thứ tự cảnh cố định, thông điệp nói rõ và dày, không tương tác) hay người đọc dẫn (không thứ tự định sẵn, không áp thông điệp, tương tác tự do). Kiểu lai hay gặp nhất là martini glass: tác giả dẫn qua vài cảnh đầu như thân ly hẹp, rồi mở ra cho người đọc tự khám phá như miệng ly.</p>
+        <p>Kể chuyện trải trên một phổ: <span class="term" data-vi="tác giả dẫn">author-driven</span> (thứ tự cảnh cố định, thông điệp nói rõ và dày, không tương tác) hay <span class="term" data-vi="người đọc dẫn">reader-driven</span> (không thứ tự định sẵn, không áp thông điệp, tương tác tự do). Kiểu lai hay gặp nhất là <span class="term" data-vi="ly martini">martini glass</span>: tác giả dẫn qua vài cảnh đầu như thân ly hẹp, rồi mở ra cho người đọc tự khám phá như miệng ly.</p>
         <details class="more">
           <summary>Hai kiểu lai còn lại; năm ví dụ trên phổ</summary>
           <div class="more-body">
             <p>Hai kiểu lai còn lại là interactive slideshow (từng cảnh, mỗi cảnh cho tương tác, cân bằng hai cực) và drill-down story (nêu một chủ đề, người đọc chọn ví dụ để xem chi tiết, thiên về người đọc).</p>
-            <p>Ngay sau hai kiểu dẫn dắt, slide đưa năm ví dụ: bài nói của Rosling (video, gần cực tác giả dẫn); TensorFlow Playground (công cụ khám phá, gần cực người đọc dẫn); biểu đồ NYT so dự báo ngân sách với thực tế (Segel &amp; Heer xếp vào interactive slideshow); số người chết vì súng ở Mỹ của Periscopic (hoạt cảnh dẫn đầu rồi cho lọc, gần martini glass); phim "The Fallen of World War II" (có điểm dừng để người xem tương tác với biểu đồ).</p>
+            <p>Ngay sau hai kiểu dẫn dắt, slide đưa năm ví dụ: bài nói của Rosling (video, gần cực author-driven); TensorFlow Playground (công cụ khám phá, gần cực reader-driven); biểu đồ NYT so dự báo ngân sách với thực tế (Segel &amp; Heer xếp vào interactive slideshow); số người chết vì súng ở Mỹ của Periscopic (hoạt cảnh dẫn đầu rồi cho lọc, gần martini glass); phim "The Fallen of World War II" (có điểm dừng để người xem tương tác với biểu đồ).</p>
           </div>
         </details>
-        <p>Segel và Heer (2010) chia chuyện dữ liệu thành bảy thể loại, từ poster tĩnh tới phim.</p>
+        <p>Segel và Heer (2010) chia chuyện dữ liệu thành bảy <span class="term" data-vi="thể loại">genre</span>, từ poster tĩnh tới phim.</p>
         <details class="more">
-          <summary>Bảy thể loại là những gì?</summary>
+          <summary>Bảy genre là những gì?</summary>
           <div class="more-body">
             <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 720 176" role="img" aria-label="Bảy thể loại chuyện dữ liệu vẽ thành biểu tượng. Nhóm ít hoặc không có thứ tự đọc: kiểu tạp chí là chữ có biểu đồ chen giữa; biểu đồ có chú thích; poster chia bốn ô. Nhóm có thứ tự đọc: sơ đồ luồng, truyện tranh ba khung, trình chiếu với chấm tiến độ, phim có nút phát và thanh thời gian">
     <g class="t-m t-mono t-c"><text x="153" y="18">ÍT HOẶC KHÔNG CÓ THỨ TỰ ĐỌC</text><text x="506" y="18">CÓ THỨ TỰ ĐỌC</text></g>
@@ -12790,7 +12790,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     </article>
 
     <article class="node" id="b12-hai-luoi">
-      <header class="node-h"><span class="node-k">17.9</span><h3 class="node-t">Kể chuyện là con dao hai lưỡi</h3></header>
+      <header class="node-h"><span class="node-k">17.9</span><h3 class="node-t">Storytelling là con dao hai lưỡi</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 720 230" role="img" aria-label="Cùng một dãy số thương vong theo tháng vẽ hai cách: bên trái cột đỏ treo từ trên xuống như máu chảy với tiêu đề thương vong đẫm máu; bên phải cột xanh mọc từ dưới lên với tiêu đề tử vong đang giảm">
           <text x="20" y="22" class="t-b t-bad">Thương vong đẫm máu</text>
@@ -12832,7 +12832,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <rect x="682" y="179.4" width="16" height="20.6" class="f-c1"/>
 <text x="380" y="216" class="t-m">tháng 1</text><text x="700" y="216" class="t-m t-e">tháng 16</text>
         </svg></div><figcaption>Số liệu minh hoạ, giống hệt nhau ở hai bên.</figcaption></figure>
-        <p>Hướng trục, màu, tiêu đề và đoạn thời gian được chọn đều định hướng cảm nhận: cùng một dãy số có thể kể thành câu chuyện ngược lại.</p>
+        <p>Hướng trục, màu, tiêu đề và đoạn thời gian được chọn đều là <span class="term" data-vi="khung kể: cách chọn hướng, màu, tiêu đề định hướng cảm nhận">framing</span>: cùng một dãy số có thể kể thành câu chuyện ngược lại.</p>
         <details class="more">
           <summary>Cặp hình Iraq gốc và bản lật ngược</summary>
           <div class="more-body">
@@ -12840,24 +12840,24 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
             <p class="muted">Hình trên theo ý của cặp hình "Iraq's bloody toll" (South China Morning Post, 2011) và bản lật ngược trong slide.</p>
           </div>
         </details>
-        <p>Kỷ luật khi kể: câu chuyện phải phục vụ dữ liệu, không ngược lại; giữ tiêu chí expressiveness (bài 7) và mực tỉ lệ (bài 11), nói rõ nguồn, đoạn thời gian và điều dữ liệu không cho thấy. Hai hình ở trên đều đúng mực tỉ lệ; thứ khác nhau là khung kể (hướng cột, màu, tiêu đề). Phép thử khung kể: vẽ lại trung tính (cột mọc từ đáy, màu trung tính, tiêu đề mô tả) rồi hỏi dữ liệu có đỡ thông điệp của tiêu đề không; tiêu đề nói xu hướng thì ghi rõ đoạn thời gian đã chọn.</p>
+        <p>Kỷ luật khi kể: câu chuyện phải phục vụ dữ liệu, không ngược lại; giữ tiêu chí expressiveness (bài 7) và proportional ink (bài 11), nói rõ nguồn, đoạn thời gian và điều dữ liệu không cho thấy. Hai hình ở trên đều đúng proportional ink; thứ khác nhau là framing (hướng cột, màu, tiêu đề). Phép thử framing: vẽ lại trung tính (cột mọc từ đáy, màu trung tính, tiêu đề mô tả) rồi hỏi dữ liệu có đỡ thông điệp của tiêu đề không; tiêu đề nói xu hướng thì ghi rõ đoạn thời gian đã chọn.</p>
       </div>
     </article>
 
   </div>
   <div class="recap"><h3>Mang theo</h3><ul>
-    <li>Khám phá phục vụ mình, giải thích phục vụ người khác; kể chuyện thuộc nửa giải thích.</li>
-    <li>Bảy bước: bối cảnh, chọn hình, mã hoá dư, bỏ rác, dẫn chú ý, lời giải thích, kể chuyện.</li>
-    <li>Bỏ rác dựa trên Gestalt: gần nhau, giống nhau, bao quanh, khép kín, liên tục, kết nối quyết định mắt gom gì thành nhóm.</li>
-    <li>Màu tiết kiệm và thuộc tính tiền chú ý dẫn mắt; tiêu đề là một câu nói ra thông điệp.</li>
-    <li>Chuyện có mạch mở – thân – kết, chọn kiểu dẫn dắt (tác giả hay người đọc) và thể loại hợp kênh.</li>
-    <li>Cùng dữ liệu có thể kể thành chuyện ngược nhau: kể có kỷ luật.</li>
+    <li>Exploratory phục vụ mình, explanatory phục vụ người khác; storytelling thuộc nửa explanatory.</li>
+    <li>Bảy bước: context, chọn hình, redundant coding, bỏ clutter, dẫn chú ý, lời giải thích, kể chuyện.</li>
+    <li>Bỏ clutter dựa trên Gestalt: proximity, similarity, enclosure, closure, continuity, connection quyết định mắt gom gì thành nhóm.</li>
+    <li>Màu tiết kiệm và preattentive attributes dẫn mắt; tiêu đề là một câu nói ra thông điệp.</li>
+    <li>Chuyện có mạch mở – thân – kết, chọn author-driven hay reader-driven và genre hợp kênh.</li>
+    <li>Cùng dữ liệu có thể kể thành chuyện ngược nhau (framing): kể có kỷ luật.</li>
   </ul></div>
   <div class="quiz-list">
-    <details class="quiz"><summary>Phân biệt phân tích khám phá và giải thích; khi nào cần kể chuyện?</summary><div>Khám phá: lấy dữ liệu làm trung tâm, người làm là chuyên gia, mục đích tìm insight, xem nhiều hình. Giải thích: lấy người xem làm trung tâm, khán giả rộng, đã có một thông điệp cụ thể, chọn ít hình. Kể chuyện cần khi một hình không đủ để giải thích hoặc để lôi người xem theo một mạch lập luận.</div></details>
+    <details class="quiz"><summary>Phân biệt exploratory và explanatory; khi nào cần storytelling?</summary><div>Exploratory: lấy dữ liệu làm trung tâm, người làm là chuyên gia, mục đích tìm insight, xem nhiều hình. Explanatory: lấy người xem làm trung tâm, khán giả rộng, đã có một thông điệp cụ thể, chọn ít hình. Kể chuyện cần khi một hình không đủ để giải thích hoặc để lôi người xem theo một mạch lập luận.</div></details>
     <details class="quiz"><summary>Tiêu đề "Tỉ lệ người Mỹ không có bảo hiểm" kém hơn "Tỉ lệ không bảo hiểm xuống dưới 10%" ở đâu?</summary><div>Tiêu đề đầu chỉ là tên biến, bắt người xem tự tìm ý. Tiêu đề sau là câu khẳng định thông điệp (dư thông điệp), dẫn mắt tới điểm cuối 9,2% và người xem nhớ được điều cần nhớ.</div></details>
-    <details class="quiz"><summary>Kể do tác giả dẫn và kể do người đọc dẫn khác nhau thế nào? Mỗi kiểu hợp tình huống nào?</summary><div>Tác giả dẫn: thứ tự cảnh cố định, thông điệp nói rõ và dày đặc, không tương tác — hợp bài trình bày, video, báo cáo cho lãnh đạo. Người đọc dẫn: không thứ tự định sẵn, không áp thông điệp, tương tác tự do — hợp công cụ khám phá, dashboard. Nhiều chuyện dữ liệu lai hai kiểu theo dáng martini glass: dẫn trước rồi thả cho người xem tự khám phá.</div></details>
-    <details class="quiz"><summary>Hai hình ở 17.9 (cùng dãy số thương vong, vẽ hai cách) có vi phạm nguyên tắc mực tỉ lệ không? Vậy điều gì làm chúng kể ngược nhau, và kiểm bằng cách nào?</summary><div>Không: chiều cao cột như nhau. Khác ở khung kể: hướng cột, màu, tiêu đề. Kiểm bằng cách vẽ lại trung tính (cột mọc từ đáy, màu trung tính, tiêu đề mô tả) rồi hỏi dữ liệu có đỡ thông điệp của từng tiêu đề không; tiêu đề nói xu hướng thì ghi rõ đoạn thời gian đã chọn.</div></details>
+    <details class="quiz"><summary>Author-driven và reader-driven khác nhau thế nào? Mỗi kiểu hợp tình huống nào?</summary><div>Author-driven: thứ tự cảnh cố định, thông điệp nói rõ và dày đặc, không tương tác — hợp bài trình bày, video, báo cáo cho lãnh đạo. Reader-driven: không thứ tự định sẵn, không áp thông điệp, tương tác tự do — hợp công cụ khám phá, dashboard. Nhiều chuyện dữ liệu lai hai kiểu theo dáng martini glass: dẫn trước rồi thả cho người xem tự khám phá.</div></details>
+    <details class="quiz"><summary>Hai hình ở 17.9 (cùng dãy số thương vong, vẽ hai cách) có vi phạm principle of proportional ink không? Vậy điều gì làm chúng kể ngược nhau, và kiểm bằng cách nào?</summary><div>Không: chiều cao cột như nhau. Khác ở framing: hướng cột, màu, tiêu đề. Kiểm bằng cách vẽ lại trung tính (cột mọc từ đáy, màu trung tính, tiêu đề mô tả) rồi hỏi dữ liệu có đỡ thông điệp của từng tiêu đề không; tiêu đề nói xu hướng thì ghi rõ đoạn thời gian đã chọn.</div></details>
   </div>
 </section>
 
