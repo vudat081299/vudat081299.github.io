@@ -1,0 +1,71 @@
+{
+ "chapter": "fs",
+ "title": "File Systems",
+ "lesson": "b2-1",
+ "questions": [
+  {
+   "id": "fs-001",
+   "set": 1,
+   "level": 2,
+   "q": "In a distributed file system, location transparency means that:",
+   "options": [
+    "Files are encrypted",
+    "Clients cannot tell where a file physically resides from its name",
+    "Every file is stored twice",
+    "Only one client may open a file"
+   ],
+   "answer": 1,
+   "explain": "The name does not reveal the server holding the file.",
+   "explain_vi": "Tên file không lộ nó nằm ở máy nào.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "fs-002",
+   "set": 2,
+   "level": 3,
+   "q": "Which storage architecture exposes block devices to servers over a dedicated network?",
+   "options": [
+    "DAS",
+    "NAS",
+    "SAN",
+    "P2P"
+   ],
+   "answer": 2,
+   "explain": "A SAN delivers block-level storage over a dedicated network; NAS delivers files.",
+   "explain_vi": "SAN cấp lưu trữ mức khối qua mạng riêng; NAS cấp file.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "fs-003",
+   "set": 3,
+   "level": 1,
+   "q": "Under NFS-style session semantics, changes to an open file are made visible to others:",
+   "options": [
+    "Immediately on every write",
+    "When the file is closed",
+    "Never",
+    "Only after a reboot"
+   ],
+   "answer": 1,
+   "explain": "Session semantics propagate changes on close.",
+   "explain_vi": "Ngữ nghĩa phiên: đổi hiện ra khi đóng file.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "fs-004",
+   "set": 4,
+   "level": 2,
+   "q": "Which is a drawback of client-side caching?",
+   "options": [
+    "Faster reads",
+    "Possible stale data",
+    "Less network traffic",
+    "Lower server load"
+   ],
+   "answer": 1,
+   "explain": "Cached copies may become stale when another client updates the file.",
+   "explain_vi": "Bản cache có thể cũ khi client khác sửa file.",
+   "src": "std: sample data"
+  }
+ ]
+}

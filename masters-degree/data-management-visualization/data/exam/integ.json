@@ -1,0 +1,71 @@
+{
+ "chapter": "integ",
+ "title": "Data Integration and Preprocessing",
+ "lesson": "b3",
+ "questions": [
+  {
+   "id": "integ-001",
+   "set": 1,
+   "level": 2,
+   "q": "In ETL, the 'T' stands for:",
+   "options": [
+    "Transfer",
+    "Transform",
+    "Transaction",
+    "Tokenise"
+   ],
+   "answer": 1,
+   "explain": "Extract, Transform, Load.",
+   "explain_vi": "Extract, Transform, Load.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "integ-002",
+   "set": 2,
+   "level": 3,
+   "q": "Min-max normalisation rescales values to:",
+   "options": [
+    "Mean 0, variance 1",
+    "The range [0,1] by default",
+    "The median",
+    "Integers only"
+   ],
+   "answer": 1,
+   "explain": "x' = (x-min)/(max-min).",
+   "explain_vi": "Đưa về khoảng [0,1].",
+   "src": "std: sample data"
+  },
+  {
+   "id": "integ-003",
+   "set": 3,
+   "level": 1,
+   "q": "Which technique handles missing numeric values by using the column average?",
+   "options": [
+    "Mean imputation",
+    "One-hot encoding",
+    "Binning",
+    "Stemming"
+   ],
+   "answer": 0,
+   "explain": "Mean imputation replaces gaps with the mean.",
+   "explain_vi": "Điền khuyết bằng trung bình.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "integ-004",
+   "set": 4,
+   "level": 2,
+   "q": "A correlation coefficient close to +1 between two attributes suggests:",
+   "options": [
+    "Independence",
+    "Possible redundancy",
+    "Missing values",
+    "Outliers"
+   ],
+   "answer": 1,
+   "explain": "Highly correlated attributes may be redundant.",
+   "explain_vi": "Tương quan cao có thể là dư thừa.",
+   "src": "std: sample data"
+  }
+ ]
+}

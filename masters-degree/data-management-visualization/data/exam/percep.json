@@ -1,0 +1,71 @@
+{
+ "chapter": "percep",
+ "title": "Graphical Perception",
+ "lesson": "b13",
+ "questions": [
+  {
+   "id": "percep-001",
+   "set": 1,
+   "level": 2,
+   "q": "In the Cleveland–McGill ranking, which task is judged most accurately?",
+   "options": [
+    "Position on a common scale",
+    "Area",
+    "Colour saturation",
+    "Volume"
+   ],
+   "answer": 0,
+   "explain": "Common-scale position is first.",
+   "explain_vi": "Vị trí trên thang chung đứng đầu.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "percep-002",
+   "set": 2,
+   "level": 3,
+   "q": "Pre-attentive attributes are processed:",
+   "options": [
+    "Slowly and serially",
+    "Rapidly, in parallel",
+    "Only after reading",
+    "Only for text"
+   ],
+   "answer": 1,
+   "explain": "Pre-attentive features pop out in <250 ms.",
+   "explain_vi": "Thuộc tính tiền chú ý xử lý nhanh, song song.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "percep-003",
+   "set": 3,
+   "level": 1,
+   "q": "Weber's law says that the noticeable difference between two stimuli is proportional to:",
+   "options": [
+    "Their colour",
+    "The magnitude of the stimulus",
+    "Their shape",
+    "The screen size"
+   ],
+   "answer": 1,
+   "explain": "Just-noticeable difference grows with magnitude.",
+   "explain_vi": "Ngưỡng nhận biết tỉ lệ với cường độ.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "percep-004",
+   "set": 4,
+   "level": 2,
+   "q": "Compared with length, judging area tends to be:",
+   "options": [
+    "More accurate",
+    "Less accurate and biased",
+    "Identical",
+    "Impossible"
+   ],
+   "answer": 1,
+   "explain": "Area is underestimated; length is judged better.",
+   "explain_vi": "Diện tích khó đánh giá hơn chiều dài.",
+   "src": "std: sample data"
+  }
+ ]
+}

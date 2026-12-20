@@ -1,0 +1,71 @@
+{
+ "chapter": "intro",
+ "title": "Introduction",
+ "lesson": "b1",
+ "questions": [
+  {
+   "id": "intro-001",
+   "set": 1,
+   "level": 2,
+   "q": "Which of the 5Vs of big data describes the speed at which data is generated and must be processed?",
+   "options": [
+    "Volume",
+    "Velocity",
+    "Variety",
+    "Veracity"
+   ],
+   "answer": 1,
+   "explain": "Velocity is the speed of data generation and processing; Volume is only about size.",
+   "explain_vi": "Velocity là tốc độ sinh và xử lý dữ liệu; Volume chỉ là kích thước.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "intro-002",
+   "set": 2,
+   "level": 3,
+   "q": "Data governance primarily defines:",
+   "options": [
+    "Which database engine to buy",
+    "Who is accountable for data and the rules for its use",
+    "How to compress files",
+    "The colour palette of dashboards"
+   ],
+   "answer": 1,
+   "explain": "Governance sets ownership, policies and decision rights; engines and colours are implementation details.",
+   "explain_vi": "Governance đặt quyền sở hữu và luật dùng dữ liệu.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "intro-003",
+   "set": 3,
+   "level": 1,
+   "q": "A data steward is mainly responsible for:",
+   "options": [
+    "Writing the network firmware",
+    "Day-to-day quality and definition of a data domain",
+    "Training deep-learning models",
+    "Selling data to third parties"
+   ],
+   "answer": 1,
+   "explain": "Stewards look after quality, definitions and metadata of their domain.",
+   "explain_vi": "Steward lo chất lượng và định nghĩa của một miền dữ liệu.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "intro-004",
+   "set": 4,
+   "level": 2,
+   "q": "Which phase is NOT normally part of the data life cycle?",
+   "options": [
+    "Creation",
+    "Storage",
+    "Archival",
+    "Rebranding"
+   ],
+   "answer": 3,
+   "explain": "The life cycle covers creation, storage, use, sharing, archival and deletion.",
+   "explain_vi": "Vòng đời không có bước đổi thương hiệu.",
+   "src": "std: sample data"
+  }
+ ]
+}

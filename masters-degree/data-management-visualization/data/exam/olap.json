@@ -1,0 +1,71 @@
+{
+ "chapter": "olap",
+ "title": "OLTP and OLAP",
+ "lesson": "b3-2",
+ "questions": [
+  {
+   "id": "olap-001",
+   "set": 1,
+   "level": 2,
+   "q": "Which workload is typical for OLTP?",
+   "options": [
+    "Quarterly trend reports",
+    "Many short insert/update transactions",
+    "Data mining on years of history",
+    "Cube roll-ups"
+   ],
+   "answer": 1,
+   "explain": "OLTP handles many small, concurrent transactions.",
+   "explain_vi": "OLTP: nhiều giao dịch ngắn đồng thời.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "olap-002",
+   "set": 2,
+   "level": 3,
+   "q": "A star schema consists of:",
+   "options": [
+    "One fact table surrounded by dimension tables",
+    "Only dimension tables",
+    "A single flat file",
+    "Snowflakes of fact tables"
+   ],
+   "answer": 0,
+   "explain": "A central fact table joined to denormalised dimensions.",
+   "explain_vi": "Một bảng fact ở giữa, các bảng dimension xung quanh.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "olap-003",
+   "set": 3,
+   "level": 1,
+   "q": "'Drill-down' in OLAP means:",
+   "options": [
+    "Moving to a more detailed level",
+    "Removing a dimension",
+    "Deleting a cube",
+    "Sorting rows"
+   ],
+   "answer": 0,
+   "explain": "Drill-down goes from summary to detail; roll-up is the reverse.",
+   "explain_vi": "Drill-down đi từ tổng hợp xuống chi tiết.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "olap-004",
+   "set": 4,
+   "level": 2,
+   "q": "Compared with OLTP, OLAP schemas are generally:",
+   "options": [
+    "More normalised",
+    "More denormalised",
+    "Schema-less",
+    "Smaller"
+   ],
+   "answer": 1,
+   "explain": "OLAP favours denormalised schemas for fast aggregation.",
+   "explain_vi": "OLAP thiên về phi chuẩn hoá để gộp nhanh.",
+   "src": "std: sample data"
+  }
+ ]
+}
