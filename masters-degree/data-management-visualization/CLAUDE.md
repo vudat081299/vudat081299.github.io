@@ -1,7 +1,8 @@
 # `masters-degree/data-management-visualization/` — môn IT5425
 
 - `data-management-visualization.html` (trang môn): tự chứa, dạy lại môn Data Management and Visualization theo
-  đúng thứ tự mười ba file slide (1, 2.1, 2.2, 3 … 12). Mở thẳng là chạy.
+  đúng thứ tự mười bảy file slide (1, 2.1, 2.2, 3.2, 3.3, 4, 5.1, 5.2, 6, 7, 8, 10, 11, 14, 15, 16, 17). Mở thẳng là chạy.
+  Số bài là số file slide (DMV-008); file 9 không có trong bộ đã đọc, bài 9 gồm cả phần của file 10.
 - Đồ án có một trang, `sports-monitoring-build.html` (DMV-006, DMV-007): trang học, bốn câu hỏi trên 26 mùa
   Premier League. Chữ lặp ở `data/sports-monitoring-build.json`. Tài liệu nhóm chép ở `project/premier-league-tracker/`.
 - `project/data-handoff/`: phần data giao cho BE ở môn làm theo nhóm, theo khuôn `02-data-layer` của tài liệu nhóm;
@@ -27,7 +28,7 @@
 ## Cấu trúc trang môn
 
 - Thứ tự: thanh trên → `#tong-quan` (hero, cách đọc, lộ trình gợi ý, thẻ câu hỏi từng bài, bản đồ môn) →
-  Phần A (bài 1–5) → Phần B (bài 6–12) → `#nguon`.
+  `#thi-thu` (chỉ ở chế độ Ôn thi) → Phần A (bài 1–5.2) → Phần B (bài 6–17) → `#nguon`.
 - Một bài là `<section class="chap part-a|part-b" data-no data-short data-map>`. Mục lục, thẻ câu hỏi, số phút,
   ga trên bản đồ, dòng tiến độ, link bài trước/sau, số hình và số liệu hero đều do JS dựng; đừng viết tay.
 - Toạ độ ga trên bản đồ khai trong JS theo id bài (`POS`); thêm bài thì thêm toạ độ.
@@ -38,6 +39,11 @@
 - Dòng đầu mỗi `.demo`: `<p class="try"><b>Thử:</b> …</p>`.
 - `figcaption` không tự ghi số; JS thêm "Hình <bài>.<k>" và id `hinh-<bài>-<k>` cho figure chưa có id.
 - `id` trong bài bắt đầu bằng id của bài: `b1-…`, `b2-1-…`, `b12-…`. Không đổi id đã có: nơi khác link vào.
+- Id bài và số bài khác nhau: id giữ từ bản đầu, số (`data-no`) theo số file slide. Bảng id → số:
+  b1=1, b2-1=2.1, b2-2=2.2, b3-2=3.2, b3-3=3.3, b3=4, b4=5.1, b5=5.2, b6=6, b7=7, b13=8, b8=9, b9=11, b10=14,
+  b14=15, b11=16, b12=17. Thứ tự trên trang là thứ tự số.
+- Ngoại lệ tiền tố: `b3-kho` và `b3-mo-hinh` nằm trong bài 3.2 (id cũ, có trang khác link vào).
+- Số mục (`node-k`), số trong bản đồ bài và chữ link "Bài N" / "N.k" theo số bài; đổi số thì đánh lại cả ba.
 
 ## Hai độ sâu: khung xương và Đọc liền (REPO-026)
 
@@ -77,7 +83,8 @@
 ## Chế độ ôn thi
 
 - Công tắc "Giáo trình | Ôn thi" ở thanh trên; `html[data-mode]` đặt trước lần vẽ đầu. `#on-thi` mở thẳng chế độ ôn thi.
-- Ôn thi chỉ hiện chín bài thi (`CH[].lesson` trong khối JS "Chế độ ôn thi"); JS gắn `.nx` cho phần còn lại. Bài chưa có trong DOM thì bỏ qua.
+- Ôn thi chỉ hiện chín bài thi (`CH[].lesson` trong khối JS "Chế độ ôn thi"): b1, b2-1, b2-2, b3-2, b3, b4, b6, b7, b13;
+  JS gắn `.nx` cho phần còn lại. Bài chưa có trong DOM thì bỏ qua. Quyết định ở DMV-009.
 - Link tới bài bị ẩn chuyển về Giáo trình rồi cuộn tới. Mục lục, thẻ câu hỏi, bản đồ môn, link bài trước/sau theo chế độ.
 - `#thi-thu` đọc `data/exam/<khoá chương>.json` (khuôn ở brief ngân hàng câu hỏi); mở bằng `file://` thì báo chạy `http.server`.
   Chữ câu hỏi vào DOM bằng `textContent`. Thêm hay đổi bài thi thì sửa `CH` trong khối JS ấy.

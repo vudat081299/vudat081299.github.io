@@ -115,8 +115,8 @@
                   "icon": "menu_book",
                   "href": "masters-degree/data-management-visualization/data-management-visualization.html",
                   "title": "Course Notes",
-                  "sub": "HDFS, tiền xử lý, EDA, mã hoá thị giác, chọn biểu đồ, kể chuyện",
-                  "tags": "Data governance · file system · HDFS · data integration · NiFi · data quality · OpenRefine · EDA · feature engineering · visual encoding · marks & channels · biểu đồ · heatmap · graph · text visualization · storytelling with data"
+                  "sub": "HDFS, OLAP và data lake, tiền xử lý, EDA, mã hoá thị giác, cảm nhận đồ hoạ, kể chuyện; chế độ ôn thi và thi thử trắc nghiệm",
+                  "tags": "Data governance · file system · HDFS · OLTP · OLAP · data warehouse · data lake · data integration · NiFi · data quality · OpenRefine · EDA · feature engineering · visual encoding · marks & channels · biểu đồ · heatmap · graph · text visualization · graphical perception · map visualization · storytelling with data · ôn thi · thi thử · multiple choice"
                 },
                 {
                   "icon": "query_stats",
