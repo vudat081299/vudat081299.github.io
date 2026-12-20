@@ -5,67 +5,2243 @@
  "questions": [
   {
    "id": "integ-001",
-   "set": 1,
-   "level": 2,
-   "q": "In ETL, the 'T' stands for:",
+   "set": 8,
+   "level": 1,
+   "q": "In the insight-driven data science methodology recalled in the lecture, which step comes immediately after data collection (scraping)?",
    "options": [
-    "Transfer",
-    "Transform",
-    "Transaction",
-    "Tokenise"
+    "Data exploration and visualization",
+    "Analysis, hypothesis testing and ML",
+    "Data cleaning",
+    "Insight and policy decision"
    ],
-   "answer": 1,
-   "explain": "Extract, Transform, Load.",
-   "explain_vi": "Extract, Transform, Load.",
-   "src": "std: sample data"
+   "answer": 2,
+   "explain": "The pipeline is collection → cleaning → pre-processing → integrating → exploration & visualization → analysis/ML → insight & decision.",
+   "explain_vi": "Sau thu thập dữ liệu là làm sạch dữ liệu.",
+   "src": "slide 4 p.4"
   },
   {
    "id": "integ-002",
-   "set": 2,
-   "level": 3,
-   "q": "Min-max normalisation rescales values to:",
+   "set": 7,
+   "level": 1,
+   "q": "Data integration is defined in the lecture as providing uniform access to data available in multiple sources that are:",
    "options": [
-    "Mean 0, variance 1",
-    "The range [0,1] by default",
-    "The median",
-    "Integers only"
+    "Centralized, homogeneous and read-only",
+    "Normalized, indexed and replicated",
+    "Encrypted, compressed and versioned",
+    "Autonomous, heterogeneous and distributed"
    ],
-   "answer": 1,
-   "explain": "x' = (x-min)/(max-min).",
-   "explain_vi": "Đưa về khoảng [0,1].",
-   "src": "std: sample data"
+   "answer": 3,
+   "explain": "Integration provides uniform access to multiple, autonomous, heterogeneous and distributed data sources.",
+   "explain_vi": "Tích hợp: truy cập thống nhất tới nhiều nguồn tự trị, không đồng nhất, phân tán.",
+   "src": "slide 4 p.6"
   },
   {
    "id": "integ-003",
-   "set": 3,
-   "level": 1,
-   "q": "Which technique handles missing numeric values by using the column average?",
+   "set": 4,
+   "level": 2,
+   "q": "In the definition of data integration, what does 'autonomous' sources mean?",
    "options": [
-    "Mean imputation",
-    "One-hot encoding",
-    "Binning",
-    "Stemming"
+    "Each source automatically cleans and standardizes its own data before sharing it",
+    "Each source is managed independently and may change its content or interface without notice",
+    "Each source stores its data in exactly the same schema and format as the integrated, mediated view",
+    "Each source can be read by the integration system but can never be written to"
    ],
-   "answer": 0,
-   "explain": "Mean imputation replaces gaps with the mean.",
-   "explain_vi": "Điền khuyết bằng trung bình.",
-   "src": "std: sample data"
+   "answer": 1,
+   "explain": "Autonomous sources are controlled by their own owners; this is why the lecture notes their content can change without notice.",
+   "explain_vi": "Nguồn tự trị do chủ riêng quản lý, có thể thay đổi mà không báo trước.",
+   "src": "slide 4 p.6, p.13"
   },
   {
    "id": "integ-004",
-   "set": 4,
+   "set": 1,
    "level": 2,
-   "q": "A correlation coefficient close to +1 between two attributes suggests:",
+   "q": "Which of the following is listed under the 'physical systems' challenge of data integration?",
    "options": [
-    "Independence",
-    "Possible redundancy",
-    "Missing values",
-    "Outliers"
+    "Different data models and different schemas",
+    "Business rules and requirements of departments",
+    "Data security and privacy constraints",
+    "Various data formats and distributed deployment"
+   ],
+   "answer": 3,
+   "explain": "Physical challenges: various hardware/standards, distributed deployment, various data formats; schemas are logical; rules and security are organizational.",
+   "explain_vi": "Thách thức hệ vật lý: phần cứng, định dạng, triển khai phân tán.",
+   "src": "slide 4 p.8"
+  },
+  {
+   "id": "integ-005",
+   "set": 3,
+   "level": 1,
+   "q": "In the data warehouse approach to integration, data from operational sources is:",
+   "options": [
+    "Extracted, transformed and loaded into a common store, then analysed with OLAP on integrated cubes",
+    "Left at the sources and accessed through wrappers that rewrite each query at run time",
+    "Exchanged as XML-based messages between web services each time an application requests a piece of it",
+    "Passed step by step between applications and human users within a business process"
+   ],
+   "answer": 0,
+   "explain": "The warehouse approach realizes a common data storage filled by ETL; the mediator/wrapper approach is virtual integration.",
+   "explain_vi": "Cách tiếp cận kho: ETL dữ liệu vào kho chung rồi phân tích OLAP.",
+   "src": "slide 4 p.9"
+  },
+  {
+   "id": "integ-006",
+   "set": 5,
+   "level": 1,
+   "q": "According to the lecture, roughly what share of a BI (data integration / data warehouse) project is the reliable ETL process?",
+   "options": [
+    "10-20%",
+    "30-40%",
+    "90-100%",
+    "70-80%"
+   ],
+   "answer": 3,
+   "explain": "The slide states that 70-80% of a BI/DI/DW project is a reliable ETL process.",
+   "explain_vi": "ETL chiếm 70-80% công sức dự án BI.",
+   "src": "slide 4 p.10"
+  },
+  {
+   "id": "integ-007",
+   "set": 9,
+   "level": 2,
+   "q": "Which is listed in the lecture as a problem with the data warehouse approach?",
+   "options": [
+    "It must store all the data that will ever be asked for, and must be refreshed periodically",
+    "Queries over it cannot be optimized because statistics about the sources are stale",
+    "It cannot hold historical data because each load overwrites the previous one",
+    "It requires every source to export its data in XML through a dedicated wrapper"
+   ],
+   "answer": 0,
+   "explain": "Problems: cleaning different formats, storing everything that might be asked, periodic updates of autonomous sources, high cost.",
+   "explain_vi": "Nhược điểm kho: phải lưu mọi dữ liệu có thể cần và phải cập nhật định kỳ.",
+   "src": "slide 4 p.13"
+  },
+  {
+   "id": "integ-008",
+   "set": 6,
+   "level": 2,
+   "q": "Why does the lecture call the data warehouse approach expensive?",
+   "options": [
+    "Because every user query must be sent to every source over a slow network connection",
+    "Because of data cleaning costs and the space needed for large quantities of copied data",
+    "Because wrappers must be rewritten for each query",
+    "Because it forbids the use of ETL tools"
    ],
    "answer": 1,
-   "explain": "Highly correlated attributes may be redundant.",
-   "explain_vi": "Tương quan cao có thể là dư thừa.",
-   "src": "std: sample data"
+   "explain": "The DW copies and cleans all data, which costs space and cleaning effort; sending queries to sources is the virtual approach.",
+   "explain_vi": "Kho tốn kém vì chi phí làm sạch và dung lượng lưu trữ lớn.",
+   "src": "slide 4 p.13"
+  },
+  {
+   "id": "integ-009",
+   "set": 10,
+   "level": 3,
+   "q": "A source system changes its product codes without informing anyone, and the warehouse reports become wrong until the next ETL fix. Which problem of the DW approach does this illustrate?",
+   "options": [
+    "Sources are autonomous, so their content can change without notice and the warehouse must be updated",
+    "The warehouse has no mediated schema, so the new product codes cannot be mapped at query time",
+    "Wrappers can only be placed at the mediator, so they cannot detect changes at sources",
+    "OLAP queries lock the operational database, so the change cannot be loaded in time"
+   ],
+   "answer": 0,
+   "explain": "The lecture lists that data sources are autonomous and content can change without notice, forcing periodic updates and cleaning.",
+   "explain_vi": "Nguồn tự trị thay đổi không báo trước nên kho phải cập nhật lại.",
+   "src": "slide 4 p.13"
+  },
+  {
+   "id": "integ-010",
+   "set": 2,
+   "level": 1,
+   "q": "Which benefit of an ETL system appears in the lecture's list?",
+   "options": [
+    "It locks source tables during analysis",
+    "It removes mistakes and corrects data",
+    "It eliminates the need for data cleaning",
+    "It replaces the OLAP server"
+   ],
+   "answer": 1,
+   "explain": "ETL adds value, removes mistakes, documents confidence, captures data flow, conforms sources and structures data for BI tools.",
+   "explain_vi": "ETL quan trọng vì sửa lỗi và hiệu chỉnh dữ liệu.",
+   "src": "slide 4 p.11"
+  },
+  {
+   "id": "integ-011",
+   "set": 4,
+   "level": 1,
+   "q": "In the virtual (mediator-based) integration approach, where does the data physically stay?",
+   "options": [
+    "In a central warehouse that is cleaned and loaded from the sources every night",
+    "In the mediator, which keeps its own synchronized copy of every source's data",
+    "In a staging area that is refreshed hourly and queried in place of the sources",
+    "At the original sources; queries are reformulated and sent to them at run time"
+   ],
+   "answer": 3,
+   "explain": "The mediator stores no data; it exposes a mediated schema and rewrites queries over the sources through wrappers.",
+   "explain_vi": "Tích hợp ảo: dữ liệu ở nguồn, truy vấn được viết lại và gửi tới nguồn.",
+   "src": "slide 4 p.14"
+  },
+  {
+   "id": "integ-012",
+   "set": 1,
+   "level": 1,
+   "q": "In the virtual integration architecture, users pose their queries over the:",
+   "options": [
+    "Local schema of each source",
+    "Data source catalog",
+    "Wrapper's native format",
+    "Mediated schema"
+   ],
+   "answer": 3,
+   "explain": "Users query the mediated schema; the mediator reformulates queries into source schemas.",
+   "explain_vi": "Người dùng truy vấn trên lược đồ trung gian (mediated schema).",
+   "src": "slide 4 p.22"
+  },
+  {
+   "id": "integ-013",
+   "set": 5,
+   "level": 1,
+   "q": "Which components make up the mediator in the virtual integration architecture shown in the lecture?",
+   "options": [
+    "Reformulation engine, optimizer and execution engine, using the mediated schema and the data source catalog",
+    "Extractor, transformer and loader, writing first into a staging area and then into the central warehouse",
+    "Fact table, dimension tables and a metadata repository, queried through an OLAP server",
+    "FlowFile processors, connections and a flow controller, grouped into process groups"
+   ],
+   "answer": 0,
+   "explain": "The mediator box contains a reformulation engine, optimizer and execution engine plus the mediated schema and source catalog.",
+   "explain_vi": "Mediator gồm bộ viết lại truy vấn, bộ tối ưu, bộ thực thi, lược đồ trung gian, danh mục nguồn.",
+   "src": "slide 4 p.14"
+  },
+  {
+   "id": "integ-014",
+   "set": 9,
+   "level": 1,
+   "q": "What is a wrapper in virtual data integration?",
+   "options": [
+    "A database view that hides sensitive columns of a source from the mediator's users",
+    "A cache kept at the mediator that stores recent query results so that sources need not be contacted again",
+    "A custom-built program that converts a source's native data format into one the mediator accepts",
+    "A catalog entry describing a source's capabilities, completeness and update frequency"
+   ],
+   "answer": 2,
+   "explain": "Wrappers convert native formats (e.g. HTML) into the mediator's format (e.g. XML).",
+   "explain_vi": "Wrapper là chương trình chuyển dữ liệu từ định dạng gốc của nguồn sang dạng mediator dùng được.",
+   "src": "slide 4 p.19"
+  },
+  {
+   "id": "integ-015",
+   "set": 6,
+   "level": 1,
+   "q": "In the lecture's wrapper example, a book listing marked up in HTML with bold and italic tags is turned into a structured record with title, author, publisher and year elements. What is the target format?",
+   "options": [
+    "XML",
+    "CSV",
+    "JSON",
+    "SQL INSERT statements"
+   ],
+   "answer": 0,
+   "explain": "The wrapper example converts HTML formatting into XML elements such as book, title, author, publisher and year.",
+   "explain_vi": "Ví dụ wrapper chuyển HTML sang XML.",
+   "src": "slide 4 p.19"
+  },
+  {
+   "id": "integ-016",
+   "set": 8,
+   "level": 2,
+   "q": "What maintenance problem of wrappers does the lecture mention?",
+   "options": [
+    "They must be rewritten every time a user changes a query",
+    "They cannot be placed at the mediator",
+    "They have to change whenever the source interface changes",
+    "They prevent sources from executing sub-queries"
+   ],
+   "answer": 2,
+   "explain": "Wrappers are source-specific, so a change in the source interface forces a wrapper change; they can sit at the source or at the mediator.",
+   "explain_vi": "Wrapper phải sửa khi giao diện của nguồn thay đổi.",
+   "src": "slide 4 p.20"
+  },
+  {
+   "id": "integ-017",
+   "set": 10,
+   "level": 1,
+   "q": "Where can wrappers be placed, according to the lecture?",
+   "options": [
+    "Only at the source",
+    "Either at the source or at the mediator",
+    "Only at the mediator",
+    "Only on the user's client machine"
+   ],
+   "answer": 1,
+   "explain": "The slide states wrappers can be placed either at the source or at the mediator.",
+   "explain_vi": "Wrapper có thể đặt ở nguồn hoặc ở mediator.",
+   "src": "slide 4 p.20"
+  },
+  {
+   "id": "integ-018",
+   "set": 7,
+   "level": 1,
+   "q": "What does the data source catalog contain?",
+   "options": [
+    "Meta-information about the sources, e.g. their contents, capabilities, completeness and reliability",
+    "A full, periodically refreshed copy of all the data stored in every source, used to answer queries locally",
+    "The log of user queries posed over the mediated schema and their answers",
+    "The full transformation code of each wrapper, together with the definition of the mediated schema"
+   ],
+   "answer": 0,
+   "explain": "The catalog stores metadata about sources (logical contents, capabilities, completeness, physical properties, statistics, reliability, mirrors, update frequency).",
+   "explain_vi": "Danh mục nguồn chứa siêu thông tin về các nguồn.",
+   "src": "slide 4 p.21"
+  },
+  {
+   "id": "integ-019",
+   "set": 2,
+   "level": 2,
+   "q": "A catalog entry states that source S 'can answer SQL queries'. Which kind of meta-information is this?",
+   "options": [
+    "Source completeness",
+    "Logical source contents",
+    "Source capabilities",
+    "Update frequency"
+   ],
+   "answer": 2,
+   "explain": "What queries a source can answer is its capability; completeness is whether it has all items (e.g. all books).",
+   "explain_vi": "Khả năng trả lời truy vấn SQL là source capabilities.",
+   "src": "slide 4 p.21"
+  },
+  {
+   "id": "integ-020",
+   "set": 3,
+   "level": 2,
+   "q": "A catalog entry states that source S 'has all books'. Which kind of meta-information is this?",
+   "options": [
+    "Source capabilities",
+    "Source completeness",
+    "Source reliability",
+    "Mirror sources"
+   ],
+   "answer": 1,
+   "explain": "The lecture's example of completeness is 'has all books'.",
+   "explain_vi": "'Có tất cả sách' là thông tin về độ đầy đủ của nguồn.",
+   "src": "slide 4 p.21"
+  },
+  {
+   "id": "integ-021",
+   "set": 9,
+   "level": 1,
+   "q": "In schema mediation, 'reformulation' means:",
+   "options": [
+    "Converting a source's HTML output into XML that the mediator can read",
+    "Rewriting source data into the mediated schema and storing it centrally",
+    "Rewriting queries over the mediated schema as queries over the source schemas",
+    "Choosing the cheapest order in which to contact the data sources"
+   ],
+   "answer": 2,
+   "explain": "Users query the mediated schema; reformulation rewrites those queries against each source's local schema.",
+   "explain_vi": "Reformulation: viết lại truy vấn trên lược đồ trung gian thành truy vấn trên lược đồ nguồn.",
+   "src": "slide 4 p.22"
+  },
+  {
+   "id": "integ-022",
+   "set": 5,
+   "level": 2,
+   "q": "Why is query optimization hard in virtual integration, according to the lecture?",
+   "options": [
+    "All sources share a single optimizer whose cost model cannot be changed by the mediator",
+    "Statistics about sources are missing, limited or stale, and the cost model must include network communication",
+    "Queries over the mediated schema never involve joins or selections, so classical query optimizers do not apply",
+    "Sources are always complete, so every query has to be sent to every source anyway"
+   ],
+   "answer": 1,
+   "explain": "The lecture cites no/limited/stale statistics, network costs in the cost model and multiple sources to choose from.",
+   "explain_vi": "Tối ưu khó vì thiếu thống kê về nguồn và phải tính chi phí mạng.",
+   "src": "slide 4 p.15"
+  },
+  {
+   "id": "integ-023",
+   "set": 1,
+   "level": 2,
+   "q": "'Query shipping' in virtual integration refers to:",
+   "options": [
+    "Copying all relevant source data to the mediator before answering",
+    "Sending sub-queries to sources that can execute queries themselves",
+    "Caching every query result permanently",
+    "Physically moving data sources to the mediator's server"
+   ],
+   "answer": 1,
+   "explain": "Some sources can execute queries, so sub-queries are shipped to them; they must describe their capabilities and cost models.",
+   "explain_vi": "Query shipping: gửi truy vấn con cho nguồn có khả năng tự thực thi.",
+   "src": "slide 4 p.16"
+  },
+  {
+   "id": "integ-024",
+   "set": 10,
+   "level": 2,
+   "q": "Which issue is listed under 'incomplete data sources' in virtual integration?",
+   "options": [
+    "Network connections to a source may stall, close or be lost during execution",
+    "Wrappers must be rewritten whenever the interface of a source is changed",
+    "Data at a source may be partial, overlap with others or even conflict",
+    "Users must learn each source's local schema before they can pose queries"
+   ],
+   "answer": 2,
+   "explain": "Incomplete sources raise the questions: partial, overlapping or conflicting data; which and how many sources to query, in what order.",
+   "explain_vi": "Nguồn không đầy đủ: dữ liệu có thể thiếu, chồng lấn hoặc mâu thuẫn.",
+   "src": "slide 4 p.16"
+  },
+  {
+   "id": "integ-025",
+   "set": 8,
+   "level": 3,
+   "q": "An organization needs always-current answers from many autonomous partner systems, cannot copy their data for legal reasons, and accepts slower queries. Which integration approach fits best?",
+   "options": [
+    "Virtual integration with a mediator and wrappers",
+    "A data warehouse loaded nightly by ETL",
+    "A staging area with independent scheduling",
+    "A workflow of manual exports between departments"
+   ],
+   "answer": 0,
+   "explain": "Virtual integration leaves data at the sources and queries them live, giving current answers without copying; a warehouse copies data and may be stale.",
+   "explain_vi": "Không được sao chép, cần dữ liệu mới nhất: dùng tích hợp ảo với mediator.",
+   "src": "slide 4 p.9, p.13-14"
+  },
+  {
+   "id": "integ-026",
+   "set": 7,
+   "level": 3,
+   "q": "A retailer needs fast, complex historical analyses over five years of sales from several systems and can tolerate data that is one day old. Which approach fits best?",
+   "options": [
+    "Virtual integration querying sources live",
+    "A data warehouse loaded periodically by ETL",
+    "A web-service approach exchanging XML messages per request",
+    "Workflow management between applications and users"
+   ],
+   "answer": 1,
+   "explain": "Historical, complex, fast analytics with tolerable staleness is the classic data warehouse case.",
+   "explain_vi": "Phân tích lịch sử nhanh, chấp nhận trễ một ngày: dùng kho dữ liệu với ETL.",
+   "src": "slide 4 p.9, p.13"
+  },
+  {
+   "id": "integ-027",
+   "set": 6,
+   "level": 1,
+   "q": "The workflow management approach to integration is described as:",
+   "options": [
+    "A common data store that is filled from operational sources by a periodic ETL process",
+    "Integration by application: each step of a business process is run by a different application or user",
+    "A mediator that rewrites each user query over a mediated schema into sub-queries that are executed by the sources",
+    "Software components that exchange XML-based messages for machine-to-machine interaction"
+   ],
+   "answer": 1,
+   "explain": "Workflow management integrates by application: it models, executes and maintains processes combining applications and humans.",
+   "explain_vi": "Quản lý luồng công việc: tích hợp qua ứng dụng, mỗi bước do ứng dụng hoặc người khác nhau thực hiện.",
+   "src": "slide 4 p.23"
+  },
+  {
+   "id": "integ-028",
+   "set": 3,
+   "level": 1,
+   "q": "The web service approach to integration performs integration through:",
+   "options": [
+    "Software components that support machine-to-machine interaction by XML-based messages",
+    "A central warehouse loaded periodically from all operational sources",
+    "Human users who copy data from one application into another by hand",
+    "A mediator with wrappers that rewrites queries over a mediated schema into source queries"
+   ],
+   "answer": 0,
+   "explain": "Web services integrate via machine-to-machine XML messages, offering uniform or common data access.",
+   "explain_vi": "Web service: tích hợp qua thành phần phần mềm trao đổi thông điệp XML.",
+   "src": "slide 4 p.24"
+  },
+  {
+   "id": "integ-029",
+   "set": 4,
+   "level": 1,
+   "q": "In the lecture, 'dataflow' is described as:",
+   "options": [
+    "A sequence of OLAP operations such as roll-up and drill-down applied to a cube",
+    "Moving some content (any bytes: logs, HTTP, XML, CSV, images, video) from A to B",
+    "The ordering of steps in the insight-driven data science methodology",
+    "A mapping from each source schema to the mediated schema used by a mediator"
+   ],
+   "answer": 1,
+   "explain": "Dataflow is simply moving content from A to B, where content can be any bytes.",
+   "explain_vi": "Dataflow là di chuyển nội dung bất kỳ từ A tới B.",
+   "src": "slide 4 p.26"
+  },
+  {
+   "id": "integ-030",
+   "set": 2,
+   "level": 2,
+   "q": "Why does the lecture say ad hoc scripts (Bash/Python/SQL procedures) for connecting data points do not scale?",
+   "options": [
+    "Scripting languages cannot read common formats such as CSV, XML or JSON",
+    "Such scripts can only run on a Hadoop cluster, which few organizations operate, so they cannot be shared",
+    "Each new connection adds another custom script, and moving data reliably across many systems is hard",
+    "Every script must first load its data into a central data warehouse"
+   ],
+   "answer": 2,
+   "explain": "Connecting two points is easy, but as connections multiply, custom scripts become unmanageable; moving data effectively is hard.",
+   "explain_vi": "Viết script riêng cho từng kết nối không mở rộng được khi số kết nối tăng.",
+   "src": "slide 4 p.27-29"
+  },
+  {
+   "id": "integ-031",
+   "set": 10,
+   "level": 1,
+   "q": "Apache NiFi is based on which programming paradigm?",
+   "options": [
+    "Flow-Based Programming (FBP)",
+    "Functional reactive programming",
+    "MapReduce programming",
+    "Object-oriented actor programming"
+   ],
+   "answer": 0,
+   "explain": "NiFi's concepts map onto Flow-Based Programming terms.",
+   "explain_vi": "NiFi dựa trên lập trình theo luồng (Flow-Based Programming).",
+   "src": "slide 4 p.30"
+  },
+  {
+   "id": "integ-032",
+   "set": 8,
+   "level": 1,
+   "q": "In NiFi, each object moving through the system (the FBP 'information packet') is called a:",
+   "options": [
+    "Processor",
+    "Connection",
+    "FlowFile",
+    "Process Group"
+   ],
+   "answer": 2,
+   "explain": "Information packet ↔ FlowFile; black box ↔ Processor; bounded buffer ↔ Connection; scheduler ↔ Flow Controller; subnet ↔ Process Group.",
+   "explain_vi": "Gói thông tin trong FBP tương ứng FlowFile trong NiFi.",
+   "src": "slide 4 p.30"
+  },
+  {
+   "id": "integ-033",
+   "set": 1,
+   "level": 1,
+   "q": "Which NiFi component performs the work (routing, transformation or mediation between systems), corresponding to the FBP 'black box'?",
+   "options": [
+    "FlowFile Processor",
+    "Flow Controller",
+    "Connection",
+    "FlowFile"
+   ],
+   "answer": 0,
+   "explain": "The processor is the black box doing the work; the connection is the queue between processors.",
+   "explain_vi": "Processor là 'hộp đen' thực hiện công việc.",
+   "src": "slide 4 p.30"
+  },
+  {
+   "id": "integ-034",
+   "set": 7,
+   "level": 1,
+   "q": "In NiFi, the linkage between processors that acts as a queue and lets processes interact at differing rates (FBP 'bounded buffer') is the:",
+   "options": [
+    "Process Group",
+    "Connection",
+    "Flow Controller",
+    "Controller Service"
+   ],
+   "answer": 1,
+   "explain": "A connection is a bounded buffer (queue) between processors.",
+   "explain_vi": "Connection là hàng đợi nối giữa các processor.",
+   "src": "slide 4 p.30"
+  },
+  {
+   "id": "integ-035",
+   "set": 5,
+   "level": 1,
+   "q": "Which NiFi component maintains the knowledge of how processes are connected and manages the threads used by all processes (FBP 'scheduler')?",
+   "options": [
+    "Process Group",
+    "Connection",
+    "FlowFile Processor",
+    "Flow Controller"
+   ],
+   "answer": 3,
+   "explain": "The Flow Controller is the scheduler: it knows the connections and allocates threads.",
+   "explain_vi": "Flow Controller quản lý kết nối và cấp phát luồng.",
+   "src": "slide 4 p.30"
+  },
+  {
+   "id": "integ-036",
+   "set": 4,
+   "level": 1,
+   "q": "In NiFi, a set of processes and their connections that can receive and send data via ports, allowing new components by composition (FBP 'subnet'), is a:",
+   "options": [
+    "Connection",
+    "FlowFile",
+    "Flow Controller",
+    "Process Group"
+   ],
+   "answer": 3,
+   "explain": "A process group is a subnet composed of processors and connections, with input/output ports.",
+   "explain_vi": "Process Group là tập processor và connection, giao tiếp qua cổng.",
+   "src": "slide 4 p.30"
+  },
+  {
+   "id": "integ-037",
+   "set": 2,
+   "level": 1,
+   "q": "Which of the following is listed as a key feature of Apache NiFi?",
+   "options": [
+    "Data provenance",
+    "Star schema generation",
+    "Bitmap indexing",
+    "Automatic PCA"
+   ],
+   "answer": 0,
+   "explain": "NiFi features: guaranteed delivery, prioritized queuing, flow-specific QoS, data provenance, visual command and control, templates, security, extension, clustering.",
+   "explain_vi": "Một tính năng chính của NiFi là data provenance (truy vết nguồn gốc).",
+   "src": "slide 4 p.31"
+  },
+  {
+   "id": "integ-038",
+   "set": 6,
+   "level": 2,
+   "q": "Which NiFi feature lets a flow trade off latency against throughput and loss tolerance?",
+   "options": [
+    "Flow-specific QoS",
+    "Data provenance",
+    "Flow templates",
+    "Visual command and control"
+   ],
+   "answer": 0,
+   "explain": "Flow-specific quality of service covers latency vs throughput and loss tolerance.",
+   "explain_vi": "QoS theo luồng: cân bằng độ trễ, thông lượng, khả năng chịu mất mát.",
+   "src": "slide 4 p.31"
+  },
+  {
+   "id": "integ-039",
+   "set": 3,
+   "level": 1,
+   "q": "In the lecture, name = \"\" is an example of which kind of dirty data?",
+   "options": [
+    "Noisy",
+    "Inconsistent",
+    "Duplicate",
+    "Incomplete"
+   ],
+   "answer": 3,
+   "explain": "Incomplete data lacks attribute values; noisy data contains errors (salary = -10k); inconsistent data contains discrepancies.",
+   "explain_vi": "name rỗng là dữ liệu không đầy đủ.",
+   "src": "slide 4 p.35"
+  },
+  {
+   "id": "integ-040",
+   "set": 9,
+   "level": 1,
+   "q": "In the lecture, salary = '-10k' is an example of which kind of dirty data?",
+   "options": [
+    "Incomplete",
+    "Inconsistent",
+    "Noisy",
+    "Redundant"
+   ],
+   "answer": 2,
+   "explain": "A negative salary is an error value, i.e. noisy data.",
+   "explain_vi": "Lương âm là dữ liệu nhiễu.",
+   "src": "slide 4 p.35"
+  },
+  {
+   "id": "integ-041",
+   "set": 7,
+   "level": 2,
+   "q": "A record captured in 2025 has Age = 20 and Birthday = 02/02/2000. This is an example of:",
+   "options": [
+    "Inconsistent data",
+    "Incomplete data",
+    "Noisy data from a faulty sensor",
+    "A missing value"
+   ],
+   "answer": 0,
+   "explain": "Age and birthday contradict each other: inconsistent data, which may come from different sources or functional dependency violations.",
+   "explain_vi": "Tuổi và ngày sinh mâu thuẫn: dữ liệu không nhất quán.",
+   "src": "slide 4 p.35"
+  },
+  {
+   "id": "integ-042",
+   "set": 10,
+   "level": 1,
+   "q": "Which is listed as a cause of noisy data?",
+   "options": [
+    "Different considerations between the time data is collected and the time it is analysed",
+    "Integration of different data sources only",
+    "Attributes of interest not being recorded",
+    "Faulty data collection instruments, human error at data entry, or errors in data transmission"
+   ],
+   "answer": 3,
+   "explain": "Noisy data comes from faulty instruments, entry errors and transmission errors; differing considerations over time cause incompleteness.",
+   "explain_vi": "Nhiễu do thiết bị lỗi, nhập sai, lỗi truyền.",
+   "src": "slide 4 p.35"
+  },
+  {
+   "id": "integ-043",
+   "set": 8,
+   "level": 1,
+   "q": "According to the lecture, what makes up the majority of the work of building a data warehouse?",
+   "options": [
+    "Data extraction, cleaning and transformation",
+    "Designing dashboards",
+    "Writing OLAP queries and building reports",
+    "Buying hardware"
+   ],
+   "answer": 0,
+   "explain": "The slide states that data extraction, cleaning and transformation comprise the majority of the work.",
+   "explain_vi": "Trích, làm sạch, biến đổi dữ liệu chiếm phần lớn công sức.",
+   "src": "slide 4 p.36"
+  },
+  {
+   "id": "integ-044",
+   "set": 2,
+   "level": 1,
+   "q": "Why does the lecture say 'no quality data, no quality mining results'?",
+   "options": [
+    "Because mining algorithms refuse to run when a dataset contains any dirty value",
+    "Because duplicate or missing data may cause incorrect or even misleading statistics",
+    "Because poor data quality mainly increases storage cost, not analysis errors",
+    "Because OLAP cubes cannot store missing values, so mining has no input"
+   ],
+   "answer": 1,
+   "explain": "Quality decisions need quality data; duplicates or missing values distort statistics.",
+   "explain_vi": "Dữ liệu trùng hay thiếu gây thống kê sai lệch.",
+   "src": "slide 4 p.38"
+  },
+  {
+   "id": "integ-045",
+   "set": 5,
+   "level": 2,
+   "q": "In the lecture's CUST table, two different customers share CNr = 1234. Which data quality problem is this?",
+   "options": [
+    "Referential integrity violation",
+    "Typo",
+    "Uniqueness violation",
+    "Missing value"
+   ],
+   "answer": 2,
+   "explain": "A unique key appearing twice violates uniqueness.",
+   "explain_vi": "Hai khách cùng mã 1234 là vi phạm tính duy nhất.",
+   "src": "slide 4 p.37, p.42"
+  },
+  {
+   "id": "integ-046",
+   "set": 3,
+   "level": 2,
+   "q": "In the lecture's example, the ADDRESS table contains 'Lsiboa' instead of 'Lisboa'. Which data quality problem is this?",
+   "options": [
+    "Homonym",
+    "Domain violation",
+    "Referential integrity violation",
+    "Typo (spelling error)"
+   ],
+   "answer": 3,
+   "explain": "A misspelled value is a typo / spelling error at the value level.",
+   "explain_vi": "'Lsiboa' là lỗi chính tả.",
+   "src": "slide 4 p.37, p.41"
+  },
+  {
+   "id": "integ-047",
+   "set": 9,
+   "level": 2,
+   "q": "A customer row has ZIP = 55555, but no row with ZIP 55555 exists in the ADDRESS table. Which problem is this?",
+   "options": [
+    "Uniqueness violation",
+    "Referential integrity violation",
+    "Syntax violation",
+    "Existence of synonyms"
+   ],
+   "answer": 1,
+   "explain": "A foreign key value without a matching referenced row violates referential integrity.",
+   "explain_vi": "ZIP không có trong bảng địa chỉ là vi phạm toàn vẹn tham chiếu.",
+   "src": "slide 4 p.37, p.44"
+  },
+  {
+   "id": "integ-048",
+   "set": 4,
+   "level": 2,
+   "q": "A phone number recorded as 999999999 as a placeholder is best classified as:",
+   "options": [
+    "A homonym",
+    "A disguised missing value",
+    "A functional dependency violation",
+    "A different granularity"
+   ],
+   "answer": 1,
+   "explain": "The figure marks the dummy 999999999 as a missing value; placeholders that look valid are called disguised missing data.",
+   "explain_vi": "Số 999999999 điền tạm là giá trị thiếu trá hình.",
+   "src": "slide 4 p.37; std: Han, Kamber & Pei 3e §3.2.1"
+  },
+  {
+   "id": "integ-049",
+   "set": 1,
+   "level": 1,
+   "q": "Which data quality dimension asks 'Is all necessary data present?'",
+   "options": [
+    "Validity",
+    "Accuracy",
+    "Completeness",
+    "Timeliness"
+   ],
+   "answer": 2,
+   "explain": "Completeness = all necessary data present; validity = within allowed domains; accuracy = reflects the real world.",
+   "explain_vi": "Completeness: dữ liệu cần thiết có đủ không.",
+   "src": "slide 4 p.39"
+  },
+  {
+   "id": "integ-050",
+   "set": 6,
+   "level": 1,
+   "q": "Which data quality dimension asks 'Are all data values within the value domains specified by the business?'",
+   "options": [
+    "Accuracy",
+    "Integrity",
+    "Consistency",
+    "Validity"
+   ],
+   "answer": 3,
+   "explain": "Validity concerns values falling inside the allowed domains.",
+   "explain_vi": "Validity: giá trị nằm trong miền cho phép.",
+   "src": "slide 4 p.39"
+  },
+  {
+   "id": "integ-051",
+   "set": 8,
+   "level": 1,
+   "q": "Which data quality dimension asks 'Does the data reflect the real-world objects or a verifiable source?'",
+   "options": [
+    "Validity",
+    "Accuracy",
+    "Completeness",
+    "Timeliness"
+   ],
+   "answer": 1,
+   "explain": "Accuracy is about matching the real world; a value can be valid (in domain) yet inaccurate.",
+   "explain_vi": "Accuracy: dữ liệu phản ánh đúng thực tế.",
+   "src": "slide 4 p.39"
+  },
+  {
+   "id": "integ-052",
+   "set": 2,
+   "level": 1,
+   "q": "Which data quality dimension asks 'Is the data available at the time needed?'",
+   "options": [
+    "Completeness",
+    "Timeliness",
+    "Integrity",
+    "Accuracy"
+   ],
+   "answer": 1,
+   "explain": "Timeliness is availability when needed.",
+   "explain_vi": "Timeliness: dữ liệu có sẵn đúng lúc cần.",
+   "src": "slide 4 p.39"
+  },
+  {
+   "id": "integ-053",
+   "set": 3,
+   "level": 1,
+   "q": "Which data quality dimension asks 'Is data consistent between systems? Do duplicate records exist?'",
+   "options": [
+    "Integrity",
+    "Validity",
+    "Accuracy",
+    "Consistency"
+   ],
+   "answer": 3,
+   "explain": "Consistency covers agreement across systems and duplicates; integrity covers relations between entities and attributes.",
+   "explain_vi": "Consistency: nhất quán giữa các hệ thống, có bản ghi trùng không.",
+   "src": "slide 4 p.39"
+  },
+  {
+   "id": "integ-054",
+   "set": 10,
+   "level": 1,
+   "q": "Which data quality dimension asks 'Are the relations between entities and attributes consistent, within tables and between them?'",
+   "options": [
+    "Consistency",
+    "Completeness",
+    "Timeliness",
+    "Integrity"
+   ],
+   "answer": 3,
+   "explain": "Integrity is about relationships (keys, references) within and between tables.",
+   "explain_vi": "Integrity: quan hệ giữa thực thể và thuộc tính trong và giữa các bảng.",
+   "src": "slide 4 p.39"
+  },
+  {
+   "id": "integ-055",
+   "set": 5,
+   "level": 3,
+   "q": "A customer's age is stored as 35, which is inside the allowed range 0-120, but the customer is actually 53. Which dimension is violated while validity holds?",
+   "options": [
+    "Accuracy",
+    "Validity",
+    "Completeness",
+    "Timeliness"
+   ],
+   "answer": 0,
+   "explain": "The value is in the domain (valid) but does not reflect reality (inaccurate).",
+   "explain_vi": "Giá trị hợp lệ nhưng sai thực tế: vi phạm accuracy.",
+   "src": "slide 4 p.39"
+  },
+  {
+   "id": "integ-056",
+   "set": 4,
+   "level": 3,
+   "q": "Daily sales figures arrive in the reporting system two weeks after the decision meeting they were needed for. Which data quality dimension is poor?",
+   "options": [
+    "Accuracy",
+    "Integrity",
+    "Timeliness",
+    "Validity"
+   ],
+   "answer": 2,
+   "explain": "Data not available when needed violates timeliness, even if correct.",
+   "explain_vi": "Dữ liệu đến muộn so với lúc cần: kém timeliness.",
+   "src": "slide 4 p.39"
+  },
+  {
+   "id": "integ-057",
+   "set": 6,
+   "level": 1,
+   "q": "Which list gives the levels of the taxonomy of data quality problems in the lecture?",
+   "options": [
+    "Byte, block, file, directory, volume",
+    "Physical systems, logical structures, business organization",
+    "Value, value-set (column), record, relation, multiple relations",
+    "Extract, transform, load, refresh, purge"
+   ],
+   "answer": 2,
+   "explain": "The taxonomy goes value → value set → record → relation → multiple relations.",
+   "explain_vi": "Phân loại lỗi chất lượng: giá trị, tập giá trị, bản ghi, quan hệ, nhiều quan hệ.",
+   "src": "slide 4 p.40"
+  },
+  {
+   "id": "integ-058",
+   "set": 7,
+   "level": 2,
+   "q": "zipcode = 27655-175 when the syntactic rule is xxxx-xxx is an example of:",
+   "options": [
+    "Domain violation",
+    "Spelling error",
+    "Uniqueness violation",
+    "Syntax violation"
+   ],
+   "answer": 3,
+   "explain": "The value does not match the required pattern: syntax violation at the value level.",
+   "explain_vi": "Không khớp mẫu xxxx-xxx: vi phạm cú pháp.",
+   "src": "slide 4 p.41"
+  },
+  {
+   "id": "integ-059",
+   "set": 8,
+   "level": 2,
+   "q": "age = 240 when the valid domain is {0, ..., 120} is an example of:",
+   "options": [
+    "Syntax violation",
+    "Missing value",
+    "Domain violation",
+    "Integrity constraint violation at record level"
+   ],
+   "answer": 2,
+   "explain": "The value is syntactically fine but outside the valid domain set.",
+   "explain_vi": "240 nằm ngoài miền 0-120: vi phạm miền giá trị.",
+   "src": "slide 4 p.41"
+  },
+  {
+   "id": "integ-060",
+   "set": 1,
+   "level": 1,
+   "q": "birthdate = '' (empty) in a NOT NULL attribute is which value-level problem?",
+   "options": [
+    "Syntax violation",
+    "Domain violation",
+    "Spelling error",
+    "Missing value"
+   ],
+   "answer": 3,
+   "explain": "A value not filled in a not-null attribute is a missing value.",
+   "explain_vi": "Ngày sinh rỗng là giá trị thiếu.",
+   "src": "slide 4 p.41"
+  },
+  {
+   "id": "integ-061",
+   "set": 10,
+   "level": 2,
+   "q": "emprego = 'futebolista' in one record and emprego = 'jogador futebol' in another, both meaning 'football player', illustrates:",
+   "options": [
+    "Existence of homonyms",
+    "Uniqueness violation",
+    "Spelling error",
+    "Existence of synonyms"
+   ],
+   "answer": 3,
+   "explain": "Different values with the same meaning are synonyms; one value with different meanings is a homonym.",
+   "explain_vi": "Hai giá trị khác nhau cùng nghĩa là từ đồng nghĩa.",
+   "src": "slide 4 p.42"
+  },
+  {
+   "id": "integ-062",
+   "set": 9,
+   "level": 2,
+   "q": "The same author name in a publication database refers to two different researchers. This illustrates:",
+   "options": [
+    "Existence of synonyms",
+    "Existence of homonyms",
+    "Approximate duplicates",
+    "Different granularities"
+   ],
+   "answer": 1,
+   "explain": "A homonym is the same word used with different meanings (different real-world entities).",
+   "explain_vi": "Cùng một tên chỉ hai người khác nhau: đồng âm (homonym).",
+   "src": "slide 4 p.42"
+  },
+  {
+   "id": "integ-063",
+   "set": 2,
+   "level": 2,
+   "q": "The sum of the values of a 'percent' attribute over a column exceeds 100. At which level of the taxonomy is this integrity constraint violation?",
+   "options": [
+    "Value level",
+    "Value-set (column) level",
+    "Record level",
+    "Multiple relations level"
+   ],
+   "answer": 1,
+   "explain": "The constraint involves the whole column (set of values), so it is a value-set level problem.",
+   "explain_vi": "Tổng phần trăm của cả cột > 100 là lỗi mức tập giá trị.",
+   "src": "slide 4 p.42"
+  },
+  {
+   "id": "integ-064",
+   "set": 3,
+   "level": 2,
+   "q": "A product's total price differs from its price plus taxes in the same row. This integrity constraint violation is at which level?",
+   "options": [
+    "Record level",
+    "Value level",
+    "Value-set level",
+    "Multiple relations level"
+   ],
+   "answer": 0,
+   "explain": "The constraint relates attributes within one record.",
+   "explain_vi": "Ràng buộc giữa các thuộc tính trong một dòng: mức bản ghi.",
+   "src": "slide 4 p.42"
+  },
+  {
+   "id": "integ-065",
+   "set": 7,
+   "level": 2,
+   "q": "name = 'John Smith' in one row and name = 'Smith, John' in another row of the same table illustrates:",
+   "options": [
+    "Existence of homonyms in the column",
+    "Heterogeneous data representations",
+    "Syntax violation of the name format",
+    "Domain violation of the name attribute"
+   ],
+   "answer": 1,
+   "explain": "Different ways of representing the same entity are heterogeneous representations (relation level).",
+   "explain_vi": "Cùng một người, cách viết tên khác nhau: biểu diễn không đồng nhất.",
+   "src": "slide 4 p.43"
+  },
+  {
+   "id": "integ-066",
+   "set": 6,
+   "level": 2,
+   "q": "The tuples (2765-175, 'Estoril') and (2765-175, 'Oeiras'), where a ZIP code should determine one place, illustrate:",
+   "options": [
+    "Uniqueness violation",
+    "Functional dependency violation",
+    "Referential integrity violation",
+    "Synonyms"
+   ],
+   "answer": 1,
+   "explain": "ZIP → place is a functional dependency; one ZIP mapping to two places violates it.",
+   "explain_vi": "Một mã ZIP ứng với hai địa danh: vi phạm phụ thuộc hàm.",
+   "src": "slide 4 p.43"
+  },
+  {
+   "id": "integ-067",
+   "set": 5,
+   "level": 2,
+   "q": "Records (1, André Fialho, 12634268) and (2, André Pereira Fialho, 12634268) illustrate:",
+   "options": [
+    "Existence of homonyms",
+    "Uniqueness violation of the primary key",
+    "Different granularities",
+    "Existence of approximate duplicates"
+   ],
+   "answer": 3,
+   "explain": "Two records with slightly different names but the same ID number likely describe the same person: approximate duplicates.",
+   "explain_vi": "Hai bản ghi gần giống nhau cùng số định danh: bản trùng gần đúng.",
+   "src": "slide 4 p.43"
+  },
+  {
+   "id": "integ-068",
+   "set": 1,
+   "level": 2,
+   "q": "One table stores lengths in meters and another in inches. Which multiple-tables-level problem is this?",
+   "options": [
+    "Different granularities",
+    "Heterogeneous data representations",
+    "Referential integrity violation",
+    "Approximate duplicates"
+   ],
+   "answer": 1,
+   "explain": "Different units for the same quantity across tables are heterogeneous representations.",
+   "explain_vi": "Bảng mét, bảng inch: biểu diễn không đồng nhất giữa các bảng.",
+   "src": "slide 4 p.44"
+  },
+  {
+   "id": "integ-069",
+   "set": 4,
+   "level": 2,
+   "q": "One table groups age as {0-30, 31-60, >60} and another as {0-25, 26-40, 40-65, >65}. Which problem is this?",
+   "options": [
+    "Different granularities",
+    "Heterogeneous data representations",
+    "Domain violation",
+    "Existence of synonyms"
+   ],
+   "answer": 0,
+   "explain": "The same entity is represented at different granularity levels across tables.",
+   "explain_vi": "Hai cách chia nhóm tuổi khác nhau: khác độ mịn (granularity).",
+   "src": "slide 4 p.44"
+  },
+  {
+   "id": "integ-070",
+   "set": 9,
+   "level": 3,
+   "q": "Merging two customer lists, you find 'Nguyen Van A, 0901234567' and 'Nguyễn Văn A, 090-123-4567'. Which data quality problem must be handled before counting customers?",
+   "options": [
+    "Homonyms",
+    "Domain violations",
+    "Referential integrity violations",
+    "Approximate duplicates"
+   ],
+   "answer": 3,
+   "explain": "The two records describe the same person with slightly different spellings and formats; they must be detected and merged.",
+   "explain_vi": "Hai bản ghi cùng một người viết hơi khác: bản trùng gần đúng.",
+   "src": "slide 4 p.43-44"
+  },
+  {
+   "id": "integ-071",
+   "set": 8,
+   "level": 1,
+   "q": "Which list gives the tasks of data cleaning in the lecture?",
+   "options": [
+    "Fill in missing values, identify/correct noisy data, correct inconsistent data",
+    "Extract data from sources, transform it, load it into the target",
+    "Roll-up, drill-down, slice and dice the integrated cube",
+    "Normalize attributes, discretize continuous values, sample the tuples"
+   ],
+   "answer": 0,
+   "explain": "The three cleaning tasks are filling missing values, smoothing/correcting noise and resolving inconsistencies.",
+   "explain_vi": "Ba nhiệm vụ làm sạch: điền thiếu, xử lý nhiễu, sửa không nhất quán.",
+   "src": "slide 4 p.45"
+  },
+  {
+   "id": "integ-072",
+   "set": 7,
+   "level": 1,
+   "q": "When is 'ignore the tuple' usually used to handle missing data?",
+   "options": [
+    "When only one of many attributes of the tuple is missing",
+    "When the dataset is very small",
+    "When the class label is missing in a classification task",
+    "When the missing value is numeric"
+   ],
+   "answer": 2,
+   "explain": "Ignoring the tuple is usually done when the class label is missing; it is not effective when many tuples have missing values.",
+   "explain_vi": "Bỏ bộ dữ liệu thường dùng khi thiếu nhãn lớp.",
+   "src": "slide 4 p.46"
+  },
+  {
+   "id": "integ-073",
+   "set": 10,
+   "level": 2,
+   "q": "Which missing-value strategy does the lecture call 'smarter' than using the overall attribute mean?",
+   "options": [
+    "Using a global constant such as 'unknown' for every missing value",
+    "Ignoring every tuple that contains a missing value",
+    "Using the attribute mean of samples belonging to the same class",
+    "Using the overall attribute mean computed over all samples"
+   ],
+   "answer": 2,
+   "explain": "The class-conditional mean uses more information than the global mean.",
+   "explain_vi": "Dùng trung bình của các mẫu cùng lớp thông minh hơn trung bình chung.",
+   "src": "slide 4 p.46"
+  },
+  {
+   "id": "integ-074",
+   "set": 3,
+   "level": 2,
+   "q": "Filling a missing value with 'unknown' (a global constant) has which drawback?",
+   "options": [
+    "It requires training a regression model on the remaining attributes",
+    "It is too tedious to apply by hand to large datasets",
+    "It always shifts the attribute mean towards the largest values",
+    "Mining algorithms may treat 'unknown' as a meaningful new class or value"
+   ],
+   "answer": 3,
+   "explain": "The slide marks this as 'a new class?!': all tuples with 'unknown' look alike to the algorithm.",
+   "explain_vi": "Hằng 'unknown' có thể bị hiểu nhầm thành một lớp mới.",
+   "src": "slide 4 p.46"
+  },
+  {
+   "id": "integ-075",
+   "set": 5,
+   "level": 1,
+   "q": "Which missing-value method is described as inference-based?",
+   "options": [
+    "Using the most probable value via regression, Bayesian formula or a decision tree",
+    "Using the attribute mean computed over all samples",
+    "Using a global constant such as 'unknown'",
+    "Using the attribute mean of all samples belonging to the same class"
+   ],
+   "answer": 0,
+   "explain": "The most probable value is inferred from other attributes with regression, Bayesian methods or decision trees.",
+   "explain_vi": "Giá trị khả dĩ nhất suy ra bằng hồi quy, Bayes, cây quyết định.",
+   "src": "slide 4 p.46"
+  },
+  {
+   "id": "integ-076",
+   "set": 2,
+   "level": 3,
+   "q": "Income values: class A customers 30, 40, 50; class B customers 70, 90. One class-B customer has a missing income. What value does 'attribute mean for the same class' fill in?",
+   "options": [
+    "56",
+    "40",
+    "70",
+    "80"
+   ],
+   "answer": 3,
+   "explain": "Class B mean = (70 + 90)/2 = 80. The overall mean would be 280/5 = 56.",
+   "explain_vi": "Trung bình lớp B = (70 + 90)/2 = 80.",
+   "src": "slide 4 p.46"
+  },
+  {
+   "id": "integ-077",
+   "set": 9,
+   "level": 1,
+   "q": "In the binning method for noisy data, the first step is to:",
+   "options": [
+    "Remove all values outside the mean ± 1 standard deviation",
+    "Fit a regression line to the data",
+    "Sort the data and partition it into (equal-depth) bins",
+    "Cluster the data into k groups"
+   ],
+   "answer": 2,
+   "explain": "Binning sorts values, partitions them into bins, then smooths by bin means, medians or boundaries.",
+   "explain_vi": "Binning: sắp xếp rồi chia thành các bin cùng số phần tử.",
+   "src": "slide 4 p.47"
+  },
+  {
+   "id": "integ-078",
+   "set": 6,
+   "level": 3,
+   "q": "Sorted prices: 4, 8, 15, 21, 21, 24, 25, 28, 34, partitioned into three equal-depth bins of three values. After smoothing by bin means, what does the first bin become?",
+   "options": [
+    "9, 9, 9",
+    "8, 8, 8",
+    "4, 4, 15",
+    "4, 8, 15"
+   ],
+   "answer": 0,
+   "explain": "Bin 1 = {4, 8, 15}, mean = 27/3 = 9, so every value becomes 9.",
+   "explain_vi": "Bin 1 = {4, 8, 15}, trung bình 9.",
+   "src": "slide 4 p.47; std: Han, Kamber & Pei 3e §3.2.2"
+  },
+  {
+   "id": "integ-079",
+   "set": 1,
+   "level": 3,
+   "q": "Sorted prices: 4, 8, 15, 21, 21, 24, 25, 28, 34, partitioned into three equal-depth bins of three values. After smoothing by bin boundaries, what does the third bin become?",
+   "options": [
+    "25, 25, 34",
+    "29, 29, 29",
+    "25, 28, 34",
+    "25, 34, 34"
+   ],
+   "answer": 0,
+   "explain": "Bin 3 = {25, 28, 34}; 28 is closer to 25 (distance 3) than to 34 (distance 6), so it becomes 25.",
+   "explain_vi": "Bin 3 = {25, 28, 34}; 28 gần 25 hơn nên thành 25.",
+   "src": "slide 4 p.47; std: Han, Kamber & Pei 3e §3.2.2"
+  },
+  {
+   "id": "integ-080",
+   "set": 4,
+   "level": 3,
+   "q": "Sorted prices: 4, 8, 15, 21, 21, 24, 25, 28, 34, partitioned into three equal-depth bins of three values. After smoothing by bin medians, what does the second bin become?",
+   "options": [
+    "22, 22, 22",
+    "21, 21, 24",
+    "24, 24, 24",
+    "21, 21, 21"
+   ],
+   "answer": 3,
+   "explain": "Bin 2 = {21, 21, 24}; median = 21.",
+   "explain_vi": "Bin 2 = {21, 21, 24}; trung vị 21.",
+   "src": "slide 4 p.47"
+  },
+  {
+   "id": "integ-081",
+   "set": 3,
+   "level": 3,
+   "q": "Sorted data: 5, 10, 11, 13, 15, 35, 50, 55, 72, 92, 204, 215 are split into three equal-depth bins of four values. Smoothing by bin means, what value replaces 35?",
+   "options": [
+    "42.5",
+    "38.75",
+    "35",
+    "29.75"
+   ],
+   "answer": 1,
+   "explain": "Bin 2 = {15, 35, 50, 55}, mean = 155/4 = 38.75; 42.5 would be the bin median.",
+   "explain_vi": "Bin 2 = {15, 35, 50, 55}, trung bình 38.75.",
+   "src": "slide 4 p.47; std: Han, Kamber & Pei 3e ex. 3.3"
+  },
+  {
+   "id": "integ-082",
+   "set": 7,
+   "level": 3,
+   "q": "Sorted data: 5, 10, 11, 13, 15, 35, 50, 55, 72, 92, 204, 215 are split into three equal-depth bins of four values. Smoothing by bin boundaries, what does the third bin become?",
+   "options": [
+    "72, 92, 204, 215",
+    "72, 72, 215, 215",
+    "145.75 (all four)",
+    "72, 72, 72, 215"
+   ],
+   "answer": 1,
+   "explain": "Bin 3 = {72, 92, 204, 215}: 92 is closer to 72, 204 is closer to 215.",
+   "explain_vi": "Bin 3: 92 gần 72, 204 gần 215 → 72, 72, 215, 215.",
+   "src": "slide 4 p.47; std: Han, Kamber & Pei 3e ex. 3.3"
+  },
+  {
+   "id": "integ-083",
+   "set": 8,
+   "level": 2,
+   "q": "How is clustering used to handle noisy data in the lecture?",
+   "options": [
+    "To fill each missing value with the label of the nearest cluster",
+    "To normalize values into [0, 1]",
+    "To detect and remove outliers that fall outside the clusters",
+    "To convert text into numbers"
+   ],
+   "answer": 2,
+   "explain": "Values that do not belong to any cluster can be treated as outliers and removed.",
+   "explain_vi": "Phân cụm giúp phát hiện và loại ngoại lai.",
+   "src": "slide 4 p.47"
+  },
+  {
+   "id": "integ-084",
+   "set": 9,
+   "level": 2,
+   "q": "Smoothing noisy data by fitting values to a function is which technique?",
+   "options": [
+    "Binning",
+    "Decimal scaling",
+    "Discretization",
+    "Regression"
+   ],
+   "answer": 3,
+   "explain": "Regression smooths data by fitting them to a (e.g. linear) function.",
+   "explain_vi": "Làm trơn bằng cách khớp hàm là hồi quy.",
+   "src": "slide 4 p.47"
+  },
+  {
+   "id": "integ-085",
+   "set": 10,
+   "level": 2,
+   "q": "The 'semi-automated' approach to noisy data means:",
+   "options": [
+    "Running binning twice",
+    "Using only regression without human checks",
+    "Deleting all suspicious records automatically, without any human review",
+    "Combining computer detection with manual (human) intervention"
+   ],
+   "answer": 3,
+   "explain": "The computer flags suspicious values and a human checks them.",
+   "explain_vi": "Bán tự động: máy phát hiện, người kiểm tra.",
+   "src": "slide 4 p.47"
+  },
+  {
+   "id": "integ-086",
+   "set": 1,
+   "level": 2,
+   "q": "How does the lecture suggest handling inconsistent data?",
+   "options": [
+    "Deleting both conflicting records automatically, then re-loading the remaining tuples from the source",
+    "Manual correction with external references, or semi-automatic tools that detect violated dependencies and constraints",
+    "Replacing each inconsistent value with the attribute mean, computed separately for each class label",
+    "Applying z-score normalization so that all inconsistent values fall within one comparable range of values"
+   ],
+   "answer": 1,
+   "explain": "Inconsistencies are corrected manually with external references or semi-automatically by detecting FD/constraint violations and redundant data.",
+   "explain_vi": "Sửa thủ công bằng nguồn tham chiếu hoặc công cụ bán tự động phát hiện vi phạm.",
+   "src": "slide 4 p.48"
+  },
+  {
+   "id": "integ-087",
+   "set": 5,
+   "level": 2,
+   "q": "In the data cleaning methodology, what is the purpose of the 'user feedback' step?",
+   "options": [
+    "To let business users choose the warehouse schema used for analysis",
+    "To collect missing class labels for later classification tasks",
+    "To decide the number and the width of the bins used for smoothing noisy data",
+    "To resolve instances of data quality problems not handled by automatic methods"
+   ],
+   "answer": 3,
+   "explain": "User feedback handles problem instances the automatic methods cannot solve.",
+   "explain_vi": "Phản hồi người dùng giải quyết lỗi mà phương pháp tự động bỏ sót.",
+   "src": "slide 4 p.49"
+  },
+  {
+   "id": "integ-088",
+   "set": 2,
+   "level": 2,
+   "q": "According to the cleaning methodology, how should the effectiveness of data cleaning and transformation be checked?",
+   "options": [
+    "It is assumed correct once the scripts run without errors",
+    "It must always be measured on a sample of the data set",
+    "It is measured only by the size reduction of the data",
+    "It is checked only after the final report is published"
+   ],
+   "answer": 1,
+   "explain": "The slide states effectiveness must always be measured for a sample of the data set.",
+   "explain_vi": "Hiệu quả làm sạch phải đo trên một mẫu dữ liệu.",
+   "src": "slide 4 p.49"
+  },
+  {
+   "id": "integ-089",
+   "set": 4,
+   "level": 1,
+   "q": "Which pre-processing task means 'concept hierarchy climbing', e.g. replacing city with country?",
+   "options": [
+    "Data smoothing",
+    "Data normalization",
+    "Data generalization",
+    "Data aggregation"
+   ],
+   "answer": 2,
+   "explain": "Generalization replaces low-level data with higher-level concepts.",
+   "explain_vi": "Khái quát hoá là leo phân cấp khái niệm.",
+   "src": "slide 4 p.51"
+  },
+  {
+   "id": "integ-090",
+   "set": 6,
+   "level": 1,
+   "q": "Which pre-processing task scales attribute values to fall within a small, specified range?",
+   "options": [
+    "Data generalization",
+    "Data aggregation",
+    "Data smoothing",
+    "Data normalization"
+   ],
+   "answer": 3,
+   "explain": "Normalization rescales values (min-max, z-score, decimal scaling).",
+   "explain_vi": "Chuẩn hoá đưa giá trị về một khoảng nhỏ xác định.",
+   "src": "slide 4 p.51"
+  },
+  {
+   "id": "integ-091",
+   "set": 7,
+   "level": 2,
+   "q": "Computing average or median sales per month from daily records is which pre-processing task?",
+   "options": [
+    "Data generalization",
+    "Data smoothing",
+    "Data reduction by sampling",
+    "Data aggregation"
+   ],
+   "answer": 3,
+   "explain": "Aggregation = summarization (e.g. average, median).",
+   "explain_vi": "Tóm tắt bằng trung bình, trung vị là tổng hợp (aggregation).",
+   "src": "slide 4 p.51"
+  },
+  {
+   "id": "integ-092",
+   "set": 3,
+   "level": 1,
+   "q": "Which three normalization methods are given in the lecture?",
+   "options": [
+    "Binning, clustering and regression",
+    "PCA, sampling and discretization",
+    "Min-max, z-score and decimal scaling",
+    "Mean, median and mode"
+   ],
+   "answer": 2,
+   "explain": "The slide lists min-max, z-score and decimal scaling normalization.",
+   "explain_vi": "Ba cách chuẩn hoá: min-max, z-score, thập phân.",
+   "src": "slide 4 p.51-52"
+  },
+  {
+   "id": "integ-093",
+   "set": 9,
+   "level": 1,
+   "q": "Which formula is min-max normalization?",
+   "options": [
+    "x' = (x - min)/(max - min) × (newMax - newMin) + newMin",
+    "x' = (x - μ)/σ",
+    "x' = x / 10^n, n = digits of max |x|",
+    "x' = (x - min)/(max - min) × (newMax + newMin) - newMin"
+   ],
+   "answer": 0,
+   "explain": "Min-max maps [min, max] linearly onto [newMin, newMax].",
+   "explain_vi": "Min-max: (x - min)/(max - min) × (newMax - newMin) + newMin.",
+   "src": "slide 4 p.52"
+  },
+  {
+   "id": "integ-094",
+   "set": 1,
+   "level": 3,
+   "q": "Income ranges from 12,000 to 98,000. Using min-max normalization to [0, 1], what is the value 73,600 mapped to?",
+   "options": [
+    "0.751",
+    "0.856",
+    "0.716",
+    "1.225"
+   ],
+   "answer": 2,
+   "explain": "(73,600 - 12,000)/(98,000 - 12,000) = 61,600/86,000 ≈ 0.716.",
+   "explain_vi": "(73600 - 12000)/86000 ≈ 0.716.",
+   "src": "slide 4 p.52; std: Han, Kamber & Pei 3e §3.5.2"
+  },
+  {
+   "id": "integ-095",
+   "set": 10,
+   "level": 3,
+   "q": "A value of 50 from the range [20, 80] is min-max normalized to the new range [0, 10]. What is the result?",
+   "options": [
+    "3",
+    "0.5",
+    "6",
+    "5"
+   ],
+   "answer": 3,
+   "explain": "(50 - 20)/(80 - 20) × (10 - 0) + 0 = 0.5 × 10 = 5.",
+   "explain_vi": "(50 - 20)/60 × 10 = 5.",
+   "src": "slide 4 p.52"
+  },
+  {
+   "id": "integ-096",
+   "set": 8,
+   "level": 3,
+   "q": "A value of 30 from the range [10, 60] is min-max normalized to the new range [-1, 1]. What is the result?",
+   "options": [
+    "0.4",
+    "0.2",
+    "-0.6",
+    "-0.2"
+   ],
+   "answer": 3,
+   "explain": "(30 - 10)/(60 - 10) = 0.4; 0.4 × (1 - (-1)) + (-1) = -0.2.",
+   "explain_vi": "0.4 × 2 - 1 = -0.2.",
+   "src": "slide 4 p.52"
+  },
+  {
+   "id": "integ-097",
+   "set": 5,
+   "level": 1,
+   "q": "Which formula is z-score normalization?",
+   "options": [
+    "v' = (v - μ)/σ",
+    "v' = (v - min)/(max - min)",
+    "v' = v / 10^n",
+    "v' = (v - median)/IQR"
+   ],
+   "answer": 0,
+   "explain": "Z-score subtracts the mean and divides by the standard deviation.",
+   "explain_vi": "Z-score: (v - μ)/σ.",
+   "src": "slide 4 p.52"
+  },
+  {
+   "id": "integ-098",
+   "set": 2,
+   "level": 3,
+   "q": "Income has mean 54,000 and standard deviation 16,000. What is the z-score of 73,600?",
+   "options": [
+    "0.716",
+    "1.600",
+    "0.816",
+    "1.225"
+   ],
+   "answer": 3,
+   "explain": "(73,600 - 54,000)/16,000 = 19,600/16,000 = 1.225.",
+   "explain_vi": "(73600 - 54000)/16000 = 1.225.",
+   "src": "slide 4 p.52; std: Han, Kamber & Pei 3e §3.5.2"
+  },
+  {
+   "id": "integ-099",
+   "set": 6,
+   "level": 3,
+   "q": "Exam scores have mean 70 and standard deviation 10. A student's z-score is -1.5. What was the raw score?",
+   "options": [
+    "85",
+    "68.5",
+    "60",
+    "55"
+   ],
+   "answer": 3,
+   "explain": "v = μ + z·σ = 70 + (-1.5)(10) = 55.",
+   "explain_vi": "v = 70 - 1.5 × 10 = 55.",
+   "src": "slide 4 p.52"
+  },
+  {
+   "id": "integ-100",
+   "set": 4,
+   "level": 2,
+   "q": "When is z-score normalization preferred over min-max normalization?",
+   "options": [
+    "When all normalized values must lie exactly within the interval [0, 1]",
+    "When the actual minimum and maximum are unknown or there are outliers that would dominate min-max",
+    "When the attribute is nominal and its codes have no meaningful numeric order or distance",
+    "When every value of the attribute is identical, so the range is 0"
+   ],
+   "answer": 1,
+   "explain": "Z-score does not depend on min/max, so it is robust when they are unknown or extreme outliers exist.",
+   "explain_vi": "Z-score dùng khi không biết min/max hoặc có ngoại lai.",
+   "src": "std: Han, Kamber & Pei 3e §3.5.2"
+  },
+  {
+   "id": "integ-101",
+   "set": 9,
+   "level": 2,
+   "q": "After z-score normalization, an attribute has:",
+   "options": [
+    "Mean 0 and standard deviation 1",
+    "Minimum 0 and maximum 1",
+    "Median 0 and range 1",
+    "All values between -1 and 1"
+   ],
+   "answer": 0,
+   "explain": "Z-scores are centred at 0 with unit standard deviation; they are not bounded to [-1, 1].",
+   "explain_vi": "Sau z-score: trung bình 0, độ lệch chuẩn 1.",
+   "src": "std: z-score definition; slide 4 p.52"
+  },
+  {
+   "id": "integ-102",
+   "set": 1,
+   "level": 1,
+   "q": "Normalization by decimal scaling divides each value by:",
+   "options": [
+    "10^n, where n is the number of digits of the maximum absolute value",
+    "The standard deviation of the attribute",
+    "The range (max - min) of the attribute",
+    "10^n, where n is the number of values (tuples) of the attribute"
+   ],
+   "answer": 0,
+   "explain": "Decimal scaling moves the decimal point so all values fall in (-1, 1).",
+   "explain_vi": "Chia cho 10^n, n là số chữ số của giá trị tuyệt đối lớn nhất.",
+   "src": "slide 4 p.52"
+  },
+  {
+   "id": "integ-103",
+   "set": 3,
+   "level": 3,
+   "q": "Values of an attribute range from -986 to 917. Using decimal scaling, what does -986 become?",
+   "options": [
+    "-9.86",
+    "-0.986",
+    "-0.0986",
+    "-1"
+   ],
+   "answer": 1,
+   "explain": "The maximum absolute value 986 has 3 digits, so divide by 10^3: -0.986.",
+   "explain_vi": "Max |x| = 986 có 3 chữ số → chia 1000: -0.986.",
+   "src": "slide 4 p.52; std: Han, Kamber & Pei 3e §3.5.2"
+  },
+  {
+   "id": "integ-104",
+   "set": 5,
+   "level": 3,
+   "q": "The maximum absolute value of an attribute is 4,500. Using decimal scaling, what does the value 123 become?",
+   "options": [
+    "0.123",
+    "1.23",
+    "0.0123",
+    "0.00123"
+   ],
+   "answer": 2,
+   "explain": "4,500 has 4 digits, so divide every value by 10^4: 123/10,000 = 0.0123.",
+   "explain_vi": "4500 có 4 chữ số → 123/10^4 = 0.0123.",
+   "src": "slide 4 p.52"
+  },
+  {
+   "id": "integ-105",
+   "set": 10,
+   "level": 1,
+   "q": "Decimal scaling normalization ensures that the normalized values lie:",
+   "options": [
+    "Between 0 and 1 only",
+    "Between -1 and 1",
+    "Around mean 0 with standard deviation 1",
+    "Between -3 and 3"
+   ],
+   "answer": 1,
+   "explain": "Dividing by 10^n (n = digits of max |x|) puts all values in (-1, 1).",
+   "explain_vi": "Thập phân đảm bảo giá trị trong khoảng -1 đến 1.",
+   "src": "slide 4 p.52"
+  },
+  {
+   "id": "integ-106",
+   "set": 2,
+   "level": 1,
+   "q": "The goal of data reduction is to:",
+   "options": [
+    "Delete every record that contains a missing or noisy value before running any analysis on the data",
+    "Obtain a much smaller representation that produces the same (or almost the same) analysis results",
+    "Add derived attributes so that models reach higher accuracy on the same data",
+    "Convert every attribute into text so that all data share one representation"
+   ],
+   "answer": 1,
+   "explain": "Data reduction shrinks volume while preserving analytical results.",
+   "explain_vi": "Giảm dữ liệu: nhỏ hơn nhiều mà kết quả phân tích gần như không đổi.",
+   "src": "slide 4 p.53"
+  },
+  {
+   "id": "integ-107",
+   "set": 6,
+   "level": 2,
+   "q": "In the lecture, a genetic algorithm is given as an example of which dimensionality-reduction approach?",
+   "options": [
+    "Feature extraction",
+    "Discretization",
+    "Feature selection",
+    "Data compression"
+   ],
+   "answer": 2,
+   "explain": "Feature selection (e.g. genetic algorithm) keeps a subset of original attributes; feature extraction (e.g. PCA) builds new ones.",
+   "explain_vi": "Thuật toán di truyền là ví dụ của chọn đặc trưng.",
+   "src": "slide 4 p.53"
+  },
+  {
+   "id": "integ-108",
+   "set": 8,
+   "level": 2,
+   "q": "PCA is an example of which data reduction approach?",
+   "options": [
+    "Feature selection",
+    "Feature extraction",
+    "Discretization",
+    "Sampling"
+   ],
+   "answer": 1,
+   "explain": "PCA creates new attributes (principal components) as combinations of the originals: feature extraction.",
+   "explain_vi": "PCA tạo đặc trưng mới: trích xuất đặc trưng.",
+   "src": "slide 4 p.53"
+  },
+  {
+   "id": "integ-109",
+   "set": 7,
+   "level": 2,
+   "q": "What is the key difference between feature selection and feature extraction?",
+   "options": [
+    "Selection creates new attributes from combinations; extraction keeps a subset of the originals",
+    "Selection is applied only to text data, while extraction is applied only to image data",
+    "Selection keeps a subset of the original attributes; extraction creates new attributes from combinations of them",
+    "Selection reduces the number of tuples (rows), while extraction reduces the number of attributes (columns)"
+   ],
+   "answer": 2,
+   "explain": "Selection = subset of original features; extraction = new transformed features (e.g. PCA components).",
+   "explain_vi": "Chọn giữ tập con thuộc tính gốc; trích tạo thuộc tính mới.",
+   "src": "slide 4 p.53"
+  },
+  {
+   "id": "integ-110",
+   "set": 4,
+   "level": 1,
+   "q": "Converting continuous data into categories, e.g. age = 1 if in [0, 12], 2 if in [12, 25], is called:",
+   "options": [
+    "Discretization",
+    "Normalization",
+    "Aggregation",
+    "Smoothing"
+   ],
+   "answer": 0,
+   "explain": "Discretization maps continuous values to intervals/categories.",
+   "explain_vi": "Chuyển liên tục thành nhóm là rời rạc hoá.",
+   "src": "slide 4 p.53"
+  },
+  {
+   "id": "integ-111",
+   "set": 9,
+   "level": 3,
+   "q": "The lecture's discretization example is 'age = 1 if in [0, 12]; 2 if in [12-25]'. What is wrong with these intervals as written?",
+   "options": [
+    "They overlap at 12, so a 12-year-old would fit both categories",
+    "They leave a gap between 12 and 25, so some ages fit no category",
+    "Discretization cannot be applied to age",
+    "The categories should be text, not numbers"
+   ],
+   "answer": 0,
+   "explain": "Both intervals include 12; proper bins should be half-open, e.g. [0, 12) and [12, 25).",
+   "explain_vi": "Hai khoảng cùng chứa 12; nên dùng khoảng nửa mở.",
+   "src": "slide 4 p.53"
+  },
+  {
+   "id": "integ-112",
+   "set": 5,
+   "level": 2,
+   "q": "Which list contains only data reduction techniques named in the lecture?",
+   "options": [
+    "Binning, regression, manual correction, semi-automatic correction, user feedback",
+    "Dimensionality reduction, data compression, data clustering, discretization",
+    "Min-max, z-score, decimal scaling, log transform",
+    "Roll-up, drill-down, slice, dice"
+   ],
+   "answer": 1,
+   "explain": "The slide lists dimensionality reduction (selection, extraction), compression, clustering and discretization.",
+   "explain_vi": "Giảm dữ liệu gồm giảm chiều, nén, phân cụm, rời rạc hoá.",
+   "src": "slide 4 p.53"
+  },
+  {
+   "id": "integ-113",
+   "set": 3,
+   "level": 2,
+   "q": "Which issue does the lecture list under 'query execution' among the challenges of virtual (mediator-based) integration?",
+   "options": [
+    "Statistics about the data sources are missing, limited or stale",
+    "Network connections are unreliable: inputs may stall, close, be delayed or be lost",
+    "Data at a source may be partial, may overlap with other sources or may conflict",
+    "A single mediated schema must be designed over sources with different schemas"
+   ],
+   "answer": 1,
+   "explain": "Under query execution the lecture notes unreliable network connections (inputs might stall, close, be delayed or be lost) and the question of what can be cached. Missing statistics is a query-optimization issue, partial or conflicting data is the incomplete-sources issue, and designing the mediated schema is a separate challenge.",
+   "explain_vi": "Mục thực thi truy vấn nêu kết nối mạng không tin cậy (đầu vào có thể treo, đóng, trễ, mất) và câu hỏi nên cache gì. Thiếu thống kê là vấn đề tối ưu truy vấn; dữ liệu thiếu/chồng/xung đột là vấn đề nguồn không đầy đủ; thiết kế lược đồ trung gian là thách thức riêng.",
+   "src": "slide 4 p.15-16"
+  },
+  {
+   "id": "integ-114",
+   "set": 6,
+   "level": 2,
+   "q": "In the lecture's methodology for data cleaning, after extracting the relevant fields and standardizing the record fields, which problems are corrected next?",
+   "options": [
+    "Relation-level problems, such as functional dependency violations and duplicate elimination",
+    "Multiple-relations problems, such as referential integrity violations",
+    "Value-level problems, such as missing values and syntax violations",
+    "Remaining problem instances, through user feedback"
+   ],
+   "answer": 2,
+   "explain": "The methodology works bottom-up: extract fields, standardize them, correct value-level problems (missing values, syntax violations), then value-set and record level, then relation level, then multiple relations, and finally user feedback for what automatic methods missed.",
+   "explain_vi": "Quy trình đi từ dưới lên: tách trường, chuẩn hoá, sửa lỗi mức giá trị (thiếu, sai cú pháp), rồi mức tập giá trị và bản ghi, mức quan hệ, mức nhiều quan hệ, cuối cùng là phản hồi người dùng cho phần tự động chưa xử lý được.",
+   "src": "slide 4 p.49"
+  },
+  {
+   "id": "integ-115",
+   "set": 2,
+   "level": 1,
+   "q": "Which two pre-processing tools does the lecturer call more user-friendly?",
+   "options": [
+    "OpenRefine and Trifacta Wrangler",
+    "Pandas and NumPy",
+    "Apache NiFi and Apache Hadoop",
+    "Tableau and Power BI"
+   ],
+   "answer": 0,
+   "explain": "The slide recommends OpenRefine and Trifacta Wrangler as user-friendly; Python libraries give more control.",
+   "explain_vi": "OpenRefine và Trifacta Wrangler thân thiện hơn.",
+   "src": "slide 4 p.55"
+  },
+  {
+   "id": "integ-116",
+   "set": 7,
+   "level": 1,
+   "q": "Which statement about OpenRefine is made in the lecture?",
+   "options": [
+    "It is a cloud web service by Google that stores the data being cleaned",
+    "It is a Python library used in the 5-day data-cleaning challenge",
+    "It is a processor bundled with Apache NiFi for cleaning FlowFiles",
+    "It was formerly Google Refine and is a desktop application, not a web service"
+   ],
+   "answer": 3,
+   "explain": "OpenRefine (formerly Google Refine) runs locally as a desktop application, so sensitive data stays local.",
+   "explain_vi": "OpenRefine trước là Google Refine, là ứng dụng desktop.",
+   "src": "slide 4 p.56"
+  },
+  {
+   "id": "integ-117",
+   "set": 10,
+   "level": 2,
+   "q": "Why does the lecture say sensitive data is (supposedly) safe in OpenRefine?",
+   "options": [
+    "Because it encrypts every cell of the project before any transformation is run",
+    "Because it is a desktop application, so data is processed locally rather than by a web service",
+    "Because it deletes the whole project and its history automatically at the end of each working session",
+    "Because it can only open datasets that have already been anonymized"
+   ],
+   "answer": 1,
+   "explain": "Running locally means data is not sent to a remote web service.",
+   "explain_vi": "Vì chạy trên máy, dữ liệu không gửi ra web service.",
+   "src": "slide 4 p.56"
+  },
+  {
+   "id": "integ-118",
+   "set": 4,
+   "level": 2,
+   "q": "In the 5-day Python cleaning challenge, which library is used to detect character encodings?",
+   "options": [
+    "chardet",
+    "fuzzywuzzy",
+    "seaborn",
+    "scipy"
+   ],
+   "answer": 0,
+   "explain": "chardet guesses the encoding of byte strings (Day 4: character encodings).",
+   "explain_vi": "chardet dùng để đoán mã hoá ký tự.",
+   "src": "slide 4 p.57"
+  },
+  {
+   "id": "integ-119",
+   "set": 1,
+   "level": 2,
+   "q": "In the 5-day cleaning challenge, which library helps fix inconsistent data entry by fuzzy string matching (e.g. 'Germany' vs 'germany ')?",
+   "options": [
+    "chardet",
+    "datetime",
+    "mlxtend.preprocessing",
+    "fuzzywuzzy"
+   ],
+   "answer": 3,
+   "explain": "fuzzywuzzy scores string similarity to find near-duplicate entries (Day 5).",
+   "explain_vi": "fuzzywuzzy so khớp chuỗi gần đúng.",
+   "src": "slide 4 p.57"
+  },
+  {
+   "id": "integ-120",
+   "set": 8,
+   "level": 1,
+   "q": "Which of the following is NOT one of the five days of the Python data-cleaning challenge?",
+   "options": [
+    "Building a star schema",
+    "Handling missing values",
+    "Parsing dates",
+    "Scaling and normalization"
+   ],
+   "answer": 0,
+   "explain": "The five days are missing values, scaling/normalization, parsing dates, character encodings and inconsistent data entry.",
+   "explain_vi": "Dựng lược đồ hình sao không thuộc thử thách 5 ngày.",
+   "src": "slide 4 p.57"
+  },
+  {
+   "id": "integ-121",
+   "set": 6,
+   "level": 1,
+   "q": "Pearson's product moment coefficient r(A,B) is computed as:",
+   "options": [
+    "Σ(Observed - Expected)² / Expected",
+    "Σ(A - B)² / n",
+    "(A - Ā)/σA",
+    "Σ(A - Ā)(B - B̄) / ((n - 1) σA σB)"
+   ],
+   "answer": 3,
+   "explain": "r is the covariance of A and B divided by the product of their standard deviations.",
+   "explain_vi": "r = Σ(A - Ā)(B - B̄) / ((n - 1)σAσB).",
+   "src": "slide 4 p.63"
+  },
+  {
+   "id": "integ-122",
+   "set": 2,
+   "level": 2,
+   "q": "If r(A,B) > 0 for two numeric attributes, then:",
+   "options": [
+    "A and B are positively correlated: A's values tend to increase as B's increase",
+    "A causes B, because their values consistently move up and down together",
+    "A and B are independent of each other",
+    "One of the two attributes is certainly redundant and must be removed"
+   ],
+   "answer": 0,
+   "explain": "A positive r means positive (linear) correlation; the higher r, the stronger. Correlation does not imply causation.",
+   "explain_vi": "r > 0: tương quan dương.",
+   "src": "slide 4 p.63"
+  },
+  {
+   "id": "integ-123",
+   "set": 3,
+   "level": 2,
+   "q": "Strictly speaking, what does a Pearson correlation of r = 0 between A and B tell you?",
+   "options": [
+    "There is no linear correlation; A and B may still be related non-linearly",
+    "A and B are certainly statistically independent of each other in every respect",
+    "A and B are identical up to a constant shift",
+    "A and B have a perfect but negative linear relationship"
+   ],
+   "answer": 0,
+   "explain": "The slide writes 'independent', but r = 0 only rules out a linear relationship (e.g. y = x² on symmetric x gives r = 0).",
+   "explain_vi": "r = 0 chỉ nghĩa là không tương quan tuyến tính, chưa chắc độc lập.",
+   "src": "slide 4 p.63; std: Pearson correlation measures linear association"
+  },
+  {
+   "id": "integ-124",
+   "set": 5,
+   "level": 3,
+   "q": "Attribute B is computed as B = 3A + 5 for every tuple. What is the Pearson correlation r(A,B)?",
+   "options": [
+    "3",
+    "0.5",
+    "-1",
+    "1"
+   ],
+   "answer": 3,
+   "explain": "A perfect increasing linear relationship gives r = 1, regardless of slope magnitude.",
+   "explain_vi": "Quan hệ tuyến tính đồng biến hoàn hảo cho r = 1.",
+   "src": "slide 4 p.63"
+  },
+  {
+   "id": "integ-125",
+   "set": 1,
+   "level": 3,
+   "q": "A = (2, 4, 6, 8) and B = (9, 7, 5, 3). What is the Pearson correlation r(A,B)?",
+   "options": [
+    "1",
+    "0",
+    "-1",
+    "-0.5"
+   ],
+   "answer": 2,
+   "explain": "B = 11 - A, a perfect decreasing linear relationship, so r = -1.",
+   "explain_vi": "B = 11 - A, tuyến tính nghịch biến hoàn hảo: r = -1.",
+   "src": "slide 4 p.63"
+  },
+  {
+   "id": "integ-126",
+   "set": 10,
+   "level": 2,
+   "q": "Why is a high correlation between two numeric attributes a concern during data integration?",
+   "options": [
+    "It proves that one attribute causes the other",
+    "It means one attribute has missing values",
+    "One attribute may be redundant, derivable from the other, and can be removed",
+    "It means both attributes must first be normalized with decimal scaling before analysis"
+   ],
+   "answer": 2,
+   "explain": "Correlation analysis detects redundancy among attributes after integrating sources.",
+   "explain_vi": "Tương quan cao cho thấy thuộc tính dư thừa.",
+   "src": "std: Han, Kamber & Pei 3e §3.3.2; slide 4 p.63"
+  },
+  {
+   "id": "integ-127",
+   "set": 9,
+   "level": 1,
+   "q": "Which test does the lecture use for correlation between two nominal (categorical) attributes?",
+   "options": [
+    "Pearson's product moment coefficient",
+    "χ² (chi-square) test",
+    "Z-score test",
+    "Decimal scaling"
+   ],
+   "answer": 1,
+   "explain": "χ² compares observed and expected counts in a contingency table.",
+   "explain_vi": "Thuộc tính định danh dùng kiểm định chi bình phương.",
+   "src": "slide 4 p.64"
+  },
+  {
+   "id": "integ-128",
+   "set": 4,
+   "level": 1,
+   "q": "The χ² statistic is computed as:",
+   "options": [
+    "Σ (Observed - Expected) / Observed",
+    "Σ (Observed - Expected)² / Expected over all cells",
+    "Σ (A - Ā)(B - B̄) / ((n - 1)σAσB)",
+    "(Observed - Expected)² summed without division"
+   ],
+   "answer": 1,
+   "explain": "Each cell contributes (O - E)²/E.",
+   "explain_vi": "χ² = Σ (O - E)²/E.",
+   "src": "slide 4 p.64"
+  },
+  {
+   "id": "integ-129",
+   "set": 8,
+   "level": 2,
+   "q": "Which cells contribute most to the χ² value?",
+   "options": [
+    "Cells with the largest expected counts, whatever their observed counts",
+    "Cells in the first row",
+    "Cells whose observed count is very different from the expected count",
+    "Cells with observed count equal to expected count"
+   ],
+   "answer": 2,
+   "explain": "(O - E)²/E is large when O is far from E.",
+   "explain_vi": "Ô có số quan sát lệch nhiều so với kỳ vọng đóng góp nhiều nhất.",
+   "src": "slide 4 p.64"
+  },
+  {
+   "id": "integ-130",
+   "set": 6,
+   "level": 2,
+   "q": "Generally, the larger the χ² value for attributes A and B:",
+   "options": [
+    "The more likely A and B are independent",
+    "The more missing values there are",
+    "The more likely A and B are related",
+    "The smaller the sample size"
+   ],
+   "answer": 2,
+   "explain": "A large χ² means observed counts differ strongly from what independence predicts.",
+   "explain_vi": "χ² càng lớn, A và B càng có khả năng liên quan.",
+   "src": "slide 4 p.64"
+  },
+  {
+   "id": "integ-131",
+   "set": 7,
+   "level": 2,
+   "q": "'The number of hospitals and the number of car thefts in a city are correlated.' What conclusion does the lecture draw?",
+   "options": [
+    "Hospitals cause car thefts, since thefts rise where hospitals are built",
+    "Correlation does not imply causality: both are caused by a third variable, population",
+    "Car thefts cause more hospitals to be built in the same city",
+    "The two attributes are independent of each other, since the correlation is spurious and has no cause"
+   ],
+   "answer": 1,
+   "explain": "Both counts grow with city population, a confounding variable.",
+   "explain_vi": "Tương quan không phải nhân quả; cả hai do dân số.",
+   "src": "slide 4 p.64"
+  },
+  {
+   "id": "integ-132",
+   "set": 3,
+   "level": 3,
+   "q": "In the lecture's example (1,500 people): like science fiction & play chess = 250, like science fiction & not play chess = 200, not like science fiction & play chess = 50, not like & not play = 1,000. What is the expected count for (like science fiction, play chess) under independence?",
+   "options": [
+    "90",
+    "250",
+    "150",
+    "225"
+   ],
+   "answer": 0,
+   "explain": "Expected = row total × column total / N = 450 × 300 / 1500 = 90.",
+   "explain_vi": "E = 450 × 300 / 1500 = 90.",
+   "src": "slide 4 p.65"
+  },
+  {
+   "id": "integ-133",
+   "set": 10,
+   "level": 3,
+   "q": "In the lecture's example (1,500 people): like science fiction & play chess = 250, like science fiction & not play chess = 200, not like science fiction & play chess = 50, not like & not play = 1,000. What is the expected count for (not like science fiction, not play chess)?",
+   "options": [
+    "1000",
+    "960",
+    "720",
+    "840"
+   ],
+   "answer": 3,
+   "explain": "Expected = 1050 × 1200 / 1500 = 840.",
+   "explain_vi": "E = 1050 × 1200 / 1500 = 840.",
+   "src": "slide 4 p.65"
+  },
+  {
+   "id": "integ-134",
+   "set": 9,
+   "level": 2,
+   "q": "In the lecture's example (1,500 people): like science fiction & play chess = 250, like science fiction & not play chess = 200, not like science fiction & play chess = 50, not like & not play = 1,000. The computed χ² is 507.93. With 1 degree of freedom, the 0.001 critical value is 10.828. What do you conclude?",
+   "options": [
+    "Accept independence, because the χ² value is positive in every cell of the table",
+    "The test is invalid, because the χ² statistic cannot be applied to any 2 × 2 contingency table",
+    "Reject independence: liking science fiction and playing chess are strongly correlated in this group",
+    "Conclude that playing chess causes people to like science fiction in this group"
+   ],
+   "answer": 2,
+   "explain": "507.93 far exceeds 10.828, so independence is rejected; this shows correlation, not causation.",
+   "explain_vi": "507.93 > 10.828 nên bác bỏ độc lập: hai thuộc tính tương quan.",
+   "src": "slide 4 p.65; std: Han, Kamber & Pei 3e §3.3.2"
+  },
+  {
+   "id": "integ-135",
+   "set": 1,
+   "level": 3,
+   "q": "A 2 × 2 contingency table has observed counts a = 30, b = 20 (row 1) and c = 10, d = 40 (row 2). What is the χ² statistic?",
+   "options": [
+    "16.67",
+    "10.00",
+    "8.33",
+    "20.00"
+   ],
+   "answer": 0,
+   "explain": "Row totals 50, 50; column totals 40, 60; N = 100. Expected: 20, 30, 20, 30. χ² = 100/20 + 100/30 + 100/20 + 100/30 = 16.67.",
+   "explain_vi": "E = 20, 30, 20, 30; χ² = 5 + 3.33 + 5 + 3.33 = 16.67.",
+   "src": "slide 4 p.64"
+  },
+  {
+   "id": "integ-136",
+   "set": 2,
+   "level": 3,
+   "q": "A 2 × 2 table has observed counts 40, 10 (row 1) and 60, 90 (row 2). What is the expected count of the top-left cell under independence?",
+   "options": [
+    "40",
+    "50",
+    "25",
+    "20"
+   ],
+   "answer": 2,
+   "explain": "Row 1 total 50, column 1 total 100, N = 200: 50 × 100 / 200 = 25.",
+   "explain_vi": "E = 50 × 100 / 200 = 25.",
+   "src": "slide 4 p.64"
+  },
+  {
+   "id": "integ-137",
+   "set": 5,
+   "level": 1,
+   "q": "How many degrees of freedom does a χ² test on an r × c contingency table have?",
+   "options": [
+    "r × c",
+    "r + c - 1",
+    "(r - 1)(c - 1)",
+    "n - 1"
+   ],
+   "answer": 2,
+   "explain": "For an r × c table, df = (r - 1)(c - 1); a 2 × 2 table has 1.",
+   "explain_vi": "Bậc tự do = (r - 1)(c - 1).",
+   "src": "std: Han, Kamber & Pei 3e §3.3.2"
+  },
+  {
+   "id": "integ-138",
+   "set": 4,
+   "level": 2,
+   "q": "When integrating two databases, 'customer_id' in one and 'cust_number' in another refer to the same attribute. Recognizing this is called:",
+   "options": [
+    "The data smoothing (binning) problem",
+    "The discretization problem",
+    "The entity identification (schema matching) problem",
+    "The tuple duplication (redundant rows) problem"
+   ],
+   "answer": 2,
+   "explain": "Matching equivalent real-world entities and attributes across sources is the entity identification problem; metadata helps.",
+   "explain_vi": "Nhận ra hai thuộc tính cùng nghĩa là bài toán nhận dạng thực thể.",
+   "src": "std: Han, Kamber & Pei 3e §3.3.1"
+  },
+  {
+   "id": "integ-139",
+   "set": 8,
+   "level": 2,
+   "q": "An attribute 'annual revenue' can be derived from 'monthly revenue' already present after integration. This is an example of:",
+   "options": [
+    "Redundancy",
+    "Noise",
+    "Incompleteness",
+    "A homonym"
+   ],
+   "answer": 0,
+   "explain": "An attribute derivable from others is redundant; correlation analysis can detect such redundancy.",
+   "explain_vi": "Thuộc tính suy ra được từ thuộc tính khác là dư thừa.",
+   "src": "std: Han, Kamber & Pei 3e §3.3.2"
+  },
+  {
+   "id": "integ-140",
+   "set": 7,
+   "level": 3,
+   "q": "Two sources store product weight, one in kilograms and one in pounds, under the same attribute name 'weight'. Which integration problem must be resolved?",
+   "options": [
+    "Removing homonyms between product names in the two sources",
+    "Filling in missing weight values",
+    "Detecting and resolving data value conflicts (different units)",
+    "Discretizing weights into categories"
+   ],
+   "answer": 2,
+   "explain": "The same attribute is represented with different units: a data value conflict, which the lecture calls a heterogeneous data representation across tables (e.g. meters vs inches). It is resolved by converting to one unit.",
+   "explain_vi": "Cùng thuộc tính nhưng khác đơn vị: xung đột giá trị, slide gọi là biểu diễn dữ liệu không đồng nhất giữa các bảng (mét và inch). Giải quyết bằng cách quy về một đơn vị.",
+   "src": "std: Han, Kamber & Pei 3e §3.3.4; slide 4 p.44"
   }
  ]
 }

@@ -5,67 +5,2083 @@
  "questions": [
   {
    "id": "olap-001",
-   "set": 1,
-   "level": 2,
-   "q": "Which workload is typical for OLTP?",
+   "set": 8,
+   "level": 1,
+   "q": "According to Ralph Kimball's definition quoted in the lecture, a data warehouse is:",
    "options": [
-    "Quarterly trend reports",
-    "Many short insert/update transactions",
-    "Data mining on years of history",
-    "Cube roll-ups"
+    "A single store of current operational data optimized for frequent updates",
+    "A set of normalized tables that runs day-to-day business transactions",
+    "A copy of transaction data specifically structured for query and analysis",
+    "A distributed file system that keeps raw logs for batch processing"
    ],
-   "answer": 1,
-   "explain": "OLTP handles many small, concurrent transactions.",
-   "explain_vi": "OLTP: nhiều giao dịch ngắn đồng thời.",
-   "src": "std: sample data"
+   "answer": 2,
+   "explain": "Kimball defines the warehouse as a copy of transaction data structured for query and analysis; it is not the operational system itself.",
+   "explain_vi": "Kimball: kho dữ liệu là bản sao dữ liệu giao dịch được cấu trúc riêng cho truy vấn và phân tích.",
+   "src": "slide 3.2 p.6"
   },
   {
    "id": "olap-002",
-   "set": 2,
-   "level": 3,
-   "q": "A star schema consists of:",
+   "set": 7,
+   "level": 1,
+   "q": "Which definition of a data warehouse does the lecture attribute to Barry Devlin?",
    "options": [
-    "One fact table surrounded by dimension tables",
-    "Only dimension tables",
-    "A single flat file",
-    "Snowflakes of fact tables"
+    "A copy of transaction data that is specifically structured for query and analysis by business users",
+    "A single, complete and consistent store of data from many sources, usable by end users in a business context",
+    "A subject-oriented, integrated, time-variant and non-volatile collection of data supporting management decisions",
+    "A central repository that keeps raw data of any type, structured or not, in its native format until some business unit finds a use for it"
    ],
-   "answer": 0,
-   "explain": "A central fact table joined to denormalised dimensions.",
-   "explain_vi": "Một bảng fact ở giữa, các bảng dimension xung quanh.",
-   "src": "std: sample data"
+   "answer": 1,
+   "explain": "Devlin stresses a single, complete, consistent store usable in a business context; the 'copy of transaction data' wording is Kimball's.",
+   "explain_vi": "Định nghĩa của Devlin nhấn mạnh kho duy nhất, đầy đủ, nhất quán, dùng được trong ngữ cảnh kinh doanh; câu 'bản sao dữ liệu giao dịch' là của Kimball.",
+   "src": "slide 3.2 p.6"
   },
   {
    "id": "olap-003",
-   "set": 3,
+   "set": 4,
    "level": 1,
-   "q": "'Drill-down' in OLAP means:",
+   "q": "Who defined a data warehouse as 'a subject-oriented, integrated, time-variant, and non-volatile collection of data in support of management's decision-making process'?",
    "options": [
-    "Moving to a more detailed level",
-    "Removing a dimension",
-    "Deleting a cube",
-    "Sorting rows"
+    "W. H. Inmon",
+    "Ralph Kimball",
+    "Barry Devlin",
+    "E. F. Codd"
    ],
    "answer": 0,
-   "explain": "Drill-down goes from summary to detail; roll-up is the reverse.",
-   "explain_vi": "Drill-down đi từ tổng hợp xuống chi tiết.",
-   "src": "std: sample data"
+   "explain": "This classic four-property definition comes from Inmon's 'Building the Data Warehouse'; the lecture lists the same four characteristics.",
+   "explain_vi": "Định nghĩa bốn tính chất (hướng chủ đề, tích hợp, gắn thời gian, không thay đổi) là của Inmon.",
+   "src": "std: Inmon, Building the Data Warehouse (1996); slide 3.2 p.10"
   },
   {
    "id": "olap-004",
-   "set": 4,
+   "set": 1,
    "level": 2,
-   "q": "Compared with OLTP, OLAP schemas are generally:",
+   "q": "How does data normally get from the operational (OLTP) sources into a data warehouse?",
    "options": [
-    "More normalised",
-    "More denormalised",
-    "Schema-less",
-    "Smaller"
+    "It is replicated synchronously on every OLTP commit",
+    "End users insert it directly through the warehouse's transaction interface",
+    "It is fetched live from each source every time an analyst runs a report",
+    "It is extracted, transformed and loaded (ETL) on a periodic basis"
+   ],
+   "answer": 3,
+   "explain": "Data from several OLTP sources are extracted, transformed and loaded into the warehouse, which is refreshed periodically (daily, hourly, ...).",
+   "explain_vi": "Dữ liệu từ các nguồn OLTP được trích, biến đổi và nạp (ETL) vào kho theo chu kỳ.",
+   "src": "slide 3.2 p.6, p.13"
+  },
+  {
+   "id": "olap-005",
+   "set": 3,
+   "level": 2,
+   "q": "'Data warehousing', viewed as a process, is best described as:",
+   "options": [
+    "Assembling and managing data from various sources for the purpose of answering business questions",
+    "Recording each business transaction as it happens, with full concurrency control and recovery for many users",
+    "Storing unstructured raw files cheaply for future, not-yet-defined uses",
+    "Replicating one database across several nodes for fault tolerance"
+   ],
+   "answer": 0,
+   "explain": "The lecture defines data warehousing as assembling and managing data from various sources to answer business questions.",
+   "explain_vi": "Data warehousing là quá trình gom và quản lý dữ liệu từ nhiều nguồn để trả lời câu hỏi kinh doanh.",
+   "src": "slide 3.2 p.15"
+  },
+  {
+   "id": "olap-006",
+   "set": 5,
+   "level": 1,
+   "q": "Which of the following is listed under the 'logical structures' challenge of data integration?",
+   "options": [
+    "Various hardware and standards",
+    "Distributed deployment of systems",
+    "Different data schemas across sources",
+    "Different administrative zones in the organization"
+   ],
+   "answer": 2,
+   "explain": "Logical-structure challenges are different data models and different schemas; hardware and deployment are physical, administrative zones are organizational.",
+   "explain_vi": "Thách thức cấu trúc logic gồm khác mô hình dữ liệu và khác lược đồ.",
+   "src": "slide 3.2 p.5"
+  },
+  {
+   "id": "olap-007",
+   "set": 9,
+   "level": 2,
+   "q": "Data security and privacy rules and differing business rules between departments belong to which category of data integration challenges?",
+   "options": [
+    "Physical systems",
+    "Business organization",
+    "Logical structures",
+    "Query optimization"
    ],
    "answer": 1,
-   "explain": "OLAP favours denormalised schemas for fast aggregation.",
-   "explain_vi": "OLAP thiên về phi chuẩn hoá để gộp nhanh.",
-   "src": "std: sample data"
+   "explain": "The lecture groups security/privacy, business rules and administrative zones under business organization challenges.",
+   "explain_vi": "Bảo mật, quyền riêng tư và quy tắc nghiệp vụ thuộc nhóm thách thức tổ chức doanh nghiệp.",
+   "src": "slide 3.2 p.5"
+  },
+  {
+   "id": "olap-008",
+   "set": 6,
+   "level": 3,
+   "q": "A company keeps customer data as JSON documents in a CRM and order data in a relational ERP system. The difficulty of combining them because they use different data models is a challenge of:",
+   "options": [
+    "Physical systems",
+    "Logical structures",
+    "Business organization",
+    "Data volume"
+   ],
+   "answer": 1,
+   "explain": "Different data models and schemas are logical-structure challenges; physical challenges concern hardware, formats and deployment.",
+   "explain_vi": "Khác mô hình dữ liệu (tài liệu JSON vs quan hệ) là thách thức về cấu trúc logic.",
+   "src": "slide 3.2 p.5"
+  },
+  {
+   "id": "olap-009",
+   "set": 10,
+   "level": 1,
+   "q": "Which kind of data warehouse application supports querying, basic statistical analysis and reporting with crosstabs, tables, charts and graphs?",
+   "options": [
+    "Analytical processing",
+    "Data mining",
+    "Information processing",
+    "Transaction processing"
+   ],
+   "answer": 2,
+   "explain": "Information processing = querying, basic statistics and reporting; analytical processing adds multidimensional OLAP operations.",
+   "explain_vi": "Xử lý thông tin: truy vấn, thống kê cơ bản, báo cáo bằng bảng chéo và biểu đồ.",
+   "src": "slide 3.2 p.7"
+  },
+  {
+   "id": "olap-010",
+   "set": 2,
+   "level": 1,
+   "q": "Multidimensional analysis of warehouse data using slice-dice, drilling and pivoting is which kind of data warehouse application?",
+   "options": [
+    "Information processing",
+    "Data mining",
+    "Data integration",
+    "Analytical processing"
+   ],
+   "answer": 3,
+   "explain": "Analytical processing supports the basic OLAP operations: slice-dice, drilling and pivoting.",
+   "explain_vi": "Xử lý phân tích là phân tích đa chiều với các phép OLAP.",
+   "src": "slide 3.2 p.7"
+  },
+  {
+   "id": "olap-011",
+   "set": 1,
+   "level": 1,
+   "q": "Discovering hidden patterns, building classification and prediction models, and presenting the results with visualization tools is which data warehouse application?",
+   "options": [
+    "Analytical processing",
+    "Data mining",
+    "Information processing",
+    "Data cleaning"
+   ],
+   "answer": 1,
+   "explain": "Data mining supports knowledge discovery: associations, classification, prediction and visual presentation of results.",
+   "explain_vi": "Khai phá dữ liệu tìm mẫu ẩn, dựng mô hình phân lớp và dự báo.",
+   "src": "slide 3.2 p.7"
+  },
+  {
+   "id": "olap-012",
+   "set": 7,
+   "level": 3,
+   "q": "A manager asks: 'Which customers are most likely to go to the competition?' Answering this from warehouse data mainly requires:",
+   "options": [
+    "Information processing, because it is a simple report",
+    "Analytical processing, because it only needs pivoting",
+    "Transaction processing on the source systems",
+    "Data mining, because it needs a predictive model"
+   ],
+   "answer": 3,
+   "explain": "Predicting who will churn needs a model built from historical data, i.e. data mining (classification/prediction).",
+   "explain_vi": "Dự đoán khách hàng rời bỏ cần mô hình dự báo, tức khai phá dữ liệu.",
+   "src": "slide 3.2 p.7-8"
+  },
+  {
+   "id": "olap-013",
+   "set": 4,
+   "level": 3,
+   "q": "An analyst produces a fixed monthly crosstab of sales by region and a bar chart for the board, with no drilling and no modelling. This is an example of:",
+   "options": [
+    "Analytical processing",
+    "Data mining",
+    "ETL processing",
+    "Information processing"
+   ],
+   "answer": 3,
+   "explain": "Static querying and reporting with crosstabs and charts is information processing; no OLAP navigation or model building is involved.",
+   "explain_vi": "Báo cáo bảng chéo và biểu đồ cố định là xử lý thông tin.",
+   "src": "slide 3.2 p.7"
+  },
+  {
+   "id": "olap-014",
+   "set": 3,
+   "level": 1,
+   "q": "Which trade-off of the data warehouse approach is stated in the lecture?",
+   "options": [
+    "Always the most up-to-date information, but noticeably slower query performance",
+    "Low storage cost, but no support for complex queries",
+    "Strong transaction support, but no historical data",
+    "High query performance, but not necessarily the most current information"
+   ],
+   "answer": 3,
+   "explain": "Because the warehouse is loaded periodically, queries are fast but the data may lag behind the sources.",
+   "explain_vi": "Kho truy vấn nhanh nhưng dữ liệu không nhất thiết mới nhất vì nạp theo chu kỳ.",
+   "src": "slide 3.2 p.9"
+  },
+  {
+   "id": "olap-015",
+   "set": 5,
+   "level": 2,
+   "q": "Why does a data warehouse 'not interfere with local processing at the sources'?",
+   "options": [
+    "The warehouse locks source tables only during working hours",
+    "Complex queries run on the warehouse copy while OLTP keeps running at the sources",
+    "Each source forwards a transaction to the warehouse before committing it",
+    "The warehouse rewrites every query into sub-queries executed at the sources"
+   ],
+   "answer": 1,
+   "explain": "Analytical load is moved to a separate copy, so source OLTP systems are not slowed; rewriting queries to sources is the virtual (mediator) approach.",
+   "explain_vi": "Truy vấn phức tạp chạy trên bản sao ở kho, OLTP vẫn chạy ở nguồn nên không bị ảnh hưởng.",
+   "src": "slide 3.2 p.9"
+  },
+  {
+   "id": "olap-016",
+   "set": 9,
+   "level": 1,
+   "q": "Which set lists the four characteristics of a data warehouse given in the lecture?",
+   "options": [
+    "Subject-oriented, integrated, time-variant, non-volatile",
+    "Subject-oriented, normalized, real-time, volatile",
+    "Application-oriented, integrated, current-valued, non-volatile",
+    "Subject-oriented, distributed, time-invariant, updatable"
+   ],
+   "answer": 0,
+   "explain": "The four characteristics are subject-oriented, integrated, time-variant and non-volatile.",
+   "explain_vi": "Bốn đặc trưng: hướng chủ đề, tích hợp, gắn thời gian, không thay đổi.",
+   "src": "slide 3.2 p.10"
+  },
+  {
+   "id": "olap-017",
+   "set": 6,
+   "level": 2,
+   "q": "A warehouse organized around themes such as sales, marketing and distribution, rather than around the company's ongoing operations, illustrates which property?",
+   "options": [
+    "Integrated",
+    "Subject-oriented",
+    "Time-variant",
+    "Non-volatile"
+   ],
+   "answer": 1,
+   "explain": "Subject orientation means data are organized by business subject (sales, marketing, ...) for decision making, not by operational application.",
+   "explain_vi": "Tổ chức theo chủ đề (bán hàng, marketing...) là tính hướng chủ đề.",
+   "src": "slide 3.2 p.11"
+  },
+  {
+   "id": "olap-018",
+   "set": 8,
+   "level": 2,
+   "q": "Which statement about a subject-oriented data warehouse is correct?",
+   "options": [
+    "It keeps every operational field so that ongoing operations can run on it",
+    "It excludes data that is not useful for decisions, giving a simple and concise view of the subject",
+    "It organizes its tables around individual applications such as payroll, invoicing or order entry",
+    "It keeps only the current value of each attribute of the subject"
+   ],
+   "answer": 1,
+   "explain": "A subject-oriented warehouse gives a concise view around a subject by excluding data not helpful for decision support.",
+   "explain_vi": "Hướng chủ đề: chỉ giữ dữ liệu hữu ích cho quyết định, loại bỏ phần không cần.",
+   "src": "slide 3.2 p.11"
+  },
+  {
+   "id": "olap-019",
+   "set": 2,
+   "level": 3,
+   "q": "Hotel prices from different sources differ in currency, in whether tax is included and in whether breakfast is covered. Converting them to one convention when loading the warehouse reflects which property?",
+   "options": [
+    "Subject-oriented",
+    "Time-variant",
+    "Non-volatile",
+    "Integrated"
+   ],
+   "answer": 3,
+   "explain": "The lecture's hotel-price example illustrates integration: data from heterogeneous sources is converted to consistent conventions when moved into the warehouse.",
+   "explain_vi": "Ví dụ giá khách sạn minh hoạ tính tích hợp: chuẩn hoá đơn vị, thuế khi nạp vào kho.",
+   "src": "slide 3.2 p.12"
+  },
+  {
+   "id": "olap-020",
+   "set": 10,
+   "level": 1,
+   "q": "Which techniques does the lecture say are applied to make a data warehouse integrated?",
+   "options": [
+    "Concurrency control and recovery techniques",
+    "Normalization to third normal form",
+    "Data cleaning and data integration techniques",
+    "Hashing on primary keys for fast lookup"
+   ],
+   "answer": 2,
+   "explain": "Integration of heterogeneous sources requires data cleaning and data integration so names, encodings and measures are consistent.",
+   "explain_vi": "Tính tích hợp đạt được nhờ làm sạch và tích hợp dữ liệu.",
+   "src": "slide 3.2 p.12"
+  },
+  {
+   "id": "olap-021",
+   "set": 7,
+   "level": 2,
+   "q": "Ensuring consistency of naming conventions, encoding structures and attribute measures among different sources is required by which characteristic?",
+   "options": [
+    "Integrated",
+    "Non-volatile",
+    "Time-variant",
+    "Subject-oriented"
+   ],
+   "answer": 0,
+   "explain": "Consistency in naming, encoding and measures across sources is the definition of the integrated property.",
+   "explain_vi": "Nhất quán tên, mã hoá, đơn vị đo giữa các nguồn là yêu cầu của tính tích hợp.",
+   "src": "slide 3.2 p.12"
+  },
+  {
+   "id": "olap-022",
+   "set": 3,
+   "level": 1,
+   "q": "Compared with operational systems, the time horizon of a data warehouse is:",
+   "options": [
+    "The same, since both store current value data",
+    "Shorter, because old data is purged after each load",
+    "Limited to the current fiscal quarter",
+    "Significantly longer, e.g. the past 5-10 years"
+   ],
+   "answer": 3,
+   "explain": "Warehouses keep a historical perspective (e.g. 5-10 years) whereas operational databases hold current value data.",
+   "explain_vi": "Kho giữ lịch sử dài (5-10 năm), CSDL tác nghiệp chỉ giữ giá trị hiện tại.",
+   "src": "slide 3.2 p.13"
+  },
+  {
+   "id": "olap-023",
+   "set": 4,
+   "level": 2,
+   "q": "'Every key structure in the data warehouse contains an element of time, explicitly or implicitly.' This statement describes which property?",
+   "options": [
+    "Non-volatile",
+    "Integrated",
+    "Time-variant",
+    "Subject-oriented"
+   ],
+   "answer": 2,
+   "explain": "The time element in every warehouse key is part of the time-variant property.",
+   "explain_vi": "Khoá trong kho luôn chứa yếu tố thời gian là tính gắn thời gian (time-variant).",
+   "src": "slide 3.2 p.13"
+  },
+  {
+   "id": "olap-024",
+   "set": 1,
+   "level": 2,
+   "q": "Which statement about keys is consistent with the time-variant property?",
+   "options": [
+    "Operational keys always contain a time element, while warehouse keys never do",
+    "Neither warehouse keys nor operational keys contain a time element",
+    "Time is stored only in the metadata repository, never in keys",
+    "Warehouse keys always contain a time element, while operational keys may or may not"
+   ],
+   "answer": 3,
+   "explain": "Every warehouse key structure contains time explicitly or implicitly; operational keys may or may not.",
+   "explain_vi": "Khoá của kho luôn có yếu tố thời gian; khoá tác nghiệp thì có thể có hoặc không.",
+   "src": "slide 3.2 p.13"
+  },
+  {
+   "id": "olap-025",
+   "set": 6,
+   "level": 1,
+   "q": "An operational database stores ____ data, while a data warehouse provides information from a ____ perspective.",
+   "options": [
+    "historical; current value",
+    "current value; historical",
+    "summarized; detailed",
+    "volatile; real-time"
+   ],
+   "answer": 1,
+   "explain": "Operational databases keep current value data; warehouses provide a historical perspective.",
+   "explain_vi": "CSDL tác nghiệp: dữ liệu hiện tại; kho: góc nhìn lịch sử.",
+   "src": "slide 3.2 p.13"
+  },
+  {
+   "id": "olap-026",
+   "set": 9,
+   "level": 1,
+   "q": "In a non-volatile data warehouse, which two kinds of data operations are performed?",
+   "options": [
+    "Insert and delete",
+    "Update and read",
+    "Transaction commit and rollback (undo)",
+    "Data loading and data access (reading)"
+   ],
+   "answer": 3,
+   "explain": "The warehouse only loads data and reads it; updates, inserts and deletes of existing data are omitted.",
+   "explain_vi": "Kho chỉ có hai thao tác: nạp dữ liệu và đọc dữ liệu.",
+   "src": "slide 3.2 p.14"
+  },
+  {
+   "id": "olap-027",
+   "set": 10,
+   "level": 2,
+   "q": "Why does a data warehouse not require transaction processing, recovery and concurrency control mechanisms?",
+   "options": [
+    "It is fully normalized to 3NF, so update anomalies cannot occur during loading",
+    "It always runs on a single machine, so no concurrent sessions ever access it",
+    "It keeps only the current value of each record, replaced completely at each load",
+    "Its data is read-only: users do not update, insert or delete existing records"
+   ],
+   "answer": 3,
+   "explain": "Non-volatility (read-only data, only loading and access) removes the need for OLTP-style transaction, recovery and concurrency mechanisms.",
+   "explain_vi": "Dữ liệu chỉ đọc nên kho không cần cơ chế giao dịch, khôi phục, điều khiển tương tranh.",
+   "src": "slide 3.2 p.14"
+  },
+  {
+   "id": "olap-028",
+   "set": 5,
+   "level": 3,
+   "q": "A developer proposes running UPDATE statements directly on the warehouse to overwrite last year's sales rows in place. Which characteristic would this violate?",
+   "options": [
+    "Subject-oriented",
+    "Non-volatile",
+    "Integrated",
+    "Time-variant"
+   ],
+   "answer": 1,
+   "explain": "Historical data in a warehouse should never be altered; in-place updates break non-volatility.",
+   "explain_vi": "Ghi đè dữ liệu lịch sử vi phạm tính không thay đổi (non-volatile).",
+   "src": "slide 3.2 p.14"
+  },
+  {
+   "id": "olap-029",
+   "set": 8,
+   "level": 1,
+   "q": "In ETL, which step 'performs calculations on data'?",
+   "options": [
+    "Extract",
+    "Transform",
+    "Load",
+    "Stage"
+   ],
+   "answer": 1,
+   "explain": "Extract gets data from sources, Transform performs calculations/conversions, Load writes into the target.",
+   "explain_vi": "Bước Transform thực hiện tính toán, biến đổi dữ liệu.",
+   "src": "slide 3.2 p.16"
+  },
+  {
+   "id": "olap-030",
+   "set": 2,
+   "level": 2,
+   "q": "Which goal belongs to the Extract step of ETL?",
+   "options": [
+    "Converting currencies, units and codes and deriving new attributes",
+    "Writing the data into the target warehouse tables",
+    "Building indexes for OLAP queries",
+    "Getting data from the source systems as efficiently as possible"
+   ],
+   "answer": 3,
+   "explain": "Extract = get data from source systems efficiently; conversions are Transform; writing is Load.",
+   "explain_vi": "Extract: lấy dữ liệu từ nguồn hiệu quả nhất có thể.",
+   "src": "slide 3.2 p.16"
+  },
+  {
+   "id": "olap-031",
+   "set": 7,
+   "level": 1,
+   "q": "Adjusting data from multiple sources so that they can be used together is called:",
+   "options": [
+    "Staging",
+    "Conforming",
+    "Profiling",
+    "Partitioning"
+   ],
+   "answer": 1,
+   "explain": "The lecture lists conforming (adjusting data from multiple sources to be used together) as a reason ETL is important.",
+   "explain_vi": "Conforming: điều chỉnh dữ liệu nhiều nguồn để dùng chung được.",
+   "src": "slide 3.2 p.18"
+  },
+  {
+   "id": "olap-032",
+   "set": 6,
+   "level": 1,
+   "q": "Which of the following is listed as a reason why the ETL system is important?",
+   "options": [
+    "It enforces concurrency control on the OLTP sources",
+    "It structures data to be usable by BI tools",
+    "It removes the need for a metadata repository",
+    "It guarantees real-time synchronization with the sources"
+   ],
+   "answer": 1,
+   "explain": "ETL adds value, corrects data, documents confidence, captures transactional flow, conforms sources and structures data for BI tools.",
+   "explain_vi": "ETL quan trọng vì cấu trúc dữ liệu để công cụ BI dùng được.",
+   "src": "slide 3.2 p.18"
+  },
+  {
+   "id": "olap-033",
+   "set": 3,
+   "level": 2,
+   "q": "In ELT, as opposed to ETL, where are the transformations performed?",
+   "options": [
+    "Inside the target system, after the raw data has been loaded",
+    "On a separate staging server before loading",
+    "Inside the source OLTP database, before the data is extracted",
+    "In the BI front-end tool at query time only"
+   ],
+   "answer": 0,
+   "explain": "ELT loads raw data first and transforms it inside the target (warehouse or lake), using its compute power; ETL transforms before loading.",
+   "explain_vi": "ELT nạp thô trước rồi biến đổi ngay trong hệ đích; ETL biến đổi trước khi nạp.",
+   "src": "std: ETL vs ELT (e.g. Kimball Group; IBM 'ELT vs ETL')"
+  },
+  {
+   "id": "olap-034",
+   "set": 4,
+   "level": 1,
+   "q": "What is a staging area in the ETL process?",
+   "options": [
+    "An intermediate storage area used for data processing during ETL",
+    "The final presentation layer queried by BI tools",
+    "A data mart dedicated to one department",
+    "The repository that stores metadata about warehouse objects"
+   ],
+   "answer": 0,
+   "explain": "The staging area is intermediate storage for processing data during extract, transform and load.",
+   "explain_vi": "Vùng staging là nơi lưu tạm để xử lý dữ liệu trong ETL.",
+   "src": "slide 3.2 p.17"
+  },
+  {
+   "id": "olap-035",
+   "set": 5,
+   "level": 2,
+   "q": "According to the lecture, the staging area is mainly required for what reason?",
+   "options": [
+    "Security: end users must never be allowed to see the raw, uncleaned data coming from the source systems",
+    "Storage: the warehouse itself is too small to keep more than one year of historical data",
+    "Timing: it may not be feasible to extract from all operational databases at exactly the same time",
+    "Concurrency: the warehouse needs a place to hold locks for every analytical transaction"
+   ],
+   "answer": 2,
+   "explain": "Staging is mainly needed for timing reasons, because sources cannot all be extracted simultaneously; it is optional.",
+   "explain_vi": "Staging chủ yếu vì lý do thời điểm: không thể trích mọi nguồn cùng một lúc.",
+   "src": "slide 3.2 p.17"
+  },
+  {
+   "id": "olap-036",
+   "set": 8,
+   "level": 2,
+   "q": "Which staging-area objective refers to standardizing reference data and validating relationships between records from different sources?",
+   "options": [
+    "Consolidation",
+    "Minimizing contention",
+    "Alignment",
+    "Change detection"
+   ],
+   "answer": 2,
+   "explain": "Alignment = standardization of reference data and validation of relationships across sources; consolidation is the temporary 'bucket'.",
+   "explain_vi": "Alignment: chuẩn hoá dữ liệu tham chiếu, kiểm tra quan hệ giữa bản ghi từ các nguồn.",
+   "src": "slide 3.2 p.17"
+  },
+  {
+   "id": "olap-037",
+   "set": 9,
+   "level": 2,
+   "q": "Using the staging area as a large 'bucket' where data from multiple source systems is temporarily placed for further processing is the objective of:",
+   "options": [
+    "Alignment",
+    "Independent scheduling",
+    "Cleansing",
+    "Consolidation"
+   ],
+   "answer": 3,
+   "explain": "Consolidation is the 'bucket' objective; alignment standardizes and validates; scheduling and cleansing are other objectives.",
+   "explain_vi": "Consolidation: staging là 'cái xô' chứa tạm dữ liệu nhiều nguồn.",
+   "src": "slide 3.2 p.17"
+  },
+  {
+   "id": "olap-038",
+   "set": 2,
+   "level": 1,
+   "q": "Metadata in a data warehouse is:",
+   "options": [
+    "Aggregated measures stored in the fact table",
+    "Raw transaction records copied from source systems",
+    "Data defining warehouse objects",
+    "Data held only in departmental data marts"
+   ],
+   "answer": 2,
+   "explain": "Metadata is the data defining warehouse objects: structure, operational metadata, algorithms, mappings, performance and business data.",
+   "explain_vi": "Metadata là dữ liệu mô tả các đối tượng của kho.",
+   "src": "slide 3.2 p.19"
+  },
+  {
+   "id": "olap-039",
+   "set": 10,
+   "level": 2,
+   "q": "Data lineage (the history of migrated data and its transformation path) is classified as which kind of metadata?",
+   "options": [
+    "Business data",
+    "Operational metadata",
+    "Description of the warehouse structure",
+    "System performance data"
+   ],
+   "answer": 1,
+   "explain": "Operational metadata includes data lineage, currency of data and monitoring information.",
+   "explain_vi": "Data lineage thuộc metadata vận hành (operational metadata).",
+   "src": "slide 3.2 p.19"
+  },
+  {
+   "id": "olap-040",
+   "set": 7,
+   "level": 2,
+   "q": "Business terms and definitions, ownership of data and charging policies belong to which part of the metadata repository?",
+   "options": [
+    "Business data",
+    "Operational metadata",
+    "Summarization algorithms",
+    "Operational-to-warehouse mapping"
+   ],
+   "answer": 0,
+   "explain": "Business terms, data ownership and charging policies are listed as business data in the metadata repository.",
+   "explain_vi": "Thuật ngữ kinh doanh, quyền sở hữu dữ liệu, chính sách tính phí là business data.",
+   "src": "slide 3.2 p.19"
+  },
+  {
+   "id": "olap-041",
+   "set": 6,
+   "level": 2,
+   "q": "Which item is operational metadata rather than a description of the warehouse structure?",
+   "options": [
+    "Schema, view and derived-data definitions",
+    "Dimension hierarchies",
+    "Currency of data: active, archived or purged",
+    "Data mart locations and their contents"
+   ],
+   "answer": 2,
+   "explain": "Currency of data is operational metadata; schemas, hierarchies and data mart locations describe the structure.",
+   "explain_vi": "Trạng thái dữ liệu (active/archived/purged) là metadata vận hành.",
+   "src": "slide 3.2 p.19"
+  },
+  {
+   "id": "olap-042",
+   "set": 1,
+   "level": 1,
+   "q": "OLTP is characterized by:",
+   "options": [
+    "A large number of short on-line transactions (INSERT, UPDATE, DELETE)",
+    "A relatively low volume of long, complex queries that aggregate history",
+    "Periodic batch loading of historical snapshots",
+    "Read-only access to summarized data"
+   ],
+   "answer": 0,
+   "explain": "OLTP = many short transactions; OLAP = low volume of complex, aggregating queries.",
+   "explain_vi": "OLTP: rất nhiều giao dịch ngắn (INSERT, UPDATE, DELETE).",
+   "src": "slide 3.2 p.21"
+  },
+  {
+   "id": "olap-043",
+   "set": 5,
+   "level": 1,
+   "q": "The effectiveness of an OLTP system is measured by:",
+   "options": [
+    "Number of transactions per second",
+    "Response time of complex aggregate queries",
+    "Number of dimensions in the cube",
+    "Compression ratio of historical data"
+   ],
+   "answer": 0,
+   "explain": "OLTP effectiveness = transactions per second; OLAP effectiveness = response time.",
+   "explain_vi": "Hiệu quả OLTP đo bằng số giao dịch mỗi giây.",
+   "src": "slide 3.2 p.21"
+  },
+  {
+   "id": "olap-044",
+   "set": 4,
+   "level": 1,
+   "q": "Which schema is typically used to store OLTP databases?",
+   "options": [
+    "Star schema",
+    "The entity model, usually in 3NF",
+    "Snowflake schema",
+    "Fact constellation (galaxy) schema"
+   ],
+   "answer": 1,
+   "explain": "OLTP uses an entity (ER) model, usually normalized to 3NF; OLAP usually uses a star schema.",
+   "explain_vi": "OLTP dùng mô hình thực thể, thường chuẩn 3NF.",
+   "src": "slide 3.2 p.21"
+  },
+  {
+   "id": "olap-045",
+   "set": 8,
+   "level": 1,
+   "q": "For OLAP systems, the effectiveness measure is:",
+   "options": [
+    "Response time",
+    "Transactions per second",
+    "Number of concurrent clerks",
+    "Number of normalized tables"
+   ],
+   "answer": 0,
+   "explain": "The lecture states that response time is the effectiveness measure for OLAP.",
+   "explain_vi": "Hiệu quả OLAP đo bằng thời gian đáp ứng.",
+   "src": "slide 3.2 p.22"
+  },
+  {
+   "id": "olap-046",
+   "set": 2,
+   "level": 1,
+   "q": "An OLAP database typically stores:",
+   "options": [
+    "Detailed, current data stored in normalized entity models (usually 3NF)",
+    "Unstructured raw files kept in their native format with schema-on-read",
+    "Aggregated, historical data in multidimensional schemas (usually star schema)",
+    "Only the latest version of each transaction, overwritten on every update"
+   ],
+   "answer": 2,
+   "explain": "OLAP databases hold aggregated, historical data in multidimensional schemas, usually a star schema.",
+   "explain_vi": "CSDL OLAP chứa dữ liệu tổng hợp, lịch sử, lược đồ đa chiều (thường là hình sao).",
+   "src": "slide 3.2 p.22"
+  },
+  {
+   "id": "olap-047",
+   "set": 10,
+   "level": 2,
+   "q": "Which of the following is an OLTP operation?",
+   "options": [
+    "Reporting total sales for each department in each month",
+    "Identifying the top-selling books of the year",
+    "Comparing quarterly revenue across regions",
+    "Adding a book to a shopping cart"
+   ],
+   "answer": 3,
+   "explain": "Adding to a cart is a short transaction touching few records; the others are analytical queries over many records.",
+   "explain_vi": "Thêm sách vào giỏ là giao dịch OLTP; các câu còn lại là phân tích OLAP.",
+   "src": "slide 3.2 p.23"
+  },
+  {
+   "id": "olap-048",
+   "set": 9,
+   "level": 2,
+   "q": "Which of the following is an OLAP query?",
+   "options": [
+    "Update an account balance after a withdrawal",
+    "Enroll a student in a course",
+    "Insert a new order line for a customer",
+    "Report total sales for each department in each month"
+   ],
+   "answer": 3,
+   "explain": "Monthly totals per department aggregate large amounts of historical data, a typical OLAP query.",
+   "explain_vi": "Báo cáo tổng doanh số theo phòng ban, theo tháng là truy vấn OLAP.",
+   "src": "slide 3.2 p.23"
+  },
+  {
+   "id": "olap-049",
+   "set": 1,
+   "level": 2,
+   "q": "According to the lecture, the biggest performance concern in OLTP is:",
+   "options": [
+    "Scanning large volumes of history",
+    "Complex aggregation",
+    "Concurrency",
+    "Storing precomputed summaries"
+   ],
+   "answer": 2,
+   "explain": "With many short concurrent updates, concurrency is the main OLTP performance concern; individual OLAP queries are the resource-heavy ones.",
+   "explain_vi": "Mối lo lớn nhất về hiệu năng của OLTP là tương tranh (concurrency).",
+   "src": "slide 3.2 p.23"
+  },
+  {
+   "id": "olap-050",
+   "set": 3,
+   "level": 2,
+   "q": "Which statement correctly contrasts OLTP and OLAP queries?",
+   "options": [
+    "OLTP queries touch one or a few records; OLAP queries touch large amounts of data",
+    "OLTP queries touch large amounts of data; OLAP queries touch one or a few records",
+    "Both touch only a few records, but OLAP updates data more often",
+    "OLTP queries are ad hoc; OLAP queries are a fixed set of standardized updates"
+   ],
+   "answer": 0,
+   "explain": "OLTP targets one process with small, frequent transactions; OLAP runs long, complex, ad hoc queries over large data with infrequent updates.",
+   "explain_vi": "OLTP chạm vài bản ghi; OLAP quét lượng dữ liệu lớn.",
+   "src": "slide 3.2 p.23"
+  },
+  {
+   "id": "olap-051",
+   "set": 6,
+   "level": 1,
+   "q": "In the OLTP vs OLAP comparison table, the typical users are:",
+   "options": [
+    "OLTP: knowledge worker; OLAP: clerk, IT professional",
+    "OLTP: data scientist; OLAP: database administrator",
+    "OLTP: clerk, IT professional; OLAP: knowledge worker",
+    "OLTP: executive; OLAP: data entry operator"
+   ],
+   "answer": 2,
+   "explain": "The table lists clerks and IT professionals for OLTP and knowledge workers for OLAP.",
+   "explain_vi": "OLTP: nhân viên nghiệp vụ, IT; OLAP: knowledge worker.",
+   "src": "slide 3.2 p.24"
+  },
+  {
+   "id": "olap-052",
+   "set": 5,
+   "level": 1,
+   "q": "In the comparison table, the database design of OLTP vs OLAP is:",
+   "options": [
+    "Subject-oriented vs application-oriented",
+    "Process-oriented vs object-oriented",
+    "Application-oriented vs subject-oriented",
+    "Subject-oriented vs subject-oriented"
+   ],
+   "answer": 2,
+   "explain": "OLTP databases are designed per application; OLAP/warehouse databases are subject-oriented.",
+   "explain_vi": "Thiết kế OLTP hướng ứng dụng; OLAP hướng chủ đề.",
+   "src": "slide 3.2 p.24"
+  },
+  {
+   "id": "olap-053",
+   "set": 7,
+   "level": 1,
+   "q": "According to the comparison table, the typical number of records accessed per unit of work in OLTP vs OLAP is:",
+   "options": [
+    "Tens vs millions",
+    "Millions vs tens",
+    "Thousands vs hundreds",
+    "Hundreds vs thousands"
+   ],
+   "answer": 0,
+   "explain": "A short OLTP transaction touches tens of records; a complex OLAP query scans millions.",
+   "explain_vi": "Số bản ghi truy cập: OLTP hàng chục, OLAP hàng triệu.",
+   "src": "slide 3.2 p.24"
+  },
+  {
+   "id": "olap-054",
+   "set": 10,
+   "level": 1,
+   "q": "According to the comparison table, the typical database size of OLTP vs OLAP is:",
+   "options": [
+    "100 MB-GB vs 100 GB-TB",
+    "100 GB-TB vs 100 MB-GB",
+    "1-10 KB vs 1-10 MB",
+    "TB-PB vs MB-GB"
+   ],
+   "answer": 0,
+   "explain": "Warehouses keep long histories from many sources, so they are larger (100 GB-TB) than OLTP databases (100 MB-GB).",
+   "explain_vi": "Kích thước: OLTP 100MB-GB, OLAP 100GB-TB.",
+   "src": "slide 3.2 p.24"
+  },
+  {
+   "id": "olap-055",
+   "set": 9,
+   "level": 1,
+   "q": "The usage pattern of OLTP vs OLAP in the comparison table is:",
+   "options": [
+    "Ad hoc vs repetitive",
+    "Ad hoc vs ad hoc",
+    "Repetitive vs ad hoc",
+    "Batch-only vs streaming-only"
+   ],
+   "answer": 2,
+   "explain": "OLTP runs the same predefined transactions repeatedly; OLAP queries are ad hoc.",
+   "explain_vi": "Cách dùng: OLTP lặp lại, OLAP ad hoc.",
+   "src": "slide 3.2 p.24"
+  },
+  {
+   "id": "olap-056",
+   "set": 2,
+   "level": 2,
+   "q": "The main metric in the comparison table for OLTP vs OLAP is:",
+   "options": [
+    "Query throughput and response vs transaction throughput",
+    "Transaction throughput vs query throughput and response",
+    "Storage efficiency vs compression ratio",
+    "System uptime vs number of dimensions"
+   ],
+   "answer": 1,
+   "explain": "OLTP is judged by transaction throughput; OLAP by query throughput and response time.",
+   "explain_vi": "Thước đo: OLTP thông lượng giao dịch; OLAP thông lượng truy vấn và thời gian đáp ứng.",
+   "src": "slide 3.2 p.24"
+  },
+  {
+   "id": "olap-057",
+   "set": 4,
+   "level": 2,
+   "q": "In the comparison table, OLAP data is described as:",
+   "options": [
+    "Current, up-to-date, detailed, flat relational and isolated per application",
+    "Raw, unstructured and interpreted only when read",
+    "Historical, summarized, multidimensional, integrated and consolidated",
+    "Volatile, frequently updated and fully normalized"
+   ],
+   "answer": 2,
+   "explain": "OLAP data is historical, summarized, multidimensional, integrated; the 'current, detailed, isolated' description is OLTP data.",
+   "explain_vi": "Dữ liệu OLAP: lịch sử, tổng hợp, đa chiều, tích hợp.",
+   "src": "slide 3.2 p.24"
+  },
+  {
+   "id": "olap-058",
+   "set": 8,
+   "level": 2,
+   "q": "Why should heavy analytical queries not be run directly on the operational database?",
+   "options": [
+    "Analytical queries cannot be written in SQL",
+    "Operational databases cannot store numeric measures",
+    "A query summing all sales can lock the sales table and block new sales transactions",
+    "Analytical queries need the data to be in 3NF, which operational databases lack"
+   ],
+   "answer": 2,
+   "explain": "The lecture's example: an analysis query acquires a lock on the sales table, so new sales transactions are blocked, degrading the operational DB.",
+   "explain_vi": "Truy vấn tổng doanh số khoá bảng sales và chặn giao dịch bán mới.",
+   "src": "slide 3.2 p.25"
+  },
+  {
+   "id": "olap-059",
+   "set": 3,
+   "level": 1,
+   "q": "According to the lecture, OLAP analysis typically operates on:",
+   "options": [
+    "A static 'snapshot' of the data",
+    "Live data that must be consistent at every instant",
+    "Only data still held in the staging area",
+    "Data that each query updates"
+   ],
+   "answer": 0,
+   "explain": "Data analysis operates on a static snapshot; OLTP needs data up-to-date and consistent at all times.",
+   "explain_vi": "OLAP làm việc trên ảnh chụp tĩnh (snapshot) của dữ liệu.",
+   "src": "slide 3.2 p.25"
+  },
+  {
+   "id": "olap-060",
+   "set": 7,
+   "level": 2,
+   "q": "Which requirement belongs to OLTP rather than OLAP?",
+   "options": [
+    "Queries may consume lots of resources",
+    "Simplicity of the data model matters more than strict normalization",
+    "De-normalized schemas are common",
+    "Data must be up-to-date and consistent at all times"
+   ],
+   "answer": 3,
+   "explain": "Always-current, consistent data is an OLTP requirement; the other three are OLAP characteristics.",
+   "explain_vi": "Dữ liệu luôn cập nhật và nhất quán là yêu cầu của OLTP.",
+   "src": "slide 3.2 p.25-26"
+  },
+  {
+   "id": "olap-061",
+   "set": 5,
+   "level": 2,
+   "q": "Why are de-normalized schemas common in OLAP?",
+   "options": [
+    "Fewer joins improve query performance and fewer tables make the schema easier to understand",
+    "They prevent update anomalies when many users write to the same tables concurrently",
+    "They minimize storage space by removing all redundancy from the dimension tables",
+    "They are required by the DBMS to support transaction rollback and crash recovery"
+   ],
+   "answer": 0,
+   "explain": "OLAP favours simple, de-normalized models: fewer joins → faster queries, fewer tables → easier to understand. Avoiding anomalies is the reason OLTP normalizes.",
+   "explain_vi": "Phi chuẩn hoá: ít phép nối nên truy vấn nhanh, ít bảng nên dễ hiểu.",
+   "src": "slide 3.2 p.26"
+  },
+  {
+   "id": "olap-062",
+   "set": 1,
+   "level": 1,
+   "q": "Which describes OLTP data modelling according to the lecture?",
+   "options": [
+    "Complex data models with many tables and a limited number of standardized queries and updates",
+    "Simple data models with few tables, designed for many ad hoc analytical queries",
+    "Cube-based multidimensional models whose aggregates are all precomputed in advance of any query",
+    "Schema-less storage in which the structure is only defined when the data is read"
+   ],
+   "answer": 0,
+   "explain": "OLTP: normalized, complex models, many tables, a limited set of standardized queries/updates.",
+   "explain_vi": "Mô hình OLTP phức tạp, nhiều bảng, ít loại truy vấn chuẩn hoá.",
+   "src": "slide 3.2 p.26"
+  },
+  {
+   "id": "olap-063",
+   "set": 2,
+   "level": 1,
+   "q": "A data warehouse is based on which data model?",
+   "options": [
+    "A multidimensional data model that views data as a data cube",
+    "A hierarchical model that views data as a tree of records",
+    "A network model linking records with pointers",
+    "A key-value model with opaque values"
+   ],
+   "answer": 0,
+   "explain": "The lecture: a data warehouse is based on a multidimensional data model, which views data in the form of a data cube.",
+   "explain_vi": "Kho dữ liệu dựa trên mô hình đa chiều, nhìn dữ liệu dưới dạng khối (cube).",
+   "src": "slide 3.2 p.28"
+  },
+  {
+   "id": "olap-064",
+   "set": 4,
+   "level": 1,
+   "q": "Fact tables contain:",
+   "options": [
+    "Only descriptive attributes such as item name and brand",
+    "Measures of interest and keys to each related dimension table",
+    "The concept hierarchy of each dimension",
+    "Metadata describing the source systems"
+   ],
+   "answer": 1,
+   "explain": "A fact table holds measures (e.g. dollars_sold) plus foreign keys to the dimension tables.",
+   "explain_vi": "Bảng sự kiện chứa độ đo và khoá tới các bảng chiều.",
+   "src": "slide 3.2 p.28"
+  },
+  {
+   "id": "olap-065",
+   "set": 6,
+   "level": 2,
+   "q": "In the sales star schema of the lecture, which attribute is a measure?",
+   "options": [
+    "dollars_sold",
+    "brand",
+    "city",
+    "quarter"
+   ],
+   "answer": 0,
+   "explain": "dollars_sold is a numeric measure in the fact table; brand, city and quarter are dimension attributes.",
+   "explain_vi": "dollars_sold là độ đo; brand, city, quarter là thuộc tính chiều.",
+   "src": "slide 3.2 p.37"
+  },
+  {
+   "id": "olap-066",
+   "set": 9,
+   "level": 2,
+   "q": "Which statement about representing multidimensional data is correct?",
+   "options": [
+    "A cube can hold only two dimensions, while a relational table holds any number",
+    "A relational table stores data as cells of a multidimensional array, while a cube stores it as rows and columns",
+    "Both represent the data identically; only the storage engine differs",
+    "A table shows it in two dimensions; a cube stores it as array cells, each side being a dimension"
+   ],
+   "answer": 3,
+   "explain": "The lecture contrasts the 2-D relational table with the cube, whose cells form an array and whose sides are dimensions.",
+   "explain_vi": "Bảng quan hệ chỉ thể hiện 2 chiều; cube lưu thành ô của mảng, mỗi cạnh là một chiều.",
+   "src": "slide 3.2 p.29"
+  },
+  {
+   "id": "olap-067",
+   "set": 8,
+   "level": 3,
+   "q": "Use the table (ID, Product, Country, Date, Sales): (1, TV, US, 1Qtr, 100), (2, PC, Canada, 4Qtr, 500), (3, CAR, US, 2Qtr, 30), (4, PC, UK, 3Qtr, 200), (5, CAR, UK, 1Qtr, 20), (6, CAR, UK, 2Qtr, 15), (7, TV, Canada, 4Qtr, 80). What is the value of the cube cell (Product = CAR, Country = All, Date = All) with SUM?",
+   "options": [
+    "65",
+    "35",
+    "50",
+    "30"
+   ],
+   "answer": 0,
+   "explain": "CAR rows: 30 + 20 + 15 = 65; 'All' aggregates over every country and date.",
+   "explain_vi": "Các dòng CAR: 30 + 20 + 15 = 65.",
+   "src": "slide 3.2 p.29-30"
+  },
+  {
+   "id": "olap-068",
+   "set": 3,
+   "level": 3,
+   "q": "Use the table (ID, Product, Country, Date, Sales): (1, TV, US, 1Qtr, 100), (2, PC, Canada, 4Qtr, 500), (3, CAR, US, 2Qtr, 30), (4, PC, UK, 3Qtr, 200), (5, CAR, UK, 1Qtr, 20), (6, CAR, UK, 2Qtr, 15), (7, TV, Canada, 4Qtr, 80). What is the value of the cube cell (Product = All, Country = UK, Date = All) with SUM?",
+   "options": [
+    "235",
+    "215",
+    "220",
+    "35"
+   ],
+   "answer": 0,
+   "explain": "UK rows: 200 + 20 + 15 = 235.",
+   "explain_vi": "Các dòng UK: 200 + 20 + 15 = 235.",
+   "src": "slide 3.2 p.29-30"
+  },
+  {
+   "id": "olap-069",
+   "set": 10,
+   "level": 3,
+   "q": "Use the table (ID, Product, Country, Date, Sales): (1, TV, US, 1Qtr, 100), (2, PC, Canada, 4Qtr, 500), (3, CAR, US, 2Qtr, 30), (4, PC, UK, 3Qtr, 200), (5, CAR, UK, 1Qtr, 20), (6, CAR, UK, 2Qtr, 15), (7, TV, Canada, 4Qtr, 80). What is the value of the apex cell (All, All, All) with SUM?",
+   "options": [
+    "945",
+    "900",
+    "865",
+    "1045"
+   ],
+   "answer": 0,
+   "explain": "Grand total: 100 + 500 + 30 + 200 + 20 + 15 + 80 = 945.",
+   "explain_vi": "Tổng toàn bộ: 945.",
+   "src": "slide 3.2 p.29-30"
+  },
+  {
+   "id": "olap-070",
+   "set": 1,
+   "level": 3,
+   "q": "Use the table (ID, Product, Country, Date, Sales): (1, TV, US, 1Qtr, 100), (2, PC, Canada, 4Qtr, 500), (3, CAR, US, 2Qtr, 30), (4, PC, UK, 3Qtr, 200), (5, CAR, UK, 1Qtr, 20), (6, CAR, UK, 2Qtr, 15), (7, TV, Canada, 4Qtr, 80). What is the value of the cube cell (Product = All, Country = All, Date = 4Qtr) with SUM?",
+   "options": [
+    "500",
+    "80",
+    "580",
+    "680"
+   ],
+   "answer": 2,
+   "explain": "4Qtr rows: PC Canada 500 + TV Canada 80 = 580.",
+   "explain_vi": "Các dòng 4Qtr: 500 + 80 = 580.",
+   "src": "slide 3.2 p.29-30"
+  },
+  {
+   "id": "olap-071",
+   "set": 5,
+   "level": 1,
+   "q": "Which is a valid hierarchical summarization path for the Time dimension shown in the lecture (from detailed to general)?",
+   "options": [
+    "Day → Year → Quarter → Month",
+    "Month → Day → Quarter → Year",
+    "Quarter → Month → Year → Day",
+    "Day → Month → Quarter → Year"
+   ],
+   "answer": 3,
+   "explain": "Time rolls up from day to month to quarter to year (week is a parallel path from day).",
+   "explain_vi": "Đường tổng hợp thời gian: ngày → tháng → quý → năm.",
+   "src": "slide 3.2 p.31"
+  },
+  {
+   "id": "olap-072",
+   "set": 7,
+   "level": 1,
+   "q": "In the lattice of cuboids, the n-D cuboid that holds the lowest level of summarization is called the:",
+   "options": [
+    "Apex cuboid",
+    "Root cuboid",
+    "Base cuboid",
+    "Virtual cuboid"
+   ],
+   "answer": 2,
+   "explain": "The base cuboid contains all n dimensions (least summarized); the apex (0-D) cuboid is the grand total.",
+   "explain_vi": "Base cuboid chứa đủ n chiều, mức tổng hợp thấp nhất.",
+   "src": "slide 3.2 p.33"
+  },
+  {
+   "id": "olap-073",
+   "set": 9,
+   "level": 1,
+   "q": "The 0-D cuboid, which holds the highest level of summarization (the grand total), is called the:",
+   "options": [
+    "Base cuboid",
+    "Apex cuboid",
+    "Leaf cuboid",
+    "Core cuboid"
+   ],
+   "answer": 1,
+   "explain": "The 0-D apex cuboid aggregates over all dimensions, typically denoted 'all'.",
+   "explain_vi": "Apex cuboid (0-D) là tổng của tất cả.",
+   "src": "slide 3.2 p.33"
+  },
+  {
+   "id": "olap-074",
+   "set": 4,
+   "level": 3,
+   "q": "Ignoring concept hierarchies, how many cuboids (including the apex and the base cuboid) are in the lattice of a 4-D cube with dimensions time, item, location and supplier?",
+   "options": [
+    "8",
+    "15",
+    "24",
+    "16"
+   ],
+   "answer": 3,
+   "explain": "Each dimension is either kept or aggregated away: 2^4 = 16 cuboids (1 apex, 4 1-D, 6 2-D, 4 3-D, 1 base).",
+   "explain_vi": "Mỗi chiều giữ hoặc bỏ: 2^4 = 16 cuboid.",
+   "src": "slide 3.2 p.35"
+  },
+  {
+   "id": "olap-075",
+   "set": 3,
+   "level": 3,
+   "q": "How many 2-D cuboids does the lattice of a 4-D cube (time, item, location, supplier) contain?",
+   "options": [
+    "4",
+    "8",
+    "6",
+    "12"
+   ],
+   "answer": 2,
+   "explain": "The number of 2-D cuboids is C(4,2) = 6: {time,item}, {time,location}, {time,supplier}, {item,location}, {item,supplier}, {location,supplier}.",
+   "explain_vi": "Số cuboid 2-D là C(4,2) = 6.",
+   "src": "slide 3.2 p.35"
+  },
+  {
+   "id": "olap-076",
+   "set": 6,
+   "level": 3,
+   "q": "Ignoring hierarchies, how many cuboids does a cube with 3 dimensions (product, date, country) have, including the apex?",
+   "options": [
+    "3",
+    "8",
+    "6",
+    "9"
+   ],
+   "answer": 1,
+   "explain": "2^3 = 8: one apex, three 1-D, three 2-D and one 3-D base cuboid.",
+   "explain_vi": "2^3 = 8 cuboid.",
+   "src": "slide 3.2 p.33"
+  },
+  {
+   "id": "olap-077",
+   "set": 1,
+   "level": 3,
+   "q": "A cube has three dimensions with concept hierarchies of 4 levels (time: day, month, quarter, year), 3 levels (location: city, country, region) and 2 levels (item: item, brand). Counting the virtual top level 'all' for each dimension, how many cuboids can be generated?",
+   "options": [
+    "24",
+    "60",
+    "8",
+    "9"
+   ],
+   "answer": 1,
+   "explain": "Total cuboids = Π(Li + 1) = (4+1)(3+1)(2+1) = 60, where +1 accounts for 'all'.",
+   "explain_vi": "Số cuboid = Π(Li + 1) = 5 × 4 × 3 = 60.",
+   "src": "std: Han, Kamber & Pei, Data Mining 3e, §5.2 (T = Π(Li+1))"
+  },
+  {
+   "id": "olap-078",
+   "set": 2,
+   "level": 2,
+   "q": "Which 1-D cuboid of the lattice {product, date, country} holds 'total sales per country over all products and all dates'?",
+   "options": [
+    "The (product, country) cuboid",
+    "The apex cuboid",
+    "The (country) cuboid",
+    "The base cuboid"
+   ],
+   "answer": 2,
+   "explain": "Keeping only the country dimension and aggregating product and date gives the 1-D (country) cuboid.",
+   "explain_vi": "Chỉ giữ chiều country, gộp product và date: cuboid 1-D (country).",
+   "src": "slide 3.2 p.33"
+  },
+  {
+   "id": "olap-079",
+   "set": 8,
+   "level": 1,
+   "q": "A star schema consists of:",
+   "options": [
+    "Several fact tables sharing dimension tables",
+    "Dimension hierarchies normalized into smaller dimension tables",
+    "One wide table holding every attribute",
+    "A fact table in the middle connected to a set of dimension tables"
+   ],
+   "answer": 3,
+   "explain": "Star = one central fact table plus dimension tables; sharing fact tables is a constellation; normalized dimensions is a snowflake.",
+   "explain_vi": "Lược đồ hình sao: một bảng sự kiện ở giữa nối với các bảng chiều.",
+   "src": "slide 3.2 p.36"
+  },
+  {
+   "id": "olap-080",
+   "set": 10,
+   "level": 1,
+   "q": "A snowflake schema is:",
+   "options": [
+    "A variant of the star schema in which the central fact table is split into several smaller, normalized fact tables",
+    "A refinement of the star schema where some dimension hierarchies are normalized into smaller dimension tables",
+    "A collection of star schemas whose fact tables share some of their dimension tables",
+    "A star schema in which all dimension tables are merged into one wide denormalized fact table"
+   ],
+   "answer": 1,
+   "explain": "Snowflake normalizes dimension hierarchies (e.g. city split out of location), giving a snowflake shape.",
+   "explain_vi": "Bông tuyết: chuẩn hoá phân cấp của chiều thành các bảng chiều nhỏ hơn.",
+   "src": "slide 3.2 p.36"
+  },
+  {
+   "id": "olap-081",
+   "set": 7,
+   "level": 1,
+   "q": "Another name for the fact constellation schema is:",
+   "options": [
+    "Snowflake schema",
+    "Star-net model",
+    "Galaxy schema",
+    "Cluster schema"
+   ],
+   "answer": 2,
+   "explain": "A fact constellation is a collection of stars, hence also called a galaxy schema.",
+   "explain_vi": "Fact constellation còn gọi là galaxy schema.",
+   "src": "slide 3.2 p.36"
+  },
+  {
+   "id": "olap-082",
+   "set": 4,
+   "level": 2,
+   "q": "In the lecture's snowflake example, the location table stores city_key and a separate city table holds city, province_or_state and country. This is an example of:",
+   "options": [
+    "Denormalizing the fact table",
+    "Normalizing a dimension hierarchy",
+    "Creating a fact constellation",
+    "Adding a new measure"
+   ],
+   "answer": 1,
+   "explain": "Splitting the city level out of the location dimension is normalization of the dimension hierarchy, which turns a star into a snowflake.",
+   "explain_vi": "Tách bảng city khỏi location là chuẩn hoá phân cấp chiều.",
+   "src": "slide 3.2 p.39"
+  },
+  {
+   "id": "olap-083",
+   "set": 5,
+   "level": 2,
+   "q": "Compared with a star schema, a snowflake schema typically:",
+   "options": [
+    "Has more redundancy in dimension tables but needs fewer joins at query time",
+    "Removes the need for a fact table because measures move into the dimensions",
+    "Stores each measure in a separate fact table that shares the dimension tables",
+    "Reduces redundancy in dimension tables but needs more joins at query time"
+   ],
+   "answer": 3,
+   "explain": "Normalizing dimensions saves space and redundancy, but queries need extra joins, which can reduce browsing performance.",
+   "explain_vi": "Bông tuyết giảm dư thừa ở bảng chiều nhưng cần thêm phép nối.",
+   "src": "std: Han, Kamber & Pei 3e §4.2.2; slide 3.2 p.36"
+  },
+  {
+   "id": "olap-084",
+   "set": 9,
+   "level": 3,
+   "q": "A warehouse has a Sales fact table and a Shipping fact table that both reference the time, item and location dimension tables. Which schema is this?",
+   "options": [
+    "Star schema",
+    "Fact constellation",
+    "Snowflake schema",
+    "Star-net query model"
+   ],
+   "answer": 1,
+   "explain": "Multiple fact tables sharing dimension tables form a fact constellation (galaxy).",
+   "explain_vi": "Nhiều bảng sự kiện dùng chung bảng chiều là fact constellation.",
+   "src": "slide 3.2 p.40"
+  },
+  {
+   "id": "olap-085",
+   "set": 6,
+   "level": 2,
+   "q": "In the lecture's Shipping fact table, which attributes are measures?",
+   "options": [
+    "from_location and to_location",
+    "shipper_key and time_key",
+    "dollars_cost and units_shipped",
+    "shipper_name and shipper_type"
+   ],
+   "answer": 2,
+   "explain": "dollars_cost and units_shipped are numeric facts; the keys link to dimensions and shipper_name/type live in the shipper dimension.",
+   "explain_vi": "Độ đo của Shipping là dollars_cost và units_shipped.",
+   "src": "slide 3.2 p.40"
+  },
+  {
+   "id": "olap-086",
+   "set": 2,
+   "level": 3,
+   "q": "In the lecture's star-schema example, the sale table has rows (orderId, date, custId, prodId, storeId, qty, amt): (o100, 1/7/97, 53, p1, c1, 1, 12), (o102, 2/7/97, 53, p2, c1, 2, 11), (105, 3/8/97, 111, p1, c3, 5, 50); store c1 is in nyc and c3 is in la. What is the total amt of sales made in stores located in nyc?",
+   "options": [
+    "12",
+    "23",
+    "50",
+    "73"
+   ],
+   "answer": 1,
+   "explain": "Stores in nyc: c1 → rows o100 (12) and o102 (11), total 23.",
+   "explain_vi": "Cửa hàng ở nyc là c1: 12 + 11 = 23.",
+   "src": "slide 3.2 p.38"
+  },
+  {
+   "id": "olap-087",
+   "set": 8,
+   "level": 3,
+   "q": "In the lecture's star-schema example, the sale table has rows (orderId, date, custId, prodId, storeId, qty, amt): (o100, 1/7/97, 53, p1, c1, 1, 12), (o102, 2/7/97, 53, p2, c1, 2, 11), (105, 3/8/97, 111, p1, c3, 5, 50); store c1 is in nyc and c3 is in la. What is the total qty sold of product p1?",
+   "options": [
+    "6",
+    "5",
+    "1",
+    "8"
+   ],
+   "answer": 0,
+   "explain": "p1 appears in o100 (qty 1) and 105 (qty 5): 1 + 5 = 6.",
+   "explain_vi": "p1: 1 + 5 = 6.",
+   "src": "slide 3.2 p.38"
+  },
+  {
+   "id": "olap-088",
+   "set": 1,
+   "level": 1,
+   "q": "In the lecture's star-schema example with tables customer, product, store and sale, which table is the fact table?",
+   "options": [
+    "customer",
+    "sale",
+    "product",
+    "store"
+   ],
+   "answer": 1,
+   "explain": "sale holds the measures (qty, amt) and foreign keys to customer, product and store.",
+   "explain_vi": "Bảng sale chứa độ đo và khoá ngoại nên là bảng sự kiện.",
+   "src": "slide 3.2 p.38"
+  },
+  {
+   "id": "olap-089",
+   "set": 3,
+   "level": 1,
+   "q": "A concept hierarchy defines:",
+   "options": [
+    "A sequence of processing steps that moves data from extraction through transformation to loading",
+    "An ordering of the fact tables in a constellation from the most detailed to the most summarized",
+    "A sequence of mappings from specific, low-level concepts to more general, higher-level concepts",
+    "A sequence of mappings from each source schema to the mediated schema used by queries"
+   ],
+   "answer": 2,
+   "explain": "E.g. city → country → region for location.",
+   "explain_vi": "Phân cấp khái niệm: ánh xạ từ khái niệm cụ thể lên khái niệm tổng quát hơn.",
+   "src": "slide 3.2 p.41"
+  },
+  {
+   "id": "olap-090",
+   "set": 10,
+   "level": 2,
+   "q": "Grouping prices into ranges such as [$0-$150] = 'inexpensive' inside [$0-$1000] is an example of:",
+   "options": [
+    "A set-grouping hierarchy",
+    "A schema hierarchy such as street < city < country",
+    "A fact constellation",
+    "A pivot operation"
+   ],
+   "answer": 0,
+   "explain": "A set-grouping hierarchy organizes values of a dimension into ranges or groups; a schema hierarchy follows attributes of the schema.",
+   "explain_vi": "Gom giá thành các khoảng là phân cấp nhóm tập (set-grouping).",
+   "src": "slide 3.2 p.43"
+  },
+  {
+   "id": "olap-091",
+   "set": 4,
+   "level": 2,
+   "q": "Why are concept hierarchies useful for OLAP?",
+   "options": [
+    "They guarantee referential integrity between the fact table and every dimension table during loading",
+    "They remove the need for aggregation",
+    "They reduce every cube to a single dimension",
+    "They let data be summarized at various levels of granularity, navigated by roll-up and drill-down"
+   ],
+   "answer": 3,
+   "explain": "Each dimension has multiple abstraction levels defined by concept hierarchies, giving flexibility to summarize at various granularities.",
+   "explain_vi": "Phân cấp khái niệm cho phép tổng hợp ở nhiều mức chi tiết.",
+   "src": "slide 3.2 p.42"
+  },
+  {
+   "id": "olap-092",
+   "set": 5,
+   "level": 3,
+   "q": "Using the Location hierarchy all > region > country > city > office, an analyst viewing sales by country switches to sales by region. Which operation is this?",
+   "options": [
+    "Drill-down",
+    "Slice",
+    "Roll-up",
+    "Pivot"
+   ],
+   "answer": 2,
+   "explain": "Moving from country to the more general region climbs the concept hierarchy, i.e. roll-up.",
+   "explain_vi": "Từ quốc gia lên vùng là leo phân cấp: roll-up.",
+   "src": "slide 3.2 p.41, p.44"
+  },
+  {
+   "id": "olap-093",
+   "set": 6,
+   "level": 1,
+   "q": "Roll-up summarizes data by:",
+   "options": [
+    "Fixing a single value of one dimension",
+    "Climbing up a concept hierarchy or by dimension reduction",
+    "Rotating the axes of the cube view",
+    "Going from a summary to more detailed data along a hierarchy"
+   ],
+   "answer": 1,
+   "explain": "Roll-up (drill-up) aggregates either by climbing a hierarchy or by removing dimensions.",
+   "explain_vi": "Roll-up tổng hợp bằng cách leo phân cấp hoặc giảm chiều.",
+   "src": "slide 3.2 p.44"
+  },
+  {
+   "id": "olap-094",
+   "set": 2,
+   "level": 1,
+   "q": "Drill-down is:",
+   "options": [
+    "Selecting a sub-cube by choosing values on two or more dimensions at the same time",
+    "Rotating the axes of the cube to show the data from a different presentation angle",
+    "Summarizing data by climbing up a concept hierarchy, or by removing one or more of the dimensions",
+    "The reverse of roll-up: from a higher-level summary to lower-level detail, or introducing new dimensions"
+   ],
+   "answer": 3,
+   "explain": "Drill-down navigates to finer detail along a hierarchy or by adding dimensions.",
+   "explain_vi": "Drill-down ngược với roll-up: xuống mức chi tiết hơn hoặc thêm chiều.",
+   "src": "slide 3.2 p.44"
+  },
+  {
+   "id": "olap-095",
+   "set": 9,
+   "level": 1,
+   "q": "According to the lecture, slice and dice correspond to which relational operations?",
+   "options": [
+    "Join and union",
+    "Group-by and having",
+    "Insert and delete",
+    "Project and select"
+   ],
+   "answer": 3,
+   "explain": "The slide summarizes slice and dice as 'project and select' on the cube.",
+   "explain_vi": "Slice và dice tương ứng phép chiếu và chọn.",
+   "src": "slide 3.2 p.44"
+  },
+  {
+   "id": "olap-096",
+   "set": 8,
+   "level": 1,
+   "q": "The pivot (rotate) operation:",
+   "options": [
+    "Summarizes measures by climbing up the concept hierarchy of one of the dimensions",
+    "Reorients the cube view, e.g. swapping rows and columns, to give an alternative presentation",
+    "Selects a sub-cube by choosing ranges or sets of values on two or more of the dimensions at once",
+    "Introduces a new dimension so that each cell is broken down into finer detail"
+   ],
+   "answer": 1,
+   "explain": "Pivot only changes the presentation (axes); data values are not aggregated or filtered.",
+   "explain_vi": "Pivot xoay trục để trình bày khác, dữ liệu không đổi.",
+   "src": "slide 3.2 p.44, p.50"
+  },
+  {
+   "id": "olap-097",
+   "set": 7,
+   "level": 2,
+   "q": "In the lecture example, 'slice for time = Q1' applied to a cube of locations × time (quarters) × item types produces:",
+   "options": [
+    "A 2-D table of locations × item types for Q1 only",
+    "A smaller 3-D cube containing Q1 and Q2",
+    "A cube where cities are replaced by countries",
+    "A cube where quarters are replaced by months"
+   ],
+   "answer": 0,
+   "explain": "Slicing fixes time = Q1, removing the time dimension and leaving a 2-D location × item table.",
+   "explain_vi": "Slice time = Q1 cho bảng 2 chiều địa điểm × mặt hàng của Q1.",
+   "src": "slide 3.2 p.45"
+  },
+  {
+   "id": "olap-098",
+   "set": 1,
+   "level": 2,
+   "q": "Selecting location in (Toronto, Vancouver) AND time in (Q1, Q2) AND item in (Mobile, Modem) to obtain a sub-cube is which operation?",
+   "options": [
+    "Dice",
+    "Slice",
+    "Roll-up",
+    "Pivot"
+   ],
+   "answer": 0,
+   "explain": "Dice selects on two or more dimensions and returns a sub-cube; slice fixes a single dimension.",
+   "explain_vi": "Chọn trên nhiều chiều cho khối con là dice.",
+   "src": "slide 3.2 p.46"
+  },
+  {
+   "id": "olap-099",
+   "set": 3,
+   "level": 2,
+   "q": "What is the key difference between slice and dice?",
+   "options": [
+    "Slice selects values on two or more dimensions, giving a sub-cube; dice fixes one value of one dimension",
+    "Slice aggregates the cube along a concept hierarchy, while dice breaks the aggregated cells back down into finer detail",
+    "Slice selects one value of one dimension, removing that dimension; dice selects values on two or more dimensions, giving a sub-cube",
+    "Slice changes the level of a concept hierarchy, while dice rotates the axes to show a different view"
+   ],
+   "answer": 2,
+   "explain": "Slice = selection on one dimension (n-1 dimensional result); dice = selection on several dimensions (sub-cube).",
+   "explain_vi": "Slice chọn một giá trị trên một chiều; dice chọn trên nhiều chiều cho khối con.",
+   "src": "slide 3.2 p.45-46"
+  },
+  {
+   "id": "olap-100",
+   "set": 10,
+   "level": 3,
+   "q": "In the lecture's cube, Q1 sales of Mobile are Vancouver 605, Toronto 395, New York 1560 and Chicago 440 (Vancouver and Toronto are in Canada; New York and Chicago are in the USA). After rolling up location from cities to countries, what is the Q1 Mobile value for the USA?",
+   "options": [
+    "1000",
+    "2000",
+    "1560",
+    "3000"
+   ],
+   "answer": 1,
+   "explain": "USA = New York 1560 + Chicago 440 = 2000 (Canada = 605 + 395 = 1000).",
+   "explain_vi": "USA = 1560 + 440 = 2000.",
+   "src": "slide 3.2 p.48"
+  },
+  {
+   "id": "olap-101",
+   "set": 6,
+   "level": 3,
+   "q": "In the lecture's cube, Q1 sales of Mobile are Vancouver 605, Toronto 395, New York 1560 and Chicago 440 (Vancouver and Toronto are in Canada; New York and Chicago are in the USA). If location is rolled up all the way to 'all', what is the Q1 Mobile value?",
+   "options": [
+    "2000",
+    "3000",
+    "2605",
+    "1000"
+   ],
+   "answer": 1,
+   "explain": "605 + 395 + 1560 + 440 = 3000.",
+   "explain_vi": "Tổng 4 thành phố = 3000.",
+   "src": "slide 3.2 p.48"
+  },
+  {
+   "id": "olap-102",
+   "set": 9,
+   "level": 3,
+   "q": "In the lecture's drill-down example, the Q1 value 400 for (Vancouver, Security) is drilled down from quarters to months. If January = 150 and February = 100, what must March be?",
+   "options": [
+    "100",
+    "200",
+    "400",
+    "150"
+   ],
+   "answer": 3,
+   "explain": "Months must add up to the quarter total: 400 - 150 - 100 = 150.",
+   "explain_vi": "Tổng ba tháng phải bằng 400: 400 - 150 - 100 = 150.",
+   "src": "slide 3.2 p.49"
+  },
+  {
+   "id": "olap-103",
+   "set": 5,
+   "level": 3,
+   "q": "After 'slice for time = Q1', the Vancouver row shows Mobile 605, Modem 825, Phone 14 and Security 400. What is Vancouver's total Q1 sales over all item types?",
+   "options": [
+    "1844",
+    "1430",
+    "1444",
+    "2244"
+   ],
+   "answer": 0,
+   "explain": "605 + 825 + 14 + 400 = 1844.",
+   "explain_vi": "605 + 825 + 14 + 400 = 1844.",
+   "src": "slide 3.2 p.45"
+  },
+  {
+   "id": "olap-104",
+   "set": 5,
+   "level": 2,
+   "q": "Drilling down on time from quarters to months is an example of:",
+   "options": [
+    "Introducing a new dimension into the cube",
+    "Slicing the cube on a single time value",
+    "Stepping down the concept hierarchy of time",
+    "Rolling up by dimension reduction"
+   ],
+   "answer": 2,
+   "explain": "Quarter → month moves to a lower level of the time hierarchy; no new dimension is added.",
+   "explain_vi": "Quý → tháng là đi xuống phân cấp của chiều thời gian.",
+   "src": "slide 3.2 p.49"
+  },
+  {
+   "id": "olap-105",
+   "set": 7,
+   "level": 3,
+   "q": "An analyst looking at total sales per year adds the 'customer type' dimension to see how each year's total splits by customer type. Which operation is this?",
+   "options": [
+    "Roll-up",
+    "Drill-down",
+    "Slice",
+    "Dice"
+   ],
+   "answer": 1,
+   "explain": "The lecture defines drill-down as going to lower-level detail or introducing new dimensions.",
+   "explain_vi": "Thêm chiều mới để xem chi tiết hơn là drill-down.",
+   "src": "slide 3.2 p.44"
+  },
+  {
+   "id": "olap-106",
+   "set": 1,
+   "level": 3,
+   "q": "A report shows products as rows and regions as columns. The user swaps them so that regions become rows and products columns; no value changes. Which operation is this?",
+   "options": [
+    "Dice",
+    "Drill-down",
+    "Pivot",
+    "Roll-up"
+   ],
+   "answer": 2,
+   "explain": "Swapping axes without changing data is pivot (rotation).",
+   "explain_vi": "Đổi hàng và cột mà không đổi số liệu là pivot.",
+   "src": "slide 3.2 p.50"
+  },
+  {
+   "id": "olap-107",
+   "set": 4,
+   "level": 3,
+   "q": "From a cube with dimensions time, product and region, a manager wants only the sales of the year 2024, shown as product × region. Which operation is this?",
+   "options": [
+    "Dice",
+    "Roll-up",
+    "Pivot",
+    "Slice"
+   ],
+   "answer": 3,
+   "explain": "Fixing a single value (2024) of one dimension (time) is a slice.",
+   "explain_vi": "Cố định một giá trị của một chiều là slice.",
+   "src": "slide 3.2 p.45"
+  },
+  {
+   "id": "olap-108",
+   "set": 10,
+   "level": 3,
+   "q": "From a cube with dimensions time, product and region, an analyst removes the product dimension by summing over all products. Which operation is this?",
+   "options": [
+    "Slice",
+    "Drill-down",
+    "Pivot",
+    "Roll-up"
+   ],
+   "answer": 3,
+   "explain": "Aggregating a dimension away is roll-up by dimension reduction; slice would keep only one product value instead of summing.",
+   "explain_vi": "Cộng gộp bỏ một chiều là roll-up bằng giảm chiều.",
+   "src": "slide 3.2 p.44"
+  },
+  {
+   "id": "olap-109",
+   "set": 9,
+   "level": 2,
+   "q": "According to the lecture, a pivot may involve:",
+   "options": [
+    "Removing a dimension by summing over all of its values",
+    "Filtering the cube to a single value of one dimension",
+    "Replacing the quarter level of time with the month level",
+    "Moving one of the row dimensions into the column dimensions"
+   ],
+   "answer": 3,
+   "explain": "Pivot swaps rows and columns or moves a row dimension into the columns.",
+   "explain_vi": "Pivot có thể chuyển một chiều từ hàng sang cột.",
+   "src": "slide 3.2 p.50"
+  },
+  {
+   "id": "olap-110",
+   "set": 3,
+   "level": 1,
+   "q": "In the slide's roll-up/drill-down hierarchy Sales Channel > Region > Country > State > Location Address > Sales Representative, which level gives the lowest-level details?",
+   "options": [
+    "Sales Representative",
+    "Sales Channel",
+    "Region",
+    "Country"
+   ],
+   "answer": 0,
+   "explain": "The list goes from higher aggregation (Sales Channel) to low-level detail (Sales Representative).",
+   "explain_vi": "Mức chi tiết thấp nhất là Sales Representative.",
+   "src": "slide 3.2 p.47"
+  },
+  {
+   "id": "olap-111",
+   "set": 6,
+   "level": 1,
+   "q": "In the star-net query model, each circle on a radial line is called a:",
+   "options": [
+    "Cuboid",
+    "Facet",
+    "Footprint",
+    "Grain"
+   ],
+   "answer": 2,
+   "explain": "Each abstraction level of a dimension drawn as a circle is called a footprint.",
+   "explain_vi": "Mỗi vòng tròn trong mô hình star-net gọi là footprint.",
+   "src": "slide 3.2 p.53"
+  },
+  {
+   "id": "olap-112",
+   "set": 7,
+   "level": 2,
+   "q": "In a star-net query model, the radial lines emanating from a central point represent:",
+   "options": [
+    "Dimensions, with circles marking their concept-hierarchy levels",
+    "Fact tables, with circles marking the measures each one stores",
+    "ETL jobs, with circles marking their stages",
+    "User groups, with circles marking their privileges"
+   ],
+   "answer": 0,
+   "explain": "Each line is a dimension; its footprints are hierarchy levels that OLAP operations move between.",
+   "explain_vi": "Mỗi tia là một chiều; vòng tròn là các mức phân cấp.",
+   "src": "slide 3.2 p.53"
+  },
+  {
+   "id": "olap-113",
+   "set": 5,
+   "level": 1,
+   "q": "In the 3-tier data warehouse architecture, the middle tier is the:",
+   "options": [
+    "OLAP server",
+    "Data warehouse server",
+    "Front-end query and reporting tools",
+    "Operational databases"
+   ],
+   "answer": 0,
+   "explain": "Bottom tier = warehouse server; middle tier = OLAP server; top tier = front-end tools.",
+   "explain_vi": "Tầng giữa là OLAP server.",
+   "src": "slide 3.2 p.55"
+  },
+  {
+   "id": "olap-114",
+   "set": 4,
+   "level": 1,
+   "q": "In the 3-tier data warehouse architecture, the bottom tier is the:",
+   "options": [
+    "OLAP server",
+    "Front-end tools for query, reporting, analysis and data mining",
+    "Web application server",
+    "Data warehouse server, with data marts and the metadata repository"
+   ],
+   "answer": 3,
+   "explain": "The bottom tier is the warehouse database server, fed by ETL and holding data marts and metadata.",
+   "explain_vi": "Tầng dưới là máy chủ kho dữ liệu, kèm data mart và kho metadata.",
+   "src": "slide 3.2 p.55"
+  },
+  {
+   "id": "olap-115",
+   "set": 2,
+   "level": 2,
+   "q": "In the 3-tier architecture diagram, which processes move data from operational databases and external sources into the bottom tier?",
+   "options": [
+    "Extract, clean, transform, load, refresh",
+    "Slice, dice, pivot",
+    "Map, shuffle, reduce",
+    "Commit, rollback, checkpoint, recover"
+   ],
+   "answer": 0,
+   "explain": "The diagram shows extract/clean/transform/load/refresh feeding the warehouse server.",
+   "explain_vi": "Dữ liệu vào tầng dưới qua trích, làm sạch, biến đổi, nạp, làm mới.",
+   "src": "slide 3.2 p.55"
+  },
+  {
+   "id": "olap-116",
+   "set": 1,
+   "level": 1,
+   "q": "A data mart holds:",
+   "options": [
+    "All subjects spanning the entire organization",
+    "Data for a specific department or line of business only",
+    "Only metadata describing the warehouse objects",
+    "Raw, unprocessed source logs"
+   ],
+   "answer": 1,
+   "explain": "A data mart is departmental (sales, finance, HR); the enterprise warehouse spans the whole organization.",
+   "explain_vi": "Data mart chỉ chứa dữ liệu của một phòng ban hay mảng kinh doanh.",
+   "src": "slide 3.2 p.56"
+  },
+  {
+   "id": "olap-117",
+   "set": 10,
+   "level": 2,
+   "q": "Which statement about data warehouses and data marts is correct according to the lecture?",
+   "options": [
+    "A warehouse can feed a data mart, and a data mart can also feed a warehouse",
+    "Only a warehouse can feed a data mart; a data mart can never feed a warehouse",
+    "Data marts never exchange data with the warehouse",
+    "A data mart must contain the whole warehouse"
+   ],
+   "answer": 0,
+   "explain": "The slide states both directions: warehouse → mart and mart → warehouse.",
+   "explain_vi": "Kho có thể cấp dữ liệu cho mart và mart cũng có thể cấp cho kho.",
+   "src": "slide 3.2 p.56"
+  },
+  {
+   "id": "olap-118",
+   "set": 8,
+   "level": 2,
+   "q": "In the recommended approach to data warehouse development, what is the first step?",
+   "options": [
+    "Build independent data marts with no shared model",
+    "Define a high-level corporate data model",
+    "Load all OLTP data into one table",
+    "Buy an OLAP server"
+   ],
+   "answer": 1,
+   "explain": "A high-level corporate model comes first; data marts and the enterprise warehouse are then built with model refinement.",
+   "explain_vi": "Bước đầu: định nghĩa mô hình dữ liệu cấp cao của doanh nghiệp.",
+   "src": "slide 3.2 p.57"
+  },
+  {
+   "id": "olap-119",
+   "set": 8,
+   "level": 1,
+   "q": "Which type of OLAP server stores and manages warehouse data in a relational DBMS and maps OLAP operations to relational queries?",
+   "options": [
+    "ROLAP",
+    "MOLAP",
+    "HOLAP",
+    "OLTP"
+   ],
+   "answer": 0,
+   "explain": "Relational OLAP sits on a relational DBMS; MOLAP uses array-based multidimensional storage; HOLAP combines both.",
+   "explain_vi": "ROLAP dùng hệ quản trị CSDL quan hệ.",
+   "src": "std: Han, Kamber & Pei 3e §4.4.4; slide 3.2 p.58"
+  },
+  {
+   "id": "olap-120",
+   "set": 3,
+   "level": 1,
+   "q": "Which type of OLAP server uses array-based multidimensional storage engines for fast indexing of precomputed summaries?",
+   "options": [
+    "ROLAP",
+    "HOLAP",
+    "DOLAP",
+    "MOLAP"
+   ],
+   "answer": 3,
+   "explain": "Multidimensional OLAP stores the cube in arrays, giving fast access to precomputed aggregates.",
+   "explain_vi": "MOLAP lưu khối trong mảng đa chiều.",
+   "src": "std: Han, Kamber & Pei 3e §4.4.4; slide 3.2 p.58"
+  },
+  {
+   "id": "olap-121",
+   "set": 6,
+   "level": 2,
+   "q": "Which approach keeps detailed data in relational tables while storing aggregations in a multidimensional store?",
+   "options": [
+    "ROLAP",
+    "MOLAP",
+    "HOLAP",
+    "OLTP"
+   ],
+   "answer": 2,
+   "explain": "Hybrid OLAP combines ROLAP's scalability for detail with MOLAP's speed for aggregates.",
+   "explain_vi": "HOLAP: chi tiết ở quan hệ, tổng hợp ở kho đa chiều.",
+   "src": "std: Han, Kamber & Pei 3e §4.4.4; slide 3.2 p.58"
+  },
+  {
+   "id": "olap-122",
+   "set": 4,
+   "level": 2,
+   "q": "Compared with MOLAP, ROLAP generally:",
+   "options": [
+    "Answers aggregate queries faster but cannot handle large data volumes at all",
+    "Stores data in arrays instead of tables",
+    "Scales better to large data volumes but answers aggregate queries more slowly",
+    "Cannot use SQL"
+   ],
+   "answer": 2,
+   "explain": "ROLAP leverages relational scalability; MOLAP's precomputed arrays give faster aggregate access but scale less well with sparse, large data.",
+   "explain_vi": "ROLAP mở rộng tốt hơn nhưng truy vấn tổng hợp chậm hơn MOLAP.",
+   "src": "std: Han, Kamber & Pei 3e §4.4.4"
+  },
+  {
+   "id": "olap-123",
+   "set": 1,
+   "level": 2,
+   "q": "Partial materialization of a data cube means:",
+   "options": [
+    "Precomputing every cuboid of the lattice so that all queries are answered instantly",
+    "Precomputing nothing and computing every aggregate from base data at query time",
+    "Precomputing only a selected subset of cuboids to balance storage space and response time",
+    "Precomputing only the apex cuboid and computing every other cuboid on the fly"
+   ],
+   "answer": 2,
+   "explain": "Full materialization computes all cuboids, no materialization none; partial picks a subset as a trade-off.",
+   "explain_vi": "Vật chất hoá một phần: chỉ tính trước một số cuboid.",
+   "src": "std: Han, Kamber & Pei 3e §4.4.1; slide 3.2 p.58"
+  },
+  {
+   "id": "olap-124",
+   "set": 2,
+   "level": 2,
+   "q": "Why is full materialization often impractical for a cube with many dimensions and hierarchies?",
+   "options": [
+    "The number of cuboids grows exponentially, so storage becomes prohibitive",
+    "Materialized cuboids cannot be indexed",
+    "OLAP queries can only use the base cuboid",
+    "Materializing cuboids would violate the non-volatile property of the warehouse"
+   ],
+   "answer": 0,
+   "explain": "With n dimensions there are 2^n cuboids (Π(Li+1) with hierarchies), so precomputing all of them explodes storage.",
+   "explain_vi": "Số cuboid tăng theo hàm mũ nên tốn quá nhiều bộ nhớ.",
+   "src": "std: Han, Kamber & Pei 3e §4.4.1"
+  },
+  {
+   "id": "olap-125",
+   "set": 2,
+   "level": 2,
+   "q": "A bitmap index is especially suitable for which kind of attribute in OLAP?",
+   "options": [
+    "Attributes whose values are unique for every row, such as order IDs",
+    "Free-text attributes such as product descriptions",
+    "Attributes that are updated in every transaction",
+    "Attributes with low cardinality (few distinct values), such as gender"
+   ],
+   "answer": 3,
+   "explain": "Bitmap indexes use one bit vector per distinct value, which is compact and fast for low-cardinality attributes.",
+   "explain_vi": "Chỉ mục bitmap hợp với thuộc tính ít giá trị phân biệt.",
+   "src": "std: Han, Kamber & Pei 3e §4.4.2; slide 3.2 p.58"
+  },
+  {
+   "id": "olap-126",
+   "set": 8,
+   "level": 2,
+   "q": "In OLAP, a join index:",
+   "options": [
+    "Stores one bit vector for each distinct value of a low-cardinality attribute",
+    "Records the joinable rows of two relations, e.g. linking dimension values to fact-table rows",
+    "Is a hash table built on the primary key of the fact table for point lookups",
+    "Lists which cuboids of the lattice have been materialized and where each one is stored on disk"
+   ],
+   "answer": 1,
+   "explain": "Join indexes precompute which fact rows join with each dimension value, speeding star joins.",
+   "explain_vi": "Join index ghi sẵn cặp dòng nối được giữa bảng chiều và bảng sự kiện.",
+   "src": "std: Han, Kamber & Pei 3e §4.4.2; slide 3.2 p.58"
+  },
+  {
+   "id": "olap-127",
+   "set": 10,
+   "level": 1,
+   "q": "Which of the following is NOT given in the lecture as a reason for data integration?",
+   "options": [
+    "Facilitating information access and reuse through a single access point",
+    "Improving decision making and customer experience",
+    "Predicting the future and increasing productivity",
+    "Forcing all source systems onto the same hardware and data model"
+   ],
+   "answer": 3,
+   "explain": "The lecture motivates integration by a single information access point, better decisions and customer experience, competitiveness, productivity and prediction. Differing hardware and data models are challenges that integration must overcome, not something it imposes on the sources.",
+   "explain_vi": "Slide nêu lý do tích hợp: một điểm truy cập thông tin duy nhất, ra quyết định tốt hơn, trải nghiệm khách hàng, năng suất, dự báo. Phần cứng và mô hình dữ liệu khác nhau là thách thức cần vượt qua, không phải thứ tích hợp áp đặt lên nguồn.",
+   "src": "slide 3.2 p.4-5"
+  },
+  {
+   "id": "olap-128",
+   "set": 3,
+   "level": 2,
+   "q": "Which staging-area objective aims at transferring data efficiently from the sources, so that the operational systems are disturbed as little as possible during extraction?",
+   "options": [
+    "Consolidation",
+    "Minimizing contention",
+    "Alignment",
+    "Change detection"
+   ],
+   "answer": 1,
+   "explain": "Minimizing contention means efficient data transfer from the sources, keeping the extraction load on operational systems short. Consolidation is the temporary 'bucket'; alignment standardizes reference data and validates relationships; change detection finds what changed since the last load.",
+   "explain_vi": "Giảm tranh chấp (minimizing contention) là chuyển dữ liệu khỏi nguồn hiệu quả, để hệ thống tác nghiệp ít bị ảnh hưởng. Consolidation là 'cái xô' tạm; alignment chuẩn hoá dữ liệu tham chiếu; change detection tìm phần thay đổi.",
+   "src": "slide 3.2 p.17"
+  },
+  {
+   "id": "olap-129",
+   "set": 9,
+   "level": 2,
+   "q": "According to the lecture, what distinguishes an enterprise warehouse from a data mart?",
+   "options": [
+    "It holds data for a single department, such as sales, finance or HR",
+    "It collects all the information about subjects spanning the entire organization",
+    "It stores only metadata, while the data marts hold the actual records",
+    "It is always loaded from data marts and never directly from operational sources"
+   ],
+   "answer": 1,
+   "explain": "An enterprise warehouse collects all information about subjects spanning the whole organization, while a data mart holds data for one department or line of business. Data can flow both ways: a warehouse can feed a mart and a mart can feed a warehouse.",
+   "explain_vi": "Kho doanh nghiệp gom mọi thông tin về các chủ đề trải khắp tổ chức; data mart chỉ giữ dữ liệu của một phòng ban hay mảng kinh doanh. Dữ liệu đi được cả hai chiều giữa kho và mart.",
+   "src": "slide 3.2 p.56"
+  },
+  {
+   "id": "olap-130",
+   "set": 7,
+   "level": 3,
+   "q": "A dashboard must answer the most common aggregate queries on a very large cube in under a second, while detailed records stay queryable; the storage budget allows precomputing only a fraction of the cuboids. Which strategy fits best?",
+   "options": [
+    "Full materialization of every cuboid in the lattice",
+    "No materialization, aggregating from the base data at query time",
+    "Moving the cube into a normalized 3NF OLTP schema",
+    "Partial materialization of the most frequently queried cuboids"
+   ],
+   "answer": 3,
+   "explain": "Partial materialization trades storage for speed by precomputing only useful cuboids; full materialization exceeds the budget and no materialization is too slow.",
+   "explain_vi": "Vật chất hoá một phần các cuboid hay dùng là cân bằng giữa bộ nhớ và tốc độ.",
+   "src": "std: Han, Kamber & Pei 3e §4.4.1; slide 3.2 p.58"
   }
  ]
 }

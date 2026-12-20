@@ -7,65 +7,1921 @@
    "id": "encoding-001",
    "set": 1,
    "level": 2,
-   "q": "In a visual encoding, a 'mark' is:",
+   "q": "For an ordinal attribute such as race finishing place (1st, 2nd, 3rd), which statement is true?",
    "options": [
-    "A basic graphical element such as a point or line",
-    "A colour",
-    "A data type",
-    "An axis label"
+    "We know which runner finished ahead, but not by how much",
+    "The 2nd-place runner was twice as slow as the 1st-place runner",
+    "The values have no order and only indicate group membership",
+    "The time gap between 1st and 2nd equals that between 2nd and 3rd"
    ],
    "answer": 0,
-   "explain": "Marks are points, lines, areas; channels control their appearance.",
-   "explain_vi": "Mark là phần tử đồ hoạ cơ bản.",
-   "src": "std: sample data"
+   "explain": "Ordinal data tell order (greater or lesser) but the intervals between ranks are not consistent; ratios are meaningless.",
+   "explain_vi": "Dữ liệu thứ bậc cho biết ai hơn ai nhưng không biết hơn bao nhiêu.",
+   "src": "slide 7 p.9"
   },
   {
    "id": "encoding-002",
    "set": 2,
-   "level": 3,
-   "q": "Which channel is best for ordered (ordinal) data?",
+   "level": 2,
+   "q": "In Heer's \"big picture\" of visualization, what is visual encoding?",
    "options": [
-    "Hue",
-    "Luminance/lightness ramp",
-    "Shape",
-    "Texture only"
+    "The set of domain goals and questions of the user",
+    "The algorithm that transforms raw data into a cleaned and aggregated table",
+    "The physical display device that shows the image",
+    "The mapping from data to an image made of marks and channels"
    ],
-   "answer": 1,
-   "explain": "Lightness ordering is perceived as ordered; hue is not.",
-   "explain_vi": "Độ sáng có thứ tự; sắc không.",
-   "src": "std: sample data"
+   "answer": 3,
+   "explain": "The diagram places visual encoding between data and image: it maps data to marks and channels. Data transformation is processing; goals and questions belong to the domain.",
+   "explain_vi": "Mã hoá thị giác là ánh xạ từ dữ liệu sang hình ảnh gồm mark và channel.",
+   "src": "slide 7 p.3"
   },
   {
    "id": "encoding-003",
    "set": 3,
    "level": 1,
-   "q": "Position along a common scale is considered:",
+   "q": "In the big-picture diagram, \"identify, compare, summarize\" are examples of what?",
    "options": [
-    "The least accurate channel",
-    "Among the most accurate channels",
-    "Unrelated to accuracy",
-    "Only for categorical data"
+    "Visual channels",
+    "Data models",
+    "Processing algorithms",
+    "Analysis tasks"
    ],
-   "answer": 1,
-   "explain": "Cleveland & McGill rank it first.",
-   "explain_vi": "Vị trí trên thang chung chính xác nhất.",
-   "src": "std: sample data"
+   "answer": 3,
+   "explain": "Identify, compare and summarize are listed as analysis tasks; tasks, together with data and domain, drive the choice of encoding.",
+   "explain_vi": "Identify, compare, summarize là các tác vụ phân tích (analysis task).",
+   "src": "slide 7 p.3"
   },
   {
    "id": "encoding-004",
    "set": 4,
-   "level": 2,
-   "q": "Shape is a suitable channel for:",
+   "level": 1,
+   "q": "In the taxonomy of datasets shown in the lecture, trees represent which kind of data?",
    "options": [
-    "Quantitative values",
-    "Nominal categories (few)",
-    "Ordered values",
-    "Precise differences"
+    "Temporal sequences",
+    "Hierarchies",
+    "Geographic maps",
+    "3D shapes"
    ],
    "answer": 1,
-   "explain": "Shape distinguishes categories, not magnitude.",
-   "explain_vi": "Shape dùng cho nhóm danh nghĩa.",
-   "src": "std: sample data"
+   "explain": "The taxonomy (after Shneiderman) lists 1D, temporal, 2D maps, 3D shapes, nD relational, trees (hierarchies) and networks (graphs).",
+   "explain_vi": "Trong phân loại tập dữ liệu, cây (tree) biểu diễn dữ liệu phân cấp.",
+   "src": "slide 7 p.6"
+  },
+  {
+   "id": "encoding-005",
+   "set": 5,
+   "level": 2,
+   "q": "A dataset of flight routes between airports, where any airport can connect to any other, belongs to which category of the dataset taxonomy?",
+   "options": [
+    "1D sets and sequences",
+    "Networks (graphs)",
+    "Trees (hierarchies)",
+    "3D shapes"
+   ],
+   "answer": 1,
+   "explain": "Arbitrary connections between items form a network (graph). A tree would require a strict parent-child hierarchy.",
+   "explain_vi": "Tuyến bay nối tự do giữa các sân bay là mạng (đồ thị).",
+   "src": "slide 7 p.6"
+  },
+  {
+   "id": "encoding-006",
+   "set": 6,
+   "level": 1,
+   "q": "Who classified variables into four levels of measurement: nominal, ordinal, interval and ratio?",
+   "options": [
+    "Bertin (1967)",
+    "Mackinlay (1986)",
+    "Stevens (1946)",
+    "Cleveland (1984)"
+   ],
+   "answer": 2,
+   "explain": "S. S. Stevens proposed the four levels of measurement in 1946 ('On the theory of scales of measurement').",
+   "explain_vi": "Stevens (1946) đề xuất bốn mức đo: định danh, thứ bậc, khoảng, tỉ lệ.",
+   "src": "slide 7 p.7"
+  },
+  {
+   "id": "encoding-007",
+   "set": 7,
+   "level": 1,
+   "q": "In the N-O-Q classification, the quantitative (Q) type is subdivided into which two levels?",
+   "options": [
+    "Sequential and diverging",
+    "Interval and ratio",
+    "Discrete and categorical",
+    "Nominal and ordinal"
+   ],
+   "answer": 1,
+   "explain": "Quantitative data are either interval (meaningful differences, arbitrary zero) or ratio (meaningful differences and ratios, true zero).",
+   "explain_vi": "Kiểu định lượng (Q) gồm hai mức: khoảng (interval) và tỉ lệ (ratio).",
+   "src": "slide 7 p.7"
+  },
+  {
+   "id": "encoding-008",
+   "set": 8,
+   "level": 3,
+   "q": "A survey records the year each respondent was born (e.g., 1985, 1990). At which level is \"birth year\" measured?",
+   "options": [
+    "Nominal",
+    "Ordinal",
+    "Interval",
+    "Ratio"
+   ],
+   "answer": 2,
+   "explain": "Differences between years are meaningful (5 years apart), but year 0 is an arbitrary calendar origin, so 'year 2000 is twice year 1000' is meaningless. Calendar years are a standard interval example.",
+   "explain_vi": "Năm sinh là thang khoảng: hiệu số có nghĩa, năm 0 là gốc quy ước.",
+   "src": "slide 7 p.10"
+  },
+  {
+   "id": "encoding-009",
+   "set": 9,
+   "level": 2,
+   "q": "\"A 40-year-old is twice as old as a 20-year-old.\" This statement is meaningful because age is measured on which scale?",
+   "options": [
+    "Nominal",
+    "Ordinal",
+    "Interval",
+    "Ratio"
+   ],
+   "answer": 3,
+   "explain": "Age has a true zero and both differences and ratios are meaningful, so 'twice as old' makes sense.",
+   "explain_vi": "Tuổi là thang tỉ lệ (có số 0 thật) nên nói 'gấp đôi' là có nghĩa.",
+   "src": "slide 7 p.11"
+  },
+  {
+   "id": "encoding-010",
+   "set": 10,
+   "level": 1,
+   "q": "What is the stated goal of the lecture on visual models and visual encoding?",
+   "options": [
+    "Learn how to clean data before analysis",
+    "Learn how data is mapped to images",
+    "Learn how images are compressed for storage",
+    "Learn how databases index image files"
+   ],
+   "answer": 1,
+   "explain": "The goal slide says: learn how data is mapped to images. Visual encoding is the mapping from data attributes to visual marks and channels.",
+   "explain_vi": "Mục tiêu bài: học cách ánh xạ dữ liệu thành hình ảnh.",
+   "src": "slide 7 p.2"
+  },
+  {
+   "id": "encoding-011",
+   "set": 1,
+   "level": 2,
+   "q": "A dataset codes regions as 1 = North, 2 = South, 3 = East, 4 = West. What is the level of measurement of this attribute?",
+   "options": [
+    "Interval, because the codes are evenly spaced",
+    "Ordinal, because the codes are ordered integers",
+    "Nominal, because the numbers are only labels",
+    "Ratio, because the codes start from a positive number"
+   ],
+   "answer": 2,
+   "explain": "Numeric codes do not change the nature of the data; regions have no inherent order, so the attribute is nominal and averaging the codes is meaningless.",
+   "explain_vi": "Mã số chỉ là nhãn, vùng miền vẫn là định danh.",
+   "src": "slide 7 p.8"
+  },
+  {
+   "id": "encoding-012",
+   "set": 2,
+   "level": 3,
+   "q": "An analyst computes the mean of a nominal attribute \"blood type\" coded A=1, B=2, AB=3, O=4. What is the best assessment?",
+   "options": [
+    "The median should be used instead because the numeric codes are ordered",
+    "The mean is valid only if the codes start at zero",
+    "The mean is meaningless; use the mode or counts per category instead",
+    "The mean is valid because the codes are numbers"
+   ],
+   "answer": 2,
+   "explain": "For nominal data only counts and the mode are meaningful; arithmetic on arbitrary codes produces numbers with no meaning.",
+   "explain_vi": "Trung bình mã nhóm máu là vô nghĩa; dùng mode hoặc đếm theo nhóm.",
+   "src": "slide 7 p.12"
+  },
+  {
+   "id": "encoding-013",
+   "set": 3,
+   "level": 1,
+   "q": "On the slide about Bertin's levels of organization, the note \"Q ⊂ O ⊂ N\" means what?",
+   "options": [
+    "Quantitative data are also ordered, and ordered data can be grouped as categories",
+    "Channels that can show quantities can never be used to show nominal data",
+    "Nominal data are a special case of quantitative data with fewer values",
+    "Ordinal data always contain more information than quantitative data"
+   ],
+   "answer": 0,
+   "explain": "Quantitative values can be ordered and grouped, so a channel that supports Q also supports O and N. The reverse does not hold.",
+   "explain_vi": "Q ⊂ O ⊂ N: dữ liệu định lượng cũng có thứ tự, và có thể coi như nhóm định danh.",
+   "src": "slide 7 p.37"
+  },
+  {
+   "id": "encoding-014",
+   "set": 4,
+   "level": 1,
+   "q": "On a ratio scale, what does a value of zero mean?",
+   "options": [
+    "An arbitrary reference point chosen by convention",
+    "A missing value that must be imputed",
+    "Total absence of the variable being measured",
+    "The smallest rank in an ordered list"
+   ],
+   "answer": 2,
+   "explain": "A ratio scale has a true zero, meaning none of the quantity (e.g., 0 kg, 0 people).",
+   "explain_vi": "Trên thang tỉ lệ, số 0 nghĩa là hoàn toàn không có đại lượng đo.",
+   "src": "slide 7 p.11"
+  },
+  {
+   "id": "encoding-015",
+   "set": 5,
+   "level": 1,
+   "q": "What are visual marks?",
+   "options": [
+    "Basic graphical elements in an image, such as points, lines and areas",
+    "The data attributes being visualized",
+    "Labels and titles that explain a chart",
+    "Properties such as color and size that control the appearance of graphical elements"
+   ],
+   "answer": 0,
+   "explain": "Marks are geometric primitives (points, lines, areas) representing items or links. Channels are the properties (position, size, color...) that control their appearance.",
+   "explain_vi": "Mark là phần tử đồ hoạ cơ bản: điểm, đường, vùng.",
+   "src": "slide 7 p.15"
+  },
+  {
+   "id": "encoding-016",
+   "set": 6,
+   "level": 1,
+   "q": "Which of the following is a nominal attribute?",
+   "options": [
+    "Race finishing place",
+    "Temperature in Fahrenheit",
+    "Population of a city",
+    "Eye color"
+   ],
+   "answer": 3,
+   "explain": "Eye color has distinct categories with no inherent order. Finishing place is ordinal; Fahrenheit is interval; population is ratio.",
+   "explain_vi": "Màu mắt là thuộc tính định danh: phân nhóm, không có thứ tự.",
+   "src": "slide 7 p.8"
+  },
+  {
+   "id": "encoding-017",
+   "set": 7,
+   "level": 1,
+   "q": "Which temperature scale is a ratio scale?",
+   "options": [
+    "Both Celsius and Fahrenheit",
+    "Kelvin",
+    "Fahrenheit",
+    "Celsius"
+   ],
+   "answer": 1,
+   "explain": "Kelvin has a true zero (0 K, absolute zero), so ratios are meaningful. Celsius and Fahrenheit are interval scales.",
+   "explain_vi": "Kelvin là thang tỉ lệ vì có số 0 tuyệt đối.",
+   "src": "slide 7 p.11"
+  },
+  {
+   "id": "encoding-018",
+   "set": 10,
+   "level": 1,
+   "q": "Which property defines an interval scale?",
+   "options": [
+    "Both differences and ratios are meaningful because its zero is an absolute zero",
+    "Values are categories with no order at all",
+    "Values are ordered but differences are not meaningful",
+    "Differences are meaningful, but zero is not a true absence of the quantity"
+   ],
+   "answer": 3,
+   "explain": "On an interval scale equal differences mean the same thing everywhere, but the zero point is arbitrary, so ratios are not meaningful.",
+   "explain_vi": "Thang khoảng: hiệu số có nghĩa, số 0 không phải là 'không có gì'.",
+   "src": "slide 7 p.10"
+  },
+  {
+   "id": "encoding-019",
+   "set": 9,
+   "level": 1,
+   "q": "Which example is an ordinal attribute?",
+   "options": [
+    "Height of a person in centimetres",
+    "Gender of the survey respondent",
+    "Air temperature measured in degrees Celsius",
+    "Satisfaction level: none, low, medium, high"
+   ],
+   "answer": 3,
+   "explain": "Ordered categories such as none < low < medium < high are ordinal. Gender is nominal; height is ratio; Celsius is interval.",
+   "explain_vi": "Mức hài lòng none/low/medium/high là thuộc tính thứ bậc.",
+   "src": "slide 7 p.9"
+  },
+  {
+   "id": "encoding-020",
+   "set": 10,
+   "level": 2,
+   "q": "Which mark type does the Map of the Market use for each company?",
+   "options": [
+    "Line marks (segments)",
+    "Area marks (rectangles)",
+    "Point marks (dots)",
+    "Connection marks (links)"
+   ],
+   "answer": 1,
+   "explain": "Each company is a rectangle whose area encodes market cap.",
+   "explain_vi": "Mỗi công ty là một mark vùng (hình chữ nhật).",
+   "src": "slide 7 p.31"
+  },
+  {
+   "id": "encoding-021",
+   "set": 1,
+   "level": 2,
+   "q": "Why is it wrong to say that 40°C is \"twice as hot\" as 20°C?",
+   "options": [
+    "Celsius is a nominal scale, so the values cannot be compared",
+    "Celsius is an interval scale whose zero is arbitrary, so ratios are not meaningful",
+    "Celsius is a ratio scale, but the values must first be converted and squared",
+    "Celsius is an ordinal scale, so differences are not meaningful"
+   ],
+   "answer": 1,
+   "explain": "0°C does not mean absence of temperature, so ratios of Celsius values have no physical meaning. Converting to Kelvin (313 K vs 293 K) shows it is far from double.",
+   "explain_vi": "Độ C là thang khoảng, số 0 tuỳ ý nên tỉ số không có nghĩa.",
+   "src": "slide 7 p.10"
+  },
+  {
+   "id": "encoding-022",
+   "set": 2,
+   "level": 3,
+   "q": "A designer shows six product categories by encoding each with a different shade of one blue, from light to dark. What misreading is likely?",
+   "options": [
+    "Viewers will be unable to see any of the categories",
+    "Viewers will group all six into one category",
+    "Viewers will assume the categories are ordered from less to more",
+    "Viewers will read exact numerical quantities for each of the categories"
+   ],
+   "answer": 2,
+   "explain": "Lightness is a magnitude channel perceived as ordered, so it implies an order the nominal categories do not have; use hue instead.",
+   "explain_vi": "Độ sáng gợi thứ tự, người xem sẽ tưởng các danh mục có thứ tự.",
+   "src": "slide 7 p.26"
+  },
+  {
+   "id": "encoding-023",
+   "set": 3,
+   "level": 3,
+   "q": "Mackinlay ranks length high for quantitative data but low for nominal data. Why?",
+   "options": [
+    "Length is hard to see when the values are very small",
+    "Length can only be used in bar charts, not in any other kind of chart",
+    "Length uses more ink than any of the other channels",
+    "Length implies magnitude, which suggests false order for categories"
+   ],
+   "answer": 3,
+   "explain": "Length is decoded as a quantity; using it for categories (e.g., nation) would suggest an order or amount that does not exist, as in the APT car-nationality example.",
+   "explain_vi": "Độ dài gợi độ lớn: hợp với định lượng, nhưng gợi thứ tự giả cho định danh.",
+   "src": "slide 7 p.38"
+  },
+  {
+   "id": "encoding-024",
+   "set": 7,
+   "level": 1,
+   "q": "According to the lecture, which perceptual channel is the most used and suitable for most data types?",
+   "options": [
+    "Position",
+    "Shape",
+    "Color hue",
+    "Texture"
+   ],
+   "answer": 0,
+   "explain": "Position is the most used channel and works for nominal, ordinal and quantitative data.",
+   "explain_vi": "Vị trí là channel dùng nhiều nhất, hợp với hầu hết kiểu dữ liệu.",
+   "src": "slide 7 p.21"
+  },
+  {
+   "id": "encoding-025",
+   "set": 5,
+   "level": 2,
+   "q": "Which list contains Bertin's seven visual variables as shown in the lecture?",
+   "options": [
+    "Position, length, angle, area, volume, density, shape",
+    "Position, size, value, texture, color, orientation, shape",
+    "Points, lines, areas, volumes, links, containment, connection",
+    "Hue, saturation, luminance, motion, flicker, depth, shape"
+   ],
+   "answer": 1,
+   "explain": "The lecture's image-model table lists position, size, value, texture, color, orientation and shape.",
+   "explain_vi": "Bảy biến thị giác của Bertin: vị trí, kích thước, độ sáng, kết cấu, màu, hướng, hình dạng.",
+   "src": "slide 7 p.15"
+  },
+  {
+   "id": "encoding-026",
+   "set": 6,
+   "level": 1,
+   "q": "Which three mark types appear in the image model?",
+   "options": [
+    "Points, lines and areas",
+    "Position, size and color",
+    "Nominal, ordinal and quantitative",
+    "Bars, pies and maps"
+   ],
+   "answer": 0,
+   "explain": "Bertin's image model uses points, lines and areas as marks (Munzner adds volumes in 3D).",
+   "explain_vi": "Ba loại mark: điểm, đường, vùng.",
+   "src": "slide 7 p.15"
+  },
+  {
+   "id": "encoding-027",
+   "set": 7,
+   "level": 2,
+   "q": "Which example of how the level of measurement informs visualization choices is given in the lecture?",
+   "options": [
+    "Use bar charts for ordinal data and histograms for interval data",
+    "Use pie charts for interval data and line charts for nominal data",
+    "Use scatterplots for nominal data and maps for ordinal data",
+    "Use histograms for nominal data and bar charts for ratio data"
+   ],
+   "answer": 0,
+   "explain": "The slide 'Significance of levels of measurement' gives: use bar charts for ordinal data and histograms for interval data.",
+   "explain_vi": "Ví dụ trong slide: biểu đồ cột cho dữ liệu thứ bậc, histogram cho dữ liệu khoảng.",
+   "src": "slide 7 p.12"
+  },
+  {
+   "id": "encoding-028",
+   "set": 8,
+   "level": 2,
+   "q": "In a scatterplot, each customer is drawn as a dot. What do the dots represent in the marks-and-channels model?",
+   "options": [
+    "Area marks representing regions",
+    "Point marks representing items",
+    "Line marks representing links",
+    "Channels representing attributes"
+   ],
+   "answer": 1,
+   "explain": "Each dot is a point mark standing for one item (customer); its x and y positions are channels encoding attributes.",
+   "explain_vi": "Mỗi chấm là mark điểm, biểu diễn một item.",
+   "src": "slide 7 p.16"
+  },
+  {
+   "id": "encoding-029",
+   "set": 9,
+   "level": 1,
+   "q": "Which two kinds of marks represent links between items?",
+   "options": [
+    "Position and size channels",
+    "Containment and connection",
+    "Color hue and color value",
+    "Point marks and area marks"
+   ],
+   "answer": 1,
+   "explain": "Links can be shown by connection (lines between nodes) or containment (nested regions enclosing items).",
+   "explain_vi": "Liên kết được thể hiện bằng nối (connection) hoặc bao chứa (containment).",
+   "src": "slide 7 p.17"
+  },
+  {
+   "id": "encoding-030",
+   "set": 10,
+   "level": 2,
+   "q": "A treemap shows a file system: folders contain subfolders as nested rectangles. Which link mark does it use?",
+   "options": [
+    "Point marks",
+    "Orientation",
+    "Connection with lines",
+    "Nested containment"
+   ],
+   "answer": 3,
+   "explain": "Hierarchical relations shown by nesting areas inside each other use containment, not lines.",
+   "explain_vi": "Treemap biểu diễn quan hệ cha-con bằng bao chứa lồng nhau.",
+   "src": "slide 7 p.18"
+  },
+  {
+   "id": "encoding-031",
+   "set": 1,
+   "level": 1,
+   "q": "What are perceptual (visual) channels?",
+   "options": [
+    "The rows and columns of the data table that hold the values",
+    "The network connections used to send rendered images to users",
+    "The geometric primitives, such as points, lines and areas, in an image",
+    "Properties that change how marks look according to attribute values"
+   ],
+   "answer": 3,
+   "explain": "Channels (visual variables) such as position, size, value, texture, color, orientation and shape control how marks look, and so encode information.",
+   "explain_vi": "Channel là thuộc tính điều khiển dáng vẻ của mark theo giá trị dữ liệu.",
+   "src": "slide 7 p.15"
+  },
+  {
+   "id": "encoding-032",
+   "set": 2,
+   "level": 1,
+   "q": "Bertin describes visual language as a sign system. Which statement matches this view?",
+   "options": [
+    "Images are raw pixels with no symbolic meaning",
+    "The sender encodes information in signs and the receiver decodes it",
+    "Signs are only used in written language, never in graphics or maps",
+    "The receiver encodes data and the sender decodes it"
+   ],
+   "answer": 1,
+   "explain": "In Semiology of Graphics (1967) images are perceived as a set of signs: the designer encodes, the viewer decodes.",
+   "explain_vi": "Bertin: người gửi mã hoá thông tin vào ký hiệu, người nhận giải mã.",
+   "src": "slide 7 p.14"
+  },
+  {
+   "id": "encoding-033",
+   "set": 3,
+   "level": 3,
+   "q": "A hospital wants to visualize patient records with columns: admission date, ward, age, diagnosis. Which pair of encodings respects the data types?",
+   "options": [
+    "Ward on a quantitative bar-length scale; age shown by marker shape",
+    "Admission date on a horizontal position axis; ward by color hue",
+    "Diagnosis by bar length; admission date by shape",
+    "Age by hue; ward by bar length"
+   ],
+   "answer": 1,
+   "explain": "Date is ordered (time) and suits position; ward is nominal and suits hue. Length on nominal data or shape for quantities breaks expressiveness.",
+   "explain_vi": "Ngày nhập viện dùng trục vị trí; khoa dùng hue.",
+   "src": "slide 7 p.6"
+  },
+  {
+   "id": "encoding-034",
+   "set": 4,
+   "level": 2,
+   "q": "Bertin wrote: \"Resemblance, order and proportional are the three signfields in graphics.\" Which data types correspond to these three?",
+   "options": [
+    "Interval, ratio and absolute scales",
+    "Points, lines and areas",
+    "Nominal, ordinal and quantitative",
+    "Hue, saturation and value"
+   ],
+   "answer": 2,
+   "explain": "Resemblance (same/different) fits nominal data, order fits ordinal data, and proportion fits quantitative data.",
+   "explain_vi": "Giống/khác ứng với định danh, thứ tự với thứ bậc, tỉ lệ với định lượng.",
+   "src": "slide 7 p.20"
+  },
+  {
+   "id": "encoding-035",
+   "set": 5,
+   "level": 2,
+   "q": "Which channels does the lecture group under \"size\"?",
+   "options": [
+    "Position, orientation and shape",
+    "Texture, density and motion",
+    "Hue, saturation and lightness",
+    "Length, area and volume"
+   ],
+   "answer": 3,
+   "explain": "Size covers 1D (length), 2D (area) and 3D (volume) size.",
+   "explain_vi": "Kích thước gồm độ dài, diện tích, thể tích.",
+   "src": "slide 7 p.22"
+  },
+  {
+   "id": "encoding-036",
+   "set": 6,
+   "level": 1,
+   "q": "In Munzner's ranking of magnitude channels, which channel is at the top?",
+   "options": [
+    "Area (2D size)",
+    "Color luminance (lightness)",
+    "Position on a common scale",
+    "Length (1D size)"
+   ],
+   "answer": 2,
+   "explain": "Position on a common scale is the most effective magnitude channel, followed by position on unaligned scales, length, tilt/angle, area...",
+   "explain_vi": "Đứng đầu kênh độ lớn: vị trí trên thang chung.",
+   "src": "slide 7 p.26"
+  },
+  {
+   "id": "encoding-037",
+   "set": 7,
+   "level": 3,
+   "q": "A designer encodes a product's quality grade (low, medium, high) using circle, triangle and star shapes. What is the main weakness?",
+   "options": [
+    "Shapes cannot be distinguished at small sizes",
+    "Only two shapes can be shown in one chart",
+    "Shape is a magnitude channel and exaggerates the differences between grades",
+    "Shape has no natural order, so viewers cannot read low-to-high from it"
+   ],
+   "answer": 3,
+   "explain": "Quality grade is ordinal; shape is an identity channel without order. An ordered channel such as lightness or size would express the ranking.",
+   "explain_vi": "Hạng chất lượng có thứ tự, nhưng hình dạng không có thứ tự.",
+   "src": "slide 7 p.25"
+  },
+  {
+   "id": "encoding-038",
+   "set": 8,
+   "level": 2,
+   "q": "A choropleth map uses 13 different hues to show 13 bins of a quantitative ratio. Why does the lecture call this \"not good\"?",
+   "options": [
+    "Choropleth maps cannot use color at all",
+    "Thirteen bins are too few for a ratio variable",
+    "Many hues are hard to tell apart and imply no order for ordered values",
+    "Hue is the most accurate channel of all, so it should be used sparingly"
+   ],
+   "answer": 2,
+   "explain": "The lecture advises limiting the number of colors. Many hues are hard to tell apart and remember, and hue has no natural order, so the ordered values become hard to read; a sequential lightness ramp would be better.",
+   "explain_vi": "Quá nhiều màu khó phân biệt và không gợi thứ tự cho biến có thứ tự.",
+   "src": "slide 7 p.24"
+  },
+  {
+   "id": "encoding-039",
+   "set": 9,
+   "level": 1,
+   "q": "Shape is a suitable channel for which data type?",
+   "options": [
+    "Nominal",
+    "Ordinal",
+    "Ratio",
+    "Quantitative"
+   ],
+   "answer": 0,
+   "explain": "Shapes such as circle, square and triangle have no inherent order, so they encode nominal categories.",
+   "explain_vi": "Hình dạng phù hợp với dữ liệu định danh.",
+   "src": "slide 7 p.25"
+  },
+  {
+   "id": "encoding-040",
+   "set": 10,
+   "level": 1,
+   "q": "According to the lecture, color hue is best used to encode which data type?",
+   "options": [
+    "Nominal",
+    "Quantitative ratio",
+    "Quantitative interval",
+    "Ordinal"
+   ],
+   "answer": 0,
+   "explain": "Hue is normally perceived as unordered, so it encodes nominal categories.",
+   "explain_vi": "Hue phù hợp để mã hoá dữ liệu định danh.",
+   "src": "slide 7 p.23"
+  },
+  {
+   "id": "encoding-041",
+   "set": 1,
+   "level": 1,
+   "q": "Munzner groups channels into magnitude channels and identity channels. Magnitude channels are suited to what?",
+   "options": [
+    "Links and relations between items",
+    "Ordered attributes (ordinal and quantitative)",
+    "Categorical attributes (nominal) only, never ordered ones",
+    "Text labels and annotations"
+   ],
+   "answer": 1,
+   "explain": "Magnitude channels (position, length, angle, area, luminance...) tell how much; they suit ordered attributes. Identity channels tell what or where and suit categorical attributes.",
+   "explain_vi": "Kênh độ lớn (magnitude) dành cho thuộc tính có thứ tự.",
+   "src": "slide 7 p.26"
+  },
+  {
+   "id": "encoding-042",
+   "set": 2,
+   "level": 2,
+   "q": "Three points A, B, C lie on an axis. Which property of position does the lecture use to show that position can encode quantitative data?",
+   "options": [
+    "We can see that B has a different shape from C",
+    "We can see that A is drawn before C",
+    "We can see that A is a different color from B",
+    "We can see that BC is twice as long as AB"
+   ],
+   "answer": 3,
+   "explain": "Position supports distinction, order (B between A and C) and proportion (BC twice AB), which is what quantitative data need.",
+   "explain_vi": "Vị trí cho phép thấy tỉ lệ (BC gấp đôi AB), nên mã hoá được dữ liệu định lượng.",
+   "src": "slide 7 p.20"
+  },
+  {
+   "id": "encoding-043",
+   "set": 3,
+   "level": 2,
+   "q": "Why is color value (lightness) suitable for ordinal data while hue is not?",
+   "options": [
+    "Lightness can encode only two categories",
+    "Lightness has more distinguishable steps than any other visual channel",
+    "Lightness is perceived as ordered, while hue is normally seen as unordered",
+    "Hue cannot be seen by most viewers"
+   ],
+   "answer": 2,
+   "explain": "People naturally order light to dark, so value suits ordinal (and to some extent quantitative) data. Hues such as red, green and blue have no natural order, so they suit nominal data.",
+   "explain_vi": "Độ sáng được cảm nhận có thứ tự; sắc độ (hue) thì không.",
+   "src": "slide 7 p.23"
+  },
+  {
+   "id": "encoding-044",
+   "set": 4,
+   "level": 2,
+   "q": "Which list contains only identity channels, as shown in the lecture?",
+   "options": [
+    "Shape, length, hue, luminance",
+    "Color luminance, color saturation, curvature, depth",
+    "Position, length, area, volume",
+    "Spatial region, color hue, motion, shape"
+   ],
+   "answer": 3,
+   "explain": "The identity-channel list for categorical attributes is spatial region, color hue, motion and shape.",
+   "explain_vi": "Kênh định danh: vùng không gian, sắc độ, chuyển động, hình dạng.",
+   "src": "slide 7 p.26"
+  },
+  {
+   "id": "encoding-045",
+   "set": 5,
+   "level": 1,
+   "q": "Which of the following is an identity channel in Munzner's classification?",
+   "options": [
+    "Color luminance",
+    "Length",
+    "Color hue",
+    "Tilt/angle"
+   ],
+   "answer": 2,
+   "explain": "Identity channels are spatial region, color hue, motion and shape. Length, luminance and angle are magnitude channels.",
+   "explain_vi": "Color hue là kênh định danh (identity).",
+   "src": "slide 7 p.26"
+  },
+  {
+   "id": "encoding-046",
+   "set": 6,
+   "level": 2,
+   "q": "In Wattenberg's Map of the Market, what does rectangle area encode?",
+   "options": [
+    "Market capitalization (Q)",
+    "Market sector (N)",
+    "Magnitude of price change (Q)",
+    "Gain or loss (N)"
+   ],
+   "answer": 0,
+   "explain": "Area encodes market cap; hue shows gain vs loss; value (lightness) shows the magnitude of the change; position groups sectors.",
+   "explain_vi": "Diện tích hình chữ nhật biểu diễn vốn hoá thị trường.",
+   "src": "slide 7 p.32"
+  },
+  {
+   "id": "encoding-047",
+   "set": 7,
+   "level": 1,
+   "q": "Wattenberg's Map of the Market visualizes which data?",
+   "options": [
+    "Cholera deaths around London's water pumps",
+    "Stock market companies grouped by sector",
+    "Imports and exports of England by year",
+    "Napoleon's army size during the campaign"
+   ],
+   "answer": 1,
+   "explain": "The Map of the Market (SmartMoney, 1998) is a treemap of companies by sector, sized by market cap and colored by gain or loss.",
+   "explain_vi": "Map of the Market của Wattenberg: các công ty niêm yết theo ngành.",
+   "src": "slide 7 p.31"
+  },
+  {
+   "id": "encoding-048",
+   "set": 8,
+   "level": 3,
+   "q": "A designer must encode two attributes: a region name (categorical) and annual profit (quantitative). Which assignment follows the magnitude/identity principle?",
+   "options": [
+    "Profit with shape; region with length",
+    "Profit with color hue; region with position on a common scale",
+    "Profit with position on a common scale; region with color hue",
+    "Profit with motion; region with area"
+   ],
+   "answer": 2,
+   "explain": "Quantitative profit should use the top magnitude channel (position); the categorical region should use an identity channel such as hue.",
+   "explain_vi": "Lợi nhuận dùng vị trí trên thang chung; vùng dùng hue.",
+   "src": "slide 7 p.26"
+  },
+  {
+   "id": "encoding-049",
+   "set": 9,
+   "level": 2,
+   "q": "Why is \"spatial region\" listed among identity channels?",
+   "options": [
+    "Separate regions group items into categories without implying magnitude",
+    "Regions are the most accurate channel for judging ratios between values",
+    "Larger regions always mean larger data values",
+    "Regions can encode exact quantitative values precisely"
+   ],
+   "answer": 0,
+   "explain": "Putting each category in its own region (e.g., separate panels or bands) shows membership; it tells 'what/where', not 'how much'.",
+   "explain_vi": "Đặt item vào các vùng riêng thể hiện nhóm, không hàm ý độ lớn.",
+   "src": "slide 7 p.26"
+  },
+  {
+   "id": "encoding-050",
+   "set": 10,
+   "level": 1,
+   "q": "In Playfair's 1786 chart of imports and exports, what does color encode?",
+   "options": [
+    "The year of each trade record (quantitative)",
+    "The amount of trade in currency (quantitative)",
+    "Whether a line shows imports or exports (nominal)",
+    "The trading partner's economic size (ordinal)"
+   ],
+   "answer": 2,
+   "explain": "Deconstruction: x-axis year (Q), y-axis currency (Q), color imports vs exports (N).",
+   "explain_vi": "Trong biểu đồ của Playfair, màu phân biệt nhập khẩu và xuất khẩu (định danh).",
+   "src": "slide 7 p.30"
+  },
+  {
+   "id": "encoding-051",
+   "set": 1,
+   "level": 2,
+   "q": "Order these magnitude channels from most to least effective according to Munzner: area, length, volume, position on unaligned scale.",
+   "options": [
+    "Length > position on unaligned scale > volume > area",
+    "Position on unaligned scale > area > length > volume",
+    "Area > length > position on unaligned scale > volume",
+    "Position on unaligned scale > length > area > volume"
+   ],
+   "answer": 3,
+   "explain": "Munzner's order: position common scale, position unaligned scale, length, tilt/angle, area, depth, luminance/saturation, curvature/volume.",
+   "explain_vi": "Thứ tự: vị trí trên thang không thẳng hàng > độ dài > diện tích > thể tích.",
+   "src": "slide 7 p.26"
+  },
+  {
+   "id": "encoding-052",
+   "set": 2,
+   "level": 2,
+   "q": "In Munzner's magnitude-channel ranking, which two channels are marked as roughly the same effectiveness near the bottom of the list?",
+   "options": [
+    "Area (2D size) and depth",
+    "Length and tilt/angle",
+    "Position on common scale and length (1D size)",
+    "Curvature and volume (3D size)"
+   ],
+   "answer": 3,
+   "explain": "The ranking brackets color luminance with color saturation, and curvature with volume, as about equally effective.",
+   "explain_vi": "Độ cong và thể tích được đánh giá ngang nhau, ở cuối danh sách.",
+   "src": "slide 7 p.26"
+  },
+  {
+   "id": "encoding-053",
+   "set": 3,
+   "level": 2,
+   "q": "In the Map of the Market, gain versus loss is encoded by hue. What encodes how large the gain or loss is?",
+   "options": [
+    "Color value (lightness)",
+    "Rectangle area (size)",
+    "Shape of the rectangle",
+    "Position within the sector"
+   ],
+   "answer": 0,
+   "explain": "Hue gives the category (gain or loss, nominal) and color value gives the size of the change (quantitative).",
+   "explain_vi": "Độ sáng màu biểu diễn độ lớn của mức tăng/giảm.",
+   "src": "slide 7 p.32"
+  },
+  {
+   "id": "encoding-054",
+   "set": 4,
+   "level": 3,
+   "q": "The Map of the Market uses hue for gain/loss and lightness for its magnitude. Which principle does this combination illustrate?",
+   "options": [
+    "Use an identity channel for the category and a magnitude channel for the amount",
+    "Use one channel for all attributes to keep the design simple",
+    "Use hue for quantities because it has many distinguishable steps for amounts",
+    "Use lightness for categories because it has no order"
+   ],
+   "answer": 0,
+   "explain": "Gain vs loss is categorical (hue, identity); the size of change is quantitative (lightness, magnitude). Each attribute type gets a matching channel type.",
+   "explain_vi": "Danh mục dùng kênh định danh (hue), độ lớn dùng kênh độ lớn (độ sáng).",
+   "src": "slide 7 p.32"
+  },
+  {
+   "id": "encoding-055",
+   "set": 5,
+   "level": 1,
+   "q": "In the deconstruction of Minard's map, what data type is army size, encoded by band width?",
+   "options": [
+    "Ordinal",
+    "Interval only",
+    "Nominal",
+    "Quantitative"
+   ],
+   "answer": 3,
+   "explain": "Army size is a count of soldiers, a quantitative attribute, mapped to band width.",
+   "explain_vi": "Quân số là thuộc tính định lượng, mã hoá bằng độ rộng dải.",
+   "src": "slide 7 p.35"
+  },
+  {
+   "id": "encoding-056",
+   "set": 6,
+   "level": 2,
+   "q": "In the deconstruction of Minard's temperature chart, which pair of encodings is correct?",
+   "options": [
+    "Y-axis: time (O); x-axis: army size (Q)",
+    "Y-axis: temperature (Q); x-axis: longitude (Q) / time (O)",
+    "Y-axis: direction of march (N); x-axis: temperature (Q)",
+    "Y-axis: army size (Q); x-axis: latitude (Q)"
+   ],
+   "answer": 1,
+   "explain": "The lower chart plots temperature on y against longitude, with dates marked, hence longitude (Q) / time (O).",
+   "explain_vi": "Biểu đồ nhiệt độ: trục y nhiệt độ (Q), trục x kinh độ (Q) / thời gian (O).",
+   "src": "slide 7 p.36"
+  },
+  {
+   "id": "encoding-057",
+   "set": 4,
+   "level": 3,
+   "q": "Using Bertin's table, a designer wants to show the ordinal attribute \"education level\" with a single variable other than position. Which choice is supported?",
+   "options": [
+    "Shape",
+    "Orientation",
+    "Size",
+    "Color hue"
+   ],
+   "answer": 2,
+   "explain": "Size supports N, O and Q; orientation, shape and color support only N, so they cannot express order.",
+   "explain_vi": "Theo bảng Bertin, kích thước biểu diễn được thứ bậc; hướng, hình, màu thì không.",
+   "src": "slide 7 p.37"
+  },
+  {
+   "id": "encoding-058",
+   "set": 8,
+   "level": 1,
+   "q": "In Bertin's levels of organization table, color (hue) is marked as suitable for which level only?",
+   "options": [
+    "Quantitative",
+    "Nominal",
+    "Ordinal",
+    "Ordinal and quantitative"
+   ],
+   "answer": 1,
+   "explain": "Color, orientation and shape support only nominal (selective/associative) perception in Bertin's table.",
+   "explain_vi": "Màu (hue) chỉ hợp với mức định danh trong bảng của Bertin.",
+   "src": "slide 7 p.37"
+  },
+  {
+   "id": "encoding-059",
+   "set": 9,
+   "level": 2,
+   "q": "In Bertin's table, value (lightness) supports N and O but only a small \"Q\". What does this mean?",
+   "options": [
+    "Lightness can only be used to separate two categories at most",
+    "Lightness shows order well but is weak for reading exact amounts",
+    "Lightness cannot show any order, only category membership",
+    "Lightness is the best channel for reading exact quantities"
+   ],
+   "answer": 1,
+   "explain": "Value is ordered, so it is good for ordinal data; judging precise ratios from lightness is hard, hence the small Q.",
+   "explain_vi": "Độ sáng thể hiện thứ tự tốt nhưng kém khi đọc giá trị chính xác.",
+   "src": "slide 7 p.37"
+  },
+  {
+   "id": "encoding-060",
+   "set": 10,
+   "level": 2,
+   "q": "Which Bertin variable supports nominal data and, weakly, ordinal data?",
+   "options": [
+    "Texture",
+    "Shape",
+    "Position",
+    "Orientation"
+   ],
+   "answer": 0,
+   "explain": "Texture has N and a small o: textures of varying density can suggest order, but weakly.",
+   "explain_vi": "Kết cấu (texture) hỗ trợ định danh và yếu ở thứ bậc.",
+   "src": "slide 7 p.37"
+  },
+  {
+   "id": "encoding-061",
+   "set": 1,
+   "level": 1,
+   "q": "In Bertin's levels of organization, which variables can express nominal, ordinal and quantitative data?",
+   "options": [
+    "Texture and orientation",
+    "Position and size",
+    "Color and shape",
+    "Value and color"
+   ],
+   "answer": 1,
+   "explain": "In the table, position and size have N, O and Q; value has N, O and a weak Q; texture N and weak O; color, orientation and shape only N.",
+   "explain_vi": "Theo Bertin, vị trí và kích thước biểu diễn được cả N, O, Q.",
+   "src": "slide 7 p.37"
+  },
+  {
+   "id": "encoding-062",
+   "set": 2,
+   "level": 2,
+   "q": "In Mackinlay's ranking, shape is ranked last for quantitative data. Where is volume ranked for nominal data?",
+   "options": [
+    "Right after position",
+    "Second",
+    "Right after hue",
+    "Last"
+   ],
+   "answer": 3,
+   "explain": "For nominal data the magnitude channels (length, angle, slope, area, volume) are at the bottom, with volume last.",
+   "explain_vi": "Với dữ liệu định danh, thể tích đứng cuối.",
+   "src": "slide 7 p.38"
+  },
+  {
+   "id": "encoding-063",
+   "set": 3,
+   "level": 1,
+   "q": "In Mackinlay's ranking, which channel is ranked first for all three data types?",
+   "options": [
+    "Length",
+    "Density",
+    "Hue",
+    "Position"
+   ],
+   "answer": 3,
+   "explain": "Position is at the top for quantitative, ordinal and nominal data.",
+   "explain_vi": "Vị trí đứng đầu cho cả ba kiểu dữ liệu.",
+   "src": "slide 7 p.38"
+  },
+  {
+   "id": "encoding-064",
+   "set": 4,
+   "level": 2,
+   "q": "In Mackinlay's ranking for quantitative data, what comes right after position?",
+   "options": [
+    "Hue",
+    "Density",
+    "Length",
+    "Angle"
+   ],
+   "answer": 2,
+   "explain": "Quantitative: position, length, angle, slope, area, volume, density, saturation, hue, texture, connection, containment, shape.",
+   "explain_vi": "Với dữ liệu định lượng: sau vị trí là độ dài.",
+   "src": "slide 7 p.38"
+  },
+  {
+   "id": "encoding-065",
+   "set": 6,
+   "level": 2,
+   "q": "In Mackinlay's ranking for nominal data, which channel is ranked second, just after position?",
+   "options": [
+    "Hue",
+    "Shape",
+    "Length",
+    "Saturation"
+   ],
+   "answer": 0,
+   "explain": "Nominal: position, hue, texture, connection, containment, density, saturation, shape, length, angle, slope, area, volume.",
+   "explain_vi": "Với dữ liệu định danh: sau vị trí là hue.",
+   "src": "slide 7 p.38"
+  },
+  {
+   "id": "encoding-066",
+   "set": 6,
+   "level": 2,
+   "q": "In the coffee sales example, which channels encode sales and profit?",
+   "options": [
+    "Shape and size",
+    "X position and Y position",
+    "Size and color hue",
+    "Color hue and marker shape"
+   ],
+   "answer": 1,
+   "explain": "The two most important quantitative attributes get the most effective channels: x and y position.",
+   "explain_vi": "Doanh số và lợi nhuận được mã hoá bằng vị trí x và y.",
+   "src": "slide 7 p.41"
+  },
+  {
+   "id": "encoding-067",
+   "set": 7,
+   "level": 1,
+   "q": "What did Mackinlay (1986) contribute regarding visual variables?",
+   "options": [
+    "He expanded Bertin's variables and ranked their effectiveness by data type",
+    "He measured Stevens' power-law exponents for each visual channel",
+    "He proved in experiments that pie charts are the most accurate chart",
+    "He invented the visual variables of position and color for maps"
+   ],
+   "answer": 0,
+   "explain": "Mackinlay extended Bertin's list (adding e.g., angle, slope, connection, containment) and conjectured an effectiveness ranking for quantitative, ordinal and nominal data.",
+   "explain_vi": "Mackinlay mở rộng biến của Bertin và xếp hạng hiệu quả theo kiểu dữ liệu.",
+   "src": "slide 7 p.38"
+  },
+  {
+   "id": "encoding-068",
+   "set": 8,
+   "level": 3,
+   "q": "A hotel stores ratings as 1 to 5 stars. An analyst computes \"a 4-star hotel is twice as good as a 2-star hotel\". What is the problem?",
+   "options": [
+    "Star ratings are nominal, so they cannot be ordered",
+    "Star ratings are ordinal, so ratios between them are not meaningful",
+    "Star ratings are ratio data, so the claim is correct",
+    "Star ratings are interval data, so only the ratios between them are meaningful"
+   ],
+   "answer": 1,
+   "explain": "Stars rank quality but the gaps between levels are not guaranteed equal and there is no true zero; ratio statements are invalid.",
+   "explain_vi": "Hạng sao là dữ liệu thứ bậc; nói 'gấp đôi' là không có nghĩa.",
+   "src": "slide 7 p.9"
+  },
+  {
+   "id": "encoding-069",
+   "set": 9,
+   "level": 3,
+   "q": "According to Mackinlay's ranking, which channel is a better choice for an ordinal attribute than for a quantitative one, relative to the other channels?",
+   "options": [
+    "Area of a mark",
+    "Length of a mark",
+    "Color saturation",
+    "Angle of a mark"
+   ],
+   "answer": 2,
+   "explain": "Saturation is ranked third for ordinal data but eighth for quantitative data; length, angle and area drop in the ordinal ranking.",
+   "explain_vi": "Saturation xếp thứ ba với dữ liệu thứ bậc nhưng thấp với định lượng.",
+   "src": "slide 7 p.38"
+  },
+  {
+   "id": "encoding-070",
+   "set": 8,
+   "level": 1,
+   "q": "What are trellis plots?",
+   "options": [
+    "A single plot in which many layers of marks overlap each other",
+    "A chart that shows only the outliers and hides the other records",
+    "A 3D view of a dataset that the user rotates interactively",
+    "Small multiples: several plots that subdivide space for comparison"
+   ],
+   "answer": 3,
+   "explain": "Trellis plots (small multiples, facets) split data by a category into aligned panels, avoiding over-encoding.",
+   "explain_vi": "Trellis plot là small multiples: nhiều biểu đồ nhỏ chia không gian để so sánh.",
+   "src": "slide 7 p.45"
+  },
+  {
+   "id": "encoding-071",
+   "set": 1,
+   "level": 1,
+   "q": "In the coffee sales example, sales, profit and marketing are all classified as which type?",
+   "options": [
+    "Quantitative ratio",
+    "Quantitative interval",
+    "Nominal",
+    "Ordinal"
+   ],
+   "answer": 0,
+   "explain": "Money amounts have a true zero and meaningful ratios, so they are Q-ratio.",
+   "explain_vi": "Doanh số, lợi nhuận, chi marketing là dữ liệu tỉ lệ.",
+   "src": "slide 7 p.40"
+  },
+  {
+   "id": "encoding-072",
+   "set": 2,
+   "level": 1,
+   "q": "In the coffee sales example, \"Product Type\" with values Coffee, Espresso, Herbal Tea and Tea is which data type?",
+   "options": [
+    "Quantitative ratio",
+    "Quantitative interval",
+    "Ordinal",
+    "Nominal"
+   ],
+   "answer": 3,
+   "explain": "Product types are unordered categories, so they are nominal.",
+   "explain_vi": "Loại sản phẩm là thuộc tính định danh.",
+   "src": "slide 7 p.40"
+  },
+  {
+   "id": "encoding-073",
+   "set": 3,
+   "level": 2,
+   "q": "In the coffee sales example, the nominal attribute \"Market\" (Central, East, South, West) is encoded with which channel?",
+   "options": [
+    "Hue",
+    "Shape",
+    "Y position",
+    "Size"
+   ],
+   "answer": 1,
+   "explain": "Product type uses hue, market uses shape, and marketing (Q) uses size.",
+   "explain_vi": "Thị trường được mã hoá bằng hình dạng.",
+   "src": "slide 7 p.43"
+  },
+  {
+   "id": "encoding-074",
+   "set": 4,
+   "level": 2,
+   "q": "In the coffee sales example, \"Marketing\" (Q-ratio) is encoded with size. Why size rather than hue?",
+   "options": [
+    "Size is an identity channel, which makes it best for nominal data",
+    "Hue cannot be used together with shape in the same scatterplot",
+    "Size is more effective than position for showing any quantity",
+    "Size is a magnitude channel that shows how much; hue suits categories"
+   ],
+   "answer": 3,
+   "explain": "With x and y already used, size is the next available magnitude channel for a quantitative attribute; hue is reserved for product type.",
+   "explain_vi": "Kích thước là kênh độ lớn; hue hợp với danh mục.",
+   "src": "slide 7 p.44"
+  },
+  {
+   "id": "encoding-075",
+   "set": 5,
+   "level": 3,
+   "q": "After encoding sales (x), profit (y), product type (hue), market (shape) and marketing (size), the coffee scatterplot looks cluttered. What does the lecture recommend?",
+   "options": [
+    "Replace x and y position with hue for both sales and profit",
+    "Add a texture channel so that one more attribute can be shown",
+    "Avoid over-encoding, e.g., split by a category into small multiples",
+    "Use a 3D scatterplot so that a z-axis can be added for marketing"
+   ],
+   "answer": 2,
+   "explain": "The lecture warns against over-encoding and suggests trellis plots (small multiples/facets) that subdivide space to enable comparison.",
+   "explain_vi": "Tránh mã hoá quá nhiều; dùng small multiples chia theo một danh mục.",
+   "src": "slide 7 p.44"
+  },
+  {
+   "id": "encoding-076",
+   "set": 5,
+   "level": 2,
+   "q": "In Mackinlay's ranking for ordinal data, which channel is ranked second, after position?",
+   "options": [
+    "Shape (symbol)",
+    "Hue (color)",
+    "Density (lightness)",
+    "Length (1D size of a mark)"
+   ],
+   "answer": 2,
+   "explain": "Ordinal: position, density, saturation, hue, texture, connection, containment, length, angle, slope, area, volume, shape.",
+   "explain_vi": "Với dữ liệu thứ bậc: sau vị trí là density (độ đậm/sáng).",
+   "src": "slide 7 p.38"
+  },
+  {
+   "id": "encoding-077",
+   "set": 7,
+   "level": 3,
+   "q": "A line chart shows daily temperature for three cities, with city encoded by line hue. A colleague suggests encoding city by line thickness instead. What is the problem with the suggestion?",
+   "options": [
+    "Thickness implies magnitude, so one city would look \"more\" than another",
+    "Hue is a magnitude channel and is better kept for temperature",
+    "Thickness is an identity channel and cannot separate the cities",
+    "Line charts cannot use any channel other than position for data"
+   ],
+   "answer": 0,
+   "explain": "City is nominal. Thickness (size) implies quantity or order; hue is an identity channel that separates categories without implying order.",
+   "explain_vi": "Độ dày là kênh độ lớn, sẽ gợi ý thành phố này 'nhiều hơn' thành phố kia.",
+   "src": "slide 7 p.26"
+  },
+  {
+   "id": "encoding-078",
+   "set": 8,
+   "level": 1,
+   "q": "What does the principle of consistency state?",
+   "options": [
+    "The most important information should be encoded most effectively",
+    "A visualization must show all the facts and only the facts in the data",
+    "All charts in one report should use the same colors, fonts and scales",
+    "The visual variables of the image should match the properties of the data"
+   ],
+   "answer": 3,
+   "explain": "Consistency: visual variables should match the data properties (e.g., ordered channel for ordered data). Importance ordering is the other principle.",
+   "explain_vi": "Nguyên tắc nhất quán: tính chất của hình ảnh phải khớp với tính chất của dữ liệu.",
+   "src": "slide 7 p.48"
+  },
+  {
+   "id": "encoding-079",
+   "set": 9,
+   "level": 1,
+   "q": "What does the principle of importance ordering state?",
+   "options": [
+    "Sort the bars of every chart in descending order",
+    "Encode every attribute with equal effectiveness",
+    "Show the most important variable first in the chart legend",
+    "Encode the most important information in the most effective way"
+   ],
+   "answer": 3,
+   "explain": "Importance ordering assigns the best channels (e.g., position) to the most important attributes.",
+   "explain_vi": "Nguyên tắc ưu tiên: thông tin quan trọng nhất được mã hoá bằng cách hiệu quả nhất.",
+   "src": "slide 7 p.48"
+  },
+  {
+   "id": "encoding-080",
+   "set": 10,
+   "level": 2,
+   "q": "Why is choosing visual encodings described as a combinatorial problem?",
+   "options": [
+    "Each attribute-to-channel mapping is a candidate, so the design space is huge",
+    "Only one valid encoding exists for any given dataset and analysis task",
+    "The number of possible charts always equals the number of data rows",
+    "Each attribute can only ever be mapped to exactly one fixed channel"
+   ],
+   "answer": 0,
+   "explain": "With n attributes and k channels there are many possible mappings (the count grows exponentially in k), so we need principles such as expressiveness and effectiveness to choose.",
+   "explain_vi": "Mỗi cách gán thuộc tính vào channel là một phương án, nên không gian thiết kế tăng rất nhanh.",
+   "src": "slide 7 p.47"
+  },
+  {
+   "id": "encoding-081",
+   "set": 1,
+   "level": 3,
+   "q": "A sales report must show revenue (most important, Q), region (N) and number of stores (Q, least important). Which encoding best follows importance ordering?",
+   "options": [
+    "Revenue by position, region by hue, number of stores by size",
+    "Revenue by size, region by position, number of stores by hue",
+    "Revenue by hue, region by size, number of stores by position",
+    "Revenue by shape, region by size, number of stores by position"
+   ],
+   "answer": 0,
+   "explain": "The most important quantitative attribute gets the best channel (position); the categorical region gets hue; the least important quantity gets a weaker magnitude channel (size).",
+   "explain_vi": "Doanh thu (quan trọng nhất) dùng vị trí, vùng dùng hue, số cửa hàng dùng kích thước.",
+   "src": "slide 7 p.48"
+  },
+  {
+   "id": "encoding-082",
+   "set": 2,
+   "level": 2,
+   "q": "How do small multiples help avoid over-encoding?",
+   "options": [
+    "They put one attribute into separate panels instead of adding a channel",
+    "They remove the least important attribute from the dataset entirely",
+    "They replace position encoding with shape encoding in every panel",
+    "They compress all the attributes into one shared color scale"
+   ],
+   "answer": 0,
+   "explain": "Faceting uses spatial region (separate panels) for a category, so the marks in each panel need fewer channels.",
+   "explain_vi": "Small multiples đưa một thuộc tính ra các ô riêng thay vì thêm channel.",
+   "src": "slide 7 p.45"
+  },
+  {
+   "id": "encoding-083",
+   "set": 3,
+   "level": 1,
+   "q": "What are the two design criteria proposed by Mackinlay (1986)?",
+   "options": [
+    "Expressiveness and effectiveness",
+    "Consistency and visual simplicity",
+    "Accuracy and aesthetics",
+    "Proximity and similarity"
+   ],
+   "answer": 0,
+   "explain": "Mackinlay's criteria for automatic design are expressiveness and effectiveness.",
+   "explain_vi": "Hai tiêu chí của Mackinlay: tính biểu đạt và tính hiệu quả.",
+   "src": "slide 7 p.49"
+  },
+  {
+   "id": "encoding-084",
+   "set": 4,
+   "level": 1,
+   "q": "When is a set of facts expressible in a visualization, according to Mackinlay?",
+   "options": [
+    "When it uses all available visual channels at least once",
+    "When it has been approved by a domain expert as correct",
+    "When it expresses all the facts and only the facts in the data",
+    "When it is perceived faster than any other visualization"
+   ],
+   "answer": 2,
+   "explain": "Expressiveness: show all the facts and only the facts, i.e., tell the truth and nothing but the truth.",
+   "explain_vi": "Biểu đạt được: thể hiện tất cả và chỉ những sự thật có trong dữ liệu.",
+   "src": "slide 7 p.50"
+  },
+  {
+   "id": "encoding-085",
+   "set": 5,
+   "level": 1,
+   "q": "According to Mackinlay, when is one visualization more effective than another?",
+   "options": [
+    "When it requires less data preprocessing before drawing",
+    "When the information it conveys is more readily perceived",
+    "When it uses more colors to attract the viewer's eye",
+    "When it shows more attributes at once in a single view"
+   ],
+   "answer": 1,
+   "explain": "Effectiveness: information is perceived more readily (faster and/or more accurately).",
+   "explain_vi": "Hiệu quả hơn khi thông tin được cảm nhận dễ dàng hơn (nhanh hơn, chính xác hơn).",
+   "src": "slide 7 p.55"
+  },
+  {
+   "id": "encoding-086",
+   "set": 6,
+   "level": 2,
+   "q": "The phrase \"don't lie, and don't lie by omission\" summarizes which criterion?",
+   "options": [
+    "Effectiveness",
+    "Importance ordering",
+    "Expressiveness",
+    "Data-ink ratio"
+   ],
+   "answer": 2,
+   "explain": "Expressiveness forbids showing facts not in the data (lying) and failing to show facts that are (lying by omission).",
+   "explain_vi": "'Không nói dối, không nói dối bằng cách bỏ sót' là tiêu chí biểu đạt.",
+   "src": "slide 7 p.50"
+  },
+  {
+   "id": "encoding-087",
+   "set": 7,
+   "level": 2,
+   "q": "Mackinlay's example shows car nationality (USA, Japan, Germany, France, Sweden) as bar lengths. Why does it violate expressiveness?",
+   "options": [
+    "Nationality has too many categories to fit in one bar chart",
+    "The bars are too slow to read compared with a table of names",
+    "Bar length implies a quantity or order that nationality lacks",
+    "Bars for nominal data cannot be drawn in a horizontal layout"
+   ],
+   "answer": 2,
+   "explain": "Length is interpreted as a quantitative value, so the chart expresses facts not in the data (e.g., that USA cars are 'less' than Swedish cars).",
+   "explain_vi": "Độ dài thanh gợi số lượng/thứ tự mà quốc tịch không có: thể hiện sự thật không có trong dữ liệu.",
+   "src": "slide 7 p.54"
+  },
+  {
+   "id": "encoding-088",
+   "set": 8,
+   "level": 2,
+   "q": "Why can a single horizontal dot plot fail the expressiveness test when several cars share the same value?",
+   "options": [
+    "Dot plots always need several colors to be readable at all",
+    "Dot plots are unable to show quantitative data along one axis",
+    "Dots imply an order of the cars that does not exist in the data",
+    "Overlapping dots hide items, so some facts cannot be expressed"
+   ],
+   "answer": 3,
+   "explain": "In Mackinlay's example, items with equal values overlap on a single axis, and the relation among attributes cannot be shown; the chart cannot express all the facts.",
+   "explain_vi": "Các chấm chồng lên nhau che mất item, nên không thể hiện đủ sự thật.",
+   "src": "slide 7 p.52"
+  },
+  {
+   "id": "encoding-089",
+   "set": 9,
+   "level": 2,
+   "q": "In the lecture, \"better\" in \"use encodings that people decode better\" means what?",
+   "options": [
+    "Faster and/or more accurate",
+    "More detailed and complete",
+    "More colorful and attractive",
+    "Larger and bolder on screen"
+   ],
+   "answer": 0,
+   "explain": "Effectiveness is about how fast and accurately viewers decode the encoding.",
+   "explain_vi": "'Tốt hơn' nghĩa là nhanh hơn và/hoặc chính xác hơn.",
+   "src": "slide 7 p.55"
+  },
+  {
+   "id": "encoding-090",
+   "set": 10,
+   "level": 3,
+   "q": "A chart shows five product categories as a line connecting their values in alphabetical order. Which criterion is violated?",
+   "options": [
+    "Importance ordering, because the categories are sorted alphabetically instead of by value",
+    "Expressiveness, because the line implies a trend between unordered categories",
+    "None, because lines can encode any data type",
+    "Effectiveness, because lines are slower to read than bars"
+   ],
+   "answer": 1,
+   "explain": "Connecting categories with a line suggests continuity and trend, a fact not present in nominal data, so it expresses more than the data.",
+   "explain_vi": "Nối các danh mục bằng đường gợi xu hướng không có thật: vi phạm tính biểu đạt.",
+   "src": "slide 7 p.54"
+  },
+  {
+   "id": "encoding-091",
+   "set": 1,
+   "level": 3,
+   "q": "Two charts show the same data correctly: one with bars on a common baseline, one with a pie chart. Users compare values more accurately with the bars. Which statement is right?",
+   "options": [
+    "Both are equally effective because they show the same data",
+    "The pie chart is not expressive because it uses angles",
+    "Both are expressive, but the bar chart is more effective",
+    "The bar chart is more expressive but less effective"
+   ],
+   "answer": 2,
+   "explain": "Both express the same facts, so both pass expressiveness; the bar chart's information is perceived more accurately, so it is more effective.",
+   "explain_vi": "Cả hai đều biểu đạt đúng; biểu đồ cột hiệu quả hơn.",
+   "src": "slide 7 p.55"
+  },
+  {
+   "id": "encoding-092",
+   "set": 2,
+   "level": 3,
+   "q": "A chart of monthly sales starts its y-axis at the median value and omits three months with missing data without any note. Which criterion is most clearly violated?",
+   "options": [
+    "Expressiveness, because it silently omits facts that are in the data",
+    "Consistency, because monthly sales figures are nominal data",
+    "Effectiveness, because position is a weak channel for sales",
+    "Importance ordering, because the months are not important"
+   ],
+   "answer": 0,
+   "explain": "Silently dropping months is a lie by omission; the chart does not show all the facts in the data.",
+   "explain_vi": "Bỏ tháng thiếu dữ liệu mà không ghi chú là 'nói dối bằng bỏ sót': vi phạm tính biểu đạt.",
+   "src": "slide 7 p.50"
+  },
+  {
+   "id": "encoding-093",
+   "set": 3,
+   "level": 1,
+   "q": "What does APT, Mackinlay's 1986 system, stand for?",
+   "options": [
+    "A Presentation Tool",
+    "Advanced Perception Test",
+    "Automatic Plotting Toolkit",
+    "Attribute Partition Tree"
+   ],
+   "answer": 0,
+   "explain": "APT is 'A Presentation Tool', which automatically designs graphical presentations of relational data.",
+   "explain_vi": "APT là viết tắt của 'A Presentation Tool'.",
+   "src": "slide 7 p.56"
+  },
+  {
+   "id": "encoding-094",
+   "set": 4,
+   "level": 2,
+   "q": "In what order does Mackinlay's APT process candidate designs?",
+   "options": [
+    "Rank all designs by effectiveness, then remove those that fail expressiveness, then add color",
+    "Generate encodings, keep those passing the expressiveness test, then rank by effectiveness",
+    "Choose a random chart type, then adjust colors to fit the data",
+    "Ask the user to draw a chart, then check it for errors"
+   ],
+   "answer": 1,
+   "explain": "APT searches the design space, tests expressiveness, ranks the survivors by perceptual effectiveness and outputs the most effective one.",
+   "explain_vi": "APT: sinh phương án, lọc theo tính biểu đạt, xếp hạng theo tính hiệu quả.",
+   "src": "slide 7 p.56"
+  },
+  {
+   "id": "encoding-095",
+   "set": 5,
+   "level": 2,
+   "q": "What input does the user give to APT?",
+   "options": [
+    "A trained machine learning model of each user's chart preferences",
+    "The data model and types, plus an ordered list of variables",
+    "A hand-drawn sketch of the desired chart layout",
+    "A list of preferred colors, fonts and chart sizes"
+   ],
+   "answer": 1,
+   "explain": "The user formally specifies the data model and type and gives an ordered list of variables; APT then searches the design space.",
+   "explain_vi": "Người dùng khai mô hình, kiểu dữ liệu và danh sách biến theo thứ tự quan trọng.",
+   "src": "slide 7 p.56"
+  },
+  {
+   "id": "encoding-096",
+   "set": 6,
+   "level": 3,
+   "q": "APT receives variables in order of importance: price, mileage, repair, weight. Which encoding would APT most likely assign to price?",
+   "options": [
+    "Shape, because it pops out most clearly",
+    "Hue, because price is the most important variable in the list",
+    "Position, the most effective channel for quantitative data",
+    "Texture, because it supports ordered data"
+   ],
+   "answer": 2,
+   "explain": "Following importance ordering and Mackinlay's ranking, the first quantitative variable gets position.",
+   "explain_vi": "Biến quan trọng nhất (giá) được gán kênh vị trí.",
+   "src": "slide 7 p.56"
+  },
+  {
+   "id": "encoding-097",
+   "set": 7,
+   "level": 2,
+   "q": "How is Tableau related to the ideas in this lecture?",
+   "options": [
+    "It replaced visual encoding with natural-language answers",
+    "It was the first software tool to invent the pie chart",
+    "It builds on Mackinlay's work on choosing effective encodings by data type",
+    "It implements Bertin's map projections for thematic cartography of statistics"
+   ],
+   "answer": 2,
+   "explain": "Tableau's Show Me feature applies Mackinlay's effectiveness rankings to recommend charts from the data types of selected fields.",
+   "explain_vi": "Tableau kế thừa ý tưởng của Mackinlay về tự động chọn cách mã hoá hiệu quả.",
+   "src": "slide 7 p.58"
+  },
+  {
+   "id": "encoding-098",
+   "set": 8,
+   "level": 1,
+   "q": "Which is NOT one of the lecture's take-aways for visual encoding design?",
+   "options": [
+    "Use expressive and effective encodings",
+    "Avoid over-encoding",
+    "Use interaction to generate relevant views quickly",
+    "Use as many channels as possible in a single view"
+   ],
+   "answer": 3,
+   "explain": "The take-aways: use expressive and effective encodings, avoid over-encoding, reduce the problem space, and use interaction to generate relevant views.",
+   "explain_vi": "Không nên nhồi càng nhiều channel càng tốt; cần tránh over-encoding.",
+   "src": "slide 7 p.59"
+  },
+  {
+   "id": "encoding-099",
+   "set": 9,
+   "level": 2,
+   "q": "Why does the lecture say the ability to generate appropriate visualizations quickly is critical?",
+   "options": [
+    "Viewers only look at a chart for one second",
+    "Interactive tools cannot show more than one chart at the same time",
+    "Data never change after being collected",
+    "Rarely does a single visualization answer all questions"
+   ],
+   "answer": 3,
+   "explain": "Because no single view answers everything, analysts need to produce many relevant views quickly, often using interaction.",
+   "explain_vi": "Hiếm khi một biểu đồ trả lời mọi câu hỏi, nên cần tạo nhanh các view phù hợp.",
+   "src": "slide 7 p.59"
+  },
+  {
+   "id": "encoding-100",
+   "set": 10,
+   "level": 1,
+   "q": "Which of the following is NOT a category in the lecture's taxonomy of datasets?",
+   "options": [
+    "Temporal",
+    "Trees (hierarchies)",
+    "Networks (graphs)",
+    "Text documents"
+   ],
+   "answer": 3,
+   "explain": "The taxonomy (after Shneiderman, 1996) lists 1D sets and sequences, temporal, 2D maps, 3D shapes, nD relational, trees and networks. Text documents are not one of its categories.",
+   "explain_vi": "Phân loại tập dữ liệu gồm 1D, thời gian, 2D bản đồ, 3D hình khối, nD quan hệ, cây, mạng; không có 'văn bản'.",
+   "src": "slide 7 p.6"
+  },
+  {
+   "id": "encoding-101",
+   "set": 1,
+   "level": 3,
+   "q": "A designer encodes one attribute with the width and another with the height of rectangles. What problem should they expect?",
+   "options": [
+    "Width and height fuse into area, so each attribute is hard to read alone",
+    "Width and height are identity channels and cannot show quantities",
+    "Width and height can only encode nominal data, not quantities",
+    "The rectangles will pop out preattentively and distract the users"
+   ],
+   "answer": 0,
+   "explain": "Width and height are integral channels: viewers tend to perceive the combined shape or area, which interferes with judging each attribute alone.",
+   "explain_vi": "Rộng và cao là kênh tích hợp: người xem thấy diện tích, khó đọc riêng từng thuộc tính.",
+   "src": "std: Munzner, Visualization Analysis and Design (2014) ch.5"
+  },
+  {
+   "id": "encoding-102",
+   "set": 2,
+   "level": 2,
+   "q": "A table of customers with twelve attribute columns, one row per customer, fits which category of the lecture's dataset taxonomy?",
+   "options": [
+    "Trees (hierarchies)",
+    "Networks (graphs)",
+    "nD (relational)",
+    "2D (maps)"
+   ],
+   "answer": 2,
+   "explain": "Rows described by many attribute columns are multidimensional relational data (nD). There is no parent-child structure (tree), no node-link structure (network) and no geographic layout (map).",
+   "explain_vi": "Bảng nhiều cột thuộc tính, mỗi dòng một khách hàng, là dữ liệu nD (quan hệ).",
+   "src": "slide 7 p.6"
+  },
+  {
+   "id": "encoding-103",
+   "set": 3,
+   "level": 2,
+   "q": "Why is color hue recommended for at most a small number of categories (often fewer than about a dozen)?",
+   "options": [
+    "Hue has the highest accuracy of all channels for comparing quantities",
+    "Hue cannot be combined with position in one chart",
+    "Hue is a magnitude channel and implies an order",
+    "Viewers can reliably tell apart only a limited number of hues"
+   ],
+   "answer": 3,
+   "explain": "Discriminability of hue is limited; beyond roughly 6 to 12 categories, colors become confusable. This matches the lecture's advice to limit the number of colors.",
+   "explain_vi": "Người xem chỉ phân biệt được một số ít màu, nên giới hạn số hue.",
+   "src": "std: Munzner, Visualization Analysis and Design (2014) ch.5"
+  },
+  {
+   "id": "encoding-104",
+   "set": 4,
+   "level": 1,
+   "q": "In the big-picture diagram, \"goals, questions, assumptions\" belong to which component?",
+   "options": [
+    "Image",
+    "Data",
+    "Domain",
+    "Processing"
+   ],
+   "answer": 2,
+   "explain": "The domain component captures users' goals, questions and assumptions; data has the conceptual and data model; processing holds algorithms.",
+   "explain_vi": "Mục tiêu, câu hỏi, giả định thuộc thành phần Domain.",
+   "src": "slide 7 p.3"
+  },
+  {
+   "id": "encoding-105",
+   "set": 5,
+   "level": 3,
+   "q": "A chart encodes a ranking of five risk levels using five unrelated hues (red, blue, green, purple, orange). Which principle is violated?",
+   "options": [
+    "Data-ink ratio: the chart spends too little ink on the data",
+    "Consistency: an ordered attribute gets an unordered channel",
+    "Expressiveness: the chart shows too few data points to be read",
+    "Importance ordering: risk level is not the most important field"
+   ],
+   "answer": 1,
+   "explain": "Risk level is ordinal but unrelated hues do not convey order, so the image's properties do not match the data's properties.",
+   "explain_vi": "Vi phạm nguyên tắc nhất quán: dữ liệu có thứ tự lại dùng kênh không thứ tự.",
+   "src": "slide 7 p.48"
+  },
+  {
+   "id": "encoding-106",
+   "set": 6,
+   "level": 1,
+   "q": "In Bertin's table, which variable is marked as suitable only for nominal data, together with color and shape?",
+   "options": [
+    "Orientation",
+    "Value (lightness)",
+    "Position on an axis",
+    "Size (length, area)"
+   ],
+   "answer": 0,
+   "explain": "Orientation, color and shape are nominal only; size and position support N, O, Q; value supports N, O (weak Q).",
+   "explain_vi": "Hướng (orientation) chỉ hợp với dữ liệu định danh.",
+   "src": "slide 7 p.37"
+  },
+  {
+   "id": "encoding-107",
+   "set": 7,
+   "level": 2,
+   "q": "In Munzner's terms, an item is shown by a mark and a link by a connection or containment. In a node-link diagram of a social network, what is a person?",
+   "options": [
+    "An item shown with a point mark",
+    "A channel shown with hue",
+    "A link shown with a line mark",
+    "An attribute shown with containment"
+   ],
+   "answer": 0,
+   "explain": "People are items (nodes) drawn as points; friendships are links drawn as connecting lines.",
+   "explain_vi": "Mỗi người là một item, vẽ bằng mark điểm.",
+   "src": "slide 7 p.16"
+  },
+  {
+   "id": "encoding-108",
+   "set": 8,
+   "level": 2,
+   "q": "Mackinlay's ranking places hue above saturation for nominal data but below saturation for ordinal data. What explains this?",
+   "options": [
+    "Saturation cannot be distinguished at all",
+    "Hue is easier to print than saturation",
+    "Saturation has a natural order while hue does not",
+    "Hue is a magnitude channel that suits ordered data"
+   ],
+   "answer": 2,
+   "explain": "Hue is best for distinguishing categories; saturation (and density) can be ordered, so it suits ordinal data better.",
+   "explain_vi": "Saturation có thứ tự tự nhiên còn hue thì không.",
+   "src": "slide 7 p.38"
+  },
+  {
+   "id": "encoding-109",
+   "set": 9,
+   "level": 3,
+   "q": "A heatmap shows correlation values from -1 to +1. The designer uses one sequential lightness ramp from white (-1) to black (+1). What would better match the data?",
+   "options": [
+    "A categorical palette that gives every cell its own different hue",
+    "A diverging scheme with two hues and a neutral light midpoint at 0",
+    "A different shape symbol for each range of correlation values",
+    "Random bright colors so that each cell stands out from the rest"
+   ],
+   "answer": 1,
+   "explain": "Correlation has a meaningful midpoint (0) and two directions; a diverging scheme uses hue for the sign (as in the Map of the Market) and lightness for the magnitude.",
+   "explain_vi": "Dữ liệu có điểm giữa 0 và hai chiều nên dùng thang phân kỳ hai màu.",
+   "src": "slide 7 p.23"
+  },
+  {
+   "id": "encoding-110",
+   "set": 10,
+   "level": 1,
+   "q": "What advice about color is given in the lecture?",
+   "options": [
+    "Use a unique color for every data value",
+    "Limit the number of colors",
+    "Avoid color in all charts",
+    "Use rainbow colors for ordered data"
+   ],
+   "answer": 1,
+   "explain": "The color slide says: should limit the number of colors, with a cluttered multi-hue map as the 'not good' example.",
+   "explain_vi": "Nên giới hạn số lượng màu.",
+   "src": "slide 7 p.24"
+  },
+  {
+   "id": "encoding-111",
+   "set": 1,
+   "level": 2,
+   "q": "In the Map of the Market, rectangle position encodes market sector (N) and market cap (Q). How is position used for the sector?",
+   "options": [
+    "Companies in the same sector are placed together in one region",
+    "Each sector is shown by its own shape at a fixed position",
+    "Sectors are sorted alphabetically along the horizontal axis",
+    "Each sector is drawn at its own fixed height on the y-axis"
+   ],
+   "answer": 0,
+   "explain": "Position groups companies by sector into regions (a spatial-region identity use of position); within sectors, layout relates to market cap.",
+   "explain_vi": "Các công ty cùng ngành được đặt chung một vùng.",
+   "src": "slide 7 p.32"
+  },
+  {
+   "id": "encoding-112",
+   "set": 2,
+   "level": 1,
+   "q": "Which example is given in the lecture for interval-level measurement?",
+   "options": [
+    "Length in metres",
+    "Eye color",
+    "Population of a city",
+    "Temperature in °F"
+   ],
+   "answer": 3,
+   "explain": "Temperature in Fahrenheit (or Celsius) is the interval example; length and population are ratio; eye color is nominal.",
+   "explain_vi": "Ví dụ thang khoảng: nhiệt độ °F.",
+   "src": "slide 7 p.10"
+  },
+  {
+   "id": "encoding-113",
+   "set": 3,
+   "level": 2,
+   "q": "Which operation is meaningful for ordinal data but NOT for nominal data?",
+   "options": [
+    "Finding the mode",
+    "Sorting values from lowest to highest",
+    "Counting how many values fall in each category",
+    "Testing equality of two values"
+   ],
+   "answer": 1,
+   "explain": "Ordinal data add order (<, >) to equality; counting, equality and mode work for nominal too.",
+   "explain_vi": "Sắp xếp có nghĩa với thứ bậc nhưng không với định danh.",
+   "src": "slide 7 p.9"
+  },
+  {
+   "id": "encoding-114",
+   "set": 4,
+   "level": 3,
+   "q": "A designer must show which employees report to which manager in an organization of 50 people and wants viewers to trace individual reporting lines. Which link mark is most suitable?",
+   "options": [
+    "Connection: draw a line from each employee to the manager",
+    "Color hue: give each employee a different hue",
+    "Containment: nest every employee inside one big rectangle",
+    "Size: draw managers larger than employees"
+   ],
+   "answer": 0,
+   "explain": "Connection marks make individual relationships explicit and traceable; containment emphasizes grouping rather than individual links.",
+   "explain_vi": "Muốn lần theo từng quan hệ báo cáo thì dùng đường nối (connection).",
+   "src": "slide 7 p.17"
+  },
+  {
+   "id": "encoding-115",
+   "set": 5,
+   "level": 1,
+   "q": "In Munzner's ranking of magnitude channels, which channel ranks directly above area (2D size)?",
+   "options": [
+    "Volume (3D size)",
+    "Tilt/angle",
+    "Color luminance",
+    "Depth (3D position)"
+   ],
+   "answer": 1,
+   "explain": "Order: position common scale, position unaligned scale, length, tilt/angle, area, depth, luminance, saturation, curvature, volume.",
+   "explain_vi": "Ngay trên diện tích là góc/độ nghiêng.",
+   "src": "slide 7 p.26"
+  },
+  {
+   "id": "encoding-116",
+   "set": 6,
+   "level": 3,
+   "q": "Population density per district must be shown on a map. Which encoding is most appropriate?",
+   "options": [
+    "A single-hue lightness ramp from light (low) to dark (high)",
+    "Random colors chosen to make the map look attractive",
+    "A different shape symbol drawn for each density class",
+    "A different hue for each district on the map"
+   ],
+   "answer": 0,
+   "explain": "Density is quantitative; lightness (value) is perceived as ordered, so a light-to-dark ramp expresses low-to-high. Hue and shape are identity channels.",
+   "explain_vi": "Mật độ là định lượng; dùng thang độ sáng một màu từ nhạt đến đậm.",
+   "src": "slide 7 p.23"
+  },
+  {
+   "id": "encoding-117",
+   "set": 7,
+   "level": 1,
+   "q": "In the lecture, \"deconstruction\" of a famous chart means what?",
+   "options": [
+    "Removing all decorations and labels from the chart",
+    "Redrawing the chart with modern interactive visualization software",
+    "Identifying which attributes are mapped to which marks and channels",
+    "Converting the chart back into a raw data table"
+   ],
+   "answer": 2,
+   "explain": "Deconstruction examples (Playfair, Map of the Market, Minard) list each channel and the attribute and type it encodes.",
+   "explain_vi": "Phân rã biểu đồ: chỉ ra thuộc tính nào ánh xạ vào mark và channel nào.",
+   "src": "slide 7 p.28"
+  },
+  {
+   "id": "encoding-118",
+   "set": 8,
+   "level": 1,
+   "q": "Which of these is listed in the lecture as an example of ratio-level data?",
+   "options": [
+    "Temperature in °F",
+    "Race finishing place",
+    "Car model",
+    "Population"
+   ],
+   "answer": 3,
+   "explain": "Length, area and population are the ratio examples.",
+   "explain_vi": "Dân số là ví dụ thang tỉ lệ.",
+   "src": "slide 7 p.11"
+  },
+  {
+   "id": "encoding-119",
+   "set": 9,
+   "level": 1,
+   "q": "In what year did Mackinlay publish APT and his ranking of encodings?",
+   "options": [
+    "1946",
+    "1967",
+    "1986",
+    "2014"
+   ],
+   "answer": 2,
+   "explain": "Mackinlay 1986 (ACM Transactions on Graphics). Bertin 1967, Stevens 1946, Munzner 2014.",
+   "explain_vi": "Mackinlay công bố APT năm 1986.",
+   "src": "slide 7 p.56"
+  },
+  {
+   "id": "encoding-120",
+   "set": 10,
+   "level": 3,
+   "q": "In the coffee example, a designer swaps encodings: product type to size and marketing to hue. Why is this worse?",
+   "options": [
+    "Product type has too few categories to be shown well by size",
+    "Hue is more accurate than size for showing marketing amounts",
+    "Size implies a false order of products; hue shows amounts poorly",
+    "Size and hue can never be combined in the same scatterplot"
+   ],
+   "answer": 2,
+   "explain": "Swapping breaks consistency on both sides: a magnitude channel for a nominal attribute and an identity channel for a quantity.",
+   "explain_vi": "Kích thước gợi thứ tự giả cho loại sản phẩm, còn hue không thể hiện tốt số lượng.",
+   "src": "slide 7 p.44"
   }
  ]
 }

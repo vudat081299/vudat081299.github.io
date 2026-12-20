@@ -6,82 +6,2082 @@
   {
    "id": "hdfs-001",
    "set": 1,
-   "level": 2,
-   "q": "Which HDFS component stores the namespace and the block-to-DataNode mapping?",
+   "level": 1,
+   "q": "HDFS is designed primarily for:",
    "options": [
-    "DataNode",
-    "NameNode",
-    "JobTracker",
-    "Client"
+    "many small files with frequent random updates from many concurrent users",
+    "very large files with write-once-read-many access on commodity hardware",
+    "low-latency transactional workloads that run on expensive high-end servers",
+    "keeping all of the data in main memory so that queries run in real time"
    ],
    "answer": 1,
-   "explain": "The NameNode keeps the metadata; DataNodes keep the blocks.",
-   "explain_vi": "NameNode giữ metadata; DataNode giữ khối.",
-   "src": "std: sample data"
+   "explain": "The overview slide: HDFS targets big files (100 MB to TBs), write once/read many, running on commodity hardware. Small files and random updates are its weak spots.",
+   "explain_vi": "HDFS dành cho file rất lớn, ghi một lần đọc nhiều lần, chạy trên máy phổ thông.",
+   "src": "slide 2.2 p.3"
   },
   {
    "id": "hdfs-002",
    "set": 2,
-   "level": 3,
-   "q": "The default HDFS replication factor is:",
+   "level": 1,
+   "q": "According to the lecture, HDFS is designed for files in which size range?",
    "options": [
-    "1",
-    "2",
-    "3",
-    "5"
+    "1 KB to 100 MB",
+    "100 MB to several TBs",
+    "Exactly one block per file",
+    "Only files larger than 1 PB"
    ],
-   "answer": 2,
-   "explain": "Three replicas by default.",
-   "explain_vi": "Mặc định 3 bản sao.",
-   "src": "std: sample data"
+   "answer": 1,
+   "explain": "The slide states HDFS is designed for big files, from 100 MB to several TBs.",
+   "explain_vi": "Slide ghi HDFS dành cho file từ 100 MB tới vài TB.",
+   "src": "slide 2.2 p.3"
   },
   {
    "id": "hdfs-003",
    "set": 3,
-   "level": 1,
-   "q": "HDFS is optimised for:",
+   "level": 2,
+   "q": "Which access model does HDFS support for files?",
    "options": [
-    "Many small random writes",
-    "Large files written once and read many times",
-    "Low-latency transactions",
-    "In-place updates"
+    "Random reads and writes at any offset of a file, exactly like a local disk file system",
+    "Write once, read many: appends are allowed, but no in-place updates at arbitrary offsets",
+    "Read-only after creation: once a file is closed, it cannot even be appended to again",
+    "Many concurrent writers that update the same file at once, with the last writer winning"
    ],
    "answer": 1,
-   "explain": "HDFS follows write-once-read-many with large blocks.",
-   "explain_vi": "HDFS tối ưu cho file lớn ghi một lần, đọc nhiều.",
-   "src": "std: sample data"
+   "explain": "HDFS files are write-once-read-many; data can be appended but not rewritten at arbitrary offsets, and only one writer is allowed at a time.",
+   "explain_vi": "File HDFS ghi một lần đọc nhiều lần; được nối thêm nhưng không sửa giữa file, mỗi lúc chỉ một người ghi.",
+   "src": "slide 2.2 p.3; std: Apache Hadoop docs, HDFS Architecture"
   },
   {
    "id": "hdfs-004",
    "set": 4,
    "level": 2,
-   "q": "If a DataNode stops sending heartbeats, the NameNode will:",
+   "q": "According to the lecture, why does HDFS use an append-only I/O pattern?",
    "options": [
-    "Shut down the cluster",
-    "Re-replicate its blocks to other DataNodes",
-    "Ignore it forever",
-    "Delete the files"
+    "To reduce synchronization between replicas",
+    "To let multiple writers modify the same block",
+    "To make files smaller on disk",
+    "To remove the need for a NameNode"
    ],
-   "answer": 1,
-   "explain": "Under-replicated blocks are copied to healthy nodes.",
-   "explain_vi": "Khối thiếu bản sao được chép sang node khác.",
-   "src": "std: sample data"
+   "answer": 0,
+   "explain": "The design-principles slide: 'Append only -> reduce synchronization'. Without in-place updates, replicas never need to coordinate rewrites of existing data.",
+   "explain_vi": "Slide: chỉ nối thêm để giảm đồng bộ giữa các bản sao.",
+   "src": "slide 2.2 p.4"
   },
   {
    "id": "hdfs-005",
    "set": 5,
-   "level": 3,
-   "q": "Default HDFS block size in Hadoop 2 and later is:",
+   "level": 1,
+   "q": "How does HDFS organize its namespace?",
    "options": [
-    "4 KB",
-    "64 MB",
-    "128 MB",
-    "1 GB"
+    "As a flat key-value space of objects, without any directories, owners or permissions",
+    "As relational tables with rows and columns, managed by the NameNode",
+    "As a hierarchical UNIX-style tree with UNIX-style ownership and permissions",
+    "As a distributed hash table of block IDs without any permissions"
    ],
    "answer": 2,
-   "explain": "128 MB since Hadoop 2 (64 MB in Hadoop 1).",
-   "explain_vi": "128 MB từ Hadoop 2.",
-   "src": "std: sample data"
+   "explain": "HDFS offers a hierarchical UNIX-style file system (e.g., /hust/soict/hello.txt) with UNIX-style owners and permissions.",
+   "explain_vi": "HDFS có cây thư mục kiểu UNIX, chủ sở hữu và quyền kiểu UNIX.",
+   "src": "slide 2.2 p.3"
+  },
+  {
+   "id": "hdfs-006",
+   "set": 6,
+   "level": 2,
+   "q": "HDFS is NOT a good fit for which workload?",
+   "options": [
+    "Batch analytics over multi-terabyte log files",
+    "Archiving large datasets that are written once",
+    "Sequential scans of large files by MapReduce or Spark",
+    "Low-latency access to millions of tiny files"
+   ],
+   "answer": 3,
+   "explain": "HDFS optimizes throughput on large files; many tiny files overload NameNode memory and low-latency access is not its goal.",
+   "explain_vi": "HDFS tối ưu thông lượng cho file lớn; hàng triệu file nhỏ cần độ trễ thấp là điểm yếu.",
+   "src": "std: Apache Hadoop docs, HDFS Architecture"
+  },
+  {
+   "id": "hdfs-007",
+   "set": 7,
+   "level": 1,
+   "q": "The lecture states that HDFS splits files into 64 MB chunks, which was the Hadoop 1.x default. What is the default block size in Hadoop 2.x and later?",
+   "options": [
+    "64 MB",
+    "256 MB",
+    "4 KB",
+    "128 MB"
+   ],
+   "answer": 3,
+   "explain": "dfs.blocksize defaults to 134,217,728 bytes (128 MB) since Hadoop 2; 64 MB was the Hadoop 1 default shown on the slide.",
+   "explain_vi": "Từ Hadoop 2 khối mặc định 128 MB; 64 MB là mặc định của Hadoop 1 như slide ghi.",
+   "src": "slide 2.2 p.4; std: Apache Hadoop hdfs-default.xml (dfs.blocksize = 134217728)"
+  },
+  {
+   "id": "hdfs-008",
+   "set": 8,
+   "level": 2,
+   "q": "According to the lecture, which two benefits come from splitting files into big chunks?",
+   "options": [
+    "Faster random writes and smaller files",
+    "More replicas and stronger security",
+    "Smaller metadata size and less network communication",
+    "Less disk space wasted on small files, and fewer racks needed"
+   ],
+   "answer": 2,
+   "explain": "Big chunks mean fewer blocks per file, so the NameNode keeps less metadata and clients contact it less often.",
+   "explain_vi": "Khối lớn nghĩa là ít khối hơn: metadata nhỏ hơn, ít trao đổi mạng hơn.",
+   "src": "slide 2.2 p.4"
+  },
+  {
+   "id": "hdfs-009",
+   "set": 9,
+   "level": 2,
+   "q": "Besides reducing metadata, why are HDFS blocks much larger than local disk blocks?",
+   "options": [
+    "To make disk seek time a small fraction of the data transfer time",
+    "To allow clients to perform random writes inside a single block",
+    "To pack several small files into a single block on the DataNode",
+    "To avoid having to replicate blocks across different racks"
+   ],
+   "answer": 0,
+   "explain": "With a ~10 ms seek and ~100 MB/s transfer, a 128 MB block takes about 1.3 s to read, so seeking is under 1% of the time.",
+   "explain_vi": "Khối lớn làm thời gian dò đầu đọc chỉ chiếm phần rất nhỏ so với thời gian truyền.",
+   "src": "std: T. White, Hadoop: The Definitive Guide, 4th ed., ch.3"
+  },
+  {
+   "id": "hdfs-010",
+   "set": 10,
+   "level": 3,
+   "q": "A 1 GB file is written to HDFS with a 128 MB block size and replication factor 3. How many block replicas are stored in the cluster?",
+   "options": [
+    "8",
+    "16",
+    "24",
+    "32"
+   ],
+   "answer": 2,
+   "explain": "1024 MB / 128 MB = 8 blocks; 8 x 3 replicas = 24 block replicas.",
+   "explain_vi": "1024/128 = 8 khối; × 3 bản = 24 bản khối.",
+   "src": "slide 2.2 p.4"
+  },
+  {
+   "id": "hdfs-011",
+   "set": 1,
+   "level": 3,
+   "q": "A 300 MB file is stored with 128 MB blocks. How many blocks does it use, and how large is the last block on disk?",
+   "options": [
+    "3 blocks; the last occupies 128 MB",
+    "2 blocks; the last occupies 172 MB",
+    "3 blocks; the last occupies 44 MB",
+    "3 blocks; the last occupies 64 MB"
+   ],
+   "answer": 2,
+   "explain": "128 + 128 + 44 = 300 MB. A block uses only the space of its data, so the last one is 44 MB, not 128 MB.",
+   "explain_vi": "128 + 128 + 44 = 300 MB; khối cuối chỉ chiếm 44 MB.",
+   "src": "std: T. White, Hadoop: The Definitive Guide, 4th ed., ch.3"
+  },
+  {
+   "id": "hdfs-012",
+   "set": 2,
+   "level": 3,
+   "q": "With replication factor 3 and 128 MB blocks, how much raw disk space does a 500 MB file use (ignoring checksum files)?",
+   "options": [
+    "1,536 MB",
+    "500 MB",
+    "1,152 MB",
+    "1,500 MB"
+   ],
+   "answer": 3,
+   "explain": "Raw space = 500 MB x 3 = 1,500 MB. 1,536 MB would assume the last block is padded to 128 MB, which HDFS does not do.",
+   "explain_vi": "500 MB × 3 = 1.500 MB. 1.536 MB là tưởng khối cuối bị độn đủ 128 MB, nhưng HDFS không độn.",
+   "src": "std: T. White, Hadoop: The Definitive Guide, 4th ed., ch.3"
+  },
+  {
+   "id": "hdfs-013",
+   "set": 3,
+   "level": 3,
+   "q": "A 1 MB file is stored with a 128 MB block size. How much disk space does one replica of its block use?",
+   "options": [
+    "128 MB, because every block is padded on disk to the full configured block size",
+    "64 MB, half a block",
+    "No disk space, because small files are kept in NameNode memory",
+    "About 1 MB, since a block occupies only the space of its actual data"
+   ],
+   "answer": 3,
+   "explain": "A file smaller than a block does not occupy a full block's worth of storage; the block file on the DataNode is just 1 MB.",
+   "explain_vi": "File nhỏ hơn một khối không chiếm trọn khối; bản khối trên Datanode chỉ khoảng 1 MB.",
+   "src": "std: T. White, Hadoop: The Definitive Guide, 4th ed., ch.3"
+  },
+  {
+   "id": "hdfs-014",
+   "set": 4,
+   "level": 3,
+   "q": "A cluster stores 10 million small files, each in its own block. Using the rule of thumb of about 150 bytes of NameNode memory per file or block object, roughly how much NameNode heap do these files need?",
+   "options": [
+    "About 1.5 GB",
+    "About 3 GB",
+    "About 300 MB",
+    "About 100 GB"
+   ],
+   "answer": 1,
+   "explain": "10 million files + 10 million blocks = 20 million objects x 150 bytes = 3 GB. Counting only files gives 1.5 GB.",
+   "explain_vi": "10 triệu file + 10 triệu khối = 20 triệu đối tượng × 150 byte ≈ 3 GB.",
+   "src": "std: T. White, Hadoop: The Definitive Guide, 4th ed., ch.3"
+  },
+  {
+   "id": "hdfs-015",
+   "set": 5,
+   "level": 2,
+   "q": "Why are many small files a problem for HDFS?",
+   "options": [
+    "Small files cannot be replicated at all, so each one is lost whenever the single DataNode holding it fails",
+    "Each file and block uses NameNode memory, and reading them needs many lookups and connections",
+    "DataNodes reject any file smaller than the block size, so small files must be padded",
+    "Each small file always wastes a full 128 MB block of disk space on every replica"
+   ],
+   "answer": 1,
+   "explain": "The NameNode keeps every file and block object in RAM, and each small file requires a separate metadata lookup and connection. Disk space is not wasted, since blocks are not padded.",
+   "explain_vi": "Mỗi file, khối tốn RAM Namenode, và mỗi file là một lần hỏi Namenode; đĩa không bị lãng phí.",
+   "src": "std: T. White, Hadoop: The Definitive Guide, 4th ed., ch.3"
+  },
+  {
+   "id": "hdfs-016",
+   "set": 6,
+   "level": 2,
+   "q": "Which technique from the lecture reduces the small-files problem in HDFS?",
+   "options": [
+    "Packing small files into a SequenceFile (file name as key, content as value)",
+    "Increasing the replication factor of the small files to spread the read load",
+    "Reducing the block size to 4 KB so that each small file fills its block",
+    "Running the balancer more often so that small files are spread evenly"
+   ],
+   "answer": 0,
+   "explain": "The SequenceFile slide notes it can be used as an archive to pack small files, reducing the number of NameNode objects.",
+   "explain_vi": "Slide SequenceFile: dùng làm kho gói nhiều file nhỏ, giảm số đối tượng trong Namenode.",
+   "src": "slide 2.2 p.25"
+  },
+  {
+   "id": "hdfs-017",
+   "set": 7,
+   "level": 1,
+   "q": "HDFS follows which architecture?",
+   "options": [
+    "Peer-to-peer over a DHT",
+    "Shared-disk SAN with a cluster file system",
+    "Master/slave, with one NameNode and many DataNodes",
+    "Multi-master, with every node holding all metadata"
+   ],
+   "answer": 2,
+   "explain": "HDFS is master/slave: the NameNode (master) manages namespace and metadata; DataNodes (slaves) store blocks.",
+   "explain_vi": "HDFS là master/slave: Namenode quản metadata, Datanode giữ khối.",
+   "src": "slide 2.2 p.5"
+  },
+  {
+   "id": "hdfs-018",
+   "set": 8,
+   "level": 1,
+   "q": "Which HDFS component stores the actual data blocks?",
+   "options": [
+    "NameNode",
+    "Secondary NameNode",
+    "DataNode",
+    "JournalNode"
+   ],
+   "answer": 2,
+   "explain": "DataNodes handle reading and writing the actual data chunks; the NameNode only holds metadata.",
+   "explain_vi": "Datanode giữ và đọc ghi khối dữ liệu; Namenode chỉ giữ metadata.",
+   "src": "slide 2.2 p.5"
+  },
+  {
+   "id": "hdfs-019",
+   "set": 9,
+   "level": 1,
+   "q": "Which of the following is NOT a function of the NameNode listed in the lecture?",
+   "options": [
+    "Mapping a file name to a set of blocks",
+    "Storing block contents and streaming them to clients",
+    "Mapping each block to the DataNodes where its replicas reside",
+    "Acting as the replication engine for blocks"
+   ],
+   "answer": 1,
+   "explain": "The NameNode manages the namespace (file-to-blocks, block-to-DataNodes), cluster configuration and replication. Block data is stored and served by DataNodes.",
+   "explain_vi": "Namenode ánh xạ file → khối, khối → Datanode, quản cấu hình và nhân bản. Dữ liệu khối do Datanode giữ.",
+   "src": "slide 2.2 p.6"
+  },
+  {
+   "id": "hdfs-020",
+   "set": 10,
+   "level": 1,
+   "q": "How are HDFS blocks physically stored on a DataNode?",
+   "options": [
+    "On raw disk partitions, with no local file system at all underneath the blocks",
+    "Inside the NameNode's FsImage, which the DataNode keeps a copy of",
+    "In a relational database instance that runs on each DataNode",
+    "As ordinary files in the DataNode's local file system (e.g., ext3/ext4)"
+   ],
+   "answer": 3,
+   "explain": "Chunks are local files in the DataNode's local file system, with a separate metadata file holding checksums.",
+   "explain_vi": "Khối là file thường trên file system cục bộ của Datanode, kèm file metadata chứa checksum.",
+   "src": "slide 2.2 p.5; p.8"
+  },
+  {
+   "id": "hdfs-021",
+   "set": 1,
+   "level": 2,
+   "q": "When a client reads a file, does the file data pass through the NameNode?",
+   "options": [
+    "Yes; the NameNode streams all data itself to avoid inconsistent reads by clients",
+    "Only the first block of each file passes through it; the rest come from DataNodes",
+    "Only when the replication factor is greater than one, to pick the right replica",
+    "No; the NameNode returns block locations and the client reads directly from DataNodes"
+   ],
+   "answer": 3,
+   "explain": "The NameNode only answers 'where'; data flows directly between clients and DataNodes, so the NameNode never becomes a data bottleneck.",
+   "explain_vi": "Namenode chỉ trả lời 'ở đâu'; dữ liệu đi thẳng giữa client và Datanode.",
+   "src": "std: Apache Hadoop docs, HDFS Architecture"
+  },
+  {
+   "id": "hdfs-022",
+   "set": 2,
+   "level": 2,
+   "q": "Which statement about NameNode-DataNode communication is correct?",
+   "options": [
+    "The NameNode actively polls each DataNode every 3 seconds to check that it is alive",
+    "DataNodes never contact the NameNode again after they have registered at startup",
+    "The NameNode never initiates RPCs; it sends commands in replies to DataNode heartbeats",
+    "Clients forward heartbeats to the NameNode on behalf of the DataNodes they read from"
+   ],
+   "answer": 2,
+   "explain": "By design the NameNode only responds to RPCs from DataNodes and clients; instructions such as replicate or delete a block ride on heartbeat replies.",
+   "explain_vi": "Namenode không chủ động gọi; lệnh chép, xoá khối được gửi kèm câu trả lời heartbeat.",
+   "src": "std: Apache Hadoop docs, HDFS Architecture"
+  },
+  {
+   "id": "hdfs-023",
+   "set": 3,
+   "level": 1,
+   "q": "Where does the NameNode keep the entire file system metadata while it runs?",
+   "options": [
+    "On the DataNodes, paged in on demand when needed",
+    "In a relational database",
+    "In ZooKeeper",
+    "In main memory, with no demand paging"
+   ],
+   "answer": 3,
+   "explain": "The slide: the entire metadata is in main memory, with no demand paging of metadata, which makes lookups fast but limits namespace size by RAM.",
+   "explain_vi": "Toàn bộ metadata nằm trong RAM, không phân trang theo yêu cầu.",
+   "src": "slide 2.2 p.7"
+  },
+  {
+   "id": "hdfs-024",
+   "set": 4,
+   "level": 1,
+   "q": "Which of the following is NOT a type of NameNode metadata listed in the lecture?",
+   "options": [
+    "The data bytes of each block",
+    "The list of files",
+    "The list of blocks for each file",
+    "The list of DataNodes for each block"
+   ],
+   "answer": 0,
+   "explain": "NameNode metadata covers files, blocks per file, DataNodes per block and file attributes; block contents are on DataNodes.",
+   "explain_vi": "Metadata gồm danh sách file, khối mỗi file, Datanode mỗi khối, thuộc tính; nội dung khối nằm ở Datanode.",
+   "src": "slide 2.2 p.7"
+  },
+  {
+   "id": "hdfs-025",
+   "set": 5,
+   "level": 1,
+   "q": "The NameNode's transaction log (EditLog) records:",
+   "options": [
+    "every block read by clients, so that hot files can be replicated",
+    "every change to the namespace, such as file creations and deletions",
+    "the heartbeats received from DataNodes, with their timestamps",
+    "the checksums of all blocks, so that corruption can be detected"
+   ],
+   "answer": 1,
+   "explain": "The transaction log records namespace changes like file creation and deletion; reads do not change metadata.",
+   "explain_vi": "Nhật ký giao dịch ghi mọi thay đổi không gian tên như tạo, xoá file.",
+   "src": "slide 2.2 p.7"
+  },
+  {
+   "id": "hdfs-026",
+   "set": 6,
+   "level": 1,
+   "q": "What is the FsImage?",
+   "options": [
+    "A log of every namespace change made since the last checkpoint was taken by the Secondary NameNode",
+    "A persistent checkpoint of the namespace, including the file-to-block mapping and attributes",
+    "The list of block replicas reported by each DataNode, saved to disk after every report",
+    "A snapshot image of one DataNode's disks, used to rebuild it after a hardware failure"
+   ],
+   "answer": 1,
+   "explain": "The FsImage stores the whole namespace at a point in time; changes after that are in the EditLog.",
+   "explain_vi": "FsImage là ảnh chụp không gian tên; thay đổi sau đó nằm trong EditLog.",
+   "src": "std: Apache Hadoop docs, HDFS Architecture"
+  },
+  {
+   "id": "hdfs-027",
+   "set": 7,
+   "level": 2,
+   "q": "Which information is NOT stored persistently by the NameNode, but rebuilt from block reports at startup?",
+   "options": [
+    "The DataNode locations of each block replica",
+    "The directory tree",
+    "The mapping of files to blocks",
+    "File permissions, owners and replication factors"
+   ],
+   "answer": 0,
+   "explain": "Block locations are kept only in memory and reconstructed from DataNode block reports; the namespace and file-to-block mapping are persisted in FsImage and EditLog.",
+   "explain_vi": "Vị trí khối chỉ nằm trong RAM, dựng lại từ block report; còn cây thư mục và ánh xạ file → khối lưu trong FsImage, EditLog.",
+   "src": "std: T. White, Hadoop: The Definitive Guide, 4th ed., ch.3"
+  },
+  {
+   "id": "hdfs-028",
+   "set": 8,
+   "level": 2,
+   "q": "How does the NameNode restore its namespace on startup?",
+   "options": [
+    "It loads the FsImage and replays the EditLog on top of it",
+    "It copies metadata from the Secondary NameNode's memory",
+    "It asks clients for their cached metadata",
+    "It scans every DataNode's disks for file names"
+   ],
+   "answer": 0,
+   "explain": "On startup the NameNode reads the FsImage, applies all transactions from the EditLog, and then waits for block reports in safe mode.",
+   "explain_vi": "Khởi động: nạp FsImage, chạy lại EditLog, rồi chờ block report trong safemode.",
+   "src": "std: Apache Hadoop docs, HDFS Architecture"
+  },
+  {
+   "id": "hdfs-029",
+   "set": 9,
+   "level": 1,
+   "q": "How often does a DataNode send a heartbeat to the NameNode by default?",
+   "options": [
+    "Every 3 seconds",
+    "Every 30 seconds",
+    "Every 10 minutes",
+    "Every 6 hours"
+   ],
+   "answer": 0,
+   "explain": "The slide says heartbeats are sent once every 3 seconds (dfs.heartbeat.interval = 3).",
+   "explain_vi": "Heartbeat mặc định 3 giây một lần.",
+   "src": "slide 2.2 p.8"
+  },
+  {
+   "id": "hdfs-030",
+   "set": 10,
+   "level": 1,
+   "q": "What is a block report?",
+   "options": [
+    "A client's report listing the corrupt blocks it found while reading",
+    "The NameNode's list of under-replicated blocks, sent to the balancer",
+    "A periodic list of all blocks a DataNode holds, sent to the NameNode",
+    "A log of block reads per user, kept by each DataNode for auditing"
+   ],
+   "answer": 2,
+   "explain": "Each DataNode periodically sends a report of all existing blocks it stores, which lets the NameNode know block locations.",
+   "explain_vi": "Block report là danh sách mọi khối Datanode đang giữ, gửi định kỳ lên Namenode.",
+   "src": "slide 2.2 p.8"
+  },
+  {
+   "id": "hdfs-031",
+   "set": 1,
+   "level": 1,
+   "q": "What does the NameNode use DataNode heartbeats for?",
+   "options": [
+    "Detecting DataNode failures",
+    "Transferring block data",
+    "Merging the FsImage and EditLog",
+    "Electing the active NameNode"
+   ],
+   "answer": 0,
+   "explain": "Heartbeats signal that a DataNode is alive; when they stop, the NameNode considers the node failed.",
+   "explain_vi": "Heartbeat báo Datanode còn sống; mất heartbeat thì Namenode coi là hỏng.",
+   "src": "slide 2.2 p.8"
+  },
+  {
+   "id": "hdfs-032",
+   "set": 2,
+   "level": 2,
+   "q": "With default settings (heartbeat every 3 s, recheck interval 5 min), after roughly how long without heartbeats does the NameNode mark a DataNode as dead?",
+   "options": [
+    "3 seconds",
+    "About 10 heartbeats (30 seconds)",
+    "6 hours",
+    "About 10.5 minutes"
+   ],
+   "answer": 3,
+   "explain": "Timeout = 2 x recheck interval + 10 x heartbeat interval = 2 x 300 s + 10 x 3 s = 630 s = 10.5 minutes.",
+   "explain_vi": "Thời hạn = 2 × 300 s + 10 × 3 s = 630 s ≈ 10,5 phút.",
+   "src": "std: Apache Hadoop hdfs-default.xml (dfs.namenode.heartbeat.recheck-interval)"
+  },
+  {
+   "id": "hdfs-033",
+   "set": 3,
+   "level": 1,
+   "q": "Which of the following is NOT a role of a DataNode in the lecture?",
+   "options": [
+    "Storing block metadata such as CRC checksums",
+    "Managing the file system namespace",
+    "Sending block reports to the NameNode",
+    "Forwarding data to other DataNodes in a pipeline"
+   ],
+   "answer": 1,
+   "explain": "Managing the namespace is the NameNode's job. DataNodes store blocks and their metadata, send block reports and heartbeats, and forward data in pipelines.",
+   "explain_vi": "Quản không gian tên là việc của Namenode.",
+   "src": "slide 2.2 p.8"
+  },
+  {
+   "id": "hdfs-034",
+   "set": 4,
+   "level": 3,
+   "q": "A DataNode holding 2,000 block replicas loses power permanently. What does HDFS do?",
+   "options": [
+    "Clients must re-upload every affected file, because the replicas cannot be recovered",
+    "The Secondary NameNode takes over the dead node's blocks and serves them to clients",
+    "The NameNode notices missing heartbeats, marks the node dead and re-replicates its blocks",
+    "Nothing happens until an administrator runs the balancer to restore the lost replicas"
+   ],
+   "answer": 2,
+   "explain": "Failure is detected through heartbeats; the NameNode then chooses new DataNodes and copies the under-replicated blocks from surviving replicas (re-replication).",
+   "explain_vi": "Namenode phát hiện qua heartbeat, đánh dấu chết, rồi chép bù các khối từ bản còn lại.",
+   "src": "slide 2.2 p.8; p.9"
+  },
+  {
+   "id": "hdfs-035",
+   "set": 5,
+   "level": 1,
+   "q": "With replication factor 3 and the writer running on a DataNode, where does the default policy place the replicas?",
+   "options": [
+    "One on the local node, and two on two different nodes of one remote rack",
+    "All three on different nodes of the local rack, to keep writes fast",
+    "Each of the three replicas on a different rack, chosen at random",
+    "Two on separate disks of the local node and one on a node of a remote rack"
+   ],
+   "answer": 0,
+   "explain": "Default placement: first replica on the writer's node, second on a node in a remote rack, third on a different node in that same remote rack.",
+   "explain_vi": "Bản 1 ở node ghi, bản 2 và 3 ở hai node khác nhau của cùng một rack khác.",
+   "src": "slide 2.2 p.9; std: Apache Hadoop docs, HDFS Architecture"
+  },
+  {
+   "id": "hdfs-036",
+   "set": 6,
+   "level": 2,
+   "q": "Why does HDFS put the second and third replicas on the same remote rack instead of on two different remote racks?",
+   "options": [
+    "It cuts inter-rack write traffic while still surviving the loss of a whole rack",
+    "It keeps all replicas behind a single switch so that reads are always faster",
+    "Each rack can physically hold at most two replicas of the same block",
+    "It makes the NameNode's metadata smaller because fewer racks are recorded"
+   ],
+   "answer": 0,
+   "explain": "Only one inter-rack transfer is needed per block, yet the block still exists on two racks, so a whole-rack failure is survivable.",
+   "explain_vi": "Mỗi khối chỉ qua switch giữa rack một lần mà vẫn nằm trên hai rack, chịu được sập một rack.",
+   "src": "std: Apache Hadoop docs, HDFS Architecture"
+  },
+  {
+   "id": "hdfs-037",
+   "set": 7,
+   "level": 3,
+   "q": "Racks R1 and R2: a client on a DataNode in R1 writes a block with replication 3 using the default policy. If rack R2 loses power, how many replicas of the block are still available?",
+   "options": [
+    "1",
+    "0",
+    "2",
+    "3"
+   ],
+   "answer": 0,
+   "explain": "Default placement puts one replica on the local node in R1 and two in R2; losing R2 leaves only the R1 replica.",
+   "explain_vi": "Một bản ở R1, hai bản ở R2; mất R2 còn đúng một bản.",
+   "src": "slide 2.2 p.9"
+  },
+  {
+   "id": "hdfs-038",
+   "set": 8,
+   "level": 3,
+   "q": "With default placement (writer on a DataNode in rack R1, replication 3), which failure makes the block unavailable?",
+   "options": [
+    "Losing rack R1 while R2 stays online",
+    "Losing racks R1 and R2 at the same time",
+    "Losing rack R2 while R1 stays online",
+    "Losing the writer's node and one node in R2"
+   ],
+   "answer": 1,
+   "explain": "Replicas live on R1 (one) and R2 (two), so any single-rack failure leaves at least one copy; both racks must fail.",
+   "explain_vi": "Bản sao nằm trên cả R1 và R2; phải mất cả hai rack thì mới hết bản.",
+   "src": "slide 2.2 p.9"
+  },
+  {
+   "id": "hdfs-039",
+   "set": 9,
+   "level": 1,
+   "q": "Which replica does an HDFS client read from?",
+   "options": [
+    "Always the first replica written",
+    "The nearest replica",
+    "The NameNode's cached copy",
+    "A random replica on a remote rack"
+   ],
+   "answer": 1,
+   "explain": "The NameNode sorts locations by proximity, and clients read from the nearest replica to save bandwidth.",
+   "explain_vi": "Client đọc từ bản gần nhất.",
+   "src": "slide 2.2 p.9"
+  },
+  {
+   "id": "hdfs-040",
+   "set": 10,
+   "level": 2,
+   "q": "How does the NameNode learn which rack each DataNode belongs to?",
+   "options": [
+    "DataNodes measure network latency and report it",
+    "From an administrator-configured topology script or class (rack awareness)",
+    "It infers the rack from the first octet of the IP address automatically",
+    "ZooKeeper assigns racks at startup"
+   ],
+   "answer": 1,
+   "explain": "Rack awareness is configured by the administrator (net.topology.script.file.name or a Java class) that maps nodes to rack IDs.",
+   "explain_vi": "Quản trị viên khai ánh xạ node → rack bằng script hoặc lớp Java.",
+   "src": "std: Apache Hadoop docs, HDFS Architecture"
+  },
+  {
+   "id": "hdfs-041",
+   "set": 1,
+   "level": 3,
+   "q": "If rack awareness is not configured, how does HDFS treat the cluster?",
+   "options": [
+    "All nodes are in /default-rack, so replicas are spread across nodes but not racks",
+    "HDFS refuses to start until a topology script has been configured by the admin",
+    "Each node is treated as its own rack, so every replica counts as rack-separated",
+    "Replication is disabled and every block is stored only once on the writer's node"
+   ],
+   "answer": 0,
+   "explain": "Without a topology mapping every node is in /default-rack; replicas are on different nodes but a rack failure could lose all of them.",
+   "explain_vi": "Không khai rack thì mọi node ở /default-rack; bản sao chỉ khác node, không chịu được sập rack.",
+   "src": "std: Apache Hadoop docs, HDFS Architecture"
+  },
+  {
+   "id": "hdfs-042",
+   "set": 2,
+   "level": 2,
+   "q": "When the writing client is NOT running on a DataNode, where is the first replica placed by default?",
+   "options": [
+    "On the NameNode",
+    "On a random DataNode, preferring the client's rack",
+    "On the DataNode with the most free space in the whole cluster",
+    "Nowhere until the client reconnects"
+   ],
+   "answer": 1,
+   "explain": "Apache docs: one replica on the local machine if the writer is on a DataNode, otherwise on a random DataNode (in the writer's rack when possible).",
+   "explain_vi": "Client không chạy trên Datanode thì bản 1 ở một Datanode ngẫu nhiên, ưu tiên cùng rack.",
+   "src": "std: Apache Hadoop docs, HDFS Architecture"
+  },
+  {
+   "id": "hdfs-043",
+   "set": 3,
+   "level": 1,
+   "q": "Under the lecture's placement strategy, how are replicas beyond the third placed?",
+   "options": [
+    "All on the local node",
+    "On the NameNode's rack",
+    "Randomly",
+    "On the Secondary NameNode"
+   ],
+   "answer": 2,
+   "explain": "The slide says additional replicas are randomly placed (Apache adds a per-rack upper limit).",
+   "explain_vi": "Bản thứ 4 trở đi đặt ngẫu nhiên.",
+   "src": "slide 2.2 p.9"
+  },
+  {
+   "id": "hdfs-044",
+   "set": 4,
+   "level": 2,
+   "q": "When the NameNode chooses DataNodes for new replicas after a failure, the lecture says it also tries to:",
+   "options": [
+    "keep all new replicas on the same rack as the failed node",
+    "pick the DataNodes that have the fastest CPUs and most memory",
+    "minimize the number of block reports that DataNodes must send",
+    "balance disk usage and communication traffic across DataNodes"
+   ],
+   "answer": 3,
+   "explain": "The NameNode chooses new DataNodes for replicas while balancing disk usage and communication traffic.",
+   "explain_vi": "Namenode chọn Datanode mới cho bản sao, đồng thời cân bằng dung lượng đĩa và lưu lượng.",
+   "src": "slide 2.2 p.9"
+  },
+  {
+   "id": "hdfs-045",
+   "set": 5,
+   "level": 1,
+   "q": "What is the goal of the HDFS rebalancer (balancer)?",
+   "options": [
+    "Make the percentage of disk used similar across DataNodes",
+    "Give every file in the cluster the same number of blocks",
+    "Move all block replicas onto the newest DataNodes first",
+    "Equalize the number of files stored in each directory"
+   ],
+   "answer": 0,
+   "explain": "The rebalancer's goal: % disk full on DataNodes should be similar.",
+   "explain_vi": "Mục tiêu của rebalancer: tỉ lệ đĩa đầy trên các Datanode gần bằng nhau.",
+   "src": "slide 2.2 p.10"
+  },
+  {
+   "id": "hdfs-046",
+   "set": 6,
+   "level": 2,
+   "q": "Which statement about the HDFS rebalancer is correct according to the lecture?",
+   "options": [
+    "It requires the cluster to enter safe mode, so no client can write while it runs",
+    "It runs automatically with every heartbeat, so administrators never need to start it",
+    "It deletes extra replicas of popular blocks to free space on the fullest DataNodes",
+    "The cluster stays online while it runs, and it is throttled to avoid network congestion"
+   ],
+   "answer": 3,
+   "explain": "The rebalancer is a command-line tool, usually run after adding DataNodes; the cluster stays online and its bandwidth is throttled.",
+   "explain_vi": "Rebalancer là công cụ dòng lệnh; cụm vẫn chạy, băng thông bị giới hạn để không nghẽn.",
+   "src": "slide 2.2 p.10"
+  },
+  {
+   "id": "hdfs-047",
+   "set": 7,
+   "level": 3,
+   "q": "Ten new, empty DataNodes are added to a cluster whose old nodes are 85% full. What should the administrator run?",
+   "options": [
+    "hdfs namenode -format",
+    "hdfs balancer",
+    "hdfs dfsadmin -safemode enter",
+    "hdfs dfs -setrep 1 /"
+   ],
+   "answer": 1,
+   "explain": "The rebalancer is typically run when new DataNodes are added, moving blocks until utilization is even. Formatting would destroy the namespace.",
+   "explain_vi": "Thêm Datanode mới thì chạy balancer để dời khối cho đều. Format Namenode sẽ xoá sạch không gian tên.",
+   "src": "slide 2.2 p.10"
+  },
+  {
+   "id": "hdfs-048",
+   "set": 8,
+   "level": 2,
+   "q": "In 'hdfs balancer -threshold 10', what does the threshold mean?",
+   "options": [
+    "Each DataNode's utilization should be within 10 percentage points of the cluster average",
+    "At most 10 blocks are moved from each over-utilized DataNode in every iteration",
+    "The balancer runs for at most 10 minutes and then stops, even if it is unfinished",
+    "The balancer may use at most 10% of the network bandwidth between the racks"
+   ],
+   "answer": 0,
+   "explain": "The threshold is the allowed deviation, in percentage points, of each node's disk usage from the cluster-wide average (default 10).",
+   "explain_vi": "Threshold là độ lệch cho phép (điểm phần trăm) giữa mức dùng đĩa của mỗi node và trung bình cụm.",
+   "src": "std: Apache Hadoop docs, HDFS Commands Guide (balancer)"
+  },
+  {
+   "id": "hdfs-049",
+   "set": 9,
+   "level": 1,
+   "q": "According to the lecture, HDFS computes one checksum for every how many bytes of data?",
+   "options": [
+    "512 bytes",
+    "64 KB",
+    "4 KB",
+    "128 MB"
+   ],
+   "answer": 0,
+   "explain": "The client computes a checksum per 512 bytes (dfs.bytes-per-checksum = 512).",
+   "explain_vi": "Client tính một checksum cho mỗi 512 byte.",
+   "src": "slide 2.2 p.11"
+  },
+  {
+   "id": "hdfs-050",
+   "set": 10,
+   "level": 2,
+   "q": "When a file is created, who computes the checksums and who stores them?",
+   "options": [
+    "The client computes them; the DataNode stores them",
+    "The NameNode computes and stores them",
+    "The DataNode computes them; the NameNode stores them",
+    "The Secondary NameNode computes them periodically"
+   ],
+   "answer": 0,
+   "explain": "The slide: client computes checksum per 512 bytes; the DataNode stores the checksum (in a metadata file next to the block).",
+   "explain_vi": "Client tính checksum; Datanode lưu checksum cạnh khối.",
+   "src": "slide 2.2 p.11"
+  },
+  {
+   "id": "hdfs-051",
+   "set": 1,
+   "level": 3,
+   "q": "A client reading a block finds that the data does not match its checksum. What does it do?",
+   "options": [
+    "It aborts and deletes the file",
+    "It asks the NameNode to send the data",
+    "It reads the block from another replica",
+    "It recomputes the checksum and accepts the data"
+   ],
+   "answer": 2,
+   "explain": "If validation fails, the client tries other replicas; it also reports the corrupt replica so the NameNode can re-replicate a good copy.",
+   "explain_vi": "Kiểm tra sai thì client đọc bản sao khác và báo khối hỏng.",
+   "src": "slide 2.2 p.11"
+  },
+  {
+   "id": "hdfs-052",
+   "set": 2,
+   "level": 1,
+   "q": "The lecture says HDFS uses CRC32 checksums. What is the default checksum type (dfs.checksum.type) in Hadoop 2.x and later?",
+   "options": [
+    "CRC32C",
+    "MD5",
+    "SHA-256",
+    "Adler-32"
+   ],
+   "answer": 0,
+   "explain": "Since Hadoop 2 the default is CRC32C (Castagnoli polynomial, hardware-accelerated), still computed every 512 bytes. MD5 and SHA are not used for block checksums.",
+   "explain_vi": "Từ Hadoop 2 mặc định là CRC32C, vẫn mỗi 512 byte.",
+   "src": "slide 2.2 p.11; std: Apache Hadoop hdfs-default.xml (dfs.checksum.type)"
+  },
+  {
+   "id": "hdfs-053",
+   "set": 3,
+   "level": 3,
+   "q": "A 128 MB block has a 4-byte checksum for every 512 bytes. About how much checksum data is stored per block replica?",
+   "options": [
+    "About 4 KB",
+    "About 32 MB",
+    "About 256 KB",
+    "About 1 MB"
+   ],
+   "answer": 3,
+   "explain": "128 MB / 512 B = 262,144 checksums x 4 bytes = 1,048,576 bytes, about 1 MB (under 1% overhead).",
+   "explain_vi": "128 MB / 512 B = 262.144 checksum × 4 byte ≈ 1 MB.",
+   "src": "slide 2.2 p.11"
+  },
+  {
+   "id": "hdfs-054",
+   "set": 4,
+   "level": 1,
+   "q": "In the HDFS write pipeline, to which DataNode does the client send block data?",
+   "options": [
+    "To all three DataNodes in parallel over separate connections",
+    "Only to the first DataNode, which forwards it to the next one",
+    "To the NameNode, which then distributes it to the DataNodes",
+    "Only to the DataNode with the most free space on the cluster"
+   ],
+   "answer": 1,
+   "explain": "The client writes to the first DataNode; it forwards the data to the next node in the pipeline, and so on.",
+   "explain_vi": "Client chỉ gửi cho Datanode đầu; Datanode này chuyền tiếp cho node sau.",
+   "src": "slide 2.2 p.12"
+  },
+  {
+   "id": "hdfs-055",
+   "set": 5,
+   "level": 2,
+   "q": "When does the client move on to write the next block of a file?",
+   "options": [
+    "When all replicas of the current block have been written",
+    "As soon as the first DataNode has received the block",
+    "When the NameNode's next heartbeat arrives",
+    "After the Secondary NameNode creates a checkpoint"
+   ],
+   "answer": 0,
+   "explain": "The slide: when all replicas are written, the client moves on to write the next block.",
+   "explain_vi": "Khi mọi bản của khối hiện tại đã ghi xong, client mới sang khối kế.",
+   "src": "slide 2.2 p.12"
+  },
+  {
+   "id": "hdfs-056",
+   "set": 6,
+   "level": 2,
+   "q": "Which is the correct order of an HDFS write? (1) client asks the NameNode to create the file; (2) NameNode returns DataNodes for a block; (3) client streams packets to the first DataNode, which forwards them; (4) acknowledgements flow back; (5) client closes the file.",
+   "options": [
+    "2, 1, 3, 4, 5",
+    "1, 3, 2, 4, 5",
+    "1, 2, 4, 3, 5",
+    "1, 2, 3, 4, 5"
+   ],
+   "answer": 3,
+   "explain": "The file is created in the namespace first, then for each block the NameNode supplies a pipeline, data flows down, acks flow back, and finally the client completes the file.",
+   "explain_vi": "Tạo tên file trước, xin Datanode cho khối, đẩy dữ liệu theo đường ống, nhận ack, cuối cùng đóng file.",
+   "src": "slide 2.2 p.12; std: T. White, Hadoop: The Definitive Guide, 4th ed., ch.3"
+  },
+  {
+   "id": "hdfs-057",
+   "set": 7,
+   "level": 2,
+   "q": "In which direction do acknowledgements travel in the HDFS write pipeline?",
+   "options": [
+    "From the client forward through the pipeline to the last DataNode",
+    "From the last DataNode back through the pipeline to the client",
+    "From each DataNode directly to the NameNode, never to the client",
+    "From the NameNode to the client after all replicas are confirmed"
+   ],
+   "answer": 1,
+   "explain": "Each packet is acknowledged by the last DataNode and the ack travels back through the pipeline; the client removes a packet from its ack queue only when all DataNodes have acked.",
+   "explain_vi": "Ack đi ngược từ Datanode cuối qua đường ống về client.",
+   "src": "std: T. White, Hadoop: The Definitive Guide, 4th ed., ch.3"
+  },
+  {
+   "id": "hdfs-058",
+   "set": 8,
+   "level": 3,
+   "q": "During a write with replication 3, the second DataNode in the pipeline fails. What happens by default?",
+   "options": [
+    "The whole file write fails, and the client must restart the upload from the very first block of the file",
+    "The client pauses the pipeline until an administrator repairs or replaces the failed node",
+    "The NameNode writes the missing replica itself, using its own local disk as storage",
+    "The pipeline is rebuilt with the remaining nodes and the write continues; re-replication follows"
+   ],
+   "answer": 3,
+   "explain": "The failed node is removed, the remaining good DataNodes continue the block, and the NameNode later notices the block is under-replicated and creates another replica.",
+   "explain_vi": "Gỡ node hỏng, ghi tiếp với node còn lại; Namenode sau đó chép bù bản thiếu.",
+   "src": "std: T. White, Hadoop: The Definitive Guide, 4th ed., ch.3"
+  },
+  {
+   "id": "hdfs-059",
+   "set": 9,
+   "level": 2,
+   "q": "Why does HDFS pipeline replicas instead of having the client send each replica separately?",
+   "options": [
+    "It allows one of the replicas to be stored on the NameNode for faster metadata access",
+    "The client uploads the data only once, and the network load is spread across DataNodes",
+    "It removes the need for checksums, because each DataNode compares data with the next",
+    "It guarantees that all three replicas end up on the same rack as the writing client"
+   ],
+   "answer": 1,
+   "explain": "With pipelining the client's outbound bandwidth is used once per block; each DataNode forwards to the next.",
+   "explain_vi": "Đường ống cho client chỉ đẩy dữ liệu ra một lần; các Datanode chuyền cho nhau.",
+   "src": "std: T. White, Hadoop: The Definitive Guide, 4th ed., ch.3"
+  },
+  {
+   "id": "hdfs-060",
+   "set": 10,
+   "level": 2,
+   "q": "How many clients can write to the same HDFS file at the same time?",
+   "options": [
+    "Any number, with the last writer always winning",
+    "Two, one for each rack that holds the replicas",
+    "One, enforced by a lease granted by the NameNode",
+    "As many writers as the file's replication factor"
+   ],
+   "answer": 2,
+   "explain": "HDFS allows a single writer per file; the NameNode grants a lease to the writer and rejects other writers until it is released or expires.",
+   "explain_vi": "Mỗi file chỉ một người ghi; Namenode cấp lease cho người ghi đó.",
+   "src": "std: Apache Hadoop docs, HDFS Architecture; std: T. White, Hadoop: The Definitive Guide, 4th ed., ch.3"
+  },
+  {
+   "id": "hdfs-061",
+   "set": 1,
+   "level": 3,
+   "q": "A client on node N3 in rack R1 reads a block whose replicas are on N3 (rack R1), N7 (rack R2) and N8 (rack R2). Which replica will it normally read?",
+   "options": [
+    "N7",
+    "N8",
+    "N3",
+    "Whichever replica the NameNode streams"
+   ],
+   "answer": 2,
+   "explain": "Clients read from the nearest replica; the local node N3 is closest (same node, then same rack, then remote rack).",
+   "explain_vi": "Client đọc bản gần nhất; N3 chính là máy của client.",
+   "src": "slide 2.2 p.9"
+  },
+  {
+   "id": "hdfs-062",
+   "set": 2,
+   "level": 1,
+   "q": "At the start of an HDFS read, what does the client obtain from the NameNode?",
+   "options": [
+    "The file's data itself, streamed back to the client through the NameNode",
+    "A full copy of the FsImage so that the client can find the blocks by itself",
+    "The DataNode locations of the file's blocks, sorted by proximity to the client",
+    "The list of all files in the cluster together with their owners and sizes"
+   ],
+   "answer": 2,
+   "explain": "The NameNode returns block locations, closest first; the client then reads each block directly from a DataNode.",
+   "explain_vi": "Namenode trả vị trí các khối, xếp node gần trước; client tự đọc từ Datanode.",
+   "src": "std: T. White, Hadoop: The Definitive Guide, 4th ed., ch.3 (anatomy of a file read)"
+  },
+  {
+   "id": "hdfs-063",
+   "set": 3,
+   "level": 1,
+   "q": "Why is the NameNode a single point of failure in a cluster without HA?",
+   "options": [
+    "It stores the only copy of every block, so its failure destroys all of the data",
+    "If it fails, no one knows where the blocks are, so the whole file system is unavailable",
+    "All file data passes through it, so its failure stops every read and write stream",
+    "It is the only node connected to the network, so clients cannot reach DataNodes"
+   ],
+   "answer": 1,
+   "explain": "Without the NameNode's metadata, the blocks on DataNodes cannot be mapped to files, so HDFS stops even if all DataNodes are alive.",
+   "explain_vi": "Mất Namenode thì không biết khối nào thuộc file nào, cả cụm dừng dù Datanode còn sống.",
+   "src": "slide 2.2 p.13"
+  },
+  {
+   "id": "hdfs-064",
+   "set": 4,
+   "level": 1,
+   "q": "What does the Secondary NameNode do?",
+   "options": [
+    "It takes over at once as the active NameNode when the NameNode fails",
+    "It stores a second replica of every block for extra fault tolerance",
+    "It periodically merges the FsImage and the EditLog into a new checkpoint",
+    "It serves client read requests to reduce the NameNode's metadata load"
+   ],
+   "answer": 2,
+   "explain": "The Secondary NameNode checkpoints: it copies FsImage and EditLog, merges them into a new FsImage and uploads it, so the EditLog stays short.",
+   "explain_vi": "Secondary NN định kỳ gộp FsImage và EditLog thành checkpoint mới.",
+   "src": "slide 2.2 p.13"
+  },
+  {
+   "id": "hdfs-065",
+   "set": 5,
+   "level": 2,
+   "q": "Is the Secondary NameNode a hot standby for the NameNode?",
+   "options": [
+    "No; it only creates checkpoints, so a NameNode failure still makes HDFS unavailable",
+    "Yes; it detects the NameNode's failure and takes over automatically within a few seconds",
+    "Yes, but it can only serve read operations until the NameNode is restarted",
+    "No; it only keeps copies of the DataNodes' block reports for later recovery"
+   ],
+   "answer": 0,
+   "explain": "Despite its name, the Secondary NameNode is a checkpointing helper, not a failover node; hot standby requires the HA setup with a Standby NameNode.",
+   "explain_vi": "Secondary NN chỉ là trợ lý checkpoint, không phải dự phòng nóng; muốn dự phòng cần HA.",
+   "src": "slide 2.2 p.13; std: T. White, Hadoop: The Definitive Guide, 4th ed., ch.11"
+  },
+  {
+   "id": "hdfs-066",
+   "set": 6,
+   "level": 2,
+   "q": "By default, when does the Secondary NameNode perform a checkpoint?",
+   "options": [
+    "Every hour, or earlier once the EditLog holds 1 million uncheckpointed transactions",
+    "Only when the NameNode crashes and an administrator restarts it from scratch",
+    "After every single file creation or deletion that is recorded in the NameNode's transaction log",
+    "Only when an administrator runs the hdfs balancer command on the cluster"
+   ],
+   "answer": 0,
+   "explain": "Checkpoints are periodic (dfs.namenode.checkpoint.period = 3600 s) or triggered by dfs.namenode.checkpoint.txns = 1,000,000. They are not tied to NameNode restarts, although the slide words it as 'when Namenode restarted'.",
+   "explain_vi": "Checkpoint chạy mỗi giờ hoặc khi EditLog đủ 1 triệu giao dịch, không phải lúc Namenode khởi động lại.",
+   "src": "slide 2.2 p.13; std: Apache Hadoop hdfs-default.xml (dfs.namenode.checkpoint.period, dfs.namenode.checkpoint.txns)"
+  },
+  {
+   "id": "hdfs-067",
+   "set": 7,
+   "level": 2,
+   "q": "Why does checkpointing shorten NameNode restart time?",
+   "options": [
+    "Without it, the EditLog grows large and replaying it at startup takes a long time",
+    "Without it, DataNodes cannot send their block reports to the restarted NameNode",
+    "It lets the NameNode load block data from DataNodes faster after it restarts",
+    "It replaces the heartbeats, so the NameNode no longer has to wait for DataNodes"
+   ],
+   "answer": 0,
+   "explain": "Restart = load FsImage + replay EditLog. Regular checkpoints keep the EditLog short, so replay is quick.",
+   "explain_vi": "Khởi động lại = nạp FsImage + chạy lại EditLog; checkpoint giữ EditLog ngắn.",
+   "src": "slide 2.2 p.13"
+  },
+  {
+   "id": "hdfs-068",
+   "set": 8,
+   "level": 2,
+   "q": "Which is the correct order of the Secondary NameNode's checkpoint steps? (a) copy FsImage and EditLog to a temporary directory; (b) merge them into a new FsImage; (c) upload the new FsImage to the NameNode; (d) purge the old EditLog on the NameNode.",
+   "options": [
+    "b, a, c, d",
+    "a, c, b, d",
+    "a, b, c, d",
+    "d, a, b, c"
+   ],
+   "answer": 2,
+   "explain": "Copy, merge in the temporary directory, upload the new FsImage, then purge the old transaction log, following the slide.",
+   "explain_vi": "Chép về, gộp trong thư mục tạm, gửi FsImage mới lên, rồi xoá EditLog cũ.",
+   "src": "slide 2.2 p.13"
+  },
+  {
+   "id": "hdfs-069",
+   "set": 9,
+   "level": 1,
+   "q": "In HDFS High Availability, how do the Active and Standby NameNodes share the edit log?",
+   "options": [
+    "Through the Secondary NameNode, which forwards each edit it receives to the Standby NameNode",
+    "Through DataNode block reports only, which carry every namespace change",
+    "Through ZooKeeper, which stores the complete EditLog of the active node",
+    "Through a group of JournalNodes (Quorum Journal Manager) or shared NFS storage"
+   ],
+   "answer": 3,
+   "explain": "The slide shows both options: Quorum Journal Nodes and shared storage. The Active writes edits there; the Standby reads and applies them.",
+   "explain_vi": "Hai cách: nhóm Quorum Journal Node hoặc thư mục dùng chung (NFS). Active ghi, Standby đọc.",
+   "src": "slide 2.2 p.14; std: Apache Hadoop docs, HDFS High Availability Using the Quorum Journal Manager"
+  },
+  {
+   "id": "hdfs-070",
+   "set": 10,
+   "level": 2,
+   "q": "What is the minimum recommended number of JournalNodes, and why should the number be odd?",
+   "options": [
+    "At least 2, one per NameNode, because each NameNode writes its own edits to its own JournalNode",
+    "Exactly 1, which acts as a single shared disk that both NameNodes mount over NFS",
+    "At least 3; an edit succeeds when a majority acknowledges, so N nodes tolerate (N-1)/2 failures",
+    "At least 4, two per rack, so that a whole rack can fail without losing any edits"
+   ],
+   "answer": 2,
+   "explain": "Edits must be written to a majority of JournalNodes; with N nodes the system tolerates (N-1)/2 failures, so an even number adds no extra tolerance.",
+   "explain_vi": "Ít nhất 3, nên số lẻ; ghi thành công khi đa số xác nhận, N máy chịu được (N−1)/2 máy hỏng.",
+   "src": "std: Apache Hadoop docs, HDFS High Availability Using the Quorum Journal Manager"
+  },
+  {
+   "id": "hdfs-071",
+   "set": 1,
+   "level": 2,
+   "q": "In the lecture's Quorum Journal Nodes diagram for NameNode HA, what does the Standby NameNode do with the JournalNodes during normal operation?",
+   "options": [
+    "It writes its own namespace changes to them, in parallel with the Active",
+    "It reads the edit logs from them and applies the edits to its own namespace",
+    "It sends them the DataNodes' block reports, which they store on disk",
+    "It forwards client write requests to them while the Active is busy"
+   ],
+   "answer": 1,
+   "explain": "Only the Active NameNode writes namespace modifications to the JournalNodes; the Standby reads the edit logs and applies them to its own namespace, so it is ready to take over. Block reports go from DataNodes directly to both NameNodes.",
+   "explain_vi": "Chỉ Namenode Active ghi thay đổi không gian tên vào JournalNode; Standby đọc edit log và áp vào không gian tên của mình để sẵn sàng thay thế. Block report đi thẳng từ Datanode tới cả hai Namenode.",
+   "src": "slide 2.2 p.14"
+  },
+  {
+   "id": "hdfs-072",
+   "set": 2,
+   "level": 2,
+   "q": "What is the role of ZooKeeper and the ZKFailoverController (ZKFC) in HDFS HA?",
+   "options": [
+    "They store the locations of all block replicas so that clients can bypass the NameNode entirely",
+    "They monitor NameNode health and fail over automatically, ensuring only one NameNode is active",
+    "They replicate data blocks between racks whenever a DataNode stops sending heartbeats",
+    "They run namespace checkpoints instead of the Standby NameNode to save its memory"
+   ],
+   "answer": 1,
+   "explain": "ZKFC processes monitor each NameNode and use a ZooKeeper lock to elect the active one, triggering failover when it fails.",
+   "explain_vi": "ZKFC theo dõi sức khoẻ Namenode và dùng khoá ZooKeeper để chọn Active, tự chuyển khi Active hỏng.",
+   "src": "std: Apache Hadoop docs, HDFS High Availability Using the Quorum Journal Manager"
+  },
+  {
+   "id": "hdfs-073",
+   "set": 3,
+   "level": 2,
+   "q": "In an HA cluster, why do DataNodes send block reports and heartbeats to both NameNodes?",
+   "options": [
+    "Block locations are kept only in memory, so the Standby needs them to take over quickly",
+    "Sending everything twice doubles the replication factor of every block in the cluster",
+    "Each NameNode owns half of the blocks and needs reports only for its own half",
+    "So that the Standby NameNode can serve write requests in parallel with the Active"
+   ],
+   "answer": 0,
+   "explain": "Since block locations are not persisted, the Standby must receive block reports continuously to have an up-to-date map at failover time.",
+   "explain_vi": "Vị trí khối chỉ nằm trong RAM nên Standby phải nhận block report liên tục để sẵn sàng thay thế.",
+   "src": "std: Apache Hadoop docs, HDFS High Availability Using the Quorum Journal Manager"
+  },
+  {
+   "id": "hdfs-074",
+   "set": 4,
+   "level": 2,
+   "q": "In an HA cluster, which node performs the namespace checkpoints?",
+   "options": [
+    "The Standby NameNode; no Secondary NameNode is used",
+    "The Secondary NameNode, as in a non-HA cluster",
+    "A JournalNode, chosen by majority vote",
+    "The ZooKeeper leader, after each failover of the cluster"
+   ],
+   "answer": 0,
+   "explain": "The Standby NameNode also checkpoints the namespace; Apache docs say running a Secondary NameNode in an HA cluster is an error.",
+   "explain_vi": "Trong HA, Standby làm luôn việc checkpoint; chạy Secondary NN là sai cấu hình.",
+   "src": "std: Apache Hadoop docs, HDFS High Availability Using the Quorum Journal Manager"
+  },
+  {
+   "id": "hdfs-075",
+   "set": 5,
+   "level": 1,
+   "q": "What does 'hdfs dfs -appendToFile /home/ubuntu/test1 /hadoop/text2' do?",
+   "options": [
+    "It copies the HDFS file text2 to the local file test1, replacing it",
+    "It creates an empty HDFS file text2 with the current time as timestamp",
+    "It overwrites the HDFS file text2 with the local file test1",
+    "It appends the content of the local file test1 to the HDFS file text2"
+   ],
+   "answer": 3,
+   "explain": "-appendToFile appends the content of a local file to an HDFS file, consistent with HDFS's append-only write model. Creating an empty file is -touchz; overwriting on upload is -put -f.",
+   "explain_vi": "-appendToFile nối nội dung file cục bộ vào cuối file HDFS, đúng kiểu ghi chỉ-nối-thêm của HDFS. Tạo file rỗng là -touchz; ghi đè khi tải lên là -put -f.",
+   "src": "slide 2.2 p.15"
+  },
+  {
+   "id": "hdfs-076",
+   "set": 6,
+   "level": 2,
+   "q": "Which HDFS shell command can print a compressed (zip) file or a TextRecordInputStream in readable text form on the terminal, which plain -cat cannot?",
+   "options": [
+    "hdfs dfs -tail",
+    "hdfs dfs -checksum",
+    "hdfs dfs -text",
+    "hdfs dfs -getmerge"
+   ],
+   "answer": 2,
+   "explain": "-text takes a source file and outputs it in text format; the allowed formats are zip and TextRecordInputStream. -cat copies the raw bytes to stdout, and -checksum dumps checksum information.",
+   "explain_vi": "-text xuất file nguồn ra dạng văn bản; định dạng hỗ trợ là zip và TextRecordInputStream. -cat chỉ in byte thô, -checksum in thông tin checksum.",
+   "src": "slide 2.2 p.15"
+  },
+  {
+   "id": "hdfs-077",
+   "set": 7,
+   "level": 1,
+   "q": "Which command copies a local file into HDFS and then deletes the local source after it has been copied?",
+   "options": [
+    "hdfs dfs -moveFromLocal",
+    "hdfs dfs -copyFromLocal",
+    "hdfs dfs -copyToLocal",
+    "hdfs dfs -put -p"
+   ],
+   "answer": 0,
+   "explain": "-moveFromLocal works like -put except that the source is deleted after it is copied. -copyFromLocal keeps the local source, -copyToLocal goes from HDFS to local, and -put -p preserves times, ownership and mode.",
+   "explain_vi": "-moveFromLocal giống -put nhưng xoá file nguồn sau khi chép. -copyFromLocal giữ file nguồn, -copyToLocal chép từ HDFS về máy, -put -p giữ thời gian, chủ sở hữu và quyền.",
+   "src": "slide 2.2 p.16"
+  },
+  {
+   "id": "hdfs-078",
+   "set": 8,
+   "level": 1,
+   "q": "What is HDFS safe mode?",
+   "options": [
+    "A mode in which all data is encrypted by the client before it is written to the DataNodes",
+    "A mode in which only the Secondary NameNode serves client requests",
+    "A read-only state at NameNode startup while it waits for enough block reports",
+    "A mode the balancer uses while it is moving blocks between DataNodes"
+   ],
+   "answer": 2,
+   "explain": "On startup the NameNode enters safe mode: no writes or replication until enough blocks are reported as minimally replicated.",
+   "explain_vi": "Lúc khởi động Namenode vào safemode: chỉ đọc, chờ đủ block report.",
+   "src": "std: Apache Hadoop docs, HDFS Architecture"
+  },
+  {
+   "id": "hdfs-079",
+   "set": 9,
+   "level": 1,
+   "q": "Which command makes the NameNode leave safe mode manually?",
+   "options": [
+    "hdfs namenode -safemode leave",
+    "hdfs fsck -safemode leave",
+    "hdfs balancer -leave",
+    "hdfs dfsadmin -safemode leave"
+   ],
+   "answer": 3,
+   "explain": "Safe mode is an administrative state controlled with hdfs dfsadmin -safemode enter|leave|get|wait.",
+   "explain_vi": "Safemode điều khiển bằng hdfs dfsadmin -safemode enter|leave|get|wait.",
+   "src": "std: Apache Hadoop docs, HDFS Commands Guide"
+  },
+  {
+   "id": "hdfs-080",
+   "set": 10,
+   "level": 3,
+   "q": "An administrator adds two DataNodes to the exclude file to retire them. Which command makes the NameNode re-read the hosts and exclude files so that decommissioning starts?",
+   "options": [
+    "hdfs dfsadmin -refreshNodes",
+    "hdfs balancer -threshold 30",
+    "hdfs namenode -format",
+    "hdfs dfsadmin -safemode leave"
+   ],
+   "answer": 0,
+   "explain": "dfsadmin -refreshNodes re-reads the hosts and exclude files to update which DataNodes may connect and which should be decommissioned or recommissioned. The balancer only evens out disk usage; formatting would erase the namespace.",
+   "explain_vi": "dfsadmin -refreshNodes đọc lại file hosts và exclude để cập nhật Datanode được kết nối và Datanode cần decommission/recommission. Balancer chỉ cân bằng dung lượng; format sẽ xoá không gian tên.",
+   "src": "slide 2.2 p.19"
+  },
+  {
+   "id": "hdfs-081",
+   "set": 1,
+   "level": 1,
+   "q": "Which command uploads the local file data.csv into the HDFS directory /user/alice?",
+   "options": [
+    "hdfs dfs -put data.csv /user/alice",
+    "hdfs dfs -get data.csv /user/alice",
+    "hdfs dfs -cat data.csv /user/alice",
+    "hdfs dfsadmin -put data.csv /user/alice"
+   ],
+   "answer": 0,
+   "explain": "-put (or -copyFromLocal) copies from the local file system to HDFS; -get copies the other way.",
+   "explain_vi": "-put (hay -copyFromLocal) chép từ máy cục bộ lên HDFS; -get thì ngược lại.",
+   "src": "slide 2.2 p.16; std: Apache Hadoop docs, FileSystem Shell"
+  },
+  {
+   "id": "hdfs-082",
+   "set": 2,
+   "level": 1,
+   "q": "Which command copies a file from HDFS to the local file system?",
+   "options": [
+    "hdfs dfs -get",
+    "hdfs dfs -put",
+    "hdfs dfs -copyFromLocal",
+    "hdfs dfs -moveFromLocal"
+   ],
+   "answer": 0,
+   "explain": "-get (or -copyToLocal) downloads from HDFS. -put, -copyFromLocal and -moveFromLocal upload.",
+   "explain_vi": "-get (hay -copyToLocal) tải từ HDFS về máy.",
+   "src": "slide 2.2 p.16; std: Apache Hadoop docs, FileSystem Shell"
+  },
+  {
+   "id": "hdfs-083",
+   "set": 3,
+   "level": 2,
+   "q": "Which option makes 'hdfs dfs -mkdir' create any missing parent directories along the given path?",
+   "options": [
+    "-R",
+    "-p",
+    "-d",
+    "-a"
+   ],
+   "answer": 1,
+   "explain": "As in UNIX, 'hdfs dfs -mkdir -p' creates missing parent directories (and does not fail if the directory already exists). The official FileSystem Shell documents only -p for mkdir; the '-mkdir -f' row in the lecture's command table is not an option listed in the Apache docs.",
+   "explain_vi": "Như UNIX, 'hdfs dfs -mkdir -p' tạo luôn thư mục cha còn thiếu (và không báo lỗi nếu thư mục đã có). Tài liệu Apache chỉ có -p cho mkdir; dòng '-mkdir -f' trong bảng lệnh của slide không phải tuỳ chọn chính thức.",
+   "src": "slide 2.2 p.17; std: Apache Hadoop docs, FileSystem Shell"
+  },
+  {
+   "id": "hdfs-084",
+   "set": 4,
+   "level": 3,
+   "q": "Which command changes the replication factor of an existing file to 2?",
+   "options": [
+    "hdfs dfs -chmod 2 /path/file",
+    "hdfs dfsadmin -replication 2",
+    "hdfs balancer -setrep 2",
+    "hdfs dfs -setrep 2 /path/file"
+   ],
+   "answer": 3,
+   "explain": "-setrep changes a file's replication factor (add -w to wait for completion); the replication factor is a per-file attribute.",
+   "explain_vi": "-setrep đổi hệ số nhân bản của một file; đây là thuộc tính riêng của từng file.",
+   "src": "std: Apache Hadoop docs, FileSystem Shell"
+  },
+  {
+   "id": "hdfs-085",
+   "set": 5,
+   "level": 1,
+   "q": "Which command checks file system health and reports missing, corrupt or under-replicated blocks?",
+   "options": [
+    "hdfs dfs -du -s -h /",
+    "hdfs dfs -checksum /",
+    "hdfs balancer",
+    "hdfs fsck /"
+   ],
+   "answer": 3,
+   "explain": "fsck walks the namespace and reports block health; it does not repair by default.",
+   "explain_vi": "fsck rà không gian tên và báo khối thiếu, hỏng, thiếu bản.",
+   "src": "slide 2.2 p.19; std: Apache Hadoop docs, HDFS Commands Guide"
+  },
+  {
+   "id": "hdfs-086",
+   "set": 6,
+   "level": 2,
+   "q": "Which command shows total capacity, used space and the live and dead DataNodes?",
+   "options": [
+    "hdfs dfs -ls -R /",
+    "hdfs dfs -count /",
+    "hdfs dfsadmin -report",
+    "hdfs fsck / -files"
+   ],
+   "answer": 2,
+   "explain": "dfsadmin -report prints cluster capacity and per-DataNode status.",
+   "explain_vi": "dfsadmin -report in dung lượng cụm và trạng thái từng Datanode.",
+   "src": "slide 2.2 p.19; std: Apache Hadoop docs, HDFS Commands Guide"
+  },
+  {
+   "id": "hdfs-087",
+   "set": 7,
+   "level": 1,
+   "q": "Which command displays the content of a file stored in HDFS?",
+   "options": [
+    "hdfs dfs -put /data/file.txt",
+    "hdfs dfs -touchz /data/file.txt",
+    "hdfs dfs -chown /data/file.txt",
+    "hdfs dfs -cat /data/file.txt"
+   ],
+   "answer": 3,
+   "explain": "-cat prints a file to stdout; -touchz creates an empty file and -chown changes the owner.",
+   "explain_vi": "-cat in nội dung file; -touchz tạo file rỗng; -chown đổi chủ.",
+   "src": "std: Apache Hadoop docs, FileSystem Shell"
+  },
+  {
+   "id": "hdfs-088",
+   "set": 8,
+   "level": 2,
+   "q": "What does 'hdfs dfs -du -s -h /data' report?",
+   "options": [
+    "The free capacity remaining in the whole cluster",
+    "The number of blocks used by each file in /data",
+    "The replication factor of every file in /data",
+    "The total size of /data in human-readable units"
+   ],
+   "answer": 3,
+   "explain": "-du reports space used by a path; -s summarizes into one total and -h prints KB/MB/GB. Cluster free space is -df.",
+   "explain_vi": "-du -s -h cho tổng dung lượng của /data dạng dễ đọc; dung lượng trống cả cụm là -df.",
+   "src": "std: Apache Hadoop docs, FileSystem Shell"
+  },
+  {
+   "id": "hdfs-089",
+   "set": 9,
+   "level": 1,
+   "q": "Which command changes the owner of an HDFS file?",
+   "options": [
+    "hdfs dfs -chmod",
+    "hdfs dfs -chown",
+    "hdfs dfs -chgrp",
+    "hdfs dfs -setrep"
+   ],
+   "answer": 1,
+   "explain": "-chown changes the owner (and optionally group); -chmod changes permissions; -chgrp changes only the group.",
+   "explain_vi": "-chown đổi chủ; -chmod đổi quyền; -chgrp đổi nhóm.",
+   "src": "slide 2.2 p.18; std: Apache Hadoop docs, FileSystem Shell"
+  },
+  {
+   "id": "hdfs-090",
+   "set": 10,
+   "level": 3,
+   "q": "A nightly script uploads the local file sample to the HDFS directory /hadoop, where a file with the same name already exists, so the plain upload fails. Which command makes the upload replace the existing file?",
+   "options": [
+    "hdfs dfs -put -p sample /hadoop",
+    "hdfs dfs -put -l sample /hadoop",
+    "hdfs dfs -get -f sample /hadoop",
+    "hdfs dfs -put -f sample /hadoop"
+   ],
+   "answer": 3,
+   "explain": "With -f, put overwrites the destination if it already exists. -p preserves access/modification times, ownership and mode; -l lets the DataNode lazily persist the file and forces replication factor 1; -get downloads in the opposite direction.",
+   "explain_vi": "Có -f, lệnh put ghi đè file đích đã tồn tại. -p giữ thời gian, chủ sở hữu và quyền; -l cho Datanode ghi đĩa trễ và ép hệ số nhân bản 1; -get là tải theo chiều ngược lại.",
+   "src": "slide 2.2 p.16"
+  },
+  {
+   "id": "hdfs-091",
+   "set": 1,
+   "level": 2,
+   "q": "With trash enabled, which option of 'hdfs dfs -rm' deletes a file immediately instead of moving it to trash?",
+   "options": [
+    "-skipTrash",
+    "-f",
+    "-noTrash",
+    "-purge"
+   ],
+   "answer": 0,
+   "explain": "-skipTrash bypasses the .Trash directory; -f only suppresses the error if the file does not exist.",
+   "explain_vi": "-skipTrash bỏ qua thùng rác; -f chỉ để không báo lỗi khi file không tồn tại.",
+   "src": "std: Apache Hadoop docs, FileSystem Shell"
+  },
+  {
+   "id": "hdfs-092",
+   "set": 2,
+   "level": 1,
+   "q": "Which command recursively lists files under /data with human-readable sizes?",
+   "options": [
+    "hdfs dfs -cat -R /data",
+    "hdfs dfs -ls -R -h /data",
+    "hdfs dfsadmin -ls /data",
+    "hdfs dfs -stat -h /data"
+   ],
+   "answer": 1,
+   "explain": "-ls lists; -R recurses into subdirectories and -h formats sizes.",
+   "explain_vi": "-ls liệt kê; -R đệ quy; -h hiển thị kích thước dễ đọc.",
+   "src": "slide 2.2 p.17; std: Apache Hadoop docs, FileSystem Shell"
+  },
+  {
+   "id": "hdfs-093",
+   "set": 3,
+   "level": 1,
+   "q": "Which of the following is NOT listed in the lecture as an HDFS interface besides the command line?",
+   "options": [
+    "Java API",
+    "Thrift API",
+    "ODBC",
+    "FUSE"
+   ],
+   "answer": 2,
+   "explain": "The slide lists Java API, Thrift API, FUSE and WebDAV. ODBC is a database connectivity standard, not an HDFS interface.",
+   "explain_vi": "Slide liệt kê Java API, Thrift API, FUSE, WebDAV. ODBC là chuẩn kết nối CSDL.",
+   "src": "slide 2.2 p.22"
+  },
+  {
+   "id": "hdfs-094",
+   "set": 4,
+   "level": 1,
+   "q": "Which HDFS interface lets you mount HDFS so that ordinary programs can access it like a local directory?",
+   "options": [
+    "Thrift API",
+    "Java API",
+    "Hive JDBC driver",
+    "FUSE"
+   ],
+   "answer": 3,
+   "explain": "FUSE (Filesystem in Userspace) mounts HDFS into the local directory tree so standard tools can use it. The Java and Thrift APIs are programming interfaces, and a JDBC driver is for SQL access, not an HDFS interface from the lecture.",
+   "explain_vi": "FUSE gắn HDFS vào cây thư mục cục bộ để chương trình thường dùng được.",
+   "src": "slide 2.2 p.22"
+  },
+  {
+   "id": "hdfs-095",
+   "set": 5,
+   "level": 1,
+   "q": "What can an administrator do in the NameNode web UI?",
+   "options": [
+    "Edit the contents of individual blocks directly on the DataNodes' disks",
+    "Change the block size of existing files without rewriting any of their data",
+    "View cluster capacity, live and dead DataNodes, and browse the file system",
+    "Rewrite entries of the EditLog in order to undo accidental file deletions"
+   ],
+   "answer": 2,
+   "explain": "The NameNode UI shows cluster summary, DataNode status and a file browser; it does not edit data.",
+   "explain_vi": "Web UI của Namenode cho xem dung lượng, Datanode sống/chết, duyệt file.",
+   "src": "slide 2.2 p.20; p.21"
+  },
+  {
+   "id": "hdfs-096",
+   "set": 6,
+   "level": 1,
+   "q": "Which list contains only HDFS data formats discussed in the lecture?",
+   "options": [
+    "Text, Thrift, Parquet, FsImage, ORC",
+    "Text, SequenceFile, Avro, Parquet, ORC",
+    "CSV, XLSX, Avro, ORC, PDF",
+    "SequenceFile, EditLog, Avro, Parquet, HAR"
+   ],
+   "answer": 1,
+   "explain": "The data-format slide lists Text, Sequence file, Avro, Parquet and Optimized Row Columnar (ORC). FsImage and EditLog are NameNode metadata files.",
+   "explain_vi": "Slide liệt kê Text, SequenceFile, Avro, Parquet, ORC. FsImage, EditLog là file metadata của Namenode.",
+   "src": "slide 2.2 p.23"
+  },
+  {
+   "id": "hdfs-097",
+   "set": 7,
+   "level": 1,
+   "q": "Which is NOT a property of plain text files (CSV, TSV, JSON) in HDFS according to the lecture?",
+   "options": [
+    "Human readable and parsable",
+    "Convenient for exchange between applications or scripts",
+    "Efficient columnar queries with built-in indexes",
+    "No support for block compression"
+   ],
+   "answer": 2,
+   "explain": "Text files are readable and convenient for exchange, but they do not support block compression and are not efficient to query.",
+   "explain_vi": "File text dễ đọc, dễ trao đổi nhưng không nén theo khối và truy vấn kém.",
+   "src": "slide 2.2 p.24"
+  },
+  {
+   "id": "hdfs-098",
+   "set": 8,
+   "level": 1,
+   "q": "A SequenceFile stores:",
+   "options": [
+    "columns of a table, one after another",
+    "JSON documents, each with its own schema",
+    "binary key-value pairs",
+    "images only"
+   ],
+   "answer": 2,
+   "explain": "A SequenceFile is a persistent data structure for binary key-value pairs.",
+   "explain_vi": "SequenceFile lưu cặp khoá–giá trị nhị phân.",
+   "src": "slide 2.2 p.25"
+  },
+  {
+   "id": "hdfs-099",
+   "set": 9,
+   "level": 2,
+   "q": "Which is a typical use of SequenceFiles mentioned in the lecture?",
+   "options": [
+    "Storing nested columns for analytic queries with Dremel encoding",
+    "Human-readable data exchange between scripts and applications",
+    "Passing data between MapReduce jobs and packing many small files",
+    "Indexing stripes with min/max statistics to skip row blocks"
+   ],
+   "answer": 2,
+   "explain": "SequenceFiles are commonly used to transfer data between MapReduce jobs and as an archive to pack small files.",
+   "explain_vi": "SequenceFile dùng truyền dữ liệu giữa các job MapReduce và gói file nhỏ.",
+   "src": "slide 2.2 p.25"
+  },
+  {
+   "id": "hdfs-100",
+   "set": 10,
+   "level": 2,
+   "q": "Which statement about SequenceFile splitting is correct?",
+   "options": [
+    "It is splittable only when it is stored without compression",
+    "It is never splittable, so each file is read by one task only",
+    "It is splittable only at stripe boundaries, like an ORC file",
+    "It stays splittable even when compressed, thanks to sync markers"
+   ],
+   "answer": 3,
+   "explain": "SequenceFiles contain sync markers, so readers can start at any split boundary even with record or block compression.",
+   "explain_vi": "SequenceFile có sync marker nên vẫn chia được khi đã nén.",
+   "src": "slide 2.2 p.25; std: T. White, Hadoop: The Definitive Guide, 4th ed., ch.5"
+  },
+  {
+   "id": "hdfs-101",
+   "set": 1,
+   "level": 1,
+   "q": "Where is the schema of an Avro data file stored?",
+   "options": [
+    "Only in an external Hive metastore",
+    "In every record, as XML",
+    "In the file header, written in JSON",
+    "In the NameNode"
+   ],
+   "answer": 2,
+   "explain": "Avro includes its JSON schema in the file, so any reader can decode the binary records.",
+   "explain_vi": "Schema JSON của Avro nằm ngay trong file.",
+   "src": "slide 2.2 p.26"
+  },
+  {
+   "id": "hdfs-102",
+   "set": 2,
+   "level": 2,
+   "q": "Avro is a ___ format whose main strength is ___.",
+   "options": [
+    "column-based; reading only the columns a query needs",
+    "row-based; human readability",
+    "row-based; a flexible schema stored with the data",
+    "column-based; nested Dremel encoding"
+   ],
+   "answer": 2,
+   "explain": "Avro is row based with a flexible schema (JSON) included in the file. Column projection and Dremel encoding describe Parquet.",
+   "explain_vi": "Avro theo dòng, schema linh hoạt đi kèm file. Đọc theo cột và Dremel là của Parquet.",
+   "src": "slide 2.2 p.26"
+  },
+  {
+   "id": "hdfs-103",
+   "set": 3,
+   "level": 3,
+   "q": "Many producers write event records whose schema gains new optional fields over time, and consumers must still read old files. Which row-oriented format from the lecture is designed for this?",
+   "options": [
+    "SequenceFile",
+    "CSV text",
+    "Avro",
+    "TSV text"
+   ],
+   "answer": 2,
+   "explain": "Avro stores the writer's schema with the data and resolves it against the reader's schema, so fields can be added with defaults. SequenceFile and text have no schema evolution.",
+   "explain_vi": "Avro lưu schema lúc ghi và khớp với schema người đọc, thêm trường có giá trị mặc định được.",
+   "src": "slide 2.2 p.26"
+  },
+  {
+   "id": "hdfs-104",
+   "set": 4,
+   "level": 1,
+   "q": "Which data types does Avro support according to the lecture?",
+   "options": [
+    "Only strings, which are parsed into numbers by the reading application at query time",
+    "Only primitive numeric types such as int, long, float and double, without nesting of any kind",
+    "Only key-value pairs of raw bytes, like a SequenceFile, with no type information",
+    "Primitive types (null, boolean, int, long, ...) and complex types (records, arrays, maps, ...)"
+   ],
+   "answer": 3,
+   "explain": "Avro has primitive types (null, boolean, int, long, float, double, bytes, string) and complex types (records, enums, arrays, maps, unions, fixed).",
+   "explain_vi": "Avro có kiểu nguyên thuỷ và kiểu phức hợp (record, array, map...).",
+   "src": "slide 2.2 p.26"
+  },
+  {
+   "id": "hdfs-105",
+   "set": 5,
+   "level": 2,
+   "q": "In the lecture's sample Avro schema, what does '\"type\": \"record\"' with a list of 'fields' describe?",
+   "options": [
+    "A primitive 64-bit integer type that is used to store timestamps",
+    "A complex type made of named fields, each with its own type",
+    "A map from string keys to values that all share a single type",
+    "An array of strings, with one string stored per tweet in the file"
+   ],
+   "answer": 1,
+   "explain": "A record is a complex type with named fields (username: string, tweet: string, timestamp: long in the example).",
+   "explain_vi": "Record là kiểu phức hợp gồm các trường có tên và kiểu riêng.",
+   "src": "slide 2.2 p.27"
+  },
+  {
+   "id": "hdfs-106",
+   "set": 6,
+   "level": 1,
+   "q": "Parquet is a:",
+   "options": [
+    "column-oriented binary file format",
+    "row-oriented text format",
+    "key-value binary format for MapReduce",
+    "row-based format with a JSON schema per record"
+   ],
+   "answer": 0,
+   "explain": "Parquet is a column-oriented binary format, efficient when only specific columns are queried.",
+   "explain_vi": "Parquet là định dạng nhị phân theo cột.",
+   "src": "slide 2.2 p.28"
+  },
+  {
+   "id": "hdfs-107",
+   "set": 7,
+   "level": 2,
+   "q": "Why is Parquet efficient when a query needs only a few columns of a wide table?",
+   "options": [
+    "Each row is kept on a single line of text, so rows can be skipped quickly",
+    "The whole table is cached in the NameNode's memory for repeated queries",
+    "Rows are sorted by primary key, so a binary search finds the needed rows",
+    "Each column's values are stored together, so only the needed columns are read"
+   ],
+   "answer": 3,
+   "explain": "Columnar layout lets the reader fetch just the column chunks it needs, minimizing disk I/O.",
+   "explain_vi": "Lưu theo cột nên chỉ đọc đúng các cột cần, giảm I/O.",
+   "src": "slide 2.2 p.28"
+  },
+  {
+   "id": "hdfs-108",
+   "set": 8,
+   "level": 1,
+   "q": "Parquet supports nested columns using which encoding?",
+   "options": [
+    "Run-length encoding of the repeated values only",
+    "Base64 encoding of each nested record as one string",
+    "Dremel encoding (repetition and definition levels)",
+    "Huffman coding of the nested field names and values"
+   ],
+   "answer": 2,
+   "explain": "Parquet adopts the record shredding from Google's Dremel paper, using repetition and definition levels.",
+   "explain_vi": "Parquet dùng mã hoá Dremel (mức lặp và mức định nghĩa) cho cột lồng nhau.",
+   "src": "slide 2.2 p.28"
+  },
+  {
+   "id": "hdfs-109",
+   "set": 9,
+   "level": 2,
+   "q": "In Parquet, what is a row group?",
+   "options": [
+    "A single column of the whole file, stored as one contiguous chunk at the end of the file",
+    "A horizontal partition of rows (default 128 MB) that is stored column by column",
+    "A 1 MB unit of encoding and compression inside a column chunk",
+    "The file footer that holds the schema and the statistics of each column"
+   ],
+   "answer": 1,
+   "explain": "A Parquet file is split into row groups; each contains one column chunk per column, and column chunks are split into pages (default 1 MB).",
+   "explain_vi": "Row group là một nhóm dòng (mặc định 128 MB), bên trong lưu theo từng cột.",
+   "src": "slide 2.2 p.29"
+  },
+  {
+   "id": "hdfs-110",
+   "set": 10,
+   "level": 1,
+   "q": "According to the lecture's Parquet configuration table, the default page size is:",
+   "options": [
+    "128 MB",
+    "64 KB",
+    "512 bytes",
+    "1 MB"
+   ],
+   "answer": 3,
+   "explain": "parquet.page.size defaults to 1 MB; parquet.block.size (row group) defaults to 128 MB.",
+   "explain_vi": "parquet.page.size mặc định 1 MB; row group 128 MB.",
+   "src": "slide 2.2 p.29"
+  },
+  {
+   "id": "hdfs-111",
+   "set": 1,
+   "level": 2,
+   "q": "Why does columnar storage usually compress better than row storage?",
+   "options": [
+    "Values in one column share a type and are often similar",
+    "Columnar files are always stored as compressible plain text",
+    "Rows that repeat are deleted from the file during compression",
+    "Columnar formats store fewer values than row formats do"
+   ],
+   "answer": 0,
+   "explain": "Storing similar values together allows effective dictionary, run-length and general compression; Parquet is optimized for high compression and scan efficiency.",
+   "explain_vi": "Giá trị cùng cột cùng kiểu, hay giống nhau nên nén tốt.",
+   "src": "slide 2.2 p.28; p.29"
+  },
+  {
+   "id": "hdfs-112",
+   "set": 2,
+   "level": 1,
+   "q": "What does ORC stand for?",
+   "options": [
+    "Optimized Row Columnar",
+    "Ordered Record Compression",
+    "Object Row Container",
+    "Optimized Relational Cache"
+   ],
+   "answer": 0,
+   "explain": "ORC = Optimized Row Columnar, a successor of RCFile.",
+   "explain_vi": "ORC = Optimized Row Columnar.",
+   "src": "slide 2.2 p.30"
+  },
+  {
+   "id": "hdfs-113",
+   "set": 3,
+   "level": 2,
+   "q": "How does ORC organize data?",
+   "options": [
+    "Each row is stored as a self-describing JSON object that repeats its own field names",
+    "Rows are grouped into stripes; within each stripe, data is stored column by column",
+    "Each column of the table is stored in a separate file in the same directory",
+    "Data is stored as binary key-value pairs separated by periodic sync markers"
+   ],
+   "answer": 1,
+   "explain": "ORC stores collections of rows (stripes), and within a collection the row data is stored in columnar format.",
+   "explain_vi": "ORC gom dòng thành stripe, trong stripe lưu theo cột.",
+   "src": "slide 2.2 p.30"
+  },
+  {
+   "id": "hdfs-114",
+   "set": 4,
+   "level": 2,
+   "q": "Which ORC feature lets a query skip blocks of rows that cannot match its filter?",
+   "options": [
+    "Sync markers written between groups of records in the file",
+    "The JSON schema stored in the header of each file",
+    "Dremel repetition and definition levels for nested columns",
+    "Lightweight indexes with column-level min, max, sum and count"
+   ],
+   "answer": 3,
+   "explain": "ORC stores lightweight indexes with aggregated column values (min, max, sum, count), so irrelevant row blocks can be skipped.",
+   "explain_vi": "Chỉ mục nhẹ với min, max, sum, count cho phép bỏ qua khối dòng không liên quan.",
+   "src": "slide 2.2 p.30"
+  },
+  {
+   "id": "hdfs-115",
+   "set": 5,
+   "level": 1,
+   "q": "ORC evolved from which earlier format, in which every column was compressed individually within a row group?",
+   "options": [
+    "SequenceFile",
+    "RCFile",
+    "Avro",
+    "Parquet"
+   ],
+   "answer": 1,
+   "explain": "The slide presents RCFile as the predecessor: each column compressed within the row group; ORC adds block-mode compression, types and indexes.",
+   "explain_vi": "Tiền thân của ORC là RCFile.",
+   "src": "slide 2.2 p.30"
+  },
+  {
+   "id": "hdfs-116",
+   "set": 6,
+   "level": 3,
+   "q": "A data warehouse table on HDFS has 300 columns; most queries filter on a date column and aggregate 3 numeric columns. Which format is most appropriate?",
+   "options": [
+    "Plain CSV text with one row per line",
+    "SequenceFile of binary key-value pairs",
+    "A columnar format such as Parquet or ORC",
+    "Avro with the schema in the file header"
+   ],
+   "answer": 2,
+   "explain": "Reading 4 of 300 columns favours columnar storage, which reads only the needed columns and can skip row groups/stripes using statistics.",
+   "explain_vi": "Chỉ đọc 4 trên 300 cột thì định dạng cột (Parquet, ORC) là hợp nhất.",
+   "src": "slide 2.2 p.28; p.30"
+  },
+  {
+   "id": "hdfs-117",
+   "set": 7,
+   "level": 3,
+   "q": "A query computes avg(price) WHERE price > 1000 on an ORC file. The index of one stripe says max(price) = 500. What can the reader do with that stripe?",
+   "options": [
+    "Read every row of it to evaluate the price filter",
+    "Skip it entirely without reading its row data",
+    "Convert it to Avro before filtering",
+    "Ask the NameNode for its matching rows"
+   ],
+   "answer": 1,
+   "explain": "No row in a stripe with max 500 can satisfy price > 1000, so the lightweight index lets the reader skip it (predicate push-down).",
+   "explain_vi": "Stripe có max = 500 thì không dòng nào thoả > 1000, bỏ qua luôn.",
+   "src": "slide 2.2 p.30"
+  },
+  {
+   "id": "hdfs-118",
+   "set": 8,
+   "level": 2,
+   "q": "According to the lecture, which limitation distinguishes plain text files (CSV, TSV, JSON records) from SequenceFile, Avro, Parquet and ORC?",
+   "options": [
+    "Text files do not support block compression",
+    "Text files cannot be stored in HDFS directories",
+    "Text files cannot be read by humans or scripts",
+    "Text files cannot hold more than one record each"
+   ],
+   "answer": 0,
+   "explain": "The text-file slide says text formats do not support block compression and are not efficient to query, while SequenceFile, Avro, Parquet and ORC all support compression together with splitting. Text remains human readable and convenient for exchange.",
+   "explain_vi": "Slide về file văn bản ghi rằng chúng không hỗ trợ nén theo khối và truy vấn kém hiệu quả, còn SequenceFile, Avro, Parquet, ORC đều nén được mà vẫn chia nhỏ được. Văn bản vẫn dễ đọc và tiện trao đổi.",
+   "src": "slide 2.2 p.24-30"
+  },
+  {
+   "id": "hdfs-119",
+   "set": 9,
+   "level": 3,
+   "q": "A 10 GB gzip-compressed text file is stored in HDFS with 128 MB blocks. How many map tasks can process it in parallel?",
+   "options": [
+    "80, one for each block of the file",
+    "1, because gzip is not splittable",
+    "10, one for each gigabyte of data",
+    "3, one for each replica of the data"
+   ],
+   "answer": 1,
+   "explain": "The file spans 80 blocks, but a gzip stream cannot be decompressed from the middle, so one task must read it all.",
+   "explain_vi": "File trải 80 khối nhưng gzip không chia được nên chỉ một task đọc.",
+   "src": "std: T. White, Hadoop: The Definitive Guide, 4th ed., ch.5"
+  },
+  {
+   "id": "hdfs-120",
+   "set": 10,
+   "level": 2,
+   "q": "Why does the lecture call text files 'good for the beginning, but not good enough for real life'?",
+   "options": [
+    "They cannot be stored in HDFS at all and must be converted to binary before upload",
+    "They require a separate schema registry before any application is able to read them",
+    "They become splittable only after they are compressed with gzip, which is costly",
+    "They are easy to exchange and read, but lack block compression and are slow to query"
+   ],
+   "answer": 3,
+   "explain": "Text is convenient and human readable, but has no block compression and is slow to query, so binary formats are preferred in production.",
+   "explain_vi": "Text tiện và dễ đọc nhưng không nén theo khối, truy vấn chậm.",
+   "src": "slide 2.2 p.24"
+  },
+  {
+   "id": "hdfs-121",
+   "set": 1,
+   "level": 1,
+   "q": "According to the lecture, each chunk in HDFS is usually replicated on how many different nodes?",
+   "options": [
+    "2",
+    "1",
+    "5",
+    "3"
+   ],
+   "answer": 3,
+   "explain": "The default replication factor is 3 (dfs.replication = 3).",
+   "explain_vi": "Mặc định mỗi khối có 3 bản.",
+   "src": "slide 2.2 p.4"
+  },
+  {
+   "id": "hdfs-122",
+   "set": 2,
+   "level": 1,
+   "q": "Which fault-tolerance mechanism does the lecture list for DataNode failures?",
+   "options": [
+    "Re-replication",
+    "The Secondary NameNode",
+    "Active/Standby NameNodes",
+    "Checkpointing"
+   ],
+   "answer": 0,
+   "explain": "DataNode failures are handled by re-replicating their blocks; the Secondary and Standby NameNodes address NameNode fault tolerance.",
+   "explain_vi": "Datanode hỏng thì chép bù khối; Secondary và Standby là cho Namenode.",
+   "src": "slide 2.2 p.4"
+  },
+  {
+   "id": "hdfs-123",
+   "set": 3,
+   "level": 1,
+   "q": "Which configuration property sets the default replication factor in HDFS?",
+   "options": [
+    "dfs.blocksize",
+    "fs.trash.interval",
+    "dfs.heartbeat.interval",
+    "dfs.replication"
+   ],
+   "answer": 3,
+   "explain": "dfs.replication (default 3) sets the default number of replicas for new files.",
+   "explain_vi": "dfs.replication (mặc định 3) đặt số bản sao mặc định.",
+   "src": "std: Apache Hadoop hdfs-default.xml"
+  },
+  {
+   "id": "hdfs-124",
+   "set": 4,
+   "level": 3,
+   "q": "A cluster has 120 TB of raw disk and uses replication factor 3. Ignoring other overheads, about how much user data can it store?",
+   "options": [
+    "120 TB",
+    "40 TB",
+    "360 TB",
+    "60 TB"
+   ],
+   "answer": 1,
+   "explain": "Each byte is stored three times: 120 TB / 3 = 40 TB usable.",
+   "explain_vi": "Mỗi byte lưu ba lần: 120 / 3 = 40 TB.",
+   "src": "slide 2.2 p.4"
+  },
+  {
+   "id": "hdfs-125",
+   "set": 5,
+   "level": 2,
+   "q": "What does running on 'commodity hardware' imply for the HDFS design?",
+   "options": [
+    "Hardware never fails in practice, so replication can be treated as optional",
+    "Every node needs RAID controllers and redundant power supplies before HDFS can run on it",
+    "Component failures are the norm, so HDFS must detect them and recover automatically",
+    "The NameNode can run on any small machine, since it needs very little memory"
+   ],
+   "answer": 2,
+   "explain": "With thousands of cheap machines some are always failing; detection (heartbeats) and automatic recovery (re-replication) are core goals.",
+   "explain_vi": "Máy rẻ thì hỏng là chuyện thường; HDFS phải tự phát hiện và tự phục hồi.",
+   "src": "slide 2.2 p.3; std: Apache Hadoop docs, HDFS Architecture"
+  },
+  {
+   "id": "hdfs-126",
+   "set": 6,
+   "level": 2,
+   "q": "Which command initializes a brand-new HDFS namespace, and must not be run on a working cluster because it erases the metadata?",
+   "options": [
+    "hdfs datanode -format",
+    "hdfs balancer -format",
+    "hdfs namenode -format",
+    "hdfs dfs -format"
+   ],
+   "answer": 2,
+   "explain": "Formatting the NameNode creates an empty FsImage, losing the existing namespace; it is done once when the cluster is set up.",
+   "explain_vi": "Format Namenode tạo không gian tên rỗng, chỉ làm một lần khi dựng cụm.",
+   "src": "std: Apache Hadoop docs, HDFS Commands Guide"
+  },
+  {
+   "id": "hdfs-127",
+   "set": 7,
+   "level": 3,
+   "q": "When trash is enabled and a file is deleted with 'hdfs dfs -rm', what happens?",
+   "options": [
+    "Its blocks are deleted immediately from all DataNodes, with no way to recover",
+    "It is archived to the Secondary NameNode until the next checkpoint is taken",
+    "It becomes read-only and hidden from listings until an administrator removes it",
+    "It moves to the user's .Trash directory and is purged after fs.trash.interval"
+   ],
+   "answer": 3,
+   "explain": "With fs.trash.interval > 0 (default 0, i.e., disabled), deleted files go to .Trash and are purged after the interval.",
+   "explain_vi": "Bật thùng rác thì file vào .Trash và bị xoá hẳn sau fs.trash.interval (mặc định tắt).",
+   "src": "std: Apache Hadoop docs, FileSystem Shell; std: Apache Hadoop hdfs-default.xml (fs.trash.interval)"
+  },
+  {
+   "id": "hdfs-128",
+   "set": 8,
+   "level": 3,
+   "q": "A client on a machine outside the cluster uploads a 256 MB file with 128 MB blocks and replication 3. How many times does the client itself send each byte over the network?",
+   "options": [
+    "Three times, once for each of the replicas",
+    "Once, to the first DataNode of the pipeline",
+    "Twice, once for each of the two blocks",
+    "Zero times; the NameNode pulls the data"
+   ],
+   "answer": 1,
+   "explain": "The client sends each packet only to the first DataNode; DataNodes forward copies down the pipeline.",
+   "explain_vi": "Client gửi mỗi byte một lần cho Datanode đầu; các Datanode tự chuyền cho nhau.",
+   "src": "slide 2.2 p.12"
+  },
+  {
+   "id": "hdfs-129",
+   "set": 9,
+   "level": 2,
+   "q": "What does decommissioning a DataNode do?",
+   "options": [
+    "It deletes all blocks on the node immediately, and replicas are rebuilt later",
+    "It promotes the node to act as a NameNode for a new federated namespace",
+    "It formats the node's local file system so it can rejoin as an empty node",
+    "It re-replicates the node's blocks to other nodes before the node is removed"
+   ],
+   "answer": 3,
+   "explain": "A node listed in the exclude file is decommissioned: the NameNode copies its blocks elsewhere, then the node can be removed without data loss.",
+   "explain_vi": "Decommission: Namenode chép hết khối của node sang nơi khác rồi mới cho gỡ node.",
+   "src": "std: Apache Hadoop docs, HDFS Commands Guide (dfsadmin -refreshNodes)"
+  },
+  {
+   "id": "hdfs-130",
+   "set": 10,
+   "level": 3,
+   "q": "An HDFS directory owned by alice:analysts has permissions rwxr-x---. What can a member of the analysts group (not alice) do?",
+   "options": [
+    "Create and delete files in the directory, but not list its contents",
+    "List and enter the directory, but not create or delete files in it",
+    "Nothing at all; only alice can read or enter this directory",
+    "Everything that alice can do, because they share the same group"
+   ],
+   "answer": 1,
+   "explain": "Group bits are r-x: read (list) and execute (traverse) but no write. Others (---) have no access.",
+   "explain_vi": "Bit nhóm r-x: liệt kê và đi vào được, không tạo, xoá file được.",
+   "src": "slide 2.2 p.3; std: Apache Hadoop docs, HDFS Permissions Guide"
   }
  ]
 }

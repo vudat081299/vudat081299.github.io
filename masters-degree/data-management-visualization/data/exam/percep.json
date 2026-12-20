@@ -7,65 +7,1441 @@
    "id": "percep-001",
    "set": 1,
    "level": 2,
-   "q": "In the Cleveland–McGill ranking, which task is judged most accurately?",
+   "q": "The lecture notes that \"most continuous variation in stimuli is perceived in discrete steps\". What does this mean for a continuous color ramp?",
    "options": [
-    "Position on a common scale",
-    "Area",
-    "Colour saturation",
-    "Volume"
+    "Viewers can distinguish every single value in the ramp",
+    "Viewers perceive the whole ramp as random visual noise without any order",
+    "Viewers perceive only the two end colors of the ramp",
+    "Viewers can tell apart only a limited number of steps, each over one JND"
    ],
-   "answer": 0,
-   "explain": "Common-scale position is first.",
-   "explain_vi": "Vị trí trên thang chung đứng đầu.",
-   "src": "std: sample data"
+   "answer": 3,
+   "explain": "Because of JND thresholds, nearby values in a smooth ramp look identical; only differences larger than a JND are seen.",
+   "explain_vi": "Người xem chỉ phân biệt được số bậc hữu hạn, mỗi bậc cách nhau ít nhất một JND.",
+   "src": "slide 8 p.13"
   },
   {
    "id": "percep-002",
    "set": 2,
    "level": 3,
-   "q": "Pre-attentive attributes are processed:",
+   "q": "Two gray patches have values (128,128,128) and (144,144,144); another pair has (134,134,134) and (138,138,138). Which pair is easier to tell apart, and why?",
    "options": [
-    "Slowly and serially",
-    "Rapidly, in parallel",
-    "Only after reading",
-    "Only for text"
+    "The second pair, because both of its values are closer to the middle gray level",
+    "The first pair, because its difference is larger relative to the base intensity",
+    "Both pairs equally, because both are shades of gray",
+    "Neither pair, because grays cannot be discriminated"
    ],
    "answer": 1,
-   "explain": "Pre-attentive features pop out in <250 ms.",
-   "explain_vi": "Thuộc tính tiền chú ý xử lý nhanh, song song.",
-   "src": "std: sample data"
+   "explain": "A difference of 16 on a base of about 128 is well above the JND; a difference of 4 on about 134 is near threshold.",
+   "explain_vi": "Cặp đầu: chênh lệch tương đối lớn hơn nên dễ phân biệt.",
+   "src": "slide 8 p.12"
   },
   {
    "id": "percep-003",
    "set": 3,
    "level": 1,
-   "q": "Weber's law says that the noticeable difference between two stimuli is proportional to:",
+   "q": "How does the lecture define graphical perception?",
    "options": [
-    "Their colour",
-    "The magnitude of the stimulus",
-    "Their shape",
-    "The screen size"
+    "The process of choosing colors for a corporate chart style",
+    "The algorithm that renders charts on a screen",
+    "The visual decoding of information encoded on graphs",
+    "The statistical test used to compare two graphs"
    ],
-   "answer": 1,
-   "explain": "Just-noticeable difference grows with magnitude.",
-   "explain_vi": "Ngưỡng nhận biết tỉ lệ với cường độ.",
-   "src": "std: sample data"
+   "answer": 2,
+   "explain": "Graphical perception is the human capacity to visually interpret information on graphs, i.e., decoding what was encoded.",
+   "explain_vi": "Tri giác đồ hoạ là việc giải mã bằng mắt thông tin đã được mã hoá trên biểu đồ.",
+   "src": "slide 8 p.2"
   },
   {
    "id": "percep-004",
    "set": 4,
    "level": 2,
-   "q": "Compared with length, judging area tends to be:",
+   "q": "The lecture writes dp = k dS / S, where S is the physical intensity. What does this imply?",
    "options": [
-    "More accurate",
-    "Less accurate and biased",
-    "Identical",
-    "Impossible"
+    "Perceived change is completely independent of the baseline stimulus intensity",
+    "Perceived change grows with the square of the stimulus",
+    "Perceived change is the same for any absolute change",
+    "Perceived change depends on relative, not absolute, change in the stimulus"
+   ],
+   "answer": 3,
+   "explain": "The perceived change dp is proportional to dS/S, the relative change. (Integrating this gives Fechner's logarithmic law; the constant-ratio JND itself is Weber's law.)",
+   "explain_vi": "Thay đổi cảm nhận phụ thuộc thay đổi tương đối dS/S, không phải tuyệt đối.",
+   "src": "slide 8 p.13"
+  },
+  {
+   "id": "percep-005",
+   "set": 5,
+   "level": 3,
+   "q": "A sound at 10 units must increase by 1 unit to be just noticeable. Under Weber's law, roughly how much must a sound at 50 units increase to be just noticeable?",
+   "options": [
+    "1 unit",
+    "2.5 units",
+    "5 units",
+    "10 units"
+   ],
+   "answer": 2,
+   "explain": "Weber fraction k = 1/10 = 0.1, so the JND at 50 units is 0.1 x 50 = 5 units.",
+   "explain_vi": "Tỉ số Weber 0.1, nên ở mức 50 cần tăng 5 đơn vị.",
+   "src": "slide 8 p.13"
+  },
+  {
+   "id": "percep-006",
+   "set": 6,
+   "level": 2,
+   "q": "In the lecture, what does \"signal detection\" study?",
+   "options": [
+    "How people group elements into patterns",
+    "How people estimate the exact magnitude of a stimulus relative to a reference",
+    "How people remember charts over time",
+    "Whether people can detect the presence of or a difference in a stimulus"
+   ],
+   "answer": 3,
+   "explain": "Signal detection asks whether a stimulus or a difference (e.g., in brightness) is noticed; magnitude estimation asks how large it seems.",
+   "explain_vi": "Phát hiện tín hiệu: người ta có nhận ra kích thích hay sự khác biệt không.",
+   "src": "slide 8 p.8"
+  },
+  {
+   "id": "percep-007",
+   "set": 7,
+   "level": 2,
+   "q": "Which reason for studying graphical perception is given in the lecture?",
+   "options": [
+    "Perception research removes the need for data cleaning",
+    "Perception research shows that tables are always better than charts for any audience",
+    "Perception research makes charts independent of the audience",
+    "Designs that align with natural visual processing reduce the viewer's cognitive load"
+   ],
+   "answer": 3,
+   "explain": "The lecture lists effective communication, faster interpretation and reduced cognitive load as reasons.",
+   "explain_vi": "Thiết kế khớp với cách não xử lý tự nhiên giúp giảm tải nhận thức.",
+   "src": "slide 8 p.4"
+  },
+  {
+   "id": "percep-008",
+   "set": 8,
+   "level": 1,
+   "q": "Weber's law states that the just noticeable difference is what?",
+   "options": [
+    "Proportional to the magnitude of the original stimulus",
+    "Equal to the square of the stimulus",
+    "A fixed absolute amount regardless of the stimulus magnitude",
+    "Inversely proportional to the stimulus"
+   ],
+   "answer": 0,
+   "explain": "Weber's law: delta S / S = k. A larger baseline needs a larger absolute change to be noticed.",
+   "explain_vi": "Định luật Weber: JND tỉ lệ với độ lớn của kích thích ban đầu.",
+   "src": "slide 8 p.13"
+  },
+  {
+   "id": "percep-009",
+   "set": 9,
+   "level": 1,
+   "q": "Complete Tufte's definition: \"Graphical excellence is that which gives to the viewer the greatest number of ideas in the shortest time with the least ink in the ___.\"",
+   "options": [
+    "largest font",
+    "smallest space",
+    "fewest charts",
+    "brightest colors"
    ],
    "answer": 1,
-   "explain": "Area is underestimated; length is judged better.",
-   "explain_vi": "Diện tích khó đánh giá hơn chiều dài.",
-   "src": "std: sample data"
+   "explain": "Tufte (1983): the greatest number of ideas in the shortest time with the least ink in the smallest space.",
+   "explain_vi": "Tufte: nhiều ý nhất, trong thời gian ngắn nhất, ít mực nhất, trên không gian nhỏ nhất.",
+   "src": "slide 8 p.6"
+  },
+  {
+   "id": "percep-010",
+   "set": 10,
+   "level": 1,
+   "q": "Which cognitive abilities does the lecture say are involved in graphical perception?",
+   "options": [
+    "Memorization, mental arithmetic and correct spelling",
+    "Planning, negotiation and persuasion",
+    "Attention, pattern recognition and estimation",
+    "Hearing, touch and smell"
+   ],
+   "answer": 2,
+   "explain": "Graphical perception is a complex process involving attention, pattern recognition and estimation.",
+   "explain_vi": "Gồm chú ý, nhận dạng mẫu và ước lượng.",
+   "src": "slide 8 p.3"
+  },
+  {
+   "id": "percep-011",
+   "set": 1,
+   "level": 1,
+   "q": "Which list matches the topics of the graphical perception lecture?",
+   "options": [
+    "Bar charts, pie charts, line charts, maps, networks, text",
+    "Signal detection, magnitude estimation, pre-attentive processing, multiple encodings, Gestalt grouping, change blindness",
+    "Marks, channels, expressiveness, effectiveness, APT, Tableau",
+    "Data cleaning, data integration, data reduction, data transformation, sampling, discretization, feature engineering"
+   ],
+   "answer": 1,
+   "explain": "The topics slide lists exactly these six perceptual topics.",
+   "explain_vi": "Sáu chủ đề: phát hiện tín hiệu, ước lượng độ lớn, tiền chú ý, nhiều mã hoá, Gestalt, mù thay đổi.",
+   "src": "slide 8 p.7"
+  },
+  {
+   "id": "percep-012",
+   "set": 2,
+   "level": 1,
+   "q": "What is the just noticeable difference (JND)?",
+   "options": [
+    "The minimum change in stimulation that a person can detect 50 percent of the time",
+    "The time needed to notice a change in a scene",
+    "The largest stimulus intensity that a person can perceive without feeling any discomfort",
+    "The average error people make when estimating a quantity"
+   ],
+   "answer": 0,
+   "explain": "The JND, or difference threshold, is the smallest change detectable half of the time.",
+   "explain_vi": "JND là mức thay đổi nhỏ nhất người ta phát hiện được 50% số lần.",
+   "src": "slide 8 p.13"
+  },
+  {
+   "id": "percep-013",
+   "set": 3,
+   "level": 1,
+   "q": "Harrison et al. (2014) ranked visualizations by how well people perceive which property?",
+   "options": [
+    "Correlation",
+    "Text sentiment",
+    "Network centrality",
+    "Color hue"
+   ],
+   "answer": 0,
+   "explain": "Harrison et al. ranked visualizations of correlation using Weber's law, asking which of two charts appeared more highly correlated.",
+   "explain_vi": "Harrison và cộng sự (2014) xếp hạng biểu đồ theo khả năng cảm nhận tương quan.",
+   "src": "slide 8 p.14"
+  },
+  {
+   "id": "percep-014",
+   "set": 4,
+   "level": 2,
+   "q": "If a stimulus has a Stevens exponent less than 1, what happens to its perceived magnitude as intensity grows?",
+   "options": [
+    "It is increasingly underestimated",
+    "It is perceived without bias",
+    "It becomes impossible to perceive",
+    "It is increasingly overestimated"
+   ],
+   "answer": 0,
+   "explain": "With p < 1 the curve bends below the identity line: doubling the stimulus feels like less than double (e.g., area, brightness).",
+   "explain_vi": "Số mũ < 1: càng lớn càng bị đánh giá thấp.",
+   "src": "slide 8 p.23"
+  },
+  {
+   "id": "percep-015",
+   "set": 5,
+   "level": 2,
+   "q": "What was the main finding of Harrison et al. (2014) about perceiving correlation?",
+   "options": [
+    "Correlation perception follows Weber's law, with precision differing by chart type",
+    "Correlation is perceived equally well in all chart types tested",
+    "Correlation perception follows Stevens' law with exponent 3.5",
+    "Correlation can only be perceived when the numeric r values are printed on each chart"
+   ],
+   "answer": 0,
+   "explain": "They found that just noticeable differences in correlation follow Weber's law and used them to rank visualizations (scatterplots and parallel coordinates performed well for some correlations).",
+   "explain_vi": "Cảm nhận tương quan tuân định luật Weber và độ chính xác khác nhau theo loại biểu đồ.",
+   "src": "std: Harrison, Yang, Franconeri, Chang (2014) Ranking Visualizations of Correlation Using Weber's Law"
+  },
+  {
+   "id": "percep-016",
+   "set": 6,
+   "level": 3,
+   "q": "A bubble chart scales circle area linearly with sales. Company A's sales are four times company B's. How will viewers most likely perceive A relative to B?",
+   "options": [
+    "More than four times as large, because area is overestimated",
+    "Exactly four times as large, because area is perceived linearly",
+    "Less than four times as large, because area is underestimated",
+    "Sixteen times as large, because area grows with the square"
+   ],
+   "answer": 2,
+   "explain": "With exponent about 0.7, 4^0.7 is about 2.6, so the larger bubble looks only about 2.6 times as big.",
+   "explain_vi": "Với số mũ 0.7, 4^0.7 ≈ 2.6: người xem thấy A chỉ lớn hơn khoảng 2.6 lần.",
+   "src": "slide 8 p.21"
+  },
+  {
+   "id": "percep-017",
+   "set": 7,
+   "level": 3,
+   "q": "A designer must encode a quantity so that perceived differences are as unbiased as possible. Based on Stevens' power law, which channel is best?",
+   "options": [
+    "Saturation",
+    "Brightness",
+    "Length",
+    "Area"
+   ],
+   "answer": 2,
+   "explain": "Length has an exponent near 1, so perception is roughly proportional; area and brightness are underestimated and saturation is overestimated.",
+   "explain_vi": "Độ dài (số mũ ≈ 1) ít thiên lệch nhất.",
+   "src": "slide 8 p.22"
+  },
+  {
+   "id": "percep-018",
+   "set": 8,
+   "level": 2,
+   "q": "The lecture warns that Stevens' power law \"predicts bias, not necessarily accuracy\". What does this mean?",
+   "options": [
+    "It applies only to auditory stimuli such as loudness",
+    "It shows that all magnitude judgments are random guesses",
+    "It describes systematic over- or underestimation, not judgment precision",
+    "It proves that human perception of magnitude is always accurate and unbiased"
+   ],
+   "answer": 2,
+   "explain": "The exponent predicts the direction of systematic error (bias); people may still be imprecise even for a channel with p near 1.",
+   "explain_vi": "Định luật dự đoán độ lệch có hệ thống, không phải độ chính xác của từng lần đánh giá.",
+   "src": "slide 8 p.22"
+  },
+  {
+   "id": "percep-019",
+   "set": 9,
+   "level": 1,
+   "q": "According to the lecture's chart (after Munzner), what is the Stevens exponent for area?",
+   "options": [
+    "About 0.5",
+    "About 0.7",
+    "About 1.0",
+    "About 1.7"
+   ],
+   "answer": 1,
+   "explain": "Area has an exponent of about 0.7, so larger areas are underestimated.",
+   "explain_vi": "Số mũ của diện tích khoảng 0.7.",
+   "src": "slide 8 p.22"
+  },
+  {
+   "id": "percep-020",
+   "set": 10,
+   "level": 1,
+   "q": "Stevens' power law has which form, where S is perceived sensation and I is physical intensity?",
+   "options": [
+    "S = p ln I",
+    "S = I^p",
+    "S = p + I",
+    "S = I / p"
+   ],
+   "answer": 1,
+   "explain": "Stevens' power law: perceived sensation equals intensity raised to an empirically determined exponent p.",
+   "explain_vi": "Định luật lũy thừa Stevens: S = I^p.",
+   "src": "slide 8 p.22"
+  },
+  {
+   "id": "percep-021",
+   "set": 1,
+   "level": 1,
+   "q": "In Stevens' power law, how is the exponent p obtained?",
+   "options": [
+    "From the number of data points in the chart",
+    "Empirically, from experiments for each kind of stimulus",
+    "From a fixed constant equal to 1 for all stimuli",
+    "From the screen resolution"
+   ],
+   "answer": 1,
+   "explain": "The exponent is measured empirically and differs by stimulus (length about 1, area about 0.7, electric shock about 3.5).",
+   "explain_vi": "Số mũ p được xác định bằng thực nghiệm cho từng loại kích thích.",
+   "src": "slide 8 p.22"
+  },
+  {
+   "id": "percep-022",
+   "set": 2,
+   "level": 1,
+   "q": "In the lecture's Stevens' power law chart, which stimulus has the largest exponent?",
+   "options": [
+    "Color saturation",
+    "Brightness of light",
+    "Electric shock",
+    "Length of a line"
+   ],
+   "answer": 2,
+   "explain": "Electric shock has an exponent of about 3.5, the steepest curve on the chart.",
+   "explain_vi": "Sốc điện có số mũ lớn nhất (khoảng 3.5).",
+   "src": "slide 8 p.23"
+  },
+  {
+   "id": "percep-023",
+   "set": 3,
+   "level": 1,
+   "q": "According to the Stevens' power law chart in the lecture, what is the exponent for perceived length?",
+   "options": [
+    "About 0.5",
+    "About 0.7",
+    "About 1",
+    "About 1.7"
+   ],
+   "answer": 2,
+   "explain": "Length has an exponent close to 1, so perceived length is nearly proportional to actual length (unbiased).",
+   "explain_vi": "Số mũ của độ dài xấp xỉ 1.",
+   "src": "slide 8 p.22"
+  },
+  {
+   "id": "percep-024",
+   "set": 4,
+   "level": 2,
+   "q": "What was the result of Cleveland and McGill's comparison of position and length judgments?",
+   "options": [
+    "Length was judged more accurately than position",
+    "Neither could be judged better than chance",
+    "Position along a common scale was judged more accurately than length",
+    "Both were judged with identical accuracy across all five of the chart types"
+   ],
+   "answer": 2,
+   "explain": "Judgments of position along a common scale had the lowest errors; length judgments (stacked segments) were less accurate.",
+   "explain_vi": "So sánh vị trí trên thang chung chính xác hơn so sánh độ dài.",
+   "src": "slide 8 p.26"
+  },
+  {
+   "id": "percep-025",
+   "set": 5,
+   "level": 2,
+   "q": "Which stimulus in the lecture's chart is overestimated because its exponent is greater than 1?",
+   "options": [
+    "Color saturation (exponent about 1.7)",
+    "Length (exponent about 1)",
+    "Brightness of a light patch (exponent about 0.5)",
+    "Area (exponent about 0.7)"
+   ],
+   "answer": 0,
+   "explain": "Saturation (1.7) and electric shock (3.5) have exponents above 1, so they are overestimated. Length is unbiased; area and brightness are underestimated.",
+   "explain_vi": "Độ bão hoà màu (1.7) có số mũ > 1 nên bị đánh giá cao.",
+   "src": "slide 8 p.23"
+  },
+  {
+   "id": "percep-026",
+   "set": 6,
+   "level": 2,
+   "q": "According to the lecture's chart, what is the approximate Stevens exponent for brightness?",
+   "options": [
+    "0.5",
+    "1.0",
+    "1.7",
+    "3.5"
+   ],
+   "answer": 0,
+   "explain": "The chart from Munzner gives brightness about 0.5 (Stevens reported 0.33 to 0.5 depending on viewing conditions), so brightness differences are strongly underestimated.",
+   "explain_vi": "Theo biểu đồ trong slide, số mũ của độ sáng khoảng 0.5.",
+   "src": "slide 8 p.22"
+  },
+  {
+   "id": "percep-027",
+   "set": 7,
+   "level": 2,
+   "q": "In the Harrison et al. experiment, people compared two scatterplots with r = 0.7 and r = 0.6, and later with r = 0.7 and r = 0.65. What does the harder second case illustrate?",
+   "options": [
+    "People cannot perceive correlation in scatterplots at all",
+    "Correlation differences have a JND: smaller gaps are harder to detect",
+    "Correlation is perceived exactly, whatever the size of the gap",
+    "Higher correlations are always perceived as lower than they really are"
+   ],
+   "answer": 1,
+   "explain": "Harrison et al. modeled correlation perception with Weber's law; the 0.05 difference is closer to the JND than 0.1.",
+   "explain_vi": "Chênh lệch tương quan nhỏ hơn khó nhận ra hơn: tuân theo JND.",
+   "src": "slide 8 p.15"
+  },
+  {
+   "id": "percep-028",
+   "set": 8,
+   "level": 1,
+   "q": "Why do cartographers use apparent magnitude scaling for proportional circles?",
+   "options": [
+    "To save space on the map",
+    "To compensate for people underestimating area",
+    "To reduce the number of colors needed",
+    "To make all circles on the map roughly the same size"
+   ],
+   "answer": 1,
+   "explain": "Since area is underestimated, apparent (Flannery) scaling enlarges large circles so they look proportionally correct.",
+   "explain_vi": "Để bù cho việc người xem đánh giá thấp diện tích.",
+   "src": "slide 8 p.24"
+  },
+  {
+   "id": "percep-029",
+   "set": 9,
+   "level": 1,
+   "q": "What does magnitude estimation, as a topic in the lecture, study?",
+   "options": [
+    "How people judge how large a stimulus is compared with another",
+    "Whether people notice changes between two scenes",
+    "Whether people can detect any stimulus at all against a background",
+    "How people group elements in a display"
+   ],
+   "answer": 0,
+   "explain": "Magnitude estimation is about perceived size or intensity (e.g., 'B is how many times A?'), modeled by Stevens' power law.",
+   "explain_vi": "Ước lượng độ lớn: người ta đánh giá một kích thích lớn bao nhiêu so với cái khác.",
+   "src": "slide 8 p.18"
+  },
+  {
+   "id": "percep-030",
+   "set": 10,
+   "level": 2,
+   "q": "Compared with circles drawn by absolute scaling, how do circles drawn by apparent (Flannery) scaling differ?",
+   "options": [
+    "Larger values are drawn relatively smaller to save space on the map",
+    "Larger values are drawn relatively bigger so perceived ratios look right",
+    "All circles get the same radius and differ only in their colors",
+    "Circles are replaced by squares that have exactly the same area"
+   ],
+   "answer": 1,
+   "explain": "Apparent scaling inflates larger symbols beyond strict area proportionality to counter underestimation (in the lecture's figure the 1200 circle is noticeably bigger).",
+   "explain_vi": "Giá trị lớn được vẽ to hơn để tỉ lệ cảm nhận đúng.",
+   "src": "slide 8 p.24"
+  },
+  {
+   "id": "percep-031",
+   "set": 1,
+   "level": 1,
+   "q": "In Cleveland and McGill's 1984 experiments, what were participants asked to judge?",
+   "options": [
+    "Which of two charts looked more attractive",
+    "How many data points were drawn in each of the charts",
+    "Which color was brighter",
+    "What percentage the smaller marked value was of the larger"
+   ],
+   "answer": 3,
+   "explain": "Participants estimated the ratio (percentage) of a smaller marked value to a larger one in different chart types.",
+   "explain_vi": "Người tham gia ước lượng giá trị nhỏ bằng bao nhiêu phần trăm giá trị lớn.",
+   "src": "slide 8 p.25"
+  },
+  {
+   "id": "percep-032",
+   "set": 2,
+   "level": 2,
+   "q": "In Cleveland and McGill's bar chart types, types 1 to 3 required comparing positions along a common scale. What did types 4 and 5 require?",
+   "options": [
+    "Comparing lengths (segments without a common baseline)",
+    "Comparing areas (sizes of the stacked segments)",
+    "Comparing colors (shading of the stacked segments)",
+    "Comparing angles (slopes of the stacked segments)"
+   ],
+   "answer": 0,
+   "explain": "Types 4 and 5 compare stacked segments that do not share a baseline, so judgments rely on length.",
+   "explain_vi": "Loại 4 và 5 buộc so sánh độ dài (đoạn không chung đường gốc).",
+   "src": "slide 8 p.26"
+  },
+  {
+   "id": "percep-033",
+   "set": 3,
+   "level": 3,
+   "q": "The lecture's slide on apparent magnitude scaling shows a multiplier \"x 1/0.7\" next to the area exponent. What is the idea behind it?",
+   "options": [
+    "Inflate symbol size by an exponent of about 1/0.7 to cancel the bias",
+    "Use 70 percent transparency so overlapping circles are visible",
+    "Draw circles with radius proportional to 0.7 times the value",
+    "Shrink every circle by 70 percent to reduce clutter"
+   ],
+   "answer": 0,
+   "explain": "If perceived area is about (area)^0.7, inflating the drawn size by an exponent of about 1/0.7 cancels the bias. Flannery's empirically fitted correction is somewhat milder than this simple rule.",
+   "explain_vi": "Ý tưởng: nâng số mũ khi vẽ (khoảng 1/0.7) để triệt tiêu số mũ cảm nhận 0.7.",
+   "src": "slide 8 p.24"
+  },
+  {
+   "id": "percep-034",
+   "set": 4,
+   "level": 1,
+   "q": "What is pre-attentive processing?",
+   "options": [
+    "Memorizing a whole chart in detail before starting to analyze it",
+    "Reading the legend carefully before looking at any of the data",
+    "The low-level visual system's effortless detection of basic features",
+    "Careful, serial search through every single item in a display"
+   ],
+   "answer": 2,
+   "explain": "Pre-attentive processing detects basic features such as color or orientation rapidly and without focused attention.",
+   "explain_vi": "Xử lý tiền chú ý: hệ thị giác cấp thấp nhận ra một số đặc trưng cơ bản mà không cần nỗ lực.",
+   "src": "slide 8 p.31"
+  },
+  {
+   "id": "percep-035",
+   "set": 5,
+   "level": 2,
+   "q": "In Munzner's effectiveness ranking for quantities, which channel ranks just below position on a common scale?",
+   "options": [
+    "Tilt/angle",
+    "Position on unaligned scale",
+    "Length (1D size)",
+    "Color luminance (lightness)"
+   ],
+   "answer": 1,
+   "explain": "Order: position common scale, position unaligned scale, length, tilt/angle, area, depth, luminance and saturation, curvature and volume.",
+   "explain_vi": "Ngay sau vị trí trên thang chung là vị trí trên thang không thẳng hàng.",
+   "src": "slide 8 p.28"
+  },
+  {
+   "id": "percep-036",
+   "set": 6,
+   "level": 1,
+   "q": "In the effectiveness ranking for comparing numerical quantities (Munzner 2014), which channel is best?",
+   "options": [
+    "Position on common scale",
+    "Area (2D size)",
+    "Color luminance (lightness)",
+    "Length (1D size)"
+   ],
+   "answer": 0,
+   "explain": "Position on a common scale is at the top, followed by position on unaligned scale, length, angle, area...",
+   "explain_vi": "Tốt nhất để so sánh số lượng: vị trí trên thang chung.",
+   "src": "slide 8 p.28"
+  },
+  {
+   "id": "percep-037",
+   "set": 7,
+   "level": 2,
+   "q": "Which pair of channels does Munzner's ranking mark as roughly the same effectiveness for quantities?",
+   "options": [
+    "Area (2D size) and depth (3D position)",
+    "Position and length (1D size)",
+    "Length (1D size) and tilt/angle",
+    "Color luminance and color saturation"
+   ],
+   "answer": 3,
+   "explain": "Munzner brackets luminance with saturation, and curvature with volume, as roughly equal.",
+   "explain_vi": "Độ sáng và độ bão hoà màu được xếp ngang nhau.",
+   "src": "slide 8 p.28"
+  },
+  {
+   "id": "percep-038",
+   "set": 8,
+   "level": 3,
+   "q": "The lecture shows a pie chart and a bar chart of the same eight values and asks which segment is the third largest. Why is the bar chart easier?",
+   "options": [
+    "Pie slices are sorted alphabetically, not by size, so ranking is impossible",
+    "Pie charts cannot show as many as eight categories",
+    "Bars use position on a common baseline, judged more accurately than angle",
+    "Bars use more distinct colors than the pie slices"
+   ],
+   "answer": 2,
+   "explain": "Ranking puts aligned position and length above angle and area; close values are hard to rank in a pie but easy in bars.",
+   "explain_vi": "Cột dùng vị trí/độ dài trên đường gốc chung, chính xác hơn góc hay diện tích.",
+   "src": "slide 8 p.27"
+  },
+  {
+   "id": "percep-039",
+   "set": 9,
+   "level": 3,
+   "q": "A report compares sales of product A across regions using a stacked bar chart where A is the middle segment. Readers struggle. Which redesign best follows Cleveland and McGill?",
+   "options": [
+    "Replace the stacked bars with pie charts per region",
+    "Add 3D depth and shading to the stacked bars so segments look more distinct",
+    "Color product A with a more saturated hue",
+    "Plot product A in its own chart so its bars share a common baseline"
+   ],
+   "answer": 3,
+   "explain": "Middle stacked segments lack a common baseline, forcing length judgments; giving them a common scale allows position judgments, the most accurate.",
+   "explain_vi": "Tách A ra biểu đồ riêng có đường gốc chung để dùng phán đoán vị trí.",
+   "src": "slide 8 p.26"
+  },
+  {
+   "id": "percep-040",
+   "set": 10,
+   "level": 2,
+   "q": "Which ordering of elementary perceptual tasks matches Cleveland and McGill (1984), from most to least accurate?",
+   "options": [
+    "Position on common scale > length > area > shading/color saturation",
+    "Area > tilt/angle > position on common scale > volume/curvature",
+    "Shading/color saturation > area > length > position on common scale",
+    "Length > position on common scale > shading/saturation > area"
+   ],
+   "answer": 0,
+   "explain": "Their ranking: position common scale; position non-aligned; length, direction, angle; area; volume, curvature; shading, color saturation.",
+   "explain_vi": "Thứ tự Cleveland & McGill: vị trí thang chung > độ dài > diện tích > tô bóng/độ bão hoà.",
+   "src": "std: Cleveland & McGill (1984) JASA"
+  },
+  {
+   "id": "percep-041",
+   "set": 1,
+   "level": 1,
+   "q": "The ranking chart on the slide is described as applying to which task?",
+   "options": [
+    "Comparing numerical quantities",
+    "Detecting motion",
+    "Distinguishing nominal categories",
+    "Reading text labels"
+   ],
+   "answer": 0,
+   "explain": "The slide states the effectiveness ranking is for comparing numerical quantities (magnitude channels).",
+   "explain_vi": "Bảng xếp hạng áp dụng cho việc so sánh các đại lượng số.",
+   "src": "slide 8 p.28"
+  },
+  {
+   "id": "percep-042",
+   "set": 2,
+   "level": 1,
+   "q": "In Munzner's effectiveness ranking for comparing quantities, which channel is among the least effective?",
+   "options": [
+    "Position on unaligned scale",
+    "Length (1D size)",
+    "Volume (3D size)",
+    "Tilt/angle"
+   ],
+   "answer": 2,
+   "explain": "Volume and curvature are at the bottom of the ranking.",
+   "explain_vi": "Thể tích nằm cuối bảng xếp hạng.",
+   "src": "slide 8 p.28"
+  },
+  {
+   "id": "percep-043",
+   "set": 3,
+   "level": 2,
+   "q": "The lecture asks \"How many 3's?\" in a block of digits. Why does coloring the 3's red make the task easy?",
+   "options": [
+    "Color reduces the number of digits shown on the page",
+    "Color changes the perceived shape of the digits so they are read faster",
+    "A unique color makes the 3's pop out, so no serial search is needed",
+    "Red digits are always read first, from left to right"
+   ],
+   "answer": 2,
+   "explain": "Without color, people must scan each digit serially; with a unique hue the 3's are detected in parallel (pop-out).",
+   "explain_vi": "Màu riêng làm số 3 nổi bật tiền chú ý, không cần dò từng số.",
+   "src": "slide 8 p.30"
+  },
+  {
+   "id": "percep-044",
+   "set": 4,
+   "level": 1,
+   "q": "What causes a target to \"pop out\" of a display?",
+   "options": [
+    "Being placed at the center of the display",
+    "Sharing color and shape with all other items",
+    "Being described explicitly in the chart title or in the caption",
+    "A unique visual property that the distractors do not have"
+   ],
+   "answer": 3,
+   "explain": "Pop-out happens when the target differs from distractors in a single pre-attentive feature such as color or shape.",
+   "explain_vi": "Mục tiêu nổi bật khi có một thuộc tính thị giác riêng mà các phần tử khác không có.",
+   "src": "slide 8 p.32"
+  },
+  {
+   "id": "percep-045",
+   "set": 5,
+   "level": 1,
+   "q": "Which of these is listed among pre-attentive visual features in Healey's list?",
+   "options": [
+    "Font family name",
+    "Word meaning",
+    "Numeric value of a label",
+    "Line orientation"
+   ],
+   "answer": 3,
+   "explain": "Healey's partial list includes orientation, length/width, size, 3D depth cues, density/contrast, velocity and direction of motion, and flicker.",
+   "explain_vi": "Hướng đường là đặc trưng tiền chú ý.",
+   "src": "slide 8 p.34"
+  },
+  {
+   "id": "percep-046",
+   "set": 6,
+   "level": 1,
+   "q": "How does the lecture characterize feature search?",
+   "options": [
+    "Fast only when there are fewer than three items in the whole display",
+    "Slow, serial, effortful; needs attention",
+    "Impossible without color",
+    "Fast, parallel, pre-attentive, effortless; the target pops out"
+   ],
+   "answer": 3,
+   "explain": "Feature search finds a target defined by one unique feature in parallel; conjunction search is slow and serial.",
+   "explain_vi": "Tìm theo một đặc trưng: nhanh, song song, tiền chú ý, nổi bật.",
+   "src": "slide 8 p.37"
+  },
+  {
+   "id": "percep-047",
+   "set": 7,
+   "level": 1,
+   "q": "How does the lecture characterize conjunction search?",
+   "options": [
+    "Fast, parallel and effortless",
+    "Slow, serial, effortful; needs attention and does not pop out",
+    "Faster than feature search, especially for very large displays",
+    "Pre-attentive whenever color is used"
+   ],
+   "answer": 1,
+   "explain": "When a target is defined by a combination of features each shared with distractors, search is serial and slow.",
+   "explain_vi": "Tìm theo tổ hợp đặc trưng: chậm, tuần tự, cần chú ý.",
+   "src": "slide 8 p.37"
+  },
+  {
+   "id": "percep-048",
+   "set": 8,
+   "level": 2,
+   "q": "Why can a red circle among red squares and blue circles normally NOT be found pre-attentively?",
+   "options": [
+    "Circular shapes can never be detected pre-attentively",
+    "There are too few distractors for pop-out to occur",
+    "It has no unique feature: its color and shape both occur among distractors",
+    "The color red can never be detected pre-attentively in any display"
+   ],
+   "answer": 2,
+   "explain": "The target is a conjunction of red and circle; each feature alone is shared with distractors, so serial search is needed.",
+   "explain_vi": "Mục tiêu không có đặc trưng riêng: màu và hình đều trùng với phần tử nhiễu.",
+   "src": "slide 8 p.36"
+  },
+  {
+   "id": "percep-049",
+   "set": 9,
+   "level": 2,
+   "q": "In the \"double feature search\" panel, the target is a red vertical line among blue horizontal lines. Why is it easy to find?",
+   "options": [
+    "It is a conjunction target that needs serial search",
+    "It differs from all distractors in both color and orientation, so it pops out",
+    "It is placed in the top-left corner",
+    "It is drawn larger and thicker than all the other lines in the panel"
+   ],
+   "answer": 1,
+   "explain": "Unlike a conjunction target, it has unique features (red, vertical) not shared by any distractor; redundant unique features make pop-out easy.",
+   "explain_vi": "Mục tiêu khác mọi phần tử nhiễu ở cả màu và hướng nên nổi bật.",
+   "src": "slide 8 p.37"
+  },
+  {
+   "id": "percep-050",
+   "set": 10,
+   "level": 3,
+   "q": "On a scatterplot of 2,000 grey points, an analyst wants the 5 points of a selected customer to be found instantly. Which encoding is best?",
+   "options": [
+    "Label the 5 points with small text",
+    "Draw the 5 points in a single bright, unique hue",
+    "Draw the 5 points as red squares while other points include red circles and grey squares",
+    "Draw the 5 points with a slightly different grey"
+   ],
+   "answer": 1,
+   "explain": "A unique pre-attentive feature (a distinct hue) makes the targets pop out. Conjunctions, text labels and sub-JND differences require serial search.",
+   "explain_vi": "Dùng một màu nổi bật riêng cho 5 điểm để chúng nổi lên ngay.",
+   "src": "slide 8 p.32"
+  },
+  {
+   "id": "percep-051",
+   "set": 1,
+   "level": 3,
+   "q": "A monitoring dashboard highlights critical servers as \"red and large\", but other servers are either red and small or grey and large. Why do operators find critical servers slowly?",
+   "options": [
+    "Critical servers form a conjunction target with no unique feature",
+    "Large marks are never detected pre-attentively",
+    "Dashboards cannot use more than two colors without confusing the operators",
+    "Red is not a pre-attentive feature"
+   ],
+   "answer": 0,
+   "explain": "Each feature of the target (red, large) is shared by some distractors, so detection requires serial conjunction search. Giving the target a unique feature fixes it.",
+   "explain_vi": "Mục tiêu là tổ hợp đặc trưng, không có đặc trưng riêng nên phải dò tuần tự.",
+   "src": "slide 8 p.36"
+  },
+  {
+   "id": "percep-052",
+   "set": 2,
+   "level": 2,
+   "q": "Roughly how fast are pre-attentive tasks typically performed?",
+   "options": [
+    "Only after reading all labels",
+    "In about 1 minute",
+    "In about 2 to 5 seconds of focused visual search",
+    "In less than about 200 to 250 milliseconds"
+   ],
+   "answer": 3,
+   "explain": "Healey defines pre-attentive tasks as those completed in under 200-250 ms, too fast for eye movements to scan the scene.",
+   "explain_vi": "Tác vụ tiền chú ý hoàn tất trong khoảng dưới 200-250 ms.",
+   "src": "std: Healey & Enns (2012) Attention and Visual Memory in Visualization"
+  },
+  {
+   "id": "percep-053",
+   "set": 3,
+   "level": 3,
+   "q": "Which encoding of an alert would be most likely to be noticed pre-attentively in a dense, static grid of numbers?",
+   "options": [
+    "Writing \"ALERT\" in the same font and color",
+    "Moving the alert to the last row",
+    "Making the alert cell flicker",
+    "Using a slightly different font"
+   ],
+   "answer": 2,
+   "explain": "Flicker is a pre-attentive feature in Healey's list; the other options require reading or scanning.",
+   "explain_vi": "Nhấp nháy là đặc trưng tiền chú ý, dễ được nhận ra ngay.",
+   "src": "slide 8 p.34"
+  },
+  {
+   "id": "percep-054",
+   "set": 4,
+   "level": 3,
+   "q": "A scatterplot encodes region with shape and an unrelated product line with lightness; users only need region. Which effect may slow them?",
+   "options": [
+    "Pre-attentive pop-out of the shapes",
+    "Filtering interference from the varying lightness",
+    "Weber's law applied to the size of the shape symbols",
+    "Redundancy gain from the varying shapes"
+   ],
+   "answer": 1,
+   "explain": "Lightness varies orthogonally to shape; the lecture's data show orthogonal lightness slows shape classification.",
+   "explain_vi": "Độ sáng thay đổi trực giao làm chậm việc phân loại theo hình dạng.",
+   "src": "slide 8 p.41"
+  },
+  {
+   "id": "percep-055",
+   "set": 5,
+   "level": 1,
+   "q": "In speeded classification, what is redundancy gain?",
+   "options": [
+    "Difficulty in ignoring one dimension while attending to the other one",
+    "Loss of accuracy when too many different colors are used in one chart",
+    "A slowdown caused by adding more data points",
+    "Faster reading of one dimension when the other carries the same information"
+   ],
+   "answer": 3,
+   "explain": "Redundancy gain: when two dimensions co-vary (e.g., all circles are white), classification is faster.",
+   "explain_vi": "Lợi ích dư thừa: đọc một chiều nhanh hơn khi chiều kia mang cùng thông tin.",
+   "src": "slide 8 p.43"
+  },
+  {
+   "id": "percep-056",
+   "set": 6,
+   "level": 1,
+   "q": "In speeded classification, what is filtering interference?",
+   "options": [
+    "Faster classification because the second dimension is redundant",
+    "Difficulty in ignoring one dimension while attending to the other",
+    "Loss of data rows when a filter is applied to a database table",
+    "A pre-attentive pop-out effect caused by flickering marks"
+   ],
+   "answer": 1,
+   "explain": "Filtering interference occurs when an irrelevant dimension varies independently (orthogonally) and slows judgments of the relevant one.",
+   "explain_vi": "Nhiễu lọc: khó bỏ qua một chiều khi đang chú ý chiều kia.",
+   "src": "slide 8 p.43"
+  },
+  {
+   "id": "percep-057",
+   "set": 7,
+   "level": 2,
+   "q": "In the \"redundant\" condition of the shape-and-lightness experiment, how are the two dimensions arranged?",
+   "options": [
+    "Only shape varies while lightness is held constant for all items",
+    "Shape and lightness vary independently of each other",
+    "Each shape always has its own lightness, e.g., all circles are white",
+    "Only lightness varies while shape is held constant"
+   ],
+   "answer": 2,
+   "explain": "Redundant encoding: both dimensions carry the same information. Orthogonal encoding: they vary independently. One-dimensional: only one varies.",
+   "explain_vi": "Điều kiện dư thừa: mỗi hình luôn đi với một độ sáng.",
+   "src": "slide 8 p.40"
+  },
+  {
+   "id": "percep-058",
+   "set": 8,
+   "level": 2,
+   "q": "In the lecture's speeded-classification results, what happened when classifying by lightness?",
+   "options": [
+    "Response times were much slower in the redundant condition",
+    "Lightness could not be classified at all",
+    "Response times stayed about the same in all three conditions",
+    "Response times were much faster in the orthogonal condition than in the others"
+   ],
+   "answer": 2,
+   "explain": "The chart labels lightness 'stable': shape variation hardly affected lightness classification.",
+   "explain_vi": "Phân loại theo độ sáng: thời gian gần như không đổi (ổn định).",
+   "src": "slide 8 p.44"
+  },
+  {
+   "id": "percep-059",
+   "set": 9,
+   "level": 2,
+   "q": "In the lecture's speeded-classification results, what happened when classifying by shape?",
+   "options": [
+    "Redundant lightness slowed it down the most, and orthogonal had no effect",
+    "It was unaffected by lightness in every condition",
+    "Orthogonal lightness sped it up the most",
+    "Redundant lightness sped it up, and orthogonal lightness slowed it down"
+   ],
+   "answer": 3,
+   "explain": "For shape, R was faster than 1 (redundancy gain) and O was slower than 1 (filtering interference).",
+   "explain_vi": "Phân loại theo hình dạng: dư thừa giúp nhanh hơn, trực giao làm chậm hơn.",
+   "src": "slide 8 p.44"
+  },
+  {
+   "id": "percep-060",
+   "set": 10,
+   "level": 3,
+   "q": "From the speeded-classification results, what is a practical lesson for chart design?",
+   "options": [
+    "Redundant channels can speed reading; an irrelevant varying channel can interfere",
+    "Never use more than one visual channel in any chart",
+    "Interference only happens when color hue is one of the two visual channels involved",
+    "Shape always dominates lightness, so use shape for everything"
+   ],
+   "answer": 0,
+   "explain": "The take-away: be aware of interference and redundancy of multiple features.",
+   "explain_vi": "Mã hoá dư thừa giúp đọc nhanh, nhưng kênh không liên quan thay đổi có thể gây nhiễu.",
+   "src": "slide 8 p.44"
+  },
+  {
+   "id": "percep-061",
+   "set": 1,
+   "level": 3,
+   "q": "A map uses both a red color and a triangle symbol for every hospital, and a blue circle for every school. Which effect should make classification easier?",
+   "options": [
+    "Apparent magnitude scaling",
+    "Filtering interference",
+    "Redundancy gain",
+    "Change blindness"
+   ],
+   "answer": 2,
+   "explain": "Color and shape carry the same information (redundant encoding), which speeds classification.",
+   "explain_vi": "Màu và hình mang cùng thông tin: lợi ích dư thừa.",
+   "src": "slide 8 p.40"
+  },
+  {
+   "id": "percep-062",
+   "set": 2,
+   "level": 2,
+   "q": "Which theory explains why conjunction targets require serial search while single-feature targets pop out?",
+   "options": [
+    "Stevens' power law (magnitude)",
+    "Feature integration theory (Treisman)",
+    "Gestalt law of symmetry",
+    "Weber's law (difference threshold)"
+   ],
+   "answer": 1,
+   "explain": "Treisman's feature integration theory holds that basic features are registered in parallel, but binding them into conjunctions requires focused attention.",
+   "explain_vi": "Thuyết tích hợp đặc trưng của Treisman.",
+   "src": "std: Treisman & Gelade (1980) feature integration theory"
+  },
+  {
+   "id": "percep-063",
+   "set": 3,
+   "level": 2,
+   "q": "Two channels are called integral when...",
+   "options": [
+    "they are perceived as one whole and are hard to judge separately",
+    "they can each be judged independently with no interference at all",
+    "they are both identity channels used for categorical attributes",
+    "they both encode the same attribute redundantly to speed reading"
+   ],
+   "answer": 0,
+   "explain": "Integral dimensions (e.g., width and height, red and green) fuse; separable dimensions (e.g., position and hue) can be attended to separately.",
+   "explain_vi": "Hai kênh tích hợp: được cảm nhận như một khối, khó đánh giá riêng.",
+   "src": "std: Munzner (2014) ch.5; Garner (1974)"
+  },
+  {
+   "id": "percep-064",
+   "set": 4,
+   "level": 2,
+   "q": "Chart annotation tools such as ChartAccent use which two Gestalt principles to highlight data?",
+   "options": [
+    "Similarity and closure",
+    "Enclosure and connection",
+    "Symmetry and good continuity",
+    "Proximity and symmetry"
+   ],
+   "answer": 1,
+   "explain": "The slide labels annotation examples as enclosure (shapes around points) and connection (lines linking a note to data).",
+   "explain_vi": "Chú thích biểu đồ dùng bao chứa và kết nối.",
+   "src": "slide 8 p.53"
+  },
+  {
+   "id": "percep-065",
+   "set": 5,
+   "level": 1,
+   "q": "Which Gestalt principle says that elements with the same color, shape or size are grouped together, regardless of proximity?",
+   "options": [
+    "Similarity",
+    "Symmetry",
+    "Continuity",
+    "Proximity"
+   ],
+   "answer": 0,
+   "explain": "Similarity groups elements that look alike, even when spacing is equal.",
+   "explain_vi": "Nguyên lý tương đồng: phần tử giống nhau được nhóm lại.",
+   "src": "slide 8 p.46"
+  },
+  {
+   "id": "percep-066",
+   "set": 6,
+   "level": 1,
+   "q": "A grid of identical dots has slightly smaller gaps between columns than between rows. Viewers see columns. Which Gestalt principle is this?",
+   "options": [
+    "Proximity",
+    "Similarity",
+    "Enclosure",
+    "Symmetry"
+   ],
+   "answer": 0,
+   "explain": "Elements close together are perceived as a group.",
+   "explain_vi": "Nguyên lý gần nhau (proximity).",
+   "src": "slide 8 p.47"
+  },
+  {
+   "id": "percep-067",
+   "set": 7,
+   "level": 1,
+   "q": "According to the lecture, which grouping principle dominates proximity and similarity?",
+   "options": [
+    "Good continuity",
+    "Closure",
+    "Symmetry",
+    "Connectedness"
+   ],
+   "answer": 3,
+   "explain": "Uniform connectedness (elements joined by lines) overrides proximity and similarity in the lecture's examples.",
+   "explain_vi": "Kết nối (connectedness) lấn át gần nhau và tương đồng.",
+   "src": "slide 8 p.50"
+  },
+  {
+   "id": "percep-068",
+   "set": 8,
+   "level": 2,
+   "q": "Drawing a shaded region around a set of points so that viewers see them as a group uses which Gestalt principle?",
+   "options": [
+    "Similarity",
+    "Symmetry",
+    "Continuity",
+    "Enclosure"
+   ],
+   "answer": 3,
+   "explain": "Common region (enclosure) groups elements inside a boundary.",
+   "explain_vi": "Bao quanh bằng vùng tô màu là nguyên lý bao chứa (enclosure).",
+   "src": "slide 8 p.52"
+  },
+  {
+   "id": "percep-069",
+   "set": 9,
+   "level": 2,
+   "q": "Which set visualization technique draws a line through elements of a set while keeping the traversed path relatively short?",
+   "options": [
+    "Bubble Sets",
+    "LineSets",
+    "Venn diagrams",
+    "Treemaps"
+   ],
+   "answer": 1,
+   "explain": "LineSets connect set members with a smooth, short curve; Bubble Sets draw enclosing contours; Kelp diagrams combine both ideas.",
+   "explain_vi": "LineSets nối phần tử cùng tập bằng đường đi ngắn.",
+   "src": "slide 8 p.54"
+  },
+  {
+   "id": "percep-070",
+   "set": 10,
+   "level": 2,
+   "q": "Which Gestalt principle says we prefer smooth, not abrupt, changes so connections are clearer with smooth contours?",
+   "options": [
+    "Proximity",
+    "Continuity",
+    "Similarity",
+    "Enclosure"
+   ],
+   "answer": 1,
+   "explain": "Continuity (good continuation): smooth curves are followed more easily (Ware 2004).",
+   "explain_vi": "Nguyên lý liên tục: ta ưa đường cong mượt.",
+   "src": "slide 8 p.56"
+  },
+  {
+   "id": "percep-071",
+   "set": 6,
+   "level": 2,
+   "q": "A population pyramid places male counts to the left and female counts to the right of a central axis. Which Gestalt principle makes it easy to compare them?",
+   "options": [
+    "Continuity",
+    "Enclosure",
+    "Connection",
+    "Symmetry"
+   ],
+   "answer": 3,
+   "explain": "Mirror-symmetric bars are grouped and compared as a whole; asymmetries (e.g., war-time cohorts) stand out.",
+   "explain_vi": "Tháp dân số dùng nguyên lý đối xứng.",
+   "src": "slide 8 p.57"
+  },
+  {
+   "id": "percep-072",
+   "set": 2,
+   "level": 2,
+   "q": "A treemap and a circle-packing diagram of a hierarchy rely on which Gestalt principles, according to the lecture?",
+   "options": [
+    "Symmetry and good continuity only",
+    "Proximity, similarity and enclosure",
+    "Closure and figure-ground only",
+    "Connection and continuity only"
+   ],
+   "answer": 1,
+   "explain": "The slide labels treemaps and circle packing with proximity, similarity and enclosure.",
+   "explain_vi": "Treemap và circle packing dựa trên gần nhau, tương đồng, bao chứa.",
+   "src": "slide 8 p.55"
+  },
+  {
+   "id": "percep-073",
+   "set": 3,
+   "level": 1,
+   "q": "In the \"one-dimensional\" condition of the lecture's classification experiment, what varies?",
+   "options": [
+    "Both dimensions independently",
+    "Neither dimension",
+    "Only the dimension being classified",
+    "Both dimensions together, always carrying the same information"
+   ],
+   "answer": 2,
+   "explain": "In the one-dimensional (1) condition only one dimension (e.g., lightness) varies; the other is held constant.",
+   "explain_vi": "Điều kiện một chiều: chỉ chiều được phân loại thay đổi.",
+   "src": "slide 8 p.38"
+  },
+  {
+   "id": "percep-074",
+   "set": 4,
+   "level": 1,
+   "q": "Why is visualizing sets described as a non-trivial problem?",
+   "options": [
+    "Sets cannot be stored in a relational database",
+    "Sets have only one possible relation to each other",
+    "Sets always contain numeric data that must be scaled",
+    "There are many possible relations (overlaps) between sets"
+   ],
+   "answer": 3,
+   "explain": "With many sets, the number of possible intersections grows quickly, making layouts hard.",
+   "explain_vi": "Số quan hệ giao nhau giữa các tập rất lớn.",
+   "src": "slide 8 p.54"
+  },
+  {
+   "id": "percep-075",
+   "set": 5,
+   "level": 3,
+   "q": "In a scatterplot, two points of different colors are far apart but joined by a line. How will viewers most likely group them?",
+   "options": [
+    "As separate, because they are far apart (proximity)",
+    "As a pair, because connectedness dominates the other cues",
+    "As separate groups, because they differ in color (similarity)",
+    "As part of the largest group of same-colored points"
+   ],
+   "answer": 1,
+   "explain": "The lecture states connectedness dominates both proximity and similarity.",
+   "explain_vi": "Được nhóm thành cặp vì kết nối lấn át tương đồng và gần nhau.",
+   "src": "slide 8 p.50"
+  },
+  {
+   "id": "percep-076",
+   "set": 1,
+   "level": 3,
+   "q": "In a scatterplot matrix, an analyst quickly sees clusters and outliers. Which perceptual mechanism mainly supports this?",
+   "options": [
+    "Filtering interference of channels",
+    "Gestalt grouping by proximity",
+    "Stevens' power law for area",
+    "Change blindness between views"
+   ],
+   "answer": 1,
+   "explain": "Nearby points are grouped into clusters (proximity); isolated points stand out as outliers.",
+   "explain_vi": "Nhóm Gestalt theo gần nhau giúp thấy cụm và điểm ngoại lai.",
+   "src": "slide 8 p.49"
+  },
+  {
+   "id": "percep-077",
+   "set": 7,
+   "level": 3,
+   "q": "A table has alternating light-gray row backgrounds so that readers follow each row across many columns. Which principle is used?",
+   "options": [
+    "Similarity (rows stand out by shared shading)",
+    "Continuity (smooth contours guide the eye)",
+    "Change blindness (changes go unnoticed)",
+    "Symmetry (mirrored halves are grouped)"
+   ],
+   "answer": 0,
+   "explain": "Shared shading makes cells in a row look alike, so the row is grouped (the lecture: 'rows stand out due to similarity').",
+   "explain_vi": "Dùng tương đồng: các ô cùng nền xám được nhóm thành hàng.",
+   "src": "slide 8 p.48"
+  },
+  {
+   "id": "percep-078",
+   "set": 8,
+   "level": 1,
+   "q": "What is change blindness?",
+   "options": [
+    "Failing to notice even large changes while attending to something else",
+    "An inability to perceive any color differences",
+    "Seeing changes in a visual scene that did not actually happen at all",
+    "Noticing every small change in a visual scene"
+   ],
+   "answer": 0,
+   "explain": "Change blindness: large changes go unnoticed if we are attending elsewhere.",
+   "explain_vi": "Mù thay đổi: không nhận ra thay đổi lớn khi đang chú ý chỗ khác.",
+   "src": "slide 8 p.60"
+  },
+  {
+   "id": "percep-079",
+   "set": 9,
+   "level": 1,
+   "q": "Complete Rensink's statement: \"To see an object change, it is necessary to ___ it.\"",
+   "options": [
+    "remember",
+    "touch",
+    "name",
+    "attend to"
+   ],
+   "answer": 3,
+   "explain": "Ronald Rensink: to see an object change, it is necessary to attend to it.",
+   "explain_vi": "Rensink: muốn thấy vật thay đổi thì phải chú ý vào nó.",
+   "src": "slide 8 p.63"
+  },
+  {
+   "id": "percep-080",
+   "set": 10,
+   "level": 2,
+   "q": "Which strategy does the lecture suggest to reduce change blindness in visualization?",
+   "options": [
+    "Update the whole display instantly without transitions",
+    "Show the changes only in a separate text log file below the chart",
+    "Remove all color from the display to reduce distraction",
+    "Guide attention with pre-attentive features, Gestalt cues or smooth motion"
+   ],
+   "answer": 3,
+   "explain": "Guiding attention (e.g., animated transitions that let viewers track objects) helps viewers notice changes.",
+   "explain_vi": "Dẫn dắt sự chú ý bằng đặc trưng tiền chú ý, Gestalt hoặc chuyển động mượt.",
+   "src": "slide 8 p.64"
+  },
+  {
+   "id": "percep-081",
+   "set": 1,
+   "level": 2,
+   "q": "According to the lecture's take-away, change blindness in visualization should be regarded as what?",
+   "options": [
+    "A problem that only affects older viewers",
+    "An effect that cannot occur on screens",
+    "A failure of design rather than a defect of our visual system",
+    "A defect of the individual viewer's eyesight or of their color vision"
+   ],
+   "answer": 2,
+   "explain": "The take-away states: change blindness in visualization is the failure of design, not because of our vision system.",
+   "explain_vi": "Theo bài: mù thay đổi trong trực quan hoá là lỗi thiết kế.",
+   "src": "slide 8 p.65"
+  },
+  {
+   "id": "percep-082",
+   "set": 2,
+   "level": 3,
+   "q": "A dashboard redraws a bar chart every 10 seconds with no transition, and users miss when one bar changes order. What should the designer do?",
+   "options": [
+    "Remove the axis labels to reduce clutter",
+    "Refresh more often so that users see more updates",
+    "Use more saturated colors for all of the bars so that each one stands out better",
+    "Animate the transition and briefly highlight bars whose values changed"
+   ],
+   "answer": 3,
+   "explain": "Abrupt redraws hide changes; animated transitions and highlighting guide attention to what changed.",
+   "explain_vi": "Thêm chuyển cảnh mượt và tô sáng cột thay đổi.",
+   "src": "slide 8 p.64"
+  },
+  {
+   "id": "percep-083",
+   "set": 3,
+   "level": 2,
+   "q": "In a change detection (flicker) test, an original and a modified image alternate with a brief blank in between. What does the blank do?",
+   "options": [
+    "It removes the need for focused attention",
+    "It makes the change pop out pre-attentively",
+    "It increases the visual size of the change so that it is easier to see",
+    "It masks the motion signal, so the change no longer draws attention"
+   ],
+   "answer": 3,
+   "explain": "Without the blank, the change creates a local transient that attracts attention; the blank masks it, so people must search serially.",
+   "explain_vi": "Khoảng trống che tín hiệu chuyển động, thay đổi không còn tự thu hút sự chú ý.",
+   "src": "slide 8 p.61"
+  },
+  {
+   "id": "percep-084",
+   "set": 4,
+   "level": 3,
+   "q": "In an animated scatterplot over years (as in the lecture's motion example), why does smooth motion help?",
+   "options": [
+    "It hides outliers so that the chart looks cleaner",
+    "Viewers can track each object across frames, reducing change blindness",
+    "It increases the Stevens exponent of the position channel",
+    "It turns position into an identity channel for categories over the years"
+   ],
+   "answer": 1,
+   "explain": "Smooth interpolation provides attentional guidance, so the viewer's eye follows objects instead of losing them between frames.",
+   "explain_vi": "Chuyển động mượt giúp theo dõi từng đối tượng, giảm mù thay đổi.",
+   "src": "slide 8 p.64"
+  },
+  {
+   "id": "percep-085",
+   "set": 5,
+   "level": 1,
+   "q": "Which is one of the lecture's take-aways on graphical perception?",
+   "options": [
+    "Avoid Gestalt grouping principles in charts",
+    "Humans perceive changes and magnitudes at their face value",
+    "Perception plays almost no role in visualization design",
+    "Use pre-attentive visual features for faster target detection"
+   ],
+   "answer": 3,
+   "explain": "Take-aways: humans don't perceive change and magnitude at face value; use pre-attentive features; be aware of interference and redundancy; leverage Gestalt; change blindness is a design failure.",
+   "explain_vi": "Dùng đặc trưng tiền chú ý để phát hiện mục tiêu nhanh hơn.",
+   "src": "slide 8 p.65"
+  },
+  {
+   "id": "percep-086",
+   "set": 6,
+   "level": 2,
+   "q": "The take-away \"humans don't perceive changes and magnitude at face value\" refers to which two laws covered in the lecture?",
+   "options": [
+    "Moore's law and Amdahl's speedup law",
+    "Fitts's law and the Hick-Hyman law",
+    "Weber's law and Stevens' power law",
+    "Zipf's law and Benford's first-digit law"
+   ],
+   "answer": 2,
+   "explain": "Weber's law concerns detecting change (JND); Stevens' power law concerns perceived magnitude.",
+   "explain_vi": "Định luật Weber (thay đổi) và định luật lũy thừa Stevens (độ lớn).",
+   "src": "slide 8 p.65"
+  },
+  {
+   "id": "percep-087",
+   "set": 7,
+   "level": 1,
+   "q": "Which Gestalt principle does NOT appear among the grouping slides of this lecture?",
+   "options": [
+    "Connectedness",
+    "Proximity",
+    "Figure-ground",
+    "Enclosure"
+   ],
+   "answer": 2,
+   "explain": "The lecture covers similarity, proximity, connectedness, enclosure, continuity and symmetry; figure-ground is another Gestalt principle that it does not cover.",
+   "explain_vi": "Figure-ground không có trong các slide nhóm Gestalt của bài này.",
+   "src": "slide 8 p.47"
+  },
+  {
+   "id": "percep-088",
+   "set": 8,
+   "level": 1,
+   "q": "The lecture's brightness-detection slides ask viewers to judge which of two gray patches is brighter. Which topic do they illustrate?",
+   "options": [
+    "Signal detection",
+    "Feature conjunction",
+    "Change blindness",
+    "Gestalt grouping"
+   ],
+   "answer": 0,
+   "explain": "Deciding whether there is a noticeable difference between two stimuli is a signal-detection task, linked to the JND.",
+   "explain_vi": "Đây là ví dụ phát hiện tín hiệu.",
+   "src": "slide 8 p.9"
+  },
+  {
+   "id": "percep-089",
+   "set": 9,
+   "level": 2,
+   "q": "What do Gestalt principles describe?",
+   "options": [
+    "How the visual system groups elements into wholes or patterns",
+    "How perceived magnitude relates to the physical stimulus intensity",
+    "How quickly a single feature is detected",
+    "How large a change must be to be noticed"
+   ],
+   "answer": 0,
+   "explain": "Gestalt principles (proximity, similarity, connectedness, enclosure, continuity, symmetry...) explain perceptual grouping.",
+   "explain_vi": "Nguyên lý Gestalt mô tả cách thị giác nhóm phần tử thành tổng thể.",
+   "src": "slide 8 p.45"
+  },
+  {
+   "id": "percep-090",
+   "set": 10,
+   "level": 1,
+   "q": "In the lecture's \"uniform connectedness\" slides, connection is compared against which two principles?",
+   "options": [
+    "Proximity and similarity",
+    "Enclosure and closure",
+    "Symmetry and good continuity",
+    "Figure and ground"
+   ],
+   "answer": 0,
+   "explain": "The examples pit proximity (columns) vs connection (rows) and similarity (rows) vs connection (columns).",
+   "explain_vi": "Kết nối được so với gần nhau và tương đồng.",
+   "src": "slide 8 p.52"
   }
  ]
 }

@@ -5,67 +5,2083 @@
  "questions": [
   {
    "id": "eda-001",
-   "set": 1,
-   "level": 2,
-   "q": "Which statistic is most robust to outliers?",
+   "set": 7,
+   "level": 1,
+   "q": "According to the lecture, why should you examine all your variables before making inferences from data?",
    "options": [
-    "Mean",
-    "Median",
-    "Range",
-    "Standard deviation"
+    "To shrink the dataset to a manageable size before it is stored in the data warehouse for later use",
+    "To replace formal hypothesis testing, which is unnecessary once the data is plotted",
+    "To guarantee that any model built afterwards is free of bias and overfitting",
+    "To catch mistakes, see patterns, find violations of statistical assumptions and generate hypotheses"
    ],
-   "answer": 1,
-   "explain": "The median ignores extreme values.",
-   "explain_vi": "Trung vị bền với ngoại lai.",
-   "src": "std: sample data"
+   "answer": 3,
+   "explain": "EDA lets you 'listen to the data': catch mistakes, see patterns, check assumptions and generate hypotheses.",
+   "explain_vi": "EDA giúp bắt lỗi, thấy mẫu, phát hiện vi phạm giả định và sinh giả thuyết.",
+   "src": "slide 5.1 p.4"
   },
   {
    "id": "eda-002",
-   "set": 2,
-   "level": 3,
-   "q": "A box plot's box spans:",
+   "set": 9,
+   "level": 2,
+   "q": "Which statement best captures the role of EDA compared with confirmatory analysis?",
    "options": [
-    "Min to max",
-    "Q1 to Q3",
-    "Mean ± SD",
-    "5th to 95th percentile"
+    "EDA tests a pre-specified hypothesis; confirmatory analysis generates new ones",
+    "EDA is only used after a model has been deployed",
+    "EDA and confirmatory analysis are the same activity",
+    "EDA generates hypotheses from the data; confirmatory analysis tests them"
    ],
-   "answer": 1,
-   "explain": "The box covers the interquartile range.",
-   "explain_vi": "Hộp phủ khoảng tứ phân vị.",
-   "src": "std: sample data"
+   "answer": 3,
+   "explain": "The lecture lists 'to generate hypotheses' as a reason for EDA; testing hypotheses comes later in analysis.",
+   "explain_vi": "EDA sinh giả thuyết; phân tích khẳng định kiểm định giả thuyết.",
+   "src": "slide 5.1 p.4; std: Tukey (1977), NIST/SEMATECH e-Handbook §1.1"
   },
   {
    "id": "eda-003",
-   "set": 3,
+   "set": 8,
    "level": 1,
-   "q": "A right-skewed distribution usually has:",
+   "q": "In the data science process shown in the lecture (IBM foundational methodology), which step comes first?",
    "options": [
-    "Mean < median",
-    "Mean > median",
-    "Mean = median",
-    "No mode"
+    "Formulate a question",
+    "Gather data",
+    "Analyze data",
+    "Build the product"
    ],
-   "answer": 1,
-   "explain": "The long right tail pulls the mean up.",
-   "explain_vi": "Đuôi phải kéo trung bình lên.",
-   "src": "std: sample data"
+   "answer": 0,
+   "explain": "The process: 1. formulate a question, 2. gather data, 3. analyze data, 4. product.",
+   "explain_vi": "Bước đầu tiên là đặt câu hỏi.",
+   "src": "slide 5.1 p.5"
   },
   {
    "id": "eda-004",
-   "set": 4,
-   "level": 2,
-   "q": "A scatter plot is mainly used to examine:",
+   "set": 3,
+   "level": 1,
+   "q": "According to the lecture, EDA focuses on:",
    "options": [
-    "Relationship between two numeric variables",
-    "Proportions",
-    "Text frequency",
-    "Time zones"
+    "A model chosen in advance, whose parameters are then estimated",
+    "The data: its structure, outliers and models suggested by the data",
+    "The final predictive accuracy of the deployed model only",
+    "The storage format and hardware used to hold the data"
+   ],
+   "answer": 1,
+   "explain": "EDA's focus is on the data itself, its structure, outliers and the models it suggests.",
+   "explain_vi": "EDA tập trung vào dữ liệu: cấu trúc, ngoại lai, mô hình dữ liệu gợi ý.",
+   "src": "slide 5.1 p.6"
+  },
+  {
+   "id": "eda-005",
+   "set": 6,
+   "level": 2,
+   "q": "Why does the lecture say the EDA approach has 'no corresponding loss of information'?",
+   "options": [
+    "Because it compresses the data with a lossless algorithm before plotting",
+    "Because it only uses summary statistics",
+    "Because it discards outliers before analysis",
+    "Because it makes use of, and shows, all of the available data"
+   ],
+   "answer": 3,
+   "explain": "EDA uses and displays all the data (e.g. via graphics) instead of reducing it to a few estimates.",
+   "explain_vi": "EDA dùng và hiển thị toàn bộ dữ liệu nên không mất thông tin.",
+   "src": "slide 5.1 p.6"
+  },
+  {
+   "id": "eda-006",
+   "set": 4,
+   "level": 1,
+   "q": "Which of the following is NOT listed in the lecture as an EDA focus area?",
+   "options": [
+    "Summary statistics",
+    "Clustering and anomaly detection",
+    "Dimensionality reduction",
+    "Deploying the model into production"
+   ],
+   "answer": 3,
+   "explain": "The EDA focus areas are summary statistics, visualization, clustering/anomaly detection and dimensionality reduction.",
+   "explain_vi": "Triển khai mô hình không thuộc trọng tâm của EDA.",
+   "src": "slide 5.1 p.6"
+  },
+  {
+   "id": "eda-007",
+   "set": 1,
+   "level": 1,
+   "q": "According to the lecture (following NIST), EDA is precisely:",
+   "options": [
+    "A fixed set of statistical tests and plots that must always be applied in a prescribed order",
+    "A collection of plotting functions provided by visualization libraries",
+    "A procedure for cleaning data before it is loaded into a warehouse",
+    "Not a set of techniques, but an attitude/philosophy about how data analysis should be carried out"
+   ],
+   "answer": 3,
+   "explain": "EDA is an approach/philosophy; techniques serve it.",
+   "explain_vi": "EDA là một thái độ/triết lý phân tích, không phải bộ kỹ thuật.",
+   "src": "slide 5.1 p.7"
+  },
+  {
+   "id": "eda-008",
+   "set": 10,
+   "level": 2,
+   "q": "Which human ability does EDA explicitly make use of?",
+   "options": [
+    "Memorizing large tables of numbers accurately and for a long time",
+    "Recognizing patterns in data, especially in graphics",
+    "Computing exact p-values mentally and quickly",
+    "Writing complex SQL queries without errors"
+   ],
+   "answer": 1,
+   "explain": "EDA relies on humans' ability to recognize patterns, which is why it leans on graphics.",
+   "explain_vi": "EDA tận dụng khả năng nhận ra mẫu của con người.",
+   "src": "slide 5.1 p.7"
+  },
+  {
+   "id": "eda-009",
+   "set": 2,
+   "level": 1,
+   "q": "Which of the following is one of the common EDA questions listed in the lecture?",
+   "options": [
+    "Which index should the database use?",
+    "How many servers does the cluster need?",
+    "Which schema should the warehouse use?",
+    "Does the data have outliers?"
+   ],
+   "answer": 3,
+   "explain": "Typical EDA questions: typical value, its uncertainty, distributional fit, effect of factors, outliers, structure in multivariate data...",
+   "explain_vi": "Câu hỏi EDA điển hình: dữ liệu có ngoại lai không?",
+   "src": "slide 5.1 p.8"
+  },
+  {
+   "id": "eda-010",
+   "set": 5,
+   "level": 2,
+   "q": "Which sequence describes the iterative EDA process in the lecture?",
+   "options": [
+    "Prioritize questions → ask them → construct graphics → inspect answers and derive new questions",
+    "Collect data → build a model → deploy the model → monitor it in production",
+    "Extract data → transform it → load it into the warehouse → query the cube with OLAP operations → report",
+    "Construct graphics → publish the report → archive the data → delete the drafts"
    ],
    "answer": 0,
-   "explain": "Scatter plots show bivariate relationships.",
-   "explain_vi": "Scatter cho thấy quan hệ hai biến số.",
-   "src": "std: sample data"
+   "explain": "EDA repeats: prioritize questions, ask, build graphics, inspect and derive new questions.",
+   "explain_vi": "EDA lặp: đặt ưu tiên câu hỏi → hỏi → vẽ đồ thị → xem kết quả, sinh câu hỏi mới.",
+   "src": "slide 5.1 p.9"
+  },
+  {
+   "id": "eda-011",
+   "set": 7,
+   "level": 2,
+   "q": "Which EDA strategy does the lecture recommend?",
+   "options": [
+    "Start with a full multivariate model, then look at single variables only if that model fails to fit well",
+    "Use only numerical summaries and avoid graphs",
+    "Examine variables one by one, then relationships among them; start with graphs, then add numerical summaries",
+    "Treat all attributes as numeric regardless of type"
+   ],
+   "answer": 2,
+   "explain": "Strategy: univariate first, then relationships; graphs first, then numbers; be aware of attribute types.",
+   "explain_vi": "Chiến lược: từng biến trước, rồi quan hệ; đồ thị trước, số liệu sau.",
+   "src": "slide 5.1 p.10"
+  },
+  {
+   "id": "eda-012",
+   "set": 3,
+   "level": 2,
+   "q": "Why does the EDA strategy say 'be aware of attribute types (categorical vs numeric)'?",
+   "options": [
+    "Because categorical attributes cannot be summarized or plotted in any way",
+    "Because the appropriate summaries and graphs differ, e.g. bar chart for categorical, histogram for numeric",
+    "Because numeric attributes must always be converted to text categories before any graph can be plotted",
+    "Because only categorical attributes can contain outliers or errors"
+   ],
+   "answer": 1,
+   "explain": "Attribute type determines meaningful statistics and plots; a mean of a nominal code is meaningless.",
+   "explain_vi": "Kiểu thuộc tính quyết định thống kê và biểu đồ phù hợp.",
+   "src": "slide 5.1 p.10"
+  },
+  {
+   "id": "eda-013",
+   "set": 6,
+   "level": 1,
+   "q": "Which list contains only graphical EDA techniques named in the lecture?",
+   "options": [
+    "Mean, median, variance, skewness and kurtosis",
+    "ETL, OLAP, data marts and multidimensional cubes",
+    "Scatter plots, box plots, histograms, probability plots",
+    "Binning, regression, clustering, sampling and discretization"
+   ],
+   "answer": 2,
+   "explain": "Graphical techniques include scatter, character, box, histogram, probability, residual and mean plots.",
+   "explain_vi": "Kỹ thuật đồ hoạ: scatter, box plot, histogram, probability plot.",
+   "src": "slide 5.1 p.11"
+  },
+  {
+   "id": "eda-014",
+   "set": 9,
+   "level": 1,
+   "q": "In the lecture, a variable is:",
+   "options": [
+    "A single observation (one row of the table) described by the values of all of its attributes",
+    "The total number of observations collected in the dataset",
+    "An attribute viewed as the set of values describing some aspect across all observations",
+    "A summary statistic such as the mean computed over one attribute"
+   ],
+   "answer": 2,
+   "explain": "Data is a collection of observations; an attribute across all observations is a variable.",
+   "explain_vi": "Biến là thuộc tính xét trên mọi quan sát.",
+   "src": "slide 5.1 p.13"
+  },
+  {
+   "id": "eda-015",
+   "set": 10,
+   "level": 1,
+   "q": "According to the lecture's taxonomy, numeric variables are divided into:",
+   "options": [
+    "Continuous and discrete",
+    "Ordinal and nominal",
+    "Interval and nominal",
+    "Binary and ordinal"
+   ],
+   "answer": 0,
+   "explain": "Numeric → continuous, discrete; categorical → ordinal, nominal.",
+   "explain_vi": "Biến số chia thành liên tục và rời rạc.",
+   "src": "slide 5.1 p.14"
+  },
+  {
+   "id": "eda-016",
+   "set": 1,
+   "level": 1,
+   "q": "According to the lecture's taxonomy, categorical variables are divided into:",
+   "options": [
+    "Continuous and discrete",
+    "Ordinal and nominal",
+    "Interval and ratio",
+    "Discrete and ordinal"
+   ],
+   "answer": 1,
+   "explain": "Categorical → ordinal (ordered) and nominal (unordered).",
+   "explain_vi": "Biến phân loại chia thành thứ bậc và định danh.",
+   "src": "slide 5.1 p.14"
+  },
+  {
+   "id": "eda-017",
+   "set": 8,
+   "level": 2,
+   "q": "Customer satisfaction recorded as 'low', 'medium', 'high' is which type of variable?",
+   "options": [
+    "Categorical nominal",
+    "Numeric discrete",
+    "Numeric continuous",
+    "Categorical ordinal"
+   ],
+   "answer": 3,
+   "explain": "The categories have a natural order but no meaningful numeric distance.",
+   "explain_vi": "Thấp/vừa/cao có thứ tự: biến phân loại thứ bậc.",
+   "src": "slide 5.1 p.14"
+  },
+  {
+   "id": "eda-018",
+   "set": 2,
+   "level": 2,
+   "q": "Eye colour (blue, brown, green) is which type of variable?",
+   "options": [
+    "Categorical ordinal",
+    "Categorical nominal",
+    "Numeric discrete",
+    "Numeric continuous"
+   ],
+   "answer": 1,
+   "explain": "Categories with no natural order are nominal.",
+   "explain_vi": "Màu mắt không có thứ tự: định danh.",
+   "src": "slide 5.1 p.14"
+  },
+  {
+   "id": "eda-019",
+   "set": 4,
+   "level": 2,
+   "q": "The number of children in a household is which type of variable?",
+   "options": [
+    "Numeric continuous",
+    "Categorical ordinal",
+    "Categorical nominal",
+    "Numeric discrete"
+   ],
+   "answer": 3,
+   "explain": "A count takes separate integer values: numeric discrete.",
+   "explain_vi": "Số con là biến số rời rạc.",
+   "src": "slide 5.1 p.14"
+  },
+  {
+   "id": "eda-020",
+   "set": 5,
+   "level": 2,
+   "q": "A patient's body temperature in °C is which type of variable?",
+   "options": [
+    "Numeric discrete",
+    "Numeric continuous",
+    "Categorical ordinal",
+    "Categorical nominal"
+   ],
+   "answer": 1,
+   "explain": "A measurement that can take any value in an interval is continuous.",
+   "explain_vi": "Nhiệt độ cơ thể là biến số liên tục.",
+   "src": "slide 5.1 p.14"
+  },
+  {
+   "id": "eda-021",
+   "set": 6,
+   "level": 2,
+   "q": "Postal codes such as 10000 and 70000 are stored as integers. How should they be treated in EDA?",
+   "options": [
+    "As categorical nominal, since arithmetic on them (e.g. averaging) is meaningless",
+    "As numeric continuous, since they are numbers",
+    "As numeric discrete, so their mean and standard deviation are useful summaries",
+    "As ordinal, since larger codes mean better areas"
+   ],
+   "answer": 0,
+   "explain": "Codes are labels; being stored as numbers does not make them quantitative.",
+   "explain_vi": "Mã bưu chính chỉ là nhãn: biến định danh.",
+   "src": "slide 5.1 p.10, p.14"
+  },
+  {
+   "id": "eda-022",
+   "set": 10,
+   "level": 1,
+   "q": "Measurements of many variables per subject make the data:",
+   "options": [
+    "Multivariate",
+    "Univariate",
+    "Bivariate",
+    "Ordinal"
+   ],
+   "answer": 0,
+   "explain": "Univariate = one variable per subject; bivariate = two; multivariate = many.",
+   "explain_vi": "Đo nhiều biến trên mỗi đối tượng: dữ liệu đa biến.",
+   "src": "slide 5.1 p.15"
+  },
+  {
+   "id": "eda-023",
+   "set": 1,
+   "level": 2,
+   "q": "Studying the relationship between height and weight measured on each person is which kind of analysis?",
+   "options": [
+    "Univariate",
+    "Bivariate",
+    "Multivariate with many variables",
+    "Nominal"
+   ],
+   "answer": 1,
+   "explain": "Two variables per subject = bivariate.",
+   "explain_vi": "Hai biến trên mỗi người: song biến.",
+   "src": "slide 5.1 p.15"
+  },
+  {
+   "id": "eda-024",
+   "set": 3,
+   "level": 1,
+   "q": "Measures of location aim to:",
+   "options": [
+    "Characterize the spread, or variability, of the values around the centre",
+    "Measure the asymmetry of the distribution",
+    "Find a typical or central value that best describes the data",
+    "Measure how peaked the distribution is"
+   ],
+   "answer": 2,
+   "explain": "Location = typical/central value; scale = spread; skewness and kurtosis describe shape.",
+   "explain_vi": "Đo vị trí: tìm giá trị điển hình, trung tâm.",
+   "src": "slide 5.1 p.16"
+  },
+  {
+   "id": "eda-025",
+   "set": 2,
+   "level": 1,
+   "q": "Measures of scale characterize:",
+   "options": [
+    "The central value of a data set",
+    "The asymmetry of a distribution",
+    "The relationship between two variables",
+    "The spread, or variability, of a data set"
+   ],
+   "answer": 3,
+   "explain": "Scale measures (variance, standard deviation, range, IQR) estimate variability.",
+   "explain_vi": "Đo độ phân tán của dữ liệu.",
+   "src": "slide 5.1 p.16"
+  },
+  {
+   "id": "eda-026",
+   "set": 8,
+   "level": 3,
+   "q": "Ages of participants: 17, 19, 21, 22, 23, 23, 23, 38. What is the mean?",
+   "options": [
+    "22.5",
+    "23",
+    "23.25",
+    "21.75"
+   ],
+   "answer": 2,
+   "explain": "Sum = 186, n = 8, mean = 186/8 = 23.25 (22.5 is the median, 23 the mode).",
+   "explain_vi": "Tổng 186 chia 8 = 23.25.",
+   "src": "slide 5.1 p.17-18"
+  },
+  {
+   "id": "eda-027",
+   "set": 7,
+   "level": 2,
+   "q": "Ages of participants: 17, 19, 21, 22, 23, 23, 23, 38. What is the median?",
+   "options": [
+    "23",
+    "22.5",
+    "23.25",
+    "22"
+   ],
+   "answer": 1,
+   "explain": "n = 8 is even: average the two middle values (22 + 23)/2 = 22.5.",
+   "explain_vi": "n chẵn: trung bình hai giá trị giữa (22 + 23)/2 = 22.5.",
+   "src": "slide 5.1 p.18"
+  },
+  {
+   "id": "eda-028",
+   "set": 4,
+   "level": 3,
+   "q": "What is the median of 12, 5, 20, 9, 7?",
+   "options": [
+    "20",
+    "10.6",
+    "9",
+    "7"
+   ],
+   "answer": 2,
+   "explain": "Sort first: 5, 7, 9, 12, 20; the middle (3rd) value is 9. Taking the middle of the unsorted list (20) is the classic mistake; 10.6 is the mean.",
+   "explain_vi": "Sắp xếp: 5, 7, 9, 12, 20; trung vị 9.",
+   "src": "slide 5.1 p.18"
+  },
+  {
+   "id": "eda-029",
+   "set": 5,
+   "level": 1,
+   "q": "For an even number of observations, the median is:",
+   "options": [
+    "The average of the two middle values of the sorted data",
+    "The larger of the two middle values of the sorted data",
+    "The most frequent value",
+    "The average of the minimum and maximum"
+   ],
+   "answer": 0,
+   "explain": "With even n there are two middle values; the median is their average.",
+   "explain_vi": "n chẵn: trung vị là trung bình hai giá trị giữa.",
+   "src": "slide 5.1 p.18"
+  },
+  {
+   "id": "eda-030",
+   "set": 9,
+   "level": 1,
+   "q": "The mode of a variable is:",
+   "options": [
+    "The middle value of the sorted data",
+    "The average of all values",
+    "The difference between the largest and smallest values",
+    "The most commonly occurring value"
+   ],
+   "answer": 3,
+   "explain": "Mode = most frequent value.",
+   "explain_vi": "Mode là giá trị xuất hiện nhiều nhất.",
+   "src": "slide 5.1 p.19"
+  },
+  {
+   "id": "eda-031",
+   "set": 10,
+   "level": 3,
+   "q": "What is the mode of 3, 4, 5, 6, 7, 7, 7, 8, 8, 9?",
+   "options": [
+    "8",
+    "7",
+    "6.4",
+    "7.5"
+   ],
+   "answer": 1,
+   "explain": "7 occurs three times, more than any other value.",
+   "explain_vi": "7 xuất hiện 3 lần, nhiều nhất.",
+   "src": "slide 5.1 p.19"
+  },
+  {
+   "id": "eda-032",
+   "set": 1,
+   "level": 2,
+   "q": "For the data 3, 4, 5, 6, 7, 7, 7, 8, 8, 8, 9, which statement about the mode is correct?",
+   "options": [
+    "The mode is 7 only, because it appears first",
+    "The mode is 8 only, because it is larger",
+    "There is no mode because two values tie",
+    "The data are bimodal: both 7 and 8 are modes"
+   ],
+   "answer": 3,
+   "explain": "7 and 8 both occur three times, so the set {7, 8} are the modes (bimodal). Averaging them into 7.5 is not a standard definition of the mode.",
+   "explain_vi": "7 và 8 cùng xuất hiện 3 lần: dữ liệu hai mode {7, 8}.",
+   "src": "slide 5.1 p.19 (slide also writes '= 7.5'; standard definition keeps both modes)"
+  },
+  {
+   "id": "eda-033",
+   "set": 8,
+   "level": 2,
+   "q": "Which location measure is the only one meaningful for a nominal variable such as eye colour?",
+   "options": [
+    "Mean",
+    "Median",
+    "Mode",
+    "Midrange"
+   ],
+   "answer": 2,
+   "explain": "Nominal categories have no order or arithmetic, so only the most frequent category (mode) makes sense.",
+   "explain_vi": "Biến định danh chỉ dùng được mode.",
+   "src": "std: Han, Kamber & Pei 3e §2.2.1"
+  },
+  {
+   "id": "eda-034",
+   "set": 7,
+   "level": 1,
+   "q": "According to the lecture, the mean is the best location measure for:",
+   "options": [
+    "Skewed distributions with a long tail",
+    "Symmetric distributions without outliers",
+    "Data with many outliers",
+    "Nominal data"
+   ],
+   "answer": 1,
+   "explain": "Mean is best for symmetric data without outliers; median for skewed data or data with outliers.",
+   "explain_vi": "Mean tốt nhất cho phân phối đối xứng không ngoại lai.",
+   "src": "slide 5.1 p.20"
+  },
+  {
+   "id": "eda-035",
+   "set": 4,
+   "level": 2,
+   "q": "Why is the median preferred to the mean for skewed data or data with outliers?",
+   "options": [
+    "The median always equals the mode, so it marks the most typical value",
+    "The median weights every value equally, exactly like the mean does, but is easier to compute",
+    "The median depends only on the middle of the sorted data, so extreme values barely affect it",
+    "The median is always larger than the mean, so it reflects the long tail"
+   ],
+   "answer": 2,
+   "explain": "The median is robust; the mean is pulled toward extreme values.",
+   "explain_vi": "Trung vị ít bị ảnh hưởng bởi giá trị cực trị.",
+   "src": "slide 5.1 p.20"
+  },
+  {
+   "id": "eda-036",
+   "set": 5,
+   "level": 3,
+   "q": "Monthly incomes (million VND) of five people: 30, 32, 35, 38, 500. Which value best describes a typical income, and why?",
+   "options": [
+    "The mean, 127, because it uses all five values and loses no information",
+    "The mode, because every value is distinct",
+    "The maximum, 500, because it shows the potential",
+    "The median, 35, because the outlier 500 pulls the mean up to 127"
+   ],
+   "answer": 3,
+   "explain": "Mean = 635/5 = 127, far above four of the five values; median = 35 is typical.",
+   "explain_vi": "Mean = 127 bị kéo bởi 500; trung vị 35 điển hình hơn.",
+   "src": "slide 5.1 p.20"
+  },
+  {
+   "id": "eda-037",
+   "set": 3,
+   "level": 3,
+   "q": "The values 10, 20, 30, 40 have mean 25 and median 25. If 40 is replaced by 1000, which statement is correct?",
+   "options": [
+    "Both the mean and the median become 265",
+    "The median becomes 265 while the mean stays 25",
+    "Neither the mean nor the median changes",
+    "The mean becomes 265 while the median stays 25"
+   ],
+   "answer": 3,
+   "explain": "New mean = 1060/4 = 265; the two middle values (20, 30) are unchanged, so the median stays 25.",
+   "explain_vi": "Mean thành 265, trung vị vẫn 25.",
+   "src": "slide 5.1 p.17-20"
+  },
+  {
+   "id": "eda-038",
+   "set": 6,
+   "level": 1,
+   "q": "Variance, as defined in the lecture, is:",
+   "options": [
+    "The average absolute deviation of the values from the median of the data",
+    "The difference between the largest and the smallest value of the data",
+    "The average of squared deviations of the values from the mean (with n - 1 in the denominator)",
+    "The square root of the average squared deviation of the values from their mean, in original units"
+   ],
+   "answer": 2,
+   "explain": "Sample variance = Σ(xi - x̄)²/(n - 1); standard deviation is its square root.",
+   "explain_vi": "Phương sai: trung bình bình phương độ lệch so với trung bình (chia n - 1).",
+   "src": "slide 5.1 p.21"
+  },
+  {
+   "id": "eda-039",
+   "set": 9,
+   "level": 1,
+   "q": "The standard deviation is:",
+   "options": [
+    "The square root of the variance",
+    "The variance divided by n",
+    "The square of the variance",
+    "The mean of absolute values"
+   ],
+   "answer": 0,
+   "explain": "SD = √variance, in the same units as the data.",
+   "explain_vi": "Độ lệch chuẩn là căn bậc hai của phương sai.",
+   "src": "slide 5.1 p.21"
+  },
+  {
+   "id": "eda-040",
+   "set": 2,
+   "level": 3,
+   "q": "Using the lecture's formula with n - 1 in the denominator, what is the variance of 1, 2, 3, 4, 5?",
+   "options": [
+    "2",
+    "1.58",
+    "2.5",
+    "10"
+   ],
+   "answer": 2,
+   "explain": "Mean = 3; squared deviations 4, 1, 0, 1, 4 sum to 10; 10/(5 - 1) = 2.5. (2 would be the population variance.)",
+   "explain_vi": "Tổng bình phương độ lệch = 10; 10/4 = 2.5.",
+   "src": "slide 5.1 p.21"
+  },
+  {
+   "id": "eda-041",
+   "set": 1,
+   "level": 3,
+   "q": "Using the lecture's formula with n - 1, what is the variance of 2, 4, 4, 4, 5, 5, 7, 9?",
+   "options": [
+    "4",
+    "2",
+    "2.14",
+    "4.57"
+   ],
+   "answer": 3,
+   "explain": "Mean = 5; squared deviations sum to 32; 32/7 ≈ 4.57. Dividing by n gives 4 (population variance).",
+   "explain_vi": "Tổng bình phương độ lệch = 32; 32/7 ≈ 4.57.",
+   "src": "slide 5.1 p.21"
+  },
+  {
+   "id": "eda-042",
+   "set": 7,
+   "level": 3,
+   "q": "Using the lecture's formula with n - 1, what is the standard deviation of 4, 8, 6, 2?",
+   "options": [
+    "2.58",
+    "2.24",
+    "6.67",
+    "5"
+   ],
+   "answer": 0,
+   "explain": "Mean = 5; squared deviations 1, 9, 1, 9 sum to 20; variance = 20/3 ≈ 6.67; SD = √6.67 ≈ 2.58.",
+   "explain_vi": "Phương sai 20/3 ≈ 6.67, độ lệch chuẩn ≈ 2.58.",
+   "src": "slide 5.1 p.21"
+  },
+  {
+   "id": "eda-043",
+   "set": 10,
+   "level": 2,
+   "q": "Why does the lecture's sample variance divide by n - 1 instead of n?",
+   "options": [
+    "To make the sample variance smaller than the population variance it estimates",
+    "To give an unbiased estimate of the population variance from a sample",
+    "Because one observation is always treated as an outlier",
+    "Because the median observation is excluded from the sum"
+   ],
+   "answer": 1,
+   "explain": "Using x̄ instead of the true mean uses up one degree of freedom; dividing by n - 1 corrects the bias.",
+   "explain_vi": "Chia n - 1 cho ước lượng không chệch của phương sai tổng thể.",
+   "src": "slide 5.1 p.21; std: Bessel's correction"
+  },
+  {
+   "id": "eda-044",
+   "set": 3,
+   "level": 2,
+   "q": "Every value of a data set is multiplied by 3. What happens to the standard deviation?",
+   "options": [
+    "It is multiplied by 9",
+    "It does not change",
+    "It is multiplied by 3",
+    "It increases by 3"
+   ],
+   "answer": 2,
+   "explain": "SD scales with the data; the variance is multiplied by 9.",
+   "explain_vi": "Độ lệch chuẩn nhân 3 (phương sai nhân 9).",
+   "src": "std: properties of variance; slide 5.1 p.21"
+  },
+  {
+   "id": "eda-045",
+   "set": 6,
+   "level": 3,
+   "q": "A constant 10 is added to every value of a data set. What happens to the mean and the standard deviation?",
+   "options": [
+    "The mean increases by 10; the standard deviation does not change",
+    "Both increase by 10",
+    "The mean does not change; the standard deviation increases by 10",
+    "Neither changes"
+   ],
+   "answer": 0,
+   "explain": "Shifting moves the location but not the spread.",
+   "explain_vi": "Cộng hằng số: trung bình tăng 10, độ lệch chuẩn không đổi.",
+   "src": "std: properties of mean and variance"
+  },
+  {
+   "id": "eda-046",
+   "set": 4,
+   "level": 1,
+   "q": "The interquartile range (IQR) is:",
+   "options": [
+    "Q3 - Q2",
+    "Maximum - minimum",
+    "Q3 - Q1",
+    "Q2 - Q1"
+   ],
+   "answer": 2,
+   "explain": "IQR = upper quartile minus lower quartile, the spread of the middle 50% of the data.",
+   "explain_vi": "IQR = Q3 - Q1.",
+   "src": "slide 5.1 p.26"
+  },
+  {
+   "id": "eda-047",
+   "set": 9,
+   "level": 2,
+   "q": "Why is the IQR a more robust measure of spread than the range?",
+   "options": [
+    "It uses every value with equal weight, so no single value dominates",
+    "It is always larger than the standard deviation, so it is more stable",
+    "It is computed from the deviations around the mean rather than from the two extremes",
+    "It depends only on the middle 50% of the data, so extreme values do not affect it"
+   ],
+   "answer": 3,
+   "explain": "The range uses only the two extremes, which outliers dominate; IQR ignores the tails.",
+   "explain_vi": "IQR chỉ dùng 50% giữa nên không bị ngoại lai ảnh hưởng.",
+   "src": "std: Han, Kamber & Pei 3e §2.2.2"
+  },
+  {
+   "id": "eda-048",
+   "set": 5,
+   "level": 1,
+   "q": "According to the lecture's box plot figure, the upper fence is:",
+   "options": [
+    "Q3 + 3 × IQR",
+    "Median + 1.5 × IQR",
+    "Q3 + 1.5 × standard deviation",
+    "Q3 + 1.5 × IQR"
+   ],
+   "answer": 3,
+   "explain": "Upper fence = X0.75 + 1.5·IQR; lower fence = X0.25 - 1.5·IQR. Points beyond are possible outliers.",
+   "explain_vi": "Rào trên = Q3 + 1.5 × IQR.",
+   "src": "slide 5.1 p.26"
+  },
+  {
+   "id": "eda-049",
+   "set": 8,
+   "level": 1,
+   "q": "In a box plot, the length of the box represents:",
+   "options": [
+    "The range from minimum to maximum",
+    "Two standard deviations around the mean",
+    "The interquartile range (Q1 to Q3)",
+    "The 95% confidence interval"
+   ],
+   "answer": 2,
+   "explain": "The box spans the lower to upper quartile; the line inside is the median.",
+   "explain_vi": "Chiều dài hộp là IQR, từ Q1 đến Q3.",
+   "src": "slide 5.1 p.26"
+  },
+  {
+   "id": "eda-050",
+   "set": 2,
+   "level": 1,
+   "q": "In a standard box plot, the line inside the box marks the:",
+   "options": [
+    "Mean",
+    "Mode",
+    "Median",
+    "Midrange"
+   ],
+   "answer": 2,
+   "explain": "The line inside the box is the median (Q2).",
+   "explain_vi": "Vạch trong hộp là trung vị.",
+   "src": "slide 5.1 p.26"
+  },
+  {
+   "id": "eda-051",
+   "set": 10,
+   "level": 2,
+   "q": "In the lecture's box plot figure, how far do the whiskers extend?",
+   "options": [
+    "To the largest and smallest data values inside the fences",
+    "Exactly to the fences, even if no data lies there",
+    "To the minimum and maximum of all data, including any outliers",
+    "To the mean ± 2 standard deviations"
+   ],
+   "answer": 0,
+   "explain": "Whiskers end at the most extreme data values that are still within the fences; points beyond are drawn individually as possible outliers.",
+   "explain_vi": "Râu kéo tới giá trị lớn nhất và nhỏ nhất còn nằm trong rào.",
+   "src": "slide 5.1 p.26"
+  },
+  {
+   "id": "eda-052",
+   "set": 1,
+   "level": 3,
+   "q": "A data set has Q1 = 20 and Q3 = 40. Using the 1.5 × IQR rule, what are the lower and upper fences?",
+   "options": [
+    "0 and 60",
+    "-10 and 60",
+    "-10 and 70",
+    "5 and 55"
+   ],
+   "answer": 2,
+   "explain": "IQR = 20; lower = 20 - 30 = -10; upper = 40 + 30 = 70.",
+   "explain_vi": "IQR = 20; rào dưới -10, rào trên 70.",
+   "src": "slide 5.1 p.26"
+  },
+  {
+   "id": "eda-053",
+   "set": 6,
+   "level": 3,
+   "q": "A data set has Q1 = 50 and Q3 = 70. Which of the following values would be flagged as a possible outlier by the 1.5 × IQR rule?",
+   "options": [
+    "95",
+    "102",
+    "25",
+    "99"
+   ],
+   "answer": 1,
+   "explain": "IQR = 20; fences are 50 - 30 = 20 and 70 + 30 = 100. Only 102 lies outside [20, 100].",
+   "explain_vi": "Rào 20 và 100; chỉ 102 nằm ngoài.",
+   "src": "slide 5.1 p.26"
+  },
+  {
+   "id": "eda-054",
+   "set": 9,
+   "level": 3,
+   "q": "A data set has Q1 = 12, median = 15 and Q3 = 18. What is the lower fence of the box plot?",
+   "options": [
+    "3",
+    "6",
+    "9",
+    "0"
+   ],
+   "answer": 0,
+   "explain": "IQR = 6; lower fence = 12 - 1.5 × 6 = 3.",
+   "explain_vi": "IQR = 6; rào dưới 12 - 9 = 3.",
+   "src": "slide 5.1 p.26"
+  },
+  {
+   "id": "eda-055",
+   "set": 4,
+   "level": 2,
+   "q": "In a box plot, the median line lies much closer to Q1 than to Q3 and the upper whisker is much longer than the lower one. The distribution is:",
+   "options": [
+    "Negatively (left) skewed",
+    "Positively (right) skewed",
+    "Symmetric",
+    "Uniform"
+   ],
+   "answer": 1,
+   "explain": "A longer upper part (box and whisker) indicates a long right tail: positive skew.",
+   "explain_vi": "Phần trên dài hơn: lệch phải (dương).",
+   "src": "slide 5.1 p.26-29"
+  },
+  {
+   "id": "eda-056",
+   "set": 8,
+   "level": 1,
+   "q": "Which question can a box plot answer, according to the lecture?",
+   "options": [
+    "Is there serial correlation between successive time-ordered values?",
+    "How does Z change as a function of X and Y?",
+    "Does the location or the variation differ between subgroups?",
+    "Are the data random in time order?"
+   ],
+   "answer": 2,
+   "explain": "Side-by-side box plots compare location and variation across subgroups and show outliers; serial correlation is a lag-plot question.",
+   "explain_vi": "Box plot so sánh vị trí và độ phân tán giữa các nhóm.",
+   "src": "slide 5.1 p.27"
+  },
+  {
+   "id": "eda-057",
+   "set": 2,
+   "level": 2,
+   "q": "You need to compare the salary distributions of 12 departments in one compact chart, showing medians, spreads and outliers. Which chart is most suitable?",
+   "options": [
+    "One pie chart per department",
+    "Side-by-side box plots",
+    "A single histogram of all salaries",
+    "A lag plot"
+   ],
+   "answer": 1,
+   "explain": "Box plots summarize each group in five numbers plus outliers and line up well for comparison.",
+   "explain_vi": "So sánh nhiều nhóm: box plot đặt cạnh nhau.",
+   "src": "slide 5.1 p.27"
+  },
+  {
+   "id": "eda-058",
+   "set": 7,
+   "level": 1,
+   "q": "Skewness is a measure of:",
+   "options": [
+    "Peakedness relative to a normal distribution",
+    "Asymmetry of a distribution",
+    "Spread around the mean",
+    "Linear association between two variables"
+   ],
+   "answer": 1,
+   "explain": "Skewness measures asymmetry; kurtosis measures peakedness/tail heaviness.",
+   "explain_vi": "Độ lệch (skewness) đo tính bất đối xứng.",
+   "src": "slide 5.1 p.28"
+  },
+  {
+   "id": "eda-059",
+   "set": 5,
+   "level": 1,
+   "q": "For a perfectly symmetric unimodal distribution, which relationship holds?",
+   "options": [
+    "Mean > median > mode",
+    "Mean < median < mode",
+    "Mean = median = mode",
+    "Median > mean = mode"
+   ],
+   "answer": 2,
+   "explain": "In the symmetric example (mean = median = mode = 3), the three measures coincide.",
+   "explain_vi": "Phân phối đối xứng: mean = median = mode.",
+   "src": "slide 5.1 p.28"
+  },
+  {
+   "id": "eda-060",
+   "set": 3,
+   "level": 2,
+   "q": "In a positively (right) skewed distribution, the typical ordering is:",
+   "options": [
+    "Mean < median < mode",
+    "Mean = median = mode",
+    "Mode < median < mean",
+    "Median < mode < mean"
+   ],
+   "answer": 2,
+   "explain": "The long right tail pulls the mean to the right of the median, which is right of the mode.",
+   "explain_vi": "Lệch phải: mode < median < mean.",
+   "src": "slide 5.1 p.29"
+  },
+  {
+   "id": "eda-061",
+   "set": 9,
+   "level": 2,
+   "q": "In a negatively (left) skewed distribution, the typical ordering is:",
+   "options": [
+    "Mean < median < mode",
+    "Mode < median < mean",
+    "Mean = median = mode",
+    "Median < mean < mode"
+   ],
+   "answer": 0,
+   "explain": "The long left tail pulls the mean below the median, which is below the mode.",
+   "explain_vi": "Lệch trái: mean < median < mode.",
+   "src": "slide 5.1 p.29"
+  },
+  {
+   "id": "eda-062",
+   "set": 10,
+   "level": 3,
+   "q": "House prices in a city have mean 5.2 billion VND and median 3.1 billion VND. What is the most likely shape of the distribution?",
+   "options": [
+    "Negatively (left) skewed, with a few very cheap houses",
+    "Symmetric, since mean and median are both positive",
+    "Positively (right) skewed, with a few very expensive houses",
+    "Uniform, with every price range equally common"
+   ],
+   "answer": 2,
+   "explain": "Mean well above median indicates a long right tail.",
+   "explain_vi": "Mean > median nhiều: lệch phải.",
+   "src": "slide 5.1 p.29"
+  },
+  {
+   "id": "eda-063",
+   "set": 8,
+   "level": 3,
+   "q": "Exam scores have mean 62, median 70 and mode 75. The distribution is most likely:",
+   "options": [
+    "Negatively (left) skewed",
+    "Positively (right) skewed",
+    "Symmetric",
+    "Bimodal and symmetric"
+   ],
+   "answer": 0,
+   "explain": "Mean < median < mode is the pattern of a left tail (a few very low scores).",
+   "explain_vi": "Mean < median < mode: lệch trái.",
+   "src": "slide 5.1 p.29"
+  },
+  {
+   "id": "eda-064",
+   "set": 1,
+   "level": 2,
+   "q": "The sign of the skewness statistic Σ(xi - x̄)³ / σ³ is positive when:",
+   "options": [
+    "Large deviations below the mean dominate, i.e. there is a long left tail",
+    "The data are perfectly symmetric around the mean, with equal tails",
+    "The variance of the data is greater than 1, whatever its shape",
+    "Large deviations above the mean dominate, i.e. there is a long right tail"
+   ],
+   "answer": 3,
+   "explain": "Cubing keeps the sign, so big positive deviations (right tail) make skewness positive. (Standard formulas also divide by n.)",
+   "explain_vi": "Lập phương giữ dấu: đuôi phải dài cho skewness dương.",
+   "src": "slide 5.1 p.29; std: NIST e-Handbook §1.3.5.11"
+  },
+  {
+   "id": "eda-065",
+   "set": 10,
+   "level": 1,
+   "q": "Kurtosis measures:",
+   "options": [
+    "Whether the data are symmetric or skewed, with a longer tail to the left or to the right",
+    "Whether the data are peaked or flat (heavy- or light-tailed) relative to a normal distribution",
+    "How far the typical value lies from the centre of the distribution",
+    "How strongly two variables are linearly associated with each other"
+   ],
+   "answer": 1,
+   "explain": "High kurtosis: distinct peak, rapid decline, heavy tails; low kurtosis: flat top.",
+   "explain_vi": "Kurtosis đo độ nhọn/đuôi so với phân phối chuẩn.",
+   "src": "slide 5.1 p.30"
+  },
+  {
+   "id": "eda-066",
+   "set": 5,
+   "level": 2,
+   "q": "According to the lecture, a data set with high kurtosis tends to have:",
+   "options": [
+    "A flat top near the mean, with light and short tails on both sides",
+    "A distinct peak near the mean, a rapid decline and heavy tails",
+    "A long tail on only one side of the median",
+    "Two separate peaks of roughly equal height"
+   ],
+   "answer": 1,
+   "explain": "That is the lecture's description of high kurtosis; low kurtosis gives a flat top.",
+   "explain_vi": "Kurtosis cao: đỉnh nhọn, giảm nhanh, đuôi dày.",
+   "src": "slide 5.1 p.30"
+  },
+  {
+   "id": "eda-067",
+   "set": 6,
+   "level": 2,
+   "q": "A uniform distribution, with a flat top and no tails, has which kind of kurtosis compared with the normal distribution?",
+   "options": [
+    "High kurtosis",
+    "Low kurtosis",
+    "The same kurtosis",
+    "Undefined kurtosis"
+   ],
+   "answer": 1,
+   "explain": "A flat top near the mean is the lecture's description of low kurtosis.",
+   "explain_vi": "Phân phối đều có đỉnh phẳng: kurtosis thấp.",
+   "src": "slide 5.1 p.30"
+  },
+  {
+   "id": "eda-068",
+   "set": 3,
+   "level": 1,
+   "q": "A run sequence plot displays:",
+   "options": [
+    "The observed data in time sequence",
+    "The frequency of each category",
+    "Two variables against each other",
+    "Each value against its lagged value"
+   ],
+   "answer": 0,
+   "explain": "Run sequence plot = values plotted in time order.",
+   "explain_vi": "Run sequence plot vẽ dữ liệu theo thứ tự thời gian.",
+   "src": "slide 5.1 p.22"
+  },
+  {
+   "id": "eda-069",
+   "set": 4,
+   "level": 1,
+   "q": "Which question does a run sequence plot answer?",
+   "options": [
+    "Is there serial correlation between Yi and Yi-1?",
+    "How does Z change as a function of X and Y?",
+    "Are two variables linearly related?",
+    "Are there shifts in location or variation over time?"
+   ],
+   "answer": 3,
+   "explain": "Run sequence plots reveal shifts in location, shifts in variation and outliers over time.",
+   "explain_vi": "Run sequence plot cho thấy dịch chuyển vị trí, độ biến động theo thời gian.",
+   "src": "slide 5.1 p.22"
+  },
+  {
+   "id": "eda-070",
+   "set": 2,
+   "level": 2,
+   "q": "A sensor's readings, plotted in time order, jump from a level around 20 to a level around 35 after a maintenance day. Which plot reveals this most directly?",
+   "options": [
+    "Run sequence plot",
+    "Histogram",
+    "Pie chart",
+    "Scatterplot matrix"
+   ],
+   "answer": 0,
+   "explain": "A shift in location over time is exactly what a run sequence plot shows; a histogram loses the time order.",
+   "explain_vi": "Dịch chuyển mức theo thời gian: dùng run sequence plot.",
+   "src": "slide 5.1 p.22"
+  },
+  {
+   "id": "eda-071",
+   "set": 1,
+   "level": 1,
+   "q": "A bar chart is used to display:",
+   "options": [
+    "The distribution of a continuous variable split into adjacent bins",
+    "The relationship between two continuous variables, with one point drawn per observation",
+    "A three-dimensional surface projected onto a two-dimensional plane",
+    "Categorical data, with bar lengths proportional to the values or frequencies they represent"
+   ],
+   "answer": 3,
+   "explain": "Bar charts present categorical data with rectangular bars proportional to the values.",
+   "explain_vi": "Biểu đồ cột cho dữ liệu phân loại.",
+   "src": "slide 5.1 p.23"
+  },
+  {
+   "id": "eda-072",
+   "set": 7,
+   "level": 1,
+   "q": "The purpose of a histogram is to:",
+   "options": [
+    "Compare the frequencies of the categories of two categorical variables",
+    "Graphically summarize the distribution of one numeric variable",
+    "Show the relationship between two numeric variables",
+    "Show the values of a variable in time order"
+   ],
+   "answer": 1,
+   "explain": "A histogram summarizes the distribution of one numeric variable.",
+   "explain_vi": "Histogram tóm tắt phân phối của một biến.",
+   "src": "slide 5.1 p.24"
+  },
+  {
+   "id": "eda-073",
+   "set": 8,
+   "level": 1,
+   "q": "Which question can a histogram answer, according to the lecture?",
+   "options": [
+    "Is there serial correlation?",
+    "Are X and Y linearly related?",
+    "Does Z change with X and Y?",
+    "Are the data symmetric or skewed?"
+   ],
+   "answer": 3,
+   "explain": "Histograms show distribution type, location, spread, symmetry/skewness and outliers.",
+   "explain_vi": "Histogram cho biết dữ liệu đối xứng hay lệch.",
+   "src": "slide 5.1 p.24"
+  },
+  {
+   "id": "eda-074",
+   "set": 10,
+   "level": 2,
+   "q": "What is the key difference between a histogram and a bar chart?",
+   "options": [
+    "A histogram shows separate categories; a bar chart bins a numeric variable into adjacent intervals",
+    "A histogram must be drawn horizontally, while a bar chart must be drawn vertically",
+    "A histogram shows means of groups, while a bar chart shows individual observations",
+    "A histogram bins a numeric variable into adjacent intervals; a bar chart shows separate categories"
+   ],
+   "answer": 3,
+   "explain": "Histogram bars represent contiguous numeric bins (no gaps); bar chart bars are distinct categories.",
+   "explain_vi": "Histogram chia biến số thành khoảng liền nhau; bar chart cho các hạng mục rời.",
+   "src": "slide 5.1 p.23-24"
+  },
+  {
+   "id": "eda-075",
+   "set": 3,
+   "level": 3,
+   "q": "A histogram of customer ages shows two clearly separated peaks, around 25 and around 60. What is the most reasonable interpretation?",
+   "options": [
+    "The data may mix two subgroups, e.g. two different customer segments",
+    "The data are normally distributed",
+    "The histogram has too many bins, so the peaks are meaningless by definition",
+    "The mean equals the mode"
+   ],
+   "answer": 0,
+   "explain": "A bimodal histogram often signals two populations mixed together; it is a cue to investigate subgroups.",
+   "explain_vi": "Hai đỉnh thường gợi ý dữ liệu trộn hai nhóm.",
+   "src": "slide 5.1 p.24-25"
+  },
+  {
+   "id": "eda-076",
+   "set": 6,
+   "level": 1,
+   "q": "A scatter plot is used to identify:",
+   "options": [
+    "The frequency of each category of one nominal (categorical) variable",
+    "The shape of the distribution of a single variable",
+    "Shifts in the location of a single variable over time",
+    "Whether a relationship exists between two continuous variables"
+   ],
+   "answer": 3,
+   "explain": "Scatter plots put two continuous variables on the x- and y-axes, one point per observation.",
+   "explain_vi": "Scatter plot xét quan hệ giữa hai biến liên tục.",
+   "src": "slide 5.1 p.32"
+  },
+  {
+   "id": "eda-077",
+   "set": 5,
+   "level": 1,
+   "q": "In a scatter plot, each point represents:",
+   "options": [
+    "A category",
+    "A single observation",
+    "A bin of values",
+    "A cluster centroid"
+   ],
+   "answer": 1,
+   "explain": "Each point is one observation with its (x, y) values.",
+   "explain_vi": "Mỗi điểm là một quan sát.",
+   "src": "slide 5.1 p.32"
+  },
+  {
+   "id": "eda-078",
+   "set": 2,
+   "level": 2,
+   "q": "A scatter plot in which the vertical spread of Y is about the same for all values of X shows:",
+   "options": [
+    "Heteroscedasticity",
+    "Autocorrelation",
+    "Homoscedasticity",
+    "Negative correlation"
+   ],
+   "answer": 2,
+   "explain": "Variation of Y not depending on X is called homoscedastic.",
+   "explain_vi": "Độ phân tán Y không đổi theo X: đồng phương sai.",
+   "src": "slide 5.1 p.37"
+  },
+  {
+   "id": "eda-079",
+   "set": 9,
+   "level": 3,
+   "q": "In a scatter plot of income (Y) versus age (X), the spread of income grows larger as age increases. This pattern is called:",
+   "options": [
+    "Homoscedasticity",
+    "A sinusoidal relationship",
+    "Heteroscedasticity",
+    "No relationship"
+   ],
+   "answer": 2,
+   "explain": "When the variation of Y changes with X, the data are heteroscedastic (the opposite of the lecture's homoscedastic example).",
+   "explain_vi": "Độ phân tán Y thay đổi theo X: phương sai không đều.",
+   "src": "slide 5.1 p.33, p.37"
+  },
+  {
+   "id": "eda-080",
+   "set": 4,
+   "level": 1,
+   "q": "Which question can a scatter plot answer, according to the lecture?",
+   "options": [
+    "Does the variation in Y change depending on X?",
+    "What is the mode of X?",
+    "Are the data random when taken in time order?",
+    "What is the best number of bins?"
+   ],
+   "answer": 0,
+   "explain": "Scatter plot questions: are X and Y related, linearly or non-linearly, does variation of Y change with X, outliers.",
+   "explain_vi": "Scatter plot cho biết độ biến động của Y có thay đổi theo X không.",
+   "src": "slide 5.1 p.33"
+  },
+  {
+   "id": "eda-081",
+   "set": 1,
+   "level": 1,
+   "q": "A scatterplot matrix is:",
+   "options": [
+    "A table listing the correlation coefficient of every pair of variables",
+    "A grid of scatter plots, each showing the relationship between one pair of variables",
+    "A single scatter plot in which each of the variables is shown in a different colour",
+    "A grid of histograms, one for each variable, arranged on the diagonal"
+   ],
+   "answer": 1,
+   "explain": "Each cell of the grid is a scatter plot of a pair of variables.",
+   "explain_vi": "Ma trận scatter plot: lưới các scatter plot cho từng cặp biến.",
+   "src": "slide 5.1 p.39"
+  },
+  {
+   "id": "eda-082",
+   "set": 7,
+   "level": 3,
+   "q": "A dataset has 5 numeric variables. How many distinct pairs (off-diagonal scatter plots in one triangle) does a scatterplot matrix need to show every pair once?",
+   "options": [
+    "5",
+    "20",
+    "10",
+    "25"
+   ],
+   "answer": 2,
+   "explain": "Number of pairs = C(5, 2) = 10; the full grid has 20 off-diagonal cells, each pair appearing twice.",
+   "explain_vi": "Số cặp = C(5,2) = 10.",
+   "src": "slide 5.1 p.39"
+  },
+  {
+   "id": "eda-083",
+   "set": 8,
+   "level": 2,
+   "q": "Points in a scatter plot lie almost exactly on a line going down from left to right. What is the Pearson correlation closest to?",
+   "options": [
+    "0",
+    "+1",
+    "-1",
+    "0.5"
+   ],
+   "answer": 2,
+   "explain": "A strong negative linear relationship gives r near -1.",
+   "explain_vi": "Đường thẳng đi xuống: r gần -1.",
+   "src": "slide 5.1 p.35"
+  },
+  {
+   "id": "eda-084",
+   "set": 5,
+   "level": 2,
+   "q": "Y = X² is computed for X = -3, -2, -1, 0, 1, 2, 3. The Pearson correlation between X and Y is 0. What does this show?",
+   "options": [
+    "Pearson's r measures only linear association; a strong non-linear relationship can have r = 0",
+    "X and Y are statistically independent, so Y cannot be predicted from X",
+    "The calculation must be wrong, since any deterministic relationship always gives r = 1 or r = -1",
+    "Y does not depend on X, because the positive and negative parts cancel out"
+   ],
+   "answer": 0,
+   "explain": "Y is completely determined by X, yet r = 0 because the relationship is symmetric and non-linear. Always plot the data.",
+   "explain_vi": "r chỉ đo quan hệ tuyến tính; quan hệ phi tuyến mạnh vẫn có thể r = 0.",
+   "src": "slide 5.1 p.33; std: Pearson correlation"
+  },
+  {
+   "id": "eda-085",
+   "set": 6,
+   "level": 2,
+   "q": "A lag-1 plot of a time series shows the points arranged in a closed elliptical loop. According to the lecture's lag plot patterns, what kind of data is this?",
+   "options": [
+    "Sinusoidal (periodic) data",
+    "Random data with no autocorrelation",
+    "Data with weak autocorrelation",
+    "Data with high autocorrelation along a trend"
+   ],
+   "answer": 0,
+   "explain": "In the lecture's lag plot patterns, sinusoidal data produce a closed loop (ellipse) of points. Random data give a structureless cloud, and autocorrelated data cluster along the diagonal, more tightly as the autocorrelation grows.",
+   "explain_vi": "Trong các mẫu lag plot của bài, dữ liệu dạng sin tạo thành một vòng khép kín (elip). Dữ liệu ngẫu nhiên cho đám mây không cấu trúc; dữ liệu tự tương quan bám quanh đường chéo, càng chặt khi tự tương quan càng mạnh.",
+   "src": "slide 5.1 p.41-45"
+  },
+  {
+   "id": "eda-086",
+   "set": 10,
+   "level": 3,
+   "q": "Monthly sunspot counts give a lag-1 plot in which the points rise along the diagonal but with considerable scatter around it. Which description fits, and what does it imply?",
+   "options": [
+    "Moderate autocorrelation: each value is partly predictable from the previous one",
+    "Random data: each value cannot be predicted from the previous one in any way at all",
+    "Sinusoidal data: the points should form a closed loop around the centre",
+    "Perfect autocorrelation: each value is exactly equal to the previous one"
+   ],
+   "answer": 0,
+   "explain": "Points that follow the diagonal with noticeable scatter are the lecture's 'moderate autocorrelation' pattern (its example is sunspot data): Yi is related to Yi-1 but with noise, so an autoregressive model is a reasonable start. Random data show no structure; sinusoidal data form a loop.",
+   "explain_vi": "Điểm bám theo đường chéo nhưng còn tản khá rộng là mẫu 'tự tương quan vừa' (ví dụ vết đen Mặt Trời trên slide): Yi liên quan tới Yi-1 nhưng có nhiễu, nên mô hình tự hồi quy là khởi đầu hợp lý. Ngẫu nhiên thì không cấu trúc; dạng sin thì thành vòng.",
+   "src": "slide 5.1 p.40, p.43"
+  },
+  {
+   "id": "eda-087",
+   "set": 3,
+   "level": 2,
+   "q": "What does a sinusoidal (damped) pattern in a scatter plot indicate?",
+   "options": [
+    "No relationship between X and Y",
+    "A non-linear relationship between X and Y",
+    "A strong positive linear relationship",
+    "Homoscedastic random noise around a flat line"
+   ],
+   "answer": 1,
+   "explain": "A damped sine shape is a clear but non-linear relationship.",
+   "explain_vi": "Dạng sin tắt dần: quan hệ phi tuyến.",
+   "src": "slide 5.1 p.36"
+  },
+  {
+   "id": "eda-088",
+   "set": 2,
+   "level": 1,
+   "q": "For data Y1, ..., YN, the k-th lag of Yi is defined as:",
+   "options": [
+    "Yi+k, the value observed k time points after time i",
+    "Yi-k, the value observed k time points before time i",
+    "Yi - k, the value at time i minus the constant k",
+    "The average of the k values observed just before time i"
+   ],
+   "answer": 1,
+   "explain": "Lagk(Yi) = Yi-k; e.g. Lag1(Y2) = Y1 and Lag3(Y10) = Y7.",
+   "explain_vi": "Lag bậc k của Yi là Yi-k.",
+   "src": "slide 5.1 p.40"
+  },
+  {
+   "id": "eda-089",
+   "set": 7,
+   "level": 2,
+   "q": "Using the lecture's definition, what is Lag2(Y7)?",
+   "options": [
+    "Y5",
+    "Y9",
+    "Y14",
+    "Y3.5"
+   ],
+   "answer": 0,
+   "explain": "Lag2(Y7) = Y7-2 = Y5.",
+   "explain_vi": "Lag2(Y7) = Y5.",
+   "src": "slide 5.1 p.40"
+  },
+  {
+   "id": "eda-090",
+   "set": 9,
+   "level": 1,
+   "q": "Which question does a lag plot answer, according to the lecture?",
+   "options": [
+    "Are two different variables linearly related?",
+    "Is there serial correlation in the data?",
+    "What is the median of the data?",
+    "Do subgroups differ in location?"
+   ],
+   "answer": 1,
+   "explain": "Lag plots check randomness, serial correlation, a suitable model and outliers.",
+   "explain_vi": "Lag plot cho biết có tự tương quan không.",
+   "src": "slide 5.1 p.40"
+  },
+  {
+   "id": "eda-091",
+   "set": 8,
+   "level": 2,
+   "q": "A lag plot of a time series shows a structureless cloud of points with no pattern. This suggests that:",
+   "options": [
+    "The data are random (no autocorrelation)",
+    "The data have high autocorrelation along the diagonal",
+    "The data are sinusoidal",
+    "The data contain a trend"
+   ],
+   "answer": 0,
+   "explain": "Random data give a shapeless lag plot.",
+   "explain_vi": "Lag plot không có cấu trúc: dữ liệu ngẫu nhiên.",
+   "src": "slide 5.1 p.41"
+  },
+  {
+   "id": "eda-092",
+   "set": 1,
+   "level": 2,
+   "q": "A lag plot shows points tightly clustered along the diagonal line Yi = Yi-1. This indicates:",
+   "options": [
+    "Random data",
+    "High (strong positive) autocorrelation",
+    "A sinusoidal (periodic) model",
+    "Heteroscedasticity of the series over time"
+   ],
+   "answer": 1,
+   "explain": "If each value is close to the previous one, points hug the diagonal: strong autocorrelation.",
+   "explain_vi": "Điểm bám đường chéo: tự tương quan cao.",
+   "src": "slide 5.1 p.44"
+  },
+  {
+   "id": "eda-093",
+   "set": 5,
+   "level": 3,
+   "q": "Daily temperatures are plotted as Yi versus Yi-1. The points form a tight band along the diagonal. What does this suggest for modelling?",
+   "options": [
+    "The data are random, so the overall mean is the best predictor of tomorrow's temperature",
+    "Today's value is well predicted by yesterday's, so an autoregressive model is suitable",
+    "The data must follow a sinusoidal model with a fixed period of one day",
+    "The data contain no outliers, so no further model is needed for prediction"
+   ],
+   "answer": 1,
+   "explain": "Strong lag-1 autocorrelation suggests an autoregressive model (Yi from Yi-1).",
+   "explain_vi": "Tự tương quan mạnh gợi ý mô hình tự hồi quy.",
+   "src": "slide 5.1 p.40, p.44"
+  },
+  {
+   "id": "eda-094",
+   "set": 3,
+   "level": 1,
+   "q": "A contour plot answers which question?",
+   "options": [
+    "How does Z change as a function of X and Y?",
+    "Are the data random?",
+    "What is the typical value of one variable?",
+    "Does a factor have an effect on subgroups?"
+   ],
+   "answer": 0,
+   "explain": "A contour plot shows a 3-D surface on a 2-D plane; lines join points of equal Z.",
+   "explain_vi": "Contour plot: Z thay đổi thế nào theo X và Y.",
+   "src": "slide 5.1 p.46"
+  },
+  {
+   "id": "eda-095",
+   "set": 4,
+   "level": 2,
+   "q": "In a contour plot, each contour line connects points that:",
+   "options": [
+    "Belong to the same cluster of observations",
+    "Occurred at the same time",
+    "Have the same value of Z (same 'elevation')",
+    "Have the same X value"
+   ],
+   "answer": 2,
+   "explain": "Contour lines indicate equal elevations, like on a topographic map.",
+   "explain_vi": "Đường đồng mức nối các điểm cùng giá trị Z.",
+   "src": "slide 5.1 p.46"
+  },
+  {
+   "id": "eda-096",
+   "set": 6,
+   "level": 1,
+   "q": "Clustering is described in the lecture as a form of:",
+   "options": [
+    "Supervised learning",
+    "Unsupervised learning",
+    "Reinforcement learning",
+    "Hypothesis testing"
+   ],
+   "answer": 1,
+   "explain": "There are no labelled examples of how data should be grouped.",
+   "explain_vi": "Phân cụm là học không giám sát.",
+   "src": "slide 5.1 p.50"
+  },
+  {
+   "id": "eda-097",
+   "set": 9,
+   "level": 2,
+   "q": "Which is listed as a motivation for clustering in exploratory analysis?",
+   "options": [
+    "Predicting a known class label for new observations from a set of labelled training examples",
+    "Rescaling every attribute into the range [0, 1] before further analysis",
+    "Projecting high-dimensional data onto two dimensions for plotting",
+    "Discovering observations dissimilar from the major groups, i.e. possible errors or anomalies"
+   ],
+   "answer": 3,
+   "explain": "Clustering decomposes data into simpler subsets, uncovers groups, identifies rules and reveals anomalies.",
+   "explain_vi": "Phân cụm giúp phát hiện quan sát khác thường (lỗi hoặc bất thường).",
+   "src": "slide 5.1 p.49"
+  },
+  {
+   "id": "eda-098",
+   "set": 10,
+   "level": 1,
+   "q": "Which two types of clustering are named in the lecture?",
+   "options": [
+    "Supervised clustering and unsupervised clustering",
+    "Linear and logistic clustering",
+    "Hierarchical clustering and flat clustering",
+    "Star and snowflake clustering"
+   ],
+   "answer": 2,
+   "explain": "The lecture distinguishes hierarchical (e.g. agglomerative) and flat (e.g. k-means) clustering.",
+   "explain_vi": "Hai loại: phân cụm phân cấp và phân cụm phẳng.",
+   "src": "slide 5.1 p.52"
+  },
+  {
+   "id": "eda-099",
+   "set": 2,
+   "level": 1,
+   "q": "Agglomerative hierarchical clustering produces:",
+   "options": [
+    "A final set of exactly k centroids and an assignment of each point",
+    "A contour plot of the distances between every pair of points",
+    "A tree showing how close things are to each other (dendrogram)",
+    "A lag plot showing how each point relates to its predecessor"
+   ],
+   "answer": 2,
+   "explain": "Agglomerative clustering repeatedly merges the closest pair, producing a dendrogram.",
+   "explain_vi": "Phân cụm gộp tạo cây dendrogram.",
+   "src": "slide 5.1 p.53"
+  },
+  {
+   "id": "eda-100",
+   "set": 7,
+   "level": 2,
+   "q": "Which procedure describes agglomerative hierarchical clustering?",
+   "options": [
+    "Fix k, pick centroids, assign points, recompute centroids",
+    "Split the whole data set into two groups, then split each group recursively until single points remain",
+    "Find the two closest items, merge them, then find the next closest, and repeat",
+    "Sort the data and partition it into equal-depth bins"
+   ],
+   "answer": 2,
+   "explain": "Agglomerative = bottom-up merging; the k-means steps are the partitioning approach.",
+   "explain_vi": "Gộp dần: tìm cặp gần nhất, gộp, lặp lại.",
+   "src": "slide 5.1 p.53"
+  },
+  {
+   "id": "eda-101",
+   "set": 5,
+   "level": 2,
+   "q": "What does agglomerative hierarchical clustering require, according to the lecture?",
+   "options": [
+    "A number of clusters and initial centroids",
+    "Class labels for every observation",
+    "A defined distance and a merging approach",
+    "A normal distribution of the data"
+   ],
+   "answer": 2,
+   "explain": "Hierarchical clustering needs a distance and a linkage (merging) rule; k-means needs k and initial centroids.",
+   "explain_vi": "Cần định nghĩa khoảng cách và cách gộp.",
+   "src": "slide 5.1 p.53"
+  },
+  {
+   "id": "eda-102",
+   "set": 1,
+   "level": 1,
+   "q": "Which distance does the lecture suggest for binary data?",
+   "options": [
+    "Euclidean distance",
+    "Correlation similarity",
+    "Manhattan distance",
+    "Cosine similarity"
+   ],
+   "answer": 2,
+   "explain": "The slide lists Euclidean and correlation similarity for continuous data and Manhattan distance for binary data.",
+   "explain_vi": "Dữ liệu nhị phân: khoảng cách Manhattan.",
+   "src": "slide 5.1 p.54"
+  },
+  {
+   "id": "eda-103",
+   "set": 4,
+   "level": 3,
+   "q": "What is the Euclidean distance between points (1, 2) and (4, 6)?",
+   "options": [
+    "5",
+    "7",
+    "25",
+    "3.5"
+   ],
+   "answer": 0,
+   "explain": "√((4 - 1)² + (6 - 2)²) = √(9 + 16) = 5.",
+   "explain_vi": "√(9 + 16) = 5.",
+   "src": "slide 5.1 p.55"
+  },
+  {
+   "id": "eda-104",
+   "set": 6,
+   "level": 3,
+   "q": "What is the Manhattan distance between points (1, 2) and (4, 6)?",
+   "options": [
+    "5",
+    "12",
+    "25",
+    "7"
+   ],
+   "answer": 3,
+   "explain": "|4 - 1| + |6 - 2| = 3 + 4 = 7.",
+   "explain_vi": "|3| + |4| = 7.",
+   "src": "slide 5.1 p.56"
+  },
+  {
+   "id": "eda-105",
+   "set": 4,
+   "level": 1,
+   "q": "Manhattan distance is:",
+   "options": [
+    "The length of the straight line segment joining the two points",
+    "The sum of the projections of the segment between the points onto the coordinate axes",
+    "The cosine of the angle between the two points seen as vectors",
+    "The largest absolute difference between the two points along any one of the coordinate axes"
+   ],
+   "answer": 1,
+   "explain": "Manhattan = Σ|xi - yi|; Euclidean is the straight-line length.",
+   "explain_vi": "Manhattan: tổng độ dài hình chiếu lên các trục.",
+   "src": "slide 5.1 p.56"
+  },
+  {
+   "id": "eda-106",
+   "set": 2,
+   "level": 3,
+   "q": "What is the cosine similarity between vectors a = (3, 4) and b = (4, 3)?",
+   "options": [
+    "1",
+    "0.75",
+    "24",
+    "0.96"
+   ],
+   "answer": 3,
+   "explain": "a·b = 12 + 12 = 24; ||a|| = ||b|| = 5; cos = 24/25 = 0.96.",
+   "explain_vi": "cos = 24/(5 × 5) = 0.96.",
+   "src": "slide 5.1 p.57"
+  },
+  {
+   "id": "eda-107",
+   "set": 9,
+   "level": 2,
+   "q": "Document A has word counts (2, 4, 0) and document B has (1, 2, 0), i.e. B is a shorter version of A. Which measure says they are maximally similar?",
+   "options": [
+    "Euclidean distance (equal to 0)",
+    "Manhattan distance (equal to 0)",
+    "None, all measures say they differ",
+    "Cosine similarity (equal to 1)"
+   ],
+   "answer": 3,
+   "explain": "B is a scalar multiple of A, so the angle is 0 and cosine = 1, while Euclidean and Manhattan distances are positive. This is why cosine suits documents of different lengths.",
+   "explain_vi": "B tỉ lệ với A nên cosine = 1; khoảng cách Euclid vẫn > 0.",
+   "src": "slide 5.1 p.57"
+  },
+  {
+   "id": "eda-108",
+   "set": 8,
+   "level": 1,
+   "q": "In single linkage, the distance between two clusters is:",
+   "options": [
+    "The distance between their closest pair of points",
+    "The distance between their farthest pair of points",
+    "The distance between their centroids",
+    "The number of points in the larger cluster"
+   ],
+   "answer": 0,
+   "explain": "Single = minimum pairwise distance; complete = maximum pairwise distance.",
+   "explain_vi": "Single linkage: khoảng cách giữa hai điểm gần nhất.",
+   "src": "slide 5.1 p.59"
+  },
+  {
+   "id": "eda-109",
+   "set": 7,
+   "level": 1,
+   "q": "In complete linkage, the distance between two clusters is:",
+   "options": [
+    "The distance between their farthest pair of points",
+    "The distance between their closest pair of points",
+    "The distance between their medians",
+    "Always zero"
+   ],
+   "answer": 0,
+   "explain": "Complete linkage uses the maximum pairwise distance.",
+   "explain_vi": "Complete linkage: khoảng cách giữa hai điểm xa nhất.",
+   "src": "slide 5.1 p.59"
+  },
+  {
+   "id": "eda-110",
+   "set": 3,
+   "level": 3,
+   "q": "On a number line, cluster C1 = {1, 2} and cluster C2 = {6, 9}. What are the single-linkage and complete-linkage distances between C1 and C2?",
+   "options": [
+    "4 and 8",
+    "5 and 7",
+    "4 and 6",
+    "6 and 8"
+   ],
+   "answer": 0,
+   "explain": "Closest pair: 2 and 6 → 4; farthest pair: 1 and 9 → 8.",
+   "explain_vi": "Gần nhất 2-6 = 4; xa nhất 1-9 = 8.",
+   "src": "slide 5.1 p.59"
+  },
+  {
+   "id": "eda-111",
+   "set": 5,
+   "level": 3,
+   "q": "On a number line, cluster C1 = {1, 2} and cluster C2 = {6, 9}. What is the average-linkage distance (mean of all pairwise distances)?",
+   "options": [
+    "4",
+    "8",
+    "6",
+    "7.5"
+   ],
+   "answer": 2,
+   "explain": "Pairs: 5, 8, 4, 7; mean = 24/4 = 6 (here equal to the distance between the centroids 1.5 and 7.5).",
+   "explain_vi": "Các cặp 5, 8, 4, 7; trung bình 6.",
+   "src": "slide 5.1 p.59"
+  },
+  {
+   "id": "eda-112",
+   "set": 6,
+   "level": 2,
+   "q": "When reading a dendrogram, cutting the tree at a lower height (smaller distance) gives:",
+   "options": [
+    "Fewer, larger clusters",
+    "Always exactly two clusters",
+    "The same clusters at any height",
+    "More, smaller clusters"
+   ],
+   "answer": 3,
+   "explain": "Merges below the cut are kept; a low cut keeps only the closest merges, leaving many clusters.",
+   "explain_vi": "Cắt thấp cho nhiều cụm nhỏ hơn.",
+   "src": "slide 5.1 p.58, p.60"
+  },
+  {
+   "id": "eda-113",
+   "set": 4,
+   "level": 1,
+   "q": "k-means clustering is described in the lecture as:",
+   "options": [
+    "An agglomerative approach",
+    "A supervised classification method",
+    "A partitioning approach",
+    "A dimensionality reduction method"
+   ],
+   "answer": 2,
+   "explain": "k-means partitions the data into a fixed number of clusters.",
+   "explain_vi": "k-means là cách tiếp cận phân hoạch.",
+   "src": "slide 5.1 p.61"
+  },
+  {
+   "id": "eda-114",
+   "set": 9,
+   "level": 1,
+   "q": "Which of the following does k-means require, according to the lecture?",
+   "options": [
+    "A distance measure and a merging (linkage) rule, but no number of clusters",
+    "Class labels for every observation and a measure of classification error",
+    "A dendrogram and a height at which to cut it into separate clusters",
+    "A distance metric, a number of clusters and an initial guess of the centroids"
+   ],
+   "answer": 3,
+   "explain": "k-means requires a distance metric, k, and initial centroids; it produces final centroids and an assignment of each point.",
+   "explain_vi": "k-means cần độ đo khoảng cách, số cụm k và tâm khởi tạo.",
+   "src": "slide 5.1 p.61"
+  },
+  {
+   "id": "eda-115",
+   "set": 1,
+   "level": 2,
+   "q": "What is the correct order of the k-means loop?",
+   "options": [
+    "Find the closest pair → merge them → recompute distances → repeat until one cluster",
+    "Assign every point to a random cluster → compute centroids once → stop",
+    "Build the dendrogram → cut it at height k → report the resulting clusters and their sizes as the result",
+    "Fix k → get centroids → assign each point to the closest centroid → recalculate centroids → repeat"
+   ],
+   "answer": 3,
+   "explain": "k-means alternates assignment and centroid update until assignments stop changing.",
+   "explain_vi": "k-means: chọn k, tâm, gán điểm vào tâm gần nhất, tính lại tâm, lặp.",
+   "src": "slide 5.1 p.61"
+  },
+  {
+   "id": "eda-116",
+   "set": 7,
+   "level": 3,
+   "q": "Points on a line: 1, 2, 3, 10, 11, 12. k-means with k = 2 starts with centroids 1 and 10. After the first assignment and update step, what are the centroids?",
+   "options": [
+    "2 and 11",
+    "1 and 10",
+    "1.5 and 9.6",
+    "3 and 12"
+   ],
+   "answer": 0,
+   "explain": "Points 1, 2, 3 go to centroid 1 and 10, 11, 12 to centroid 10; new centroids are their means, 2 and 11.",
+   "explain_vi": "Cụm {1,2,3} và {10,11,12}; tâm mới 2 và 11.",
+   "src": "slide 5.1 p.61"
+  },
+  {
+   "id": "eda-117",
+   "set": 3,
+   "level": 2,
+   "q": "Why can different runs of k-means on the same data give different clusters?",
+   "options": [
+    "Because k-means uses class labels",
+    "Because the result depends on the initial guess of the centroids",
+    "Because k-means builds a dendrogram",
+    "Because the distance metric is re-chosen at random in each new run"
+   ],
+   "answer": 1,
+   "explain": "k-means converges to a local optimum that depends on initialization.",
+   "explain_vi": "Kết quả k-means phụ thuộc tâm khởi tạo.",
+   "src": "slide 5.1 p.61"
+  },
+  {
+   "id": "eda-118",
+   "set": 10,
+   "level": 2,
+   "q": "You want to group 10,000 customers into exactly 5 segments for a marketing campaign, and you do not need a full tree of merges. Which method fits best?",
+   "options": [
+    "k-means with k = 5",
+    "Agglomerative hierarchical clustering with single linkage",
+    "A lag plot",
+    "PCA with 5 components"
+   ],
+   "answer": 0,
+   "explain": "k-means directly yields a fixed number of clusters and scales well; hierarchical clustering builds a full tree, costly for 10,000 points.",
+   "explain_vi": "Cần đúng 5 nhóm, dữ liệu lớn: dùng k-means.",
+   "src": "slide 5.1 p.53, p.61"
+  },
+  {
+   "id": "eda-119",
+   "set": 5,
+   "level": 1,
+   "q": "The 'curse of dimensionality' refers to the fact that:",
+   "options": [
+    "High-dimensional data always contains more outliers than low-dimensional data",
+    "The number of samples needed for the same accuracy grows exponentially with the number of variables",
+    "Adding more features always improves a classifier, so as many features as possible must be collected",
+    "Data with many dimensions cannot be stored efficiently in relational tables"
+   ],
+   "answer": 1,
+   "explain": "With a fixed number of training examples, performance eventually degrades as features are added.",
+   "explain_vi": "Số mẫu cần tăng theo hàm mũ khi số biến tăng.",
+   "src": "slide 5.1 p.69"
+  },
+  {
+   "id": "eda-120",
+   "set": 8,
+   "level": 2,
+   "q": "With a fixed number of training examples, what happens to a classifier's performance as more and more features are added, according to the lecture?",
+   "options": [
+    "It always keeps improving",
+    "It improves at first but, after a certain point, degrades",
+    "It never changes",
+    "It always degrades, starting from the very first added feature"
+   ],
+   "answer": 1,
+   "explain": "Beyond some dimensionality, extra features hurt performance (peaking phenomenon).",
+   "explain_vi": "Ban đầu tốt hơn, quá một ngưỡng thì giảm.",
+   "src": "slide 5.1 p.69"
+  },
+  {
+   "id": "eda-121",
+   "set": 6,
+   "level": 1,
+   "q": "Which is listed in the lecture as a motivation for dimensionality reduction?",
+   "options": [
+    "Visualization by projecting high-dimensional data onto 2D or 3D",
+    "Adding more derived features to improve model accuracy",
+    "Making each record harder to re-identify for privacy",
+    "Increasing the variance of the data so that clusters separate better"
+   ],
+   "answer": 0,
+   "explain": "Motivations: visualization, data compression and noise removal.",
+   "explain_vi": "Giảm chiều giúp trực quan hoá 2D/3D, nén, khử nhiễu.",
+   "src": "slide 5.1 p.70"
+  },
+  {
+   "id": "eda-122",
+   "set": 2,
+   "level": 2,
+   "q": "In the lecture's example, one feature is length in inches and another is length in cm. Why can these 2-D data be reduced to 1-D?",
+   "options": [
+    "The two features are almost perfectly correlated, so one direction captures nearly all information",
+    "Inches and centimetres cannot be plotted together on the same chart",
+    "Both features are categorical, so one of them can be dropped freely without losing any information at all",
+    "PCA always removes the second column of any two-column dataset"
+   ],
+   "answer": 0,
+   "explain": "The points lie close to a line, so projecting onto that line loses very little.",
+   "explain_vi": "Hai đặc trưng gần như tương quan hoàn toàn nên chỉ cần một chiều.",
+   "src": "slide 5.1 p.71"
+  },
+  {
+   "id": "eda-123",
+   "set": 1,
+   "level": 1,
+   "q": "PCA, reducing data from 2 dimensions to 1, finds:",
+   "options": [
+    "A direction (vector) onto which to project the data so as to minimize the projection error",
+    "The line minimizing the vertical distances from the points to it, exactly as in ordinary linear regression",
+    "The two points farthest apart",
+    "The cluster centroids"
+   ],
+   "answer": 0,
+   "explain": "PCA minimizes the orthogonal projection error; linear regression minimizes vertical errors in Y.",
+   "explain_vi": "PCA tìm hướng chiếu sao cho sai số chiếu nhỏ nhất.",
+   "src": "slide 5.1 p.75"
+  },
+  {
+   "id": "eda-124",
+   "set": 7,
+   "level": 2,
+   "q": "To reduce from n dimensions to k dimensions, PCA finds:",
+   "options": [
+    "n - k of the original features, chosen at random, to delete from the data",
+    "k cluster centroids, then replaces each point by its nearest centroid",
+    "k vectors onto which to project the data so as to minimize the projection error",
+    "The k original features with the largest means, keeping only those"
+   ],
+   "answer": 2,
+   "explain": "PCA finds k directions (principal components) spanning the subspace with minimal projection error.",
+   "explain_vi": "PCA tìm k vector để chiếu sao cho sai số chiếu nhỏ nhất.",
+   "src": "slide 5.1 p.75"
+  },
+  {
+   "id": "eda-125",
+   "set": 4,
+   "level": 2,
+   "q": "How does PCA differ from linear regression?",
+   "options": [
+    "PCA predicts a chosen target variable Y from the other variables; linear regression treats all variables equally",
+    "Both minimize exactly the same vertical errors, so they always give the same line",
+    "PCA can only be applied to categorical data, while regression needs numeric data",
+    "PCA minimizes orthogonal distances and has no target; regression minimizes vertical errors in Y"
+   ],
+   "answer": 3,
+   "explain": "PCA has no target: it minimizes perpendicular projection error; regression predicts Y and minimizes vertical residuals.",
+   "explain_vi": "PCA tối thiểu khoảng cách vuông góc, không có biến mục tiêu.",
+   "src": "std: Ng, Machine Learning (Stanford) lecture on PCA; slide 5.1 p.75"
+  },
+  {
+   "id": "eda-126",
+   "set": 10,
+   "level": 3,
+   "q": "Before applying PCA to data with income (in VND, values in millions) and age (in years), what preprocessing is advisable, and why?",
+   "options": [
+    "Sort the rows by income so that the components follow the income order",
+    "Discretize age into bins so that it has as many distinct values as income has in the whole data set",
+    "Remove the age column, since PCA works on one variable at a time",
+    "Standardize the features (e.g. z-score), otherwise income's huge variance dominates the components"
+   ],
+   "answer": 3,
+   "explain": "PCA follows variance; features on large scales dominate unless the data are standardized.",
+   "explain_vi": "Chuẩn hoá (z-score) trước PCA, nếu không income lấn át.",
+   "src": "std: Jolliffe, Principal Component Analysis; slide 5.1 p.74-75"
+  },
+  {
+   "id": "eda-127",
+   "set": 3,
+   "level": 1,
+   "q": "Besides PCA, which matrix factorization does the lecture title name for dimensionality reduction?",
+   "options": [
+    "LU decomposition",
+    "Singular Value Decomposition (SVD)",
+    "Cholesky decomposition",
+    "QR (orthogonal-triangular) decomposition"
+   ],
+   "answer": 1,
+   "explain": "The section is titled 'Principal Components Analysis and Singular Value Decomposition'.",
+   "explain_vi": "Phân tích giá trị suy biến (SVD).",
+   "src": "slide 5.1 p.67"
+  },
+  {
+   "id": "eda-128",
+   "set": 8,
+   "level": 2,
+   "q": "In the lecture's data-compression example, 3-D points lie close to a plane. How does dimensionality reduction compress them?",
+   "options": [
+    "It deletes one of the three original coordinates of every point",
+    "It projects the points onto the plane, describing each by 2 coordinates",
+    "It groups the points into clusters and keeps only the cluster centroids",
+    "It sorts the points and stores only every second one"
+   ],
+   "answer": 1,
+   "explain": "Reducing from 3-D to 2-D finds the plane (two directions) that minimizes the projection error and represents each point by its 2 coordinates on that plane. The new coordinates are combinations of the originals, not a deleted column.",
+   "explain_vi": "Giảm từ 3 chiều xuống 2 chiều là tìm mặt phẳng (hai hướng) có sai số chiếu nhỏ nhất rồi biểu diễn mỗi điểm bằng 2 toạ độ trên mặt phẳng đó. Toạ độ mới là tổ hợp của các toạ độ cũ, không phải xoá một cột.",
+   "src": "slide 5.1 p.73-75"
+  },
+  {
+   "id": "eda-129",
+   "set": 9,
+   "level": 2,
+   "q": "In the Tableau exercise, which chart is requested to explore the relationship between latitude and population?",
+   "options": [
+    "Scatter plot",
+    "Pie chart",
+    "Stacked bar chart",
+    "Box plot"
+   ],
+   "answer": 0,
+   "explain": "Relationship between two numeric variables → scatter plot.",
+   "explain_vi": "Quan hệ hai biến số: scatter plot.",
+   "src": "slide 5.1 p.80"
+  },
+  {
+   "id": "eda-130",
+   "set": 2,
+   "level": 2,
+   "q": "A scatter plot of X and Y shows a shapeless cloud of points with no trend in any direction. What does this indicate?",
+   "options": [
+    "A strong positive linear relationship",
+    "A damped sinusoidal relationship",
+    "A perfect negative correlation",
+    "No apparent relationship between X and Y"
+   ],
+   "answer": 3,
+   "explain": "A random cloud is the lecture's 'no relationship' pattern; a pattern-free plot suggests r near 0 and no obvious non-linear link.",
+   "explain_vi": "Đám điểm không hình dạng: không có quan hệ rõ ràng.",
+   "src": "slide 5.1 p.34"
   }
  ]
 }

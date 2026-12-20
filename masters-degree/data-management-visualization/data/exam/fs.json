@@ -6,66 +6,1602 @@
   {
    "id": "fs-001",
    "set": 1,
-   "level": 2,
-   "q": "In a distributed file system, location transparency means that:",
+   "level": 1,
+   "q": "According to the lecture, which operations are the main operations of a file system?",
    "options": [
-    "Files are encrypted",
-    "Clients cannot tell where a file physically resides from its name",
-    "Every file is stored twice",
-    "Only one client may open a file"
+    "OPEN, SEEK, LOCK, CLOSE",
+    "INSERT, UPDATE, SELECT, DELETE",
+    "CREATE, READ, WRITE, DELETE",
+    "PUT, GET, LIST, REMOVE"
    ],
-   "answer": 1,
-   "explain": "The name does not reveal the server holding the file.",
-   "explain_vi": "Tên file không lộ nó nằm ở máy nào.",
-   "src": "std: sample data"
+   "answer": 2,
+   "explain": "The overview slide lists READ, WRITE (offset, size), CREATE and DELETE as the main file system operators. INSERT/UPDATE/SELECT are SQL statements.",
+   "explain_vi": "Slide liệt kê bốn thao tác chính: CREATE, READ, WRITE (offset, size), DELETE. INSERT/UPDATE/SELECT là lệnh SQL.",
+   "src": "slide 2.1 p.3"
   },
   {
    "id": "fs-002",
    "set": 2,
-   "level": 3,
-   "q": "Which storage architecture exposes block devices to servers over a dedicated network?",
+   "level": 1,
+   "q": "In the lecture, READ and WRITE operations on a file take which two parameters?",
    "options": [
-    "DAS",
-    "NAS",
-    "SAN",
-    "P2P"
+    "owner and group",
+    "block ID and replica count",
+    "path and permission mask",
+    "offset and size"
    ],
-   "answer": 2,
-   "explain": "A SAN delivers block-level storage over a dedicated network; NAS delivers files.",
-   "explain_vi": "SAN cấp lưu trữ mức khối qua mạng riêng; NAS cấp file.",
-   "src": "std: sample data"
+   "answer": 3,
+   "explain": "READ and WRITE are written as (offset, size): where in the file to start and how many bytes to transfer.",
+   "explain_vi": "READ và WRITE nhận (offset, size): vị trí bắt đầu trong file và số byte.",
+   "src": "slide 2.1 p.3"
   },
   {
    "id": "fs-003",
    "set": 3,
    "level": 1,
-   "q": "Under NFS-style session semantics, changes to an open file are made visible to others:",
+   "q": "Which of the following is NOT listed in the lecture as file metadata?",
    "options": [
-    "Immediately on every write",
-    "When the file is closed",
-    "Never",
-    "Only after a reboot"
+    "Creation, last access and last modification times",
+    "Owner and group owner",
+    "Mapping of the file to its physical location",
+    "The list of processes that have read the file"
    ],
-   "answer": 1,
-   "explain": "Session semantics propagate changes on close.",
-   "explain_vi": "Ngữ nghĩa phiên: đổi hiện ra khi đóng file.",
-   "src": "std: sample data"
+   "answer": 3,
+   "explain": "The slide lists times, security information (owner, group owner) and the mapping to the physical location on the storage device. File systems do not keep a history of reading processes.",
+   "explain_vi": "Metadata trong slide gồm các mốc thời gian, chủ và nhóm, ánh xạ tới vị trí vật lý. Không có danh sách tiến trình đã đọc.",
+   "src": "slide 2.1 p.3"
   },
   {
    "id": "fs-004",
    "set": 4,
    "level": 2,
-   "q": "Which is a drawback of client-side caching?",
+   "q": "Which piece of file metadata lets the file system locate the actual bytes of a file on a disk?",
    "options": [
-    "Faster reads",
-    "Possible stale data",
-    "Less network traffic",
-    "Lower server load"
+    "The mapping from the file to its physical location on the device",
+    "The owner and group owner, which control who may read the file",
+    "The last access time, which records when the file was last read",
+    "The file name extension, which tells the system the file type"
+   ],
+   "answer": 0,
+   "explain": "The file-to-physical-location mapping (e.g., block pointers) tells the file system where the data lives. Ownership and timestamps are descriptive or security metadata.",
+   "explain_vi": "Ánh xạ file sang vị trí vật lý (con trỏ khối) cho biết dữ liệu nằm đâu; chủ sở hữu và thời gian chỉ là metadata mô tả.",
+   "src": "slide 2.1 p.3"
+  },
+  {
+   "id": "fs-005",
+   "set": 5,
+   "level": 1,
+   "q": "In the lecture, a computer file is described as:",
+   "options": [
+    "a temporary memory buffer that disappears when the machine reboots",
+    "a database table with a fixed schema of typed rows and columns",
+    "a durable resource for storing information as a sequence of bits",
+    "a message exchanged between two processes over a network socket"
+   ],
+   "answer": 2,
+   "explain": "A file is a resource for storing information that is durable (remains available for access); its data is a sequence of bits.",
+   "explain_vi": "File là tài nguyên lưu thông tin bền vững, dữ liệu là dãy bit.",
+   "src": "slide 2.1 p.3"
+  },
+  {
+   "id": "fs-006",
+   "set": 6,
+   "level": 2,
+   "q": "In a UNIX file system, where is a file's name stored?",
+   "options": [
+    "In the inode, together with the owner and timestamps",
+    "In the superblock, together with the file system's size and layout",
+    "In a header stored at the start of the file's first data block",
+    "In a directory entry that maps the name to an inode number"
+   ],
+   "answer": 3,
+   "explain": "UNIX directories map names to inode numbers; the inode holds metadata and block pointers but not the name. That is why one inode can have several names (hard links).",
+   "explain_vi": "Thư mục UNIX ánh xạ tên sang số inode; inode giữ metadata và con trỏ khối nhưng không giữ tên.",
+   "src": "std: Silberschatz, Galvin & Gagne, Operating System Concepts, 10th ed., ch.13-14"
+  },
+  {
+   "id": "fs-007",
+   "set": 7,
+   "level": 1,
+   "q": "In UNIX/ext file systems, what does an inode store?",
+   "options": [
+    "Metadata such as owner, permissions, size, timestamps and pointers to data blocks",
+    "Only the file's name and the full path of the directory that contains it, nothing more",
+    "The file's contents in compressed form, so small files need no data blocks",
+    "The list of users and processes that currently have the file open"
+   ],
+   "answer": 0,
+   "explain": "An inode is the per-file metadata record: owner, permissions, size, timestamps and the block pointers that map the file to disk.",
+   "explain_vi": "Inode là bản ghi metadata của file: chủ, quyền, kích thước, thời gian và con trỏ tới khối dữ liệu.",
+   "src": "std: Silberschatz, Galvin & Gagne, Operating System Concepts, 10th ed., ch.13-14"
+  },
+  {
+   "id": "fs-008",
+   "set": 8,
+   "level": 1,
+   "q": "The lecture's overview lists filenames, file identity, directories and metadata. What is the role of directories (folders)?",
+   "options": [
+    "They store each file's data blocks contiguously on the disk",
+    "They group files into separate collections",
+    "They record the creation, access and modification times",
+    "They map each file to its physical location on the device"
    ],
    "answer": 1,
-   "explain": "Cached copies may become stale when another client updates the file.",
-   "explain_vi": "Bản cache có thể cũ khi client khác sửa file.",
-   "src": "std: sample data"
+   "explain": "The overview slide describes directories (folders) as groups of files in separate collections. Timestamps and the mapping to physical location are file metadata, not the job of directories.",
+   "explain_vi": "Slide tổng quan mô tả thư mục là nơi gom các file thành từng nhóm riêng. Mốc thời gian và ánh xạ tới vị trí vật lý là metadata của file.",
+   "src": "slide 2.1 p.3"
+  },
+  {
+   "id": "fs-009",
+   "set": 9,
+   "level": 1,
+   "q": "Which of the following is a local file system named in the lecture?",
+   "options": [
+    "NFS",
+    "NTFS",
+    "HDFS",
+    "GFS"
+   ],
+   "answer": 1,
+   "explain": "NTFS is the Windows local file system shown on the local vs. distributed slide. NFS, HDFS and GFS are distributed file systems.",
+   "explain_vi": "NTFS là hệ thống file cục bộ của Windows. NFS, HDFS, GFS là hệ thống file phân tán.",
+   "src": "slide 2.1 p.4"
+  },
+  {
+   "id": "fs-010",
+   "set": 10,
+   "level": 1,
+   "q": "Which classification of file systems is correct?",
+   "options": [
+    "NTFS and NFS are local; ext4 and HDFS are distributed",
+    "ext4 and HDFS are local; NTFS and NFS are distributed",
+    "ext4 and NTFS are local; NFS and HDFS are distributed",
+    "NFS and NTFS are distributed; ext4 and HDFS are local"
+   ],
+   "answer": 2,
+   "explain": "ext4 and NTFS manage a single machine's disks; NFS and HDFS serve files to remote processes across a network.",
+   "explain_vi": "ext4, NTFS quản lý đĩa của một máy; NFS, HDFS phục vụ file cho tiến trình ở máy khác qua mạng.",
+   "src": "slide 2.1 p.4"
+  },
+  {
+   "id": "fs-011",
+   "set": 1,
+   "level": 2,
+   "q": "In the lecture's 'OSD vs. disk' comparison, how is access security enforced for traditional block disk storage?",
+   "options": [
+    "By capabilities that the device checks on each object request",
+    "By per-file permission bits that the disk itself stores and checks",
+    "By encrypting every block with a key held by the client",
+    "By zoning and LUN masking of the entire disk"
+   ],
+   "answer": 3,
+   "explain": "For disk storage the slide lists zoning and LUN masking of the entire disk, a coarse, whole-device control. Per-object security using capabilities is the OSD side of the comparison.",
+   "explain_vi": "Với đĩa khối truyền thống, bảo mật là zoning và LUN masking cho cả đĩa (thô, cả thiết bị). Bảo mật theo từng object bằng capability là phía OSD.",
+   "src": "slide 2.1 p.13"
+  },
+  {
+   "id": "fs-012",
+   "set": 2,
+   "level": 1,
+   "q": "According to the lecture's 'OSD vs. disk' comparison, which operations does a traditional disk offer?",
+   "options": [
+    "Create object, read object, write object, list objects",
+    "Open, close, lock and unlock named files",
+    "Mount, unmount and export remote directories",
+    "Read block, write block, format"
+   ],
+   "answer": 3,
+   "explain": "A traditional disk is a fixed array of blocks with the operations read block, write block and format. Creating, reading, writing and listing objects are OSD operations.",
+   "explain_vi": "Đĩa truyền thống là mảng khối cố định, chỉ có read block, write block, format. Create/read/write/list object là thao tác của OSD.",
+   "src": "slide 2.1 p.13"
+  },
+  {
+   "id": "fs-013",
+   "set": 3,
+   "level": 2,
+   "q": "In the lecture's object-based file system diagram, clients exchange metadata with the managers. What do the managers send to the object-based storage devices?",
+   "options": [
+    "All file data written by the clients, which the managers forward",
+    "Management traffic, including the secrets used to verify capabilities",
+    "Copies of each client's local cache, for crash recovery",
+    "Nothing; the managers never communicate with the devices"
+   ],
+   "answer": 1,
+   "explain": "The diagram shows three flows: metadata between clients and managers, data directly between clients and OSDs over the storage network, and management from managers to OSDs (with a shared secret so OSDs can verify the capabilities clients present). File data does not pass through the managers.",
+   "explain_vi": "Sơ đồ có ba luồng: metadata giữa client và manager, dữ liệu đi thẳng giữa client và OSD, và luồng quản lý từ manager xuống OSD (kèm khoá bí mật để OSD kiểm capability). Dữ liệu file không đi qua manager.",
+   "src": "slide 2.1 p.14"
+  },
+  {
+   "id": "fs-014",
+   "set": 4,
+   "level": 3,
+   "q": "An application must overwrite bytes 100 to 199 of an existing file without touching the rest. In terms of the main file system operators in the lecture, which call does it make?",
+   "options": [
+    "CREATE with a new size of 100 bytes",
+    "READ(offset = 100, size = 100)",
+    "WRITE(offset = 100, size = 100)",
+    "WRITE(offset = 0, size = 199)"
+   ],
+   "answer": 2,
+   "explain": "READ and WRITE take (offset, size): start at byte 100 and transfer 100 bytes (100 to 199 inclusive). Offset 0 with size 199 would also overwrite bytes 0 to 99; CREATE makes a new file.",
+   "explain_vi": "READ/WRITE nhận (offset, size): bắt đầu ở byte 100, ghi 100 byte (100 đến 199). Offset 0, size 199 sẽ ghi đè cả byte 0–99; CREATE tạo file mới.",
+   "src": "slide 2.1 p.3"
+  },
+  {
+   "id": "fs-015",
+   "set": 5,
+   "level": 2,
+   "q": "A popular video file is replicated on four servers, and client reads are spread evenly across all four copies. Which replication goal from the lecture does this mainly serve?",
+   "options": [
+    "Balancing the servers' workload",
+    "Reducing the storage used per file",
+    "Making the file immutable once shared",
+    "Hiding the file's name from clients"
+   ],
+   "answer": 0,
+   "explain": "Spreading reads over several copies balances the servers' workload, one of the three goals on the replication slide (with reliability and availability). Replication increases, not reduces, storage use.",
+   "explain_vi": "Chia đều lượt đọc cho nhiều bản sao là cân bằng tải giữa các server, một trong ba mục tiêu của nhân bản (cùng độ tin cậy và tính sẵn sàng). Nhân bản làm tăng dung lượng.",
+   "src": "slide 2.1 p.23"
+  },
+  {
+   "id": "fs-016",
+   "set": 6,
+   "level": 1,
+   "q": "According to the lecture, a distributed file system is:",
+   "options": [
+    "a file system that keeps each file on a single disk of the local machine",
+    "a database that partitions its tables across several database servers",
+    "a file system available to remote processes in a distributed system",
+    "a backup tool that periodically copies the files of many hosts to tape"
+   ],
+   "answer": 2,
+   "explain": "The slide defines a DFS as a file system (an abstraction of storage devices) made available to remote processes in a distributed system.",
+   "explain_vi": "FS phân tán là hệ thống file (lớp trừu tượng che thiết bị lưu) được cung cấp cho tiến trình ở xa.",
+   "src": "slide 2.1 p.5"
+  },
+  {
+   "id": "fs-017",
+   "set": 7,
+   "level": 1,
+   "q": "Which is NOT listed in the lecture as a benefit of a distributed file system?",
+   "options": [
+    "File sharing",
+    "Uniform view of the system from different clients",
+    "Lower latency than a local disk for every access",
+    "Centralized administration"
+   ],
+   "answer": 2,
+   "explain": "The benefits listed are file sharing, a uniform view from different clients and centralized administration. Remote access adds network delay, so it is not faster than a local disk.",
+   "explain_vi": "Lợi ích: chia sẻ file, mọi client thấy giống nhau, quản trị tập trung. Truy cập qua mạng không nhanh hơn đĩa cục bộ.",
+   "src": "slide 2.1 p.5"
+  },
+  {
+   "id": "fs-018",
+   "set": 8,
+   "level": 2,
+   "q": "A file system is described as an 'abstraction of storage devices'. This means that it:",
+   "options": [
+    "stores data only as abstract objects that have no names, no paths and no directories at all",
+    "hides physical details such as disk blocks behind names, directories and file operations",
+    "replaces slow storage devices with main memory to speed up every access",
+    "exposes the raw disk sectors directly to applications for maximum control"
+   ],
+   "answer": 1,
+   "explain": "Applications work with named files and directories; the file system translates these into device-level blocks.",
+   "explain_vi": "Ứng dụng làm việc với tên file, thư mục; hệ thống file lo việc dịch sang khối trên thiết bị.",
+   "src": "slide 2.1 p.5"
+  },
+  {
+   "id": "fs-019",
+   "set": 9,
+   "level": 2,
+   "q": "'Uniform view of the system from different clients' as a DFS benefit means that:",
+   "options": [
+    "all clients must run the same operating system and the same file system version",
+    "all clients must have identical hardware so that files behave the same way",
+    "every client keeps a full cached copy of the entire file system locally",
+    "every client sees the same files in the same structure, whichever machine it uses"
+   ],
+   "answer": 3,
+   "explain": "A DFS presents one shared file space, so a user sees the same tree from any client machine.",
+   "explain_vi": "FS phân tán cho một không gian file chung: đăng nhập máy nào cũng thấy cùng cây thư mục.",
+   "src": "slide 2.1 p.5"
+  },
+  {
+   "id": "fs-020",
+   "set": 10,
+   "level": 1,
+   "q": "Network (access) transparency means that:",
+   "options": [
+    "all network traffic between the client and the server is encrypted end to end",
+    "file contents are visible to every user on the network",
+    "the network topology and server addresses are displayed to every user",
+    "users access files over the network as easily as if they were stored locally"
+   ],
+   "answer": 3,
+   "explain": "Network transparency: remote files are accessed as easily as local ones, without knowing the physical location.",
+   "explain_vi": "Trong suốt mạng: dùng file ở xa dễ như file cục bộ, không cần biết vị trí vật lý.",
+   "src": "slide 2.1 p.6"
+  },
+  {
+   "id": "fs-021",
+   "set": 1,
+   "level": 1,
+   "q": "Location transparency means that:",
+   "options": [
+    "a file can be moved to another server without changing references to it",
+    "a file is replicated to several locations",
+    "a file name does not reveal the file's physical location",
+    "users can see which server holds each file"
+   ],
+   "answer": 2,
+   "explain": "Location transparency: the name does not specify where the file is stored. Moving without changing references is the stronger property, location independence.",
+   "explain_vi": "Trong suốt vị trí: tên không lộ nơi lưu. Di chuyển mà không đổi tham chiếu là độc lập vị trí, tính chất mạnh hơn.",
+   "src": "slide 2.1 p.6"
+  },
+  {
+   "id": "fs-022",
+   "set": 2,
+   "level": 1,
+   "q": "Location independence means that:",
+   "options": [
+    "a file can be moved to a new physical location without changing references to it",
+    "a file name does not specify the file's physical location, server or disk",
+    "files can be accessed without any network, even when the server is down",
+    "each client mounts the remote directories at its own chosen location in its tree"
+   ],
+   "answer": 0,
+   "explain": "Location independence: the name is independent of the address, so files can be relocated without changing references. A name that merely hides the location is location transparency.",
+   "explain_vi": "Độc lập vị trí: tên tách khỏi địa chỉ, chuyển file đi mà không phải sửa tham chiếu.",
+   "src": "slide 2.1 p.6"
+  },
+  {
+   "id": "fs-023",
+   "set": 3,
+   "level": 2,
+   "q": "Which statement about location transparency and location independence is correct?",
+   "options": [
+    "Location transparency implies location independence, but not vice versa",
+    "The two properties are equivalent",
+    "Location independence implies location transparency, but not vice versa",
+    "Neither property implies the other"
+   ],
+   "answer": 2,
+   "explain": "If a file can move without changing its name, the name cannot encode the location, so independence implies transparency. A transparent name can still be bound to one server, so the reverse fails.",
+   "explain_vi": "Đổi chỗ mà không đổi tên thì tên không thể chứa vị trí, nên độc lập kéo theo trong suốt; ngược lại không chắc.",
+   "src": "slide 2.1 p.6"
+  },
+  {
+   "id": "fs-024",
+   "set": 4,
+   "level": 3,
+   "q": "Clients use the name /shared/report.doc. When administrators move the file from server A to server B, every client must update its mount configuration to keep using it. Which property does the system have?",
+   "options": [
+    "Location independence but not location transparency",
+    "Both location transparency and location independence",
+    "Neither location transparency nor location independence",
+    "Location transparency but not location independence"
+   ],
+   "answer": 3,
+   "explain": "The name hides the server (transparent), but moving the file forces clients to change references (not independent). Independence without transparency is impossible.",
+   "explain_vi": "Tên không lộ máy chủ (trong suốt) nhưng chuyển file thì client phải sửa cấu hình (không độc lập).",
+   "src": "slide 2.1 p.6"
+  },
+  {
+   "id": "fs-025",
+   "set": 5,
+   "level": 3,
+   "q": "A system names files as serverA:/export/data.csv. Which form of transparency does this naming violate?",
+   "options": [
+    "Location transparency, because the name reveals the host",
+    "Access transparency, because local and remote files need different operations",
+    "Replication transparency, because users see multiple copies",
+    "Concurrency transparency, because users see each other's locks"
+   ],
+   "answer": 0,
+   "explain": "Embedding the host name exposes where the file lives, so location transparency is lost. Nothing in the name implies different operations, copies or locks.",
+   "explain_vi": "Ghép tên máy vào tên file làm lộ vị trí, mất trong suốt vị trí.",
+   "src": "slide 2.1 p.18; std: Tanenbaum & van Steen, Distributed Systems, ch.1"
+  },
+  {
+   "id": "fs-026",
+   "set": 6,
+   "level": 2,
+   "q": "According to the lecture, network transparency in a DFS is addressed through:",
+   "options": [
+    "replication and client-side caching",
+    "naming and file mounting mechanisms",
+    "encryption and access control lists",
+    "journaling and periodic checkpointing"
+   ],
+   "answer": 1,
+   "explain": "The transparency slide says it is addressed through naming and file mounting; availability is addressed mainly through replication.",
+   "explain_vi": "Trong suốt được giải quyết bằng đặt tên và mount; sẵn sàng thì nhờ nhân bản.",
+   "src": "slide 2.1 p.6"
+  },
+  {
+   "id": "fs-027",
+   "set": 7,
+   "level": 2,
+   "q": "Which of the following is NOT one of the transparency types commonly listed for distributed systems?",
+   "options": [
+    "Migration transparency",
+    "Replication transparency",
+    "Failure transparency",
+    "Throughput transparency"
+   ],
+   "answer": 3,
+   "explain": "Standard types are access, location, migration (relocation), replication, concurrency and failure transparency. Throughput transparency is not one of them.",
+   "explain_vi": "Các loại chuẩn: access, location, migration/relocation, replication, concurrency, failure. Không có throughput.",
+   "src": "std: Tanenbaum & van Steen, Distributed Systems, 3rd ed., ch.1"
+  },
+  {
+   "id": "fs-028",
+   "set": 8,
+   "level": 1,
+   "q": "According to the lecture, availability in a DFS is addressed mainly through:",
+   "options": [
+    "caching",
+    "naming",
+    "replication",
+    "mounting"
+   ],
+   "answer": 2,
+   "explain": "The availability slide: files should be quickly accessible despite many users or failures, addressed mainly through replication.",
+   "explain_vi": "Slide sẵn sàng: chủ yếu nhờ nhân bản (replication).",
+   "src": "slide 2.1 p.7"
+  },
+  {
+   "id": "fs-029",
+   "set": 9,
+   "level": 2,
+   "q": "The availability goal of a DFS requires that:",
+   "options": [
+    "users, failures and other effects of distribution must not compromise access to files",
+    "every file must have exactly one authoritative copy stored on one dedicated server",
+    "remote files must be accessed with exactly the same latency as local files",
+    "files must never be moved between servers once they have been created"
+   ],
+   "answer": 0,
+   "explain": "Availability means files stay easily and quickly accessible even under load or failures; it is achieved with multiple copies, not a single one.",
+   "explain_vi": "Sẵn sàng: dù đông người dùng hay có máy hỏng, file vẫn truy cập được nhanh.",
+   "src": "slide 2.1 p.7"
+  },
+  {
+   "id": "fs-030",
+   "set": 10,
+   "level": 1,
+   "q": "Which file systems does the lecture give as examples of the client-server architecture?",
+   "options": [
+    "Ivy and the Chord distributed hash table",
+    "NTFS and the ext3 local file system",
+    "Ivy and the Sun Network File System",
+    "Sun NFS and the Google File System (GFS)"
+   ],
+   "answer": 3,
+   "explain": "Client-server examples are Sun's NFS and GFS. Ivy (on the Chord DHT) is the symmetric/peer-to-peer example.",
+   "explain_vi": "Ví dụ client–server: NFS của Sun và GFS. Ivy (dựa trên Chord) là ví dụ ngang hàng.",
+   "src": "slide 2.1 p.8"
+  },
+  {
+   "id": "fs-031",
+   "set": 1,
+   "level": 1,
+   "q": "Ivy is an example of which DFS architecture?",
+   "options": [
+    "Client-server, with one central metadata server",
+    "Object-based, with OSDs and an MDS",
+    "Network attached storage",
+    "Symmetric (peer-to-peer), using a Chord DHT"
+   ],
+   "answer": 3,
+   "explain": "Ivy is a fully decentralized, peer-to-peer file system built on the Chord distributed hash table.",
+   "explain_vi": "Ivy là hệ thống file ngang hàng, phi tập trung, xây trên DHT Chord.",
+   "src": "slide 2.1 p.8"
+  },
+  {
+   "id": "fs-032",
+   "set": 2,
+   "level": 2,
+   "q": "Which statement contrasts client-server and peer-to-peer DFS architectures correctly?",
+   "options": [
+    "Client-server has no central point of control; P2P has a single master",
+    "Client-server stores files on clients; P2P stores them on dedicated servers",
+    "Both require a central metadata server",
+    "Client-server centralizes storage and management; P2P decentralizes them"
+   ],
+   "answer": 3,
+   "explain": "The slide states that client-server systems centralize storage and management, while P2P (symmetric) systems are fully decentralized.",
+   "explain_vi": "Client–server tập trung lưu trữ và quản lý; ngang hàng thì phi tập trung.",
+   "src": "slide 2.1 p.8"
+  },
+  {
+   "id": "fs-033",
+   "set": 3,
+   "level": 1,
+   "q": "In the client-server DFS architecture, where are files stored?",
+   "options": [
+    "On every client's local disk",
+    "In a distributed hash table spread over all peers",
+    "On disks at the file servers",
+    "Only in the clients' memory caches"
+   ],
+   "answer": 2,
+   "explain": "One or more file servers manage the file system and store files on their disks; clients send requests for file operations to them.",
+   "explain_vi": "Một hoặc vài file server giữ file trên đĩa của mình; client gửi yêu cầu tới server.",
+   "src": "slide 2.1 p.8"
+  },
+  {
+   "id": "fs-034",
+   "set": 4,
+   "level": 2,
+   "q": "A distributed hash table (DHT) such as Chord maps:",
+   "options": [
+    "a file name to its owner, its group and its permission bits on the server",
+    "a data block to the CRC checksum that protects its contents against corruption",
+    "a client to the nearest file server, based on the client's IP address prefix",
+    "a key (for example, the hash of a block) to the node responsible for storing it"
+   ],
+   "answer": 3,
+   "explain": "A DHT hashes keys onto an identifier space and assigns each key to a node, so any peer can locate the node holding a block without a central server.",
+   "explain_vi": "DHT băm khoá rồi gán mỗi khoá cho một nút, nên tìm được nút giữ khối mà không cần máy chủ trung tâm.",
+   "src": "slide 2.1 p.8; std: Stoica et al., Chord, SIGCOMM 2001"
+  },
+  {
+   "id": "fs-035",
+   "set": 5,
+   "level": 3,
+   "q": "A design has no dedicated servers; every node both stores data and serves requests, and the node holding a block is found by hashing the block's key. Which architecture is this?",
+   "options": [
+    "Symmetric (peer-to-peer)",
+    "Client-server",
+    "Network attached storage",
+    "Master/slave"
+   ],
+   "answer": 0,
+   "explain": "All nodes are equal and lookup uses a hash, which is the symmetric/P2P architecture (e.g., Ivy on Chord).",
+   "explain_vi": "Mọi nút ngang nhau, tìm khối bằng băm: kiến trúc đối xứng (ngang hàng).",
+   "src": "slide 2.1 p.8"
+  },
+  {
+   "id": "fs-036",
+   "set": 6,
+   "level": 2,
+   "q": "An NFS version 3 server is described as stateless. What does that mean?",
+   "options": [
+    "The server stores only metadata, while the clients store all of the file data",
+    "The server never caches any file data in its main memory between requests",
+    "The server cannot recover its files after a crash, so clients must re-upload them",
+    "The server keeps no information about which clients have files open between requests"
+   ],
+   "answer": 3,
+   "explain": "Each NFSv3 request carries all the information needed (file handle, offset, count), so the server keeps no per-client open-file state. Locking is handled by a separate protocol.",
+   "explain_vi": "Mỗi yêu cầu NFSv3 tự chứa đủ thông tin nên server không giữ trạng thái file đang mở của client.",
+   "src": "std: Silberschatz, ch.19 (Distributed file systems); RFC 1813 (NFSv3)"
+  },
+  {
+   "id": "fs-037",
+   "set": 7,
+   "level": 2,
+   "q": "What is the main advantage of a stateless file server design such as NFSv3?",
+   "options": [
+    "Crash recovery is simple: requests are self-contained, so the server just restarts",
+    "It gives UNIX semantics for shared files without any extra work by the server",
+    "It supports file locking for all clients without needing any additional protocol",
+    "It makes every request message smaller than in stateful file server designs"
+   ],
+   "answer": 0,
+   "explain": "Because the server holds no session state, a crash loses nothing that clients depend on; clients simply retry. The cost is larger requests and weaker sharing semantics.",
+   "explain_vi": "Server không giữ trạng thái nên khởi động lại là xong, client chỉ cần gửi lại yêu cầu.",
+   "src": "std: Silberschatz, ch.19; RFC 1813"
+  },
+  {
+   "id": "fs-038",
+   "set": 8,
+   "level": 1,
+   "q": "In GFS, which component holds all file system metadata?",
+   "options": [
+    "Each chunkserver",
+    "The clients",
+    "A single master",
+    "A distributed hash table"
+   ],
+   "answer": 2,
+   "explain": "GFS has a single master that keeps the namespace and chunk locations in memory; chunkservers store the 64 MB chunks. HDFS copied this design (NameNode/DataNodes).",
+   "explain_vi": "GFS có một master giữ toàn bộ metadata; chunkserver giữ dữ liệu. HDFS mô phỏng thiết kế này.",
+   "src": "std: Ghemawat, Gobioff & Leung, The Google File System, SOSP 2003"
+  },
+  {
+   "id": "fs-039",
+   "set": 9,
+   "level": 1,
+   "q": "Which sequence reflects the evolution of storage in the lecture?",
+   "options": [
+    "SAN, NAS, DAS, combined technologies",
+    "NAS, DAS, SAN, object storage only",
+    "DAS, SAN, NAS, tape libraries",
+    "DAS, NAS, SAN, combined technologies"
+   ],
+   "answer": 3,
+   "explain": "The lecture lists Direct Attached Storage, Network Attached Storage, Storage Area Network, then combined technologies.",
+   "explain_vi": "Thứ tự trong slide: DAS → NAS → SAN → công nghệ kết hợp.",
+   "src": "slide 2.1 p.9"
+  },
+  {
+   "id": "fs-040",
+   "set": 10,
+   "level": 1,
+   "q": "In Direct Attached Storage (DAS), storage is:",
+   "options": [
+    "connected directly to a single server, not through a network",
+    "shared by many clients as whole files over an IP network",
+    "accessed as raw blocks over a dedicated Fibre Channel network",
+    "split into objects that the device manages itself"
+   ],
+   "answer": 0,
+   "explain": "DAS attaches disks directly to one host (e.g., SATA/SAS). File sharing over IP is NAS; block access over a dedicated network is SAN.",
+   "explain_vi": "DAS gắn đĩa thẳng vào một máy chủ. Chia sẻ file qua IP là NAS; truy cập khối qua mạng riêng là SAN.",
+   "src": "slide 2.1 p.9"
+  },
+  {
+   "id": "fs-041",
+   "set": 1,
+   "level": 2,
+   "q": "What is the key difference between NAS and SAN?",
+   "options": [
+    "NAS gives block-level access over Fibre Channel; SAN gives file-level access over an IP network",
+    "NAS needs a dedicated Fibre Channel fabric; SAN uses only Ethernet together with the NFS protocol",
+    "NAS gives file-level access over IP; SAN gives block-level access over a dedicated network",
+    "NAS is attached directly to one server; SAN is reached only through a central file server"
+   ],
+   "answer": 2,
+   "explain": "In NAS the file system runs on the NAS device and clients send file requests (NFS/SMB) over IP; in SAN servers see remote block devices over FC/iSCSI and run their own file systems.",
+   "explain_vi": "NAS: truy cập mức file qua mạng IP. SAN: truy cập mức khối qua mạng lưu trữ riêng.",
+   "src": "slide 2.1 p.10"
+  },
+  {
+   "id": "fs-042",
+   "set": 2,
+   "level": 2,
+   "q": "In a SAN, where does the file system run?",
+   "options": [
+    "On the storage array, which exports whole files to the servers over NFS",
+    "On the application servers, which see the remote storage as block devices",
+    "On a separate NAS head that the servers can reach only over HTTP",
+    "Inside each disk's firmware, which stores and names objects itself"
+   ],
+   "answer": 1,
+   "explain": "A SAN carries only blocks; each server formats and manages the LUNs with its own file system. In NAS the file system lives on the storage side.",
+   "explain_vi": "SAN chỉ chở khối; file system chạy trên máy chủ ứng dụng. Với NAS file system nằm phía thiết bị lưu.",
+   "src": "slide 2.1 p.10"
+  },
+  {
+   "id": "fs-043",
+   "set": 3,
+   "level": 1,
+   "q": "Which protocols are typically used by a NAS to share files?",
+   "options": [
+    "Fibre Channel and iSCSI",
+    "NFS and SMB/CIFS",
+    "SATA and SAS",
+    "HDFS RPC and Thrift"
+   ],
+   "answer": 1,
+   "explain": "NAS exports files with file-sharing protocols such as NFS (UNIX) and SMB/CIFS (Windows). FC and iSCSI carry blocks (SAN); SATA/SAS attach disks directly (DAS).",
+   "explain_vi": "NAS dùng giao thức chia sẻ file NFS, SMB/CIFS. FC, iSCSI là của SAN; SATA, SAS là gắn trực tiếp.",
+   "src": "std: SNIA Dictionary (NAS, SAN)"
+  },
+  {
+   "id": "fs-044",
+   "set": 4,
+   "level": 1,
+   "q": "Which protocols are typically used to carry block I/O in a SAN?",
+   "options": [
+    "NFS and SMB/CIFS",
+    "Fibre Channel and iSCSI",
+    "HTTP and WebDAV",
+    "FTP and SSH File Transfer"
+   ],
+   "answer": 1,
+   "explain": "SANs transport SCSI block commands over Fibre Channel or over IP with iSCSI.",
+   "explain_vi": "SAN chở lệnh khối SCSI qua Fibre Channel hoặc qua IP bằng iSCSI.",
+   "src": "std: SNIA Dictionary (SAN)"
+  },
+  {
+   "id": "fs-045",
+   "set": 5,
+   "level": 3,
+   "q": "Dozens of Windows and Linux desktops must share a common folder of documents over the existing office Ethernet with minimal setup. Which storage model fits best?",
+   "options": [
+    "SAN",
+    "DAS",
+    "A RAID array inside one desktop",
+    "NAS"
+   ],
+   "answer": 3,
+   "explain": "Sharing files among many clients over an ordinary IP network is exactly what NAS provides. SAN shares blocks, not files, and needs a dedicated network; DAS is not shared.",
+   "explain_vi": "Chia sẻ file cho nhiều máy qua mạng IP sẵn có: NAS. SAN chia sẻ khối, DAS không chia sẻ được.",
+   "src": "slide 2.1 p.10"
+  },
+  {
+   "id": "fs-046",
+   "set": 6,
+   "level": 3,
+   "q": "A database server needs high-performance raw block storage from a central storage array over a dedicated network, while running its own file system. Which model fits best?",
+   "options": [
+    "SAN",
+    "NAS",
+    "DAS",
+    "Peer-to-peer DHT storage"
+   ],
+   "answer": 0,
+   "explain": "Block-level access over a dedicated network with the file system on the server is the SAN model.",
+   "explain_vi": "Truy cập khối qua mạng riêng, file system nằm trên máy chủ: SAN.",
+   "src": "slide 2.1 p.10"
+  },
+  {
+   "id": "fs-047",
+   "set": 7,
+   "level": 2,
+   "q": "What is the main drawback of DAS compared with NAS?",
+   "options": [
+    "Its storage is hard to share among several servers",
+    "Every request must cross an IP network, so it is slower",
+    "It requires Fibre Channel switches",
+    "It cannot host a file system"
+   ],
+   "answer": 0,
+   "explain": "DAS is fast and simple but tied to one host, so sharing data among servers is difficult. NAS adds network sharing.",
+   "explain_vi": "DAS nhanh, đơn giản nhưng gắn với một máy nên khó chia sẻ.",
+   "src": "slide 2.1 p.10"
+  },
+  {
+   "id": "fs-048",
+   "set": 8,
+   "level": 3,
+   "q": "Why can two servers NOT safely mount the same SAN volume if each runs an ordinary local file system on it?",
+   "options": [
+    "SAN volumes can only be read by servers, never written, once they are shared",
+    "Each would allocate blocks from its own metadata and overwrite the other's data",
+    "A SAN transfers whole files rather than blocks, so the servers cannot coordinate",
+    "Fibre Channel allows only one active connection per volume at any given time"
+   ],
+   "answer": 1,
+   "explain": "A local file system assumes it alone owns the disk's allocation tables, so two independent writers corrupt each other. Sharing needs a cluster file system or a metadata server that coordinates allocation.",
+   "explain_vi": "File system cục bộ coi mình độc quyền bảng cấp phát nên hai máy ghi đè lẫn nhau; cần máy chủ metadata điều phối.",
+   "src": "slide 2.1 p.11; std: Tanenbaum & Bos, Modern Operating Systems"
+  },
+  {
+   "id": "fs-049",
+   "set": 9,
+   "level": 1,
+   "q": "An Object Storage Device (OSD) differs from a traditional block disk mainly because it:",
+   "options": [
+    "stores only fixed-size 512-byte sectors, which the host's file system must allocate and track",
+    "can be accessed only through a file server that forwards every client request",
+    "manages its own space allocation and exposes variable-length objects with IDs and attributes",
+    "keeps no metadata at all about the data that is stored inside the device"
+   ],
+   "answer": 2,
+   "explain": "An OSD replaces the block interface with an object interface: the device allocates space itself and stores objects identified by IDs, with attributes.",
+   "explain_vi": "OSD thay giao diện khối bằng giao diện đối tượng: thiết bị tự cấp phát chỗ, lưu đối tượng có ID và thuộc tính.",
+   "src": "slide 2.1 p.12"
+  },
+  {
+   "id": "fs-050",
+   "set": 10,
+   "level": 2,
+   "q": "In the OSD model, which part of the file system is moved into the storage device?",
+   "options": [
+    "The user component (naming, directories and access control)",
+    "The system call interface used by every application program",
+    "The storage component (block allocation and management)",
+    "The application's caching layer for recently used file pages"
+   ],
+   "answer": 2,
+   "explain": "The file system's storage component is pushed down into the device; the user component (names, directories, access control) stays on the host side.",
+   "explain_vi": "Phần lưu trữ của file system (cấp phát khối) được chuyển xuống thiết bị; phần người dùng ở lại phía máy chủ.",
+   "src": "slide 2.1 p.12-13; std: SNIA, Object-based File Systems: An Overview (2009)"
+  },
+  {
+   "id": "fs-051",
+   "set": 1,
+   "level": 1,
+   "q": "In an object-based file system, the file server is called:",
+   "options": [
+    "the Metadata Server (MDS)",
+    "the NameNode",
+    "the Object Storage Target",
+    "the chunkserver"
+   ],
+   "answer": 0,
+   "explain": "The slide states that in an object-based file system the file server is called the Metadata Server (MDS); data lives on the OSDs.",
+   "explain_vi": "Slide ghi: trong file system dựa trên đối tượng, file server gọi là Metadata Server (MDS).",
+   "src": "slide 2.1 p.15"
+  },
+  {
+   "id": "fs-052",
+   "set": 2,
+   "level": 2,
+   "q": "In an object-based file system, how do clients access file data?",
+   "options": [
+    "They get metadata from the MDS, then read and write data directly on the OSDs",
+    "All file data passes through the MDS, which checks it and forwards it to the OSDs",
+    "They broadcast every request to all OSDs and use the first reply",
+    "They mount each OSD as a block device and run their own file system"
+   ],
+   "answer": 0,
+   "explain": "Clients have direct access to storage: the MDS answers where the objects are, then data flows straight between client and OSDs.",
+   "explain_vi": "Client hỏi MDS đối tượng nằm đâu rồi đọc ghi thẳng với OSD; dữ liệu không đi qua MDS.",
+   "src": "slide 2.1 p.15"
+  },
+  {
+   "id": "fs-053",
+   "set": 3,
+   "level": 2,
+   "q": "Which benefit does the lecture list for object-based file systems?",
+   "options": [
+    "Multiple file systems can share the same OSDs, giving real storage pooling",
+    "Each file is stored on exactly one OSD so that recovery is simple and fast",
+    "Metadata and data always travel together through one server for consistency",
+    "Clients need no security checks when they access OSDs directly over the network"
+   ],
+   "answer": 0,
+   "explain": "The slide lists better scalability (one file system spans many OSDs) and real storage pooling (many file systems share the same OSDs).",
+   "explain_vi": "Slide nêu: mở rộng tốt (một FS trải nhiều OSD) và gộp kho thật sự (nhiều FS dùng chung OSD).",
+   "src": "slide 2.1 p.15"
+  },
+  {
+   "id": "fs-054",
+   "set": 4,
+   "level": 2,
+   "q": "How does an object-based design keep direct client access to OSDs secure?",
+   "options": [
+    "Each OSD is zoned in the network so that only one client can ever see it",
+    "The metadata server issues capabilities that the OSD verifies on each request",
+    "Clients send their user passwords directly to the OSD with every request",
+    "All data is routed through the MDS, which checks it before it reaches clients"
+   ],
+   "answer": 1,
+   "explain": "In the T10 OSD model the MDS grants a signed capability saying what a client may do with which object; the OSD checks it before serving. This allows direct and secure access.",
+   "explain_vi": "MDS cấp capability (vé có chữ ký) ghi rõ quyền trên đối tượng; OSD kiểm vé rồi mới phục vụ.",
+   "src": "slide 2.1 p.15; std: ANSI T10 OSD (SCSI Object-Based Storage Device Commands)"
+  },
+  {
+   "id": "fs-055",
+   "set": 5,
+   "level": 3,
+   "q": "Compared with NAS, what is the main scalability advantage of an object-based file system?",
+   "options": [
+    "It uses a faster file-sharing protocol than NFS or SMB for every client request",
+    "The file server is not on the data path, so bandwidth grows with the number of OSDs",
+    "It stores all of the file system metadata on the clients instead of on a server",
+    "It needs no metadata server at all, because the OSDs answer every name lookup"
+   ],
+   "answer": 1,
+   "explain": "In NAS every byte passes through the file server; in an object-based design the MDS only handles metadata, so clients transfer data to many OSDs in parallel.",
+   "explain_vi": "Với NAS mọi byte qua file server; với OSD, MDS chỉ lo metadata nên client đọc ghi song song nhiều OSD.",
+   "src": "slide 2.1 p.15"
+  },
+  {
+   "id": "fs-056",
+   "set": 6,
+   "level": 2,
+   "q": "Compared with a SAN, what does an object-based file system add?",
+   "options": [
+    "Data access that is always forwarded through a central file server for checking",
+    "Direct access that is checked per object, with the device managing its own blocks",
+    "Storage sharing and protection at the level of whole LUNs only",
+    "A local file system on every client that allocates the device's blocks"
+   ],
+   "answer": 1,
+   "explain": "Both give clients direct access to storage, but a SAN exposes raw blocks with coarse security (zoning, LUN masking), while OSDs check access per object and allocate space themselves.",
+   "explain_vi": "Cả hai cho truy cập thẳng, nhưng SAN chỉ bảo vệ cả LUN; OSD kiểm quyền từng đối tượng và tự cấp phát khối.",
+   "src": "slide 2.1 p.15"
+  },
+  {
+   "id": "fs-057",
+   "set": 7,
+   "level": 1,
+   "q": "Which operations does an OSD expose to its users?",
+   "options": [
+    "Create, read, write and list objects identified by object IDs",
+    "Read and write fixed-size numbered sectors, and format the device",
+    "Mount and unmount remote directories into the client's tree",
+    "Open and close sessions on immutable files with session semantics"
+   ],
+   "answer": 0,
+   "explain": "An OSD offers object-level commands (create, read, write, list objects) instead of read/write block and format.",
+   "explain_vi": "OSD có lệnh mức đối tượng: tạo, đọc, ghi, liệt kê đối tượng, thay cho đọc ghi khối.",
+   "src": "slide 2.1 p.13"
+  },
+  {
+   "id": "fs-058",
+   "set": 8,
+   "level": 1,
+   "q": "Which of the following systems is built on object storage targets with separate metadata servers?",
+   "options": [
+    "FAT32",
+    "NTFS",
+    "ext4",
+    "Lustre"
+   ],
+   "answer": 3,
+   "explain": "Lustre separates metadata servers (MDS/MDT) from object storage servers and targets (OSS/OST), the object-based model. FAT32, NTFS and ext4 are local block-based file systems.",
+   "explain_vi": "Lustre tách máy chủ metadata khỏi máy lưu đối tượng. FAT32, NTFS, ext4 là FS cục bộ dựa trên khối.",
+   "src": "std: Lustre Operations Manual, ch.1 (MDS/OSS/OST architecture)"
+  },
+  {
+   "id": "fs-059",
+   "set": 9,
+   "level": 1,
+   "q": "Which of the following is NOT one of the four DFS design issues listed in the lecture?",
+   "options": [
+    "Defragmentation",
+    "Naming and name resolution",
+    "Semantics of file sharing",
+    "Caching"
+   ],
+   "answer": 0,
+   "explain": "The four design issues are naming and name resolution, semantics of file sharing, caching and replication.",
+   "explain_vi": "Bốn vấn đề thiết kế: đặt tên, ngữ nghĩa chia sẻ, cache, bản sao.",
+   "src": "slide 2.1 p.17"
+  },
+  {
+   "id": "fs-060",
+   "set": 10,
+   "level": 1,
+   "q": "In a DFS, name resolution is:",
+   "options": [
+    "the collection of all names in the system",
+    "choosing the closest replica of a file",
+    "mapping a name to an object",
+    "splitting a file into blocks"
+   ],
+   "answer": 2,
+   "explain": "A name space is a collection of names; name resolution is the mapping from a name to the object it refers to.",
+   "explain_vi": "Không gian tên là tập các tên; phân giải tên là ánh xạ tên sang đối tượng.",
+   "src": "slide 2.1 p.18"
+  },
+  {
+   "id": "fs-061",
+   "set": 1,
+   "level": 1,
+   "q": "Which of the following is NOT one of the three traditional naming approaches in a DFS?",
+   "options": [
+    "Concatenating the host name to the names of files on that host",
+    "Encoding each file's block numbers into its name",
+    "Mounting remote directories onto local directories",
+    "Providing a single global directory"
+   ],
+   "answer": 1,
+   "explain": "The three traditional ways are host-name concatenation, mounting remote directories, and a single global directory.",
+   "explain_vi": "Ba cách truyền thống: ghép tên máy, mount thư mục ở xa, một thư mục toàn cục.",
+   "src": "slide 2.1 p.18"
+  },
+  {
+   "id": "fs-062",
+   "set": 2,
+   "level": 2,
+   "q": "Which naming approach gives the least location transparency?",
+   "options": [
+    "Mounting remote directories onto each client's local directories",
+    "Providing a single global directory",
+    "Concatenating the host name to the file name (host:/path)",
+    "Using location-independent file identifiers"
+   ],
+   "answer": 2,
+   "explain": "Putting the host in the name reveals where the file lives, and moving it changes its name.",
+   "explain_vi": "Ghép tên máy vào tên file làm lộ vị trí, chuyển file là đổi tên.",
+   "src": "slide 2.1 p.18"
+  },
+  {
+   "id": "fs-063",
+   "set": 3,
+   "level": 3,
+   "q": "NFS lets each client attach a remote directory at any point in its own tree. Which naming approach is this, and what is a consequence?",
+   "options": [
+    "Single global directory; all clients always see exactly the same names",
+    "Mounting; the same file may have different names on different clients",
+    "Host-name concatenation; every name reveals the server that stores the file",
+    "Global hashing; file names change automatically whenever files are moved"
+   ],
+   "answer": 1,
+   "explain": "NFS uses mounting, which is transparent to users, but since each client chooses its own mount points, the same file can appear under different paths.",
+   "explain_vi": "NFS dùng mount; mỗi client gắn ở chỗ riêng nên cùng một file có thể mang tên khác nhau.",
+   "src": "slide 2.1 p.18"
+  },
+  {
+   "id": "fs-064",
+   "set": 4,
+   "level": 2,
+   "q": "What is the main difficulty of providing a single global directory?",
+   "options": [
+    "It reveals which server stores every file through the file names themselves",
+    "Each client sees a different directory tree depending on its own mount points",
+    "It cannot support hierarchical names, only a flat list of all the files",
+    "It is hard to maintain when the system is large and administered by many parties"
+   ],
+   "answer": 3,
+   "explain": "A single global tree gives the most uniform naming but needs coordination across all machines and administrative domains, which is hard at scale.",
+   "explain_vi": "Cây toàn cục đồng nhất nhất nhưng khó duy trì khi hệ lớn và nhiều bên quản lý.",
+   "src": "slide 2.1 p.18"
+  },
+  {
+   "id": "fs-065",
+   "set": 5,
+   "level": 3,
+   "q": "Client 1 mounts server:/export/home at /home; client 2 mounts the same export at /users. A user on client 2 types the path /home/alice/a.txt that worked on client 1. What happens?",
+   "options": [
+    "The path fails or refers to something else, because mount points differ per client",
+    "It works, because NFS always provides one single global name space to every client",
+    "It works, because location independence guarantees identical names on all clients",
+    "It is redirected automatically by the server to the path /users/alice/a.txt"
+   ],
+   "answer": 0,
+   "explain": "With per-client mounting the name space is not uniform; on client 2 the file is /users/alice/a.txt.",
+   "explain_vi": "Mount theo từng client nên không gian tên không đồng nhất; ở client 2 file là /users/alice/a.txt.",
+   "src": "slide 2.1 p.18"
+  },
+  {
+   "id": "fs-066",
+   "set": 6,
+   "level": 2,
+   "q": "What does file-sharing semantics define in a DFS?",
+   "options": [
+    "Which users have permission to share a file with other users and groups",
+    "How a file is split into blocks and spread across several servers",
+    "When changes made by one user become visible to others sharing the file",
+    "How file names are mapped to physical locations on the servers"
+   ],
+   "answer": 2,
+   "explain": "Sharing semantics is the consistency model: the expected result of concurrent reads and writes, i.e., when a write becomes visible to other users.",
+   "explain_vi": "Ngữ nghĩa chia sẻ là mô hình nhất quán: lần ghi của một người hiện ra với người khác lúc nào.",
+   "src": "slide 2.1 p.19"
+  },
+  {
+   "id": "fs-067",
+   "set": 7,
+   "level": 1,
+   "q": "Under UNIX semantics, a read returns:",
+   "options": [
+    "the value stored by the last write, and writes are visible to others immediately",
+    "the value that the file had at the moment the reader opened it, ignoring later writes",
+    "the value saved at the writer's most recent close of the file, not any later write",
+    "a value that never changes, since files are immutable once they have been shared"
+   ],
+   "answer": 0,
+   "explain": "UNIX semantics: every read sees the last write, and writes are immediately visible to others who have the file open.",
+   "explain_vi": "UNIX semantics: đọc luôn thấy lần ghi cuối, ghi hiện ngay với người khác.",
+   "src": "slide 2.1 p.20"
+  },
+  {
+   "id": "fs-068",
+   "set": 8,
+   "level": 1,
+   "q": "Under session semantics:",
+   "options": [
+    "every write is immediately visible to all other readers",
+    "files can never be modified once shared",
+    "all changes of a transaction become visible atomically to concurrent transactions",
+    "changes become visible only to sessions started after the writer closes the file"
+   ],
+   "answer": 3,
+   "explain": "Session semantics: writes to an open file are not visible to users who already have it open; after close, sessions started later see the changes.",
+   "explain_vi": "Session semantics: chỉ phiên mở sau khi người ghi đóng file mới thấy thay đổi.",
+   "src": "slide 2.1 p.20"
+  },
+  {
+   "id": "fs-069",
+   "set": 9,
+   "level": 1,
+   "q": "Under immutable-shared-files semantics:",
+   "options": [
+    "a sharable file cannot be modified, and its name cannot be reused",
+    "writes become visible to new sessions after the writer closes the file",
+    "writes become visible to every other process immediately after each write",
+    "changes are grouped and follow an all-or-nothing rule for each transaction"
+   ],
+   "answer": 0,
+   "explain": "A shared file cannot be modified; file names cannot be reused and contents cannot be altered, so it is simple to implement.",
+   "explain_vi": "File chia sẻ không sửa được, tên không dùng lại được, nên rất dễ cài đặt.",
+   "src": "slide 2.1 p.20"
+  },
+  {
+   "id": "fs-070",
+   "set": 10,
+   "level": 3,
+   "q": "Why is UNIX semantics described as 'easy to implement if one server and no cache'?",
+   "options": [
+    "Because UNIX servers do not support concurrent access to one file by several processes",
+    "Because a single server cannot store more than one copy of each file at the same time",
+    "Because with client caches, other clients miss a write unless every write is propagated at once",
+    "Because caching always makes reads slower than writes on the same shared file server"
+   ],
+   "answer": 2,
+   "explain": "With a single server and no cache, all reads and writes are serialized at the server. Client caches let a write stay local, so enforcing UNIX semantics would require propagating every write immediately.",
+   "explain_vi": "Một server, không cache thì mọi thao tác xếp hàng tại server. Có cache thì phải đẩy từng lần ghi đi và huỷ cache khác.",
+   "src": "slide 2.1 p.20"
+  },
+  {
+   "id": "fs-071",
+   "set": 1,
+   "level": 3,
+   "q": "Under session semantics, process A opens file F (content 'ab') and appends 'c' but has not closed F yet. Process B, which opened F before A's write, now reads F. What does B see?",
+   "options": [
+    "'abc'",
+    "An error, because F is locked",
+    "'ab'",
+    "An empty file"
+   ],
+   "answer": 2,
+   "explain": "Writes of an open session are not visible to sessions already open, so B still sees 'ab'.",
+   "explain_vi": "Ghi của phiên đang mở không hiện với phiên đã mở trước, nên B vẫn thấy 'ab'.",
+   "src": "slide 2.1 p.20"
+  },
+  {
+   "id": "fs-072",
+   "set": 2,
+   "level": 3,
+   "q": "Under session semantics, process A opens file F (content 'ab'), appends 'c', and closes F. Afterwards process C opens F. What does C read?",
+   "options": [
+    "'abc'",
+    "'ab'",
+    "'c'",
+    "Either value, depending on cache timing"
+   ],
+   "answer": 0,
+   "explain": "After A closes F, sessions started later see A's changes, so C reads 'abc'.",
+   "explain_vi": "Sau khi A đóng file, phiên mở sau thấy thay đổi, nên C đọc 'abc'.",
+   "src": "slide 2.1 p.20"
+  },
+  {
+   "id": "fs-073",
+   "set": 3,
+   "level": 3,
+   "q": "Under transaction semantics with P1 = W1;W2 and P2 = R1;R2, why is the interleaving W1, R1, R2, W2 not allowed?",
+   "options": [
+    "P2 would see a partial result of P1, violating all-or-nothing",
+    "Reads must always come before writes in any valid schedule",
+    "Two processes may never open the same file at the same time",
+    "Writes are only allowed on immutable files in this model"
+   ],
+   "answer": 0,
+   "explain": "Transactions are all-or-nothing: P2 must see either none or all of P1's writes. W1,R1,R2,W2 lets P2 observe W1 without W2.",
+   "explain_vi": "Giao dịch là tất cả hoặc không: P2 phải thấy cả hai hoặc không lần ghi nào của P1.",
+   "src": "slide 2.1 p.20"
+  },
+  {
+   "id": "fs-074",
+   "set": 4,
+   "level": 2,
+   "q": "Which distributed file system is the classic example of session semantics, using whole-file caching with write-back on close?",
+   "options": [
+    "Sun NFS version 3",
+    "HDFS",
+    "FAT32",
+    "Andrew File System (AFS)"
+   ],
+   "answer": 3,
+   "explain": "AFS caches whole files on the client and sends changes to the server when the file is closed, giving session semantics. NFS uses periodic validation instead.",
+   "explain_vi": "AFS cache cả file ở client và đẩy thay đổi khi đóng file: ví dụ kinh điển của session semantics.",
+   "src": "std: Silberschatz, Galvin & Gagne, Operating System Concepts, 10th ed., ch.19 (DFS)"
+  },
+  {
+   "id": "fs-075",
+   "set": 5,
+   "level": 2,
+   "q": "According to the lecture, which file-sharing semantics is the simplest to implement?",
+   "options": [
+    "UNIX semantics",
+    "Immutable shared files",
+    "Transaction semantics",
+    "Session semantics"
+   ],
+   "answer": 1,
+   "explain": "The slide marks immutable shared files as 'simple to implement': with no modifications there is no consistency problem.",
+   "explain_vi": "Slide ghi file bất biến là đơn giản nhất: không sửa thì không có bài toán nhất quán.",
+   "src": "slide 2.1 p.20"
+  },
+  {
+   "id": "fs-076",
+   "set": 6,
+   "level": 1,
+   "q": "Which cache location is described as 'still slow due to network delay'?",
+   "options": [
+    "Client caching in main memory",
+    "Client cache on a local disk",
+    "The client CPU cache",
+    "Server caching in main memory"
+   ],
+   "answer": 3,
+   "explain": "A server memory cache avoids disk access, but every request still crosses the network.",
+   "explain_vi": "Cache trong RAM server tránh đọc đĩa nhưng mỗi yêu cầu vẫn phải qua mạng.",
+   "src": "slide 2.1 p.21"
+  },
+  {
+   "id": "fs-077",
+   "set": 7,
+   "level": 2,
+   "q": "Which cache location lets a workstation keep working when it is disconnected from the network?",
+   "options": [
+    "Server cache in main memory",
+    "Client cache in main memory",
+    "Server cache on the server's own disk",
+    "Client cache on a local disk"
+   ],
+   "answer": 3,
+   "explain": "A client disk cache can hold large files persistently, so the workstation can function while disconnected.",
+   "explain_vi": "Cache trên đĩa client giữ được file lớn và bền, nên mất mạng vẫn làm việc được.",
+   "src": "slide 2.1 p.21"
+  },
+  {
+   "id": "fs-078",
+   "set": 8,
+   "level": 2,
+   "q": "Client caching in main memory suits diskless workstations, but its drawback is that it:",
+   "options": [
+    "cannot hold any file data, only directory information",
+    "only works while the workstation is disconnected from the network",
+    "is slower than reading the same data from the server's disk",
+    "competes with the virtual memory system for physical memory"
+   ],
+   "answer": 3,
+   "explain": "A client memory cache is fast but takes RAM that the virtual memory system also needs.",
+   "explain_vi": "Cache RAM ở client nhanh nhưng tranh bộ nhớ vật lý với bộ nhớ ảo.",
+   "src": "slide 2.1 p.21"
+  },
+  {
+   "id": "fs-079",
+   "set": 9,
+   "level": 1,
+   "q": "According to the lecture, what is the major drawback of caching in a DFS?",
+   "options": [
+    "Increased network traffic between the clients and the file servers",
+    "The cache-consistency problem, especially with frequent writes",
+    "Higher load on the file server for every single request",
+    "Inability to cache large files on the client machines"
+   ],
+   "answer": 1,
+   "explain": "Caching reduces traffic and server load, but keeping cached copies consistent is the major drawback; with frequent writes the overhead is significant.",
+   "explain_vi": "Nhược điểm chính là nhất quán cache, càng ghi nhiều càng tốn.",
+   "src": "slide 2.1 p.22"
+  },
+  {
+   "id": "fs-080",
+   "set": 10,
+   "level": 2,
+   "q": "Which of the following is NOT an advantage of caching listed in the lecture?",
+   "options": [
+    "It reduces remote accesses, network traffic and server load",
+    "It guarantees that all clients always see the latest writes",
+    "Transferring big chunks has lower total network overhead than many small responses",
+    "Disk access is better optimized for large requests than for random blocks"
+   ],
+   "answer": 1,
+   "explain": "Caching weakens consistency rather than guaranteeing it; the three other statements are listed advantages.",
+   "explain_vi": "Cache làm khó nhất quán chứ không bảo đảm nó; ba ý còn lại là lợi ích trong slide.",
+   "src": "slide 2.1 p.22"
+  },
+  {
+   "id": "fs-081",
+   "set": 1,
+   "level": 2,
+   "q": "According to the lecture, a client cache on a local disk allows large files to be cached and also:",
+   "options": [
+    "eliminates the cache-consistency problem",
+    "makes virtual memory management simpler",
+    "removes the need for a file server",
+    "guarantees UNIX semantics"
+   ],
+   "answer": 1,
+   "explain": "Because the cache sits on disk rather than RAM, it does not compete with virtual memory, so VM management is simpler.",
+   "explain_vi": "Cache nằm trên đĩa, không chiếm RAM, nên quản lý bộ nhớ ảo đơn giản hơn.",
+   "src": "slide 2.1 p.21"
+  },
+  {
+   "id": "fs-082",
+   "set": 2,
+   "level": 3,
+   "q": "Many clients write to the same shared files every few seconds. What is the most likely effect of aggressive client caching?",
+   "options": [
+    "Lower network traffic with no drawbacks of any kind",
+    "Stronger consistency than without any caching",
+    "Significant overhead to keep the caches consistent",
+    "Complete elimination of the server's load"
+   ],
+   "answer": 2,
+   "explain": "With frequent writes, caches must constantly be invalidated or updated, and the consistency overhead dominates.",
+   "explain_vi": "Ghi nhiều thì phải liên tục huỷ, cập nhật cache; chi phí nhất quán lấn át lợi ích.",
+   "src": "slide 2.1 p.22"
+  },
+  {
+   "id": "fs-083",
+   "set": 3,
+   "level": 2,
+   "q": "In a write-through cache policy:",
+   "options": [
+    "writes stay in the client cache for a while and are sent to the server some time later",
+    "writes are sent to the server only when the file is finally closed",
+    "writes are kept locally on the client and never sent to the server at all",
+    "every write is sent to the server immediately, so it is reliable but writes are slow"
+   ],
+   "answer": 3,
+   "explain": "Write-through sends each write to the server at once: little data is lost on a crash, but write performance is poor. Delayed write and write-on-close defer it.",
+   "explain_vi": "Write-through gửi ngay mỗi lần ghi: an toàn nhưng chậm. Delayed-write và write-on-close thì hoãn lại.",
+   "src": "std: Silberschatz, Galvin & Gagne, Operating System Concepts, 10th ed., ch.19 (DFS)"
+  },
+  {
+   "id": "fs-084",
+   "set": 4,
+   "level": 3,
+   "q": "Which cache-update policy can lose recent writes if the client crashes before flushing them?",
+   "options": [
+    "Write-through",
+    "Delayed write (write-back)",
+    "Server-initiated invalidation",
+    "Immutable files"
+   ],
+   "answer": 1,
+   "explain": "Delayed write keeps modified data in the client cache for a while; a crash before the flush loses those changes. Write-through avoids this.",
+   "explain_vi": "Delayed-write giữ dữ liệu sửa trong cache một lúc; máy hỏng trước khi đẩy thì mất.",
+   "src": "std: Silberschatz, Galvin & Gagne, Operating System Concepts, 10th ed., ch.19 (DFS)"
+  },
+  {
+   "id": "fs-085",
+   "set": 5,
+   "level": 2,
+   "q": "Which approach to cache consistency has the server notify clients when their cached data becomes stale?",
+   "options": [
+    "Server-initiated approach (callbacks)",
+    "Client-initiated approach (validity checks)",
+    "Write-through approach (propagate every write)",
+    "Read-ahead approach (prefetch next blocks)"
+   ],
+   "answer": 0,
+   "explain": "In the server-initiated approach the server records which clients cache which files and notifies them (callbacks, as in AFS). In the client-initiated approach clients ask the server whether their copy is still valid.",
+   "explain_vi": "Cách do server khởi xướng: server nhớ ai cache gì và báo khi dữ liệu cũ (callback của AFS).",
+   "src": "std: Silberschatz, Galvin & Gagne, Operating System Concepts, 10th ed., ch.19 (DFS)"
+  },
+  {
+   "id": "fs-086",
+   "set": 6,
+   "level": 1,
+   "q": "According to the lecture, server caching in main memory is used in:",
+   "options": [
+    "high-performance web-search engine servers",
+    "diskless workstations that have no local storage",
+    "laptops that work while disconnected from the network",
+    "embedded sensor nodes with very little memory"
+   ],
+   "answer": 0,
+   "explain": "The slide cites high-performance web-search engine servers as a use of server memory caching; diskless workstations use client memory caches.",
+   "explain_vi": "Slide nêu máy chủ công cụ tìm kiếm web dùng cache RAM phía server; máy không đĩa dùng cache RAM phía client.",
+   "src": "slide 2.1 p.21"
+  },
+  {
+   "id": "fs-087",
+   "set": 7,
+   "level": 1,
+   "q": "Which of the following is NOT a goal of replication listed in the lecture?",
+   "options": [
+    "Increase reliability",
+    "Reduce total storage used",
+    "Improve availability",
+    "Balance server workload"
+   ],
+   "answer": 1,
+   "explain": "Replication increases reliability, improves availability and balances workload; it increases storage use rather than reducing it.",
+   "explain_vi": "Bản sao tăng tin cậy, sẵn sàng, chia tải; nó làm tốn thêm dung lượng.",
+   "src": "slide 2.1 p.23"
+  },
+  {
+   "id": "fs-088",
+   "set": 8,
+   "level": 2,
+   "q": "According to the lecture, which situations make it hard to keep replicas consistent?",
+   "options": [
+    "Clients always read from the nearest replica instead of the primary copy",
+    "A replica's server fails and misses an update, or the network is partitioned",
+    "Files are immutable once they have been shared with other users",
+    "The system names all files through a single global directory tree"
+   ],
+   "answer": 1,
+   "explain": "The slide names a replica not updated due to its server failure, and network partitions, as the consistency challenges.",
+   "explain_vi": "Slide nêu: server hỏng nên bản sao không được cập nhật, và mạng bị chia cắt.",
+   "src": "slide 2.1 p.23"
+  },
+  {
+   "id": "fs-089",
+   "set": 9,
+   "level": 2,
+   "q": "Replication transparency means:",
+   "options": [
+    "users choose explicitly which replica each read is served from",
+    "users are unaware that multiple copies of a file exist",
+    "all replicas are stored on servers in the same rack",
+    "each replica is given a different file name by the system"
+   ],
+   "answer": 1,
+   "explain": "Replication transparency hides the existence of copies; users see one logical file. The lecture asks 'how to make replication transparent?'.",
+   "explain_vi": "Trong suốt nhân bản: người dùng chỉ thấy một file, không biết có nhiều bản sao.",
+   "src": "slide 2.1 p.23; std: Tanenbaum & van Steen, ch.1"
+  },
+  {
+   "id": "fs-090",
+   "set": 10,
+   "level": 3,
+   "q": "A file is replicated on 3 servers that fail independently; each is unavailable 10% of the time. What is the probability that the file is unavailable because all replicas are down?",
+   "options": [
+    "30% (0.3)",
+    "0.1% (0.001)",
+    "10% (0.1)",
+    "1% (0.01)"
+   ],
+   "answer": 1,
+   "explain": "All three must be down: 0.1 x 0.1 x 0.1 = 0.001. This is why replication improves availability.",
+   "explain_vi": "Cả ba cùng hỏng: 0,1 × 0,1 × 0,1 = 0,001, tức 0,1%.",
+   "src": "slide 2.1 p.23"
+  },
+  {
+   "id": "fs-091",
+   "set": 1,
+   "level": 2,
+   "q": "How do caching and replication differ?",
+   "options": [
+    "A cache entry is a durable copy kept for availability; a replica is a temporary copy kept for speed",
+    "A replica is a durable copy kept for availability; a cache entry is a temporary copy kept for speed",
+    "Replication happens only on client machines, while caching happens only on the file servers",
+    "Caching is what increases availability, while replication only reduces the access latency"
+   ],
+   "answer": 1,
+   "explain": "Replicas are maintained by the system for reliability and availability; a cache entry is a temporary local copy that can be discarded once consistent with the master.",
+   "explain_vi": "Bản sao được hệ thống duy trì vì tin cậy, sẵn sàng; cache là bản tạm để nhanh, bỏ được bất cứ lúc nào.",
+   "src": "slide 2.1 p.23; std: Silberschatz, Galvin & Gagne, Operating System Concepts, 10th ed., ch.19 (DFS)"
+  },
+  {
+   "id": "fs-092",
+   "set": 2,
+   "level": 1,
+   "q": "NFS was originally developed by:",
+   "options": [
+    "Google",
+    "Sun Microsystems",
+    "Microsoft",
+    "the Apache Software Foundation"
+   ],
+   "answer": 1,
+   "explain": "The lecture calls it 'Sun Microsystem Network File System'; Sun released NFS in the mid-1980s.",
+   "explain_vi": "NFS do Sun Microsystems phát triển giữa thập niên 1980.",
+   "src": "slide 2.1 p.8; std: Sandberg et al., Design and Implementation of the Sun Network Filesystem, 1985"
+  },
+  {
+   "id": "fs-093",
+   "set": 3,
+   "level": 1,
+   "q": "Which distributed file system uses 64 MB chunks, a single master and chunkservers, and inspired the design of HDFS?",
+   "options": [
+    "NFS",
+    "AFS",
+    "GFS",
+    "Ivy"
+   ],
+   "answer": 2,
+   "explain": "The Google File System (2003) introduced the master/chunkserver design with 64 MB chunks that HDFS adopted.",
+   "explain_vi": "GFS (2003) với master, chunkserver và chunk 64 MB là hình mẫu của HDFS.",
+   "src": "slide 2.1 p.8; std: Ghemawat et al., SOSP 2003"
+  },
+  {
+   "id": "fs-094",
+   "set": 4,
+   "level": 3,
+   "q": "A data portal publishes each dataset version as a file that is never changed afterwards; a correction is published as a new file with a new name. Which file-sharing semantics does this follow?",
+   "options": [
+    "UNIX semantics",
+    "Session semantics",
+    "Immutable shared files",
+    "Transaction semantics"
+   ],
+   "answer": 2,
+   "explain": "A sharable file that is never modified, with changes going into a new file under a new name, is the immutable-shared-files model. It needs no consistency protocol, which is why the lecture calls it simple to implement.",
+   "explain_vi": "File chia sẻ không bao giờ bị sửa, thay đổi thì ra file mới với tên mới, chính là ngữ nghĩa file chia sẻ bất biến. Không cần cơ chế nhất quán nên dễ cài đặt.",
+   "src": "slide 2.1 p.20"
+  },
+  {
+   "id": "fs-095",
+   "set": 5,
+   "level": 2,
+   "q": "A university moves students' home folders from 500 lab PCs onto one distributed file system, so quotas and backups are now handled in one place. Which DFS benefit from the lecture does this illustrate?",
+   "options": [
+    "Centralized administration",
+    "Location independence",
+    "Immutable shared files",
+    "Lower latency than local disks"
+   ],
+   "answer": 0,
+   "explain": "Managing quotas and backups in one place is the benefit the lecture calls centralized administration (alongside file sharing and a uniform view). A DFS does not make access faster than a local disk.",
+   "explain_vi": "Quản lý hạn mức và sao lưu ở một chỗ là lợi ích 'quản trị tập trung' (cùng chia sẻ file và góc nhìn thống nhất). DFS không nhanh hơn đĩa cục bộ.",
+   "src": "slide 2.1 p.5"
+  },
+  {
+   "id": "fs-096",
+   "set": 6,
+   "level": 3,
+   "q": "Server S1, which held /export/proj, crashes, and administrators re-export the project from S2. Which property would let clients keep using exactly the same file names with no configuration change?",
+   "options": [
+    "Location transparency alone",
+    "Location independence",
+    "Session semantics",
+    "Immutable shared files"
+   ],
+   "answer": 1,
+   "explain": "Only location independence guarantees that a file can move to a new physical location without changing references. A merely transparent name may still be bound to S1 in the mount tables.",
+   "explain_vi": "Chỉ độc lập vị trí bảo đảm chuyển chỗ mà không sửa tham chiếu; trong suốt vị trí thôi thì vẫn có thể phải sửa bảng mount.",
+   "src": "slide 2.1 p.6"
+  },
+  {
+   "id": "fs-097",
+   "set": 7,
+   "level": 2,
+   "q": "The lecture lists, among caching trade-offs, that 'total network overhead is lower for big chunks of data'. Why is this so?",
+   "options": [
+    "Big chunks are always compressed before they are sent over the network",
+    "Each request has a fixed cost, so one large transfer beats many small responses",
+    "Big chunks never need to be checked for cache consistency",
+    "Small requests are routed through the metadata server, big ones are not"
+   ],
+   "answer": 1,
+   "explain": "Every request and response carries fixed protocol and latency costs; caching a large chunk replaces a series of responses to specific small requests with one transfer. Large cached chunks still need consistency checks.",
+   "explain_vi": "Mỗi yêu cầu/phản hồi có chi phí cố định (giao thức, độ trễ); cache một khối lớn thay cho nhiều phản hồi nhỏ nên tổng chi phí mạng thấp hơn. Khối lớn vẫn cần kiểm nhất quán.",
+   "src": "slide 2.1 p.22"
+  },
+  {
+   "id": "fs-098",
+   "set": 8,
+   "level": 3,
+   "q": "A 2 TB dataset is stored with 3-way replication. Ignoring metadata, how much raw storage is needed?",
+   "options": [
+    "6 TB",
+    "2 TB",
+    "3 TB",
+    "9 TB"
+   ],
+   "answer": 0,
+   "explain": "Each byte is stored three times: 2 TB x 3 = 6 TB. Replication buys reliability and availability at the cost of storage.",
+   "explain_vi": "Mỗi byte lưu ba lần: 2 TB × 3 = 6 TB.",
+   "src": "slide 2.1 p.23"
+  },
+  {
+   "id": "fs-099",
+   "set": 9,
+   "level": 1,
+   "q": "According to the lecture, which mechanisms mainly provide network transparency and availability, respectively?",
+   "options": [
+    "Replication for transparency; naming and mounting for availability",
+    "Caching for transparency; journaling and checkpointing for availability",
+    "Encryption for transparency; client and server caching for availability",
+    "Naming and mounting for transparency; replication for availability"
+   ],
+   "answer": 3,
+   "explain": "Transparency is addressed through naming and file mounting; availability is addressed mainly through replication.",
+   "explain_vi": "Trong suốt nhờ đặt tên và mount; sẵn sàng chủ yếu nhờ nhân bản.",
+   "src": "slide 2.1 p.6; p.7"
+  },
+  {
+   "id": "fs-100",
+   "set": 10,
+   "level": 1,
+   "q": "In the lecture, a file system is described as the component that:",
+   "options": [
+    "schedules processes and threads on the CPU cores",
+    "routes network packets between hosts and networks",
+    "controls how computer files are stored and retrieved",
+    "compiles source programs into executable files"
+   ],
+   "answer": 2,
+   "explain": "The overview slide: a file system controls how computer files are stored and retrieved.",
+   "explain_vi": "Hệ thống file kiểm soát cách file được lưu và lấy ra.",
+   "src": "slide 2.1 p.3"
   }
  ]
 }

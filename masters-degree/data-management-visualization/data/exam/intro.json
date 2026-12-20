@@ -1,71 +1,1287 @@
 {
  "chapter": "intro",
- "title": "Introduction",
+ "title": "Introduction (Data Governance)",
  "lesson": "b1",
  "questions": [
   {
    "id": "intro-001",
    "set": 1,
-   "level": 2,
-   "q": "Which of the 5Vs of big data describes the speed at which data is generated and must be processed?",
+   "level": 1,
+   "q": "According to the definition quoted in the lecture, 'big data' refers to data sets that are:",
    "options": [
-    "Volume",
-    "Velocity",
-    "Variety",
-    "Veracity"
+    "stored only in distributed NoSQL databases, because relational databases cannot hold them",
+    "so large or complex that traditional data processing software is inadequate to deal with them",
+    "larger than one petabyte, regardless of their structure, their source or their arrival rate",
+    "generated exclusively by machines such as sensors and web servers rather than by people"
    ],
    "answer": 1,
-   "explain": "Velocity is the speed of data generation and processing; Volume is only about size.",
-   "explain_vi": "Velocity là tốc độ sinh và xử lý dữ liệu; Volume chỉ là kích thước.",
-   "src": "std: sample data"
+   "explain": "The lecture quotes the Wikipedia definition: data sets so large or complex that traditional data processing application software is inadequate. Big data is defined by this inadequacy, not by a fixed size threshold or a particular storage technology.",
+   "explain_vi": "Slide trích định nghĩa Wikipedia: tập dữ liệu lớn hoặc phức tạp tới mức phần mềm xử lý truyền thống không đáp ứng nổi. Không có ngưỡng dung lượng cố định hay công nghệ lưu trữ bắt buộc.",
+   "src": "slide 1 p.16"
   },
   {
    "id": "intro-002",
    "set": 2,
-   "level": 3,
-   "q": "Data governance primarily defines:",
+   "level": 1,
+   "q": "Which of the following is NOT one of the 5 V's of big data?",
    "options": [
-    "Which database engine to buy",
-    "Who is accountable for data and the rules for its use",
-    "How to compress files",
-    "The colour palette of dashboards"
+    "Veracity",
+    "Velocity",
+    "Visualization",
+    "Variety"
    ],
-   "answer": 1,
-   "explain": "Governance sets ownership, policies and decision rights; engines and colours are implementation details.",
-   "explain_vi": "Governance đặt quyền sở hữu và luật dùng dữ liệu.",
-   "src": "std: sample data"
+   "answer": 2,
+   "explain": "The 5 V's are Volume, Velocity, Variety, Veracity and Value. Visualization is a way to present data, not a defining characteristic of big data.",
+   "explain_vi": "5V gồm Volume, Velocity, Variety, Veracity, Value. Visualization (trực quan hoá) là cách trình bày dữ liệu, không phải một chữ V.",
+   "src": "slide 1 p.16"
   },
   {
    "id": "intro-003",
    "set": 3,
-   "level": 1,
-   "q": "A data steward is mainly responsible for:",
+   "level": 2,
+   "q": "The 'Veracity' dimension of big data refers to:",
    "options": [
-    "Writing the network firmware",
-    "Day-to-day quality and definition of a data domain",
-    "Training deep-learning models",
-    "Selling data to third parties"
+    "the speed at which data is generated and must be processed",
+    "the uncertainty and trustworthiness (quality) of the data",
+    "the many formats the data comes in, from tables to images",
+    "the business benefit that can be extracted from the data"
    ],
    "answer": 1,
-   "explain": "Stewards look after quality, definitions and metadata of their domain.",
-   "explain_vi": "Steward lo chất lượng và định nghĩa của một miền dữ liệu.",
-   "src": "std: sample data"
+   "explain": "Veracity is about how accurate and trustworthy the data is (noise, bias, missing values). Speed is Velocity, formats are Variety, and business benefit is Value.",
+   "explain_vi": "Veracity là độ tin cậy, chất lượng của dữ liệu. Tốc độ là Velocity, đa dạng định dạng là Variety, lợi ích kinh doanh là Value.",
+   "src": "slide 1 p.16"
   },
   {
    "id": "intro-004",
    "set": 4,
-   "level": 2,
-   "q": "Which phase is NOT normally part of the data life cycle?",
+   "level": 3,
+   "q": "A wind farm streams millions of sensor readings per second, and alerts must be raised within seconds. Which V of big data does this mainly illustrate?",
    "options": [
-    "Creation",
-    "Storage",
-    "Archival",
-    "Rebranding"
+    "Volume",
+    "Velocity",
+    "Variety",
+    "Value"
+   ],
+   "answer": 1,
+   "explain": "The defining issue is the rate of arrival and the need for near-real-time processing, which is Velocity. Volume would concern the total amount stored, not the speed.",
+   "explain_vi": "Điểm cốt lõi là tốc độ dữ liệu đến và phải xử lý gần thời gian thực, tức Velocity. Volume nói về tổng khối lượng, không phải tốc độ.",
+   "src": "slide 1 p.16"
+  },
+  {
+   "id": "intro-005",
+   "set": 5,
+   "level": 3,
+   "q": "A retailer analyzes relational sales tables, JSON clickstream logs, customer emails and product images together. Which V of big data does this mainly illustrate?",
+   "options": [
+    "Variety",
+    "Veracity",
+    "Velocity",
+    "Volume"
+   ],
+   "answer": 0,
+   "explain": "Mixing structured, semi-structured and unstructured data is the Variety dimension. Veracity would be about whether the data can be trusted.",
+   "explain_vi": "Trộn dữ liệu có cấu trúc, bán cấu trúc và phi cấu trúc là Variety. Veracity nói về độ tin cậy của dữ liệu.",
+   "src": "slide 1 p.16"
+  },
+  {
+   "id": "intro-006",
+   "set": 6,
+   "level": 1,
+   "q": "In the lecture's list of big data sources, bioinformatics and quantum physics are given as examples of:",
+   "options": [
+    "Internet of Things",
+    "Data-intensive experiments",
+    "Social networks",
+    "E-commerce"
+   ],
+   "answer": 1,
+   "explain": "The slide lists four sources: e-commerce, social networks, Internet of Things, and data-intensive experiments (bioinformatics, quantum physics, etc.).",
+   "explain_vi": "Slide liệt kê bốn nguồn: thương mại điện tử, mạng xã hội, IoT và thí nghiệm dùng nhiều dữ liệu (tin sinh học, vật lý lượng tử).",
+   "src": "slide 1 p.14"
+  },
+  {
+   "id": "intro-007",
+   "set": 7,
+   "level": 1,
+   "q": "Data science is presented as the '4th paradigm' of scientific discovery. Which sequence lists the four paradigms in historical order?",
+   "options": [
+    "Empirical, theoretical, computational, data-intensive",
+    "Theoretical, empirical, data-intensive, computational",
+    "Empirical, computational, theoretical, data-intensive",
+    "Computational, empirical, theoretical, data-intensive"
+   ],
+   "answer": 0,
+   "explain": "Science moved from empirical observation, to theoretical models, to computational simulation, and now to data-intensive discovery (the fourth paradigm described by Jim Gray).",
+   "explain_vi": "Khoa học đi từ thực nghiệm, sang lý thuyết, sang mô phỏng tính toán, và nay là khám phá dựa trên dữ liệu (mô hình thứ tư của Jim Gray).",
+   "src": "slide 1 p.13; std: Hey, Tansley & Tolle (eds.), The Fourth Paradigm, Microsoft Research 2009"
+  },
+  {
+   "id": "intro-008",
+   "set": 8,
+   "level": 1,
+   "q": "Who is credited with describing data-intensive science as the 'fourth paradigm' of scientific discovery?",
+   "options": [
+    "Edgar F. Codd",
+    "Jim Gray",
+    "Ralph Kimball",
+    "Bill Inmon"
+   ],
+   "answer": 1,
+   "explain": "Jim Gray (Turing Award winner) proposed the fourth paradigm; the 2009 book of that name was dedicated to him. Codd invented the relational model; Kimball and Inmon are data warehousing pioneers.",
+   "explain_vi": "Jim Gray đề xuất mô hình thứ tư. Codd là cha đẻ mô hình quan hệ; Kimball và Inmon là người tiên phong về kho dữ liệu.",
+   "src": "slide 1 p.13; std: Hey, Tansley & Tolle (eds.), The Fourth Paradigm, 2009"
+  },
+  {
+   "id": "intro-009",
+   "set": 9,
+   "level": 2,
+   "q": "The slogan 'Data is the new oil' in the lecture mainly conveys that:",
+   "options": [
+    "data is a finite resource that will run out unless organizations conserve it",
+    "data should always be stored in a few centralized reserves, like oil fields",
+    "raw data has great value, but only after it is refined through processing and analysis",
+    "the cost of storing data grows steadily, like the price of crude oil"
+   ],
+   "answer": 2,
+   "explain": "Like crude oil, raw data must be refined (cleaned, integrated, analyzed) before it produces value. Data is not a finite resource that runs out.",
+   "explain_vi": "Giống dầu thô, dữ liệu thô phải được 'lọc' (làm sạch, tích hợp, phân tích) mới tạo ra giá trị. Dữ liệu không cạn kiệt như dầu.",
+   "src": "slide 1 p.15"
+  },
+  {
+   "id": "intro-010",
+   "set": 10,
+   "level": 1,
+   "q": "According to the lecture, data is the most valuable asset in an organization after:",
+   "options": [
+    "its brand",
+    "its financial capital",
+    "its people",
+    "its software systems"
+   ],
+   "answer": 2,
+   "explain": "The slide states that data is the most valuable asset in an organisation after its people.",
+   "explain_vi": "Slide ghi: dữ liệu là tài sản quý nhất của tổ chức, chỉ sau con người.",
+   "src": "slide 1 p.17"
+  },
+  {
+   "id": "intro-011",
+   "set": 1,
+   "level": 2,
+   "q": "Which statement about the value of data matches the lecture?",
+   "options": [
+    "Data needs constant vigilance and effort to maintain its quality",
+    "Once data has been cleaned, its quality stays stable without further effort",
+    "Data matters mainly to the IT department rather than to business processes",
+    "Data value depends only on volume, so more data always means more value"
+   ],
+   "answer": 0,
+   "explain": "The lecture says data is critical to business functions and needs constant vigilance and effort to maintain quality; quality decays if not maintained.",
+   "explain_vi": "Slide nói dữ liệu cần được canh chừng và nỗ lực liên tục để giữ chất lượng; làm sạch một lần là chưa đủ.",
+   "src": "slide 1 p.17"
+  },
+  {
+   "id": "intro-012",
+   "set": 2,
+   "level": 1,
+   "q": "Which definition of data governance is given in the lecture?",
+   "options": [
+    "Processes, roles, policies, standards and metrics ensuring effective, efficient use of information",
+    "The technical implementation of storage, backup, security and database administration tasks for the data",
+    "A suite of software tools that automatically cleanse, match and integrate enterprise data",
+    "The legal department's procedure for answering data protection regulators and complaints"
+   ],
+   "answer": 0,
+   "explain": "Data governance is the set of processes, roles, policies, standards and metrics ensuring effective and efficient use of information. The technical execution is data management, not governance.",
+   "explain_vi": "Quản trị dữ liệu là tập quy trình, vai trò, chính sách, chuẩn và thước đo bảo đảm dùng thông tin hiệu quả. Phần thực thi kỹ thuật là quản lý dữ liệu.",
+   "src": "slide 1 p.20"
+  },
+  {
+   "id": "intro-013",
+   "set": 3,
+   "level": 2,
+   "q": "Data governance applies to the end-to-end lifecycle of data. Which list matches the lifecycle named on the data governance definition slide?",
+   "options": [
+    "Plan, collect, assure, describe, preserve and discover",
+    "Extract, transform, load, query, report and archive",
+    "Collection, storage, use, protection, archiving and deletion",
+    "Capture, cleanse, model, visualize, publish and delete"
+   ],
+   "answer": 2,
+   "explain": "The definition slide lists collection, storage, use, protection, archiving and deletion. 'Plan, collect, assure, describe...' is the separate data life cycle model presented later in the chapter.",
+   "explain_vi": "Slide định nghĩa liệt kê thu thập, lưu trữ, sử dụng, bảo vệ, lưu trữ dài hạn và xoá. Chuỗi Plan–Collect–Assure… là mô hình vòng đời dữ liệu ở phần sau.",
+   "src": "slide 1 p.20"
+  },
+  {
+   "id": "intro-014",
+   "set": 4,
+   "level": 2,
+   "q": "The lecture also calls data governance 'a set of guidelines for how people behave and make decisions about data'. This emphasizes that governance is primarily about:",
+   "options": [
+    "choosing the right database engine for each of the organization's workloads",
+    "encrypting all sensitive data both at rest and in transit",
+    "building dashboards that executives can use to monitor KPIs",
+    "people and decision rights rather than a specific technology"
    ],
    "answer": 3,
-   "explain": "The life cycle covers creation, storage, use, sharing, archival and deletion.",
-   "explain_vi": "Vòng đời không có bước đổi thương hiệu.",
-   "src": "std: sample data"
+   "explain": "Governance sets rules for behaviour and decision-making about data; technology supports it but is not its core. The takeaway slide repeats that governance is more about people than data.",
+   "explain_vi": "Quản trị đặt luật cho hành vi và quyết định về dữ liệu; công nghệ chỉ hỗ trợ. Slide kết luận cũng nhấn mạnh quản trị là chuyện con người.",
+   "src": "slide 1 p.20"
+  },
+  {
+   "id": "intro-015",
+   "set": 5,
+   "level": 1,
+   "q": "What is the relationship between data governance and data management according to the lecture?",
+   "options": [
+    "Data governance is the technical implementation of data management",
+    "They are synonyms that describe exactly the same activities",
+    "Data management writes the policies, and data governance executes them",
+    "Data management is the technical implementation of data governance"
+   ],
+   "answer": 3,
+   "explain": "Governance defines policies and decision rights; data management implements them technically. 'Data governance without implementation is just documentation.'",
+   "explain_vi": "Quản trị đặt chính sách; quản lý dữ liệu là phần thực thi kỹ thuật của quản trị. Quản trị không có thực thi chỉ là giấy tờ.",
+   "src": "slide 1 p.21"
+  },
+  {
+   "id": "intro-016",
+   "set": 6,
+   "level": 2,
+   "q": "'Data governance without implementation is just documentation.' According to the lecture, what provides that implementation?",
+   "options": [
+    "A governance charter that has been formally approved by the board of directors",
+    "A business glossary that defines the organization's common terms and data formats",
+    "A maturity assessment that places the organization in one of the four stages",
+    "Enterprise data management, which executes and enforces the policies and processes"
+   ],
+   "answer": 3,
+   "explain": "The slide says enterprise data management enables the execution and enforcement of policies and processes. A charter, glossary or assessment are governance artifacts, not their execution.",
+   "explain_vi": "Slide nói quản lý dữ liệu doanh nghiệp giúp thực thi và cưỡng chế chính sách. Điều lệ, từ điển thuật ngữ hay đánh giá mức trưởng thành vẫn chỉ là tài liệu quản trị.",
+   "src": "slide 1 p.21"
+  },
+  {
+   "id": "intro-017",
+   "set": 7,
+   "level": 1,
+   "q": "Which group of tasks does the lecture list as examples of data management?",
+   "options": [
+    "Setting success metrics; appointing data owners; approving policies",
+    "Defining the value, cost and risk drivers and presenting them to the board",
+    "Cleansing and standardization; masking and encryption; archiving and deletion",
+    "Assessing the maturity stage and writing a multi-year governance roadmap"
+   ],
+   "answer": 2,
+   "explain": "Data management covers the technical lifecycle work: cleansing and standardization, masking and encryption, archiving and deletion. The other options are governance (decision and policy) activities.",
+   "explain_vi": "Quản lý dữ liệu gồm việc kỹ thuật: làm sạch và chuẩn hoá, che và mã hoá, lưu trữ và xoá. Các phương án khác là việc của quản trị.",
+   "src": "slide 1 p.21"
+  },
+  {
+   "id": "intro-018",
+   "set": 8,
+   "level": 3,
+   "q": "A bank's policy says analysts must never see full card numbers. The DBA team then masks the card-number column in the analytics database. In the lecture's terms, the masking step is:",
+   "options": [
+    "data governance, because it concerns sensitive data",
+    "the 'Describe' stage of the data life cycle",
+    "a maturity-model assessment of the bank",
+    "data management implementing a governance policy"
+   ],
+   "answer": 3,
+   "explain": "The policy is governance; applying masking is the technical execution, i.e., data management. Masking is listed on the slide as a data management activity.",
+   "explain_vi": "Chính sách là quản trị; việc che dữ liệu là thực thi kỹ thuật, tức quản lý dữ liệu (slide liệt kê masking là việc quản lý dữ liệu).",
+   "src": "slide 1 p.21"
+  },
+  {
+   "id": "intro-019",
+   "set": 9,
+   "level": 1,
+   "q": "According to the lecture, everything an organization does should tie to three universal value drivers. Which are they?",
+   "options": [
+    "Increase the volume, velocity and variety of the data that the organization collects and stores",
+    "Increase revenue and value; manage cost and complexity; support risk management and compliance",
+    "Hire the right people, define the right business process, and buy the right governance technology",
+    "Plan the data collection, analyze the collected data, and preserve the results for future reuse"
+   ],
+   "answer": 1,
+   "explain": "The three drivers are Value, Cost and Risk: increase revenue and value, manage cost and complexity, and support risk management and compliance. People-process-technology are the governance ingredients, a different list.",
+   "explain_vi": "Ba động lực là Giá trị, Chi phí, Rủi ro. Con người–quy trình–công nghệ là ba thành phần của quản trị, một danh sách khác.",
+   "src": "slide 1 p.23"
+  },
+  {
+   "id": "intro-020",
+   "set": 10,
+   "level": 2,
+   "q": "Which question corresponds to the 'Risk' objective of data governance in the lecture?",
+   "options": [
+    "What could you do that you can't do now?",
+    "What costs are you incurring because data are not well governed?",
+    "Who are the data owners, and who maintains the glossary?",
+    "What risks are you taking because data are not well governed?"
+   ],
+   "answer": 3,
+   "explain": "The lecture frames each objective as a question: Value - what could you do that you can't do now; Cost - what costs are incurred; Risk - what risks are taken because data are not well governed.",
+   "explain_vi": "Mỗi mục tiêu là một câu hỏi: Value – làm được gì mới; Cost – đang tốn gì; Risk – đang chịu rủi ro gì vì dữ liệu không được quản trị.",
+   "src": "slide 1 p.24"
+  },
+  {
+   "id": "intro-021",
+   "set": 1,
+   "level": 2,
+   "q": "In the lecture, the question 'What could you do that you can't do now?' is used to explore which data governance objective?",
+   "options": [
+    "Value",
+    "Cost",
+    "Risk",
+    "Compliance"
+   ],
+   "answer": 0,
+   "explain": "This question asks about new opportunities, which is the Value objective. Cost asks what you are paying because of poor governance; Risk asks what you are exposed to.",
+   "explain_vi": "Câu hỏi về cơ hội mới thuộc mục tiêu Giá trị (Value). Cost hỏi đang tốn gì; Risk hỏi đang gặp rủi ro gì.",
+   "src": "slide 1 p.24"
+  },
+  {
+   "id": "intro-022",
+   "set": 2,
+   "level": 2,
+   "q": "Which benefit is listed under 'Value: accelerated decision making'?",
+   "options": [
+    "Introducing new products and optimizing marketing techniques",
+    "Avoiding regulatory fines under data protection laws such as GDPR",
+    "Decreased reporting errors and easy access to uniform, reliable data",
+    "Lower cost of maintaining many separate, overlapping applications"
+   ],
+   "answer": 2,
+   "explain": "Accelerated decision making comes from quickly analyzing large data, fewer reporting errors, and uniform, reliable data. New products and marketing are listed under 'increased revenue'.",
+   "explain_vi": "Ra quyết định nhanh nhờ phân tích nhanh, ít lỗi báo cáo, dữ liệu đồng nhất đáng tin. Sản phẩm mới và marketing thuộc mục 'tăng doanh thu'.",
+   "src": "slide 1 p.25"
+  },
+  {
+   "id": "intro-023",
+   "set": 3,
+   "level": 1,
+   "q": "According to the lecture, business intelligence and advanced customer analytics drive revenue growth by each of the following EXCEPT:",
+   "options": [
+    "Introducing new products",
+    "Enhancing customer service",
+    "Optimizing marketing techniques",
+    "Lowering data storage costs"
+   ],
+   "answer": 3,
+   "explain": "The 'Value: increased revenue' slide lists introducing new products, enhancing customer service and optimizing marketing. Lower storage cost belongs to cost control, not revenue growth.",
+   "explain_vi": "Slide tăng doanh thu liệt kê sản phẩm mới, nâng dịch vụ khách hàng, tối ưu marketing. Giảm chi phí lưu trữ thuộc kiểm soát chi phí.",
+   "src": "slide 1 p.26"
+  },
+  {
+   "id": "intro-024",
+   "set": 4,
+   "level": 1,
+   "q": "The lecture cites an IBM estimate of how much poor data quality costs the US economy every year. What is the figure?",
+   "options": [
+    "$3.1 billion",
+    "$310 million",
+    "$31 trillion",
+    "$3.1 trillion"
+   ],
+   "answer": 3,
+   "explain": "The cost-control slide quotes IBM: poor data quality costs the US economy $3.1 trillion per year.",
+   "explain_vi": "Slide dẫn IBM: dữ liệu kém chất lượng làm nền kinh tế Mỹ tốn 3,1 nghìn tỷ USD mỗi năm.",
+   "src": "slide 1 p.28"
+  },
+  {
+   "id": "intro-025",
+   "set": 5,
+   "level": 1,
+   "q": "The Gartner warning quoted in the lecture says that a third of Fortune 100 organizations will experience:",
+   "options": [
+    "a large data breach that exposes millions of their customer records to the public and to criminals",
+    "an information crisis due to their inability to value, govern and trust their enterprise information",
+    "a failed migration of their core business systems from on-premises servers to a public cloud",
+    "heavy regulatory fines for not complying with data protection laws such as GDPR and CCPA"
+   ],
+   "answer": 1,
+   "explain": "Gartner predicted an 'information crisis' caused by the inability to effectively value, govern and trust enterprise information; the lecture uses it to motivate cost control.",
+   "explain_vi": "Gartner dự báo một 'khủng hoảng thông tin' do không định giá, quản trị và tin được thông tin của doanh nghiệp.",
+   "src": "slide 1 p.27"
+  },
+  {
+   "id": "intro-026",
+   "set": 6,
+   "level": 1,
+   "q": "Which three data risks does the lecture say data governance helps an organization manage?",
+   "options": [
+    "Theft, misuse and data corruption",
+    "Volume, velocity and variety",
+    "Latency, downtime and capacity shortage",
+    "Duplication, fragmentation and obsolescence"
+   ],
+   "answer": 0,
+   "explain": "The risk slide names theft, misuse and data corruption, and says governance provides tools, processes and positions to manage these risks.",
+   "explain_vi": "Slide rủi ro nêu ba loại: bị đánh cắp, bị lạm dụng, bị hỏng. Quản trị cung cấp công cụ, quy trình, vị trí để quản lý chúng.",
+   "src": "slide 1 p.29"
+  },
+  {
+   "id": "intro-027",
+   "set": 7,
+   "level": 3,
+   "q": "AT&T's 2015 payout to the FCC, after call-center employees disclosed customers' personal information to third parties for financial gain, is the lecture's example of which risk?",
+   "options": [
+    "Misuse",
+    "Theft",
+    "Data corruption",
+    "Data loss"
+   ],
+   "answer": 0,
+   "explain": "Insiders with legitimate access used personal data for an unauthorized purpose, which the lecture classifies as misuse. Theft is the taking of data as a valuable product; corruption is wrong data driving decisions.",
+   "explain_vi": "Nhân viên có quyền truy cập lại dùng dữ liệu cá nhân sai mục đích, slide xếp vào lạm dụng (misuse).",
+   "src": "slide 1 p.29"
+  },
+  {
+   "id": "intro-028",
+   "set": 8,
+   "level": 2,
+   "q": "According to the lecture, the data corruption risk materializes when:",
+   "options": [
+    "operational business conclusions are derived from corrupt, and therefore incorrect, data",
+    "an employee sells customer records to a competitor for personal financial gain",
+    "attackers steal data because it is the product or a key factor in generating value",
+    "a regulator orders the organization to delete personal data it collected unlawfully"
+   ],
+   "answer": 0,
+   "explain": "Corruption becomes a business risk when decisions are made on incorrect data. Selling data is misuse; stealing valuable data is theft.",
+   "explain_vi": "Rủi ro dữ liệu hỏng xảy ra khi rút ra kết luận kinh doanh từ dữ liệu sai. Bán dữ liệu là lạm dụng; lấy cắp là đánh cắp.",
+   "src": "slide 1 p.29"
+  },
+  {
+   "id": "intro-029",
+   "set": 9,
+   "level": 3,
+   "q": "A customer defaults on a loan, but the bank takes several weeks to reduce the limits on that customer's credit cards. According to the lecture, the root cause is:",
+   "options": [
+    "product-oriented risk systems with no single version of the truth about the customer",
+    "missing encryption on the credit-card database, which let data leak between products",
+    "insufficient storage capacity in the data warehouse that holds customers' loan history",
+    "excessive use of self-service analytics tools by branch staff without central reporting"
+   ],
+   "answer": 0,
+   "explain": "Many retail banks run product-oriented risk systems, so the loan system and the card system do not share one customer view. 'One version of the truth' lets risk be managed across products.",
+   "explain_vi": "Hệ thống rủi ro chia theo sản phẩm nên khoản vay và thẻ không chung một góc nhìn khách hàng. 'Một phiên bản sự thật' giúp quản lý rủi ro xuyên sản phẩm.",
+   "src": "slide 1 p.30"
+  },
+  {
+   "id": "intro-030",
+   "set": 10,
+   "level": 3,
+   "q": "Mobile sales agents registered existing customers as 'new' customers by slightly altering their names, to earn higher commissions. Which capability let the company detect the fraud?",
+   "options": [
+    "Encrypting the customer table at rest",
+    "Extending the data retention period",
+    "Archiving old customer records to cheaper storage",
+    "Matching names against customer data already on file"
+   ],
+   "answer": 3,
+   "explain": "Matching (reconciling) the slightly different names with existing customer records revealed the duplicates. Encryption or archiving would not identify that two records are the same person.",
+   "explain_vi": "Đối chiếu (matching) tên hơi khác với dữ liệu khách hàng sẵn có làm lộ bản ghi trùng. Mã hoá hay lưu trữ không phát hiện được trùng lặp.",
+   "src": "slide 1 p.31"
+  },
+  {
+   "id": "intro-031",
+   "set": 1,
+   "level": 2,
+   "q": "Why can bad data reduce the expected gains of a merger or acquisition, according to the lecture?",
+   "options": [
+    "The merged companies are always required by law to migrate to a single database vendor",
+    "Regulators forbid combining the customer data of two companies after an acquisition",
+    "Shared customers may be counted twice, so the companies seem to have more customers than they do",
+    "The acquired firm's data is usually stored in incompatible file formats that cannot be read"
+   ],
+   "answer": 2,
+   "explain": "Customers shared by both firms are double-counted when data is not matched, inflating the customer base and the expected financial gains.",
+   "explain_vi": "Khách hàng chung của hai công ty bị đếm hai lần nếu không đối chiếu, làm phóng đại số khách và lợi ích kỳ vọng.",
+   "src": "slide 1 p.32"
+  },
+  {
+   "id": "intro-032",
+   "set": 2,
+   "level": 1,
+   "q": "Which of the following is NOT listed in the lecture among the specifics that data regulations usually refer to?",
+   "options": [
+    "Fine-grained access control",
+    "Mandatory use of cloud storage",
+    "Data retention and data deletion",
+    "Audit logging"
+   ],
+   "answer": 1,
+   "explain": "The slide lists fine-grained access control, data retention and deletion, audit logging, and sensitive data classes. Regulations do not usually mandate cloud storage.",
+   "explain_vi": "Slide liệt kê kiểm soát truy cập chi tiết, lưu giữ và xoá, nhật ký kiểm toán, lớp dữ liệu nhạy cảm. Không có 'bắt buộc dùng cloud'.",
+   "src": "slide 1 p.33"
+  },
+  {
+   "id": "intro-033",
+   "set": 3,
+   "level": 1,
+   "q": "Which EU regulation, cited in the lecture, regulates data collection, data access and data use?",
+   "options": [
+    "CCPA",
+    "HIPAA",
+    "GDPR",
+    "SOX"
+   ],
+   "answer": 2,
+   "explain": "The General Data Protection Regulation (GDPR) is the EU law cited. CCPA is a California law, HIPAA covers US health data, and SOX covers US financial reporting.",
+   "explain_vi": "GDPR là quy định của EU. CCPA là luật bang California, HIPAA về dữ liệu y tế Mỹ, SOX về báo cáo tài chính Mỹ.",
+   "src": "slide 1 p.33"
+  },
+  {
+   "id": "intro-034",
+   "set": 4,
+   "level": 2,
+   "q": "The lecture mentions a self-driving car fatality (2018) and Amazon's recruiting tool that discriminated against women. These examples illustrate:",
+   "options": [
+    "ethical concerns around the use of data",
+    "data theft by insiders who sell personal data",
+    "poor discoverability of data hidden in databases",
+    "the high cost of storing and processing sensor data"
+   ],
+   "answer": 0,
+   "explain": "Both cases raise questions of responsibility and fairness when data-driven systems make decisions, listed on the slide as ethical concerns.",
+   "explain_vi": "Hai ví dụ đặt câu hỏi về trách nhiệm và công bằng khi hệ thống dựa trên dữ liệu ra quyết định: vấn đề đạo đức.",
+   "src": "slide 1 p.33"
+  },
+  {
+   "id": "intro-035",
+   "set": 5,
+   "level": 1,
+   "q": "According to the lecture, data governance embodies three components:",
+   "options": [
+    "the right data, in the right format, delivered to the right users at the right time",
+    "clear policies, measurable standards and success metrics approved by the board",
+    "planning, collecting, describing and analyzing data throughout its life cycle",
+    "the right technology, used by the right people, in the right business process"
+   ],
+   "answer": 3,
+   "explain": "The ingredients slide states that governance embodies the right technology, used by the right people, in the right business process (people, process, technology).",
+   "explain_vi": "Slide thành phần: đúng công nghệ, đúng người, đúng quy trình nghiệp vụ.",
+   "src": "slide 1 p.35"
+  },
+  {
+   "id": "intro-036",
+   "set": 6,
+   "level": 2,
+   "q": "Questions such as 'Who are the data owners?', 'Who defines the business glossary?' and 'Who polices privileged users like DBAs?' belong to which ingredient of data governance?",
+   "options": [
+    "Technology: tools and their features",
+    "Process: the data life cycle stages",
+    "Maturity model: the four stages",
+    "People: roles and responsibilities"
+   ],
+   "answer": 3,
+   "explain": "These 'who' questions define roles and responsibilities, the People ingredient. Tools features are covered under Technology.",
+   "explain_vi": "Các câu hỏi 'ai' xác định vai trò, trách nhiệm, tức thành phần Con người.",
+   "src": "slide 1 p.36"
+  },
+  {
+   "id": "intro-037",
+   "set": 7,
+   "level": 2,
+   "q": "In data governance practice, a data steward is best described as:",
+   "options": [
+    "the senior executive who is ultimately accountable for a domain and approves its policies",
+    "the IT administrator who manages servers, storage and backups",
+    "an external auditor who certifies the organization's compliance",
+    "a person responsible for the day-to-day quality and correct use of data in a domain"
+   ],
+   "answer": 3,
+   "explain": "A data steward takes care of data on a daily basis (definitions, quality, correct use). The accountable executive is usually called the data owner; infrastructure work belongs to IT custodians.",
+   "explain_vi": "Data steward chăm sóc dữ liệu hằng ngày (định nghĩa, chất lượng, dùng đúng). Người chịu trách nhiệm sau cùng là data owner; hạ tầng là việc của IT.",
+   "src": "std: DAMA-DMBOK2 (2017), ch.3 Data Governance"
+  },
+  {
+   "id": "intro-038",
+   "set": 8,
+   "level": 2,
+   "q": "In a data governance tool, what does the data catalog provide?",
+   "options": [
+    "Automatic encryption of every column that contains personal or sensitive customer data",
+    "A backup copy of all datasets, kept in a separate location for disaster recovery",
+    "A bird's-eye view of each data entity: its profile, relationships, lineage and glossary terms",
+    "A real-time dashboard of server CPU, memory and disk usage across the data center"
+   ],
+   "answer": 2,
+   "explain": "The catalog gives an overview of each data entity, including its profile, relationships, lineage and business glossary terms. It does not encrypt or back up data.",
+   "explain_vi": "Danh mục dữ liệu cho cái nhìn tổng quan về từng thực thể: hồ sơ, quan hệ, nguồn gốc, thuật ngữ nghiệp vụ.",
+   "src": "slide 1 p.37"
+  },
+  {
+   "id": "intro-039",
+   "set": 9,
+   "level": 1,
+   "q": "Which governance tool feature tracks the origin of each data entity, the changes it went through and its movement within the system?",
+   "options": [
+    "Business glossary",
+    "Data lineage",
+    "Policy management",
+    "Self-service tools"
+   ],
+   "answer": 1,
+   "explain": "Data lineage records where data came from, how it was transformed and where it moved, which helps trace errors. The glossary defines terms; policy management enforces controls.",
+   "explain_vi": "Data lineage ghi nguồn gốc, các biến đổi và đường đi của dữ liệu, giúp lần ra lỗi.",
+   "src": "slide 1 p.38"
+  },
+  {
+   "id": "intro-040",
+   "set": 10,
+   "level": 2,
+   "q": "According to the lecture, what is the starting point of every data governance plan?",
+   "options": [
+    "Buying a governance tool that enforces all policies automatically",
+    "Migrating all data into a single enterprise data warehouse first",
+    "Creating common data definitions and formats in a business glossary",
+    "Running an external compliance audit to find the main weaknesses"
+   ],
+   "answer": 2,
+   "explain": "The slide says the starting point of every governance plan is creating common data definitions and formats; a business glossary keeps terms consistent.",
+   "explain_vi": "Slide nói điểm khởi đầu của mọi kế hoạch quản trị là định nghĩa và định dạng dữ liệu chung, tức từ điển thuật ngữ nghiệp vụ.",
+   "src": "slide 1 p.38"
+  },
+  {
+   "id": "intro-041",
+   "set": 1,
+   "level": 1,
+   "q": "Self-service tools are described as essential for organizations whose data governance goals are aligned toward:",
+   "options": [
+    "the business team",
+    "the database administrators",
+    "external regulators",
+    "hardware vendors"
+   ],
+   "answer": 0,
+   "explain": "Self-service tools give business users intuitive, clutter-free access with reporting and alerting, so they matter when governance targets the business team.",
+   "explain_vi": "Công cụ tự phục vụ cần cho tổ chức mà mục tiêu quản trị hướng về đội nghiệp vụ.",
+   "src": "slide 1 p.37"
+  },
+  {
+   "id": "intro-042",
+   "set": 2,
+   "level": 3,
+   "q": "An auditor asks a bank to show which source systems and transformations produced a number in a regulatory report. Which governance tool capability answers this most directly?",
+   "options": [
+    "Business glossary",
+    "Self-service reporting",
+    "Data lineage automation",
+    "Compatibility with existing systems"
+   ],
+   "answer": 2,
+   "explain": "Lineage traces each value back through its transformations to its sources, exactly what the auditor needs. A glossary defines what the number means but not where it came from.",
+   "explain_vi": "Lineage lần ngược từng giá trị qua các bước biến đổi về nguồn, đúng điều kiểm toán viên cần. Từ điển thuật ngữ chỉ cho biết nghĩa, không cho biết nguồn.",
+   "src": "slide 1 p.38"
+  },
+  {
+   "id": "intro-043",
+   "set": 3,
+   "level": 2,
+   "q": "What does the 'policy management' feature of a data governance tool provide?",
+   "options": [
+    "A catalog of every dataset's profile, relationships and lineage",
+    "Tracking of the lifecycle of each data pipeline and integration job",
+    "Clutter-free reports and alerts that business users can run themselves",
+    "Configuration of policy controls that are then enforced automatically"
+   ],
+   "answer": 3,
+   "explain": "Policy management covers configuring policy controls; once set up they are expected to enforce policies automatically. The other options describe the catalog, metadata management and self-service tools.",
+   "explain_vi": "Quản lý chính sách là cấu hình các kiểm soát, sau đó chúng tự động cưỡng chế chính sách.",
+   "src": "slide 1 p.38"
+  },
+  {
+   "id": "intro-044",
+   "set": 4,
+   "level": 1,
+   "q": "According to the lecture, a governance tool that is 'compliance audit-ready' must:",
+   "options": [
+    "automatically delete personal data after 30 days",
+    "support both external and internal audits",
+    "store all data in an encrypted cloud vault",
+    "replace the organization's existing systems"
+   ],
+   "answer": 1,
+   "explain": "Audit-readiness means the tool must provide for external and internal audits, especially when compliance is a key governance goal.",
+   "explain_vi": "Sẵn sàng kiểm toán nghĩa là công cụ hỗ trợ cả kiểm toán nội bộ và bên ngoài.",
+   "src": "slide 1 p.38"
+  },
+  {
+   "id": "intro-045",
+   "set": 5,
+   "level": 2,
+   "q": "Which tool feature 'encapsulates the data integration application and controls the data lifecycle, tracking each data pipeline'?",
+   "options": [
+    "Data ownership and stewardship",
+    "Business glossary",
+    "Compliance audit-readiness",
+    "Data and metadata management"
+   ],
+   "answer": 3,
+   "explain": "The slide attributes integration, lifecycle control and pipeline tracking to data and metadata management. Ownership and stewardship capabilities help owners and stewards do their jobs.",
+   "explain_vi": "Slide gán việc bao gói ứng dụng tích hợp, kiểm soát vòng đời và theo dõi pipeline cho quản lý dữ liệu và metadata.",
+   "src": "slide 1 p.37"
+  },
+  {
+   "id": "intro-046",
+   "set": 6,
+   "level": 2,
+   "q": "Why should a data governance tool offer 'compatibility with existing systems'?",
+   "options": [
+    "It must replace legacy systems so that governance starts from a clean slate",
+    "It must run on the same hardware vendor as the data warehouse",
+    "It must be flexible and customizable to fit the organization's current systems",
+    "It must export all data in a single proprietary format"
+   ],
+   "answer": 2,
+   "explain": "The lecture says the chosen tool must be flexible and customizable so it works with what the organization already runs.",
+   "explain_vi": "Công cụ phải linh hoạt, tuỳ biến được để chạy cùng các hệ thống sẵn có.",
+   "src": "slide 1 p.38"
+  },
+  {
+   "id": "intro-047",
+   "set": 7,
+   "level": 1,
+   "q": "Which sequence lists the stages of the data governance maturity model in the lecture, from least to most mature?",
+   "options": [
+    "Reactive, Undisciplined, Governed, Proactive",
+    "Initial, Managed, Defined, Optimizing",
+    "Undisciplined, Reactive, Proactive, Governed",
+    "Undisciplined, Proactive, Reactive, Governed"
+   ],
+   "answer": 2,
+   "explain": "The model goes Undisciplined, Reactive, Proactive, Governed. 'Initial, Managed, Defined...' resembles the CMMI scale, which is not the model in the lecture.",
+   "explain_vi": "Mô hình: Undisciplined → Reactive → Proactive → Governed. 'Initial, Managed…' là thang kiểu CMMI, không phải mô hình trong bài.",
+   "src": "slide 1 p.41"
+  },
+  {
+   "id": "intro-048",
+   "set": 8,
+   "level": 1,
+   "q": "'Think locally, act locally' characterizes which maturity stage?",
+   "options": [
+    "Reactive",
+    "Proactive",
+    "Governed",
+    "Undisciplined"
+   ],
+   "answer": 3,
+   "explain": "Undisciplined organizations think and act locally, with few data rules and redundant data. Reactive is 'think globally, act locally'.",
+   "explain_vi": "Tổ chức Undisciplined nghĩ cục bộ, làm cục bộ. Reactive là nghĩ toàn cục, làm cục bộ.",
+   "src": "slide 1 p.42"
+  },
+  {
+   "id": "intro-049",
+   "set": 9,
+   "level": 1,
+   "q": "Which motto describes a Reactive organization in the maturity model?",
+   "options": [
+    "Think locally, act locally",
+    "Think globally, act collectively",
+    "Think globally, act locally",
+    "Think globally, act globally"
+   ],
+   "answer": 2,
+   "explain": "Reactive: think globally, act locally. Undisciplined: locally/locally; Proactive: globally/collectively; Governed: globally/globally.",
+   "explain_vi": "Reactive: nghĩ toàn cục, làm cục bộ. Proactive: làm tập thể; Governed: làm toàn cục.",
+   "src": "slide 1 p.43"
+  },
+  {
+   "id": "intro-050",
+   "set": 10,
+   "level": 3,
+   "q": "An organization runs a data warehouse, ERP and CRM, but its data sits in silos with many views of what should be the same data, and problems are noticed only after a crisis. Which maturity stage is it in?",
+   "options": [
+    "Undisciplined",
+    "Reactive",
+    "Proactive",
+    "Governed"
+   ],
+   "answer": 1,
+   "explain": "Having DW/ERP/CRM with limited data quality, siloed views and crisis-driven awareness matches the Reactive stage. Undisciplined organizations have only tactical applications.",
+   "explain_vi": "Có DW, ERP, CRM nhưng dữ liệu rời rạc, chỉ biết vấn đề khi khủng hoảng: giai đoạn Reactive.",
+   "src": "slide 1 p.43"
+  },
+  {
+   "id": "intro-051",
+   "set": 1,
+   "level": 2,
+   "q": "Which technology adoption is characteristic of a Proactive organization?",
+   "options": [
+    "Tactical applications such as sales force automation, with localized data management",
+    "Customer and product MDM, enterprise-wide data definitions, SOA",
+    "Data warehouse, ERP, CRM and data integration tools, with limited data quality",
+    "Business process automation under a unified data governance strategy"
+   ],
+   "answer": 1,
+   "explain": "Proactive organizations adopt customer and product master data management, enterprise-wide definitions and SOA. Tactical apps are Undisciplined, DW/ERP/CRM are Reactive, business process automation is Governed.",
+   "explain_vi": "Proactive dùng MDM khách hàng, MDM sản phẩm, định nghĩa toàn doanh nghiệp, SOA. Ứng dụng chiến thuật là Undisciplined; DW/ERP/CRM là Reactive; tự động hoá quy trình là Governed.",
+   "src": "slide 1 p.44"
+  },
+  {
+   "id": "intro-052",
+   "set": 2,
+   "level": 2,
+   "q": "Which statement describes a Governed organization?",
+   "options": [
+    "It becomes aware of data problems only after a crisis occurs",
+    "Its projects are IT-driven, and its data is duplicated and inconsistent",
+    "It incorporates external data without fear of corrupting its internal data",
+    "Line of business influences IT projects, with little cross-functional collaboration"
+   ],
+   "answer": 2,
+   "explain": "Governed organizations have a unified strategy and are comfortable incorporating external data. Crisis awareness and line-of-business influence are Reactive; IT-driven duplicate data is Undisciplined.",
+   "explain_vi": "Governed tự tin đưa dữ liệu ngoài vào mà không sợ hỏng dữ liệu nội bộ. Các mô tả khác thuộc Reactive hoặc Undisciplined.",
+   "src": "slide 1 p.45"
+  },
+  {
+   "id": "intro-053",
+   "set": 3,
+   "level": 2,
+   "q": "According to the lecture, which stage is characterized by 'executives who view data as a strategic asset' and 'IT and business groups collaborate'?",
+   "options": [
+    "Proactive",
+    "Reactive",
+    "Undisciplined",
+    "Governed"
+   ],
+   "answer": 0,
+   "explain": "These are listed for the Proactive stage. Governed adds a unified governance strategy, executive sponsorship and business-driven IT projects.",
+   "explain_vi": "Hai đặc điểm này nằm ở giai đoạn Proactive. Governed có thêm chiến lược quản trị thống nhất và nghiệp vụ dẫn dắt IT.",
+   "src": "slide 1 p.44"
+  },
+  {
+   "id": "intro-054",
+   "set": 4,
+   "level": 3,
+   "q": "In a company, each department keeps its own spreadsheets and tactical applications with redundant customer data; there are few defined data rules, almost no executive oversight, and projects are driven by IT. Which maturity stage fits best?",
+   "options": [
+    "Undisciplined",
+    "Reactive",
+    "Proactive",
+    "Governed"
+   ],
+   "answer": 0,
+   "explain": "Few rules, redundant data, little executive oversight and IT-driven projects are the Undisciplined profile, a 'disaster waiting to happen'.",
+   "explain_vi": "Ít luật, dữ liệu trùng, gần như không có lãnh đạo giám sát, IT tự làm: giai đoạn Undisciplined.",
+   "src": "slide 1 p.42"
+  },
+  {
+   "id": "intro-055",
+   "set": 5,
+   "level": 1,
+   "q": "In the Governed stage, what drives IT projects?",
+   "options": [
+    "IT department priorities",
+    "Individual lines of business acting alone",
+    "Findings from regulators' audits",
+    "Business requirements"
+   ],
+   "answer": 3,
+   "explain": "Governed organizations let business requirements drive IT projects. IT-driven projects are Undisciplined; line-of-business influence is Reactive.",
+   "explain_vi": "Ở Governed, yêu cầu nghiệp vụ dẫn dắt dự án IT. IT tự dẫn là Undisciplined; từng mảng kinh doanh tác động là Reactive.",
+   "src": "slide 1 p.45"
+  },
+  {
+   "id": "intro-056",
+   "set": 6,
+   "level": 2,
+   "q": "Which business capability is listed for an Undisciplined organization?",
+   "options": [
+    "Repeatable, automated business processes",
+    "Inability to adapt to business changes",
+    "Enterprise view of certain domains",
+    "Personalized customer relationships"
+   ],
+   "answer": 1,
+   "explain": "Undisciplined organizations have IT-driven projects, duplicate and inconsistent data and cannot adapt to business change. The other capabilities belong to Proactive or Governed stages.",
+   "explain_vi": "Undisciplined không thích ứng được với thay đổi nghiệp vụ. Các năng lực khác thuộc Proactive hoặc Governed.",
+   "src": "slide 1 p.42"
+  },
+  {
+   "id": "intro-057",
+   "set": 7,
+   "level": 2,
+   "q": "Which cost problem does the lecture highlight for the Reactive stage?",
+   "options": [
+    "High licensing cost of master data management",
+    "High cost of buying external data",
+    "High cost to maintain multiple applications",
+    "High cost of audit logging"
+   ],
+   "answer": 2,
+   "explain": "Reactive organizations have little cross-functional collaboration and a high cost to maintain multiple applications holding overlapping data.",
+   "explain_vi": "Reactive tốn kém vì phải duy trì nhiều ứng dụng giữ dữ liệu chồng chéo.",
+   "src": "slide 1 p.43"
+  },
+  {
+   "id": "intro-058",
+   "set": 8,
+   "level": 1,
+   "q": "Which is the correct order of the data life cycle stages in the lecture?",
+   "options": [
+    "Plan, Collect, Assure, Describe, Preserve, Discover, Integrate, Analyze",
+    "Collect, Plan, Describe, Assure, Preserve, Integrate, Discover, Analyze",
+    "Plan, Collect, Describe, Assure, Discover, Preserve, Analyze, Integrate",
+    "Plan, Assure, Collect, Describe, Integrate, Preserve, Discover, Analyze"
+   ],
+   "answer": 0,
+   "explain": "The cycle is Plan, Collect, Assure, Describe, Preserve, Discover, Integrate, Analyze (the DataONE data life cycle).",
+   "explain_vi": "Vòng đời: Plan, Collect, Assure, Describe, Preserve, Discover, Integrate, Analyze.",
+   "src": "slide 1 p.47"
+  },
+  {
+   "id": "intro-059",
+   "set": 9,
+   "level": 1,
+   "q": "Which of the following is NOT a stage of the data life cycle presented in the lecture?",
+   "options": [
+    "Visualize",
+    "Assure",
+    "Preserve",
+    "Discover"
+   ],
+   "answer": 0,
+   "explain": "The eight stages are Plan, Collect, Assure, Describe, Preserve, Discover, Integrate, Analyze. Visualize is not one of them.",
+   "explain_vi": "Tám bước không có Visualize.",
+   "src": "slide 1 p.47"
+  },
+  {
+   "id": "intro-060",
+   "set": 10,
+   "level": 1,
+   "q": "According to the lecture, which item of the Plan stage is 'most of the time overlooked'?",
+   "options": [
+    "Data formats and standards",
+    "Budget",
+    "Policies for sharing and reuse",
+    "Collection methods"
+   ],
+   "answer": 1,
+   "explain": "The planning slide explicitly notes that the budget is most of the time overlooked.",
+   "explain_vi": "Slide Plan ghi rõ ngân sách thường bị bỏ quên.",
+   "src": "slide 1 p.48"
+  },
+  {
+   "id": "intro-061",
+   "set": 1,
+   "level": 1,
+   "q": "What is the output of the Plan stage of the data life cycle?",
+   "options": [
+    "A cleaned dataset",
+    "A metadata record in a public catalog",
+    "A backup copy of the raw data",
+    "A formal document"
+   ],
+   "answer": 3,
+   "explain": "Planning produces a formal document (a data management plan) describing what data, methods, formats, use, sharing and budget.",
+   "explain_vi": "Bước Plan cho ra một tài liệu chính thức (kế hoạch quản lý dữ liệu).",
+   "src": "slide 1 p.48"
+  },
+  {
+   "id": "intro-062",
+   "set": 2,
+   "level": 2,
+   "q": "Using standard data entry forms and pre-specifying formats and units are strategies of which life cycle stage?",
+   "options": [
+    "Collect",
+    "Describe",
+    "Assure",
+    "Plan"
+   ],
+   "answer": 2,
+   "explain": "Assure covers strategies for preventing errors from entering datasets, such as standard entry forms and pre-specified formats and units.",
+   "explain_vi": "Assure gồm các cách ngăn lỗi lọt vào dữ liệu như biểu mẫu chuẩn, định sẵn định dạng và đơn vị.",
+   "src": "slide 1 p.50"
+  },
+  {
+   "id": "intro-063",
+   "set": 3,
+   "level": 3,
+   "q": "A field team configures automatic checks that flag any temperature reading outside -50 to 60 degrees Celsius as soon as it arrives. Which life cycle stage does this belong to?",
+   "options": [
+    "Collect",
+    "Preserve",
+    "Assure",
+    "Analyze"
+   ],
+   "answer": 2,
+   "explain": "Automated range checks on sensor data are a quality-assurance activity listed under Assure.",
+   "explain_vi": "Kiểm tra khoảng giá trị tự động cho dữ liệu cảm biến là việc bảo đảm chất lượng, thuộc Assure.",
+   "src": "slide 1 p.50"
+  },
+  {
+   "id": "intro-064",
+   "set": 4,
+   "level": 2,
+   "q": "Documenting instruments, methods, units, files, and temporal and spatial details as metadata belongs to which stage?",
+   "options": [
+    "Describe",
+    "Discover",
+    "Assure",
+    "Preserve"
+   ],
+   "answer": 0,
+   "explain": "Describe is about metadata and documentation: what is critical to know about the data, its instruments, methods, units and coverage.",
+   "explain_vi": "Describe là ghi metadata và tài liệu: thiết bị, phương pháp, đơn vị, phạm vi thời gian, không gian.",
+   "src": "slide 1 p.51"
+  },
+  {
+   "id": "intro-065",
+   "set": 5,
+   "level": 2,
+   "q": "Questions such as 'What will be preserved, where, with what backup and version control?' belong to which stage?",
+   "options": [
+    "Describe",
+    "Plan",
+    "Discover",
+    "Preserve"
+   ],
+   "answer": 3,
+   "explain": "The Preserve stage asks how, what and where data will be preserved, with backup, version control and access policies.",
+   "explain_vi": "Preserve hỏi giữ gì, ở đâu, sao lưu và quản lý phiên bản thế nào.",
+   "src": "slide 1 p.52"
+  },
+  {
+   "id": "intro-066",
+   "set": 6,
+   "level": 2,
+   "q": "According to the lecture, why are most data not easily discoverable?",
+   "options": [
+    "They are encapsulated in databases or files whose formats web indexing cannot handle",
+    "They are routinely deleted after the analysis is finished in order to save storage space",
+    "Data protection regulations forbid publishing any metadata that describes them",
+    "They are kept only on paper in laboratory notebooks and are never digitized"
+   ],
+   "answer": 0,
+   "explain": "The Discover slide says data are hidden inside databases or files in formats incompatible with web indexing technologies.",
+   "explain_vi": "Dữ liệu nằm kín trong CSDL hay file với định dạng mà công cụ đánh chỉ mục web không đọc được.",
+   "src": "slide 1 p.53"
+  },
+  {
+   "id": "intro-067",
+   "set": 7,
+   "level": 2,
+   "q": "Which condition does the lecture give for effective data discovery?",
+   "options": [
+    "Storing every dataset in one simple file format, such as CSV, so any tool can open it",
+    "Highly curated data, well described by structured metadata that follows standards",
+    "Collecting data at the highest possible frequency so that nothing is ever missed",
+    "Restricting access to the data owner so that the data cannot be misused"
+   ],
+   "answer": 1,
+   "explain": "Effective discovery needs highly curated data, well described via structured metadata, plus standards for data and metadata formats.",
+   "explain_vi": "Muốn tìm được dữ liệu cần dữ liệu được tuyển chọn kỹ, mô tả bằng metadata có cấu trúc, theo chuẩn.",
+   "src": "slide 1 p.53"
+  },
+  {
+   "id": "intro-068",
+   "set": 8,
+   "level": 1,
+   "q": "Combining data from different sources to create a unifying view and overcome heterogeneity is which stage?",
+   "options": [
+    "Analyze",
+    "Integrate",
+    "Discover",
+    "Collect"
+   ],
+   "answer": 1,
+   "explain": "Integration combines sources into a unified view and overcomes heterogeneity; analysis then extracts insight.",
+   "explain_vi": "Integrate gộp nhiều nguồn thành một góc nhìn thống nhất, vượt qua sự không đồng nhất.",
+   "src": "slide 1 p.54"
+  },
+  {
+   "id": "intro-069",
+   "set": 9,
+   "level": 3,
+   "q": "A researcher transcribes handwritten field notebooks into a spreadsheet. In the data life cycle of the lecture, this activity belongs to:",
+   "options": [
+    "Describe",
+    "Assure",
+    "Preserve",
+    "Collect"
+   ],
+   "answer": 3,
+   "explain": "The Collect slide states that data collection includes data entry, such as transcribing notebooks into digital form.",
+   "explain_vi": "Slide Collect nói thu thập gồm cả nhập liệu, như chép sổ tay sang dạng số.",
+   "src": "slide 1 p.49"
+  },
+  {
+   "id": "intro-070",
+   "set": 10,
+   "level": 3,
+   "q": "Before taking any measurement, a team decides which sensors to use, which file formats and standards apply, and how the data will be shared. Which stage are they in?",
+   "options": [
+    "Collect",
+    "Plan",
+    "Describe",
+    "Discover"
+   ],
+   "answer": 1,
+   "explain": "Deciding methods, formats and sharing before collecting is planning: 'consider data management before you collect data'.",
+   "explain_vi": "Quyết định phương pháp, định dạng, cách chia sẻ trước khi thu là bước Plan.",
+   "src": "slide 1 p.48"
+  },
+  {
+   "id": "intro-071",
+   "set": 1,
+   "level": 1,
+   "q": "According to the lecture's takeaways, data governance is more about:",
+   "options": [
+    "people than data",
+    "software than people",
+    "storage than processing",
+    "regulation than value"
+   ],
+   "answer": 0,
+   "explain": "The first takeaway is that data governance is more about people than data.",
+   "explain_vi": "Ý chính đầu tiên: quản trị dữ liệu là chuyện con người hơn là dữ liệu.",
+   "src": "slide 1 p.55"
+  },
+  {
+   "id": "intro-072",
+   "set": 2,
+   "level": 2,
+   "q": "Which statement reflects the lecture's view of software in data governance?",
+   "options": [
+    "Software can help, but it will not fix broken processes or organizations",
+    "Buying the right governance tool is enough to reach the Governed stage",
+    "Good software makes written process documents unnecessary",
+    "Governance should start with tools and add people later"
+   ],
+   "answer": 0,
+   "explain": "The takeaway says software helps but won't fix broken processes or organizations; process, written documents and leadership support are essential.",
+   "explain_vi": "Phần mềm giúp được nhưng không sửa được quy trình hay tổ chức hỏng; quy trình, tài liệu và lãnh đạo mới là cốt lõi.",
+   "src": "slide 1 p.55"
+  },
+  {
+   "id": "intro-073",
+   "set": 3,
+   "level": 1,
+   "q": "The lecture concludes: 'Starting data governance is hard work; ______ is harder.'",
+   "options": [
+    "funding it",
+    "sustaining it",
+    "automating it",
+    "auditing it"
+   ],
+   "answer": 1,
+   "explain": "The final takeaway: starting data governance is hard work; sustaining it is harder.",
+   "explain_vi": "Bắt đầu quản trị dữ liệu đã khó, duy trì còn khó hơn.",
+   "src": "slide 1 p.55"
+  },
+  {
+   "id": "intro-074",
+   "set": 4,
+   "level": 2,
+   "q": "Big data was first characterized by three V's (volume, velocity, variety). Which two V's complete the 5 V's used in the lecture?",
+   "options": [
+    "Visualization and validity",
+    "Variability and volatility",
+    "Vulnerability and visibility",
+    "Veracity and value"
+   ],
+   "answer": 3,
+   "explain": "Laney's original 3 V's were volume, velocity and variety; the 5 V model adds veracity (trustworthiness) and value.",
+   "explain_vi": "3V gốc của Laney là volume, velocity, variety; mô hình 5V thêm veracity và value.",
+   "src": "slide 1 p.16; std: Laney, 3-D Data Management, META Group 2001"
+  },
+  {
+   "id": "intro-075",
+   "set": 5,
+   "level": 3,
+   "q": "A hospital must keep patient records for 10 years and then delete them, and must be able to show who accessed each record. Which regulatory specifics from the lecture are involved?",
+   "options": [
+    "Fine-grained access control, and data lineage",
+    "Sensitive data classes, and self-service tools",
+    "Data masking, and a business glossary",
+    "Data retention and deletion, and audit logging"
+   ],
+   "answer": 3,
+   "explain": "Keeping then deleting records is retention and deletion; proving who accessed records requires audit logging. Lineage and glossaries are governance tool features, not the regulatory specifics in question.",
+   "explain_vi": "Giữ rồi xoá là lưu giữ và xoá dữ liệu; chứng minh ai đã truy cập cần nhật ký kiểm toán.",
+   "src": "slide 1 p.33"
+  },
+  {
+   "id": "intro-076",
+   "set": 6,
+   "level": 1,
+   "q": "The lecture notes that people now have a digital interaction roughly once every:",
+   "options": [
+    "18 minutes",
+    "1.8 seconds",
+    "18 seconds",
+    "3 minutes"
+   ],
+   "answer": 2,
+   "explain": "The slide 'More kinds of data are collected' cites one digital interaction every eighteen seconds per connected person.",
+   "explain_vi": "Slide nêu cứ 18 giây mỗi người có một tương tác số.",
+   "src": "slide 1 p.11"
+  },
+  {
+   "id": "intro-077",
+   "set": 7,
+   "level": 3,
+   "q": "Classifying columns such as health status or national ID numbers so that stricter rules apply to them corresponds to which regulatory specific?",
+   "options": [
+    "Audit logging",
+    "Sensitive data classes",
+    "Data retention and deletion",
+    "Data lineage"
+   ],
+   "answer": 1,
+   "explain": "Regulations often define sensitive data classes that require stronger protection; the slide lists this alongside access control, retention/deletion and audit logging.",
+   "explain_vi": "Quy định thường đặt ra các lớp dữ liệu nhạy cảm cần bảo vệ chặt hơn.",
+   "src": "slide 1 p.33"
+  },
+  {
+   "id": "intro-078",
+   "set": 8,
+   "level": 3,
+   "q": "Sales reports from two departments show different revenue totals for the same quarter because each defines 'active customer' differently. Which governance tool feature most directly addresses this?",
+   "options": [
+    "Data lineage automation across all pipelines",
+    "Business glossary with common definitions",
+    "Compliance audit-readiness for all audits",
+    "Self-service tools with reporting and alerting"
+   ],
+   "answer": 1,
+   "explain": "The root cause is inconsistent definitions; a business glossary establishes one agreed definition of each term. Lineage would show the data flow but not settle the definition.",
+   "explain_vi": "Gốc vấn đề là định nghĩa không thống nhất; từ điển thuật ngữ nghiệp vụ chốt một định nghĩa chung.",
+   "src": "slide 1 p.38"
+  },
+  {
+   "id": "intro-079",
+   "set": 9,
+   "level": 2,
+   "q": "Which statement best distinguishes data governance from data management?",
+   "options": [
+    "Governance decides who may do what with data and by which rules; management does the technical work",
+    "Governance stores and backs up the data; management decides the policies and decision rights",
+    "Governance applies only to personal data; management applies to every other kind of data",
+    "Governance is a one-time project at the start; management is the ongoing activity afterwards"
+   ],
+   "answer": 0,
+   "explain": "Governance sets rules and decision rights; management is its technical implementation. Governance is ongoing too, as the takeaway on sustaining it shows.",
+   "explain_vi": "Quản trị đặt luật và quyền quyết định; quản lý thực thi kỹ thuật. Quản trị cũng là việc lâu dài.",
+   "src": "slide 1 p.21"
+  },
+  {
+   "id": "intro-080",
+   "set": 10,
+   "level": 3,
+   "q": "Company A has 2 million customers and Company B has 1.5 million; 400,000 people are customers of both. How many unique customers does the merged company have?",
+   "options": [
+    "3.5 million",
+    "3.9 million",
+    "3.1 million",
+    "2.7 million"
+   ],
+   "answer": 2,
+   "explain": "Unique customers = 2.0 + 1.5 - 0.4 = 3.1 million. Simply adding gives 3.5 million, the overstatement the lecture warns about in mergers.",
+   "explain_vi": "Số khách duy nhất = 2,0 + 1,5 − 0,4 = 3,1 triệu. Cộng thẳng ra 3,5 triệu là lỗi đếm trùng mà slide cảnh báo.",
+   "src": "slide 1 p.32"
   }
  ]
 }

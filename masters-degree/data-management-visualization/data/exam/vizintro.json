@@ -6,50 +6,1282 @@
   {
    "id": "vizintro-001",
    "set": 1,
-   "level": 2,
-   "q": "The main purpose of data visualization is to:",
+   "level": 1,
+   "q": "Which statement best captures the basic definition of visualization given in the lecture?",
    "options": [
-    "Decorate reports",
-    "Communicate or explore data through visual forms",
-    "Replace statistics",
-    "Store data"
+    "A statistical procedure that replaces raw data with a small set of summary numbers such as the mean",
+    "A storage format that compresses tabular data into images to save disk space",
+    "A visual representation of data and information that uses graphical elements to convey meaning",
+    "A database technique for indexing information so that queries run faster"
    ],
-   "answer": 1,
-   "explain": "Visualization supports exploration and communication.",
-   "explain_vi": "Trực quan hoá để khám phá và truyền đạt dữ liệu.",
-   "src": "std: sample data"
+   "answer": 2,
+   "explain": "The lecture defines visualization as the visual representation of data and information using graphical elements to convey meaning. Summary statistics, storage formats and indexing are not visualization.",
+   "explain_vi": "Bài giảng định nghĩa trực quan hoá là biểu diễn dữ liệu và thông tin bằng hình ảnh, dùng các phần tử đồ hoạ để truyền đạt ý nghĩa.",
+   "src": "slide 6 p.3"
   },
   {
    "id": "vizintro-002",
    "set": 2,
-   "level": 3,
-   "q": "Anscombe's quartet shows that:",
+   "level": 2,
+   "q": "Bertin (1967) described visualization as \"finding the artificial memory that best supports our natural means of perception.\" What design idea follows from this definition?",
    "options": [
-    "Datasets with identical statistics can look very different",
-    "Mean is always enough",
-    "Scatter plots are misleading",
-    "Outliers never matter"
+    "Graphics should be generated automatically without considering the viewer or the task",
+    "Graphics should store as many exact numbers as possible on the page",
+    "Graphics should avoid relying on human perception and use text instead",
+    "Graphics should be crafted to match how humans naturally perceive and process information"
    ],
-   "answer": 0,
-   "explain": "Four datasets share summary statistics but differ visually.",
-   "explain_vi": "Cùng thống kê nhưng hình khác hẳn.",
-   "src": "std: sample data"
+   "answer": 3,
+   "explain": "Bertin's 'artificial memory' must suit our natural perception, so designs should align with how people perceive. The other options ignore or contradict the perceptual focus.",
+   "explain_vi": "Định nghĩa của Bertin nhấn mạnh: thiết kế hình ảnh phải khớp với cách con người tri giác tự nhiên.",
+   "src": "slide 6 p.4"
   },
   {
    "id": "vizintro-003",
    "set": 3,
    "level": 1,
-   "q": "Which is generally best for showing a trend over time?",
+   "q": "Card, Mackinlay and Shneiderman (1999) define visualization as the use of visual representations of data to do what?",
    "options": [
-    "Pie chart",
-    "Line chart",
-    "Treemap",
-    "Word cloud"
+    "Replace statistical testing",
+    "Compress large datasets",
+    "Store records permanently",
+    "Amplify cognition"
+   ],
+   "answer": 3,
+   "explain": "Their often-quoted definition is 'the use of computer-supported, interactive, visual representations of data to amplify cognition'.",
+   "explain_vi": "Card, Mackinlay và Shneiderman (1999): trực quan hoá là dùng biểu diễn thị giác của dữ liệu để khuếch đại nhận thức (amplify cognition).",
+   "src": "slide 6 p.4"
+  },
+  {
+   "id": "vizintro-004",
+   "set": 4,
+   "level": 1,
+   "q": "Matejka and Fitzmaurice (2017) extended Anscombe's idea by creating which kind of datasets?",
+   "options": [
+    "Datasets taken from real census records to test regression models",
+    "Datasets with identical scatterplots but very different means",
+    "Many visually distinct datasets with the same summary statistics",
+    "Datasets with so many dimensions that they cannot be plotted"
+   ],
+   "answer": 2,
+   "explain": "Their 'Same Stats, Different Graphs' work (the Datasaurus Dozen) produced many distinct shapes, even a dinosaur, that share the same means, standard deviations and correlation.",
+   "explain_vi": "Matejka & Fitzmaurice (2017) tạo nhiều tập dữ liệu hình dạng khác nhau (có cả hình khủng long) nhưng cùng thống kê tóm tắt.",
+   "src": "slide 6 p.9"
+  },
+  {
+   "id": "vizintro-005",
+   "set": 5,
+   "level": 2,
+   "q": "Which reason for using visualization is given in the lecture?",
+   "options": [
+    "Charts remove the need to check data quality before any analysis begins",
+    "Much of the brain's cortex handles vision, so patterns and outliers are spotted fast",
+    "Humans remember text better than images, so charts must replace all text",
+    "Visual displays are always more precise than reading exact numbers in a table"
    ],
    "answer": 1,
-   "explain": "Lines show change over a continuous axis.",
-   "explain_vi": "Đường thể hiện xu hướng theo thời gian.",
-   "src": "std: sample data"
+   "explain": "The lecture argues that much of the cortex is dedicated to vision, so patterns, trends and outliers can be seen almost instantly. Charts are not always more precise than tables, and they do not replace data cleaning.",
+   "explain_vi": "Lý do: phần lớn vỏ não dành cho xử lý thị giác nên ta thấy mẫu, xu hướng, điểm ngoại lai rất nhanh.",
+   "src": "slide 6 p.3"
+  },
+  {
+   "id": "vizintro-006",
+   "set": 6,
+   "level": 3,
+   "q": "A manager receives a report stating mean, standard deviation and correlation for 12 regional sales datasets, all nearly equal, and concludes the regions behave alike. What is the best advice?",
+   "options": [
+    "Accept the conclusion, since equal statistics imply equal underlying distributions",
+    "Plot each dataset, because identical statistics can hide very different patterns",
+    "Remove outliers first so the statistics become identical",
+    "Compute more decimal places of the same statistics to find differences"
+   ],
+   "answer": 1,
+   "explain": "Anscombe's quartet and the Datasaurus Dozen show that equal summary statistics do not imply similar data; visual inspection is needed.",
+   "explain_vi": "Thống kê giống nhau không có nghĩa dữ liệu giống nhau (Anscombe, Datasaurus); phải vẽ ra xem.",
+   "src": "slide 6 p.6"
+  },
+  {
+   "id": "vizintro-007",
+   "set": 7,
+   "level": 1,
+   "q": "In Anscombe's quartet, the four datasets share which of the following?",
+   "options": [
+    "The same number of outliers in each dataset",
+    "Identical x values in every dataset but very different regression lines",
+    "Identical scatterplot shapes but different means",
+    "Nearly identical means, variances, correlation and regression line"
+   ],
+   "answer": 3,
+   "explain": "All four sets have mean x = 9, mean y = 7.5, nearly equal variances, r about 0.82 and the line y = 3 + 0.5x, yet their scatterplots look completely different.",
+   "explain_vi": "Bốn tập của Anscombe có trung bình, phương sai, tương quan và đường hồi quy gần như giống hệt nhau, nhưng đồ thị khác hẳn.",
+   "src": "slide 6 p.6"
+  },
+  {
+   "id": "vizintro-008",
+   "set": 8,
+   "level": 1,
+   "q": "Who defined visualization as \"the transformation of the symbolic into the geometric\"?",
+   "options": [
+    "Tufte (1983)",
+    "McCormick et al. (1987)",
+    "Card, Mackinlay and Shneiderman (1999)",
+    "Bertin (1967)"
+   ],
+   "answer": 1,
+   "explain": "The phrase comes from the 1987 NSF report by McCormick, DeFanti and Brown. Bertin's definition is about the 'artificial memory', and Card et al. speak of 'amplifying cognition'.",
+   "explain_vi": "Câu \"biến cái ký hiệu thành cái hình học\" là của McCormick và cộng sự (1987).",
+   "src": "slide 6 p.4"
+  },
+  {
+   "id": "vizintro-009",
+   "set": 9,
+   "level": 1,
+   "q": "In Anscombe's quartet, what is the common linear regression line of the four datasets?",
+   "options": [
+    "y = 0.5 + 3x",
+    "y = 3 + 0.5x",
+    "y = 7.5 + 0.9x",
+    "y = 9 + 0.5x"
+   ],
+   "answer": 1,
+   "explain": "Each of the four datasets fits y = 3.00 + 0.500x with R squared about 0.67.",
+   "explain_vi": "Đường hồi quy chung của bốn tập Anscombe là y = 3 + 0.5x.",
+   "src": "slide 6 p.6"
+  },
+  {
+   "id": "vizintro-010",
+   "set": 10,
+   "level": 2,
+   "q": "What lesson did Anscombe (1973) draw from his quartet?",
+   "options": [
+    "Both calculations and graphs should be studied; each adds to understanding",
+    "Graphs become unnecessary once the regression line has been computed",
+    "Only datasets with more than 100 points are worth plotting at all",
+    "Summary statistics are useless and should always be replaced by graphs"
+   ],
+   "answer": 0,
+   "explain": "Anscombe concluded that one should 'make both calculations and graphs'. He did not reject statistics; he showed that statistics alone can hide very different structures.",
+   "explain_vi": "Anscombe kết luận: cần cả tính toán lẫn vẽ đồ thị; mỗi thứ góp một phần vào hiểu biết.",
+   "src": "slide 6 p.8"
+  },
+  {
+   "id": "vizintro-011",
+   "set": 1,
+   "level": 3,
+   "q": "An analyst reports only r = 0.82 and the fitted line for a dataset. A plot shows the points lie on a smooth curve that bends downward. Which Anscombe dataset does this situation resemble, and what does it show?",
+   "options": [
+    "Dataset I: a noisy linear relation that the linear fit already describes well",
+    "Dataset II: a non-linear relation that a linear fit and r misrepresent",
+    "Dataset IV: a constant x with one influential point",
+    "Dataset III: a perfect line distorted by one outlier"
+   ],
+   "answer": 1,
+   "explain": "Anscombe's dataset II is a smooth curve (roughly parabolic); the linear model and r give the same numbers as the others but miss the curvature.",
+   "explain_vi": "Tập II của Anscombe là đường cong; hồi quy tuyến tính và r cho cùng con số nhưng che mất độ cong.",
+   "src": "slide 6 p.7"
+  },
+  {
+   "id": "vizintro-012",
+   "set": 2,
+   "level": 2,
+   "q": "In Anscombe's dataset III, the points lie almost exactly on a line except for one point. What does this illustrate?",
+   "options": [
+    "Correlation is unaffected by outliers when the other points are linear",
+    "Linear regression automatically ignores extreme values in the data",
+    "A single outlier can noticeably shift the fitted line and correlation",
+    "The dataset has no linear relationship between x and y at all"
+   ],
+   "answer": 2,
+   "explain": "In dataset III, one outlier pulls the regression line away from the tight linear trend the other points follow; statistics alone do not reveal it.",
+   "explain_vi": "Tập III: một điểm ngoại lai đủ làm lệch đường hồi quy và hệ số tương quan.",
+   "src": "slide 6 p.7"
+  },
+  {
+   "id": "vizintro-013",
+   "set": 3,
+   "level": 3,
+   "q": "One of Anscombe's datasets has ten points with x = 8 and a single point at x = 19. What does plotting it reveal that the summary statistics hide?",
+   "options": [
+    "The data contain two clearly separated clusters of similar size",
+    "The variance of x is zero, so no regression line can be fitted",
+    "A single high-leverage point creates the apparent linear relationship",
+    "The data follow a perfect quadratic curve with no scatter"
+   ],
+   "answer": 2,
+   "explain": "In dataset IV, x is constant except for one point; that single influential point produces the correlation and slope. A plot shows this immediately, while r and the regression line do not.",
+   "explain_vi": "Tập IV: mọi x bằng 8 trừ một điểm x = 19; chính điểm đòn bẩy này tạo ra quan hệ tuyến tính giả.",
+   "src": "slide 6 p.7"
+  },
+  {
+   "id": "vizintro-014",
+   "set": 4,
+   "level": 3,
+   "q": "A team wants to show how employees are connected through email exchanges inside a company. Which field does this task belong to?",
+   "options": [
+    "Information visualization, because the network has no inherent spatial positions",
+    "Scientific visualization, because networks always require 3D rendering",
+    "Scientific visualization, because emails travel through the network as physical electrical signals",
+    "Neither field, because relational network data cannot be visualized"
+   ],
+   "answer": 0,
+   "explain": "A social network is abstract relational data; its node positions must be designed (for example by a layout algorithm). That is information visualization.",
+   "explain_vi": "Mạng email là dữ liệu trừu tượng, không có vị trí không gian sẵn, nên thuộc trực quan hoá thông tin.",
+   "src": "slide 6 p.12"
+  },
+  {
+   "id": "vizintro-015",
+   "set": 5,
+   "level": 2,
+   "q": "According to the lecture, what is the main purpose of data visualization as a field?",
+   "options": [
+    "Replace dashboards with written reports",
+    "Simulate physical processes such as fluid flow around objects",
+    "Store structured datasets in a compressed form",
+    "Uncover patterns, trends and insights for decision-making"
+   ],
+   "answer": 3,
+   "explain": "The lecture states that data visualization represents structured datasets to uncover patterns, trends and insights for decisions, with charts, graphs and dashboards as examples.",
+   "explain_vi": "Mục đích của data visualization: khám phá mẫu, xu hướng, insight để ra quyết định.",
+   "src": "slide 6 p.10"
+  },
+  {
+   "id": "vizintro-016",
+   "set": 6,
+   "level": 2,
+   "q": "According to the lecture, which benefit is NOT listed as a reason why visualization helps people?",
+   "options": [
+    "It lets people spot patterns, trends and outliers",
+    "It helps people understand large and complex information quickly",
+    "It guarantees that the analyst draws the correct causal conclusion",
+    "It enhances memory retention and recall"
+   ],
+   "answer": 2,
+   "explain": "Visualization speeds understanding, reveals patterns and aids memory, but it never guarantees a correct causal conclusion; misleading charts are possible.",
+   "explain_vi": "Trực quan hoá giúp hiểu nhanh, thấy mẫu, nhớ lâu, nhưng không bảo đảm kết luận nhân quả đúng.",
+   "src": "slide 6 p.3"
+  },
+  {
+   "id": "vizintro-017",
+   "set": 7,
+   "level": 2,
+   "q": "The lecture contrasts a climate visualization with a treemap of Benin exports. What distinguishes them?",
+   "options": [
+    "The treemap shows physical measurements while the climate view shows only categories",
+    "The climate view is static while treemaps must always be interactive to read",
+    "The climate view uses color while the treemap is not allowed to use any color",
+    "The climate view uses inherent geographic space; the treemap's layout is designed"
+   ],
+   "answer": 3,
+   "explain": "Scientific visualization uses the spatial structure given by the phenomenon; information visualization must invent a spatial layout for abstract data such as export categories.",
+   "explain_vi": "Khí hậu: dữ liệu gắn vào không gian địa lý sẵn có; treemap: bố cục do người thiết kế chọn cho dữ liệu trừu tượng.",
+   "src": "slide 6 p.13"
+  },
+  {
+   "id": "vizintro-018",
+   "set": 8,
+   "level": 1,
+   "q": "Which of the following is a typical example of scientific visualization?",
+   "options": [
+    "A bar chart of quarterly sales by region",
+    "A 3D rendering of a molecule from a simulation",
+    "A treemap of a country's exports by product category",
+    "A mind map of topics in a course"
+   ],
+   "answer": 1,
+   "explain": "Scientific visualization illustrates physical phenomena with an inherent spatial structure, such as molecules, climate fields or simulations. Treemaps, bar charts and mind maps show abstract data.",
+   "explain_vi": "Trực quan hoá khoa học: hiện tượng vật lý có cấu trúc không gian sẵn, ví dụ mô hình phân tử 3D.",
+   "src": "slide 6 p.11"
+  },
+  {
+   "id": "vizintro-019",
+   "set": 9,
+   "level": 1,
+   "q": "Information visualization is best described as the study of visual representations of what?",
+   "options": [
+    "Photographs captured by scientific instruments",
+    "Physical phenomena with a given 3D geometry",
+    "Raw signals from sensors before any processing",
+    "Abstract data, to reinforce human cognition"
+   ],
+   "answer": 3,
+   "explain": "InfoVis deals with abstract data (no given spatial layout), such as hierarchies, networks or tables, to amplify cognition. Phenomena with inherent geometry belong to scientific visualization.",
+   "explain_vi": "Trực quan hoá thông tin: biểu diễn dữ liệu trừu tượng (không có vị trí không gian sẵn) để hỗ trợ nhận thức.",
+   "src": "slide 6 p.12"
+  },
+  {
+   "id": "vizintro-020",
+   "set": 10,
+   "level": 1,
+   "q": "Which set lists the examples the lecture gives for data visualization?",
+   "options": [
+    "Charts, graphs and dashboards",
+    "Diagrams, mind maps and interactive visualizations",
+    "Photographs, blueprints and seismographs",
+    "Molecular models, simulations and 3D models"
+   ],
+   "answer": 0,
+   "explain": "The slide on data visualization lists charts, graphs and dashboards. Molecular models belong to scientific visualization; diagrams and mind maps to information visualization.",
+   "explain_vi": "Ví dụ của data visualization: biểu đồ, đồ thị, dashboard.",
+   "src": "slide 6 p.10"
+  },
+  {
+   "id": "vizintro-021",
+   "set": 1,
+   "level": 2,
+   "q": "Scientific visualization is mainly concerned with which goal?",
+   "options": [
+    "Clarifying abstract, non-spatial information such as hierarchies and networks",
+    "Helping people understand scientific data and simulations of real phenomena",
+    "Designing business dashboards for decision-making",
+    "Producing marketing infographics for the general public"
+   ],
+   "answer": 1,
+   "explain": "Scientific visualization illustrates complex scientific phenomena and helps understand scientific data and simulations; abstract information is the domain of InfoVis.",
+   "explain_vi": "Trực quan hoá khoa học giúp hiểu dữ liệu khoa học và mô phỏng của hiện tượng thật.",
+   "src": "slide 6 p.11"
+  },
+  {
+   "id": "vizintro-022",
+   "set": 2,
+   "level": 1,
+   "q": "What are the three functions of visualization given in the lecture?",
+   "options": [
+    "Record information, support reasoning, convey information to others",
+    "Collect data, clean data, store data",
+    "Encode data, compress data, transmit data",
+    "Describe the data, predict future outcomes, optimize decisions"
+   ],
+   "answer": 0,
+   "explain": "The lecture lists three functions: recording information, supporting reasoning (analysis) and conveying information to others (communication).",
+   "explain_vi": "Ba chức năng: ghi lại thông tin, hỗ trợ suy luận, truyền đạt cho người khác.",
+   "src": "slide 6 p.15"
+  },
+  {
+   "id": "vizintro-023",
+   "set": 3,
+   "level": 2,
+   "q": "Under the function \"analyze data to support reasoning\", which activity is listed?",
+   "options": [
+    "Explain and persuade an audience",
+    "Record blueprints and photographs",
+    "Develop and assess hypotheses",
+    "Share and inspire the public"
+   ],
+   "answer": 2,
+   "explain": "Supporting reasoning includes developing and assessing hypotheses, exploring patterns, discovering the unknown and expanding memory. Explaining, persuading and inspiring belong to communication.",
+   "explain_vi": "Hỗ trợ suy luận gồm: phát triển và kiểm định giả thuyết, khám phá mẫu, mở rộng trí nhớ.",
+   "src": "slide 6 p.34"
+  },
+  {
+   "id": "vizintro-024",
+   "set": 4,
+   "level": 2,
+   "q": "Which example belongs to the \"record information\" function of visualization?",
+   "options": [
+    "A dashboard used to compare marketing strategies",
+    "A seismograph trace of ground motion",
+    "An interactive scatterplot used to test a hypothesis",
+    "A persuasive chart in a public health campaign"
+   ],
+   "answer": 1,
+   "explain": "The lecture gives blueprints, photographs and seismographs as examples of recording information. The other options are communication or analysis.",
+   "explain_vi": "Ghi lại thông tin: bản vẽ kỹ thuật, ảnh chụp, máy ghi địa chấn.",
+   "src": "slide 6 p.34"
+  },
+  {
+   "id": "vizintro-025",
+   "set": 5,
+   "level": 2,
+   "q": "\"Explain and persuade\" and \"share and inspire\" are activities under which function of visualization?",
+   "options": [
+    "Record information",
+    "Analyze data to support reasoning",
+    "Expand memory",
+    "Communicate information to others"
+   ],
+   "answer": 3,
+   "explain": "Explaining, persuading, sharing and inspiring are about communicating with others, the third function.",
+   "explain_vi": "Giải thích, thuyết phục, chia sẻ, truyền cảm hứng thuộc chức năng truyền đạt.",
+   "src": "slide 6 p.34"
+  },
+  {
+   "id": "vizintro-026",
+   "set": 6,
+   "level": 1,
+   "q": "The lecture adapts a famous proverb: \"A picture is worth a thousand words, and a well-designed visualization is worth...\"",
+   "options": [
+    "a thousand tables",
+    "a thousand numbers",
+    "a thousand queries",
+    "a thousand charts"
+   ],
+   "answer": 1,
+   "explain": "The slide states that a well-designed visualization is worth a thousand numbers.",
+   "explain_vi": "Một hình trực quan tốt đáng giá một nghìn con số.",
+   "src": "slide 6 p.14"
+  },
+  {
+   "id": "vizintro-027",
+   "set": 7,
+   "level": 3,
+   "q": "A data scientist builds interactive plots to look for unexpected patterns in a new sensor dataset before forming any hypothesis. Which purpose is this?",
+   "options": [
+    "Recording information for archives",
+    "Persuading a general audience of an already known result",
+    "Decorating a report to attract readers",
+    "Exploring data to discover the unknown (analysis)"
+   ],
+   "answer": 3,
+   "explain": "Exploration to find unknown patterns is part of supporting reasoning (analysis). Persuasion is communication; archiving is recording.",
+   "explain_vi": "Dùng biểu đồ để tìm mẫu chưa biết là khám phá (phân tích), thuộc chức năng hỗ trợ suy luận.",
+   "src": "slide 6 p.34"
+  },
+  {
+   "id": "vizintro-028",
+   "set": 8,
+   "level": 3,
+   "q": "A journalist already knows the key finding of a study and designs one clear annotated chart for readers. Which function of visualization dominates?",
+   "options": [
+    "Exploring patterns to discover the unknown",
+    "Recording information",
+    "Communicating information to others",
+    "Developing and assessing hypotheses"
+   ],
+   "answer": 2,
+   "explain": "The finding is known; the chart's job is to explain it to an audience, which is the communication function (explanatory visualization).",
+   "explain_vi": "Kết quả đã biết, biểu đồ dùng để giải thích cho người đọc: chức năng truyền đạt.",
+   "src": "slide 6 p.34"
+  },
+  {
+   "id": "vizintro-029",
+   "set": 9,
+   "level": 2,
+   "q": "Which item does the lecture list under supporting reasoning, alongside hypothesis work and exploration?",
+   "options": [
+    "Archive photographs",
+    "Inspire",
+    "Persuade",
+    "Expand memory"
+   ],
+   "answer": 3,
+   "explain": "The lecture's list for analysis is: develop and assess hypotheses, explore patterns and discover the unknown, and expand memory (external memory aid).",
+   "explain_vi": "Hỗ trợ suy luận còn gồm 'mở rộng trí nhớ' (trực quan hoá như bộ nhớ ngoài).",
+   "src": "slide 6 p.34"
+  },
+  {
+   "id": "vizintro-030",
+   "set": 10,
+   "level": 1,
+   "q": "Which historical example in the lecture illustrates visualization used to record observations of the sky?",
+   "options": [
+    "Snow's map of cholera deaths",
+    "Nightingale's coxcomb diagram",
+    "Galileo's sketches of the Moon (1609)",
+    "Minard's flow map of Napoleon's march on Moscow"
+   ],
+   "answer": 2,
+   "explain": "Galileo's 1609 drawings of the Moon's phases record what he observed through his telescope. The other three are analytical or communicative graphics.",
+   "explain_vi": "Phác hoạ Mặt Trăng của Galileo (1609) là ví dụ ghi lại quan sát.",
+   "src": "slide 6 p.18"
+  },
+  {
+   "id": "vizintro-031",
+   "set": 1,
+   "level": 2,
+   "q": "Muybridge's 1878 photographic sequence of a galloping horse is shown in the lecture as an example of which function?",
+   "options": [
+    "Recording information",
+    "Supporting reasoning with statistics",
+    "Persuading politicians",
+    "Encoding nominal data with hue"
+   ],
+   "answer": 0,
+   "explain": "Muybridge's sequence recorded motion frame by frame (showing all four hooves leave the ground), an example of visualization as a record.",
+   "explain_vi": "Chuỗi ảnh ngựa phi của Muybridge (1878) là ví dụ ghi lại thông tin.",
+   "src": "slide 6 p.19"
+  },
+  {
+   "id": "vizintro-032",
+   "set": 2,
+   "level": 1,
+   "q": "Joseph Priestley's 1765 chart is known as an early example of what?",
+   "options": [
+    "The first thematic map of a disease outbreak in a city",
+    "The first pie chart of a nation's economic data",
+    "A timeline using individual bars for people's life spans",
+    "The first scatterplot relating two measured variables"
+   ],
+   "answer": 2,
+   "explain": "Priestley's Chart of Biography drew each person's life span as a horizontal bar on a time axis, an early timeline chart.",
+   "explain_vi": "Biểu đồ của Priestley (1765) là dòng thời gian dùng thanh ngang cho tuổi đời từng người.",
+   "src": "slide 6 p.32"
+  },
+  {
+   "id": "vizintro-033",
+   "set": 3,
+   "level": 1,
+   "q": "William Playfair is credited with inventing which chart types in 1786?",
+   "options": [
+    "The line, area and bar chart of economic data",
+    "The pie chart and the scatterplot",
+    "The box plot and the histogram",
+    "The treemap and the node-link diagram of networks"
+   ],
+   "answer": 0,
+   "explain": "In The Commercial and Political Atlas (1786) Playfair introduced line, area and bar charts; the pie chart followed in 1801.",
+   "explain_vi": "Playfair (1786) phát minh biểu đồ đường, miền và cột cho dữ liệu kinh tế; biểu đồ tròn năm 1801.",
+   "src": "slide 6 p.33"
+  },
+  {
+   "id": "vizintro-034",
+   "set": 4,
+   "level": 2,
+   "q": "Playfair's 1801 pie chart and circle graph were designed to show which kind of relation?",
+   "options": [
+    "Trends over time",
+    "Correlation between two variables",
+    "Part-to-whole relations",
+    "Geographic distribution"
+   ],
+   "answer": 2,
+   "explain": "Playfair introduced the pie chart in 1801 (Statistical Breviary) to show how parts make up a whole.",
+   "explain_vi": "Biểu đồ tròn của Playfair (1801) thể hiện quan hệ bộ phận – tổng thể.",
+   "src": "slide 6 p.33"
+  },
+  {
+   "id": "vizintro-035",
+   "set": 5,
+   "level": 2,
+   "q": "Why are the Challenger pre-launch reports a classic example of a visualization failure?",
+   "options": [
+    "The charts used so many colors that they could not be printed or copied clearly",
+    "Temperature was not shown against O-ring damage, so the risk pattern stayed hidden",
+    "The charts were so detailed that managers refused to read them before launch",
+    "The charts showed the temperature relation clearly, but the data were fabricated"
+   ],
+   "answer": 1,
+   "explain": "The data existed, but the displays did not put temperature and damage side by side, so decision-makers could not see the cold-temperature risk.",
+   "explain_vi": "Dữ liệu có, nhưng biểu đồ không đặt nhiệt độ cạnh mức hư hỏng nên mẫu nguy hiểm bị che.",
+   "src": "slide 6 p.24"
+  },
+  {
+   "id": "vizintro-036",
+   "set": 6,
+   "level": 1,
+   "q": "John Snow's map led to the hypothesis that the cholera outbreak was caused by what?",
+   "options": [
+    "The water pump on Broad Street",
+    "Polluted air (miasma) near the river",
+    "Rats arriving on ships in the port",
+    "Infected food sold in local markets"
+   ],
+   "answer": 0,
+   "explain": "Deaths clustered around the Broad Street pump, supporting the hypothesis that contaminated water spread cholera.",
+   "explain_vi": "Bản đồ cho thấy ca tử vong tụ quanh vòi nước phố Broad, gợi ý nước bẩn là nguyên nhân.",
+   "src": "slide 6 p.21"
+  },
+  {
+   "id": "vizintro-037",
+   "set": 7,
+   "level": 2,
+   "q": "In the lecture, Nightingale's coxcomb is the example for which function of visualization?",
+   "options": [
+    "Recording information",
+    "Supporting hypothesis testing by analysts",
+    "Expanding memory",
+    "Conveying information to others"
+   ],
+   "answer": 3,
+   "explain": "Nightingale wanted to 'affect through the eyes' what words failed to convey to the public; it is the example of communication.",
+   "explain_vi": "Biểu đồ của Nightingale minh hoạ chức năng truyền đạt cho người khác.",
+   "src": "slide 6 p.27"
+  },
+  {
+   "id": "vizintro-038",
+   "set": 8,
+   "level": 3,
+   "q": "Why was plotting deaths on a map more useful to Snow than a table of deaths per street?",
+   "options": [
+    "The map contained more precise death counts than any table of streets could",
+    "The map allowed statistical significance to be computed automatically",
+    "The map removed the need for any further investigation of the water",
+    "The map placed deaths in spatial context, revealing the cluster around one pump"
+   ],
+   "answer": 3,
+   "explain": "The value was spatial context: proximity of deaths to the Broad Street pump jumped out visually, which a street list would hide.",
+   "explain_vi": "Bản đồ đặt dữ liệu vào ngữ cảnh không gian nên cụm ca bệnh quanh vòi nước hiện ra rõ.",
+   "src": "slide 6 p.21"
+  },
+  {
+   "id": "vizintro-039",
+   "set": 9,
+   "level": 2,
+   "q": "The lecture cites the Snow map \"from Tufte 83\". Which point about good analytical graphics does the example support?",
+   "options": [
+    "Maps are always better than charts",
+    "Showing data in its relevant context helps reveal causes",
+    "Graphics should avoid showing individual data points on maps",
+    "Decoration makes graphics more memorable"
+   ],
+   "answer": 1,
+   "explain": "Tufte uses the Snow map to show that placing data in the right context (here, space and water pumps) supports causal reasoning.",
+   "explain_vi": "Tufte dùng ví dụ của Snow: đặt dữ liệu vào đúng ngữ cảnh giúp tìm ra nguyên nhân.",
+   "src": "slide 6 p.20"
+  },
+  {
+   "id": "vizintro-040",
+   "set": 10,
+   "level": 1,
+   "q": "What physical cause of the 1986 Space Shuttle Challenger disaster is presented in the lecture?",
+   "options": [
+    "Rubber O-rings had problems at cold temperatures",
+    "Foam insulation striking the wing",
+    "A fuel leak in the external tank caused by high temperatures",
+    "A software bug in the guidance computer"
+   ],
+   "answer": 0,
+   "explain": "The O-ring seals on the solid rocket boosters lost resiliency in the cold, which caused the failure about 73 seconds after launch.",
+   "explain_vi": "Nguyên nhân: gioăng cao su O-ring hoạt động kém khi trời lạnh.",
+   "src": "slide 6 p.23"
+  },
+  {
+   "id": "vizintro-041",
+   "set": 1,
+   "level": 2,
+   "q": "What is the main lesson the lecture draws from the Challenger case (Tufte 1997)?",
+   "options": [
+    "Tables are always better than charts for risk data",
+    "Decorative charts attract more attention from officials",
+    "Use the right visualization to make the right decision",
+    "Engineers should never present data to managers"
+   ],
+   "answer": 2,
+   "explain": "Tufte argued that the engineers' charts failed to show clearly the relation between temperature and O-ring damage; the slide concludes: use a right visualization to make a right decision.",
+   "explain_vi": "Bài học: dùng đúng cách trực quan hoá để ra đúng quyết định.",
+   "src": "slide 6 p.25"
+  },
+  {
+   "id": "vizintro-042",
+   "set": 2,
+   "level": 3,
+   "q": "Before the Challenger launch, engineers' charts did not clearly show O-ring damage against launch temperature for all flights. Which redesign would best have supported the decision?",
+   "options": [
+    "A scatterplot of O-ring damage versus launch temperature for all flights",
+    "A 3D bar chart of launch dates by month, colored by shuttle name",
+    "A pie chart of damage incidents by shuttle name, one slice each",
+    "A table listing all flights in chronological order with engineers' notes"
+   ],
+   "answer": 0,
+   "explain": "Tufte's reanalysis plots damage against temperature for all launches, showing that risk rises sharply in the cold, far below previous launch temperatures.",
+   "explain_vi": "Biểu đồ phân tán mức hư hỏng O-ring theo nhiệt độ, gồm mọi chuyến bay, sẽ cho thấy rủi ro khi lạnh.",
+   "src": "slide 6 p.24"
+  },
+  {
+   "id": "vizintro-043",
+   "set": 3,
+   "level": 2,
+   "q": "In the lecture, John Snow's cholera map is the example for which function of visualization?",
+   "options": [
+    "Decorating an official report for readers",
+    "Recording information for public archives",
+    "Conveying information to the general public",
+    "Supporting reasoning by seeing data in context"
+   ],
+   "answer": 3,
+   "explain": "The slide labels the Snow map 'Support Reasoning – Seeing data in context': placing deaths on a map allowed a hypothesis to be formed.",
+   "explain_vi": "Bản đồ của Snow minh hoạ chức năng hỗ trợ suy luận: thấy dữ liệu trong ngữ cảnh.",
+   "src": "slide 6 p.20"
+  },
+  {
+   "id": "vizintro-044",
+   "set": 4,
+   "level": 1,
+   "q": "Florence Nightingale's coxcomb (polar area) diagram showed that most soldiers in the Crimean War died from what?",
+   "options": [
+    "Food shortage",
+    "Wounds received in battle",
+    "Disease",
+    "Cold weather exposure"
+   ],
+   "answer": 2,
+   "explain": "The large blue wedges for deaths from preventable disease dwarfed those for battle wounds, supporting sanitary reform.",
+   "explain_vi": "Biểu đồ của Nightingale cho thấy phần lớn binh sĩ chết vì bệnh tật chứ không phải vết thương.",
+   "src": "slide 6 p.27"
+  },
+  {
+   "id": "vizintro-045",
+   "set": 5,
+   "level": 1,
+   "q": "What did John Snow plot on his 1854 map of London?",
+   "options": [
+    "The temperature on each day of the epidemic",
+    "The population density of each district",
+    "The location of each cholera death",
+    "The route of the city's water pipes only"
+   ],
+   "answer": 2,
+   "explain": "Snow marked each cholera death at its address; the cluster around one pump became visible.",
+   "explain_vi": "Snow đánh dấu vị trí từng ca tử vong do dịch tả trên bản đồ.",
+   "src": "slide 6 p.20"
+  },
+  {
+   "id": "vizintro-046",
+   "set": 6,
+   "level": 1,
+   "q": "In Minard's map, what does the width of the band encode?",
+   "options": [
+    "The date",
+    "The distance travelled",
+    "The size of the army",
+    "The temperature"
+   ],
+   "answer": 2,
+   "explain": "Band width is proportional to the number of surviving soldiers (a quantitative attribute).",
+   "explain_vi": "Độ rộng dải biểu diễn quân số.",
+   "src": "slide 6 p.29"
+  },
+  {
+   "id": "vizintro-047",
+   "set": 7,
+   "level": 1,
+   "q": "Minard's 1869 graphic depicts which historical event?",
+   "options": [
+    "British army deaths in the Crimean War",
+    "The spread of cholera in London",
+    "The trade balance between England and Denmark over the 18th century",
+    "Napoleon's march on Moscow and retreat (1812-1813)"
+   ],
+   "answer": 3,
+   "explain": "Minard's flow map shows the size of Napoleon's army on its march to Moscow and back.",
+   "explain_vi": "Đồ hoạ của Minard (1869) mô tả cuộc hành quân của Napoleon tới Moscow và rút lui.",
+   "src": "slide 6 p.28"
+  },
+  {
+   "id": "vizintro-048",
+   "set": 8,
+   "level": 1,
+   "q": "Herbert Simon observed that \"a wealth of information creates a poverty of ___.\"",
+   "options": [
+    "storage",
+    "attention",
+    "memory",
+    "computation"
+   ],
+   "answer": 1,
+   "explain": "Simon noted that information consumes the attention of its recipients, so abundant information makes attention scarce. Visualization helps allocate attention efficiently.",
+   "explain_vi": "Herbert Simon: thừa thông tin sinh ra thiếu sự chú ý.",
+   "src": "slide 6 p.48"
+  },
+  {
+   "id": "vizintro-049",
+   "set": 9,
+   "level": 2,
+   "q": "In Minard's map, the color of the band (tan versus black) distinguishes what?",
+   "options": [
+    "The French troops and the opposing Russian troops",
+    "The infantry units and the cavalry units",
+    "The advance toward Moscow and the retreat",
+    "The summer months and the winter months"
+   ],
+   "answer": 2,
+   "explain": "Light tan shows the march toward Moscow; black shows the return. It is a categorical distinction.",
+   "explain_vi": "Màu dải phân biệt chiều tiến quân và chiều rút lui.",
+   "src": "slide 6 p.29"
+  },
+  {
+   "id": "vizintro-050",
+   "set": 10,
+   "level": 1,
+   "q": "The lower chart of Minard's graphic plots what on its y-axis?",
+   "options": [
+    "Army size during the retreat",
+    "Temperature during the retreat",
+    "Number of horses lost per day",
+    "Latitude of each river crossing"
+   ],
+   "answer": 1,
+   "explain": "The bottom chart shows temperature (quantitative) along the retreat, aligned with longitude and dates.",
+   "explain_vi": "Biểu đồ dưới của Minard thể hiện nhiệt độ trong lúc rút quân.",
+   "src": "slide 6 p.31"
+  },
+  {
+   "id": "vizintro-051",
+   "set": 1,
+   "level": 1,
+   "q": "In the main map of Minard's graphic, which attributes are encoded by the x and y positions?",
+   "options": [
+    "Distance and speed",
+    "Temperature and date",
+    "Time and army size",
+    "Longitude and latitude"
+   ],
+   "answer": 3,
+   "explain": "The band is drawn on a map: x is longitude and y is latitude, both quantitative.",
+   "explain_vi": "Trên bản đồ chính: trục x là kinh độ, trục y là vĩ độ.",
+   "src": "slide 6 p.29"
+  },
+  {
+   "id": "vizintro-052",
+   "set": 2,
+   "level": 3,
+   "q": "Minard's temperature chart shares its x-axis with the map. Why is this alignment effective?",
+   "options": [
+    "It links drops in army size to the cold at each place on the retreat",
+    "It saves ink by removing the need for any legend or labels",
+    "It hides the dates so that the whole graphic looks simpler",
+    "It converts temperature into a categorical attribute that the map can color"
+   ],
+   "answer": 0,
+   "explain": "Aligning temperature with longitude lets the eye connect sudden losses (e.g., at river crossings) with cold, integrating several variables in one view.",
+   "explain_vi": "Dùng chung trục x giúp liên hệ việc quân số giảm với giá lạnh ở từng địa điểm.",
+   "src": "slide 6 p.31"
+  },
+  {
+   "id": "vizintro-053",
+   "set": 3,
+   "level": 2,
+   "q": "In the lecture's deconstruction of Minard, the x-axis of the temperature chart is described as longitude (Q) and also as which other attribute?",
+   "options": [
+    "Time (ordinal)",
+    "Direction (nominal)",
+    "Latitude (quantitative)",
+    "Army size (quantitative)"
+   ],
+   "answer": 0,
+   "explain": "The slide labels the temperature chart's x-axis as longitude (Q) / time (O), because dates are marked at points along the route.",
+   "explain_vi": "Trục x của biểu đồ nhiệt độ: kinh độ (Q) / thời gian (O).",
+   "src": "slide 6 p.31"
+  },
+  {
+   "id": "vizintro-054",
+   "set": 4,
+   "level": 1,
+   "q": "Which pair states the goals of visualization research according to the lecture?",
+   "options": [
+    "Make charts more decorative; increase the resolution of display screens",
+    "Collect more data from users; build larger and faster data centers for it",
+    "Replace statistics with charts; automate all business decisions with them",
+    "Understand how people perceive visualizations; develop principles for good ones"
+   ],
+   "answer": 3,
+   "explain": "The two goals are understanding human perception and comprehension of visualizations, and developing principles and techniques for effective visualizations.",
+   "explain_vi": "Mục tiêu nghiên cứu: hiểu cách người tri giác biểu đồ; xây nguyên tắc và kỹ thuật cho biểu đồ hiệu quả.",
+   "src": "slide 6 p.35"
+  },
+  {
+   "id": "vizintro-055",
+   "set": 5,
+   "level": 1,
+   "q": "Hal Varian (2009) predicted that which ability would be a hugely important skill in the coming decades?",
+   "options": [
+    "Designing new hardware for large-scale data storage",
+    "Writing low-level code for relational database engines and query optimizers",
+    "Understanding, processing, visualizing and communicating data",
+    "Memorizing large statistical tables for quick lookup"
+   ],
+   "answer": 2,
+   "explain": "Varian, Google's chief economist, said the ability to take data, understand it, process it, extract value, visualize and communicate it would be hugely important. The lecture calls this data literacy.",
+   "explain_vi": "Hal Varian: kỹ năng hiểu, xử lý, khai thác, trực quan hoá và truyền đạt dữ liệu sẽ cực kỳ quan trọng.",
+   "src": "slide 6 p.47"
+  },
+  {
+   "id": "vizintro-056",
+   "set": 6,
+   "level": 2,
+   "q": "Nightingale wrote that she wanted \"to affect thro' the Eyes what we fail to convey to the public through their word-proof ears.\" What does this express?",
+   "options": [
+    "Graphics should be avoided in official reports to the government",
+    "Graphics should be read only by experts trained in statistics",
+    "Graphics are mainly useful for storing data, not for arguing",
+    "Graphics can persuade an audience that does not respond to text"
+   ],
+   "answer": 3,
+   "explain": "She used visual displays to persuade officials and the public of the need for sanitary reform, because written reports had failed.",
+   "explain_vi": "Ý của Nightingale: hình ảnh thuyết phục được những người 'điếc với chữ'.",
+   "src": "slide 6 p.27"
+  },
+  {
+   "id": "vizintro-057",
+   "set": 7,
+   "level": 2,
+   "q": "How does the lecture connect Herbert Simon's \"poverty of attention\" to visualization?",
+   "options": [
+    "Visualization should be avoided because every chart consumes scarce attention",
+    "Visualization removes the need for human attention because charts read themselves",
+    "Visualization adds more information that people must read, so it worsens the problem",
+    "Visualization helps people make sense of large, complex data with limited attention"
+   ],
+   "answer": 3,
+   "explain": "With more information than attention, people need efficient ways to make sense of data; the lecture concludes that visualization provides a powerful yet accessible way to do so.",
+   "explain_vi": "Khi chú ý khan hiếm, trực quan hoá giúp hiểu dữ liệu lớn và phức tạp một cách dễ tiếp cận.",
+   "src": "slide 6 p.48"
+  },
+  {
+   "id": "vizintro-058",
+   "set": 8,
+   "level": 2,
+   "q": "The lecture describes the big data era as \"the industrial revolution of data\". What role does visualization play in this era?",
+   "options": [
+    "It helps people make sense of data too large and complex to read directly",
+    "It is limited to small datasets that fit on a single sheet of paper",
+    "It is no longer needed because algorithms read all the data for us",
+    "It mainly serves to reduce the cost of storing big data in clusters"
+   ],
+   "answer": 0,
+   "explain": "As data grow everywhere (traffic, sports, environment), visualization lets humans understand large, complex data and act on it.",
+   "explain_vi": "Trong thời dữ liệu lớn, trực quan hoá giúp con người hiểu dữ liệu quá lớn và phức tạp để đọc trực tiếp.",
+   "src": "slide 6 p.36"
+  },
+  {
+   "id": "vizintro-059",
+   "set": 9,
+   "level": 3,
+   "q": "Uber visualizes millions of GPS traces on a city map. Which benefit of visualization does this mainly exploit?",
+   "options": [
+    "Seeing spatial patterns such as congestion hidden in raw records",
+    "Compressing GPS data for cheaper long-term storage",
+    "Guaranteeing that each individual GPS trace is error-free and complete",
+    "Replacing the need for a database of trip records"
+   ],
+   "answer": 0,
+   "explain": "Mapping traces reveals spatial and temporal traffic patterns at a glance, which would be invisible in millions of rows.",
+   "explain_vi": "Bản đồ hàng triệu vệt GPS cho thấy mẫu tắc đường mà bảng dữ liệu thô che mất.",
+   "src": "slide 6 p.39"
+  },
+  {
+   "id": "vizintro-060",
+   "set": 10,
+   "level": 1,
+   "q": "According to the lecture, roughly what share of the brain's cortex is dedicated to visual processing?",
+   "options": [
+    "About 5%",
+    "About 30%",
+    "About 60%",
+    "About 90%"
+   ],
+   "answer": 1,
+   "explain": "The lecture quotes the common estimate that about 30% of the cortex is devoted to vision, which is why patterns, trends and outliers are spotted so quickly. It is a rough, often-cited figure, not an exact measurement.",
+   "explain_vi": "Slide nêu khoảng 30% vỏ não dành cho xử lý thị giác (con số ước lượng hay được trích), nên ta thấy mẫu và điểm ngoại lai rất nhanh.",
+   "src": "slide 6 p.3"
+  },
+  {
+   "id": "vizintro-061",
+   "set": 1,
+   "level": 1,
+   "q": "Edward Tufte is best known in visualization for which contribution?",
+   "options": [
+    "Principles of graphical excellence, such as the data-ink ratio",
+    "The APT system that automatically designs charts from data types",
+    "Inventing the line, area and bar charts of economic data",
+    "The Semiology of Graphics and its seven visual variables"
+   ],
+   "answer": 0,
+   "explain": "Tufte wrote The Visual Display of Quantitative Information (1983), introducing data-ink and chart integrity ideas. Bertin wrote the Semiology; Mackinlay built APT; Playfair invented bar and pie charts.",
+   "explain_vi": "Tufte nổi tiếng với các nguyên tắc 'graphical excellence', tỉ lệ data-ink.",
+   "src": "std: Tufte, The Visual Display of Quantitative Information (1983)"
+  },
+  {
+   "id": "vizintro-062",
+   "set": 2,
+   "level": 1,
+   "q": "Jacques Bertin's influential 1967 book on graphics is titled what?",
+   "options": [
+    "Envisioning Information",
+    "Semiology of Graphics",
+    "The Elements of Graphing Data",
+    "The Grammar of Graphics"
+   ],
+   "answer": 1,
+   "explain": "Bertin published Sémiologie graphique (Semiology of Graphics) in 1967. The Grammar of Graphics is by Wilkinson, Envisioning Information by Tufte, Elements of Graphing Data by Cleveland.",
+   "explain_vi": "Sách của Bertin năm 1967: Semiology of Graphics (Sémiologie graphique).",
+   "src": "slide 6 p.4"
+  },
+  {
+   "id": "vizintro-063",
+   "set": 3,
+   "level": 1,
+   "q": "The Space Shuttle Challenger broke apart roughly how long after launch?",
+   "options": [
+    "About 7 seconds",
+    "About 73 seconds",
+    "About 7 minutes",
+    "About 73 minutes"
+   ],
+   "answer": 1,
+   "explain": "Challenger broke apart approximately 73 seconds after launch on 28 January 1986.",
+   "explain_vi": "Tàu Challenger vỡ khoảng 73 giây sau khi phóng.",
+   "src": "slide 6 p.22"
+  },
+  {
+   "id": "vizintro-064",
+   "set": 4,
+   "level": 2,
+   "q": "The lecture says information visualization techniques are used for which activity?",
+   "options": [
+    "Simulating fluid flow around a wing",
+    "Rendering realistic images of physical objects and scenes",
+    "Calibrating scientific instruments",
+    "Searching for interesting phenomena in abstract data"
+   ],
+   "answer": 3,
+   "explain": "The slide states InfoVis techniques are used for searching for interesting phenomena; rendering and simulation belong to scientific visualization.",
+   "explain_vi": "Kỹ thuật InfoVis dùng để tìm kiếm hiện tượng thú vị trong dữ liệu trừu tượng.",
+   "src": "slide 6 p.12"
+  },
+  {
+   "id": "vizintro-065",
+   "set": 5,
+   "level": 3,
+   "q": "A meteorologist renders simulated wind velocity as streamlines over a 3D model of a mountain range. Which kind of visualization is this?",
+   "options": [
+    "Scientific visualization, because the data have an inherent physical spatial structure",
+    "Information visualization, because wind speed is an abstract attribute",
+    "Neither, because simulations cannot be visualized",
+    "Information visualization, because streamlines are line marks rather than area marks"
+   ],
+   "answer": 0,
+   "explain": "The data come from a simulation of a physical phenomenon located in real 3D space, so the spatial layout is given, which is the hallmark of scientific visualization.",
+   "explain_vi": "Dữ liệu mô phỏng hiện tượng vật lý có vị trí không gian 3D sẵn nên thuộc trực quan hoá khoa học.",
+   "src": "slide 6 p.11"
+  },
+  {
+   "id": "vizintro-066",
+   "set": 6,
+   "level": 2,
+   "q": "In Anscombe's quartet, the standard deviation of x is about 3.32 in every dataset. What is the shared mean of x?",
+   "options": [
+    "3.0",
+    "7.5",
+    "9.0",
+    "11.0"
+   ],
+   "answer": 2,
+   "explain": "Mean x = 9.0 and mean y = 7.5 for all four datasets; the variance of x is 11, so sd is about 3.317.",
+   "explain_vi": "Trung bình x bằng 9.0 trong cả bốn tập.",
+   "src": "slide 6 p.6"
+  },
+  {
+   "id": "vizintro-067",
+   "set": 7,
+   "level": 1,
+   "q": "Which person is described in the lecture as the founder of graphical methods of statistics?",
+   "options": [
+    "John Snow",
+    "Joseph Priestley",
+    "William Playfair",
+    "Charles Minard"
+   ],
+   "answer": 2,
+   "explain": "Playfair invented line, area and bar charts (1786) and the pie chart (1801), and is called the founder of graphical methods of statistics.",
+   "explain_vi": "William Playfair được xem là người sáng lập phương pháp đồ hoạ trong thống kê.",
+   "src": "slide 6 p.33"
+  },
+  {
+   "id": "vizintro-068",
+   "set": 8,
+   "level": 2,
+   "q": "Tufte praises Minard's map because a single two-dimensional graphic shows how many variables (army size, two-dimensional location, direction, temperature and dates)?",
+   "options": [
+    "Two",
+    "Four",
+    "Six",
+    "Eight"
+   ],
+   "answer": 2,
+   "explain": "Tufte counts six variables: size of the army, its location in two dimensions (latitude and longitude), direction of movement, temperature and dates.",
+   "explain_vi": "Bản đồ của Minard thể hiện sáu biến trong một hình hai chiều.",
+   "src": "slide 6 p.28"
+  },
+  {
+   "id": "vizintro-069",
+   "set": 9,
+   "level": 3,
+   "q": "A charity wants to convince donors that most deaths in a refugee camp are preventable, using monthly counts by cause. Following Nightingale's example, which goal should guide the design?",
+   "options": [
+    "Use a format only statisticians can read so the chart looks rigorous",
+    "Make the share of preventable causes immediately visible to non-experts",
+    "Hide the monthly variation so the chart stays as minimal as possible",
+    "Show every raw record so that experts can recompute all the totals"
+   ],
+   "answer": 1,
+   "explain": "Nightingale's diagram was designed for persuasion: the preventable-disease portion dominates visually so the public and officials grasp it at once.",
+   "explain_vi": "Như Nightingale: thiết kế để người không chuyên thấy ngay phần tử vong có thể phòng tránh.",
+   "src": "slide 6 p.27"
+  },
+  {
+   "id": "vizintro-070",
+   "set": 10,
+   "level": 2,
+   "q": "The lecture's definition of data visualization uses which source?",
+   "options": [
+    "McCormick et al. (1987)",
+    "Bertin (1967)",
+    "Anscombe (1973)",
+    "Schroeder et al. (2002)"
+   ],
+   "answer": 3,
+   "explain": "The data visualization slide cites Schroeder et al. 2002 for the definition of an interdisciplinary field dealing with graphic representation of data.",
+   "explain_vi": "Định nghĩa data visualization trong slide trích Schroeder và cộng sự (2002).",
+   "src": "slide 6 p.10"
+  },
+  {
+   "id": "vizintro-071",
+   "set": 1,
+   "level": 3,
+   "q": "A researcher measures how accurately people compare values in pie charts versus bar charts. Which goal of visualization research does this study serve?",
+   "options": [
+    "Recording information on chart use for future generations",
+    "Persuading decision-makers to adopt a new reporting policy",
+    "Understanding how people perceive and comprehend visualizations",
+    "Building larger labelled datasets for training machine learning"
+   ],
+   "answer": 2,
+   "explain": "Perception experiments serve the first research goal: understanding how people perceive visualizations, which then informs design principles.",
+   "explain_vi": "Đo độ chính xác khi so sánh giá trị phục vụ mục tiêu hiểu cách con người tri giác biểu đồ.",
+   "src": "slide 6 p.35"
+  },
+  {
+   "id": "vizintro-072",
+   "set": 2,
+   "level": 2,
+   "q": "The lecture shows an image from about 6200 BC under \"record information\". What does such an artifact demonstrate?",
+   "options": [
+    "Maps were only used for navigation and never for recording facts",
+    "People have recorded information with visual marks since prehistory",
+    "Statistical charts of quantities were invented before writing",
+    "The first bar chart of economic data was drawn around 6200 BC"
+   ],
+   "answer": 1,
+   "explain": "The early artifact (often identified as a wall painting of a town plan) shows that recording information visually is very old; it is not a statistical chart.",
+   "explain_vi": "Hiện vật khoảng 6200 TCN cho thấy con người dùng hình ảnh để ghi thông tin từ thời tiền sử.",
+   "src": "slide 6 p.16"
+  },
+  {
+   "id": "vizintro-073",
+   "set": 3,
+   "level": 1,
+   "q": "Leonardo da Vinci's anatomical and mechanical drawings appear in the lecture as examples of what?",
+   "options": [
+    "Interactive dashboards",
+    "Visualization used to record information",
+    "Statistical graphics for analysis",
+    "Persuasive statistical charts for public policy"
+   ],
+   "answer": 1,
+   "explain": "Da Vinci's drawings record observations of anatomy and machines, illustrating the 'record information' function.",
+   "explain_vi": "Bản vẽ của da Vinci là ví dụ trực quan hoá để ghi lại thông tin.",
+   "src": "slide 6 p.17"
+  },
+  {
+   "id": "vizintro-074",
+   "set": 4,
+   "level": 3,
+   "q": "A designer deconstructs Minard's map using data types. Which pairing of attribute and type is correct?",
+   "options": [
+    "Army size (nominal) encoded by color",
+    "Temperature (nominal) encoded by y position on the map",
+    "Latitude (ordinal) encoded by band width",
+    "Direction of march (nominal) encoded by color"
+   ],
+   "answer": 3,
+   "explain": "Direction (advance vs retreat) is categorical and uses color; army size is quantitative and uses width; latitude is quantitative on the y-axis; temperature is in the lower chart.",
+   "explain_vi": "Chiều hành quân (định danh) được mã hoá bằng màu.",
+   "src": "slide 6 p.29"
+  },
+  {
+   "id": "vizintro-075",
+   "set": 5,
+   "level": 1,
+   "q": "Which Anscombe dataset looks like a typical noisy linear relationship that the regression describes well?",
+   "options": [
+    "Dataset I",
+    "Dataset II",
+    "Dataset III",
+    "Dataset IV"
+   ],
+   "answer": 0,
+   "explain": "Dataset I is a scatter around a straight line, the case where the linear model is appropriate. II is curved, III has an outlier, IV has one leverage point.",
+   "explain_vi": "Tập I là quan hệ tuyến tính có nhiễu, phù hợp với hồi quy tuyến tính.",
+   "src": "slide 6 p.7"
+  },
+  {
+   "id": "vizintro-076",
+   "set": 6,
+   "level": 2,
+   "q": "A treemap of Benin's 2009 exports by product category is an example of which kind of visualization?",
+   "options": [
+    "Information visualization of abstract hierarchical data",
+    "A geographic choropleth map",
+    "Scientific visualization of a continuous physical field",
+    "A volume rendering of medical scans"
+   ],
+   "answer": 0,
+   "explain": "The treemap shows a hierarchy of export categories with rectangle areas; the data are abstract, so it is information visualization.",
+   "explain_vi": "Treemap xuất khẩu theo danh mục là trực quan hoá thông tin cho dữ liệu phân cấp trừu tượng.",
+   "src": "slide 6 p.13"
+  },
+  {
+   "id": "vizintro-077",
+   "set": 7,
+   "level": 3,
+   "q": "A safety engineer must convince managers not to proceed with a test because failure risk rises at low temperature. What lesson from Challenger applies?",
+   "options": [
+    "Show the causal variable against the outcome directly, using all relevant cases",
+    "Present only the flights with failures so that the chart stays short and clear",
+    "Use decorative icons and bold colors so that managers pay attention",
+    "Sort the tests by date, since the chronological order reveals the cause"
+   ],
+   "answer": 0,
+   "explain": "Tufte showed that omitting the no-damage flights and not plotting against temperature hid the risk; plot outcome against the causal variable for all cases.",
+   "explain_vi": "Bài học Challenger: vẽ biến nguyên nhân đối với kết quả, dùng mọi trường hợp liên quan.",
+   "src": "slide 6 p.25"
+  },
+  {
+   "id": "vizintro-078",
+   "set": 8,
+   "level": 2,
+   "q": "What do the three academic definitions of visualization in the lecture (McCormick, Bertin, Card et al.) have in common?",
+   "options": [
+    "They all treat visualization as mapping data to visual form for human understanding",
+    "They all define visualization as a branch of mathematical statistics",
+    "They all require every visualization to be interactive and generated by computer software",
+    "They all limit visualization to data from scientific simulations"
+   ],
+   "answer": 0,
+   "explain": "Each definition links data or symbols to visual form for human perception or cognition. None limits it to statistics, interactivity or science.",
+   "explain_vi": "Cả ba định nghĩa đều coi trực quan hoá là chuyển dữ liệu thành hình ảnh để hỗ trợ hiểu biết của con người.",
+   "src": "slide 6 p.4"
+  },
+  {
+   "id": "vizintro-079",
+   "set": 9,
+   "level": 1,
+   "q": "Which of these appears in the lecture as an application domain of data visualization in the big data era?",
+   "options": [
+    "Football performance analysis",
+    "Compiler code optimization",
+    "Hard disk defragmentation",
+    "Network packet routing tables"
+   ],
+   "answer": 0,
+   "explain": "The lecture shows examples such as Uber traffic, road accidents in Great Britain, football performance analysis and plastic waste pollution.",
+   "explain_vi": "Ví dụ ứng dụng: phân tích hiệu suất bóng đá, giao thông Uber, tai nạn giao thông, rác thải nhựa.",
+   "src": "slide 6 p.43"
+  },
+  {
+   "id": "vizintro-080",
+   "set": 10,
+   "level": 3,
+   "q": "A hospital keeps daily ECG printouts in patient files, and a researcher later uses them to test whether a drug changes heart rhythm. Which two functions of visualization are involved, in order?",
+   "options": [
+    "Conveying information, then recording information",
+    "Recording information, then supporting reasoning",
+    "Recording information, then conveying information",
+    "Supporting reasoning, then conveying information"
+   ],
+   "answer": 1,
+   "explain": "The ECG printouts first record information; testing a hypothesis about the drug is analysis, which supports reasoning.",
+   "explain_vi": "Bản in ECG là ghi lại thông tin; kiểm định giả thuyết là hỗ trợ suy luận.",
+   "src": "slide 6 p.15"
   }
  ]
 }
