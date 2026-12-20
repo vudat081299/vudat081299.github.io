@@ -14024,6 +14024,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
       if (h.charAt(0) === '#' && nxIds[h.slice(1)]) e.classList.add('nx');
     });
     $$('.map svg > text:not(.t-mono), #mapV > text:not(.t-mono)').forEach(function(t){ t.classList.add('nx'); });
+    $$('.map svg > path.s-b[stroke-width="6"], #mapV > path.s-b[stroke-width="5"]').forEach(function(p){ p.classList.add('nx'); });
     var rt = $('.routes'); if (rt && rt.closest('.block')) rt.closest('.block').classList.add('nx');
     var mp = $('figure.map'); if (mp && mp.parentElement) { var sub = mp.parentElement.querySelector(':scope > .sub'); if (sub) sub.classList.add('nx'); }
     [['#tocA', '.side-h.part-a'], ['#tocB', '.side-h.part-b']].forEach(function(p){
