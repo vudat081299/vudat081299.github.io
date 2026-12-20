@@ -93,6 +93,9 @@
 
 ## Nội dung
 
+- Văn ngắn, ý lõi trước. Khái niệm tiếng Anh ghi tiếng Anh; không ghi song song "Việt (English)" hay "English (Việt)".
+- Giải thích tiếng Việt của thuật ngữ: `<span class="term" data-vi="…">English</span>`, lần đầu trong mỗi `article.node`; lần sau
+  ghi trơn. Không bọc trong `h2`, `h3`, `summary`, link, SVG. JS (khối "Thuật ngữ") hiện chú giải khi rê chuột, focus, chạm.
 - Không ghi tên giảng viên hay người soạn slide.
 - Slide chỉ có hình mà mang kiến thức thì vẽ lại bằng SVG, không nhúng ảnh.
 - Kiến thức đề cương có mà slide không dạy: mục ngắn trong bài gần nhất, `p.slide-note` ghi theo đề cương nằm trong khối
