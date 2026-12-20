@@ -611,22 +611,22 @@ html[data-mode="exam"] .nx{display:none!important}
 </head>
 <body>
 <header class="top">
-  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open contents" aria-expanded="false">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Mở mục lục" aria-expanded="false">
     <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
   </button>
-  <a class="top-home" href="../../index.html" aria-label="Home">
+  <a class="top-home" href="../../index.html" aria-label="Về trang chủ">
     <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 8.5 9 3l6 5.5V15H11v-4H7v4H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
   </a>
   <div class="top-name" id="topName"><span class="top-course">Data Management &amp; Visualization</span><span class="top-cur" id="topCur">IT5425</span></div>
-  <div class="seg mode-sw" role="group" aria-label="Page mode">
+  <div class="seg mode-sw" role="group" aria-label="Chế độ trang">
     <button type="button" data-mode="study" aria-pressed="true" title="Full course: every lesson">Course</button>
     <button type="button" data-mode="exam" aria-pressed="false" title="Only the nine exam lessons, plus mock exams">Exam prep</button>
   </div>
-  <button class="icon-btn read-btn" id="readBtn" aria-pressed="false" aria-label="Read all" title="Read all: open every detail block. Click again to return to the outline.">
+  <button class="icon-btn read-btn" id="readBtn" aria-pressed="false" aria-label="Đọc liền" title="Read all: open every detail block. Click again to return to the outline.">
     <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 3.5h5a2 2 0 0 1 2 2V15a1.6 1.6 0 0 0-1.6-1.6H2zM16 3.5h-5a2 2 0 0 0-2 2V15a1.6 1.6 0 0 1 1.6-1.6H16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
     <span>Read all</span>
   </button>
-  <button class="icon-btn" id="themeBtn" aria-label="Toggle light or dark theme">
+  <button class="icon-btn" id="themeBtn" aria-label="Đổi giao diện sáng tối">
     <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 2.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
   </button>
   <div class="bar" id="bar"></div>
@@ -643,7 +643,7 @@ html[data-mode="exam"] .nx{display:none!important}
 </svg>
 
 <div class="layout">
-<nav class="side" id="side" aria-label="Contents">
+<nav class="side" id="side" aria-label="Mục lục">
   <div class="side-h">Start</div>
   <ul class="toc"><li><a href="#tong-quan"><span class="no">00</span><span>Overview &amp; course map</span><span></span></a></li><li class="side-home"><a href="../../index.html"><span class="no">⌂</span><span>Home</span><span></span></a></li><li class="exam-only"><a href="#thi-thu"><span class="no">TT</span><span>Mock exam</span><span></span></a></li></ul>
   <div class="side-h part-a" style="color:var(--a)">Part A · Data management</div>
@@ -13264,7 +13264,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
   /* ── Link bài trước / sau cuối mỗi bài. ── */
   chaps.forEach(function(sec, i){
     var nav = document.createElement('nav');
-    nav.className = 'chap-nav'; nav.setAttribute('aria-label', 'Lesson navigation');
+    nav.className = 'chap-nav'; nav.setAttribute('aria-label', 'Chuyển bài');
     function link(cls, href, small, big){
       var a = document.createElement('a'); a.className = cls; a.href = href;
       a.innerHTML = '<span></span><b></b>';
@@ -14339,8 +14339,8 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     /* Luyện theo chương */
     var avail = CH.filter(function(c){ return bank.byCh[c.k]; });
     if (!ui.chapter || !bank.byCh[ui.chapter]) ui.chapter = avail.length ? avail[0].k : null;
-    var chips = el('div', { class: 'ex-chips', role: 'group', 'aria-label': 'Choose a chapter' });
-    var num = el('input', { type: 'number', class: 'ex-num', min: 1, 'aria-label': 'Number of questions' });
+    var chips = el('div', { class: 'ex-chips', role: 'group', 'aria-label': 'Chọn chương' });
+    var num = el('input', { type: 'number', class: 'ex-num', min: 1, 'aria-label': 'Số câu' });
     function syncNum(){
       var max = ui.chapter ? bank.byCh[ui.chapter].length : 1;
       num.max = max; ui.chapN = Math.max(1, Math.min(max, ui.chapN)); num.value = ui.chapN;
@@ -14413,7 +14413,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     var bar = el('div', { class: 'ex-bar' }, [
       el('span', { class: 'ex-title', text: run.label }),
       el('span', { class: 'ex-stat', id: 'exCnt' }),
-      el('span', { class: 'ex-timer', id: 'exTimer', 'aria-label': 'Timer' }),
+      el('span', { class: 'ex-timer', id: 'exTimer', 'aria-label': 'Đồng hồ' }),
       submitBtn,
       el('div', { id: 'exConfirm' })
     ]);
@@ -14439,7 +14439,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     app.appendChild(wrap);
     var grid = $('#exNav');
     run.qids.forEach(function(id, i){
-      grid.appendChild(el('button', { type: 'button', class: navClass(i), 'aria-label': 'Question ' + (i + 1), onclick: function(){ go(i); focusCard(); } }, [String(i + 1)]));
+      grid.appendChild(el('button', { type: 'button', class: navClass(i), 'aria-label': 'Câu ' + (i + 1), onclick: function(){ go(i); focusCard(); } }, [String(i + 1)]));
     });
     if (run.restored) { run.restored = false; bar.parentNode.insertBefore(el('div', { class: 'ex-notice ex-noprint', text: 'Restored your unfinished attempt from last time.' }), bar.nextSibling); }
     paintCard(false); paintNav(); paintTimer(); paintConfirm();
@@ -14471,7 +14471,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
       run.marked[id] ? el('span', { class: 'ex-tag mk', text: 'Flagged' }) : null
     ]));
     box.appendChild(el('p', { class: 'ex-q', id: 'exQ', tabindex: '-1', text: q.q }));
-    var ul = el('ul', { class: 'ex-opts', role: 'radiogroup', 'aria-label': 'Options for question ' + (run.cur + 1) });
+    var ul = el('ul', { class: 'ex-opts', role: 'radiogroup', 'aria-label': 'Phương án câu ' + (run.cur + 1) });
     run.perm[id].forEach(function(orig, d){
       var inp = el('input', { type: 'radio', name: 'exq', value: String(orig), checked: run.ans[id] === orig ? true : null,
         onchange: function(){ run.ans[id] = orig; persist(); paintNav(); if (ui.confirming) paintConfirm(); } });
@@ -14546,7 +14546,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
       el('p', { class: 'ex-legend' }, ['Green: correct · red: wrong · dashed: blank · yellow dot: flagged'])]);
     wrap.appendChild(navCard);
     wrap.appendChild(el('h3', { class: 'ex-noprint', text: 'Review each question' }));
-    var filt = el('div', { class: 'ex-filter', role: 'group', 'aria-label': 'Filter questions' });
+    var filt = el('div', { class: 'ex-filter', role: 'group', 'aria-label': 'Lọc câu' });
     [['all', 'All'], ['wrong', 'Wrong'], ['blank', 'Blank'], ['marked', 'Flagged']].forEach(function(f){
       filt.appendChild(el('button', { type: 'button', class: 'chip', 'aria-pressed': ui.filter === f[0] ? 'true' : 'false', onclick: function(){ ui.filter = f[0]; paintReview(); paintFilter(); } }, [f[1] + ' (' + counts[f[0]] + ')']));
     });
@@ -14570,7 +14570,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     paintReview();
     var grid = $('#exNav');
     run.qids.forEach(function(id, i){
-      grid.appendChild(el('button', { type: 'button', class: navClass(i), 'aria-label': 'Question ' + (i + 1), onclick: function(){
+      grid.appendChild(el('button', { type: 'button', class: navClass(i), 'aria-label': 'Câu ' + (i + 1), onclick: function(){
         if (ui.filter !== 'all') { ui.filter = 'all'; paintReview(); paintFilter(); }
         var t = document.getElementById('exr-' + i); if (t) t.scrollIntoView();
       } }, [String(i + 1)]));
