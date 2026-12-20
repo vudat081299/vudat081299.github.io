@@ -6313,9 +6313,9 @@ html[data-mode="exam"] .nx{display:none!important}
   <div class="chap-head">
     <div class="chap-no">5.2</div>
     <div class="eyebrow">Bài 5.2 · Feature engineering</div>
-    <h2>Biến dữ liệu thô thành đặc trưng</h2>
+    <h2>Biến dữ liệu thô thành feature</h2>
     <p class="chap-q">Biến đổi dữ liệu thô thế nào để mô hình học tốt hơn trên dữ liệu nó chưa từng thấy?</p>
-    <p class="chap-links">Dựa vào: <a href="#b4-bien">5.1.2</a> (kiểu biến), <a href="#b3-tien-xu-ly">4.7</a> (chuẩn hoá) · Dùng lại ở: <a href="#b11-duong-ong">Bài 16</a> (đường ống văn bản cho trực quan hoá)</p>
+    <p class="chap-links">Dựa vào: <a href="#b4-bien">5.1.2</a> (kiểu biến), <a href="#b3-tien-xu-ly">4.7</a> (normalization) · Dùng lại ở: <a href="#b11-duong-ong">Bài 16</a> (text pipeline cho visualization)</p>
   </div>
   <figure class="skel">
     <div class="lbl">Bản đồ bài</div>
@@ -6382,19 +6382,19 @@ html[data-mode="exam"] .nx{display:none!important}
             <path d="M535 160 C535 196 235 196 235 172" class="f-none s-acc dash" marker-end="url(#arr-a)"/>
             <text x="385" y="194" class="t-m t-c">thử, đo, quay lại sửa đặc trưng</text>
           </svg>
-        </div><figcaption>Phần tốn công nằm ở mũi tên giữa dữ liệu thô và bộ dữ liệu sẵn cho học máy.</figcaption></figure>
-        <p>Feature engineering biến dữ liệu thô thành đặc trưng biểu diễn tốt hơn bài toán, để mô hình dự đoán chính xác hơn trên dữ liệu chưa thấy. Không có hộp đồ nghề vạn năng: kỹ thuật chọn theo kiểu biến (<a href="#b4-bien">5.1.2</a>), theo mô hình và theo hiểu biết về miền.</p>
+        </div><figcaption>Phần tốn công nằm ở mũi tên giữa dữ liệu thô và bộ dữ liệu sẵn cho machine learning.</figcaption></figure>
+        <p><span class="term" data-vi="kỹ thuật đặc trưng: biến dữ liệu thô thành đầu vào tốt cho mô hình">Feature engineering</span> biến dữ liệu thô thành <span class="term" data-vi="đặc trưng: một cột đầu vào của mô hình">feature</span> biểu diễn bài toán tốt hơn, để mô hình dự đoán chính xác hơn trên dữ liệu chưa thấy. Không có công thức chung: kỹ thuật chọn theo kiểu biến (<a href="#b4-bien">5.1.2</a>), theo mô hình và theo <span class="term" data-vi="hiểu biết về lĩnh vực của dữ liệu">domain knowledge</span>.</p>
         <details class="more">
           <summary>Người làm nghề nói gì về feature engineering?</summary>
           <div class="more-body">
-            <p>Định nghĩa trên là của Jason Brownlee. Andrew Ng nhận xét học máy ứng dụng về cơ bản là feature engineering: khó, tốn thời gian và cần hiểu biết chuyên môn. Peter Norvig: nhiều dữ liệu thắng thuật toán khéo, nhưng dữ liệu tốt hơn thắng nhiều dữ liệu.</p>
+            <p>Định nghĩa trên là của Jason Brownlee. Andrew Ng: applied machine learning về cơ bản là feature engineering, khó, tốn thời gian và cần hiểu biết chuyên môn. Peter Norvig: nhiều dữ liệu thắng thuật toán khéo, nhưng dữ liệu tốt hơn thắng nhiều dữ liệu.</p>
           </div>
         </details>
       </div>
     </article>
 
     <article class="node" id="b5-bien-so">
-      <header class="node-h"><span class="node-k">5.2.2</span><h3 class="node-t">Biến số: nhị phân hoá, chia thùng, log, Box-Cox</h3></header>
+      <header class="node-h"><span class="node-k">5.2.2</span><h3 class="node-t">Biến số: binarization, binning, log, Box-Cox</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll">
           <svg viewBox="0 0 720 256" role="img" aria-label="Hai mươi giá trị lệch phải chia bốn thùng theo hai cách: chia đều độ rộng cho thùng đầu mười lăm điểm và hai thùng cuối mỗi thùng một điểm; chia đều tần suất cho mỗi thùng năm điểm với biên 3,5, 5,5 và 12">
@@ -6474,19 +6474,19 @@ html[data-mode="exam"] .nx{display:none!important}
 <text x="40" y="242" class="t-b">số điểm mỗi thùng: 5 · 5 · 5 · 5</text>
           </svg>
         </div><figcaption>Số liệu tự đặt, 20 giá trị.</figcaption></figure>
-        <p>Số đếm trải từ 1 tới 5.000 thì một hệ số tuyến tính phải phục vụ cả hai đầu và vài giá trị cực lớn lấn át khoảng cách, nên nhị phân hoá thành 0/1 hoặc chia thùng: thùng cùng độ rộng chênh số lượng khi dữ liệu lệch, còn thùng theo phân vị (quantile) có số điểm gần như nhau (giá trị trùng nhiều thì vài biên trùng nhau, phải gộp thùng).</p>
+        <p>Số đếm trải từ 1 tới 5.000 thì một hệ số tuyến tính phải phục vụ cả hai đầu, và vài giá trị cực lớn lấn át khoảng cách. Cách gỡ: <span class="term" data-vi="nhị phân hoá: đổi thành 0/1">binarization</span>, hoặc <span class="term" data-vi="chia thùng: gom giá trị vào các khoảng">binning</span>. Thùng cùng độ rộng chênh số điểm khi dữ liệu lệch; thùng theo <span class="term" data-vi="phân vị: mốc chia dữ liệu đã xếp thành các phần bằng nhau">quantile</span> có số điểm gần như nhau (giá trị trùng nhiều thì vài biên trùng nhau, phải gộp thùng).</p>
         <details class="more">
-          <summary>Dãy số trong hình, mốc thùng quen dùng, tên các loại phân vị</summary>
+          <summary>Dãy số trong hình, mốc thùng quen dùng, tên các loại quantile</summary>
           <div class="more-body">
             <p>Dãy trong hình: 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 6, 7, 8, 9, 11, 13, 16, 22, 31, 48. Biên thùng đều tần suất đặt giữa hai giá trị kề nhau, vd (3 + 4)/2 = 3,5.</p>
             <dl class="terms">
               <dt>Binarization</dt><dd>Số đếm như số lần nghe một bài hát đổi thành 0/1 “có/không”.</dd>
               <dt>Fixed-width</dt><dd>Thùng cùng độ rộng hay theo mốc quen ([0, 12), [12, 18), [18, 25), [25, 35) tuổi). Dễ tính, nhưng dữ liệu lệch thì nhiều thùng rỗng.</dd>
-              <dt>Adaptive-width</dt><dd>Chia theo phân vị. 2-quantile là trung vị; 4-quantile là tứ phân vị (quartile); 6-quantile là sextile; 8-quantile là octile; 10-quantile là thập phân vị (decile).</dd>
+              <dt>Adaptive-width</dt><dd>Chia theo quantile. 2-quantile là median; 4-quantile là quartile; 6-quantile là sextile; 8-quantile là octile; 10-quantile là decile.</dd>
             </dl>
           </div>
         </details>
-        <p>Phân phối lệch thì nén đuôi dài bằng log (chỉ cho x &gt; 0; số đếm có 0 thì dùng log(1 + x)) hay Box-Cox, một họ biến đổi lũy thừa chứa log.</p>
+        <p>Phân phối <span class="term" data-vi="lệch: đuôi dài về một phía">skewed</span> thì nén đuôi dài bằng log (chỉ cho x &gt; 0; số đếm có 0 thì dùng log(1 + x)) hay <span class="term" data-vi="họ biến đổi lũy thừa, chứa log là một trường hợp">Box-Cox</span>.</p>
         <details class="more">
           <summary>Log và Box-Cox biến đổi một phân phối lệch ra sao?</summary>
           <div class="more-body">
@@ -6562,7 +6562,7 @@ html[data-mode="exam"] .nx{display:none!important}
     </article>
 
     <article class="node" id="b5-co-gian">
-      <header class="node-h"><span class="node-k">5.2.3</span><h3 class="node-t">Co giãn: min-max, chuẩn hoá z, L2</h3></header>
+      <header class="node-h"><span class="node-k">5.2.3</span><h3 class="node-t">Feature scaling: min-max, z-score, L2</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll">
           <svg viewBox="0 0 720 290" role="img" aria-label="Ba điểm A, B, C trước và sau co giãn: min-max theo từng cột đưa mọi toạ độ về đoạn không tới một; chuẩn hoá L2 theo từng dòng đưa mỗi điểm lên đường tròn đơn vị">
@@ -6616,12 +6616,12 @@ html[data-mode="exam"] .nx{display:none!important}
 <text x="520" y="250" class="t-m t-mono">B (0,32; 0,95)</text>
 <text x="520" y="266" class="t-m t-mono">C (0,71; 0,71)</text>
           </svg>
-        </div><figcaption>Toạ độ tự đặt. Min-max làm theo cột (đặc trưng); L2 làm theo dòng (mẫu).</figcaption></figure>
-        <p>Phương pháp dựa trên khoảng cách (k-NN: xếp lớp theo các điểm gần nhất; k-means) và mô hình phạt độ lớn hệ số (regularization: ridge, lasso, hồi quy logistic mặc định của scikit-learn) bị thang đo chi phối: cột số lớn lấn át khoảng cách, hoặc bị phạt nhẹ hơn mức đáng có. Co giãn (feature scaling) đổi thang đo: min-max và chuẩn hoá z (trừ trung bình, chia độ lệch chuẩn) theo cột, L2 theo dòng.</p>
+        </div><figcaption>Toạ độ tự đặt. Min-max làm theo cột (feature); L2 làm theo dòng (mẫu).</figcaption></figure>
+        <p>Phương pháp dựa trên khoảng cách (<span class="term" data-vi="xếp lớp theo k điểm gần nhất">k-NN</span>, k-means) và mô hình có <span class="term" data-vi="phạt độ lớn hệ số">regularization</span> (ridge, lasso, logistic regression mặc định của scikit-learn) bị thang đo chi phối: cột số lớn lấn át khoảng cách, hoặc bị phạt nhẹ hơn mức đáng có. <span class="term" data-vi="co giãn: đưa các cột về cùng thang đo">Feature scaling</span> gỡ việc này: min-max và <span class="term" data-vi="trừ trung bình, chia độ lệch chuẩn">z-score</span> theo cột, L2 theo dòng.</p>
         <details class="more">
           <summary>Tính tay ba cách trên một ma trận, và tên hàm trong scikit-learn</summary>
           <div class="more-body">
-            <p>Hồi quy tuyến tính không phạt thì co giãn không đổi dự đoán: nhân x với 1000 thì hệ số chia 1000. Thang đo chỉ đổi kết quả khi có phạt hệ số (mọi hệ số bị phạt như nhau dù cột to hay nhỏ) hoặc khi huấn luyện bằng gradient descent và dừng trước khi hội tụ (bề mặt mất mát thuôn dài nên hội tụ chậm). Min-max và z-score đã gặp ở <a href="#b3-tien-xu-ly">4.7</a>, có demo; ở đây thêm L2 theo dòng và cách gọi trong scikit-learn. Min-max và z giữ thứ tự trong từng cột; L2 chia mỗi dòng cho độ dài của nó nên không đảm bảo điều này.</p>
+            <p>Linear regression không phạt thì scaling không đổi dự đoán: nhân x với 1000 thì hệ số chia 1000. Thang đo chỉ đổi kết quả khi có regularization (mọi hệ số bị phạt như nhau dù cột to hay nhỏ) hoặc khi huấn luyện bằng gradient descent và dừng trước khi hội tụ (bề mặt loss thuôn dài nên hội tụ chậm). Min-max và z-score đã gặp ở <a href="#b3-tien-xu-ly">4.7</a>, có demo; ở đây thêm L2 theo dòng và cách gọi trong scikit-learn. Min-max và z giữ thứ tự trong từng cột; L2 chia mỗi dòng cho độ dài của nó nên không đảm bảo điều này.</p>
             <div class="tbl-wrap"><table class="tbl">
               <tr><th>Cách</th><th>Công thức</th><th>Với X = [[1, −1, 2], [2, 0, 0], [0, 1, −1]]</th></tr>
               <tr><td>Min-max</td><td><code>(x − min)/(max − min)</code> theo cột</td><td>[[0,5; 0; 1], [1; 0,5; 0,33], [0; 1; 0]]</td></tr>
@@ -6631,18 +6631,18 @@ html[data-mode="exam"] .nx{display:none!important}
             <p class="muted">Min-max giữ số 0 của dữ liệu thưa khi min = 0 và chịu được cột có độ lệch chuẩn rất nhỏ. Trong scikit-learn: <code>MinMaxScaler</code>, <code>StandardScaler</code> hay <code>preprocessing.scale</code>, <code>Normalizer(norm='l2')</code>. σ dùng ở đây là độ lệch chuẩn tổng thể (chia n).</p>
           </div>
         </details>
-        <p>Tính min, max, μ, σ chỉ trên tập huấn luyện rồi áp nguyên cho tập kiểm tra; tính trên cả bộ thì thông tin tập kiểm tra rò vào mô hình.</p>
+        <p>Tính min, max, μ, σ chỉ trên <span class="term" data-vi="tập huấn luyện">training set</span> rồi áp nguyên cho <span class="term" data-vi="tập kiểm tra">test set</span>; tính trên cả bộ thì thông tin test set rò vào mô hình (<span class="term" data-vi="rò rỉ dữ liệu: mô hình thấy trước thông tin lẽ ra chưa có">data leakage</span>).</p>
         <details class="more">
-          <summary>Rò rỉ làm sai điều gì; trong scikit-learn tách bước ra sao?</summary>
+          <summary>Leakage làm sai điều gì; trong scikit-learn tách bước ra sao?</summary>
           <div class="more-body">
-            <p>Điểm kiểm tra khi ấy có thể đẹp hơn thực tế. Trong scikit-learn: <code>fit</code> trên train, <code>transform</code> trên test. Mọi bước học số từ dữ liệu (scaler, encoder, bộ chọn đặc trưng) đều theo luật này.</p>
+            <p>Điểm trên test set khi ấy đẹp hơn thực tế. Trong scikit-learn: <code>fit</code> trên train, <code>transform</code> trên test. Mọi bước học số từ dữ liệu (scaler, encoder, bộ chọn đặc trưng) đều theo luật này.</p>
           </div>
         </details>
       </div>
     </article>
 
     <article class="node" id="b5-ma-hoa">
-      <header class="node-h"><span class="node-k">5.2.4</span><h3 class="node-t">Mã hoá biến phân loại</h3></header>
+      <header class="node-h"><span class="node-k">5.2.4</span><h3 class="node-t">Categorical encoding</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll">
           <svg viewBox="0 0 700 200" role="img" aria-label="Chọn cách mã hoá biến phân loại: nếu hạng mục có thứ tự dùng mã hoá thứ bậc; nếu ít hạng mục và không thứ tự dùng one-hot; nếu rất nhiều hạng mục dùng mã hoá tần suất, xếp hạng theo số đếm, trung bình mục tiêu, băm đặc trưng hoặc bin-counting">
@@ -6660,25 +6660,25 @@ html[data-mode="exam"] .nx{display:none!important}
             <text x="590" y="178" class="t-b t-c" font-weight="600">target mean, hashing,</text>
             <text x="590" y="196" class="t-b t-c" font-weight="600">bin-counting (5.5)</text>
           </svg>
-        </div><figcaption>Lựa chọn thô theo số hạng mục và có thứ tự hay không; one-hot với hàng nghìn hạng mục sinh ma trận rất thưa.</figcaption></figure>
-        <p>Biến phân loại phải đổi thành số: có thứ tự thì ordinal, ít hạng mục thì one-hot (mỗi hạng mục một cột 0/1), rất nhiều hạng mục thì frequency (tỉ lệ xuất hiện), target mean, hashing hay bin-counting (<a href="#b5-hashing">5.2.5</a>). Label encoding gán mỗi hạng mục một số nguyên: nhanh, nhưng mô hình tuyến tính sẽ hiểu nhầm là có thứ tự và khoảng cách, nên chỉ hợp mô hình cây.</p>
+        </div><figcaption>Chọn theo số <span class="term" data-vi="hạng mục: một giá trị của biến phân loại">category</span> và có thứ tự hay không; one-hot với hàng nghìn category sinh ma trận rất <span class="term" data-vi="thưa: gần hết là số 0">sparse</span>.</figcaption></figure>
+        <p>Biến <span class="term" data-vi="phân loại: giá trị là nhãn, không phải số">categorical</span> phải đổi thành số: có thứ tự thì ordinal, ít category thì <span class="term" data-vi="mỗi category một cột 0/1">one-hot</span>, rất nhiều category thì frequency (tỉ lệ xuất hiện), target mean, hashing hay bin-counting (<a href="#b5-hashing">5.2.5</a>). <span class="term" data-vi="gán mỗi category một số nguyên">Label encoding</span> nhanh, nhưng mô hình tuyến tính sẽ hiểu nhầm là có thứ tự và khoảng cách, nên chỉ hợp mô hình cây.</p>
         <details class="more">
           <summary>LabelCount, frequency là gì; one-hot bỏ một cột khi nào?</summary>
           <div class="more-body">
             <dl class="terms">
-              <dt>LabelCount</dt><dd>Xếp hạng hạng mục theo số đếm trong tập huấn luyện. Dùng được cho cả mô hình tuyến tính lẫn cây; không nhạy ngoại lai; hai hạng mục cùng số đếm thì phải phá hoà, vd theo thứ tự chữ cái.</dd>
+              <dt>LabelCount</dt><dd>Xếp hạng category theo số đếm trong training set. Dùng được cho cả mô hình tuyến tính lẫn cây; không nhạy ngoại lai; hai category cùng số đếm thì phải phá hoà, vd theo thứ tự chữ cái.</dd>
               <dt>Ordinal</dt><dd>Gán số theo đúng thứ tự vốn có: tiểu học 1 &lt; THCS 2 &lt; THPT 3 &lt; đại học 4.</dd>
-              <dt>Frequency</dt><dd>Thay bằng tỉ lệ xuất hiện của hạng mục trong dữ liệu.</dd>
-              <dt>One-hot</dt><dd>k hạng mục thành k cột 0/1, mỗi dòng đúng một cột bằng 1. Với hồi quy tuyến tính có hệ số chặn, bỏ một cột (k − 1 cột) để tránh cộng tuyến hoàn toàn (bẫy biến giả, dummy variable trap): <code>drop='first'</code> trong <code>OneHotEncoder</code>, <code>drop_first=True</code> trong <code>pandas.get_dummies</code>.</dd>
+              <dt>Frequency</dt><dd>Thay bằng tỉ lệ xuất hiện của category trong dữ liệu.</dd>
+              <dt>One-hot</dt><dd>k category thành k cột 0/1, mỗi dòng đúng một cột bằng 1. Với linear regression có <span class="term" data-vi="hệ số chặn">intercept</span>, bỏ một cột (k − 1 cột) để tránh cộng tuyến hoàn toàn, tức <span class="term" data-vi="bẫy biến giả: k cột 0/1 luôn cộng lại bằng 1, trùng với cột hệ số chặn">dummy variable trap</span>: <code>drop='first'</code> trong <code>OneHotEncoder</code>, <code>drop_first=True</code> trong <code>pandas.get_dummies</code>.</dd>
             </dl>
             <p class="slide-note">Slide mã hoá tần suất bằng số đếm thô (red 5, green 3, blue 4); trang chia cho số dòng ra tỉ lệ, cùng thứ tự với số đếm. Ví dụ ordinal trong slide có [male, female], một biến định danh không có thứ bậc; còn ví dụ label encoding lại có các khoảng tuổi vốn có thứ tự.</p>
           </div>
         </details>
-        <p>Target mean thay hạng mục bằng trung bình target của nó. Mạnh nhưng dễ rò rỉ nhãn: tính trên tập huấn luyện mới chỉ chặn rò từ tập kiểm tra, vì mã của mỗi dòng huấn luyện vẫn chứa nhãn của chính nó (hạng mục chỉ có một dòng thì mã bằng đúng nhãn). Vì vậy tính ngoài fold: chia tập huấn luyện thành k phần, mã cho mỗi phần lấy từ k − 1 phần còn lại.</p>
+        <p><span class="term" data-vi="thay category bằng trung bình biến mục tiêu của nó">Target mean encoding</span> mạnh nhưng dễ <span class="term" data-vi="rò rỉ nhãn: đặc trưng chứa sẵn đáp án">target leakage</span>: tính trên training set mới chỉ chặn rò từ test set, vì mã của mỗi dòng huấn luyện vẫn chứa nhãn của chính nó (category chỉ có một dòng thì mã bằng đúng nhãn). Vì vậy tính <span class="term" data-vi="mã cho mỗi phần lấy từ các phần còn lại">out-of-fold</span>: chia training set thành k phần, mã cho mỗi phần lấy từ k − 1 phần còn lại.</p>
         <details class="more">
           <summary>Target mean tính ra sao; bấm thử năm cách mã hoá một cột màu</summary>
           <div class="more-body">
-            <p>Với mỗi hạng mục: a = tổng target, b = số dòng, mã = a/b. Rò rỉ làm điểm trên tập huấn luyện đẹp giả, rồi mô hình kém hẳn trên dữ liệu mới.</p>
+            <p>Với mỗi category: a = tổng target, b = số dòng, mã = a/b. Leakage làm điểm trên training set đẹp giả, rồi mô hình kém hẳn trên dữ liệu mới.</p>
             <div class="demo" id="b5-enc">
               <p class="try"><b>Thử:</b> với Label, mô hình tuyến tính nghĩ red lớn hơn blue. Bấm One-hot để xem cách sửa, rồi đoán trước màu nào có target mean cao nhất.</p>
               <div class="seg" role="group" aria-label="Chọn cách mã hoá">
@@ -6697,7 +6697,7 @@ html[data-mode="exam"] .nx{display:none!important}
     </article>
 
     <article class="node" id="b5-hashing">
-      <header class="node-h"><span class="node-k">5.2.5</span><h3 class="node-t">Hạng mục rất nhiều: hashing và bin-counting</h3></header>
+      <header class="node-h"><span class="node-k">5.2.5</span><h3 class="node-t">Rất nhiều category: hashing và bin-counting</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll">
           <svg viewBox="0 0 700 220" role="img" aria-label="Băm đặc trưng: năm giá trị chuỗi đi qua hàm băm modulo bốn rơi vào bốn cột cố định; hai giá trị rơi cùng một cột gây đụng độ; một giá trị mới chưa từng thấy vẫn có cột">
@@ -6723,11 +6723,11 @@ html[data-mode="exam"] .nx{display:none!important}
             <text x="570" y="214" class="t-m t-c t-bad">cột 1: đụng độ (collision)</text>
           </svg>
         </div><figcaption>Kết quả băm ở đây là minh hoạ, không phải giá trị của một hàm băm cụ thể.</figcaption></figure>
-        <p>Khi hạng mục rất nhiều và có giá trị mới, feature hashing băm giá trị phân loại vào véc tơ độ dài cố định: gọn hơn one-hot, xử lý được giá trị mới, nhưng có thể đụng độ (hai hạng mục chung cột). Bin-counting thay giá trị bằng thống kê liên kết với mục tiêu, như số đếm hay tỉ lệ nhấp CTR = số click / số lượt xem.</p>
+        <p>Khi category rất nhiều và luôn có giá trị mới, <span class="term" data-vi="băm giá trị vào véc tơ có độ dài cố định">feature hashing</span> gọn hơn one-hot và xử lý được giá trị mới, nhưng có thể <span class="term" data-vi="đụng độ: hai category rơi chung một cột">collision</span>. <span class="term" data-vi="thay giá trị bằng thống kê gắn với biến mục tiêu">Bin-counting</span> dùng số đếm hay <span class="term" data-vi="click-through rate: tỉ lệ nhấp">CTR</span> = số click / số lượt xem.</p>
         <details class="more">
           <summary>Băm vào bao nhiêu cột; tính CTR cho ba quảng cáo</summary>
           <div class="more-body">
-            <p>Véc tơ băm dài cố định, vd 100 cột, ít thưa hơn one-hot; nó nhận cả giá trị hiếm như user-agent mới. CTR = P(click | ad). Bin-counting dùng được cho mô hình tuyến tính và phi tuyến; nó cũng có thể đụng độ (hai quảng cáo cùng CTR), và phải cẩn thận rò rỉ nhãn.</p>
+            <p>Véc tơ băm dài cố định, vd 100 cột, ít thưa hơn one-hot; nó nhận cả giá trị hiếm như user-agent mới. CTR = P(click | ad). Bin-counting dùng được cho mô hình tuyến tính và phi tuyến; nó cũng có thể collision (hai quảng cáo cùng CTR), và phải cẩn thận target leakage.</p>
             <div class="tbl-wrap"><table class="tbl">
               <tr><th>ad_id</th><th>lượt xem</th><th>click</th><th>CTR (đặc trưng mới)</th></tr>
               <tr><td>54345</td><td>40 000</td><td>1 200</td><td>0,030</td></tr>
@@ -6741,7 +6741,7 @@ html[data-mode="exam"] .nx{display:none!important}
     </article>
 
     <article class="node" id="b5-van-ban">
-      <header class="node-h"><span class="node-k">5.2.6</span><h3 class="node-t">Dữ liệu văn bản</h3></header>
+      <header class="node-h"><span class="node-k">5.2.6</span><h3 class="node-t">Dữ liệu text</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll">
           <svg viewBox="0 0 700 120" role="img" aria-label="Năm bước chuẩn bị văn bản: làm sạch, tách token, loại bỏ, đưa về gốc từ, làm giàu">
@@ -6758,20 +6758,20 @@ html[data-mode="exam"] .nx{display:none!important}
             </g>
           </svg>
         </div><figcaption>Không phải bài nào cũng cần đủ năm bước.</figcaption></figure>
-        <p>Văn bản được làm sạch, tách token (từ, hay n-gram: n từ liền nhau), bỏ từ quá phổ biến và từ hiếm, đưa từ về gốc, làm giàu (thêm thực thể, cây cú pháp, độ khó đọc), rồi biểu diễn thành véc tơ.</p>
+        <p>Văn bản đi qua: làm sạch → <span class="term" data-vi="tách văn bản thành token: từ, hay n-gram là n từ liền nhau">tokenization</span> → bỏ từ quá phổ biến và từ hiếm → <span class="term" data-vi="chặt đuôi, đưa từ về gốc">stemming</span> → làm giàu (thực thể, cây cú pháp, độ khó đọc) → biểu diễn thành véc tơ.</p>
         <details class="more">
           <summary>Token kiểu khác, cách lọc từ; tiếng Việt có bỏ dấu không?</summary>
           <div class="more-body">
             <dl class="terms">
               <dt>Token kiểu khác</dt><dd>Skip-gram: cặp từ cách nhau vài từ. Char-gram: n ký tự liền nhau, chịu được lỗi chính tả.</dd>
               <dt>Chunking</dt><dd>Chia câu thành cụm từ có nghĩa ngữ pháp như cụm danh từ, cụm động từ; mức trên token, dưới cả câu.</dd>
-              <dt>Lọc</dt><dd>Bỏ stopword; lọc theo tần suất (từ phổ biến riêng của kho); bỏ từ hiếm (từ lạ hay lỗi chính tả); stemming chặt đuôi từ về gốc, lemmatization đưa từ về dạng từ điển.</dd>
+              <dt>Lọc</dt><dd>Bỏ stopword; lọc theo tần suất (từ phổ biến riêng của corpus); bỏ từ hiếm (từ lạ hay lỗi chính tả); stemming chặt đuôi từ về gốc, lemmatization đưa từ về dạng từ điển.</dd>
             </dl>
-            <p>Bài 16 đi lại đường ống này (tách token, stop word, stemming, bag of words) để trực quan hoá văn bản: xem <a href="#b11-duong-ong">đường ống văn bản</a>.</p>
+            <p>Bài 16 đi lại pipeline này (tokenization, stop word, stemming, bag of words) để trực quan hoá văn bản: xem <a href="#b11-duong-ong">text pipeline</a>.</p>
             <p class="slide-note">Slide có bước bỏ dấu (convert accented characters) vì viết cho tiếng Anh. Tiếng Việt thì đừng bỏ dấu: ma, má, mà là ba từ khác nhau. Chỉ đưa văn bản về một dạng Unicode (NFC) và một kiểu đặt dấu (hoà hay hòa).</p>
           </div>
         </details>
-        <p>Bag-of-words (BoW) biến mỗi văn bản thành véc tơ đếm, mỗi vị trí một từ, nên mất mọi thứ tự; tf-idf nhân số lần từ xuất hiện trong văn bản (tf) với độ hiếm của nó trong kho, idf = log(N/df) (N số văn bản, df số văn bản chứa từ).</p>
+        <p><span class="term" data-vi="BoW: mỗi văn bản thành véc tơ đếm từ">Bag-of-words</span> cho mỗi vị trí một từ nên mất mọi thứ tự. <span class="term" data-vi="term frequency × inverse document frequency">tf-idf</span> nhân số lần từ xuất hiện trong văn bản (tf) với độ hiếm của nó trong <span class="term" data-vi="kho văn bản">corpus</span>: idf = log(N/df), N là số văn bản, df là số văn bản chứa từ.</p>
         <details class="more">
           <summary>BoW mất gì, n-gram giữ được gì? Tính tay tf-idf</summary>
           <div class="more-body">
@@ -6797,11 +6797,11 @@ html[data-mode="exam"] .nx{display:none!important}
                 <text x="470" y="166" class="t-b">bản nên không phân biệt được</text>
                 <text x="470" y="184" class="t-b">gì: trọng số 0.</text>
               </svg>
-            </div><figcaption>Kho văn bản tự đặt. Tiếng Việt phải tách từ (word segmentation) trước, vì một từ thường gồm nhiều âm tiết.</figcaption></figure>
+            </div><figcaption>Corpus tự đặt. Tiếng Việt phải <span class="term" data-vi="tách từ: gom âm tiết thành từ">word segmentation</span> trước, vì một từ thường gồm nhiều âm tiết.</figcaption></figure>
             <p class="slide-note">Slide về tf-idf ghi trọng số <code>w = log(1 + tf) × log₁₀(N/df)</code>, tức tf đã được nén bằng log; đó là một biến thể, sách của Manning và cộng sự nén bằng <code>1 + log tf</code> khi tf &gt; 0, còn bảng trên dùng tf thô. scikit-learn mặc định cũng dùng tf thô nhưng idf làm trơn <code>ln((1 + N)/(1 + df)) + 1</code> rồi chuẩn hoá L2 từng dòng, nên số của <code>TfidfVectorizer</code> khác bảng. Với idf ấy, từ có ở mọi văn bản có idf = 1 chứ không phải 0.</p>
           </div>
         </details>
-        <p>Embedding biểu diễn mỗi từ bằng một véc tơ dày ít chiều; từ giống nghĩa có véc tơ gần nhau.</p>
+        <p><span class="term" data-vi="biểu diễn mỗi từ bằng một véc tơ dày, ít chiều">Embedding</span> đặt từ giống nghĩa ở các véc tơ gần nhau.</p>
         <details class="more">
           <summary>Word2vec, BERT, Sentence-BERT và topic model khác nhau ra sao?</summary>
           <div class="more-body">
@@ -6850,26 +6850,26 @@ html[data-mode="exam"] .nx{display:none!important}
 <text x="520" y="210" class="t-m t-mono">[22, 24) ∪ [0, 5)</text>
           </svg>
         </div><figcaption>Khung giờ theo bảng trong slide; khoảng nửa mở [a, b).</figcaption></figure>
-        <p>Một mốc giờ đổi được thành nhiều đặc trưng: khung giờ, ngày thường hay cuối tuần, gần ngày lễ, hiệu thời gian giữa hai lần tương tác.</p>
+        <p>Một <span class="term" data-vi="mốc thời gian">timestamp</span> đổi được thành nhiều feature: khung giờ, ngày thường hay cuối tuần, gần ngày lễ, hiệu thời gian giữa hai lần tương tác.</p>
         <details class="more">
-          <summary>Múi giờ, ngày lương, hiệu thời gian: đặc trưng thời gian hay dùng</summary>
+          <summary>Múi giờ, ngày lương, hiệu thời gian: feature thời gian hay dùng</summary>
           <div class="more-body">
             <ul><li>Đổi về một múi giờ; để ý nước nhiều múi giờ và giờ mùa hè (DST).</li><li>Chia thùng thời gian; trích ngày thường/cuối tuần, tuần, tháng, quý, năm.</li><li>Gần sự kiện lớn: <code>date_X_days_before_holidays</code>, <code>first_saturday_of_the_month</code> (gần ngày lương).</li><li>Hiệu thời gian: lúc tương tác − lúc đăng bài (sở thích phai dần); lần tương tác cuối − lần này.</li></ul>
             <p class="slide-note">Bảng khung giờ trong slide ghi Night là “[22-24) and (00-05]”, chồng lên khung sáng sớm ở 5 giờ; hình dùng [0, 5).</p>
           </div>
         </details>
-        <p>Một địa chỉ đổi thành toạ độ, rồi suy ra khoảng cách hay tốc độ di chuyển; hai lần đăng nhập cách 1 000 km trong 30 phút là tốc độ không thể, đáng ngờ gian lận.</p>
+        <p>Một địa chỉ đổi thành toạ độ (<span class="term" data-vi="đổi địa chỉ chữ thành kinh độ, vĩ độ">geocoding</span>), rồi suy ra khoảng cách hay tốc độ di chuyển; hai lần đăng nhập cách 1 000 km trong 30 phút là tốc độ không thể, đáng ngờ gian lận.</p>
         <details class="more">
           <summary>Lấy toạ độ thế nào, tính tốc độ ra sao, làm giàu bằng gì?</summary>
           <div class="more-body">
-            <ul><li>Toạ độ GPS (có khi phải đổi hệ chiếu); địa chỉ phải geocoding; mã bưu chính, thành phố thì gắn toạ độ tâm vùng.</li><li>Đặc trưng suy ra: khoảng cách từ người dùng tới khách sạn đang tìm.</li><li>Tốc độ ấy là 2 000 km/h, nhanh hơn máy bay.</li><li>Làm giàu bằng dữ liệu ngoài, vd thống kê dân số, thu nhập theo vùng.</li></ul>
+            <ul><li>Toạ độ GPS (có khi phải đổi hệ chiếu); địa chỉ phải geocoding; mã bưu chính, thành phố thì gắn toạ độ tâm vùng.</li><li>Feature suy ra: khoảng cách từ người dùng tới khách sạn đang tìm.</li><li>Tốc độ ấy là 2 000 km/h, nhanh hơn máy bay.</li><li>Làm giàu bằng dữ liệu ngoài, vd thống kê dân số, thu nhập theo vùng.</li></ul>
           </div>
         </details>
       </div>
     </article>
 
     <article class="node" id="b5-chon">
-      <header class="node-h"><span class="node-k">5.2.8</span><h3 class="node-t">Đặc trưng tương tác và chọn đặc trưng</h3></header>
+      <header class="node-h"><span class="node-k">5.2.8</span><h3 class="node-t">Interaction feature và feature selection</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll">
           <svg viewBox="0 0 700 170" role="img" aria-label="Đặc trưng đa thức bậc hai: hai cột a và b sinh ra sáu cột gồm hằng số một, a, b, a bình phương, a nhân b, b bình phương; ví dụ với ba dòng số liệu">
@@ -6891,25 +6891,25 @@ html[data-mode="exam"] .nx{display:none!important}
             <text x="350" y="158" class="t-m t-c">cột a·b là đặc trưng tương tác cặp; d đặc trưng gốc sinh ra cỡ d²/2 cặp</text>
           </svg>
         </div><figcaption>Ví dụ trong slide: ma trận X ba dòng, hai cột.</figcaption></figure>
-        <p>Thêm tích cặp như x₁x₂ giúp mô hình tuyến tính thấy tương tác giữa hai đặc trưng, nhưng d đặc trưng gốc sinh cỡ d²/2 cặp, nên phải chọn lọc. Filter chấm điểm từng đặc trưng không dùng mô hình cụ thể, wrapper thử tập đặc trưng bằng chính một mô hình, embedded chọn ngay trong lúc huấn luyện.</p>
+        <p>Thêm <span class="term" data-vi="đặc trưng tương tác: tích của hai đặc trưng, như x₁x₂">interaction feature</span> giúp mô hình tuyến tính thấy hai feature tác động cùng nhau, nhưng d feature gốc sinh cỡ d²/2 cặp, nên phải <span class="term" data-vi="chọn đặc trưng: giữ những cột có ích">feature selection</span>. <span class="term" data-vi="lọc: chấm điểm độc lập với mô hình">Filter</span> chấm điểm từng feature, <span class="term" data-vi="bao: bọc quanh một mô hình cụ thể">wrapper</span> thử tập feature bằng mô hình, <span class="term" data-vi="nhúng: lựa chọn nằm sẵn trong mô hình">embedded</span> chọn ngay trong lúc huấn luyện.</p>
         <details class="more">
-          <summary>Công thức có tích cặp, lợi ích chọn lọc, so ba họ</summary>
+          <summary>Công thức có tích cặp, lợi ích của feature selection, so ba họ</summary>
           <div class="more-body">
-            <p>Mô hình <code>y = w₁x₁ + … + wₙxₙ</code> mở rộng bằng các tích cặp: <code>+ w₁,₁x₁x₁ + w₁,₂x₁x₂ + …</code>. Ma trận X trong hình là <code>np.arange(6).reshape(3, 2)</code>. Chọn lọc làm mô hình nhanh hơn, đơn giản và dễ giải thích hơn, dự đoán tốt hơn, ít quá khớp hơn. Wrapper tìm tập đặc trưng theo cách vét cạn, tham lam hay ngẫu nhiên.</p>
+            <p>Mô hình <code>y = w₁x₁ + … + wₙxₙ</code> mở rộng bằng các tích cặp: <code>+ w₁,₁x₁x₁ + w₁,₂x₁x₂ + …</code>. Ma trận X trong hình là <code>np.arange(6).reshape(3, 2)</code>. Feature selection làm mô hình nhanh hơn, đơn giản và dễ giải thích hơn, dự đoán tốt hơn, ít <span class="term" data-vi="quá khớp: học thuộc tập huấn luyện, kém trên dữ liệu mới">overfitting</span> hơn. Wrapper tìm tập feature theo cách vét cạn, tham lam (greedy) hay ngẫu nhiên.</p>
             <div class="tbl-wrap"><table class="tbl">
               <tr><th></th><th>Filter</th><th>Wrapper</th><th>Embedded</th></tr>
               <tr><td>Tốc độ</td><td>Nhanh nhất</td><td>Chậm: mỗi tập con huấn luyện một mô hình</td><td>Ở giữa</td></tr>
-              <tr><td>Quá khớp</td><td>Ít</td><td>Dễ quá khớp</td><td>Mô hình tuyến tính: phạt hệ số lớn (regularization). Cây: giới hạn độ sâu hay cắt tỉa</td></tr>
-              <tr><td>Ví dụ</td><td>Tương quan, χ², ANOVA, information gain</td><td>Forward selection, backward elimination, stepwise</td><td>LASSO, Elastic Net: phạt L1 đưa hệ số của đặc trưng thừa về 0. Cây quyết định, rừng ngẫu nhiên: mỗi lần tách nút chọn một đặc trưng; đặc trưng có độ quan trọng thấp thì bỏ</td></tr>
+              <tr><td>Overfitting</td><td>Ít</td><td>Dễ overfit</td><td>Mô hình tuyến tính: regularization. Cây: giới hạn độ sâu hay pruning</td></tr>
+              <tr><td>Ví dụ</td><td>Tương quan, χ², ANOVA, information gain</td><td>Forward selection, backward elimination, stepwise</td><td>LASSO, Elastic Net: phạt L1 đưa hệ số của feature thừa về 0. Decision tree, random forest: mỗi lần tách nút chọn một feature; feature có importance thấp thì bỏ</td></tr>
             </table></div>
-            <p class="muted">Ridge (phạt L2) chỉ làm hệ số nhỏ lại chứ không đưa về 0, nên giảm quá khớp nhưng không tự chọn đặc trưng. LASSO (phạt L1) và Elastic Net (trộn L1 với L2) mới đưa một số hệ số về 0, tức loại đặc trưng.</p>
-            <p class="slide-note">Slide gọi tìm vét cạn là “greedy”: sai. Vét cạn thử mọi tổ hợp; tham lam (forward, backward) thêm hoặc bớt từng đặc trưng một.</p>
+            <p class="muted">Ridge (phạt L2) chỉ làm hệ số nhỏ lại chứ không đưa về 0, nên giảm overfitting nhưng không tự chọn feature. LASSO (phạt L1) và Elastic Net (trộn L1 với L2) mới đưa một số hệ số về 0, tức loại feature.</p>
+            <p class="slide-note">Slide gọi tìm vét cạn (exhaustive) là “greedy”: sai. Exhaustive thử mọi tổ hợp; greedy (forward, backward) thêm hoặc bớt từng feature một.</p>
           </div>
         </details>
         <details class="more">
-          <summary>Chọn đặc trưng khi kiểm định chéo làm thế nào?</summary>
+          <summary>Feature selection khi cross-validation làm thế nào?</summary>
           <div class="more-body">
-            <p class="muted">Chọn đặc trưng cũng chỉ được dùng tập huấn luyện; khi kiểm định chéo thì làm lại trong từng fold. Gói tiền xử lý, chọn đặc trưng và mô hình vào một <code>Pipeline</code> của scikit-learn để mỗi bước chỉ <code>fit</code> trên phần huấn luyện.</p>
+            <p class="muted">Feature selection cũng chỉ được dùng training set; khi <span class="term" data-vi="kiểm định chéo: chia k phần, lần lượt lấy một phần làm tập kiểm tra">cross-validation</span> thì làm lại trong từng fold. Gói tiền xử lý, feature selection và mô hình vào một <code>Pipeline</code> của scikit-learn để mỗi bước chỉ <code>fit</code> trên phần huấn luyện.</p>
           </div>
         </details>
       </div>
@@ -6918,10 +6918,10 @@ html[data-mode="exam"] .nx{display:none!important}
   </div>
   <div class="recap"><h3>Mang theo</h3><ul>
     <li>Feature engineering là chỗ hiểu biết về miền biến thành độ chính xác; không có công thức chung.</li>
-    <li>Biến số: nhị phân hoá, chia thùng (đều độ rộng hay đều tần suất), log/Box-Cox cho dữ liệu lệch, co giãn cho mô hình nhạy thang.</li>
-    <li>Biến phân loại: ordinal khi có thứ tự, one-hot khi ít hạng mục, target mean, hashing, bin-counting khi rất nhiều hạng mục (coi chừng rò rỉ nhãn).</li>
-    <li>Văn bản: làm sạch → token → véc tơ (BoW, n-gram, tf-idf, embedding).</li>
-    <li>Tạo thêm đặc trưng tương tác rồi chọn lọc bằng filter, wrapper hoặc embedded.</li>
+    <li>Biến số: binarization, binning (đều độ rộng hay theo quantile), log/Box-Cox cho dữ liệu lệch, scaling cho mô hình nhạy thang đo.</li>
+    <li>Biến categorical: ordinal khi có thứ tự, one-hot khi ít category; target mean, hashing, bin-counting khi rất nhiều category (coi chừng target leakage).</li>
+    <li>Text: làm sạch → token → véc tơ (BoW, n-gram, tf-idf, embedding).</li>
+    <li>Tạo interaction feature rồi chọn lọc bằng filter, wrapper hoặc embedded.</li>
   </ul></div>
   <div class="quiz-list">
     <details class="quiz"><summary>Cột “tỉnh/thành” có 34 giá trị, dùng cho hồi quy tuyến tính. Vì sao label encoding là lựa chọn kém? Nên dùng gì?</summary><div>Label encoding gán 0…33 theo thứ tự tuỳ ý; mô hình tuyến tính sẽ coi tỉnh 32 “lớn gấp đôi” tỉnh 16, một quan hệ không có thật. Dùng one-hot (33 cột 0/1, bỏ một tỉnh làm mốc để tránh cộng tuyến với hệ số chặn) hoặc target mean encoding tính ngoài fold nếu muốn gọn.</div></details>
