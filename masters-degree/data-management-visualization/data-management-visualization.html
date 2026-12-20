@@ -890,7 +890,7 @@ html[data-mode="exam"] .nx{display:none!important}
             </g>
           </svg>
         </div><figcaption>Dải dưới cùng: vòng đời đầu-cuối mà cả hai tầng phủ lên.</figcaption></figure>
-        <p><span class="term" data-vi="quản trị dữ liệu">Data governance</span> là tập hợp quy trình, vai trò, chính sách, tiêu chuẩn và chỉ số bảo đảm thông tin được dùng hiệu quả trong toàn bộ vòng đời dữ liệu. Governance quyết định cái gì phải đúng, ai chịu trách nhiệm; <span class="term" data-vi="quản lý dữ liệu">data management</span> thực thi bằng kỹ thuật, và governance không có triển khai thì chỉ là tài liệu. DAMA-DMBOK2 (bộ tri thức quản lý dữ liệu do hiệp hội DAMA International soạn, bản 2; gọi tắt DMBOK) định nghĩa management rộng hơn, gồm cả kế hoạch, chính sách và thực hành.</p>
+        <p><span class="term" data-vi="quản trị dữ liệu">Data governance</span> là tập hợp quy trình, vai trò, chính sách, tiêu chuẩn và chỉ số bảo đảm thông tin được dùng hiệu quả trong toàn bộ vòng đời dữ liệu. Governance quyết định cái gì phải đúng, ai chịu trách nhiệm; <span class="term" data-vi="quản lý dữ liệu">data management</span> thực thi bằng kỹ thuật, và governance không có triển khai thì chỉ là tài liệu. <span class="term" data-vi="bộ tri thức quản lý dữ liệu của hiệp hội DAMA International, bản 2; gọi tắt DMBOK">DAMA-DMBOK2</span> định nghĩa management rộng hơn, gồm cả kế hoạch, chính sách và thực hành.</p>
         <details class="more">
           <summary>Mỗi tầng lo gì, và DAMA-DMBOK2 định nghĩa rộng hơn slide ra sao?</summary>
           <div class="more-body">
@@ -1033,7 +1033,7 @@ html[data-mode="exam"] .nx{display:none!important}
             <text x="20" y="262" class="t-m">phân tích lineage, hiệu quả, ROI</text>
           </svg>
         </div><figcaption>Discover và Define thường đi qua đi lại nhiều lần trước khi áp dụng.</figcaption></figure>
-        <p>Quy trình quản trị là một vòng: <span class="term" data-vi="khám phá">discover</span> → <span class="term" data-vi="định nghĩa">define</span> → áp dụng → đo lường và giám sát, rồi quay lại khám phá.</p>
+        <p>Quy trình quản trị là một vòng: <span class="term" data-vi="khám phá">discover</span> → <span class="term" data-vi="định nghĩa">define</span> → <span class="term" data-vi="áp dụng">apply</span> → <span class="term" data-vi="đo lường và giám sát">measure and monitor</span>, rồi quay lại discover.</p>
         <details class="more">
           <summary>Phân tích CRUD là gì, và chiến lược phải trả lời bảy câu hỏi nào?</summary>
           <div class="more-body">
@@ -1273,7 +1273,7 @@ html[data-mode="exam"] .nx{display:none!important}
             <text x="340" y="194" class="t-m t-c t-mono">Thao tác chính: CREATE · READ(offset, size) · WRITE(offset, size) · DELETE</text>
           </svg>
         </div><figcaption>Đường dẫn ví dụ theo kiểu cây UNIX.</figcaption></figure>
-        <p>File là dãy bit lưu bền vững, kèm tên và metadata; hệ thống file (file system, FS) kiểm soát cách file được cất và lấy ra. FS cục bộ gắn với một máy; FS phân tán cho nhiều máy cùng phục vụ một không gian file.</p>
+        <p>File là dãy bit lưu bền vững, kèm tên và metadata; <span class="term" data-vi="hệ thống file">file system</span> (FS) kiểm soát cách file được cất và lấy ra. FS cục bộ gắn với một máy; FS phân tán cho nhiều máy cùng phục vụ một không gian file.</p>
         <details class="more">
           <summary>Bền vững nghĩa là gì, và ví dụ từng loại FS?</summary>
           <div class="more-body">
@@ -1316,7 +1316,7 @@ html[data-mode="exam"] .nx{display:none!important}
             <text x="480" y="184" class="t-m">sửa tham chiếu tới file</text>
           </svg>
         </div><figcaption>Độc lập vị trí kéo theo trong suốt vị trí; điều ngược lại không chắc đúng.</figcaption></figure>
-        <p>FS phân tán nhắm hai đích: trong suốt, tức dùng như file cục bộ, tên không lộ máy chứa (trong suốt vị trí, location transparency), mạnh hơn thì đổi máy mà giữ tên (độc lập vị trí, location independence), nhờ đặt tên và <span class="term" data-vi="gắn">mount</span>; và sẵn sàng dù đông người hay hỏng máy, nhờ nhân bản.</p>
+        <p>FS phân tán nhắm hai đích. Một là <span class="term" data-vi="trong suốt: dùng file ở xa như file cục bộ">transparency</span>: tên không lộ máy chứa (<span class="term" data-vi="trong suốt vị trí">location transparency</span>), mạnh hơn là đổi máy mà giữ tên (<span class="term" data-vi="độc lập vị trí">location independence</span>); làm được nhờ đặt tên và <span class="term" data-vi="gắn">mount</span>. Hai là <span class="term" data-vi="sẵn sàng">availability</span> dù đông người hay hỏng máy, nhờ replication.</p>
         <details class="more">
           <summary>FS phân tán đem lại gì, và “trong suốt” chia mấy loại?</summary>
           <div class="more-body">
@@ -2073,7 +2073,7 @@ html[data-mode="exam"] .nx{display:none!important}
             <path d="M530 224 L444 204.9" class="s-ink" marker-end="url(#arr)"/><path d="M530 224 L616 204.9" class="s-ink" marker-end="url(#arr)"/>
           </svg>
         </div><figcaption>Datanode gửi block report và heartbeat cho cả hai Namenode, vì vị trí khối chỉ nằm trong RAM; nhờ vậy Namenode <span class="term" data-vi="dự phòng">Standby</span> luôn biết khối ở đâu.</figcaption></figure>
-        <p>Trong cụm không bật HA (sẵn sàng cao, xem dưới), Namenode là điểm hỏng duy nhất: nó chết thì không ai biết khối nằm đâu, cả cụm dừng dù Datanode còn sống. Secondary Namenode chỉ định kỳ gộp <span class="term" data-vi="ảnh chụp không gian tên">FsImage</span> với <span class="term" data-vi="nhật ký thay đổi sau ảnh chụp">EditLog</span>, việc gộp gọi là checkpoint, để Namenode khởi động lại nhanh.</p>
+        <p>Trong cụm không bật <span class="term" data-vi="high availability: sẵn sàng cao">HA</span>, Namenode là điểm hỏng duy nhất: nó chết thì không ai biết khối nằm đâu, cả cụm dừng dù Datanode còn sống. Secondary Namenode chỉ định kỳ gộp <span class="term" data-vi="ảnh chụp không gian tên">FsImage</span> với <span class="term" data-vi="nhật ký thay đổi sau ảnh chụp">EditLog</span>, việc gộp gọi là checkpoint, để Namenode khởi động lại nhanh.</p>
         <details class="more">
           <summary>Checkpoint chạy khi nào, và slide nói sai ở đâu?</summary>
           <div class="more-body">
@@ -2081,7 +2081,7 @@ html[data-mode="exam"] .nx{display:none!important}
             <p class="slide-note">Slide ghi việc gộp xảy ra “khi Namenode khởi động lại”: không đúng. Secondary NN làm checkpoint theo chu kỳ, để lúc Namenode khởi động lại chỉ phải chạy một EditLog ngắn.</p>
           </div>
         </details>
-        <p>Muốn thay thế tức thì cần cụm <span class="term" data-vi="sẵn sàng cao">HA</span>: Standby Namenode đọc cùng nhật ký qua nhóm <span class="term" data-vi="các máy cùng giữ nhật ký chung">Journal Node</span> và được <span class="term" data-vi="dịch vụ điều phối">ZooKeeper</span> chuyển lên khi Active Namenode hỏng.</p>
+        <p>Muốn thay thế tức thì cần cụm HA: Standby Namenode đọc cùng nhật ký qua nhóm <span class="term" data-vi="các máy cùng giữ nhật ký chung">Journal Node</span> và được <span class="term" data-vi="dịch vụ điều phối">ZooKeeper</span> chuyển lên khi Active Namenode hỏng.</p>
         <details class="more">
           <summary>Nhật ký chung giữ ở đâu, và ai quyết Namenode nào làm Active?</summary>
           <div class="more-body">
@@ -2348,7 +2348,7 @@ html[data-mode="exam"] .nx{display:none!important}
 <path d="M215 160 L215 178" class="s-ink dash"/><path d="M370 125 L370 178" class="s-ink dash"/><path d="M520 125 L520 178" class="s-ink dash"/>
 </svg>
         </div><figcaption>Vùng đệm là tuỳ chọn; mọi bước đều ghi metadata vào cùng một kho.</figcaption></figure>
-        <p>ETL <span class="term" data-vi="trích">extract</span> dữ liệu khỏi nguồn hiệu quả nhất có thể, biến đổi (transform: tính toán, làm sạch, khớp nhiều nguồn) rồi <span class="term" data-vi="nạp">load</span> vào kho. <span class="term" data-vi="vùng đệm">Staging area</span> là chỗ chứa tạm giữa các bước, cần chủ yếu vì lý do thời điểm: không trích được mọi nguồn cùng một lúc. Kho metadata (metadata repository) lưu dữ liệu định nghĩa mọi đối tượng của kho.</p>
+        <p>ETL: <span class="term" data-vi="trích">extract</span> dữ liệu khỏi nguồn hiệu quả nhất có thể, <span class="term" data-vi="biến đổi">transform</span> (tính toán, làm sạch, khớp nhiều nguồn), rồi <span class="term" data-vi="nạp">load</span> vào kho. <span class="term" data-vi="vùng đệm">Staging area</span> là chỗ chứa tạm giữa các bước, cần chủ yếu vì lý do thời điểm: không trích được mọi nguồn cùng một lúc. <span class="term" data-vi="kho metadata">Metadata repository</span> lưu dữ liệu định nghĩa mọi đối tượng của kho.</p>
         <details class="more">
           <summary>Vùng đệm làm được gì, và ETL thêm giá trị ở đâu?</summary>
           <div class="more-body">
@@ -2590,7 +2590,7 @@ html[data-mode="exam"] .nx{display:none!important}
 <text x="392" y="210" class="t-m t-e t-mono">3-D (base)</text>
 </svg>
         </div><figcaption>Trái: mỗi ô là doanh số của một bộ (sản phẩm, quý, nước); ô tô đậm là TV, quý 1, U.S.A = 100, dòng đầu của bảng trong slide. Phải: ba chiều cho 2³ = 8 cuboid.</figcaption></figure>
-        <p>Mô hình đa chiều nhìn dữ liệu như một <span class="term" data-vi="khối">data cube</span>: bảng fact chứa số đo (measure, vd số tiền bán) cùng khoá tới các bảng <span class="term" data-vi="chiều">dimension</span>, còn chiều cho ngữ cảnh như mặt hàng, nơi bán, thời gian. Mỗi tập con các chiều cho một cuboid, tức bảng tổng hợp theo đúng các chiều ấy: n chiều có 2ⁿ cuboid, từ cuboid gốc (base, n chiều, chi tiết nhất) tới cuboid đỉnh (apex, 0 chiều, chỉ một số tổng, ký hiệu all).</p>
+        <p>Mô hình đa chiều nhìn dữ liệu như một <span class="term" data-vi="khối">data cube</span>: bảng fact chứa <span class="term" data-vi="số đo">measure</span> (vd số tiền bán) cùng khoá tới các bảng <span class="term" data-vi="chiều">dimension</span>, còn chiều cho ngữ cảnh như mặt hàng, nơi bán, thời gian. Mỗi tập con các chiều cho một cuboid, tức bảng tổng hợp theo đúng các chiều ấy: n chiều có 2ⁿ cuboid, từ <span class="term" data-vi="cuboid gốc">base cuboid</span> (n chiều, chi tiết nhất) tới <span class="term" data-vi="cuboid đỉnh">apex cuboid</span> (0 chiều, chỉ một số tổng, ký hiệu all).</p>
         <details class="more">
           <summary>Bảng biến thành khối ra sao, và bốn chiều thì bao nhiêu cuboid?</summary>
           <div class="more-body">
@@ -2633,7 +2633,7 @@ html[data-mode="exam"] .nx{display:none!important}
                 <text x="612" y="90" class="t-m t-e">bông tuyết</text>
               </svg>
         </div><figcaption>Bảng fact giữ các khoá ngoại và số đo; bảng chiều trả lời khi nào, cái gì, ở đâu, ai. Hộp nét đứt: tách bảng chiều thành bảng con là lược đồ bông tuyết.</figcaption></figure>
-        <p><span class="term" data-vi="lược đồ sao">Star schema</span> đặt một bảng fact ở giữa, nối thẳng với từng bảng chiều; <span class="term" data-vi="lược đồ bông tuyết">snowflake</span> chuẩn hoá một phần phân cấp của chiều thành các bảng nhỏ hơn; chòm sao fact (fact constellation, còn gọi galaxy schema) có nhiều bảng fact dùng chung bảng chiều. Sao ít phép nối nên truy vấn nhanh và dễ hiểu; bông tuyết bớt trùng lặp trong bảng chiều nhưng truy vấn phải nối nhiều hơn.</p>
+        <p><span class="term" data-vi="lược đồ sao">Star schema</span> đặt một bảng fact ở giữa, nối thẳng với từng bảng chiều; <span class="term" data-vi="lược đồ bông tuyết">snowflake</span> chuẩn hoá một phần phân cấp của chiều thành các bảng nhỏ hơn; <span class="term" data-vi="chòm sao fact">fact constellation</span> (còn gọi galaxy schema) có nhiều bảng fact dùng chung bảng chiều. Sao ít phép nối nên truy vấn nhanh và dễ hiểu; bông tuyết bớt trùng lặp trong bảng chiều nhưng truy vấn phải nối nhiều hơn.</p>
         <details class="more">
           <summary>Bảng fact giữ gì, và chòm sao trông thế nào?</summary>
           <div class="more-body">
@@ -3685,7 +3685,7 @@ html[data-mode="exam"] .nx{display:none!important}
             <text x="315" y="166" class="t-m t-c">70–80% công sức một dự án BI</text>
           </svg>
         </div><figcaption>Cách tiếp cận vật lý: dữ liệu được chép về một nơi trước khi hỏi.</figcaption></figure>
-        <p>Kho dữ liệu chép dữ liệu từ các nguồn <span class="term" data-vi="hệ ghi giao dịch hằng ngày">OLTP</span> về một nơi qua ETL: <span class="term" data-vi="trích xuất">Extract</span>, <span class="term" data-vi="biến đổi">Transform</span>, <span class="term" data-vi="nạp">Load</span>, để phân tích OLAP (theo nhiều chiều, trên dữ liệu đã tổng hợp). Đổi lại, kho phải làm sạch mọi định dạng, tốn chỗ và nạp lại định kỳ.</p>
+        <p>Kho dữ liệu chép dữ liệu từ các nguồn <span class="term" data-vi="hệ ghi giao dịch hằng ngày">OLTP</span> về một nơi qua ETL: <span class="term" data-vi="trích xuất">Extract</span>, <span class="term" data-vi="biến đổi">Transform</span>, <span class="term" data-vi="nạp">Load</span>, để phân tích <span class="term" data-vi="phân tích theo nhiều chiều, trên dữ liệu đã tổng hợp">OLAP</span>. Đổi lại, kho phải làm sạch mọi định dạng, tốn chỗ và nạp lại định kỳ.</p>
         <details class="more">
           <summary>Kho được và mất gì; OLTP, OLAP, BI cụ thể là gì?</summary>
           <div class="more-body">
@@ -3728,7 +3728,7 @@ html[data-mode="exam"] .nx{display:none!important}
             </g>
           </svg>
         </div><figcaption>Mỗi câu hỏi: tìm nguồn có dữ liệu, hỏi từng nguồn, gộp kết quả.</figcaption></figure>
-        <p>Tích hợp ảo để dữ liệu tại nguồn: bộ trung gian (mediator) <span class="term" data-vi="viết lại câu hỏi">reformulation</span> trên lược đồ trung gian thành câu hỏi cho từng nguồn, wrapper đổi định dạng của mỗi nguồn; dữ liệu luôn tươi, nhưng chậm theo nguồn chậm nhất và khó tối ưu câu hỏi.</p>
+        <p>Tích hợp ảo để dữ liệu tại nguồn: <span class="term" data-vi="bộ trung gian">mediator</span> nhận câu hỏi trên <span class="term" data-vi="lược đồ trung gian">mediated schema</span> rồi dùng <span class="term" data-vi="viết lại câu hỏi">reformulation</span> để đổi nó thành câu hỏi cho từng nguồn; <span class="term" data-vi="chương trình đổi định dạng gốc của một nguồn sang dạng mediator hiểu">wrapper</span> đổi định dạng của mỗi nguồn. Dữ liệu luôn tươi, nhưng chậm theo nguồn chậm nhất và khó tối ưu câu hỏi.</p>
         <details class="more">
           <summary>Viết lại câu hỏi thế nào, và bộ trung gian cần biết gì về nguồn?</summary>
           <div class="more-body">
@@ -4203,7 +4203,7 @@ html[data-mode="exam"] .nx{display:none!important}
           <input type="range" id="b4-mean-x" min="23" max="100" step="1" value="38">
           <p class="demo-out" id="b4-mean-out">—</p>
         </div>
-        <p><span class="term" data-vi="yếu vị">Mode</span> là giá trị gặp nhiều nhất. Muốn giá trị tiêu biểu của dữ liệu lệch hay có ngoại lai (giá trị khác hẳn phần còn lại) thì dùng trung vị, vì một giá trị cực lớn kéo trung bình theo mà trung vị đứng yên; cần tổng hay kỳ vọng thì vẫn dùng trung bình (tổng = n × trung bình).</p>
+        <p><span class="term" data-vi="trung bình">Mean</span> là tổng chia số quan sát; <span class="term" data-vi="trung vị">median</span> là giá trị đứng giữa khi xếp tăng dần (n chẵn thì lấy trung bình hai giá trị giữa); <span class="term" data-vi="yếu vị">mode</span> là giá trị gặp nhiều nhất. Dữ liệu đối xứng, không ngoại lai thì dùng mean; dữ liệu lệch hay có ngoại lai (giá trị khác hẳn phần còn lại) thì dùng median, vì một giá trị cực lớn kéo mean theo mà median đứng yên. Cần tổng hay kỳ vọng thì vẫn dùng mean (tổng = n × mean).</p>
         <details class="more">
           <summary>Tính tay tám tuổi; công thức; n chẵn hay hai mode thì sao?</summary>
           <div class="more-body">
@@ -4236,7 +4236,7 @@ html[data-mode="exam"] .nx{display:none!important}
             <text x="20" y="20" class="t-m"><tspan class="t-good">— mode</tspan>   <tspan>— median</tspan>   <tspan class="t-bad">— mean</tspan></text>
           </svg>
         </div><figcaption>Hình minh hoạ. Trung bình thường bị kéo về phía đuôi dài.</figcaption></figure>
-        <p><span class="term" data-vi="phương sai">Variance</span> đo mức trải rộng bằng bình phương độ lệch khỏi trung bình; <span class="term" data-vi="độ lệch chuẩn">standard deviation</span> là căn bậc hai của phương sai, cùng đơn vị với dữ liệu.</p>
+        <p><span class="term" data-vi="phương sai">Variance</span> đo mức trải rộng bằng bình phương độ lệch khỏi trung bình; <span class="term" data-vi="độ lệch chuẩn">standard deviation</span> là căn bậc hai của variance, cùng đơn vị với dữ liệu.</p>
         <details class="more">
           <summary>Công thức cho mẫu và tổng thể; vì sao mẫu chia n − 1?</summary>
           <div class="more-body">
@@ -5925,7 +5925,7 @@ html[data-mode="exam"] .nx{display:none!important}
             </div><figcaption>Chọn khoảng cách hợp với bài toán: Euclid hay tương quan cho biến liên tục, Manhattan cho biến nhị phân (trên dữ liệu 0/1, Manhattan = Hamming: số vị trí khác nhau). Cosine chỉ xét hướng, không xét độ dài: hợp cho véc tơ đếm từ của văn bản.</figcaption></figure>
           </div>
         </details>
-        <p><span class="term" data-vi="phân cấp gộp dần">AHC</span> gộp dần hai cụm gần nhất cho tới khi còn một, cho ra dendrogram như hình trên; cắt ở độ cao nào thì được bấy nhiêu cụm. AHC cần thước đo khoảng cách và <span class="term" data-vi="luật liên kết">linkage</span>, tức cách đo khoảng cách giữa hai cụm, vd liên kết đơn (single) lấy cặp điểm gần nhất.</p>
+        <p><span class="term" data-vi="phân cấp gộp dần">AHC</span> gộp dần hai cụm gần nhất cho tới khi còn một, cho ra dendrogram như hình trên; cắt ở độ cao nào thì được bấy nhiêu cụm. AHC cần thước đo khoảng cách và <span class="term" data-vi="luật liên kết">linkage</span>, tức cách đo khoảng cách giữa hai cụm, vd single linkage lấy cặp điểm gần nhất.</p>
         <details class="more">
           <summary>AHC chạy từng bước ra sao, khoảng cách giữa hai cụm đo thế nào, tốn bao nhiêu tính toán?</summary>
           <div class="more-body">
@@ -6280,7 +6280,7 @@ html[data-mode="exam"] .nx{display:none!important}
 <text x="380" y="216" class="t-b">các đoạn đỏ nhỏ nhất</text>
           </svg>
         </div><figcaption>Hai cột đo cùng một đại lượng theo hai đơn vị gần như dư thừa nhau. Số liệu tự sinh.</figcaption></figure>
-        <p>Muốn phủ không gian với cùng mật độ điểm, mỗi trục 10 mức, thì 1 biến cần 10 mẫu, 2 biến cần 100, d biến cần 10<sup>d</sup> (lời nguyền số chiều); giảm chiều giúp trực quan hoá (chiếu xuống 2D, 3D), nén dữ liệu, khử nhiễu.</p>
+        <p>Muốn phủ không gian với cùng mật độ điểm, mỗi trục 10 mức, thì 1 biến cần 10 mẫu, 2 biến cần 100, d biến cần 10<sup>d</sup>: đó là <span class="term" data-vi="lời nguyền số chiều">curse of dimensionality</span>. Giảm chiều giúp trực quan hoá (chiếu xuống 2D, 3D), nén dữ liệu, khử nhiễu.</p>
         <details class="more">
           <summary>Vì sao thêm đặc trưng có thể làm mô hình kém đi?</summary>
           <div class="more-body">
@@ -7528,7 +7528,7 @@ html[data-mode="exam"] .nx{display:none!important}
             <circle cx="612" cy="192" r="9" class="f-acc"/><rect x="630" y="183" width="18" height="18" class="f-acc"/><polygon points="666,201 676,183 686,201" class="f-acc"/><text x="648" y="236" class="t-b t-c">hình dạng</text>
           </g>
         </svg></div><figcaption>Hàng trên: các loại mark; hàng dưới: bảy biến thị giác của Bertin.</figcaption></figure>
-        <p><span class="term" data-vi="đối tượng biểu diễn">Mark</span> là phần tử đồ hoạ cơ bản (điểm, đường, vùng) đại diện cho một mục dữ liệu hoặc một liên kết (nối, chứa). <span class="term" data-vi="biến thị giác">Channel</span> thay đổi dáng vẻ của mark theo giá trị thuộc tính, nhờ đó mang thông tin; Bertin nêu bảy biến: vị trí, kích thước, độ sáng, kết cấu, màu (hue), hướng, hình dạng.</p>
+        <p><span class="term" data-vi="đối tượng biểu diễn">Mark</span> là phần tử đồ hoạ cơ bản (điểm, đường, vùng) đại diện cho một mục dữ liệu hoặc một liên kết (nối, chứa). <span class="term" data-vi="biến thị giác">Channel</span> thay đổi dáng vẻ của mark theo giá trị thuộc tính, nhờ đó mang thông tin; Bertin nêu bảy biến: vị trí, kích thước, độ sáng, kết cấu, <span class="term" data-vi="sắc màu">hue</span>, hướng, hình dạng.</p>
         <details class="more">
           <summary>Bertin nhìn hình như một hệ ký hiệu thế nào?</summary>
           <div class="more-body">
@@ -7984,7 +7984,7 @@ html[data-mode="exam"] .nx{display:none!important}
           <text x="408" y="36" class="t-m">ngưỡng nhận ra ΔS (JND)</text>
           <text x="670" y="218" class="t-m t-e">cường độ nền S</text>
         </svg></div><figcaption>Ngưỡng nhận ra khác biệt tăng theo cường độ nền: điều quyết định là tỉ số ΔS/S, không phải hiệu tuyệt đối.</figcaption></figure>
-        <p>Mắt không thấy mọi thay đổi liên tục mà thấy theo bậc: khác biệt nhỏ nhất nhận ra được gọi là ngưỡng khác biệt hay JND (just noticeable difference), thường định nghĩa là mức người xem nhận ra 50% số lần. Luật Weber nói JND tỉ lệ với cường độ nền: ΔS/S = k, nên cùng một hiệu số dễ thấy trên nền nhỏ mà khó thấy trên nền lớn.</p>
+        <p>Mắt không thấy mọi thay đổi liên tục mà thấy theo bậc: khác biệt nhỏ nhất nhận ra được gọi là <span class="term" data-vi="just noticeable difference: ngưỡng khác biệt">JND</span>, thường định nghĩa là mức người xem nhận ra 50% số lần. Luật Weber nói JND tỉ lệ với cường độ nền: ΔS/S = k, nên cùng một hiệu số dễ thấy trên nền nhỏ mà khó thấy trên nền lớn.</p>
         <details class="more">
           <summary>Công thức trên slide là của Weber hay Fechner; vì sao hai ô 134 và 138 khó phân biệt?</summary>
           <div class="more-body">
