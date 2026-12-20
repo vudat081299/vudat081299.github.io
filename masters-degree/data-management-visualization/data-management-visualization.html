@@ -8342,7 +8342,7 @@ html[data-mode="exam"] .nx{display:none!important}
   <div class="nodes">
 
     <article class="node" id="b8-he-truc">
-      <header class="node-h"><span class="node-k">9.1</span><h3 class="node-t">Hệ trục và thang đo</h3></header>
+      <header class="node-h"><span class="node-k">9.1</span><h3 class="node-t">Hệ trục và scale</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 256" role="img" aria-label="Năm tỉ số từ một phần trăm tới một trăm đặt trên thang tuyến tính bị dồn sát số không, trên thang log thì cách đều; thang căn bậc hai giãn các giá trị nhỏ; bên phải là biểu đồ toạ độ cực cho nhiệt độ theo tháng, đường khép kín">
           <text x="20" y="22" class="t-b">Năm tỉ số 1/100, 1/10, 1, 10, 100</text>
@@ -8375,14 +8375,14 @@ html[data-mode="exam"] .nx{display:none!important}
 <text x="590" y="40" class="t-m t-c">Th7</text>
 <text x="496" y="134" class="t-m t-c">Th10</text>
           <text x="590" y="250" class="t-m t-c">tháng 12 nối liền tháng 1</text>
-        </svg></div><figcaption>Đường trong hình cực là nhiệt độ minh hoạ theo tháng; bán kính lớn là nóng.</figcaption></figure>
-        <p>Thang đo quyết định một khoảng trên hình ứng với khoảng nào trên dữ liệu: tỉ số dùng thang log, dữ liệu kiểu diện tích dùng thang căn bậc hai (giãn giá trị nhỏ như log nhưng vẫn vẽ được số 0), dữ liệu tuần hoàn như tháng trong năm dùng toạ độ cực (vị trí là góc và khoảng cách tới tâm).</p>
+        </svg></div><figcaption>Đường trong <span class="term" data-vi="toạ độ cực: vị trí là góc và khoảng cách tới tâm">polar coordinates</span> là nhiệt độ minh hoạ theo tháng; bán kính lớn là nóng.</figcaption></figure>
+        <p><span class="term" data-vi="thang đo: quy tắc đổi khoảng trên dữ liệu thành khoảng trên hình">Scale</span> quyết định một khoảng trên hình ứng với khoảng nào trên dữ liệu: tỉ số dùng <span class="term" data-vi="thang logarit">log scale</span>, dữ liệu kiểu diện tích dùng <span class="term" data-vi="thang căn bậc hai: giãn giá trị nhỏ như log nhưng vẫn vẽ được số 0">square-root scale</span>, dữ liệu tuần hoàn như tháng trong năm dùng polar coordinates.</p>
         <details class="more">
           <summary>Khung hình, tỉ số và nhãn trục log: quy tắc nào?</summary>
           <div class="more-body">
             <ul>
-              <li>Hệ Descartes 2D: mỗi điểm xác định bởi một cặp (x, y), hai trục vuông góc, giá trị cách đều trên trục. Cùng dữ liệu có thể vẽ với nhiều tỉ lệ khung hình, đều hợp lệ; nhưng nếu x và y cùng đơn vị thì lưới hai trục phải bằng nhau.</li>
-              <li>Tỉ số (như dân số mỗi hạt chia trung vị) vẽ trên thang tuyến tính thì phần &gt; 1 bị phóng đại, phần &lt; 1 bị che.</li>
+              <li><span class="term" data-vi="hệ toạ độ Descartes">Cartesian coordinates</span> 2D: mỗi điểm là một cặp (x, y), hai trục vuông góc, giá trị cách đều trên trục. Cùng dữ liệu vẽ được với nhiều <span class="term" data-vi="tỉ lệ khung hình: rộng chia cao">aspect ratio</span>, đều hợp lệ; nhưng nếu x và y cùng đơn vị thì lưới hai trục phải bằng nhau.</li>
+              <li>Tỉ số (như dân số mỗi hạt chia median) vẽ trên linear scale thì phần &gt; 1 bị phóng đại, phần &lt; 1 bị nén.</li>
               <li>Trên thang log, nếu vạch ghi giá trị gốc (1, 10, 100) thì tiêu đề trục ghi đại lượng gốc (x), không ghi log₁₀(x); chỉ ghi log₁₀(x) khi vạch là 0, 1, 2.</li>
             </ul>
           </div>
@@ -8391,7 +8391,7 @@ html[data-mode="exam"] .nx{display:none!important}
     </article>
 
     <article class="node" id="b8-thang-mau">
-      <header class="node-h"><span class="node-k">9.2</span><h3 class="node-t">Thang màu</h3></header>
+      <header class="node-h"><span class="node-k">9.2</span><h3 class="node-t">Color scale</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 230" role="img" aria-label="Bốn hàng ô màu: thang định tính gồm các màu khác hẳn nhau; thang tuần tự từ nhạt tới đậm một màu; thang phân kỳ đi từ màu này qua trung tính tới màu kia; thang làm nổi gồm các cột xám và một cột màu">
           <g class="t-b"><text x="20" y="38">Định tính</text><text x="20" y="92">Tuần tự</text><text x="20" y="146">Phân kỳ</text><text x="20" y="200">Làm nổi</text></g>
@@ -8402,16 +8402,16 @@ html[data-mode="exam"] .nx{display:none!important}
           <text x="398" y="182" class="t-m t-c">mốc trung tính</text>
           <g class="f-ink3" fill-opacity="0.35"><rect x="190" y="196" width="40" height="20"/><rect x="236" y="190" width="40" height="26"/><rect x="282" y="200" width="40" height="16"/><rect x="374" y="194" width="40" height="22"/><rect x="420" y="202" width="40" height="14"/><rect x="466" y="192" width="40" height="24"/></g>
           <rect x="328" y="186" width="40" height="30" class="f-acc"/>
-        </svg></div><figcaption>Bốn hàng ô màu: định tính, tuần tự, phân kỳ, làm nổi.</figcaption></figure>
-        <p>Màu làm ba việc: phân biệt nhóm (thang định tính, các màu khác hẳn nhau mà ngang hàng), biểu diễn giá trị (thang tuần tự nhạt tới đậm; thang phân kỳ đi qua một màu trung tính ở mốc giữa, cho độ lệch về hai phía), và làm nổi phần tử mang thông điệp trên nền xám.</p>
+        </svg></div><figcaption>Bốn hàng ô màu: qualitative, sequential, diverging, highlight.</figcaption></figure>
+        <p>Màu làm ba việc: phân biệt nhóm (<span class="term" data-vi="định tính: các màu khác hẳn nhau mà ngang hàng">qualitative</span>), biểu diễn giá trị (<span class="term" data-vi="tuần tự: nhạt tới đậm">sequential</span>; <span class="term" data-vi="phân kỳ: hai thang tuần tự gặp nhau ở một màu trung tính tại mốc giữa">diverging</span> cho độ lệch về hai phía), và <span class="term" data-vi="làm nổi phần tử mang thông điệp trên nền xám">highlight</span>.</p>
         <details class="more">
           <summary>Bảng màu nào cho từng thang, và ví dụ ra sao?</summary>
           <div class="more-body">
             <dl class="terms">
-              <dt>Qualitative (định tính)</dt><dd>Tập hữu hạn màu, cho nhóm như quốc gia, hãng sản xuất. Ví dụ: Okabe–Ito, ColorBrewer Dark2.</dd>
-              <dt>Sequential (tuần tự)</dt><dd>Cho giá trị Q như thu nhập, nhiệt độ: phải thấy rõ giá trị nào lớn hơn và hai giá trị cách nhau bao xa. Ví dụ: ColorBrewer Blues, Viridis.</dd>
-              <dt>Diverging (phân kỳ)</dt><dd>Hai thang tuần tự ghép tại màu trung tính. Ví dụ độ lệch quanh mốc: tỉ lệ người da trắng ở mỗi hạt so với mốc 50%. Ví dụ bảng màu: CARTO Earth, PiYG.</dd>
-              <dt>Highlight (làm nổi)</dt><dd>Ví dụ slide: vận động viên điền kinh nổi lên là một trong những nhóm thấp và ít mỡ nhất.</dd>
+              <dt>Qualitative</dt><dd>Tập hữu hạn màu, cho nhóm như quốc gia, hãng sản xuất. Ví dụ: Okabe–Ito, ColorBrewer Dark2.</dd>
+              <dt>Sequential</dt><dd>Cho giá trị Q như thu nhập, nhiệt độ: phải thấy rõ giá trị nào lớn hơn và hai giá trị cách nhau bao xa. Ví dụ: ColorBrewer Blues, Viridis.</dd>
+              <dt>Diverging</dt><dd>Hai thang sequential ghép tại màu trung tính. Ví dụ độ lệch quanh mốc: tỉ lệ người da trắng ở mỗi hạt so với mốc 50%. Ví dụ bảng màu: CARTO Earth, PiYG.</dd>
+              <dt>Highlight</dt><dd>Ví dụ slide: vận động viên điền kinh nổi lên là một trong những nhóm thấp và ít mỡ nhất.</dd>
             </dl>
           </div>
         </details>
@@ -8419,7 +8419,7 @@ html[data-mode="exam"] .nx{display:none!important}
     </article>
 
     <article class="node" id="b8-luong">
-      <header class="node-h"><span class="node-k">9.3</span><h3 class="node-t">Trực quan hoá lượng (amounts)</h3></header>
+      <header class="node-h"><span class="node-k">9.3</span><h3 class="node-t">Amounts</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 720 250" role="img" aria-label="Ba biểu đồ: cột ngang sắp xếp giảm dần với nhãn dài đọc dễ; cột chồng số hành khách nam nữ theo hạng vé, tổng có nghĩa; dot plot tuổi thọ với trục bắt đầu từ năm mươi lăm">
           <text x="120" y="20" class="t-h t-c">Cột ngang, đã sắp xếp</text>
@@ -8470,21 +8470,21 @@ html[data-mode="exam"] .nx{display:none!important}
 <text x="676.7" y="196" class="t-m t-c">80</text>
 <text x="630" y="216" class="t-m t-c">tuổi thọ (năm), trục từ 55</text>
         </svg></div><figcaption>Cột từ 0; dot plot cho dải xa 0.</figcaption></figure>
-        <p>Lượng là một biến phân loại và một số cho mỗi loại. Cột mã hoá bằng độ dài nên phải bắt đầu từ 0; khi dải giá trị nằm xa 0, như tuổi thọ 60–80, dùng dot plot: chấm không có độ dài nên trục không cần chạm 0.</p>
+        <p><span class="term" data-vi="lượng: một biến phân loại và một số cho mỗi loại">Amounts</span> thường vẽ bằng <span class="term" data-vi="biểu đồ cột">bar chart</span>. Cột mã hoá bằng độ dài nên phải bắt đầu từ 0; khi dải giá trị nằm xa 0, như tuổi thọ 60–80, dùng <span class="term" data-vi="mỗi loại một chấm tại giá trị của nó">dot plot</span>: chấm không có độ dài nên trục không cần chạm 0.</p>
         <details class="more">
           <summary>Cắt trục cột sai tới mức nào?</summary>
           <div class="more-body">
             <p>Trục bắt đầu từ 34% thì cột 39,6% cao 5,6 phần, cột 35% cao 1 phần, nên trông gấp 5,6 lần, trong khi thực tế 39,6/35 ≈ 1,13 lần (<a href="#b12-chon-hinh">bài 17</a> vẽ đúng ca này). Với dot plot, nhớ sắp xếp các chấm.</p>
           </div>
         </details>
-        <p>Loại không có thứ tự tự nhiên thì sắp theo giá trị; bảng lớn thì heatmap đổi giá trị thành màu.</p>
+        <p>Loại không có thứ tự tự nhiên thì sắp theo giá trị; bảng lớn thì <span class="term" data-vi="bản đồ nhiệt: mỗi ô bảng tô màu theo giá trị">heatmap</span> đổi giá trị thành màu.</p>
         <details class="more">
           <summary>Nhãn dài, nhóm có thứ tự, hai biến phân loại?</summary>
           <div class="more-body">
             <ul>
               <li>Ví dụ: tên phim sắp theo giá trị; nhóm tuổi 15–24, 25–34… có thứ tự tự nhiên thì giữ thứ tự ấy, dù sắp theo giá trị nhìn "đẹp" hơn.</li>
               <li>Nhãn dài thì dùng cột ngang thay vì xoay chữ trên trục x.</li>
-              <li>Hai biến phân loại: cột nhóm (grouped), hoặc tách thành nhiều biểu đồ cột nhỏ để khỏi phải mã hoá một biến bằng màu. Cột chồng chỉ dùng khi tổng các phần có nghĩa.</li>
+              <li>Hai biến phân loại: <span class="term" data-vi="cột nhóm: các cột của một nhóm đứng cạnh nhau">grouped bars</span>, hoặc tách thành nhiều biểu đồ cột nhỏ để khỏi phải mã hoá một biến bằng màu. <span class="term" data-vi="cột chồng: các phần xếp nối nhau thành một cột">Stacked bars</span> chỉ dùng khi tổng các phần có nghĩa.</li>
               <li>Heatmap khó đọc số chính xác nhưng làm nổi xu hướng rộng trên bảng lớn (tỉ lệ dùng internet theo nước và năm).</li>
             </ul>
             <p class="muted">Số doanh thu và tuổi thọ trong hình là minh hoạ; số hành khách Titanic theo hạng vé lấy từ slide.</p>
@@ -8494,7 +8494,7 @@ html[data-mode="exam"] .nx{display:none!important}
     </article>
 
     <article class="node" id="b8-mot-phan-phoi">
-      <header class="node-h"><span class="node-k">9.4</span><h3 class="node-t">Một phân phối: histogram và density</h3></header>
+      <header class="node-h"><span class="node-k">9.4</span><h3 class="node-t">Một distribution: histogram và density</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 720 220" role="img" aria-label="Trái: histogram tuổi với bin rộng năm năm, trục đứng là số người, cao nhất 72 người ở nhóm 25 – 29 tuổi. Phải: đường mật độ ước lượng bằng kernel cho cùng dữ liệu, phần đuôi tràn sang tuổi âm vốn không thể có">
 <g class="s-line" stroke-width="0.6"><line x1="40" y1="138.3" x2="320" y2="138.3"/><line x1="40" y1="96.7" x2="320" y2="96.7"/><line x1="40" y1="55" x2="320" y2="55"/></g>
@@ -8535,11 +8535,11 @@ html[data-mode="exam"] .nx{display:none!important}
 <text x="386" y="45" class="t-m t-c t-bad">&lt;0</text>
 <text x="360" y="214" class="t-m t-c">tuổi (năm) · số liệu minh hoạ, 380 người</text>
         </svg></div><figcaption>Vùng đỏ nhạt: đường mật độ tràn sang tuổi âm, nơi dữ liệu không thể tồn tại.</figcaption></figure>
-        <p>Histogram đếm số quan sát trong các bin bằng nhau. Density plot ước lượng phân phối bằng kernel density estimation (KDE): đặt một bướu nhỏ hình chuông (kernel) lên mỗi quan sát rồi cộng các bướu thành một đường liên tục; bề rộng bướu gọi là băng thông (bandwidth). Hình dạng thấy được phụ thuộc bề rộng bin hay băng thông: quá hẹp thì răng cưa nhiễu, quá rộng thì mất chi tiết như đỉnh nhỏ ở trẻ em.</p>
+        <p><span class="term" data-vi="biểu đồ tần suất: đếm số quan sát trong mỗi khoảng">Histogram</span> đếm số quan sát trong các <span class="term" data-vi="khoảng chia bằng nhau trên trục giá trị">bin</span> bằng nhau. <span class="term" data-vi="đường mật độ ước lượng phân phối">Density plot</span> dùng <span class="term" data-vi="kernel density estimation: đặt một bướu hình chuông lên mỗi quan sát rồi cộng lại">KDE</span>: mỗi quan sát một <span class="term" data-vi="bướu nhỏ hình chuông">kernel</span>, cộng thành một đường liên tục; bề rộng bướu là <span class="term" data-vi="băng thông: bề rộng của kernel">bandwidth</span>. Hình thấy được phụ thuộc bề rộng bin hay bandwidth: quá hẹp thì răng cưa nhiễu, quá rộng thì mất chi tiết như đỉnh nhỏ ở trẻ em.</p>
         <details class="more">
           <summary>Thử kéo bề rộng bin</summary>
           <div class="more-body">
-            <p>Histogram và box plot đã gặp ở <a href="#b4-mot-bien">Bài 5.1</a> như công cụ EDA để tự mình nhìn dữ liệu; ở đây là chọn tham số và trình bày chúng cho người khác xem. Density cũng phụ thuộc kernel và băng thông như histogram phụ thuộc bin; demo dưới chỉ đổi bin.</p>
+            <p>Histogram và box plot đã gặp ở <a href="#b4-mot-bien">Bài 5.1</a> như công cụ EDA để tự mình nhìn dữ liệu; ở đây là chọn tham số và trình bày chúng cho người khác xem. Density cũng phụ thuộc kernel và bandwidth như histogram phụ thuộc bin; demo dưới chỉ đổi bin.</p>
             <div class="demo" id="b8-hist-demo">
               <p class="try"><b>Thử:</b> đoán xem đỉnh nhỏ ở trẻ em (0 – 10 tuổi) còn thấy được tới bề rộng nào, rồi kéo bin về 1 và lên 20 để kiểm.</p>
               <label for="b8-bw" style="font-size:14px">Bề rộng bin: <b id="b8-bw-val">5</b> tuổi</label>
@@ -8552,14 +8552,14 @@ html[data-mode="exam"] .nx{display:none!important}
         <details class="more">
           <summary>Có cách nào khỏi chọn bin?</summary>
           <div class="more-body">
-            <p>ECDF (hàm phân phối tích luỹ thực nghiệm: tỉ lệ quan sát nhỏ hơn hoặc bằng x) và Q-Q plot không cần chọn bin hay băng thông và hiện mọi điểm dữ liệu (Wilke, chương 8); cách đọc Q-Q plot ở <a href="#b4-mot-bien">5.1.5</a>.</p>
+            <p><span class="term" data-vi="hàm phân phối tích luỹ thực nghiệm: tỉ lệ quan sát nhỏ hơn hoặc bằng x">ECDF</span> và Q-Q plot không cần chọn bin hay bandwidth và hiện mọi điểm dữ liệu (Wilke, chương 8); cách đọc Q-Q plot ở <a href="#b4-mot-bien">5.1.5</a>.</p>
           </div>
         </details>
       </div>
     </article>
 
     <article class="node" id="b8-vai-phan-phoi">
-      <header class="node-h"><span class="node-k">9.5</span><h3 class="node-t">Vài phân phối cùng lúc</h3></header>
+      <header class="node-h"><span class="node-k">9.5</span><h3 class="node-t">Vài distribution cùng lúc</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 720 222" role="img" aria-label="Trái: kim tự tháp tuổi với nam bên trái, nữ bên phải, thang số người 0, 20, 40 ở mỗi phía. Phải: hai đường mật độ của nam và nữ theo tuổi, trục đứng là số người mỗi năm tuổi, tô trong suốt và ghi nhãn trực tiếp nam, nữ cạnh đỉnh mỗi đường">
 <g class="s-line" stroke-width="0.6"><line x1="120.4" y1="30" x2="120.4" y2="182"/><line x1="60.9" y1="30" x2="60.9" y2="182"/><line x1="239.6" y1="30" x2="239.6" y2="182"/><line x1="299.1" y1="30" x2="299.1" y2="182"/><line x1="400" y1="142" x2="680" y2="142"/><line x1="400" y1="104.1" x2="680" y2="104.1"/><line x1="400" y1="66.1" x2="680" y2="66.1"/></g>
@@ -8613,12 +8613,12 @@ html[data-mode="exam"] .nx{display:none!important}
 <g class="t-m t-c"><text x="415.6" y="196">0</text><text x="477.8" y="196">20</text><text x="540" y="196">40</text><text x="602.2" y="196">60</text><text x="664.4" y="196">80</text></g>
 <text x="540" y="216" class="t-m t-c">Hai density chồng theo tuổi, tô trong suốt</text>
         </svg></div><figcaption>Density ở đây nhân với số người để hai nhóm so được độ lớn, và cắt ở 0 tuổi vì không có tuổi âm.</figcaption></figure>
-        <p>So vài phân phối thì đừng chồng cột histogram theo nhóm: cột nhóm này đặt trên cột nhóm kia nên không so được chiều cao. Dùng density chồng trong suốt có nhãn trực tiếp, mỗi nhóm một panel, hoặc kim tự tháp tuổi khi có hai nhóm.</p>
+        <p>So vài <span class="term" data-vi="phân phối">distribution</span> thì đừng <span class="term" data-vi="histogram chồng: cột nhóm này đặt trên cột nhóm kia">stacked histogram</span>: cột không chung đáy nên không so được chiều cao. Dùng density chồng trong suốt có nhãn trực tiếp, mỗi nhóm một panel, hoặc <span class="term" data-vi="kim tự tháp tuổi: hai histogram quay lưng vào nhau">age pyramid</span> khi có hai nhóm.</p>
         <details class="more">
           <summary>Chồng trong suốt thì sao? Bốn, năm nhóm thì sao?</summary>
           <div class="more-body">
             <div class="cols">
-              <div class="card bad"><b>Tránh</b>Histogram chồng (stacked) theo giới: cột nữ đặt trên cột nam. Histogram chồng trong suốt: không có dấu hiệu rằng cột nào cũng bắt đầu từ 0.</div>
+              <div class="card bad"><b>Tránh</b>Stacked histogram theo giới: cột nữ đặt trên cột nam. Histogram chồng trong suốt: không có dấu hiệu rằng cột nào cũng bắt đầu từ 0.</div>
               <div class="card good"><b>Nên</b>Density chồng: đường liên tục giúp mắt tách hai phân phối. Tách mỗi nhóm một panel, vẽ trên nền phân phối chung. Bốn, năm nhóm tách biệt rõ: density chồng có nhãn trực tiếp (tỉ lệ bơ trong sữa bốn giống bò).</div>
             </div>
             <p class="muted">Số liệu trong hình là minh hoạ: 260 nam, 140 nữ.</p>
@@ -8830,7 +8830,7 @@ html[data-mode="exam"] .nx{display:none!important}
 <circle cx="669.6" cy="108.9" r="2" class="f-acc" fill-opacity="0.7"/>
 <circle cx="652.8" cy="75.0" r="2" class="f-acc" fill-opacity="0.7"/>
 </svg></div><figcaption>Cùng dữ liệu nhiệt độ bốn tháng, ba cách vẽ. Tháng 4 có hai cụm ngày lạnh (quanh 40&nbsp;°F) và ngày ấm (quanh 63&nbsp;°F): boxplot chỉ cho một hộp rộng, trung vị 52,5&nbsp;°F rơi vào khoảng trống không ngày nào có; violin và strip cho thấy hai đỉnh.</figcaption></figure>
-        <p>Điểm kèm thanh sai số mất phần lớn thông tin về phân phối. Boxplot (trung vị, hộp tứ phân vị Q1–Q3, râu, ngoại lai) gọn nhưng giấu phân phối hai đỉnh; violin (density dựng dọc, lấy đối xứng) và strip chart (từng điểm, xê dịch ngẫu nhiên để khỏi chồng) cho thấy hình dạng; mẫu nhỏ thì violin dễ vẽ ra hình dạng không có thật, nên dùng strip.</p>
+        <p>Điểm kèm <span class="term" data-vi="thanh sai số">error bar</span> mất phần lớn thông tin về distribution. <span class="term" data-vi="median, hộp Q1–Q3, râu và điểm ngoại lai">Boxplot</span> gọn nhưng giấu phân phối hai đỉnh; <span class="term" data-vi="density dựng dọc, lấy đối xứng">violin</span> và <span class="term" data-vi="vẽ từng điểm, xê dịch ngẫu nhiên để khỏi chồng">strip chart</span> cho thấy hình dạng. Mẫu nhỏ thì violin dễ vẽ ra hình dạng không có thật, nên dùng strip.</p>
         <details class="more">
           <summary>Râu boxplot kéo tới đâu?</summary>
           <div class="more-body">
@@ -8850,15 +8850,15 @@ html[data-mode="exam"] .nx{display:none!important}
           <summary>Mỗi kiểu hợp mẫu cỡ nào?</summary>
           <div class="more-body">
             <dl class="terms">
-              <dt>Điểm ± thanh sai số</dt><dd>Không rõ điểm là trung bình hay trung vị, thanh là độ lệch chuẩn hay khoảng tin cậy.</dd>
+              <dt>Điểm ± error bar</dt><dd>Không rõ điểm là mean hay median, thanh là độ lệch chuẩn hay khoảng tin cậy.</dd>
               <dt>Boxplot (Tukey, thập niên 1970)</dt><dd>Gọn, so nhiều nhóm tốt.</dd>
               <dt>Violin</dt><dd>Bề rộng tại mỗi y là mật độ điểm ở y đó, nên thấy được hai đỉnh.</dd>
-              <dt>Strip chart, sina</dt><dd>Xê dịch ngẫu nhiên theo x gọi là jitter. Hợp khi mẫu nhỏ. Sina: điểm jitter trong khuôn violin.</dd>
+              <dt>Strip chart, sina</dt><dd>Xê dịch ngẫu nhiên theo x gọi là <span class="term" data-vi="xê dịch ngẫu nhiên một chút để điểm khỏi chồng">jitter</span>. Hợp khi mẫu nhỏ. Sina: điểm jitter trong khuôn violin.</dd>
             </dl>
             <p class="muted">Hình đầu: nhiệt độ trung bình ngày (°F) minh hoạ, 40 ngày mỗi tháng; ba panel dùng chung trục đứng 0 – 90 °F.</p>
           </div>
         </details>
-        <p>Ridgeline xếp mỗi nhóm một density thành hàng chồng lệch nhau như dãy núi, đủ cho hàng trăm phân phối.</p>
+        <p><span class="term" data-vi="mỗi nhóm một density, xếp thành hàng chồng lệch nhau như dãy núi">Ridgeline</span> đủ cho hàng trăm distribution.</p>
         <details class="more">
           <summary>Ridgeline trông thế nào?</summary>
           <div class="more-body">
@@ -8888,7 +8888,7 @@ html[data-mode="exam"] .nx{display:none!important}
     </article>
 
     <article class="node" id="b8-ti-le">
-      <header class="node-h"><span class="node-k">9.7</span><h3 class="node-t">Tỉ lệ (proportions): tròn, cột chồng, cột cạnh nhau</h3></header>
+      <header class="node-h"><span class="node-k">9.7</span><h3 class="node-t">Proportions: pie, stacked bars, side-by-side bars</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 270" role="img" aria-label="Thị phần năm hãng A tới E trong ba năm 2015 – 2017 vẽ ba cách: ba biểu đồ tròn, cột chồng 100 phần trăm, cột cạnh nhau. Trên cột cạnh nhau thấy A tăng, E giảm; trên biểu đồ tròn gần như không thấy">
 <g class="t-b t-c"><text x="110" y="24">Ba biểu đồ tròn</text><text x="345" y="24">Cột chồng</text><text x="580" y="24">Cột cạnh nhau</text></g>
@@ -8938,12 +8938,12 @@ html[data-mode="exam"] .nx{display:none!important}
 <line x1="472" y1="200" x2="690" y2="200" class="s-ink" stroke-width="1.5"/>
 <rect x="200" y="240" width="12" height="12" class="f-c1"/><text x="218" y="251" class="t-m">A</text><rect x="264" y="240" width="12" height="12" class="f-c2"/><text x="282" y="251" class="t-m">B</text><rect x="328" y="240" width="12" height="12" class="f-c3"/><text x="346" y="251" class="t-m">C</text><rect x="392" y="240" width="12" height="12" class="f-c4"/><text x="410" y="251" class="t-m">D</text><rect x="456" y="240" width="12" height="12" class="f-c5"/><text x="474" y="251" class="t-m">E</text>
 </svg></div><figcaption>Số giả lập theo ví dụ của Wilke: thị phần năm hãng A – E, 2015 – 2017.</figcaption></figure>
-        <p>Tỉ lệ cho thấy một tổng chia thành các phần, như tỉ lệ nam nữ hay thị phần. Biểu đồ tròn và cột chồng nói rõ "phần của tổng" nhưng khó so các phần với nhau; cột cạnh nhau so phần dễ nhất nhưng không còn thấy tổng. Khi có nhiều bộ tỉ lệ, như ba năm ở hình trên, vài cái bánh đặt cạnh nhau gần như không cho thấy xu hướng; cột chồng cho thấy A tăng, E giảm, cột cạnh nhau cho thấy rõ hơn.</p>
+        <p><span class="term" data-vi="tỉ lệ: một tổng chia thành các phần">Proportions</span> như tỉ lệ nam nữ hay thị phần. <span class="term" data-vi="biểu đồ tròn">Pie chart</span> và <span class="term" data-vi="cột chồng: các phần xếp nối nhau thành một cột">stacked bars</span> nói rõ “phần của tổng” nhưng khó so các phần với nhau; <span class="term" data-vi="cột cạnh nhau">side-by-side bars</span> so phần dễ nhất nhưng không còn thấy tổng. Khi có nhiều bộ tỉ lệ, như ba năm ở hình trên, vài cái bánh đặt cạnh nhau gần như không cho thấy xu hướng; stacked bars cho thấy A tăng, E giảm, side-by-side cho thấy rõ hơn.</p>
         <details class="more">
           <summary>Mỗi cách mạnh, yếu ở đâu; khi nào cột chồng ổn?</summary>
           <div class="more-body">
             <div class="tbl-wrap"><table class="tbl">
-              <tr><th></th><th>Tròn</th><th>Cột chồng</th><th>Cột cạnh nhau</th></tr>
+              <tr><th></th><th>Pie</th><th>Stacked bars</th><th>Side-by-side bars</th></tr>
               <tr><td>Thấy rõ là phần của một tổng</td><td>có</td><td>có</td><td>không</td></tr>
               <tr><td>Dễ so các phần với nhau</td><td>không</td><td>không</td><td>có</td></tr>
               <tr><td>Nhấn phân số đơn giản 1/2, 1/3, 1/4</td><td>có</td><td>không</td><td>không</td></tr>
@@ -8951,15 +8951,15 @@ html[data-mode="exam"] .nx{display:none!important}
               <tr><td>Tổng chia thành nhiều phần</td><td>không</td><td>không</td><td>có</td></tr>
               <tr><td>Nhiều bộ tỉ lệ, chuỗi thời gian của tỉ lệ</td><td>không</td><td>có</td><td>không</td></tr>
             </table></div>
-            <p>Bảng theo Wilke (2019, bảng 10.1). Ví dụ biểu đồ tròn hợp: thành phần đảng phái của Quốc hội Đức khoá 8 (1976 – 1980): ba phần, và nhìn là thấy liên minh cầm quyền SPD – FDP (214 + 39 trên 496 ghế) có đa số mỏng. Cột chồng gặp khó vì các đoạn giữa không có đáy chung; khi mỗi cột chỉ có hai phần thì vấn đề ấy biến mất, như tỉ lệ nữ trong quốc hội Rwanda 1997 – 2016 vẽ thành cột chồng hai màu, có vạch 50%.</p>
-            <p>Khi tỉ lệ đổi theo một biến liên tục, cột chồng chuyển thành mật độ chồng (stacked densities), coi như vô số cột mảnh đặt sát nhau: tình trạng sức khoẻ theo tuổi. Để thấy từng nhóm so với tổng, vẽ mật độ của từng nhóm trên nền xám là phân phối tuổi chung, mỗi nhóm một panel; muốn đọc tỉ lệ tương đối ở mỗi độ tuổi thì cho trục y là tỉ lệ thay vì số đếm (ví dụ tình trạng hôn nhân theo tuổi).</p>
+            <p>Bảng theo Wilke (2019, bảng 10.1). Ví dụ pie chart hợp: thành phần đảng phái của Quốc hội Đức khoá 8 (1976 – 1980): ba phần, và nhìn là thấy liên minh cầm quyền SPD – FDP (214 + 39 trên 496 ghế) có đa số mỏng. Stacked bars gặp khó vì các đoạn giữa không có đáy chung; khi mỗi cột chỉ có hai phần thì vấn đề ấy biến mất, như tỉ lệ nữ trong quốc hội Rwanda 1997 – 2016 vẽ thành cột chồng hai màu, có vạch 50%.</p>
+            <p>Khi tỉ lệ đổi theo một biến liên tục, stacked bars chuyển thành <span class="term" data-vi="mật độ chồng: coi như vô số cột chồng mảnh đặt sát nhau">stacked densities</span>: tình trạng sức khoẻ theo tuổi. Để thấy từng nhóm so với tổng, vẽ mật độ của từng nhóm trên nền xám là phân phối tuổi chung, mỗi nhóm một panel; muốn đọc tỉ lệ tương đối ở mỗi độ tuổi thì cho trục y là tỉ lệ thay vì số đếm (ví dụ tình trạng hôn nhân theo tuổi).</p>
           </div>
         </details>
       </div>
     </article>
 
     <article class="node" id="b8-ti-le-long">
-      <header class="node-h"><span class="node-k">9.8</span><h3 class="node-t">Tỉ lệ lồng nhau: mosaic, treemap, parallel sets</h3></header>
+      <header class="node-h"><span class="node-k">9.8</span><h3 class="node-t">Nested proportions: mosaic, treemap, parallel sets</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 280" role="img" aria-label="Cùng một trăm cây cầu giả lập chia theo thời kỳ xây và chất liệu, vẽ hai cách. Trái: mosaic plot, bề rộng cột theo số cầu mỗi thời kỳ, chiều cao từng ô theo tỉ lệ chất liệu trong thời kỳ. Phải: parallel sets, hai trục chất liệu và thời kỳ nối bằng các dải có độ dày theo số cầu">
 <g class="t-b t-c"><text x="170" y="24">Mosaic plot</text><text x="520" y="24">Parallel sets</text></g>
@@ -8996,14 +8996,14 @@ html[data-mode="exam"] .nx{display:none!important}
 <g class="t-m"><rect x="30" y="256" width="12" height="12" class="f-c3"/><text x="48" y="267">gỗ</text><rect x="110" y="256" width="12" height="12" class="f-c5"/><text x="128" y="267">sắt</text><rect x="190" y="256" width="12" height="12" class="f-c2"/><text x="208" y="267">thép</text></g>
 <g class="t-m t-c"><text x="386" y="248">chất liệu</text><text x="586" y="248">thời kỳ</text></g>
 </svg></div><figcaption>Một trăm cây cầu giả lập theo kiểu ví dụ cầu ở Pittsburgh của slide; số trong ô là số cầu.</figcaption></figure>
-        <p>Tỉ lệ lồng nhau chia dữ liệu theo hai biến phân loại trở lên cùng lúc, như cầu theo chất liệu và theo thời kỳ xây. Mosaic plot cho bề rộng mỗi cột theo một biến và chiều cao từng ô theo biến kia, nên diện tích ô là số quan sát; parallel sets đặt mỗi biến một trục và nối bằng các dải dày theo số quan sát.</p>
+        <p><span class="term" data-vi="tỉ lệ lồng nhau: chia theo hai biến phân loại trở lên cùng lúc">Nested proportions</span> như cầu theo chất liệu và theo thời kỳ xây. <span class="term" data-vi="biểu đồ khảm">Mosaic plot</span> cho bề rộng mỗi cột theo một biến và chiều cao từng ô theo biến kia, nên diện tích ô là số quan sát; <span class="term" data-vi="các tập song song">parallel sets</span> đặt mỗi biến một trục và nối bằng các dải dày theo số quan sát.</p>
         <details class="more">
           <summary>Vì sao cột thường sai ở đây; điều kiện của mosaic; treemap và bánh lồng?</summary>
           <div class="more-body">
             <p>Vẽ mỗi nhóm một cột (thép, gỗ, sắt, thủ công, hiện đại) cho tổng phần trăm vượt 100% và giấu chỗ chồng lấn giữa các nhóm: không biết bao nhiêu cầu thép là cầu hiện đại. Mosaic plot chỉ đúng khi mỗi biến phân loại phủ hết mọi quan sát; nếu chỉ có "thủ công" và "hiện đại" mà bỏ các thời kỳ giữa thì phải thêm nhóm cho phần còn lại.</p>
             <dl class="terms">
               <dt>Treemap</dt><dd>Chia một hình chữ nhật thành các hình nhỏ có diện tích theo tỉ lệ, rồi lồng đệ quy hình trong hình; ví dụ các bang Mỹ theo vùng. Cùng kỹ thuật dùng cho cây ở <a href="#b10-ngam">14.7</a>.</dd>
-              <dt>Bánh lồng (nested pies)</dt><dd>Vòng trong là biến thứ nhất (chất liệu), vòng ngoài chia tiếp theo biến thứ hai (thời kỳ). Gọn, nhưng thừa hưởng điểm yếu của góc.</dd>
+              <dt>Nested pies</dt><dd>Vòng trong là biến thứ nhất (chất liệu), vòng ngoài chia tiếp theo biến thứ hai (thời kỳ). Gọn, nhưng thừa hưởng điểm yếu của góc.</dd>
               <dt>Parallel sets</dt><dd>Tô dải theo một biến (ví dụ con sông cầu bắc qua) để dõi nó qua các trục; đổi thứ tự trục và thứ tự nhóm có thể làm hình bớt rối hẳn.</dd>
             </dl>
           </div>
@@ -9012,7 +9012,7 @@ html[data-mode="exam"] .nx{display:none!important}
     </article>
 
     <article class="node" id="b8-lien-he">
-      <header class="node-h"><span class="node-k">9.9</span><h3 class="node-t">Liên hệ giữa các biến Q: phân tán, bong bóng, correlogram</h3></header>
+      <header class="node-h"><span class="node-k">9.9</span><h3 class="node-t">Associations giữa các biến Q: scatterplot, bubble, correlogram</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 270" role="img" aria-label="Trái: biểu đồ bong bóng, trục ngang khối lượng, trục dọc chiều dài đầu, màu theo giới, cỡ bong bóng theo cỡ sọ; xu hướng chim nặng hơn đầu dài hơn. Phải: correlogram bốn biến, mỗi ô một hình tròn có cỡ theo độ lớn hệ số tương quan, màu theo dấu">
 <line x1="50" y1="220" x2="330" y2="220" class="s-ink" stroke-width="1.5"/><line x1="50" y1="220" x2="50" y2="30" class="s-ink" stroke-width="1.5"/>
@@ -9092,19 +9092,19 @@ html[data-mode="exam"] .nx{display:none!important}
 <rect x="602" y="182" width="44" height="44" class="f-none s-line" stroke-width="1"/>
 <circle cx="470" cy="250" r="6" class="f-c1"/><text x="480" y="254" class="t-m">r dương</text><circle cx="560" cy="250" r="6" class="f-c4"/><text x="570" y="254" class="t-m">r âm; cỡ = |r|</text>
 </svg></div><figcaption>Trái: số giả lập theo ví dụ chim giẻ cùi lam (blue jay) của slide. Phải: hệ số tương quan minh hoạ của bốn khoáng chất.</figcaption></figure>
-        <p>Liên hệ giữa hai biến định lượng vẽ bằng biểu đồ phân tán (scatterplot), mỗi chấm một quan sát, như 123 con chim với khối lượng và chiều dài đầu. Thêm biến thì thêm kênh: màu cho giới (N), cỡ chấm cho biến Q thứ ba thành biểu đồ bong bóng (bubble chart); nhiều biến hơn thì ma trận phân tán mọi cặp (scatterplot matrix) hoặc correlogram, vẽ hệ số tương quan thay cho điểm.</p>
+        <p>Liên hệ giữa hai biến định lượng vẽ bằng <span class="term" data-vi="biểu đồ phân tán: mỗi chấm một quan sát">scatterplot</span>, như 123 con chim với khối lượng và chiều dài đầu. Thêm biến thì thêm kênh: màu cho giới (N), cỡ chấm cho biến Q thứ ba thành <span class="term" data-vi="biểu đồ bong bóng">bubble chart</span>; nhiều biến hơn thì <span class="term" data-vi="ma trận phân tán: một scatterplot cho mỗi cặp biến">scatterplot matrix</span> hoặc <span class="term" data-vi="ma trận tô màu theo hệ số tương quan">correlogram</span>, vẽ hệ số tương quan thay cho điểm.</p>
         <details class="more">
           <summary>Đọc hệ số tương quan và correlogram thế nào; bong bóng có nhược điểm gì?</summary>
           <div class="more-body">
-            <p>Hệ số tương quan r nằm giữa −1 và 1: dấu cho chiều, độ lớn cho mức các điểm bám một đường thẳng; r gần 0 không có nghĩa là không liên hệ, chỉ là không liên hệ tuyến tính. Correlogram tô mỗi ô ma trận theo r (màu cho dấu và độ lớn) và thêm cỡ hình tròn theo |r|, như ví dụ hàm lượng khoáng chất của mẫu thuỷ tinh pháp y trên slide; nó cho biết cặp nào đáng xem kỹ, nhưng giấu hình dạng quan hệ, nên kiểm lại cặp quan trọng bằng biểu đồ phân tán (<a href="#b6-anscombe">6.2</a>).</p>
-            <p>Bong bóng đọc giá trị thứ ba bằng diện tích, kênh bị đọc nhỏ và kém chính xác (<a href="#b13-stevens">8.3</a>); chỉ dùng khi biến thứ ba là phụ. Ma trận phân tán mọi cặp tăng theo bình phương số biến nên chỉ hợp với vài biến.</p>
+            <p>Hệ số tương quan r (correlation coefficient) nằm giữa −1 và 1: dấu cho chiều, độ lớn cho mức các điểm bám một đường thẳng; r gần 0 không có nghĩa là không liên hệ, chỉ là không liên hệ tuyến tính. Correlogram tô mỗi ô ma trận theo r (màu cho dấu và độ lớn) và thêm cỡ hình tròn theo |r|, như ví dụ hàm lượng khoáng chất của mẫu thuỷ tinh pháp y trên slide; nó cho biết cặp nào đáng xem kỹ, nhưng giấu hình dạng quan hệ, nên kiểm lại cặp quan trọng bằng scatterplot (<a href="#b6-anscombe">6.2</a>).</p>
+            <p>Bubble chart đọc giá trị thứ ba bằng diện tích, kênh bị đọc nhỏ và kém chính xác (<a href="#b13-stevens">8.3</a>); chỉ dùng khi biến thứ ba là phụ. Scatterplot matrix tăng theo bình phương số biến nên chỉ hợp với vài biến.</p>
           </div>
         </details>
       </div>
     </article>
 
     <article class="node" id="b8-xu-huong">
-      <header class="node-h"><span class="node-k">9.10</span><h3 class="node-t">Xu hướng: trung bình trượt, LOESS, spline</h3></header>
+      <header class="node-h"><span class="node-k">9.10</span><h3 class="node-t">Trends: moving average, LOESS, spline</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 250" role="img" aria-label="Chuỗi giả lập 120 ngày, cùng trung bình trượt 20 ngày vẽ hai cách: đặt ở cuối cửa sổ thì đường chậm và lệch sang phải so với dữ liệu; đặt ở giữa cửa sổ thì khớp hơn nhưng thiếu mười ngày ở mỗi đầu">
 <polyline points="40,78.7 45.2,72 50.4,74.4 55.6,68.8 60.8,68.4 66.1,68 71.3,58.7 76.5,56.6 81.7,55.3 86.9,50.9 92.1,44.9 97.3,43.7 102.5,40 107.7,42.8 112.9,43 118.2,43.7 123.4,48 128.6,53.1 133.8,58.8 139,58.8 144.2,58.6 149.4,59 154.6,57.9 159.8,62.6 165,62.2 170.3,60.6 175.5,56.8 180.7,59.8 185.9,61 191.1,68.9 196.3,70.6 201.5,79.4 206.7,85.1 211.9,80.4 217.1,89.4 222.4,86.1 227.6,84.8 232.8,86.2 238,84.5 243.2,82.6 248.4,78.6 253.6,80 258.8,82.9 264,85.9 269.2,90.6 274.5,91.4 279.7,95.4 284.9,91.8 290.1,100.3 295.3,105.7 300.5,110.6 305.7,120.2 310.9,113.4 316.1,124.4 321.3,126.8 326.6,130.1 331.8,124.5 337,133.9 342.2,130.8 347.4,135.2 352.6,137.2 357.8,141.3 363,140.1 368.2,146.2 373.4,148 378.7,148 383.9,141.9 389.1,153.3 394.3,148.5 399.5,146.1 404.7,149.6 409.9,149.8 415.1,153.2 420.3,147.9 425.5,148.5 430.8,150.9 436,153.3 441.2,155.5 446.4,157.6 451.6,162.6 456.8,155.5 462,164.7 467.2,180.8 472.4,182.5 477.6,184.3 482.9,184 488.1,185.9 493.3,187.6 498.5,187.2 503.7,184.2 508.9,186.9 514.1,189.3 519.3,182.1 524.5,180.6 529.7,185.4 535,176.4 540.2,173.7 545.4,176.6 550.6,181.9 555.8,181 561,184.7 566.2,189.3 571.4,194.8 576.6,197 581.8,192.4 587.1,194.1 592.3,200 597.5,197 602.7,196.5 607.9,192.7 613.1,187.4 618.3,187.6 623.5,187.7 628.7,187.3 633.9,191.3 639.2,187.8 644.4,181.4 649.6,179.9 654.8,180 660,180.1" class="f-none s-line" stroke-width="1.5"/>
@@ -9115,19 +9115,19 @@ html[data-mode="exam"] .nx{display:none!important}
 <path d="M40 240 L92.1 240 M613.1 240 L660 240" class="s-acc" stroke-width="3"/><text x="100.1" y="244" class="t-m">đặt ở giữa cửa sổ: thiếu khoảng 10 ngày ở mỗi đầu</text>
 <text x="40" y="24" class="t-m">xám: dữ liệu ngày · vàng đất: cuối cửa sổ · xanh: giữa cửa sổ (trung bình trượt 20 ngày)</text>
 </svg></div><figcaption>Số giả lập. Cùng một trung bình trượt, đặt ở cuối hay giữa cửa sổ cho hai đường khác nhau.</figcaption></figure>
-        <p>Có hai cách tìm xu hướng: làm trơn dữ liệu, như trung bình trượt (moving average), hoặc khớp một đường có dạng hàm cho trước rồi vẽ đường khớp. Trung bình trượt ngắn hơn chuỗi gốc, thiếu ở đầu, ở cuối hay cả hai, và đặt ở cuối cửa sổ thì trễ so với dữ liệu; cửa sổ dài vẫn có thể còn gợn.</p>
+        <p>Có hai cách tìm <span class="term" data-vi="xu hướng">trend</span>: <span class="term" data-vi="làm trơn dữ liệu">smoothing</span>, như <span class="term" data-vi="trung bình trượt: trung bình của một cửa sổ trượt dọc chuỗi">moving average</span>, hoặc khớp một đường có dạng hàm cho trước. Moving average ngắn hơn chuỗi gốc, thiếu ở đầu, ở cuối hay cả hai, và đặt ở cuối cửa sổ thì trễ so với dữ liệu; cửa sổ dài vẫn có thể còn gợn.</p>
         <details class="more">
-          <summary>LOESS và spline khác trung bình trượt ra sao; chọn thế nào?</summary>
+          <summary>LOESS và spline khác moving average ra sao; chọn thế nào?</summary>
           <div class="more-body">
             <p>Slide dùng giá đóng cửa chỉ số Dow Jones năm 2009 với trung bình 20, 50, 100 ngày. LOESS (locally estimated scatterplot smoothing, Cleveland 1979) khớp đa thức bậc thấp trên từng tập con dữ liệu, điểm ở giữa tập con nặng ký hơn; kết quả trơn hơn và phủ hết miền dữ liệu, như đường giá theo dung tích bình xăng của 93 mẫu xe đời 1993. Độ trơn chỉnh bằng một tham số, nên đừng đọc quá nhiều vào một đường LOESS cụ thể.</p>
-            <p>LOESS phải khớp rất nhiều mô hình hồi quy nên chậm với dữ liệu lớn; spline nhanh hơn. Spline là hàm đa thức từng khúc; khớp spline k khúc cần k + 1 nút (knot), là các điểm đầu mút của khúc. Kiểu spline và số nút cho các đường khác hẳn nhau, nhất là gần hai biên dữ liệu: LOESS, spline hồi quy bậc ba 5 nút, thin-plate 3 nút, Gaussian process 6 nút trên cùng dữ liệu ra bốn dáng. Khi biết dạng hàm (tăng theo cấp số nhân chẳng hạn) thì khớp hàm ấy, thường sau khi đổi trục log, thay vì làm trơn mù.</p>
+            <p>LOESS phải khớp rất nhiều mô hình hồi quy nên chậm với dữ liệu lớn; spline nhanh hơn. Spline là hàm đa thức từng khúc; khớp spline k khúc cần k + 1 <span class="term" data-vi="nút: điểm đầu mút của mỗi khúc">knot</span>. Kiểu spline và số nút cho các đường khác hẳn nhau, nhất là gần hai biên dữ liệu: LOESS, spline hồi quy bậc ba 5 nút, thin-plate 3 nút, Gaussian process 6 nút trên cùng dữ liệu ra bốn dáng. Khi biết dạng hàm (tăng theo cấp số nhân chẳng hạn) thì khớp hàm ấy, thường sau khi đổi trục log, thay vì làm trơn mù.</p>
           </div>
         </details>
       </div>
     </article>
 
     <article class="node" id="b8-bat-dinh">
-      <header class="node-h"><span class="node-k">9.11</span><h3 class="node-t">Bất định (uncertainty): thanh sai số và dải tin cậy</h3></header>
+      <header class="node-h"><span class="node-k">9.11</span><h3 class="node-t">Uncertainty: error bar và confidence band</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 240" role="img" aria-label="Trái: lưới một trăm chấm, hai mươi ba chấm tô màu: xác suất 23 phần trăm viết thành 23 trên 100 lần. Phải: thanh sai số phân cấp cho ba nhóm, đoạn dày nhất là khoảng tin cậy 80 phần trăm, mảnh hơn là 95, mảnh nhất là 99">
 <text x="30" y="24" class="t-b">Xác suất như tần số: 23 lần trong 100</text>
@@ -9247,13 +9247,13 @@ html[data-mode="exam"] .nx{display:none!important}
 <circle cx="630" cy="140" r="5" class="f-ink"/><text x="630" y="228" class="t-m t-c">nhóm 3</text>
 <g class="t-m"><line x1="380" y1="44" x2="400" y2="44" class="s-c2" stroke-width="8"/><text x="406" y="48">80%</text><line x1="460" y1="44" x2="480" y2="44" class="s-c2" stroke-width="4"/><text x="486" y="48">95%</text><line x1="540" y1="44" x2="560" y2="44" class="s-c2" stroke-width="1.5"/><text x="566" y="48">99%</text></g>
 </svg></div><figcaption>Minh hoạ. Đoạn càng dày ứng với mức tin cậy càng thấp, tức khoảng hẹp hơn.</figcaption></figure>
-        <p>Gần như bộ dữ liệu nào cũng có bất định, và có vẽ nó hay không, vẽ thế nào làm đổi hẳn điều người xem tin. Hai cách thường gặp là thanh sai số (error bar) quanh một ước lượng và dải tin cậy (confidence band) quanh một đường khớp; viết xác suất thành tần số (23 lần trong 100) giúp người xem hiểu bất định dễ hơn con số 23%.</p>
+        <p>Gần như bộ dữ liệu nào cũng có <span class="term" data-vi="độ bất định">uncertainty</span>, và vẽ nó hay không, vẽ thế nào làm đổi hẳn điều người xem tin. Hai cách thường gặp: <span class="term" data-vi="thanh sai số quanh một ước lượng">error bar</span> quanh một ước lượng, và <span class="term" data-vi="dải tin cậy quanh một đường khớp">confidence band</span> quanh một đường khớp. Viết xác suất thành tần số (23 lần trong 100) giúp người xem hiểu dễ hơn con số 23%.</p>
         <details class="more">
           <summary>Khoảng tin cậy 95% nghĩa là gì; vẽ bất định của đường khớp ra sao?</summary>
           <div class="more-body">
-            <p>Bất định có cả ở chuyện đã qua: xe đỗ lúc 8 giờ, 16 giờ không còn, ta biết xe đi trong khoảng tám tiếng mà không biết lúc nào; toán học mô tả bất định bằng xác suất. Thanh sai số phải ghi rõ nó là gì: độ lệch chuẩn, sai số chuẩn (độ lệch chuẩn chia căn cỡ mẫu) hay khoảng tin cậy ở mức nào; ví dụ điểm hương vị sô-cô-la trung bình theo nước sản xuất kèm khoảng tin cậy.</p>
-            <p>Khoảng tin cậy 95% nghĩa là: lặp lại việc lấy mẫu và dựng khoảng nhiều lần thì khoảng 95% số khoảng dựng được chứa giá trị thật của tham số. Nó không nói 95% người hay 95% điểm dữ liệu nằm trong khoảng.</p>
-            <p>Với đường khớp: vẽ dải tin cậy quanh đường; hoặc vẽ nhiều đường khớp thay thế, mỗi đường một mẫu rút ngẫu nhiên từ phân phối hậu nghiệm (posterior), như chim giẻ cùi trống; hoặc dải phân cấp (graded confidence band) vẽ nhiều mức cùng lúc, buộc người đọc thấy dữ liệu có thể ủng hộ nhiều đường xu hướng khác. Với đường cong phi tuyến, dải tin cậy là một họ đường lượn nhiều hơn hẳn đường khớp tốt nhất.</p>
+            <p>Bất định có cả ở chuyện đã qua: xe đỗ lúc 8 giờ, 16 giờ không còn, ta biết xe đi trong khoảng tám tiếng mà không biết lúc nào; toán học mô tả bất định bằng xác suất. Error bar phải ghi rõ nó là gì: độ lệch chuẩn (SD), <span class="term" data-vi="sai số chuẩn: SD chia căn cỡ mẫu">standard error</span> (SE) hay <span class="term" data-vi="khoảng tin cậy">confidence interval</span> ở mức nào; ví dụ điểm hương vị sô-cô-la trung bình theo nước sản xuất kèm khoảng tin cậy.</p>
+            <p>Confidence interval 95% nghĩa là: lặp lại việc lấy mẫu và dựng khoảng nhiều lần thì khoảng 95% số khoảng dựng được chứa giá trị thật của tham số. Nó không nói 95% người hay 95% điểm dữ liệu nằm trong khoảng.</p>
+            <p>Với đường khớp: vẽ confidence band quanh đường; hoặc vẽ nhiều đường khớp thay thế, mỗi đường một mẫu rút ngẫu nhiên từ <span class="term" data-vi="phân phối hậu nghiệm">posterior</span>, như chim giẻ cùi trống; hoặc <span class="term" data-vi="dải phân cấp: nhiều mức tin cậy vẽ cùng lúc">graded confidence band</span>, buộc người đọc thấy dữ liệu có thể ủng hộ nhiều đường xu hướng khác. Với đường cong phi tuyến, các đường khớp thay thế lượn nhiều hơn hẳn đường khớp tốt nhất.</p>
             <p class="slide-note">Slide ghi mức tin cậy "cho biết bao nhiêu phần trăm quần thể sẽ trả lời nằm trong khoảng tin cậy". Định nghĩa đúng là theo lấy mẫu lặp như đoạn trên (Wilke, 2019, chương 16).</p>
           </div>
         </details>
@@ -9368,30 +9368,30 @@ html[data-mode="exam"] .nx{display:none!important}
 <rect x="600.5" y="384" width="104" height="72" rx="7" class="f-surface s-line" stroke-width="1"/>
 <g transform="translate(630.5 391)"><path d="M0 20 C14 18 28 8 44 4 L44 14 C28 18 14 26 0 28 Z" class="f-acc-soft"/><path d="M0 24 C14 22 28 13 44 9" class="f-none s-acc" stroke-width="2"/></g>
 <text x="652.5" y="435" class="t-m t-c" style="fill:var(--ink)">Dải tin cậy</text><text x="652.5" y="449" class="t-m t-c">quanh đường</text>
-        </svg></div><figcaption>Sáu mục đích dẫn tới loại biểu đồ. Miền chồng (stacked area) là các chuỗi tô thành lớp xếp lên nhau, mép trên cùng là tổng (<a href="#b8-mien-chong">9.13</a>).</figcaption></figure>
-        <p>Hỏi trước người xem cần thấy gì: lượng, phân phối, tỉ lệ, liên hệ, xu hướng hay bất định. Rồi mới xét kiểu và số biến (N định danh, O thứ bậc, Q định lượng; <a href="#b7-kieu-du-lieu">7.2</a>), số quan sát và số nhóm, và kênh hiệu quả nhất cho thuộc tính quan trọng nhất (<a href="#b7-xep-hang">bài 7</a>).</p>
+        </svg></div><figcaption>Sáu mục đích dẫn tới loại biểu đồ. <span class="term" data-vi="miền chồng: các chuỗi tô thành lớp xếp lên nhau, mép trên cùng là tổng">Stacked area</span> xem <a href="#b8-mien-chong">9.13</a>.</figcaption></figure>
+        <p>Hỏi trước người xem cần thấy gì: amounts, distributions, proportions, associations, trends hay uncertainty. Rồi mới xét kiểu và số biến (N định danh, O thứ bậc, Q định lượng; <a href="#b7-kieu-du-lieu">7.2</a>), số quan sát và số nhóm, và kênh hiệu quả nhất cho thuộc tính quan trọng nhất (<a href="#b7-xep-hang">bài 7</a>).</p>
         <details class="more">
           <summary>Tám tình huống: chọn gì, lưu ý gì?</summary>
           <div class="more-body">
             <div class="tbl-wrap"><table class="tbl">
               <tr><th>Tình huống</th><th>Chọn</th><th>Lưu ý</th></tr>
               <tr><td>Doanh số 12 cửa hàng</td><td>Cột ngang, sắp theo giá trị</td><td>Trục từ 0</td></tr>
-              <tr><td>Thu nhập theo nhóm tuổi và giới</td><td>Cột nhóm hoặc small multiples</td><td>Giữ thứ tự nhóm tuổi</td></tr>
+              <tr><td>Thu nhập theo nhóm tuổi và giới</td><td>Grouped bars hoặc <span class="term" data-vi="nhiều biểu đồ nhỏ cùng trục, mỗi nhóm một hình">small multiples</span></td><td>Giữ thứ tự nhóm tuổi</td></tr>
               <tr><td>Thời gian phản hồi của 2.000 yêu cầu</td><td>Histogram hoặc density</td><td>Thử vài bề rộng bin</td></tr>
               <tr><td>Điểm thi của 30 lớp</td><td>Boxplot, violin; ridgeline nếu rất nhiều</td><td>Mẫu nhỏ thì strip/sina</td></tr>
-              <tr><td>Thị phần 4 hãng</td><td>Tròn hoặc cột chồng 100%</td><td>Tròn hợp khi muốn nhấn phần của tổng, ít phần, tỉ lệ gần 1/2, 1/4. Cần so từng phần với nhau thì cột cạnh nhau, vì góc đọc kém độ dài (<a href="#b7-xep-hang">7.6</a>). So tỉ lệ qua nhiều năm: cột chồng 100% hoặc cột cạnh nhau, không vẽ nhiều bánh.</td></tr>
-              <tr><td>Chiều cao và cân nặng</td><td>Phân tán; thêm biến Q thì bubble</td><td>Nhiều biến: ma trận tương quan</td></tr>
-              <tr><td>Giá cổ phiếu theo ngày</td><td>Đường</td><td>Nhiều chuỗi: chỉ số hoá về 100 hoặc small multiples</td></tr>
-              <tr><td>Ước lượng trung bình kèm sai số</td><td>Thanh sai số, dải tin cậy</td><td>Ghi rõ thanh là SE, SD hay CI 95%</td></tr>
+              <tr><td>Thị phần 4 hãng</td><td>Pie hoặc stacked bars 100%</td><td>Pie hợp khi muốn nhấn phần của tổng, ít phần, tỉ lệ gần 1/2, 1/4. Cần so từng phần với nhau thì side-by-side bars, vì góc đọc kém độ dài (<a href="#b7-xep-hang">7.6</a>). So tỉ lệ qua nhiều năm: stacked bars 100% hoặc side-by-side, không vẽ nhiều bánh.</td></tr>
+              <tr><td>Chiều cao và cân nặng</td><td>Scatterplot; thêm biến Q thì bubble</td><td>Nhiều biến: ma trận tương quan</td></tr>
+              <tr><td>Giá cổ phiếu theo ngày</td><td>Line chart</td><td>Nhiều chuỗi: chỉ số hoá về 100 hoặc small multiples</td></tr>
+              <tr><td>Ước lượng trung bình kèm sai số</td><td>Error bar, confidence band</td><td>Ghi rõ thanh là SE, SD hay CI 95%</td></tr>
             </table></div>
-            <p class="slide-note">Lượng và phân phối theo phần 1 của slide (file 9, không có trong bộ slide mới; trang giữ theo bộ cũ); tỉ lệ, liên hệ, xu hướng, bất định theo phần 2 (file 10). Cả hai phần theo Wilke (2019), cuốn sách slide dùng.</p>
+            <p class="slide-note">Amounts và distributions theo phần 1 của slide (file 9, không có trong bộ slide mới; trang giữ theo bộ cũ); proportions, associations, trends, uncertainty theo phần 2 (file 10). Cả hai phần theo Wilke (2019), cuốn sách slide dùng.</p>
           </div>
         </details>
       </div>
     </article>
 
     <article class="node" id="b8-duong-hoi-quy">
-      <header class="node-h"><span class="node-k">9.13</span><h3 class="node-t">Biểu đồ đường và regression plot</h3></header>
+      <header class="node-h"><span class="node-k">9.13</span><h3 class="node-t">Line chart và regression plot</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 720 240" role="img" aria-label="Trái: hai đường doanh số theo mười hai tháng, nhãn A và B ghi ngay đầu mỗi đường thay cho chú giải. Phải: biểu đồ phân tán hai mươi điểm với đường hồi quy và dải tô hẹp quanh đường là khoảng tin cậy 95% của đường; phần lớn điểm nằm ngoài dải">
 <text x="170" y="20" class="t-h t-c">Biểu đồ đường</text>
@@ -9411,7 +9411,7 @@ html[data-mode="exam"] .nx{display:none!important}
 <line x1="448.9" y1="151.3" x2="668.7" y2="69.7" class="s-acc" stroke-width="2"/>
 <text x="560" y="228" class="t-m t-c">dải tô: khoảng tin cậy 95% của đường</text>
 </svg></div><figcaption>Số liệu minh hoạ; bên phải 20 điểm, nhiều điểm nằm ngoài dải tin cậy của đường hồi quy.</figcaption></figure>
-        <p>Biểu đồ đường nối các điểm theo một thứ tự, thường là thời gian; nhiều chuỗi thì ghi nhãn ngay đầu mỗi đường thay cho chú giải.</p>
+        <p><span class="term" data-vi="biểu đồ đường">Line chart</span> nối các điểm theo một thứ tự, thường là thời gian; nhiều chuỗi thì ghi nhãn ngay đầu mỗi đường thay cho <span class="term" data-vi="chú giải">legend</span>.</p>
         <details class="more">
           <summary>Nhiều chuỗi, tô miền, miền chồng, dải trục: lưu ý gì?</summary>
           <div class="more-body">
@@ -9419,25 +9419,25 @@ html[data-mode="exam"] .nx{display:none!important}
               <li>Cách dùng theo Wilke, chương 13. Nhãn ở đầu đường giúp người xem khỏi dò màu.</li>
               <li>Hơn chừng bốn chuỗi thì tách small multiples, hoặc chỉ số hoá về 100 (bảng ở <a href="#b8-chon-bieu-do">9.12</a>).</li>
               <li>Tô miền dưới đường thì trục y phải bắt đầu từ 0, như cột (<a href="#b9-muc-ti-le">11.1</a>). Đường không tô mã hoá bằng vị trí nên không bị luật ấy ràng buộc, nhưng chọn dải trục vẫn đổi ấn tượng người xem nhận, và tỉ lệ khung hình đổi độ dốc (<a href="#b8-he-truc">9.1</a>).</li>
-              <li id="b8-mien-chong">Miền chồng (stacked area): mỗi chuỗi là một lớp tô đặt lên lớp trước, nên mép trên cùng là tổng và độ dày mỗi lớp là giá trị của chuỗi ấy. Tổng dễ đọc, nhưng các lớp trên không có đáy phẳng, trôi theo lớp dưới, nên khó so từng chuỗi. ThemeRiver ở <a href="#b11-chu-de">bài 16</a> là miền chồng đặt đối xứng quanh trục giữa thay vì xếp từ trục x lên (Havre và cộng sự, 2000; phân tích hình học của đường đáy ở Byron và Wattenberg, 2008).</li>
+              <li id="b8-mien-chong"><span class="term" data-vi="miền chồng">Stacked area</span>: mỗi chuỗi là một lớp tô đặt lên lớp trước, nên mép trên cùng là tổng và độ dày mỗi lớp là giá trị của chuỗi ấy. Tổng dễ đọc, nhưng các lớp trên không có đáy phẳng, trôi theo lớp dưới, nên khó so từng chuỗi. ThemeRiver ở <a href="#b11-chu-de">bài 16</a> là miền chồng đặt đối xứng quanh trục giữa thay vì xếp từ trục x lên (Havre và cộng sự, 2000; phân tích hình học của đường đáy ở Byron và Wattenberg, 2008).</li>
             </ul>
           </div>
         </details>
-        <p>Regression plot là biểu đồ phân tán thêm đường hồi quy; dải tô quanh đường là khoảng tin cậy của chính đường ấy, cho biết đường chắc tới đâu, không phải vùng chứa điểm.</p>
+        <p><span class="term" data-vi="biểu đồ hồi quy">Regression plot</span> là scatterplot thêm đường hồi quy; dải tô quanh đường là confidence interval của chính đường ấy, cho biết đường chắc tới đâu, không phải vùng chứa điểm.</p>
         <details class="more">
           <summary>seaborn vẽ dải ấy ra sao, khi nào đánh lừa?</summary>
           <div class="more-body">
             <p>Nó thuộc nhánh liên hệ của sơ đồ 9.12. Trong Python, <code>seaborn.regplot(data=df, x="…", y="…")</code> vẽ nó bằng một lệnh.</p>
             <ul>
-              <li>Dải mặc định là 95% (<code>ci=95</code>), seaborn ước lượng bằng bootstrap với 1.000 lần lấy mẫu lại (<code>n_boot=1000</code>). Nó không phải vùng chứa 95% điểm; khoảng cho một điểm mới (khoảng dự báo) rộng hơn nhiều.</li>
-              <li>Một điểm lệch có thể kéo cả đường: bộ C và D của <a href="#b6-anscombe">Anscombe</a> có cùng đường hồi quy với bộ A. Vẽ phần dư (<code>seaborn.residplot</code>) để kiểm quan hệ có thật là tuyến tính không.</li>
+              <li>Dải mặc định là 95% (<code>ci=95</code>), seaborn ước lượng bằng bootstrap với 1.000 lần lấy mẫu lại (<code>n_boot=1000</code>). Nó không phải vùng chứa 95% điểm; khoảng cho một điểm mới (<span class="term" data-vi="khoảng dự báo">prediction interval</span>) rộng hơn nhiều.</li>
+              <li>Một điểm lệch có thể kéo cả đường: bộ C và D của <a href="#b6-anscombe">Anscombe</a> có cùng đường hồi quy với bộ A. Vẽ <span class="term" data-vi="phần dư: giá trị thật trừ giá trị đường dự đoán">residuals</span> (<code>seaborn.residplot</code>) để kiểm quan hệ có thật là tuyến tính không.</li>
             </ul>
           </div>
         </details>
         <details class="more">
           <summary>Mục này theo chương nào của đề cương?</summary>
           <div class="more-body">
-            <p class="slide-note">Bộ slide không dạy riêng biểu đồ đường và regression plot; phần xu hướng của slide 10 dạy làm trơn (<a href="#b8-xu-huong">9.10</a>). Mục này theo đề cương, chương VII mục 7.1 và 7.4.</p>
+            <p class="slide-note">Bộ slide không dạy riêng line chart và regression plot; phần trends của slide 10 dạy làm trơn (<a href="#b8-xu-huong">9.10</a>). Mục này theo đề cương, chương VII mục 7.1 và 7.4.</p>
           </div>
         </details>
       </div>
@@ -9485,13 +9485,13 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
             <p>Tương tác gắn bằng <code>.on("mouseover", (event, d) =&gt; …)</code>; từ D3 v6, hàm xử lý nhận sự kiện làm tham số đầu. Slide bài 14 lấy nhiều hình mạng và cây từ ví dụ D3 trên Observable.</p>
           </div>
         </details>
-        <p>Tương tác theo câu thần chú của Shneiderman (1996): tổng quan trước, rồi phóng to và lọc, rồi chi tiết khi cần.</p>
+        <p>Tương tác theo <span class="term" data-vi="câu thần chú tìm thông tin: tổng quan trước, rồi phóng to và lọc, rồi chi tiết khi cần">visual information-seeking mantra</span> của Shneiderman (1996): overview first, zoom and filter, then details-on-demand.</p>
         <details class="more">
           <summary>Bảy tác vụ và brushing and linking</summary>
           <div class="more-body">
             <ul>
-              <li>Nguyên văn: "overview first, zoom and filter, then details-on-demand". Bảy tác vụ ông nêu: overview, zoom, filter, details-on-demand, relate, history, extract.</li>
-              <li>Brushing and linking (Becker và Cleveland, 1987): chọn một nhóm điểm ở một hình thì chính các điểm ấy sáng lên ở mọi hình liên kết.</li>
+              <li>Bảy tác vụ ông nêu: overview, zoom, filter, details-on-demand, relate, history, extract.</li>
+              <li><span class="term" data-vi="chọn ở một hình thì sáng lên ở mọi hình liên kết">Brushing and linking</span> (Becker và Cleveland, 1987): chọn một nhóm điểm ở một hình thì chính các điểm ấy sáng lên ở mọi hình liên kết.</li>
               <li>Tương tác không cứu được hình thiết kế sai; nó cho người xem lần lượt xem những khung nhìn mà một hình tĩnh không chứa nổi.</li>
             </ul>
           </div>
@@ -9507,15 +9507,15 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 
   </div>
   <div class="recap"><h3>Mang theo</h3><ul>
-    <li>Thang đo phải khớp dữ liệu: tỉ số trên thang log, dữ liệu bình phương trên thang căn, dữ liệu tuần hoàn trên toạ độ cực.</li>
-    <li>Ba thang màu: định tính cho nhóm, tuần tự cho giá trị, phân kỳ cho độ lệch quanh mốc; cộng thêm màu làm nổi.</li>
-    <li>Lượng: cột từ 0, sắp xếp khi không có thứ tự tự nhiên; xa 0 thì dot plot.</li>
-    <li>Phân phối: histogram/density cho một nhóm; box, violin, strip, ridgeline cho nhiều nhóm; tham số làm mượt luôn ảnh hưởng hình.</li>
-    <li>Tỉ lệ: tròn và cột chồng nói "phần của tổng", cột cạnh nhau so phần dễ nhất; tỉ lệ lồng nhau dùng mosaic, treemap, parallel sets.</li>
-    <li>Liên hệ: phân tán, thêm kênh thành bong bóng; nhiều biến thì ma trận phân tán hay correlogram. Xu hướng: trung bình trượt, LOESS, spline.</li>
-    <li>Bất định: thanh sai số phải ghi rõ là gì; khoảng tin cậy 95% nói về việc lấy mẫu lặp, không về 95% điểm dữ liệu.</li>
+    <li>Scale phải khớp dữ liệu: tỉ số trên log scale, dữ liệu kiểu diện tích trên square-root scale, dữ liệu tuần hoàn trên polar coordinates.</li>
+    <li>Ba color scale: qualitative cho nhóm, sequential cho giá trị, diverging cho độ lệch quanh mốc; cộng thêm highlight.</li>
+    <li>Amounts: cột từ 0, sắp xếp khi không có thứ tự tự nhiên; xa 0 thì dot plot.</li>
+    <li>Distributions: histogram/density cho một nhóm; box, violin, strip, ridgeline cho nhiều nhóm; bin và bandwidth luôn ảnh hưởng hình.</li>
+    <li>Proportions: pie và stacked bars nói “phần của tổng”, side-by-side bars so phần dễ nhất; nested proportions dùng mosaic, treemap, parallel sets.</li>
+    <li>Associations: scatterplot, thêm kênh thành bubble chart; nhiều biến thì scatterplot matrix hay correlogram. Trends: moving average, LOESS, spline.</li>
+    <li>Uncertainty: error bar phải ghi rõ là gì; confidence interval 95% nói về việc lấy mẫu lặp, không về 95% điểm dữ liệu.</li>
     <li>Chọn biểu đồ bắt đầu từ mục đích, rồi mới tới kiểu dữ liệu.</li>
-    <li>Đường cho dữ liệu có thứ tự; dải của regression plot cho biết đường chắc tới đâu, không phải vùng chứa điểm.</li>
+    <li>Line chart cho dữ liệu có thứ tự; dải của regression plot cho biết đường chắc tới đâu, không phải vùng chứa điểm.</li>
   </ul></div>
   <div class="quiz-list">
     <details class="quiz"><summary>Thị phần năm hãng qua ba năm: ba biểu đồ tròn, cột chồng hay cột cạnh nhau?</summary><div>Không dùng ba biểu đồ tròn: so góc giữa các bánh gần như không thấy xu hướng. Cột chồng cho thấy hãng ở đáy hay ở đỉnh tăng giảm, nhưng các đoạn giữa không có đáy chung; cột cạnh nhau so từng hãng qua các năm dễ nhất. Nếu mỗi năm chỉ có hai phần thì cột chồng ổn.</div></details>
