@@ -606,6 +606,10 @@ html[data-mode="exam"] .nx{display:none!important}
   .side-home{display:block}
   .top-name .top-course{display:none}
   .top-name .top-cur::before{content:none}
+  .top .icon-btn{width:34px;height:34px}
+  .top-name{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:12.5px;line-height:1.25}
+  .top-les,.mode-x{display:none}
+  .top{gap:6px}
   .ex-card{padding:14px 12px}
   .ex-q{font-size:17px}
   .ex-bar{padding:8px 10px}
@@ -636,7 +640,7 @@ html[data-mode="exam"] .nx{display:none!important}
   <div class="top-name" id="topName"><span class="top-course">Data Management &amp; Visualization</span><span class="top-cur" id="topCur">IT5425</span></div>
   <div class="seg mode-sw" role="group" aria-label="Chế độ trang">
     <button type="button" data-mode="study" aria-pressed="true" title="Full course: every lesson">Course</button>
-    <button type="button" data-mode="exam" aria-pressed="false" title="Only the nine exam lessons, plus mock exams">Exam prep</button>
+    <button type="button" data-mode="exam" aria-pressed="false" title="Only the nine exam lessons, plus mock exams">Exam<span class="mode-x"> prep</span></button>
   </div>
   <button class="icon-btn read-btn" id="readBtn" aria-pressed="false" aria-label="Đọc liền" title="Read all: open every detail block. Click again to return to the outline.">
     <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 3.5h5a2 2 0 0 1 2 2V15a1.6 1.6 0 0 0-1.6-1.6H2zM16 3.5h-5a2 2 0 0 0-2 2V15a1.6 1.6 0 0 1 1.6-1.6H16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
@@ -13456,7 +13460,13 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     if (cur === lastCur) return;
     lastCur = cur;
     links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + cur.id); });
-    if (cur.dataset.no) { topCur.textContent = 'Lesson ' + cur.dataset.no + ' · ' + cur.dataset.short; topName.classList.add('has-cur'); }
+    if (cur.dataset.no) {
+      /* "Lesson " ẩn ở màn hẹp (CSS .top-les) để còn chỗ cho số và tên bài. */
+      topCur.textContent = '';
+      var les = document.createElement('span'); les.className = 'top-les'; les.textContent = 'Lesson ';
+      topCur.appendChild(les); topCur.appendChild(document.createTextNode(cur.dataset.no + ' · ' + cur.dataset.short));
+      topName.classList.add('has-cur');
+    }
     else if (cur.id === 'nguon') { topCur.textContent = 'Sources'; topName.classList.add('has-cur'); }
     else if (cur.id === 'thi-thu') { topCur.textContent = 'Mock exam'; topName.classList.add('has-cur'); }
     else { topCur.textContent = 'IT5425'; topName.classList.remove('has-cur'); }
