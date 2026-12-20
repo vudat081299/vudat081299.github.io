@@ -9562,7 +9562,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
   <div class="nodes">
 
     <article class="node" id="b9-muc-ti-le">
-      <header class="node-h"><span class="node-k">11.1</span><h3 class="node-t">Nguyên tắc mực tỉ lệ</h3></header>
+      <header class="node-h"><span class="node-k">11.1</span><h3 class="node-t">Principle of proportional ink</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 230" role="img" aria-label="Hai biểu đồ cột thu nhập năm hạt: trục bắt đầu từ năm mươi nghìn khiến hạt E trông kém xa, trục từ không cho tỉ lệ đúng; panel thứ ba là GDP sáu nước trải từ 0,4 tới 820 tỉ USD, vẽ bằng chấm trên trục log">
           <text x="110" y="20" class="t-h t-c t-bad">Trục từ 50</text>
@@ -9609,7 +9609,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <text x="675" y="196" class="t-m t-c">1.000</text>
 <text x="600" y="214" class="t-m t-c">GDP, tỉ USD (log)</text>
         </svg></div><figcaption>Thu nhập năm hạt vẽ hai cách; panel phải: GDP sáu nước trên trục log.</figcaption></figure>
-        <p>Vùng tô biểu diễn một số thì diện tích phải tỉ lệ thuận với số đó, nên trên trục tuyến tính cột luôn bắt đầu từ 0; trục bắt đầu ở 50.000 USD làm khác biệt giữa các hạt trông lớn gấp nhiều lần thực tế.</p>
+        <p><span class="term" data-vi="nguyên tắc mực tỉ lệ">Principle of proportional ink</span>: vùng tô biểu diễn một số thì diện tích phải tỉ lệ thuận với số đó, nên trên trục tuyến tính cột luôn bắt đầu từ 0. Trục bắt đầu ở 50.000 USD làm khác biệt giữa các hạt trông lớn gấp nhiều lần thực tế.</p>
         <details class="more">
           <summary>Thử kéo điểm bắt đầu trục</summary>
           <div class="more-body">
@@ -9629,7 +9629,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
             <ul>
               <li>Biểu đồ miền giá cổ phiếu cũng vậy: trục y cắt ở 110 khiến một cú giảm nhẹ trông như sụp đổ.</li>
               <li>Bubble cũng theo luật này: diện tích chấm tỉ lệ với giá trị, tức bán kính tỉ lệ với căn giá trị (D3: <code>d3.scaleSqrt</code>). Cho bán kính tỉ lệ với giá trị thì giá trị gấp đôi trông gấp bốn.</li>
-              <li>Tỉ số “phóng đại khác biệt” mà demo trên in ra là lie factor (Tufte): độ lớn khác biệt trên hình chia độ lớn khác biệt trong dữ liệu; bằng 1 là trung thực.</li>
+              <li>Tỉ số “phóng đại khác biệt” mà demo trên in ra là <span class="term" data-vi="hệ số nói dối: khác biệt trên hình chia khác biệt trong dữ liệu">lie factor</span> của Tufte; bằng 1 là trung thực.</li>
               <li>Hiệu số vẽ thẳng: cột "thay đổi thu nhập 2010–2015", miền "mức giảm so với ngày 22/10". Cột có thể âm, miễn nói rõ đang vẽ hiệu.</li>
               <li>Trên trục log, độ dài cột phụ thuộc điểm gốc tuỳ ý nên vô nghĩa với lượng. Nếu dữ liệu là tỉ số (gấp mấy lần) thì cột trên trục log hợp lệ, bắt đầu từ 1.</li>
             </ul>
@@ -9640,7 +9640,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     </article>
 
     <article class="node" id="b9-chong-lap">
-      <header class="node-h"><span class="node-k">11.2</span><h3 class="node-t">Xử lý điểm chồng lấp</h3></header>
+      <header class="node-h"><span class="node-k">11.2</span><h3 class="node-t">Overlapping points</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 720 200" role="img" aria-label="Bốn cách vẽ cùng 160 xe có giá trị làm tròn: điểm đặc chồng nhau che mất số lượng; điểm trong suốt chỗ đậm là chỗ trùng; thêm jitter tách điểm ra; hai chiều histogram tô ô theo số đếm">
 <rect x="20" y="34" width="150" height="140" class="f-surface s-line" stroke-width="1"/>
@@ -10166,16 +10166,16 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <rect x="536" y="48" width="14" height="13" class="f-acc" fill-opacity="0.21"/>
 <text x="611.0" y="192" class="t-m t-c">dung tích động cơ (l)</text>
         </svg></div><figcaption>Cùng 160 xe có giá trị làm tròn, vẽ bốn cách.</figcaption></figure>
-        <p>Điểm chồng lấp khi dữ liệu rất lớn, hoặc bị làm tròn nên nhiều quan sát trùng giá trị. Vài trăm điểm thì tô trong suốt, chỗ đậm là chỗ trùng; điểm trùng đúng giá trị do làm tròn thì thêm jitter (dịch mỗi điểm một chút ngẫu nhiên) để tách ra. Hàng nghìn trở lên thì 2D histogram (đếm điểm theo ô, tô màu) hoặc đường đồng mức mật độ (đường nối các chỗ có cùng mật độ điểm, như đường đồng mức trên bản đồ địa hình).</p>
+        <p>Điểm chồng lấp khi dữ liệu rất lớn, hoặc bị làm tròn nên nhiều quan sát trùng giá trị. Vài trăm điểm thì tô <span class="term" data-vi="độ trong suốt: chỗ đậm là chỗ nhiều điểm trùng">transparency</span>; điểm trùng đúng giá trị do làm tròn thì thêm <span class="term" data-vi="dịch mỗi điểm một chút ngẫu nhiên để tách ra">jitter</span>. Hàng nghìn trở lên thì <span class="term" data-vi="đếm điểm theo ô vuông hoặc lục giác, tô màu theo số đếm">2D histogram</span> hoặc <span class="term" data-vi="đường đồng mức mật độ: nối các chỗ có cùng mật độ điểm, như trên bản đồ địa hình">contour lines</span>.</p>
         <details class="more">
           <summary>Jitter quá tay thì sao? 100.000 điểm thì sao?</summary>
           <div class="more-body">
-            <p>Jitter quá tay làm hình không còn đúng dữ liệu; tô trong suốt thì điểm chồng nhau hiện đậm hơn. Với hơn 100.000 điểm (giờ cất cánh và độ trễ của mọi chuyến bay rời sân bay Newark năm 2013), 2D histogram chia mặt phẳng thành ô chữ nhật hoặc lục giác, đếm và tô màu theo số đếm. Dữ liệu nhỏ mà ghi với độ chính xác thấp cũng có nhiều quan sát trùng giá trị do làm tròn; biểu đồ phân tán ở <a href="#b4-quan-he">Bài 5.1</a> gặp đúng chuyện chồng lấp này.</p>
+            <p>Jitter quá tay làm hình không còn đúng dữ liệu; tô trong suốt thì điểm chồng nhau hiện đậm hơn. Với hơn 100.000 điểm (giờ cất cánh và độ trễ của mọi chuyến bay rời sân bay Newark năm 2013), 2D histogram chia mặt phẳng thành ô chữ nhật hoặc lục giác, đếm và tô màu theo số đếm. Dữ liệu nhỏ mà ghi với độ chính xác thấp cũng có nhiều quan sát trùng giá trị do làm tròn; scatterplot ở <a href="#b4-quan-he">Bài 5.1</a> gặp đúng chuyện chồng lấp này.</p>
             <p class="muted">Hình đầu: số liệu minh hoạ, mức tiêu hao nhiên liệu theo dung tích động cơ.</p>
           </div>
         </details>
         <details class="more">
-          <summary>Đường đồng mức vẽ ra sao?</summary>
+          <summary>Contour lines vẽ ra sao?</summary>
           <div class="more-body">
             <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 600 195" role="img" aria-label="Ba cách vẽ đường đồng mức: điểm kèm ba đường elip lồng nhau; ba vùng lồng nhau tô đậm dần vào tâm; hai nhóm mỗi nhóm một màu với bộ đường riêng">
     <rect x="15" y="30" width="180" height="140" class="f-surface s-line" stroke-width="1"/>
@@ -10347,7 +10347,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     </article>
 
     <article class="node" id="b9-loi-mau">
-      <header class="node-h"><span class="node-k">11.3</span><h3 class="node-t">Lỗi thường gặp khi dùng màu</h3></header>
+      <header class="node-h"><span class="node-k">11.3</span><h3 class="node-t">Common pitfalls of color use</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 220" role="img" aria-label="Trái: mười điểm mười màu buộc người xem dò chú giải, so với tô theo bốn vùng và ghi nhãn trực tiếp. Phải trên: thang cầu vồng (jet) từ lam đậm qua lục, vàng tới đỏ đậm, kèm hàng xám cùng độ sáng: xám đi từ gần đen lên gần trắng ở giữa rồi tối lại, nên độ sáng không tăng theo giá trị; dưới là thang tuần tự một màu sáng dần đều. Phải dưới: cặp đỏ lục trông gần như nhau với người mù màu đỏ lục">
           <text x="110" y="20" class="t-b t-c t-bad">10 bang, 10 màu</text>
@@ -10397,15 +10397,15 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
           <text x="410" y="182" class="t-b">Mù màu đỏ – lục</text>
           <rect x="560" y="168" width="50" height="22" class="f-warn" fill-opacity="0.75"/><rect x="616" y="168" width="50" height="22" class="f-warn" fill-opacity="0.68"/>
           <text x="410" y="210" class="t-m">mô phỏng gần đúng: gần như trùng</text>
-        </svg></div><figcaption>Trái: quá nhiều màu; phải trên: cầu vồng, kèm hàng xám cùng độ sáng (lên rồi xuống), so với thang tuần tự; phải dưới: cặp đỏ–lục với người mù màu.</figcaption></figure>
-        <p>Ba lỗi hay gặp: mã hoá quá nhiều nhóm (thang định tính chỉ hợp 3 – 5 nhóm), dùng thang không đơn điệu như cầu vồng (độ sáng nhảy lên xuống nên không thấy giá trị nào lớn hơn), và quên người thiếu sắc giác (CVD), với họ cặp đỏ–lục có thể trông như nhau.</p>
+        </svg></div><figcaption>Trái: quá nhiều màu; phải trên: rainbow, kèm hàng xám cùng độ sáng (lên rồi xuống), so với thang sequential; phải dưới: cặp đỏ–lục với người mù màu.</figcaption></figure>
+        <p>Ba lỗi hay gặp: mã hoá quá nhiều nhóm (thang qualitative chỉ hợp 3 – 5 nhóm), dùng thang <span class="term" data-vi="không đơn điệu: độ sáng lên rồi xuống">non-monotonic</span> như <span class="term" data-vi="thang cầu vồng">rainbow scale</span> nên không thấy giá trị nào lớn hơn, và quên người <span class="term" data-vi="color vision deficiency: thiếu sắc giác, mù màu">CVD</span>, với họ cặp đỏ–lục có thể trông như nhau.</p>
         <details class="more">
           <summary>Mỗi lỗi chữa thế nào?</summary>
           <div class="more-body">
             <ul>
               <li>Quá nhiều nhóm: 51 bang mỗi bang một màu thì nên tô theo vùng và ghi tên bang trực tiếp. Mã hoá thông tin không liên quan, hay tô màu chỉ để có màu, không mục đích, cũng là lỗi.</li>
-              <li>Thang không đơn điệu: thang tuần tự còn phải cho hiệu giữa các màu tương ứng hiệu giữa giá trị. Cầu vồng (rainbow) còn quá bão hoà, che đặc điểm thật và làm nổi chỗ tuỳ ý.</li>
-              <li>Thiếu sắc giác: đỏ–lục (protan, deutan) hay lam–vàng (tritan; cặp lam–lục khó tách) có thể không phân biệt được. Mỗi loại có dạng giảm nhạy (-anomaly, từ nhẹ tới nặng) và dạng mất hẳn một loại tế bào nón (-anopia). Thang tuần tự đi từ tối tới sáng thường an toàn; thang phân kỳ chọn PiYG (hồng–lục vàng); thang định tính dùng bảng Okabe–Ito (2008).</li>
+              <li>Thang không đơn điệu: thang sequential còn phải cho hiệu giữa các màu tương ứng hiệu giữa giá trị. Rainbow còn quá bão hoà, che đặc điểm thật và làm nổi chỗ tuỳ ý.</li>
+              <li>Thiếu sắc giác: đỏ–lục (protan, deutan) hay lam–vàng (tritan; cặp lam–lục khó tách) có thể không phân biệt được. Mỗi loại có dạng giảm nhạy (-anomaly, từ nhẹ tới nặng) và dạng mất hẳn một loại tế bào nón (-anopia). Thang sequential đi từ tối tới sáng thường an toàn; thang diverging chọn PiYG (hồng–lục vàng); thang qualitative dùng bảng Okabe–Ito (2008).</li>
               <li>Phần tử nhỏ (điểm, đường mảnh) càng khó phân biệt màu, càng tệ với người CVD.</li>
             </ul>
           </div>
@@ -10414,7 +10414,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     </article>
 
     <article class="node" id="b9-ma-hoa-du">
-      <header class="node-h"><span class="node-k">11.4</span><h3 class="node-t">Mã hoá dư và hình không cần chú giải</h3></header>
+      <header class="node-h"><span class="node-k">11.4</span><h3 class="node-t">Redundant coding và hình không cần legend</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 220" role="img" aria-label="Trái: ba loài hoa chỉ phân biệt bằng hai màu xanh gần nhau và một chú giải tách rời. Phải: cùng dữ liệu, mỗi loài một màu khác hẳn và một hình dạng, tên loài ghi ngay cạnh cụm điểm">
           <text x="170" y="20" class="t-b t-c t-bad">Chỉ màu, chú giải tách rời</text>
@@ -10512,14 +10512,14 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
           <circle cx="280" cy="92" r="4" class="f-c3"/><text x="290" y="96" class="t-m">virginica</text>
           <text x="520" y="210" class="t-m t-c">đổi màu, thêm hình dạng, bỏ chú giải</text>
         </svg></div><figcaption>Số liệu minh hoạ theo dáng bộ Iris: chiều rộng theo chiều dài đài hoa.</figcaption></figure>
-        <p>Màu làm đẹp hình nhưng đừng để thông tin then chốt chỉ nằm ở màu. Mã hoá dư (redundant coding) mã hoá cùng một biến bằng hai kênh, như màu và hình dạng, để người mù màu hay bản in đen trắng vẫn đọc được; ghi nhãn trực tiếp (direct labeling) cạnh dữ liệu thì khỏi dò chú giải.</p>
+        <p>Đừng để thông tin then chốt chỉ nằm ở màu. <span class="term" data-vi="mã hoá dư">Redundant coding</span> dùng hai kênh cho một biến, như màu và hình dạng, để người mù màu hay bản in đen trắng vẫn đọc được; <span class="term" data-vi="ghi nhãn ngay cạnh dữ liệu">direct labeling</span> thì khỏi dò <span class="term" data-vi="chú giải">legend</span>.</p>
         <details class="more">
-          <summary>Chưa bỏ được chú giải thì sao? Còn cách nào?</summary>
+          <summary>Chưa bỏ được legend thì sao? Còn cách nào?</summary>
           <div class="more-body">
             <ul>
-              <li>Đường của bốn mã cổ phiếu: thứ tự chú giải khớp thứ tự các đường ở mép phải, hoặc bỏ hẳn chú giải.</li>
+              <li>Đường của bốn mã cổ phiếu: thứ tự legend khớp thứ tự các đường ở mép phải, hoặc bỏ hẳn legend.</li>
               <li>Density mỗi loài ghi tên ngay trên đường.</li>
-              <li>Khác: vẽ density lên lề biểu đồ phân tán; gộp thang màu vào trục x (nhiệt độ theo ngày tô màu theo chính nhiệt độ).</li>
+              <li>Khác: vẽ density lên lề scatterplot; gộp thang màu vào trục x (nhiệt độ theo ngày tô màu theo chính nhiệt độ).</li>
               <li><a href="#b12-ma-hoa-du">17.4</a> dùng cùng tên theo nghĩa rộng hơn: nhắc lại cả thông điệp bằng tiêu đề và chú thích, không chỉ một biến bằng hai kênh.</li>
             </ul>
           </div>
@@ -10528,7 +10528,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     </article>
 
     <article class="node" id="b9-nhieu-panel">
-      <header class="node-h"><span class="node-k">11.5</span><h3 class="node-t">Hình nhiều panel</h3></header>
+      <header class="node-h"><span class="node-k">11.5</span><h3 class="node-t">Multi-panel figures</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 220" role="img" aria-label="Trái: sáu panel nhỏ cùng loại biểu đồ cột, chung trục; một panel tự đổi thang làm so sánh sai. Phải: hình ghép ba panel khác loại đánh nhãn a, b, c">
           <text x="200" y="20" class="t-b t-c">Small multiples (faceting)</text>
@@ -10570,7 +10570,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
           <g class="s-acc" stroke-width="1.5"><line x1="470" y1="150" x2="470" y2="190"/><line x1="520" y1="160" x2="520" y2="192"/><line x1="570" y1="145" x2="570" y2="185"/><line x1="620" y1="155" x2="620" y2="195"/></g>
           <g class="f-acc-soft s-acc" stroke-width="1.5"><rect x="462" y="160" width="16" height="16"/><rect x="512" y="168" width="16" height="14"/><rect x="562" y="152" width="16" height="20"/><rect x="612" y="165" width="16" height="16"/></g>
         </svg></div><figcaption>Panel viền đỏ dùng thang y riêng nên cột trông cao dù giá trị chưa tới một nửa.</figcaption></figure>
-        <p>Small multiples là nhiều panel cùng loại biểu đồ xếp lưới đều, mỗi panel một tập con dữ liệu; mọi panel phải dùng chung khoảng trục và thang đo. Hình ghép (compound figure) gồm các panel độc lập, có thể khác loại hình, đánh nhãn a, b, c nhỏ ở góc trên trái.</p>
+        <p><span class="term" data-vi="bội số nhỏ: lưới biểu đồ nhỏ cùng loại">Small multiples</span> là lưới panel cùng loại, mỗi panel một tập con dữ liệu; mọi panel phải dùng chung khoảng trục và scale. <span class="term" data-vi="hình ghép">Compound figure</span> gồm các panel độc lập, có thể khác loại hình, đánh nhãn a, b, c nhỏ ở góc trên trái.</p>
         <details class="more">
           <summary>Ví dụ, lỗi nhãn panel, giữ nhất quán gì?</summary>
           <div class="more-body">
@@ -10586,7 +10586,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     </article>
 
     <article class="node" id="b9-tieu-de-bang">
-      <header class="node-h"><span class="node-k">11.6</span><h3 class="node-t">Tiêu đề, chú thích và bảng</h3></header>
+      <header class="node-h"><span class="node-k">11.6</span><h3 class="node-t">Title, caption và table</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 210" role="img" aria-label="Hai bảng cùng dữ liệu: bảng xấu kẻ lưới mọi ô, số căn giữa, số chữ số thập phân lộn xộn; bảng tốt chỉ có đường dưới tiêu đề, chữ căn trái, số căn phải cùng một chữ số thập phân">
           <text x="170" y="20" class="t-b t-c t-bad">Kẻ lưới, căn lộn xộn</text>
@@ -10620,13 +10620,13 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
             </ol>
           </div>
         </details>
-        <p>Tiêu đề nói hình về cái gì và chứng minh điều gì; chú thích ghi điều hình không tự nói.</p>
+        <p><span class="term" data-vi="tiêu đề">Title</span> nói hình về cái gì và chứng minh điều gì; <span class="term" data-vi="chú thích dưới hình">caption</span> ghi điều hình không tự nói.</p>
         <details class="more">
           <summary>Ví dụ tiêu đề; khi nào bỏ được tiêu đề trục?</summary>
           <div class="more-body">
             <ul>
               <li>Ví dụ tiêu đề: "Tham nhũng và phát triển con người: nước phát triển nhất ít tham nhũng nhất". Tiêu đề, phụ đề và nguồn dữ liệu có thể nằm trong chú thích (bài báo, sách) hoặc ngay trong hình (slide, báo chí).</li>
-              <li>Tiêu đề trục và chú giải bỏ được khi nhãn đã tự giải thích (tên bốn công ty ghi ngay đầu đường). Ví dụ chú thích: "giá mỗi mã được chuẩn hoá về 100 vào tháng 6/2012".</li>
+              <li>Tiêu đề trục và legend bỏ được khi nhãn đã tự giải thích (tên bốn công ty ghi ngay đầu đường). Ví dụ chú thích: "giá mỗi mã được chuẩn hoá về 100 vào tháng 6/2012".</li>
             </ul>
           </div>
         </details>
@@ -10634,7 +10634,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     </article>
 
     <article class="node" id="b9-du-lieu-ngu-canh">
-      <header class="node-h"><span class="node-k">11.7</span><h3 class="node-t">Cân bằng dữ liệu và ngữ cảnh, nhãn trục to</h3></header>
+      <header class="node-h"><span class="node-k">11.7</span><h3 class="node-t">Balance data và context, nhãn trục to</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 210" role="img" aria-label="Ba phiên bản cùng một biểu đồ phân tán: quá ít ngữ cảnh khi không có trục; quá nhiều khi khung đậm, lưới dày, chữ nhỏ; vừa phải khi lưới nhạt, nhãn trục rõ">
           <text x="115" y="20" class="t-b t-c t-bad">Quá ít ngữ cảnh</text>
@@ -10752,12 +10752,12 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 <circle cx="506.1" cy="95.4" r="3.5" class="f-acc"/>
 <circle cx="504.7" cy="41" r="3.5" class="f-acc"/>
         </svg></div><figcaption>Số liệu minh hoạ: tỉ lệ mỡ theo chiều cao.</figcaption></figure>
-        <p>Tăng tỉ lệ mực dành cho dữ liệu (data–ink ratio = mực vẽ dữ liệu ÷ tổng mực của hình, Tufte) trong chừng mực: trục, lưới, nhãn không biểu diễn dữ liệu, song bỏ hết thì hình mất ngữ cảnh. Lưới nhạt, nhãn trục đủ to để đọc ở kích thước hiển thị thật.</p>
+        <p>Tăng <span class="term" data-vi="tỉ lệ mực dữ liệu = mực vẽ dữ liệu ÷ tổng mực của hình (Tufte)">data–ink ratio</span> trong chừng mực: trục, lưới, nhãn không biểu diễn dữ liệu, song bỏ hết thì hình mất ngữ cảnh. Lưới nhạt, nhãn trục đủ to để đọc ở kích thước hiển thị thật.</p>
         <details class="more">
           <summary>Data–ink là gì? Giữ lưới nào?</summary>
           <div class="more-body">
             <ul>
-              <li>Phần tử biểu diễn dữ liệu là điểm, cột, ô màu; phần tử không biểu diễn dữ liệu còn gồm vạch, chú giải, chú thích.</li>
+              <li>Phần tử biểu diễn dữ liệu là điểm, cột, ô màu; phần tử không biểu diễn dữ liệu còn gồm vạch, legend, caption.</li>
               <li>Tufte chỉ tính mực vẽ dữ liệu không trùng lặp: vẽ cùng một số hai lần không làm tỉ lệ tăng.</li>
               <li>Lưới nền giúp đọc giá trị và so sánh hai vùng, nhưng lưới đậm hay dày thành nhiễu. Chỉ giữ lưới theo hướng cần đọc (đường giá cổ phiếu: lưới ngang). Dữ liệu cặp (mức biểu hiện gen ở thể đột biến so với thể dại): vẽ đường chéo x = y thay cho lưới.</li>
               <li>Nhãn trục, số trên trục và chú giải thường quá nhỏ so với dữ liệu, nhất là khi hình bị thu nhỏ trên slide. Phóng to tới khi đọc thoải mái.</li>
@@ -10768,7 +10768,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     </article>
 
     <article class="node" id="b9-net-vien-3d">
-      <header class="node-h"><span class="node-k">11.8</span><h3 class="node-t">Tránh nét viền, đừng dùng 3D</h3></header>
+      <header class="node-h"><span class="node-k">11.8</span><h3 class="node-t">Tránh line drawings, đừng dùng 3D</h3></header>
       <div class="node-body">
         <figure class="dg"><div class="dg-scroll"><svg viewBox="0 0 700 220" role="img" aria-label="Trái: ba đường mật độ chỉ vẽ viền đan vào nhau khó tách, so với tô đặc trong suốt. Phải: biểu đồ tròn nghiêng ba chiều làm miếng gần mắt trông to hơn, so với cột phẳng">
           <text x="100" y="20" class="t-b t-c t-bad">Chỉ viền</text>
@@ -10794,12 +10794,12 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
           <rect x="596" y="98" width="22" height="72" class="f-c1"/><rect x="624" y="122" width="22" height="48" class="f-c2"/><rect x="652" y="146" width="22" height="24" class="f-c3"/>
           <text x="607" y="92" class="t-m t-c">50%</text><text x="635" y="116" class="t-m t-c">33%</text><text x="663" y="140" class="t-m t-c">17%</text>
         </svg></div><figcaption>Số liệu minh hoạ.</figcaption></figure>
-        <p>Hễ được, vẽ dữ liệu bằng hình tô đặc, có màu, thay vì đường viền: histogram cột rỗng, density chỉ có viền, điểm rỗng chồng nhau đều khó đọc. 3D trang trí, khi chiều thứ ba không mang dữ liệu nào, làm méo cảm nhận tỉ lệ: cùng một bánh 3D xem từ bốn góc cho bốn cảm nhận khác nhau.</p>
+        <p>Hễ được, vẽ dữ liệu bằng hình tô đặc, có màu, thay vì đường viền: histogram cột rỗng, density chỉ có viền, điểm rỗng chồng nhau đều khó đọc. <span class="term" data-vi="3D trang trí: chiều thứ ba không mang dữ liệu">Gratuitous 3D</span> làm méo cảm nhận tỉ lệ: cùng một bánh 3D xem từ bốn góc cho bốn cảm nhận khác nhau.</p>
         <details class="more">
           <summary>Chiều thứ ba có dữ liệu thì sao? Khi nào 3D ổn?</summary>
           <div class="more-body">
             <ul>
-              <li>3D trang trí (gratuitous) cũng làm cột khó đọc chiều cao, như cột 3D hành khách Titanic.</li>
+              <li>Gratuitous 3D cũng làm cột khó đọc chiều cao, như cột 3D hành khách Titanic.</li>
               <li>Trục vị trí 3D: chiều thứ ba có mang dữ liệu nhưng hình chiếu lên mặt phẳng vẫn khó đọc (hiệu suất nhiên liệu theo dung tích và công suất của 32 xe). Thay bằng nhiều panel 2D, hoặc mã hoá biến thứ ba bằng kích thước chấm; cột 3D tỉ lệ tử vong Virginia 1940 thay bằng small multiples.</li>
               <li>3D hợp lý khi: hình tương tác xoay được; hoặc quay chậm thành video; hoặc dữ liệu vốn là vật thể 3D (địa hình đảo Corsica, cấu trúc protein).</li>
             </ul>
@@ -10810,17 +10810,17 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 
   </div>
   <div class="recap"><h3>Mang theo</h3><ul>
-    <li>Mực tỉ lệ: cột từ 0; muốn nhấn khác biệt thì vẽ hiệu số; trục log thì dùng chấm.</li>
-    <li>Điểm chồng: trong suốt, jitter vừa phải; dữ liệu lớn thì 2D histogram hoặc đường đồng mức.</li>
-    <li>Màu: ít nhóm, thang đơn điệu, an toàn với người mù màu, và luôn mã hoá dư cho thông tin then chốt.</li>
+    <li>Proportional ink: cột từ 0; muốn nhấn khác biệt thì vẽ hiệu số; trục log thì dùng chấm.</li>
+    <li>Điểm chồng: transparency, jitter vừa phải; dữ liệu lớn thì 2D histogram hoặc contour lines.</li>
+    <li>Màu: ít nhóm, thang đơn điệu, an toàn với người mù màu, và luôn redundant coding cho thông tin then chốt.</li>
     <li>Small multiples dùng chung thang; tiêu đề nói ý chính; bảng không kẻ dọc, số căn phải.</li>
-    <li>Data–ink vừa phải, nhãn trục to, tô đặc thay viền, tránh 3D trang trí.</li>
+    <li>Data–ink vừa phải, nhãn trục to, tô đặc thay viền, tránh gratuitous 3D.</li>
   </ul></div>
   <div class="quiz-list">
-    <details class="quiz"><summary>Biểu đồ cột thu nhập năm hạt có trục y bắt đầu từ 50.000 USD. Sai ở đâu, chữa thế nào?</summary><div>Vi phạm nguyên tắc mực tỉ lệ: chiều cao cột không còn tỉ lệ với giá trị, nên hạt 52 nghìn trông chỉ bằng 1/11 hạt 72 nghìn trong khi thực tế bằng 72%. Chữa: trục từ 0; nếu muốn nhấn khác biệt thì vẽ hiệu so với một mốc, hoặc dùng dot plot.</div></details>
+    <details class="quiz"><summary>Biểu đồ cột thu nhập năm hạt có trục y bắt đầu từ 50.000 USD. Sai ở đâu, chữa thế nào?</summary><div>Vi phạm principle of proportional ink: chiều cao cột không còn tỉ lệ với giá trị, nên hạt 52 nghìn trông chỉ bằng 1/11 hạt 72 nghìn trong khi thực tế bằng 72%. Chữa: trục từ 0; nếu muốn nhấn khác biệt thì vẽ hiệu so với một mốc, hoặc dùng dot plot.</div></details>
     <details class="quiz"><summary>Biểu đồ phân tán hơn 100.000 chuyến bay thành một mảng đen. Nên làm gì?</summary><div>Trong suốt và jitter không đủ với số điểm cỡ này: vùng dày thành khối đặc, vùng thưa gần như biến mất. Dùng 2D histogram (ô chữ nhật hoặc lục giác tô theo số đếm) hoặc đường đồng mức mật độ.</div></details>
-    <details class="quiz"><summary>Biểu đồ đường giá cổ phiếu có trục y bắt đầu từ 110. Có vi phạm nguyên tắc mực tỉ lệ không? Nếu tô miền dưới đường thì sao?</summary><div>Đường không tô mã hoá bằng vị trí, không có vùng tô nên không vi phạm, dù dải trục vẫn đổi ấn tượng về độ dốc. Tô miền thì diện tích phải tỉ lệ với giá trị, nên trục phải bắt đầu từ 0.</div></details>
-    <details class="quiz"><summary>Vì sao nên mã hoá dư (màu + hình dạng) và ghi nhãn trực tiếp?</summary><div>Khoảng 8% nam giới thiếu sắc giác, bản in đen trắng mất màu, điểm nhỏ khó phân biệt màu; thêm hình dạng giữ được thông tin khi màu thất bại. Nhãn trực tiếp bỏ bước dò chú giải, giảm tải trí nhớ của người xem.</div></details>
+    <details class="quiz"><summary>Biểu đồ đường giá cổ phiếu có trục y bắt đầu từ 110. Có vi phạm principle of proportional ink không? Nếu tô miền dưới đường thì sao?</summary><div>Đường không tô mã hoá bằng vị trí, không có vùng tô nên không vi phạm, dù dải trục vẫn đổi ấn tượng về độ dốc. Tô miền thì diện tích phải tỉ lệ với giá trị, nên trục phải bắt đầu từ 0.</div></details>
+    <details class="quiz"><summary>Vì sao nên redundant coding (màu + hình dạng) và direct labeling?</summary><div>Khoảng 8% nam giới thiếu sắc giác, bản in đen trắng mất màu, điểm nhỏ khó phân biệt màu; thêm hình dạng giữ được thông tin khi màu thất bại. Nhãn trực tiếp bỏ bước dò chú giải, giảm tải trí nhớ của người xem.</div></details>
   </div>
 </section>
 
