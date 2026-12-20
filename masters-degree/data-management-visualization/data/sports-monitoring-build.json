@@ -143,7 +143,7 @@
       "codes": [],
       "lessons": [
         {"href": "data-management-visualization.html#b1", "name": "Bài 1 · Data governance"},
-        {"href": "data-management-visualization.html#b12", "name": "Bài 12 · Kể chuyện với dữ liệu"}
+        {"href": "data-management-visualization.html#b12", "name": "Bài 17 · Kể chuyện với dữ liệu"}
       ],
       "tpl_en": ["Problem Framing"],
       "tpl_titles": ["Bài toán (Problem Framing)"],
@@ -241,7 +241,7 @@
       ],
       "lessons": [
         {"href": "data-management-visualization.html#b1", "name": "Bài 1 · Data governance"},
-        {"href": "data-management-visualization.html#b3-tich-hop", "name": "Bài 3 · Tích hợp dữ liệu"}
+        {"href": "data-management-visualization.html#b3-tich-hop", "name": "Bài 4 · Tích hợp dữ liệu"}
       ],
       "tpl_en": ["Data Sources and Licensing"],
       "tpl_titles": ["Nguồn dữ liệu (Data Sources and Licensing)"],
@@ -474,7 +474,7 @@
         {"file": "pipelines/ingestion/wiki_managers.py", "at": "parse_managerial_changes"}
       ],
       "lessons": [
-        {"href": "data-management-visualization.html#b3-etl", "name": "Bài 3 · ETL"},
+        {"href": "data-management-visualization.html#b3-etl", "name": "Bài 4 · ETL"},
         {"href": "data-management-visualization.html#b1-vong-doi", "name": "Bài 1 · Vòng đời dữ liệu"}
       ],
       "tpl_en": ["Bronze Ingestion"],
@@ -593,8 +593,8 @@
         {"file": "pipelines/transform/quality.py", "at": "_xg_check, run_rules"}
       ],
       "lessons": [
-        {"href": "data-management-visualization.html#b3-chat-luong", "name": "Bài 3 · Chất lượng dữ liệu"},
-        {"href": "data-management-visualization.html#b3-lam-sach", "name": "Bài 3 · Làm sạch"}
+        {"href": "data-management-visualization.html#b3-chat-luong", "name": "Bài 4 · Chất lượng dữ liệu"},
+        {"href": "data-management-visualization.html#b3-lam-sach", "name": "Bài 4 · Làm sạch"}
       ],
       "tpl_en": ["Silver Layer"],
       "tpl_titles": ["Silver: làm sạch (Silver Layer)"],
@@ -684,8 +684,8 @@
         {"file": "pipelines/transform/quality.py", "at": "blocking"}
       ],
       "lessons": [
-        {"href": "data-management-visualization.html#b3-kho", "name": "Bài 3 · Kho dữ liệu"},
-        {"href": "data-management-visualization.html#b3-mo-hinh", "name": "Bài 3 · Mô hình dữ liệu"}
+        {"href": "data-management-visualization.html#b3-kho", "name": "Bài 3.2 · Kho dữ liệu"},
+        {"href": "data-management-visualization.html#b3-mo-hinh", "name": "Bài 3.2 · Mô hình dữ liệu"}
       ],
       "tpl_en": ["Data Model"],
       "tpl_titles": ["Mô hình dữ liệu và cổng WAP (Data Model)"],
@@ -830,9 +830,9 @@
         }
       ],
       "lessons": [
-        {"href": "data-management-visualization.html#b4-eda", "name": "Bài 4 · EDA"},
-        {"href": "data-management-visualization.html#b4-phan-tan", "name": "Bài 4 · Độ phân tán"},
-        {"href": "data-management-visualization.html#b8-mot-phan-phoi", "name": "Bài 8 · Một phân phối"}
+        {"href": "data-management-visualization.html#b4-eda", "name": "Bài 5.1 · EDA"},
+        {"href": "data-management-visualization.html#b4-phan-tan", "name": "Bài 5.1 · Độ phân tán"},
+        {"href": "data-management-visualization.html#b8-mot-phan-phoi", "name": "Bài 9 · Một phân phối"}
       ],
       "tpl_en": ["EDA and Analysis Plan"],
       "tpl_titles": ["EDA và khoá kế hoạch (EDA and Analysis Plan)"],
@@ -1087,9 +1087,9 @@
       ],
       "lessons": [
         {"href": "data-management-visualization.html#b7-marks-channels", "name": "Bài 7 · Marks và channels"},
-        {"href": "data-management-visualization.html#b8-chon-bieu-do", "name": "Bài 8 · Chọn biểu đồ"},
-        {"href": "data-management-visualization.html#b9-tieu-de-bang", "name": "Bài 9 · Tiêu đề và bảng"},
-        {"href": "data-management-visualization.html#b12", "name": "Bài 12 · Kể chuyện với dữ liệu"}
+        {"href": "data-management-visualization.html#b8-chon-bieu-do", "name": "Bài 9 · Chọn biểu đồ"},
+        {"href": "data-management-visualization.html#b9-tieu-de-bang", "name": "Bài 11 · Tiêu đề và bảng"},
+        {"href": "data-management-visualization.html#b12", "name": "Bài 17 · Kể chuyện với dữ liệu"}
       ],
       "tpl_en": ["Data Visualization"],
       "tpl_titles": ["Trực quan (Data Visualization)"],
@@ -1221,7 +1221,7 @@
       ],
       "decisions": [],
       "codes": [],
-      "lessons": [{"href": "data-management-visualization.html#b12", "name": "Bài 12 · Kể chuyện với dữ liệu"}],
+      "lessons": [{"href": "data-management-visualization.html#b12", "name": "Bài 17 · Kể chuyện với dữ liệu"}],
       "tpl_en": ["Limitations, Demo, Report, Reproducibility"],
       "tpl_titles": ["Ra sản phẩm (Limitations, Demo, Report, Reproducibility)"],
       "effort_html": "Hai tới ba ngày: báo cáo và slide."
