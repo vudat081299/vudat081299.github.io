@@ -14456,7 +14456,10 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
   function focusCard(){ var c = $('#exQ'); if (c) c.focus(); }
   function go(i){
     if (i < 0 || i >= run.qids.length) return;
+    /* Thẻ câu vẽ lại thì phần tử đang focus (ô chọn) mất; giữ focus trong bài để phím 1–4, ←, → vẫn chạy. */
+    var card = $('#exCard'), inCard = card && card.contains(document.activeElement);
     run.cur = i; persist(); paintCard(true); paintNav();
+    if (inCard) { var qp = $('#exQ'); if (qp) qp.focus({ preventScroll: true }); }
     var cp = $('#exCard'); if (cp && cp.getBoundingClientRect().top < 60) cp.scrollIntoView();
   }
   function paintCard(){
