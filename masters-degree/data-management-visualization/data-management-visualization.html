@@ -1409,15 +1409,16 @@ html[data-mode="exam"] .nx{display:none!important}
         </div><figcaption>Vạch đứt là mạng. NAS chia sẻ file; SAN chia sẻ khối đĩa thô.</figcaption></figure>
         <p>Ba mô hình khác nhau ở chỗ mạng cắt chồng phần mềm: DAS (direct attached storage) cắm đĩa thẳng vào máy chủ; NAS (network attached storage) cắt phía trên hệ thống file, client gửi lệnh theo file qua mạng IP; SAN (storage area network) cắt phía dưới, mạng riêng chỉ chở khối, hệ thống file vẫn ở máy chủ.</p>
         <details class="more">
-          <summary>DAS, SAN mạnh yếu ra sao, và ghép FS với SAN thế nào?</summary>
+          <summary>DAS, NAS, SAN mạnh yếu ra sao, và đặt file system lên SAN theo hai cách nào?</summary>
           <div class="more-body">
             <div class="cols">
               <div class="card"><b>DAS</b>Nhanh, đơn giản, khó chia sẻ.</div>
-              <div class="card"><b>SAN</b>Mạng riêng là Fibre Channel hoặc iSCSI, nối máy chủ với kho khối.</div>
+              <div class="card"><b>NAS</b>Chia sẻ file dễ qua mạng IP, nhưng mọi byte đi qua máy NAS nên dễ nghẽn.</div>
+              <div class="card"><b>SAN</b>Mạng riêng là Fibre Channel hoặc iSCSI, nối máy chủ với kho khối. Chỉ chở khối, không tự chia sẻ file.</div>
             </div>
             <figure class="dg"><div class="dg-scroll">
-              <svg viewBox="0 0 700 260" role="img" aria-label="Hai cách ghép: bên trái hệ thống file kiểu NAS, client gửi file I/O qua mạng IP tới máy chủ file, máy chủ file đọc ghi khối qua SAN; bên phải hệ thống file kiểu SAN, client hỏi máy chủ metadata, còn dữ liệu đi thẳng giữa client và thiết bị khối qua SAN, máy chủ lo quản lý thiết bị">
-                <text x="20" y="20" class="t-b t-acc">Hệ thống file kiểu NAS</text>
+              <svg viewBox="0 0 700 260" role="img" aria-label="Hai cách đặt hệ thống file lên SAN: bên trái NAS gateway, client gửi file I/O qua mạng IP tới máy chủ file, máy chủ file đọc ghi khối qua SAN; bên phải SAN file system, client hỏi máy chủ metadata, còn dữ liệu đi thẳng giữa client và thiết bị khối qua SAN, máy chủ lo quản lý thiết bị">
+                <text x="20" y="20" class="t-b t-acc">NAS gateway trên SAN</text>
                 <rect x="30" y="34" width="120" height="34" rx="8" class="f-surface s-line"/><text x="90" y="56" class="t-b t-c">Clients</text>
                 <path d="M90 74 L90 94" class="s-acc" stroke-width="1.6" marker-start="url(#arr-a)" marker-end="url(#arr-a)"/><text x="100" y="88" class="t-m">file I/O</text>
                 <rect x="25" y="100" width="130" height="28" rx="14" class="f-bg s-ink dash"/><text x="90" y="119" class="t-m t-c">mạng IP</text>
@@ -1428,7 +1429,7 @@ html[data-mode="exam"] .nx{display:none!important}
                 <path d="M255 191 L255 210" class="s-ink" marker-end="url(#arr)"/>
                 <rect x="190" y="216" width="130" height="30" rx="6" class="f-surface s-acc"/><text x="255" y="236" class="t-b t-c">Kho khối</text>
                 <line x1="350" y1="14" x2="350" y2="250" class="s-line dash"/>
-                <text x="370" y="20" class="t-b t-acc">Hệ thống file kiểu SAN</text>
+                <text x="370" y="20" class="t-b t-acc">SAN file system</text>
                 <rect x="380" y="34" width="120" height="34" rx="8" class="f-surface s-line"/><text x="440" y="56" class="t-b t-c">Clients</text>
                 <rect x="570" y="34" width="120" height="34" rx="8" class="f-acc"/><text x="630" y="56" class="t-b t-on t-c">Máy chủ</text>
                 <path d="M506 51 L564 51" class="s-acc" stroke-width="1.6" marker-start="url(#arr-a)" marker-end="url(#arr-a)"/><text x="535" y="44" class="t-m t-c">metadata</text>
@@ -1439,7 +1440,7 @@ html[data-mode="exam"] .nx{display:none!important}
               </svg>
             </div><figcaption>Bên trái mọi byte đi qua máy chủ file; bên phải máy chủ chỉ trả lời metadata.</figcaption></figure>
             <p>SAN chỉ chở khối: hai máy chủ cùng gắn một đĩa SAN mà mỗi máy chạy hệ thống file cục bộ riêng thì mỗi máy cấp phát khối theo bảng của mình và ghi đè lên nhau. Muốn nhiều client dùng chung kho khối thì cần một tầng điều phối việc cấp phát, thường là máy chủ metadata như hình.</p>
-            <p>Hệ thống file kiểu NAS: client gửi file I/O qua mạng IP tới file server, file server đọc kho khối qua SAN. Hệ thống file kiểu SAN: client chỉ hỏi máy chủ metadata, rồi tự đọc ghi dữ liệu thẳng trên thiết bị khối qua SAN; máy chủ lo quản lý.</p>
+            <p>Cả hai cách đều để kho khối trên SAN; chúng khác nhau ở chỗ ai chạy file system. NAS gateway: một file server chạy file system, client gửi file I/O qua mạng IP như với NAS thường, file server đọc ghi kho khối qua SAN. SAN file system (shared-disk file system): mỗi client tự gắn vào SAN, chỉ hỏi máy chủ metadata xem file nằm ở khối nào, rồi tự đọc ghi dữ liệu thẳng trên thiết bị khối.</p>
           </div>
         </details>
       </div>
