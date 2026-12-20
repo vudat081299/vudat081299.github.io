@@ -35,6 +35,8 @@
 - Thứ tự trong bài: `.chap-head` (`h2`, `p.chap-q`, `p.chap-links`) → `.skel` (bản đồ bài) → `.chap-tools` (JS điền)
   → `.nodes` (mỗi khái niệm một `article.node`, luôn mở) → `.recap` → `details.quiz`.
 - `p.chap-links`: "Dựa vào: … · Dùng lại ở: …", link tới bài hoặc mục khác.
+- Chữ điều hướng bằng tiếng Anh: thanh trên, mục lục, link bài trước/sau, aria-label của chúng, khu thi thử; `data-short` là tên
+  bài tiếng Anh theo tiêu đề file slide. Thân bài, hero, bản đồ môn (`data-map`) giữ tiếng Việt.
 - Hộp trong `.skel` ứng với một mục thì bọc bằng `<a href="#<id mục>" class="sk">` (cả rect lẫn chữ).
 - Dòng đầu mỗi `.demo`: `<p class="try"><b>Thử:</b> …</p>`.
 - `figcaption` không tự ghi số; JS thêm "Hình <bài>.<k>" và id `hinh-<bài>-<k>` cho figure chưa có id.
@@ -82,7 +84,7 @@
 
 ## Chế độ ôn thi
 
-- Công tắc "Giáo trình | Ôn thi" ở thanh trên; `html[data-mode]` đặt trước lần vẽ đầu. `#on-thi` mở thẳng chế độ ôn thi.
+- Công tắc "Course | Exam prep" (Giáo trình | Ôn thi) ở thanh trên; `html[data-mode]` đặt trước lần vẽ đầu. `#on-thi` mở thẳng chế độ ôn thi.
 - Ôn thi chỉ hiện chín bài thi (`CH[].lesson` trong khối JS "Chế độ ôn thi"): b1, b2-1, b2-2, b3-2, b3, b4, b6, b7, b13;
   JS gắn `.nx` cho phần còn lại. Bài chưa có trong DOM thì bỏ qua. Quyết định ở DMV-009.
 - Link tới bài bị ẩn chuyển về Giáo trình rồi cuộn tới. Mục lục, thẻ câu hỏi, bản đồ môn, link bài trước/sau theo chế độ.
