@@ -2194,7 +2194,7 @@ html[data-mode="exam"] .nx{display:none!important}
               <tr><td>Text (CSV, TSV, JSON)</td><td>dòng</td><td>không nén theo khối</td><td>Người đọc được, dễ trao đổi; truy vấn chậm. Hợp để bắt đầu, không đủ cho thực tế.</td></tr>
               <tr><td>SequenceFile</td><td>dòng, cặp khoá–giá trị nhị phân</td><td>nén; chia nhỏ được cả khi đã nén</td><td>Truyền dữ liệu giữa các job MapReduce; gói nhiều file nhỏ thành một.</td></tr>
               <tr><td>Avro</td><td>dòng</td><td>nén theo khối nhiều bản ghi; có sync marker nên chia nhỏ được</td><td>Schema JSON đi kèm file nên lược đồ linh hoạt; kiểu nguyên thuỷ và phức hợp; phát hiện hỏng dữ liệu.</td></tr>
-              <tr><td>Parquet</td><td>cột</td><td>nén theo page; chia nhỏ được</td><td>Tiết kiệm I/O khi chỉ đọc vài cột; hỗ trợ cột lồng nhau (Dremel). Row group 128 MB, page 1 MB mặc định.</td></tr>
+              <tr><td>Parquet</td><td>cột</td><td>nén theo page; chia nhỏ được</td><td>Tiết kiệm I/O khi chỉ đọc vài cột; hỗ trợ cột lồng nhau (Dremel). Mặc định (parquet-mr): row group 128 MB, page 1 MB, bật dictionary encoding, không nén; codec chọn được: SNAPPY, GZIP, LZO.</td></tr>
               <tr><td>ORC</td><td><span class="term" data-vi="nhóm dòng">stripe</span>, trong stripe lưu theo cột</td><td>nén theo khối; chia nhỏ theo stripe</td><td>Chỉ mục nhẹ với min, max, sum, count từng cột để bỏ qua khối dòng không liên quan. Kế thừa RCFile.</td></tr>
             </table></div>
             <p class="slide-note">Slide ghi Avro nén theo đối tượng (“object compression”). Theo đặc tả Avro, file chứa các khối, mỗi khối gồm nhiều bản ghi và được nén cả khối; sync marker giữa các khối cho phép chia nhỏ.</p>
