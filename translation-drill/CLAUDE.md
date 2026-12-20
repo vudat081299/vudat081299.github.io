@@ -1,7 +1,7 @@
 # `translation-drill/` — Translation Drill
 
 - Một trang: đọc câu tiếng Việt, gõ câu tiếng Anh, chấm % độ sát với câu mẫu. Quyết định: [DECISIONS.md](DECISIONS.md).
-- Tên trang, tiêu đề tab tiếng Anh; chữ giao diện và lời giải thích tiếng Việt (REPO-016).
+- Tên trang, tiêu đề tab, chữ điều hướng tiếng Anh; lời giải thích tiếng Việt (REPO-029).
 - Không build. Mở qua HTTP: `python3 -m http.server` ở gốc repo, `http://localhost:8000/translation-drill/`.
   Mở bằng `file://` thì bộ mặc định không nạp được, trang báo; file người dùng nạp vẫn chạy.
 

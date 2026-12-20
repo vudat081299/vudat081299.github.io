@@ -67,6 +67,11 @@ quyết định và việc dở ở `DECISIONS.md` / `HANDOFF.md` gốc. Luật 
 - `.claude/settings.json`, `.claude/skills/`, `.claude/rules/` nằm trong git; phần còn lại của `.claude/` là
   cục bộ.
 
+## Ngôn ngữ trên trang (REPO-029)
+
+- Chữ điều hướng của mọi trang bằng tiếng Anh: tiêu đề tab, thanh trên, mục lục, nút, nhãn điều hướng.
+- Thân trang tiếng Việt. Ngoại lệ ghi ở REPO-029.
+
 ## Nội dung trước, UI sau (REPO-001)
 
 - Khối lặp: chữ ở `data/*.json`, UI đọc bằng vòng lặp. Khối độc nhất: chữ ở HTML.

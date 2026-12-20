@@ -16,7 +16,6 @@ Tra theo file: `python3 tools/decisions.py find <file>`.
 - REPO-012 · Mỗi project có bộ file bắt buộc · `repo`
 - REPO-013 · Luật ở trong repo, memory chỉ giữ thiết lập máy · `repo`
 - REPO-014 · Deploy chỉ chạy sau khi CI xanh · `.github/workflows/deploy.yml`
-- REPO-016 · Tiêu đề tab và tên trang trên thanh trên cùng bằng tiếng Anh · `pages/*.html`, `cooking/*.html`, `masters-degree/**/*.html`
 - REPO-017 · Hai lớp cổng: commit và CI · `tools/hooks/pre-commit`, `**/tools/check.sh`, `.github/workflows/gates.yml`
 - REPO-018 · Tài liệu .md viết ngắn và thẳng · `repo`
 - REPO-019 · Không chặn force-push ở GitHub · `repo`
@@ -28,6 +27,7 @@ Tra theo file: `python3 tools/decisions.py find <file>`.
 - REPO-026 · Trang dạy học đọc được ở hai độ sâu: khung xương và Đọc liền · `masters-degree/**`, `pages/*.html`
 - REPO-027 · Khung xương đúng và đủ; tỉ lệ chữ chỉ là chỉ báo · `masters-degree/**`, `pages/*.html`
 - REPO-028 · Sổ quyết định chỉ ghi hành vi; giao diện sống ở token và CSS · `repo`
+- REPO-029 · Chữ điều hướng tiếng Anh, thân trang tiếng Việt · `repo`
 
 Sổ của từng project: [`cashy/DECISIONS.md`](cashy/DECISIONS.md), [`facts/DECISIONS.md`](facts/DECISIONS.md), [`masters-degree/big-data-storage-processing/DECISIONS.md`](masters-degree/big-data-storage-processing/DECISIONS.md), [`masters-degree/class-schedule/DECISIONS.md`](masters-degree/class-schedule/DECISIONS.md), [`masters-degree/data-management-visualization/DECISIONS.md`](masters-degree/data-management-visualization/DECISIONS.md), [`masters-degree/data-science-roadmap/DECISIONS.md`](masters-degree/data-science-roadmap/DECISIONS.md), [`masters-degree/thesis-topic-selector/DECISIONS.md`](masters-degree/thesis-topic-selector/DECISIONS.md), [`md-annotate/DECISIONS.md`](md-annotate/DECISIONS.md), [`pages/DECISIONS.md`](pages/DECISIONS.md), [`step-planner/DECISIONS.md`](step-planner/DECISIONS.md), [`translation-drill/DECISIONS.md`](translation-drill/DECISIONS.md).
 <!-- index:end -->
@@ -96,12 +96,6 @@ Chuyện riêng tư không lên repo. Không chắc ghi vào đâu thì hỏi ch
 28/09/2026 · `.github/workflows/deploy.yml`
 
 Deploy chạy sau khi "Cổng chất lượng" xanh trên một lần push vào `main`, và chỉ khi commit ấy còn là đầu `main`.
-
-## REPO-016 · Tiêu đề tab và tên trang trên thanh trên cùng bằng tiếng Anh
-03/08/2026 · `pages/*.html`, `cooking/*.html`, `masters-degree/**/*.html`
-
-Link điều hướng và thân trang giữ tiếng Việt. Ngoại lệ: `<title>` của data-science-roadmap
-(DS-016), `web-builder/templates/` (bản chép từ kit gốc, đồng bộ sẽ ghi đè). Nguồn: 7db789b.
 
 ## REPO-017 · Hai lớp cổng: commit và CI
 29/09/2026 · `tools/hooks/pre-commit`, `**/tools/check.sh`, `.github/workflows/gates.yml` · thay cho REPO-015
@@ -175,3 +169,10 @@ không cắt khung xương cho đạt con số, và bài vượt chỉ báo mà 
 giao diện (màu, cỡ, bo góc, hình, khoảng cách, nét đứt hay liền, cao hàng) không ghi thành văn ở đâu: token và CSS là
 nguồn duy nhất; đang đẹp thì đừng đổi. CSS gom theo component cha, dùng token thay số thô. Project khác md-annotate dọn
 khi có phiên làm việc ở đó.
+
+## REPO-029 · Chữ điều hướng tiếng Anh, thân trang tiếng Việt
+20/12/2026 · `repo` · thay cho REPO-016
+
+Mọi chữ điều hướng của mọi trang bằng tiếng Anh: tiêu đề tab, thanh trên, mục lục, nút, nhãn điều hướng.
+Thân trang giữ tiếng Việt. Ngoại lệ: `<title>` của data-science-roadmap (DS-016), `web-builder/templates/`
+(bản chép từ kit gốc, đồng bộ sẽ ghi đè).
