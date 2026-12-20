@@ -66,12 +66,21 @@
 - `rect.s-line` dùng `--stroke` (3:1 với nền); `path`/`line` `.s-line` giữ `--line-2` cho lưới.
 - SVG có `min-width` theo bề rộng viewBox (JS gán `--vbw`), hẹp hơn thì cuộn ngang kèm gợi ý; `.fit` bỏ min-width.
 - Ở ≤ 600px, `.skel` hiện danh sách mục do JS dựng; hình bản đồ bài mở bằng nút "Xem bản đồ bài".
-- localStorage: `hub-theme` (theme, chỉ ghi khi bấm nút), `dmv-opened` (mục đã xem), `dmv-read-all` (công tắc Đọc liền).
+- localStorage: `hub-theme` (theme, chỉ ghi khi bấm nút), `dmv-opened` (mục đã xem), `dmv-read-all` (công tắc Đọc liền),
+  `dmv-mode` (`study` | `exam`), `dmv-exam-draft` (bài đang làm hoặc vừa nộp), `dmv-exam-history` (điểm các lần làm).
 - Mục tính "đã xem" khi nằm trên màn hình ít nhất 1,5 giây; khi in thì không tính.
 - Đọc liền mở mọi `details` trừ `details.quiz` và giữ chỗ đang đọc; đáp án quiz chỉ mở khi in.
 - Link, hash, `#hinh-…` tới id nằm trong khối gập: JS mở mọi khối tổ tiên rồi cuộn tới.
 - In: `beforeprint` mở mọi `details`, `afterprint` trả lại.
 - Viền một hoặc hai cạnh thì không bo góc (REPO-025).
+
+## Chế độ ôn thi
+
+- Công tắc "Giáo trình | Ôn thi" ở thanh trên; `html[data-mode]` đặt trước lần vẽ đầu. `#on-thi` mở thẳng chế độ ôn thi.
+- Ôn thi chỉ hiện chín bài thi (`CH[].lesson` trong khối JS "Chế độ ôn thi"); JS gắn `.nx` cho phần còn lại. Bài chưa có trong DOM thì bỏ qua.
+- Link tới bài bị ẩn chuyển về Giáo trình rồi cuộn tới. Mục lục, thẻ câu hỏi, bản đồ môn, link bài trước/sau theo chế độ.
+- `#thi-thu` đọc `data/exam/<khoá chương>.json` (khuôn ở brief ngân hàng câu hỏi); mở bằng `file://` thì báo chạy `http.server`.
+  Chữ câu hỏi vào DOM bằng `textContent`. Thêm hay đổi bài thi thì sửa `CH` trong khối JS ấy.
 
 ## Nội dung
 

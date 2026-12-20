@@ -1,0 +1,71 @@
+{
+ "chapter": "encoding",
+ "title": "Visual Model & Visual Encoding",
+ "lesson": "b7",
+ "questions": [
+  {
+   "id": "encoding-001",
+   "set": 1,
+   "level": 2,
+   "q": "In a visual encoding, a 'mark' is:",
+   "options": [
+    "A basic graphical element such as a point or line",
+    "A colour",
+    "A data type",
+    "An axis label"
+   ],
+   "answer": 0,
+   "explain": "Marks are points, lines, areas; channels control their appearance.",
+   "explain_vi": "Mark là phần tử đồ hoạ cơ bản.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "encoding-002",
+   "set": 2,
+   "level": 3,
+   "q": "Which channel is best for ordered (ordinal) data?",
+   "options": [
+    "Hue",
+    "Luminance/lightness ramp",
+    "Shape",
+    "Texture only"
+   ],
+   "answer": 1,
+   "explain": "Lightness ordering is perceived as ordered; hue is not.",
+   "explain_vi": "Độ sáng có thứ tự; sắc không.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "encoding-003",
+   "set": 3,
+   "level": 1,
+   "q": "Position along a common scale is considered:",
+   "options": [
+    "The least accurate channel",
+    "Among the most accurate channels",
+    "Unrelated to accuracy",
+    "Only for categorical data"
+   ],
+   "answer": 1,
+   "explain": "Cleveland & McGill rank it first.",
+   "explain_vi": "Vị trí trên thang chung chính xác nhất.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "encoding-004",
+   "set": 4,
+   "level": 2,
+   "q": "Shape is a suitable channel for:",
+   "options": [
+    "Quantitative values",
+    "Nominal categories (few)",
+    "Ordered values",
+    "Precise differences"
+   ],
+   "answer": 1,
+   "explain": "Shape distinguishes categories, not magnitude.",
+   "explain_vi": "Shape dùng cho nhóm danh nghĩa.",
+   "src": "std: sample data"
+  }
+ ]
+}

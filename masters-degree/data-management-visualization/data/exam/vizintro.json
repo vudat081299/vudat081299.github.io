@@ -1,0 +1,55 @@
+{
+ "chapter": "vizintro",
+ "title": "Introduction to Data Visualization",
+ "lesson": "b6",
+ "questions": [
+  {
+   "id": "vizintro-001",
+   "set": 1,
+   "level": 2,
+   "q": "The main purpose of data visualization is to:",
+   "options": [
+    "Decorate reports",
+    "Communicate or explore data through visual forms",
+    "Replace statistics",
+    "Store data"
+   ],
+   "answer": 1,
+   "explain": "Visualization supports exploration and communication.",
+   "explain_vi": "Trực quan hoá để khám phá và truyền đạt dữ liệu.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "vizintro-002",
+   "set": 2,
+   "level": 3,
+   "q": "Anscombe's quartet shows that:",
+   "options": [
+    "Datasets with identical statistics can look very different",
+    "Mean is always enough",
+    "Scatter plots are misleading",
+    "Outliers never matter"
+   ],
+   "answer": 0,
+   "explain": "Four datasets share summary statistics but differ visually.",
+   "explain_vi": "Cùng thống kê nhưng hình khác hẳn.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "vizintro-003",
+   "set": 3,
+   "level": 1,
+   "q": "Which is generally best for showing a trend over time?",
+   "options": [
+    "Pie chart",
+    "Line chart",
+    "Treemap",
+    "Word cloud"
+   ],
+   "answer": 1,
+   "explain": "Lines show change over a continuous axis.",
+   "explain_vi": "Đường thể hiện xu hướng theo thời gian.",
+   "src": "std: sample data"
+  }
+ ]
+}

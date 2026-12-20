@@ -1,0 +1,87 @@
+{
+ "chapter": "hdfs",
+ "title": "Hadoop Distributed File System (HDFS)",
+ "lesson": "b2-2",
+ "questions": [
+  {
+   "id": "hdfs-001",
+   "set": 1,
+   "level": 2,
+   "q": "Which HDFS component stores the namespace and the block-to-DataNode mapping?",
+   "options": [
+    "DataNode",
+    "NameNode",
+    "JobTracker",
+    "Client"
+   ],
+   "answer": 1,
+   "explain": "The NameNode keeps the metadata; DataNodes keep the blocks.",
+   "explain_vi": "NameNode giữ metadata; DataNode giữ khối.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "hdfs-002",
+   "set": 2,
+   "level": 3,
+   "q": "The default HDFS replication factor is:",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "5"
+   ],
+   "answer": 2,
+   "explain": "Three replicas by default.",
+   "explain_vi": "Mặc định 3 bản sao.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "hdfs-003",
+   "set": 3,
+   "level": 1,
+   "q": "HDFS is optimised for:",
+   "options": [
+    "Many small random writes",
+    "Large files written once and read many times",
+    "Low-latency transactions",
+    "In-place updates"
+   ],
+   "answer": 1,
+   "explain": "HDFS follows write-once-read-many with large blocks.",
+   "explain_vi": "HDFS tối ưu cho file lớn ghi một lần, đọc nhiều.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "hdfs-004",
+   "set": 4,
+   "level": 2,
+   "q": "If a DataNode stops sending heartbeats, the NameNode will:",
+   "options": [
+    "Shut down the cluster",
+    "Re-replicate its blocks to other DataNodes",
+    "Ignore it forever",
+    "Delete the files"
+   ],
+   "answer": 1,
+   "explain": "Under-replicated blocks are copied to healthy nodes.",
+   "explain_vi": "Khối thiếu bản sao được chép sang node khác.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "hdfs-005",
+   "set": 5,
+   "level": 3,
+   "q": "Default HDFS block size in Hadoop 2 and later is:",
+   "options": [
+    "4 KB",
+    "64 MB",
+    "128 MB",
+    "1 GB"
+   ],
+   "answer": 2,
+   "explain": "128 MB since Hadoop 2 (64 MB in Hadoop 1).",
+   "explain_vi": "128 MB từ Hadoop 2.",
+   "src": "std: sample data"
+  }
+ ]
+}

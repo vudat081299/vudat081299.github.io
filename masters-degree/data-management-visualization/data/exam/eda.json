@@ -1,0 +1,71 @@
+{
+ "chapter": "eda",
+ "title": "Exploratory Data Analysis",
+ "lesson": "b4",
+ "questions": [
+  {
+   "id": "eda-001",
+   "set": 1,
+   "level": 2,
+   "q": "Which statistic is most robust to outliers?",
+   "options": [
+    "Mean",
+    "Median",
+    "Range",
+    "Standard deviation"
+   ],
+   "answer": 1,
+   "explain": "The median ignores extreme values.",
+   "explain_vi": "Trung vị bền với ngoại lai.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "eda-002",
+   "set": 2,
+   "level": 3,
+   "q": "A box plot's box spans:",
+   "options": [
+    "Min to max",
+    "Q1 to Q3",
+    "Mean ± SD",
+    "5th to 95th percentile"
+   ],
+   "answer": 1,
+   "explain": "The box covers the interquartile range.",
+   "explain_vi": "Hộp phủ khoảng tứ phân vị.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "eda-003",
+   "set": 3,
+   "level": 1,
+   "q": "A right-skewed distribution usually has:",
+   "options": [
+    "Mean < median",
+    "Mean > median",
+    "Mean = median",
+    "No mode"
+   ],
+   "answer": 1,
+   "explain": "The long right tail pulls the mean up.",
+   "explain_vi": "Đuôi phải kéo trung bình lên.",
+   "src": "std: sample data"
+  },
+  {
+   "id": "eda-004",
+   "set": 4,
+   "level": 2,
+   "q": "A scatter plot is mainly used to examine:",
+   "options": [
+    "Relationship between two numeric variables",
+    "Proportions",
+    "Text frequency",
+    "Time zones"
+   ],
+   "answer": 0,
+   "explain": "Scatter plots show bivariate relationships.",
+   "explain_vi": "Scatter cho thấy quan hệ hai biến số.",
+   "src": "std: sample data"
+  }
+ ]
+}
