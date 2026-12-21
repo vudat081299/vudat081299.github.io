@@ -3,6 +3,7 @@
 - `data-management-visualization.html` (trang môn): tự chứa, dạy lại môn Data Management and Visualization theo
   đúng thứ tự mười bảy file slide (1, 2.1, 2.2, 3.2, 3.3, 4, 5.1, 5.2, 6, 7, 8, 10, 11, 14, 15, 16, 17). Mở thẳng là chạy.
   Số bài là số file slide (DMV-008); file 9 không có trong bộ đã đọc, bài 9 gồm cả phần của file 10.
+- `mock-exam.html` (trang thi thử): tự chứa, đọc `data/exam/*.json`; trang môn dẫn sang. Luật ở mục "Trang thi thử".
 - Đồ án có một trang, `sports-monitoring-build.html` (DMV-006, DMV-007): trang học, bốn câu hỏi trên 26 mùa
   Premier League. Chữ lặp ở `data/sports-monitoring-build.json`. Tài liệu nhóm chép ở `project/premier-league-tracker/`.
 - `project/data-handoff/`: phần data giao cho BE ở môn làm theo nhóm, theo khuôn `02-data-layer` của tài liệu nhóm;
@@ -28,14 +29,14 @@
 ## Cấu trúc trang môn
 
 - Thứ tự: thanh trên → `#tong-quan` (hero, cách đọc, lộ trình gợi ý, thẻ câu hỏi từng bài, bản đồ môn) →
-  `#thi-thu` (chỉ ở chế độ Ôn thi) → Phần A (bài 1–5.2) → Phần B (bài 6–17) → `#nguon`.
+  `#vao-thi` (thẻ dẫn sang trang thi thử, chỉ ở chế độ Ôn thi) → Phần A (bài 1–5.2) → Phần B (bài 6–17) → `#nguon`.
 - Một bài là `<section class="chap part-a|part-b" data-no data-short data-map>`. Mục lục, thẻ câu hỏi, số phút,
   ga trên bản đồ, dòng tiến độ, link bài trước/sau, số hình và số liệu hero đều do JS dựng; đừng viết tay.
 - Toạ độ ga trên bản đồ khai trong JS theo id bài (`POS`); thêm bài thì thêm toạ độ.
 - Thứ tự trong bài: `.chap-head` (`h2`, `p.chap-q`, `p.chap-links`) → `.skel` (bản đồ bài) → `.chap-tools` (JS điền)
   → `.nodes` (mỗi khái niệm một `article.node`, luôn mở) → `.recap` → `details.quiz`.
 - `p.chap-links`: "Dựa vào: … · Dùng lại ở: …", link tới bài hoặc mục khác.
-- Chữ hiện của điều hướng bằng tiếng Anh: thanh trên, mục lục, link bài trước/sau, khu thi thử; `data-short` là tên bài tiếng
+- Chữ hiện của điều hướng bằng tiếng Anh: thanh trên, mục lục, link bài trước/sau, trang thi thử; `data-short` là tên bài tiếng
   Anh theo tiêu đề file slide. `data-map` là nhãn ga trên bản đồ môn, ngắn, tiếng Anh. aria-label vẫn tiếng Việt (lint-pages). Thân bài và hero giữ tiếng Việt.
 - Hộp trong `.skel` ứng với một mục thì bọc bằng `<a href="#<id mục>" class="sk">` (cả rect lẫn chữ).
 - Dòng đầu mỗi `.demo`: `<p class="try"><b>Thử:</b> …</p>`.
@@ -75,7 +76,8 @@
 - SVG có `min-width` theo bề rộng viewBox (JS gán `--vbw`), hẹp hơn thì cuộn ngang kèm gợi ý; `.fit` bỏ min-width.
 - Ở ≤ 600px, `.skel` hiện danh sách mục do JS dựng; hình bản đồ bài mở bằng nút "Xem bản đồ bài".
 - localStorage: `hub-theme` (theme, chỉ ghi khi bấm nút), `dmv-opened` (mục đã xem), `dmv-read-all` (công tắc Đọc liền),
-  `dmv-mode` (`study` | `exam`), `dmv-exam-draft` (bài đang làm hoặc vừa nộp), `dmv-exam-history` (điểm các lần làm).
+  `dmv-mode` (`study` | `exam`); trang thi thử ghi `dmv-exam-draft` (bài đang làm hoặc vừa nộp) và `dmv-exam-history`
+  (điểm các lần làm), trang môn chỉ đọc. Không đổi tên các khoá: mất lịch sử của người dùng.
 - Mục tính "đã xem" khi nằm trên màn hình ít nhất 1,5 giây; khi in thì không tính.
 - Đọc liền mở mọi `details` trừ `details.quiz` và giữ chỗ đang đọc; đáp án quiz chỉ mở khi in.
 - Link, hash, `#hinh-…` tới id nằm trong khối gập: JS mở mọi khối tổ tiên rồi cuộn tới.
@@ -85,11 +87,20 @@
 ## Chế độ ôn thi
 
 - Công tắc "Course | Exam prep" (Giáo trình | Ôn thi) ở thanh trên; `html[data-mode]` đặt trước lần vẽ đầu. `#on-thi` mở thẳng chế độ ôn thi.
-- Ôn thi chỉ hiện chín bài thi (`CH[].lesson` trong khối JS "Chế độ ôn thi"): b1, b2-1, b2-2, b3-2, b3, b4, b6, b7, b13;
+- Ôn thi chỉ hiện chín bài thi (`EXAM_LESSONS` trong khối JS "Chế độ ôn thi"): b1, b2-1, b2-2, b3-2, b3, b4, b6, b7, b13;
   JS gắn `.nx` cho phần còn lại. Bài chưa có trong DOM thì bỏ qua. Quyết định ở DMV-009.
 - Link tới bài bị ẩn chuyển về Giáo trình rồi cuộn tới. Mục lục, thẻ câu hỏi, bản đồ môn, link bài trước/sau theo chế độ.
-- `#thi-thu` đọc `data/exam/<khoá chương>.json` (khuôn ở brief ngân hàng câu hỏi); mở bằng `file://` thì báo chạy `http.server`.
-  Chữ câu hỏi vào DOM bằng `textContent`. Thêm hay đổi bài thi thì sửa `CH` trong khối JS ấy.
+- Thẻ `#vao-thi` dẫn sang `mock-exam.html`, hiện bài làm dở hoặc lần nộp gần nhất; hero (chỉ Ôn thi) và mục lục có link
+  sang trang thi. Hash cũ `#thi-thu` chuyển sang `mock-exam.html` (script đầu trang và `onHash`).
+
+## Trang thi thử `mock-exam.html` (DMV-010)
+
+- Đọc `data/exam/<khoá chương>.json` (mỗi câu có `explain_vi`, `src`); mở bằng `file://` thì báo chạy `http.server`.
+  Chữ câu hỏi, giải thích vào DOM bằng `textContent`.
+- Chín chương ở `CH` trong JS (khoá, tỉ trọng `w`, id bài `lesson`, số bài `les`); đổi bài thi thì sửa cả `EXAM_LESSONS` ở trang môn.
+- Bốn màn: chọn đề → làm bài → kết quả → xem lại; làm bài và xem lại mỗi lần một câu, lưới số câu ở cột phải (≥ 1100px) hoặc mở bằng nút.
+- "Check answer" chỉ ở luyện theo chương và làm lại câu sai (`PRACTICE`); đề cố định, đề ngẫu nhiên chấm khi nộp, mới có đếm ngược.
+- Giải thích mỗi câu: đúng sai, `explain_vi` ngay dưới đáp án, `explain` gập, `src`, link `data-management-visualization.html#<lesson>`.
 
 ## Nội dung
 

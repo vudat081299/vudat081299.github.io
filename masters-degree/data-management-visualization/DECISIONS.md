@@ -7,7 +7,8 @@
 - DMV-006 · Trang đồ án là trang học: nền tảng đứng yên, mỗi câu hỏi là một phần cắm · `masters-degree/data-management-visualization/sports-monitoring-build.*`, `masters-degree/data-management-visualization/data/sports-monitoring-build.json`
 - DMV-007 · Đồ án chỉ còn một trang: trang học · `masters-degree/data-management-visualization/sports-monitoring-*`, `masters-degree/data-management-visualization/data/sports-monitoring-*.json`, `data/collection.json`
 - DMV-008 · Trang môn theo bộ slide mới, đánh số theo số file · `masters-degree/data-management-visualization/data-management-visualization.html`, `masters-degree/data-management-visualization/sports-monitoring-build.*`, `masters-degree/data-management-visualization/data/sports-monitoring-build.json`
-- DMV-009 · Chế độ Ôn thi: chín chương thi, mười đề 100 câu theo tỉ trọng, chấm điểm · `masters-degree/data-management-visualization/data-management-visualization.html`, `masters-degree/data-management-visualization/data/exam/**`
+- DMV-009 · Chế độ Ôn thi: chín chương thi, mười đề 100 câu theo tỉ trọng, chấm điểm · `masters-degree/data-management-visualization/data-management-visualization.html`, `masters-degree/data-management-visualization/mock-exam.html`, `masters-degree/data-management-visualization/data/exam/**`
+- DMV-010 · Thi thử ở trang riêng, mỗi lần một câu, giải thích tiếng Việt · `masters-degree/data-management-visualization/mock-exam.html`, `masters-degree/data-management-visualization/data-management-visualization.html`
 <!-- index:end -->
 
 ## DMV-002 · Một bản giao diện, màu trang chủ
@@ -48,8 +49,15 @@ Trang môn dạy lại bộ slide mới, mười bảy file, theo thứ tự fil
 Chỗ slide sai hay lỗi thời thì trang viết đúng và ghi `slide-note`; kiến thức chưa chắc thì kiểm nguồn rồi mới đưa vào.
 
 ## DMV-009 · Chế độ Ôn thi: chín chương thi, mười đề 100 câu theo tỉ trọng, chấm điểm
-20/12/2026 · `masters-degree/data-management-visualization/data-management-visualization.html`, `masters-degree/data-management-visualization/data/exam/**`
+20/12/2026 · `masters-degree/data-management-visualization/data-management-visualization.html`, `masters-degree/data-management-visualization/mock-exam.html`, `masters-degree/data-management-visualization/data/exam/**`
 
-Trang có hai chế độ: Giáo trình (đủ mọi bài) và Ôn thi (chỉ chín bài thi: 1, 2.1, 2.2, 3.2, 4, 5.1, 6, 7, 8, cộng mục thi thử). Chế độ nhớ ở trình duyệt; mở thẳng bằng `#on-thi`.
+Trang có hai chế độ: Giáo trình (đủ mọi bài) và Ôn thi (chỉ chín bài thi: 1, 2.1, 2.2, 3.2, 4, 5.1, 6, 7, 8, cộng lối vào trang thi thử). Chế độ nhớ ở trình duyệt; mở thẳng bằng `#on-thi`.
 Ngân hàng câu hỏi tiếng Anh, bốn phương án một đáp án đúng, ở `data/exam/<chương>.json`; mười đề, mỗi đề 100 câu chia theo tỉ trọng chương (8, 10, 13, 13, 14, 13, 8, 12, 9). Ngoài đề cố định có đề ngẫu nhiên, luyện theo chương, làm lại câu sai.
 Nộp bài thì chấm: số câu đúng, điểm thang 10, tỉ lệ từng chương, xem lại từng câu có giải thích; lưu lịch sử các lần làm. Bài đang làm giữ được khi tải lại trang.
+
+## DMV-010 · Thi thử ở trang riêng, mỗi lần một câu, giải thích tiếng Việt
+21/12/2026 · `masters-degree/data-management-visualization/mock-exam.html`, `masters-degree/data-management-visualization/data-management-visualization.html`
+
+Thi thử nằm ở trang riêng `mock-exam.html`; trang môn ở chế độ Ôn thi chỉ còn lối vào, kèm bài làm dở hoặc điểm lần gần nhất. Địa chỉ cũ `#thi-thu` chuyển sang trang thi; lịch sử và bài làm dở giữ nguyên.
+Làm bài và xem lại mỗi lần một câu, có lưới số câu để nhảy, đánh dấu xem lại, tiến độ và đồng hồ. Xem lại lọc được theo đúng, sai, bỏ trống, đánh dấu, chương.
+Mỗi câu khi xem lại có giải thích tiếng Việt ngay dưới đáp án, giải thích tiếng Anh để phụ, nguồn slide và link về bài học. Luyện theo chương và làm lại câu sai được kiểm từng câu ngay; đề cố định và đề ngẫu nhiên chỉ chấm khi nộp.

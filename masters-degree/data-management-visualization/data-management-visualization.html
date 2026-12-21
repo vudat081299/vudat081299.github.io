@@ -11,9 +11,10 @@
   document.documentElement.setAttribute('data-theme',v);})();
 </script>
 <script>
-/* Chế độ trước lần vẽ đầu: 'dmv-mode' (study | exam); #on-thi và #thi-thu mở thẳng chế độ ôn thi. */
-(function(){var m='study';try{if(localStorage.getItem('dmv-mode')==='exam')m='exam';}catch(e){}
-  if(/^#(on-thi|thi-thu)$/.test(location.hash))m='exam';
+/* Chế độ trước lần vẽ đầu: 'dmv-mode' (study | exam); #on-thi mở thẳng chế độ ôn thi. Hash cũ #thi-thu chuyển sang trang thi thử. */
+(function(){if(location.hash==='#thi-thu'){location.replace('mock-exam.html');return;}
+  var m='study';try{if(localStorage.getItem('dmv-mode')==='exam')m='exam';}catch(e){}
+  if(location.hash==='#on-thi')m='exam';
   document.documentElement.setAttribute('data-mode',m);})();
 </script>
 <title>Data Management &amp; Visualization — Course notes</title>
@@ -500,109 +501,19 @@ html:not(.has-tip) .term[data-vi]:hover::after{content:" (" attr(data-vi) ")";co
 .term-tip{position:fixed;left:0;top:0;z-index:80;max-width:var(--tip-w);padding:8px 12px;border-radius:var(--r-sm);background:var(--ink);color:var(--bg);font:400 14px/1.5 var(--font);box-shadow:var(--shadow);pointer-events:none}
 @media print{.term{text-decoration:none;background:none}.term[data-vi]::after{content:" (" attr(data-vi) ")";color:var(--ink-2)}.term-tip{display:none!important}}
 
-/* ═══ ÔN THI ═══ Công tắc chế độ ở thanh trên, mục #thi-thu (chọn đề, làm bài, chấm, xem lại, lịch sử). Ẩn hiện theo html[data-mode]; JS gắn .nx cho thứ không thuộc chín bài thi. */
+/* ═══ ÔN THI ═══ Công tắc chế độ ở thanh trên, thẻ dẫn sang mock-exam.html. Ẩn hiện theo html[data-mode]; JS gắn .nx cho thứ không thuộc chín bài thi. */
 html[data-mode="study"] .exam-only{display:none!important}
 html[data-mode="exam"] .nx{display:none!important}
 .mode-sw{flex:none;flex-wrap:nowrap;gap:2px;padding:2px}
 .mode-sw button{min-height:34px;padding:4px 12px;font-size:13.5px;font-weight:600;white-space:nowrap}
 .side-home{display:none}
-.ex-app{margin:20px 0 0}
-.ex-card{background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r);padding:16px 18px;margin:0 0 12px}
-.ex-card h3{font-size:18px;margin:0 0 8px}
-.ex-card h4{font-size:15.5px;margin:14px 0 6px}
-.ex-sub{margin:0 0 10px;font-size:15px;color:var(--ink-2)}
-.ex-notice{margin:0 0 12px;padding:12px 14px;border:1px solid var(--stroke);border-radius:10px;background:var(--warn-soft);font-size:15px}
-.ex-notice code{background:var(--surface)}
-.ex-notice p{margin:0 0 6px}
-.ex-notice p:last-child{margin:0}
-.ex-sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.ex-set{display:flex;flex-direction:column;gap:2px;text-align:left;font:inherit;padding:10px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer;min-height:64px}
-.ex-set:hover:not(:disabled){border-color:var(--acc)}
-.ex-set:disabled{opacity:.5;cursor:not-allowed}
-.ex-set b{font-size:16px}
-.ex-set span{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
-.ex-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
-.ex-chips{display:flex;flex-wrap:wrap;gap:6px}
-.ex-chips .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.ex-chk{display:inline-flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}
-.ex-chk input{width:18px;height:18px}
-.ex-num{width:84px;min-height:36px;padding:4px 8px;border:1px solid var(--stroke);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;font-variant-numeric:tabular-nums}
-.btn.ex-primary{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
-.btn.ex-primary:hover{background:var(--ink-2);border-color:var(--ink-2)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.ex-tbl{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
-.ex-tbl th,.ex-tbl td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-.ex-tbl th{font-weight:600;color:var(--ink-2);font-size:13px}
-.ex-tbl td.r,.ex-tbl th.r{text-align:right}
-.ex-wrapx{overflow-x:auto}
-.ex-meter{display:block;width:100%;min-width:90px;height:8px;border-radius:4px;border:1px solid var(--line);background:var(--sunk);overflow:hidden}
-.ex-meter i{display:block;height:100%;background:var(--acc)}
-.ex-meter.low i{background:var(--bad)}
-/* Làm bài */
-.ex-bar{position:sticky;top:56px;z-index:5;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0 0 12px;padding:10px 14px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow)}
-.ex-bar .ex-title{font-weight:700;flex:1 1 140px;min-width:0}
-.ex-bar .ex-stat{font-size:14.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
-.ex-timer{font:500 18px var(--mono);font-variant-numeric:tabular-nums}
-.ex-timer.low{color:var(--bad)}
-.ex-confirm{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 12px;border:1px solid var(--stroke);border-radius:10px;background:var(--warn-soft);font-size:15px}
-.ex-qhead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--ink-2);margin:0 0 6px}
-.ex-qhead b{font:500 14px var(--mono);color:var(--ink)}
-.ex-tag{display:inline-block;padding:2px 9px;border-radius:999px;border:1px solid var(--line-2);background:var(--sunk);font-size:12.5px;color:var(--ink-2)}
-.ex-tag.mk{border-color:var(--warn);color:var(--warn);background:var(--warn-soft)}
-.ex-q{margin:6px 0 14px;font-size:18px;line-height:1.55;white-space:pre-wrap;outline:none}
-.ex-opts{display:grid;gap:8px;list-style:none;margin:0;padding:0}
-.ex-opts li{margin:0}
-.ex-opt{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);cursor:pointer;line-height:1.5}
-.ex-opt:hover{border-color:var(--acc)}
-.ex-opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
-.ex-opt .k{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--stroke);font:500 13px var(--mono);color:var(--ink-2)}
-.ex-opt .t{padding-top:2px;overflow-wrap:anywhere}
-.ex-opt:has(input:checked){border-color:var(--ink);background:var(--acc-soft)}
-.ex-opt:has(input:checked) .k{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.ex-opt:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
-.ex-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}
-.ex-ctl .sp{flex:1}
-.ex-card.ex-ctl{margin:0 0 12px}
-.ex-navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
-.ex-n{min-height:36px;padding:0;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);color:var(--ink);font:500 13px var(--mono);cursor:pointer;position:relative;font-variant-numeric:tabular-nums}
-.ex-n:hover{border-color:var(--acc)}
-.ex-n.ans{background:var(--line);border-color:var(--stroke)}
-.ex-n.cur{outline:2px solid var(--acc);outline-offset:1px}
-.ex-n.mk::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--warn)}
-.ex-n.ok{background:var(--good-soft);border-color:var(--good);color:var(--good)}
-.ex-n.no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
-.ex-n.blank{border-style:dashed}
-.ex-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:13px;color:var(--ink-2)}
-/* Kết quả và xem lại */
-.ex-score{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;margin:0 0 6px}
-.ex-score .big{font:600 48px/1 var(--display);letter-spacing:-.02em}
-.ex-score .big small{font-size:20px;color:var(--ink-2);font-weight:500}
-.ex-score .of{font-size:17px}
-.ex-score .of b{font-variant-numeric:tabular-nums}
-.ex-filter{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-.ex-filter .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.ex-rv{scroll-margin-top:72px;margin:0 0 12px;padding:14px 16px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface)}
-.ex-rv.ok{border-color:var(--good)}
-.ex-rv.no{border-color:var(--bad)}
-.ex-verdict{font-weight:700;font-size:14px}
-.ex-verdict.ok{color:var(--good)}
-.ex-verdict.no{color:var(--bad)}
-.ex-opt.is-key{border-color:var(--good);background:var(--good-soft);cursor:default}
-.ex-opt.is-bad{border-color:var(--bad);background:var(--bad-soft);cursor:default}
-.ex-opt.plain{cursor:default}
-.ex-opt.plain:hover{border-color:var(--line-2)}
-.ex-opt.is-key:hover{border-color:var(--good)}
-.ex-opt.is-bad:hover{border-color:var(--bad)}
-.ex-mark{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font:600 12px var(--font);border:1px solid currentColor}
-.ex-mark.ok{color:var(--good)}
-.ex-mark.no{color:var(--bad)}
-.ex-exp{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--sunk);font-size:15.5px;line-height:1.6}
-.ex-exp p{margin:0 0 6px}
-.ex-exp p:last-child{margin:0}
-.ex-vi-body{margin-top:6px;color:var(--ink-2)}
-.ex-links{margin:10px 0 0;font-size:14.5px}
-.ex-weak{margin:8px 0 0;padding-left:1.25em;font-size:15px}
-.ex-empty{padding:16px;border:1px dashed var(--stroke);border-radius:10px;color:var(--ink-2);text-align:center}
+.exam-entry{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin:72px 0 0;padding:22px 26px;border:1px solid var(--line);border-radius:20px;
+  background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--green-hi) 7%,transparent),transparent 60%),var(--surface)}
+.exam-entry .ee-text{flex:1 1 300px;min-width:0}
+.exam-entry h2{font-size:28px;margin:4px 0 6px}
+.exam-entry p{margin:0;color:var(--ink-2)}
+.exam-entry .ee-last{margin-top:8px;font-size:14.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.exam-entry .ee-last b{color:var(--ink);font-weight:600}
 @media (max-width:600px){
   .mode-sw button{padding:4px 7px;font-size:12.5px}
   .top-home{display:none}
@@ -613,23 +524,10 @@ html[data-mode="exam"] .nx{display:none!important}
   .top-name{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:12.5px;line-height:1.25}
   .top-les,.mode-x{display:none}
   .top{gap:6px}
-  .ex-card{padding:14px 12px}
-  .ex-q{font-size:17px}
-  .ex-bar{padding:8px 10px}
-  .ex-timer{font-size:16px}
-  .ex-score .big{font-size:40px}
-  .ex-sets{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ex-ctl .btn{flex:1 1 auto}
-  .ex-meter{min-width:48px}
-  .ex-tbl th,.ex-tbl td{padding:7px 5px}
+  .exam-entry{padding:18px}
+  .exam-entry .btn-start{flex:1 1 100%;justify-content:center}
 }
-@media print{
-  .ex-bar,.ex-ctl,.ex-filter,.ex-navcard,.ex-menu,.ex-noprint,.mode-sw,.exam-banner{display:none!important}
-  .ex-vi-body{display:block!important}
-  .ex-vi-btn{display:none}
-  .ex-rv{break-inside:avoid}
-  .ex-card{break-inside:auto}
-}
+@media print{.mode-sw,.exam-entry{display:none!important}}
 </style>
 </head>
 <body>
@@ -668,7 +566,7 @@ html[data-mode="exam"] .nx{display:none!important}
 <div class="layout">
 <nav class="side" id="side" aria-label="Mục lục">
   <div class="side-h">Start</div>
-  <ul class="toc"><li><a href="#tong-quan"><span class="no">00</span><span>Overview &amp; course map</span><span></span></a></li><li class="side-home"><a href="../../index.html"><span class="no">⌂</span><span>Home</span><span></span></a></li><li class="exam-only"><a href="#thi-thu"><span class="no">TT</span><span>Mock exam</span><span></span></a></li></ul>
+  <ul class="toc"><li><a href="#tong-quan"><span class="no">00</span><span>Overview &amp; course map</span><span></span></a></li><li class="side-home"><a href="../../index.html"><span class="no">⌂</span><span>Home</span><span></span></a></li><li><a href="mock-exam.html"><span class="no">TT</span><span>Mock exam</span><span></span></a></li></ul>
   <div class="side-h part-a" style="color:var(--a)">Part A · Data management</div>
   <p class="side-note">Right: sections viewed / sections in the lesson.</p>
   <ul class="toc" id="tocA"></ul>
@@ -689,7 +587,7 @@ html[data-mode="exam"] .nx{display:none!important}
     <p class="lede">Một môn, hai nửa: nửa đầu giữ cho dữ liệu đúng, đủ và tìm được; nửa sau biến dữ liệu thành hình mà người xem hiểu ngay.</p>
     <p class="lede2">Bài 1 (quản trị dữ liệu, data governance) đặt luật; bài 2.1–5.2 (quản lý dữ liệu) làm theo luật: lưu, tổ chức thành kho và hồ dữ liệu, gom, làm sạch, soi dữ liệu và tạo đặc trưng; bài 6–17 biến dữ liệu đã sạch thành hình.</p>
     <p class="meta" id="meta"></p>
-    <div class="hero-act"><a class="btn-start exam-only" href="#thi-thu">Take a mock exam →</a><a class="btn-start" href="#b1">Bắt đầu: Bài 1 →</a><a class="btn-start alt" id="resume" href="#b1" hidden>Đọc tiếp</a><a class="btn-start alt" href="sports-monitoring-build.html">Đồ án: bốn câu hỏi Premier League →</a></div>
+    <div class="hero-act"><a class="btn-start exam-only" href="mock-exam.html">Take a mock exam →</a><a class="btn-start" href="#b1">Bắt đầu: Bài 1 →</a><a class="btn-start alt" id="resume" href="#b1" hidden>Đọc tiếp</a><a class="btn-start alt" href="sports-monitoring-build.html">Đồ án: bốn câu hỏi Premier League →</a></div>
   </div>
 
   <div class="block howto">
@@ -766,14 +664,15 @@ html[data-mode="exam"] .nx{display:none!important}
   </div>
 </section>
 
-<!-- ═══════════════ ÔN THI ═══════════════ -->
-<section id="thi-thu" class="exam-only exam-sec">
-  <div class="part-banner exam-banner">
+<!-- ═══════════════ ÔN THI: thẻ dẫn sang trang thi thử ═══════════════ -->
+<section id="vao-thi" class="exam-only exam-entry">
+  <div class="ee-text">
     <div class="eyebrow">Exam prep · nine chapters</div>
     <h2>Mock exam</h2>
-    <p>Multiple choice in English: four options, one correct answer. Pick a test, answer, submit to score, then review each question with its explanation and the lesson to revisit.</p>
+    <p>Mười đề 100 câu, đề ngẫu nhiên và luyện theo chương; mỗi lần một câu, xem lại có giải thích tiếng Việt.</p>
+    <p class="ee-last" id="eeLast" hidden></p>
   </div>
-  <div class="ex-app" id="exApp"></div>
+  <a class="btn-start" id="eeGo" href="mock-exam.html">Open mock exams →</a>
 </section>
 
 <!-- ═══════════════ PHẦN A ═══════════════ -->
@@ -13631,7 +13530,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 
   /* ── Thanh tiến độ, bài đang đọc ở mục lục và trên thanh trên. ── */
   var bar = $('#bar'), links = $$('.toc a'), topName = $('#topName'), topCur = $('#topCur');
-  var targets = [$('#tong-quan'), $('#thi-thu')].concat(chaps, [$('#nguon')]).filter(Boolean);
+  var targets = [$('#tong-quan')].concat(chaps, [$('#nguon')]).filter(Boolean);
   var ticking = false, lastCur = null;
   function onScroll(){
     ticking = false;
@@ -13650,7 +13549,6 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
       topName.classList.add('has-cur');
     }
     else if (cur.id === 'nguon') { topCur.textContent = 'Sources'; topName.classList.add('has-cur'); }
-    else if (cur.id === 'thi-thu') { topCur.textContent = 'Mock exam'; topName.classList.add('has-cur'); }
     else { topCur.textContent = 'IT5425'; topName.classList.remove('has-cur'); }
   }
   window.addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
@@ -14194,69 +14092,20 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
 })();
 </script>
 <script>
-/* Chế độ ôn thi: công tắc Giáo trình | Ôn thi và mục thi thử (#thi-thu). Khoá lưu: dmv-mode, dmv-exam-draft, dmv-exam-history.
-   Ngân hàng câu hỏi: data/exam/<khoá chương>.json (fetch; mở bằng file:// thì báo chạy http.server, REPO-001).
-   Câu hỏi đưa vào DOM bằng textContent. */
+/* Chế độ ôn thi: công tắc Giáo trình | Ôn thi và thẻ dẫn sang trang thi thử (mock-exam.html). Khoá lưu: dmv-mode;
+   thẻ đọc dmv-exam-draft, dmv-exam-history do trang thi thử ghi. */
 (function(){
   'use strict';
   var root = document.documentElement;
   var $ = function(s, r){ return (r||document).querySelector(s); };
   var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
   var MKEY = 'dmv-mode', DKEY = 'dmv-exam-draft', HKEY = 'dmv-exam-history';
-  var HIST_MAX = 40;
 
-  /* Chín chương thi theo thứ tự đề; w = số câu trong một đề 100 câu. */
-  var CH = [
-    { k: 'intro',    no: 1, t: 'Introduction',                        lesson: 'b1',   w: 8 },
-    { k: 'fs',       no: 2, t: 'File Systems',                        lesson: 'b2-1', w: 10 },
-    { k: 'hdfs',     no: 3, t: 'HDFS',                                lesson: 'b2-2', w: 13 },
-    { k: 'olap',     no: 4, t: 'OLTP and OLAP',                       lesson: 'b3-2', w: 13 },
-    { k: 'integ',    no: 5, t: 'Data Integration and Preprocessing',  lesson: 'b3',   w: 14 },
-    { k: 'eda',      no: 6, t: 'Exploratory Data Analysis',           lesson: 'b4',   w: 13 },
-    { k: 'vizintro', no: 7, t: 'Introduction to Data Visualization',  lesson: 'b6',   w: 8 },
-    { k: 'encoding', no: 8, t: 'Visual Model & Visual Encoding',      lesson: 'b7',   w: 12 },
-    { k: 'percep',   no: 9, t: 'Graphical Perception',                lesson: 'b13',  w: 9 }
-  ];
-  var CHBY = {}, EXAM_LESSONS = {};
-  CH.forEach(function(c){ CHBY[c.k] = c; EXAM_LESSONS[c.lesson] = 1; });
-  var LETTER = ['A', 'B', 'C', 'D'];
-  var PER_Q_MS = 54000; /* đếm ngược: 90 phút cho 100 câu */
-
+  /* Chín bài thi. Đổi bài thi thì sửa cả CH trong mock-exam.html. */
+  var EXAM_LESSONS = { 'b1': 1, 'b2-1': 1, 'b2-2': 1, 'b3-2': 1, 'b3': 1, 'b4': 1, 'b6': 1, 'b7': 1, 'b13': 1 };
   function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
   function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
-  function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
   function jget(k){ try { return JSON.parse(lsGet(k)); } catch(e){ return null; } }
-  function jset(k, v){ lsSet(k, JSON.stringify(v)); }
-
-  /* Tạo phần tử; kids là chuỗi (text) hoặc node. */
-  function el(tag, props, kids){
-    var e = document.createElement(tag);
-    if (props) for (var k in props) {
-      var v = props[k];
-      if (v == null || v === false) continue;
-      if (k === 'class') e.className = v;
-      else if (k === 'text') e.textContent = v;
-      else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
-      else e.setAttribute(k, v === true ? '' : v);
-    }
-    (kids || []).forEach(function(c){ if (c == null) return; e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
-    return e;
-  }
-  function shuffle(a){
-    a = a.slice();
-    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
-    return a;
-  }
-  function fmtScore(n){ return String(Math.round(n * 100) / 100); }
-  function pad(n){ return (n < 10 ? '0' : '') + n; }
-  function fmtTime(ms){
-    var s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
-    return (h ? h + ':' + pad(m) : pad(m)) + ':' + pad(s % 60);
-  }
-  function fmtDate(t){
-    try { return new Date(t).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' }); } catch(e){ return String(t); }
-  }
-  function chLabel(k){ var c = CHBY[k]; return c ? 'Ch. ' + c.no + ' · ' + c.t : k; }
 
   /* ═══ Chế độ ═══ */
   var examSecs = {};              /* id bài thi có trong DOM */
@@ -14269,7 +14118,7 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
       if (EXAM_LESSONS[s.id]) examSecs[s.id] = s;
       else { s.classList.add('nx'); nxIds[s.id] = 1; }
     });
-    $$('.part-banner:not(.exam-banner)').forEach(function(e){ e.classList.add('nx'); });
+    $$('.part-banner').forEach(function(e){ e.classList.add('nx'); });
     $$('.toc li, .cards .ccard, #mapA a, #mapB a, #mapV a').forEach(function(e){
       var a = e.tagName === 'LI' ? e.querySelector('a') : e;
       var h = a ? (a.getAttribute('href') || '') : '';
@@ -14335,7 +14184,6 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
     $$('.mode-sw button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.mode === m ? 'true' : 'false'); });
     swapStats(m); rewireNav(m);
     if (window.dmvRefresh) window.dmvRefresh();
-    if (m === 'exam') ensureBank();
     if (!o.keepHash) {
       var h = m === 'exam' ? '#on-thi' : '';
       history.replaceState(null, '', location.pathname + location.search + h);
@@ -14358,10 +14206,11 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
   function jumpTo(t){ var b = root.style.scrollBehavior; root.style.scrollBehavior = 'auto'; t.scrollIntoView(); root.style.scrollBehavior = b; }
   function onHash(initial){
     var h = decodeURIComponent(location.hash.slice(1));
-    if (h === 'on-thi' || h === 'thi-thu') {
+    if (h === 'thi-thu') { location.replace('mock-exam.html'); return; }
+    if (h === 'on-thi') {
       if (mode() !== 'exam') setMode('exam', { noScroll: true, keepHash: true });
-      var s = $('#thi-thu');
-      if (s && (initial || h === 'on-thi')) { jumpTo(s); if (initial) window.addEventListener('load', function(){ jumpTo(s); }); }
+      var s = $('#vao-thi');
+      if (s) { jumpTo(s); if (initial) window.addEventListener('load', function(){ jumpTo(s); }); }
       return;
     }
     var t = h && document.getElementById(h);
@@ -14372,516 +14221,38 @@ fig.savefig("doanh-thu.png", dpi=200, bbox_inches="tight")</code></pre>
   }
   window.addEventListener('hashchange', function(){ onHash(false); });
 
-  /* ═══ Ngân hàng câu hỏi ═══ */
-  var bank = { promise: null, ready: false, file: false, byCh: {}, byId: {}, missing: [], bad: 0, total: 0 };
-  function validQ(q){
-    return q && typeof q.id === 'string' && typeof q.q === 'string' && Array.isArray(q.options) && q.options.length === 4 &&
-      q.options.every(function(o){ return typeof o === 'string'; }) && typeof q.answer === 'number' && q.answer >= 0 && q.answer < 4 && q.answer % 1 === 0;
-  }
-  function ensureBank(){
-    if (bank.promise) return bank.promise;
-    if (location.protocol === 'file:') { bank.file = true; bank.ready = true; bank.promise = Promise.resolve(); render(); return bank.promise; }
-    render();
-    bank.promise = Promise.all(CH.map(function(c){
-      return fetch('data/exam/' + c.k + '.json', { cache: 'no-cache' })
-        .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(function(d){ return { c: c, d: d }; }, function(err){ return { c: c, err: err }; });
-    })).then(function(rs){
-      rs.forEach(function(r){
-        var list = [];
-        if (r.d && Array.isArray(r.d.questions)) r.d.questions.forEach(function(q){
-          if (!validQ(q)) { bank.bad++; return; }
-          q.chapter = r.c.k; q.set = +q.set || 0;
-          if (bank.byId[q.id]) { bank.bad++; return; }
-          bank.byId[q.id] = q; list.push(q);
-        });
-        if (!list.length) { bank.missing.push(r.c); return; }
-        list.sort(function(a, b){ return a.id.localeCompare(b.id, 'en', { numeric: true }); });
-        bank.byCh[r.c.k] = list; bank.total += list.length;
-      });
-      bank.ready = true;
-      restoreDraft();
-      render();
-    });
-    return bank.promise;
-  }
-  function setQs(n){
-    var out = [];
-    CH.forEach(function(c){ (bank.byCh[c.k] || []).forEach(function(q){ if (q.set === n) out.push(q); }); });
-    return out;
-  }
-  function randomExam(){
-    var out = [], pool = [];
-    CH.forEach(function(c){
-      var l = shuffle(bank.byCh[c.k] || []), take = l.slice(0, c.w);
-      out = out.concat(take); pool = pool.concat(l.slice(c.w));
-    });
-    var need = CH.reduce(function(s, c){ return s + c.w; }, 0) - out.length;
-    if (need > 0 && pool.length) out = out.concat(shuffle(pool).slice(0, need));
-    return sortByChapter(out);
-  }
-  function sortByChapter(qs){
-    var order = {}; CH.forEach(function(c, i){ order[c.k] = i; });
-    return qs.slice().sort(function(a, b){ return order[a.chapter] - order[b.chapter]; });
-  }
-
-  /* ═══ Lịch sử ═══ */
-  function history_(){ var h = jget(HKEY); return Array.isArray(h) ? h : []; }
-  function pushHistory(rec){
-    var h = history_(); h.unshift(rec); if (h.length > HIST_MAX) h.length = HIST_MAX; jset(HKEY, h);
-  }
-  function wrongPool(){
-    var st = {}, h = history_().slice().reverse();   /* cũ → mới: lần làm sau thắng */
-    h.forEach(function(r){
-      (r.wrong || []).forEach(function(id){ st[id] = 'w'; });
-      (r.ok || []).forEach(function(id){ st[id] = 'r'; });
-    });
-    return Object.keys(st).filter(function(id){ return st[id] === 'w' && bank.byId[id]; });
-  }
-  function bestOf(setN){
-    var best = null, n = 0;
-    history_().forEach(function(r){ if (r.setN === setN) { n++; if (best == null || r.score > best) best = r.score; } });
-    return { best: best, n: n };
-  }
-
-  /* ═══ Trạng thái làm bài ═══ */
-  var run = null, timerId = null, view = 'menu';
-  var ui = { countdown: false, chapter: null, chapN: 10, filter: 'all', confirming: false, abandon: false, clearHist: false };
-
-  function elapsed(){ return run ? run.base + (run.t0 ? Date.now() - run.t0 : 0) : 0; }
-  function persist(){
-    if (!run) return;
-    run.elapsed = elapsed();
-    var copy = {}; for (var k in run) if (k !== 't0' && k !== 'base') copy[k] = run[k];
-    jset(DKEY, copy);
-  }
-  function stopTimer(){ if (timerId) { clearInterval(timerId); timerId = null; } if (run && run.t0) { run.base = elapsed(); run.t0 = 0; } }
-  function startTimer(){
-    stopTimer();
-    run.t0 = Date.now();
-    var n = 0;
-    timerId = setInterval(function(){
-      n++; paintTimer();
-      if (run.limit && elapsed() >= run.limit) { submit(true); return; }
-      if (n % 10 === 0) persist();
-    }, 1000);
-  }
-  function paintTimer(){
-    var t = $('#exTimer'); if (!t || !run) return;
-    var e = elapsed();
-    if (run.limit) {
-      var left = run.limit - e;
-      t.textContent = fmtTime(left);
-      t.classList.toggle('low', left < 5 * 60000);
-      t.title = 'Time left';
-    } else { t.textContent = fmtTime(e); t.title = 'Time elapsed'; }
-  }
-  function restoreDraft(){
-    if (run) return;
-    var d = jget(DKEY);
-    if (!d || !Array.isArray(d.qids) || !d.qids.length) return;
-    if (!d.qids.every(function(id){ return bank.byId[id]; })) return;
-    run = d; run.base = d.elapsed || 0; run.t0 = 0; run.restored = true;
-    view = run.done ? 'result' : 'run';
-    if (!run.done) startTimer();
-  }
-
-  function startRun(kind, label, qs, extra){
-    if (!qs.length) return;
-    var perm = {};
-    qs.forEach(function(q){ perm[q.id] = kind === 'random' ? shuffle([0, 1, 2, 3]) : [0, 1, 2, 3]; });
-    run = { kind: kind, label: label, setN: extra && extra.setN || 0, qids: qs.map(function(q){ return q.id; }), perm: perm,
-            ans: {}, marked: {}, cur: 0, elapsed: 0, base: 0, t0: 0, limit: ui.countdown ? Math.round(qs.length * PER_Q_MS) : 0, done: false, result: null };
-    ui.confirming = false; ui.abandon = false; ui.filter = 'all';
-    view = 'run'; persist(); startTimer(); render(); topOfApp();
-  }
-  function topOfApp(){ var s = $('#thi-thu'); if (s) jumpTo(s); }
-
-  function unanswered(){ return run.qids.filter(function(id){ return run.ans[id] == null; }).length; }
-  function submit(auto){
-    if (!run || run.done) return;
-    stopTimer();
-    var ms = run.base, correct = 0, byChap = {}, wrong = [], ok = [];
-    run.qids.forEach(function(id){
-      var q = bank.byId[id], c = byChap[q.chapter] || (byChap[q.chapter] = [0, 0]);
-      c[1]++;
-      if (run.ans[id] === q.answer) { correct++; c[0]++; ok.push(id); } else wrong.push(id);
-    });
-    var total = run.qids.length, score = total ? correct / total * 10 : 0;
-    run.done = true; run.auto = !!auto;
-    run.result = { correct: correct, total: total, score: score, ms: ms, byChap: byChap, wrong: wrong, ok: ok, at: Date.now() };
-    pushHistory({ at: run.result.at, kind: run.kind, label: run.label, setN: run.setN, total: total, correct: correct, score: Math.round(score * 100) / 100,
-                  ms: ms, byChap: byChap, wrong: wrong, ok: ok });
-    run.elapsed = ms;
-    var copy = {}; for (var k in run) if (k !== 't0' && k !== 'base') copy[k] = run[k];
-    jset(DKEY, copy);
-    ui.confirming = false; ui.filter = 'all'; view = 'result';
-    render(); topOfApp();
-  }
-  function leaveResult(){ lsDel(DKEY); run = null; view = 'menu'; render(); topOfApp(); }
-  function abandonRun(){ stopTimer(); lsDel(DKEY); run = null; view = 'menu'; ui.abandon = false; ui.confirming = false; render(); }
-
-  /* ═══ Hiển thị ═══ */
-  var app = $('#exApp');
-  function render(){
-    if (!app) return;
-    app.textContent = '';
-    if (bank.file) return app.appendChild(noticeFile());
-    if (!bank.ready) return app.appendChild(el('p', { class: 'ex-sub', text: 'Loading the question bank…' }));
-    if (!bank.total) return app.appendChild(noticeMissing());
-    if (view === 'run' && run && !run.done) renderRun();
-    else if (view === 'result' && run && run.done) renderResult();
-    else renderMenu();
-  }
-  function noticeFile(){
-    return el('div', { class: 'ex-notice' }, [
-      el('p', null, [el('b', { text: 'This page is opened via file://, so the tests cannot load.' })]),
-      el('p', null, ['Run ', el('code', { text: 'python3 -m http.server' }), ' at the repo root, then open ', el('code', { text: 'http://localhost:8000/masters-degree/data-management-visualization/data-management-visualization.html#on-thi' }), '.'])
-    ]);
-  }
-  function noticeMissing(){
-    return el('div', { class: 'ex-notice' }, [
-      el('p', null, [el('b', { text: 'No exam data yet.' })]),
-      el('p', { text: 'Could not read any chapter in data/exam/: ' + CH.map(function(c){ return c.k + '.json'; }).join(', ') + '.' })
-    ]);
-  }
-
-  /* — Chọn đề — */
-  function renderMenu(){
-    if (bank.missing.length || bank.bad) {
-      var n = el('div', { class: 'ex-notice' });
-      if (bank.missing.length) n.appendChild(el('p', null, [el('b', { text: 'Missing data: ' }), bank.missing.map(function(c){ return 'chapter ' + c.no + ' (' + c.t + ', data/exam/' + c.k + '.json)'; }).join('; ') + '. The other chapters still work.']));
-      if (bank.bad) n.appendChild(el('p', { text: bank.bad + ' malformed or duplicate-id questions were skipped.' }));
-      app.appendChild(n);
+  /* ═══ Thẻ thi thử: bài đang làm dở hoặc lần nộp gần nhất ═══ */
+  function fmtScore(n){ return String(Math.round(n * 100) / 100); }
+  function txt(p, t){ p.appendChild(document.createTextNode(t)); }
+  function bold(p, t){ var b = document.createElement('b'); b.textContent = t; p.appendChild(b); }
+  function paintEntry(){
+    var p = $('#eeLast'), go = $('#eeGo'); if (!p || !go) return;
+    var d = jget(DKEY), h = jget(HKEY);
+    p.textContent = '';
+    if (d && !d.done && Array.isArray(d.qids) && d.qids.length) {
+      var n = 0, ans = d.ans || {}; for (var k in ans) if (ans[k] != null) n++;
+      txt(p, 'Unfinished: '); bold(p, d.label || 'test'); txt(p, ' · ' + n + '/' + d.qids.length + ' answered');
+      go.textContent = 'Continue →'; p.hidden = false; return;
     }
-    var box = el('div', { class: 'ex-menu' });
-    app.appendChild(box);
-    var chOk = CH.filter(function(c){ return bank.byCh[c.k]; }).length;
-    box.appendChild(el('p', { class: 'ex-sub', text: 'Question bank: ' + bank.total + ' questions, ' + chOk + '/9 chapters. Each question has one correct answer; wrong answers cost nothing.' }));
-
-    var opt = el('label', { class: 'ex-chk' }, [
-      el('input', { type: 'checkbox', checked: ui.countdown ? true : null, onchange: function(e){ ui.countdown = e.target.checked; } }),
-      'Count down 90 minutes (shorter tests pro rata) and submit when time is up'
-    ]);
-    box.appendChild(el('div', { class: 'ex-card' }, [el('h3', { text: 'Timer' }), el('p', { class: 'ex-sub', text: 'By default the clock counts up, with no limit.' }), opt]));
-
-    /* Đề 1…10 */
-    var sets = el('div', { class: 'ex-sets' });
-    for (var n = 1; n <= 10; n++) (function(n){
-      var qs = setQs(n), b = bestOf(n);
-      sets.appendChild(el('button', { type: 'button', class: 'ex-set', disabled: qs.length ? null : true, onclick: function(){ startRun('set', 'Test ' + n, qs, { setN: n }); } }, [
-        el('b', { text: 'Test ' + n }),
-        el('span', { text: qs.length + ' questions' }),
-        el('span', { text: b.n ? 'Best ' + fmtScore(b.best) + ' · ' + b.n + (b.n > 1 ? ' tries' : ' try') : 'Not taken' })
-      ]));
-    })(n);
-    box.appendChild(el('div', { class: 'ex-card' }, [el('h3', { text: 'Fixed tests' }),
-      el('p', { class: 'ex-sub', text: 'Ten tests, each covering all nine chapters with the real exam\'s weights; questions in chapter order.' }), sets]));
-
-    /* Ngẫu nhiên, câu sai */
-    var wp = wrongPool();
-    box.appendChild(el('div', { class: 'ex-card' }, [
-      el('h3', { text: 'Random test and missed questions' }),
-      el('p', { class: 'ex-sub', text: 'Random: 100 questions drawn from the whole bank with each chapter\'s weight, options shuffled. Missed: questions you got wrong and have not answered correctly since.' }),
-      el('div', { class: 'ex-row' }, [
-        el('button', { type: 'button', class: 'btn ex-primary', onclick: function(){ startRun('random', 'Random test', randomExam()); } }, ['Random test (100 questions)']),
-        el('button', { type: 'button', class: 'btn', disabled: wp.length ? null : true, onclick: function(){ startRun('wrong', 'Retry missed', sortByChapter(wp.map(function(id){ return bank.byId[id]; }).slice(0, 100))); } },
-          ['Retry missed (' + wp.length + ')'])
-      ])
-    ]));
-
-    /* Luyện theo chương */
-    var avail = CH.filter(function(c){ return bank.byCh[c.k]; });
-    if (!ui.chapter || !bank.byCh[ui.chapter]) ui.chapter = avail.length ? avail[0].k : null;
-    var chips = el('div', { class: 'ex-chips', role: 'group', 'aria-label': 'Chọn chương' });
-    var num = el('input', { type: 'number', class: 'ex-num', min: 1, 'aria-label': 'Số câu' });
-    function syncNum(){
-      var max = ui.chapter ? bank.byCh[ui.chapter].length : 1;
-      num.max = max; ui.chapN = Math.max(1, Math.min(max, ui.chapN)); num.value = ui.chapN;
-      $$('button', chips).forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.k === ui.chapter ? 'true' : 'false'); });
-      maxLbl.textContent = '/ ' + max + ' in this chapter';
-    }
-    var maxLbl = el('span', { class: 'ex-sub' });
-    avail.forEach(function(c){
-      chips.appendChild(el('button', { type: 'button', class: 'chip', 'data-k': c.k, 'aria-pressed': 'false', onclick: function(){ ui.chapter = c.k; syncNum(); } }, [c.no + '. ' + c.t]));
-    });
-    num.addEventListener('input', function(){ ui.chapN = parseInt(num.value, 10) || 1; });
-    num.addEventListener('change', syncNum);
-    box.appendChild(el('div', { class: 'ex-card' }, [
-      el('h3', { text: 'Practice by chapter' }), chips,
-      el('div', { class: 'ex-row' }, [
-        'Questions:', num, maxLbl,
-        el('button', { type: 'button', class: 'btn ex-primary', onclick: function(){
-          var c = CHBY[ui.chapter]; if (!c) return;
-          syncNum();
-          startRun('chapter', 'Practice: ' + c.t, sortByChapter(shuffle(bank.byCh[c.k]).slice(0, ui.chapN)));
-        } }, ['Start'])
-      ])
-    ]));
-    syncNum();
-
-    /* Lịch sử */
-    var h = history_();
-    var card = el('div', { class: 'ex-card' }, [el('h3', { text: 'History' })]);
-    if (!h.length) card.appendChild(el('p', { class: 'ex-sub', text: 'No attempts yet. Each submitted score is saved in this browser.' }));
-    else {
-      var tb = el('table', { class: 'ex-tbl' }, [el('thead', null, [el('tr', null, [el('th', { text: 'Date' }), el('th', { text: 'Test' }), el('th', { class: 'r', text: 'Score' }), el('th', { class: 'r', text: 'Correct' }), el('th', { class: 'r', text: 'Time' })])])]);
-      var body = el('tbody'); tb.appendChild(body);
-      h.slice(0, 20).forEach(function(r){
-        body.appendChild(el('tr', null, [el('td', { text: fmtDate(r.at) }), el('td', { text: r.label || r.kind }), el('td', { class: 'r', text: fmtScore(r.score) }),
-          el('td', { class: 'r', text: r.correct + '/' + r.total }), el('td', { class: 'r', text: fmtTime(r.ms) })]));
-      });
-      card.appendChild(el('div', { class: 'ex-wrapx' }, [tb]));
-      if (h.length > 20) card.appendChild(el('p', { class: 'ex-sub', text: 'Showing the latest 20 of ' + h.length + '.' }));
-      var clr = el('button', { type: 'button', class: 'btn', onclick: function(){
-        if (!ui.clearHist) { ui.clearHist = true; clr.textContent = 'Click again to clear history'; return; }
-        ui.clearHist = false; lsDel(HKEY); render();
-      } }, [ui.clearHist ? 'Click again to clear history' : 'Clear history']);
-      card.appendChild(el('div', { class: 'ex-row' }, [clr]));
-    }
-    box.appendChild(card);
+    go.textContent = 'Open mock exams →';
+    if (Array.isArray(h) && h.length && h[0]) {
+      var r = h[0], dt = '';
+      try { dt = new Date(r.at).toLocaleDateString('en-GB'); } catch(e){}
+      txt(p, 'Last attempt: ' + (r.label || 'test') + ' · '); bold(p, fmtScore(r.score) + '/10');
+      txt(p, ' · ' + r.correct + '/' + r.total + ' correct' + (dt ? ' · ' + dt : ''));
+      p.hidden = false;
+    } else p.hidden = true;
   }
-
-  /* — Làm bài — */
-  function curQ(){ return bank.byId[run.qids[run.cur]]; }
-  function navClass(i){
-    var id = run.qids[i], c = 'ex-n';
-    if (run.done) {
-      var q = bank.byId[id];
-      c += run.ans[id] == null ? ' blank' : (run.ans[id] === q.answer ? ' ok' : ' no');
-    } else if (run.ans[id] != null) c += ' ans';
-    if (run.marked[id]) c += ' mk';
-    if (!run.done && i === run.cur) c += ' cur';
-    return c;
-  }
-  function paintNav(){
-    $$('#exNav .ex-n').forEach(function(b, i){ b.className = navClass(i); });
-    var cnt = $('#exCnt'); if (cnt) cnt.textContent = 'Answered ' + (run.qids.length - unanswered()) + '/' + run.qids.length;
-  }
-  function renderRun(){
-    var wrap = el('div', { class: 'ex-run', onkeydown: onKey });
-    var submitBtn = el('button', { type: 'button', class: 'btn ex-primary', onclick: function(){
-      if (unanswered() > 0 && !ui.confirming) { ui.confirming = true; paintConfirm(); return; }
-      submit(false);
-    } }, ['Submit']);
-    var bar = el('div', { class: 'ex-bar' }, [
-      el('span', { class: 'ex-title', text: run.label }),
-      el('span', { class: 'ex-stat', id: 'exCnt' }),
-      el('span', { class: 'ex-timer', id: 'exTimer', 'aria-label': 'Đồng hồ' }),
-      submitBtn,
-      el('div', { id: 'exConfirm' })
-    ]);
-    wrap.appendChild(bar);
-    wrap.appendChild(el('div', { class: 'ex-card', id: 'exCard' }));
-    var prev = el('button', { type: 'button', class: 'btn', id: 'exPrev', onclick: function(){ go(run.cur - 1); } }, ['← Previous']);
-    var next = el('button', { type: 'button', class: 'btn', id: 'exNext', onclick: function(){ go(run.cur + 1); } }, ['Next →']);
-    var mk = el('button', { type: 'button', class: 'btn', id: 'exMark', 'aria-pressed': 'false', onclick: function(){
-      var id = run.qids[run.cur]; if (run.marked[id]) delete run.marked[id]; else run.marked[id] = 1;
-      persist(); paintCard(false); paintNav();
-    } }, ['Flag for review']);
-    var quit = el('button', { type: 'button', class: 'btn', id: 'exQuit', onclick: function(){
-      if (!ui.abandon) { ui.abandon = true; quit.textContent = 'Click again to abandon'; return; }
-      abandonRun();
-    } }, [ui.abandon ? 'Click again to abandon' : 'Abandon']);
-    wrap.appendChild(el('div', { class: 'ex-ctl ex-card' }, [prev, mk, next, el('span', { class: 'sp' }), quit]));
-    var nav = el('div', { class: 'ex-card ex-navcard' }, [
-      el('h3', { text: 'Questions' }),
-      el('div', { class: 'ex-navgrid', id: 'exNav' }),
-      el('p', { class: 'ex-legend' }, ['Grey: answered · yellow dot: flagged · bold border: current'])
-    ]);
-    wrap.appendChild(nav);
-    app.appendChild(wrap);
-    var grid = $('#exNav');
-    run.qids.forEach(function(id, i){
-      grid.appendChild(el('button', { type: 'button', class: navClass(i), 'aria-label': 'Câu ' + (i + 1), onclick: function(){ go(i); focusCard(); } }, [String(i + 1)]));
-    });
-    if (run.restored) { run.restored = false; bar.parentNode.insertBefore(el('div', { class: 'ex-notice ex-noprint', text: 'Restored your unfinished attempt from last time.' }), bar.nextSibling); }
-    paintCard(false); paintNav(); paintTimer(); paintConfirm();
-  }
-  function paintConfirm(){
-    var box = $('#exConfirm'); if (!box) return;
-    box.textContent = ''; box.className = '';
-    if (!ui.confirming) return;
-    box.className = 'ex-confirm';
-    box.appendChild(el('span', { text: unanswered() + ' unanswered. Submit anyway?' }));
-    box.appendChild(el('button', { type: 'button', class: 'btn ex-primary', onclick: function(){ submit(false); } }, ['Submit anyway']));
-    box.appendChild(el('button', { type: 'button', class: 'btn', onclick: function(){ ui.confirming = false; paintConfirm(); } }, ['Keep going']));
-  }
-  function focusCard(){ var c = $('#exQ'); if (c) c.focus(); }
-  function go(i){
-    if (i < 0 || i >= run.qids.length) return;
-    /* Thẻ câu vẽ lại thì phần tử đang focus (ô chọn) mất; giữ focus trong bài để phím 1–4, ←, → vẫn chạy. */
-    var card = $('#exCard'), inCard = card && card.contains(document.activeElement);
-    run.cur = i; persist(); paintCard(true); paintNav();
-    if (inCard) { var qp = $('#exQ'); if (qp) qp.focus({ preventScroll: true }); }
-    var cp = $('#exCard'); if (cp && cp.getBoundingClientRect().top < 60) cp.scrollIntoView();
-  }
-  function paintCard(){
-    var q = curQ(), box = $('#exCard'), id = q.id; if (!box) return;
-    box.textContent = '';
-    box.appendChild(el('div', { class: 'ex-qhead' }, [
-      el('b', { text: 'Question ' + (run.cur + 1) + '/' + run.qids.length }),
-      el('span', { class: 'ex-tag', text: chLabel(q.chapter) }),
-      run.marked[id] ? el('span', { class: 'ex-tag mk', text: 'Flagged' }) : null
-    ]));
-    box.appendChild(el('p', { class: 'ex-q', id: 'exQ', tabindex: '-1', text: q.q }));
-    var ul = el('ul', { class: 'ex-opts', role: 'radiogroup', 'aria-label': 'Phương án câu ' + (run.cur + 1) });
-    run.perm[id].forEach(function(orig, d){
-      var inp = el('input', { type: 'radio', name: 'exq', value: String(orig), checked: run.ans[id] === orig ? true : null,
-        onchange: function(){ run.ans[id] = orig; persist(); paintNav(); if (ui.confirming) paintConfirm(); } });
-      ul.appendChild(el('li', null, [el('label', { class: 'ex-opt', 'data-d': d }, [inp, el('span', { class: 'k', text: LETTER[d] }), el('span', { class: 't', text: q.options[orig] })])]));
-    });
-    box.appendChild(ul);
-    var mk = $('#exMark'); if (mk) { mk.setAttribute('aria-pressed', run.marked[id] ? 'true' : 'false'); mk.textContent = run.marked[id] ? 'Unflag' : 'Flag for review'; }
-    var p = $('#exPrev'), n = $('#exNext'); if (p) p.disabled = run.cur === 0; if (n) n.disabled = run.cur === run.qids.length - 1;
-  }
-  function onKey(e){
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    var t = e.target; if (t && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && t.type !== 'radio' && t.type !== 'checkbox'))) return;
-    var k = e.key;
-    if (k === 'ArrowRight') { e.preventDefault(); go(run.cur + 1); return; }
-    if (k === 'ArrowLeft') { e.preventDefault(); go(run.cur - 1); return; }
-    var d = /^[1-4]$/.test(k) ? +k - 1 : /^[a-dA-D]$/.test(k) ? k.toLowerCase().charCodeAt(0) - 97 : -1;
-    if (d < 0) return;
-    var inp = $('#exCard .ex-opt[data-d="' + d + '"] input');
-    if (inp) { e.preventDefault(); inp.checked = true; inp.dispatchEvent(new Event('change')); }
-  }
-
-  /* — Kết quả và xem lại — */
-  function renderResult(){
-    var r = run.result;
-    var wrap = el('div', { class: 'ex-res' });
-    app.appendChild(wrap);
-    var wrongIds = r.wrong.slice();
-    var head = el('div', { class: 'ex-card' }, [
-      el('h3', { text: 'Result · ' + run.label }),
-      el('div', { class: 'ex-score' }, [
-        el('span', { class: 'big' }, [fmtScore(r.score), el('small', { text: ' / 10' })]),
-        el('span', { class: 'of' }, [el('b', { text: r.correct + '/' + r.total }), ' correct']),
-        el('span', { class: 'of' }, ['Time: ', el('b', { text: fmtTime(r.ms) })])
-      ]),
-      run.auto ? el('p', { class: 'ex-sub', text: 'Time was up; the test was submitted automatically.' }) : null
-    ]);
-    wrap.appendChild(head);
-    /* Theo chương */
-    var tb = el('table', { class: 'ex-tbl' }, [el('thead', null, [el('tr', null, [el('th', { text: 'Chapter' }), el('th', { class: 'r', text: 'Correct' }), el('th', { class: 'r', text: '%' }), el('th', { text: 'Share' })])])]);
-    var body = el('tbody'); tb.appendChild(body);
-    var weak = [];
-    CH.forEach(function(c){
-      var v = r.byChap[c.k]; if (!v) return;
-      var p = Math.round(v[0] / v[1] * 100);
-      if (p < 70) weak.push(c);
-      var m = el('span', { class: 'ex-meter' + (p < 70 ? ' low' : ''), role: 'img', 'aria-label': p + '%' }, [el('i', { style: 'width:' + p + '%' })]);
-      body.appendChild(el('tr', null, [el('td', { text: c.no + '. ' + c.t }), el('td', { class: 'r', text: v[0] + '/' + v[1] }), el('td', { class: 'r', text: p + '%' }), el('td', null, [m])]));
-    });
-    var chCard = el('div', { class: 'ex-card' }, [el('h3', { text: 'By chapter' }), el('div', { class: 'ex-wrapx' }, [tb])]);
-    if (weak.length) {
-      var ul = el('ul', { class: 'ex-weak' });
-      weak.forEach(function(c){ var lk = lessonLink(c, 'review the lesson'); ul.appendChild(el('li', null, lk ? [c.no + '. ' + c.t + ' — ', lk] : [c.no + '. ' + c.t])); });
-      chCard.appendChild(el('h4', { text: 'Below 70%: review these' })); chCard.appendChild(ul);
-    }
-    wrap.appendChild(chCard);
-    wrap.appendChild(el('div', { class: 'ex-row ex-noprint' }, [
-      el('button', { type: 'button', class: 'btn ex-primary', disabled: wrongIds.length ? null : true, onclick: function(){
-        var qs = sortByChapter(wrongIds.map(function(id){ return bank.byId[id]; }));
-        lsDel(DKEY); run = null; startRun('wrong', 'Retry missed', qs.slice(0, 100));
-      } }, ['Retry missed (' + wrongIds.length + ')']),
-      el('button', { type: 'button', class: 'btn', onclick: leaveResult }, ['Back to tests'])
-    ]));
-
-    /* Xem lại */
-    var counts = { all: run.qids.length, wrong: 0, blank: 0, marked: 0 };
-    run.qids.forEach(function(id){
-      var q = bank.byId[id];
-      if (run.ans[id] == null) counts.blank++; else if (run.ans[id] !== q.answer) counts.wrong++;
-      if (run.marked[id]) counts.marked++;
-    });
-    var navCard = el('div', { class: 'ex-card ex-navcard' }, [el('h3', { text: 'Questions' }), el('div', { class: 'ex-navgrid', id: 'exNav' }),
-      el('p', { class: 'ex-legend' }, ['Green: correct · red: wrong · dashed: blank · yellow dot: flagged'])]);
-    wrap.appendChild(navCard);
-    wrap.appendChild(el('h3', { class: 'ex-noprint', text: 'Review each question' }));
-    var filt = el('div', { class: 'ex-filter', role: 'group', 'aria-label': 'Lọc câu' });
-    [['all', 'All'], ['wrong', 'Wrong'], ['blank', 'Blank'], ['marked', 'Flagged']].forEach(function(f){
-      filt.appendChild(el('button', { type: 'button', class: 'chip', 'aria-pressed': ui.filter === f[0] ? 'true' : 'false', onclick: function(){ ui.filter = f[0]; paintReview(); paintFilter(); } }, [f[1] + ' (' + counts[f[0]] + ')']));
-    });
-    wrap.appendChild(filt);
-    var list = el('div', { id: 'exList' });
-    wrap.appendChild(list);
-    function paintFilter(){ $$('.chip', filt).forEach(function(b, i){ b.setAttribute('aria-pressed', ['all', 'wrong', 'blank', 'marked'][i] === ui.filter ? 'true' : 'false'); }); }
-    function paintReview(){
-      list.textContent = '';
-      var shown = 0;
-      run.qids.forEach(function(id, i){
-        var q = bank.byId[id], a = run.ans[id], st = a == null ? 'blank' : a === q.answer ? 'ok' : 'no';
-        if (ui.filter === 'wrong' && st !== 'no') return;
-        if (ui.filter === 'blank' && st !== 'blank') return;
-        if (ui.filter === 'marked' && !run.marked[id]) return;
-        shown++;
-        list.appendChild(reviewItem(q, i, st));
-      });
-      if (!shown) list.appendChild(el('p', { class: 'ex-empty', text: 'No questions in this view.' }));
-    }
-    paintReview();
-    var grid = $('#exNav');
-    run.qids.forEach(function(id, i){
-      grid.appendChild(el('button', { type: 'button', class: navClass(i), 'aria-label': 'Câu ' + (i + 1), onclick: function(){
-        if (ui.filter !== 'all') { ui.filter = 'all'; paintReview(); paintFilter(); }
-        var t = document.getElementById('exr-' + i); if (t) t.scrollIntoView();
-      } }, [String(i + 1)]));
-    });
-  }
-  function lessonLink(c, text){
-    if (!document.getElementById(c.lesson)) return null;
-    return el('a', { href: '#' + c.lesson, text: text || 'Review the lesson' });
-  }
-  function reviewItem(q, i, st){
-    var id = q.id, a = run.ans[id], key = q.answer;
-    var item = el('article', { class: 'ex-rv ' + st, id: 'exr-' + i }, []);
-    var verdict = st === 'ok' ? 'Correct' : st === 'no' ? 'Wrong' : 'Blank';
-    item.appendChild(el('div', { class: 'ex-qhead' }, [
-      el('b', { text: 'Question ' + (i + 1) }),
-      el('span', { class: 'ex-tag', text: chLabel(q.chapter) }),
-      el('span', { class: 'ex-verdict ' + st, text: verdict }),
-      run.marked[id] ? el('span', { class: 'ex-tag mk', text: 'Flagged' }) : null
-    ]));
-    item.appendChild(el('p', { class: 'ex-q', text: q.q }));
-    var ul = el('ul', { class: 'ex-opts' });
-    run.perm[id].forEach(function(orig, d){
-      var cls = 'ex-opt plain', tag = null;
-      if (orig === key) { cls += ' is-key'; tag = el('span', { class: 'ex-mark ok', text: 'Correct answer' }); }
-      else if (orig === a) { cls += ' is-bad'; }
-      var t = el('span', { class: 't' }, [q.options[orig]]);
-      if (orig === a) t.appendChild(el('span', { class: 'ex-mark ' + (orig === key ? 'ok' : 'no'), text: 'Your choice' }));
-      if (tag) t.appendChild(tag);
-      ul.appendChild(el('li', null, [el('div', { class: cls }, [el('span', { class: 'k', text: LETTER[d] }), t])]));
-    });
-    item.appendChild(ul);
-    if (q.explain || q.explain_vi) {
-      var exp = el('div', { class: 'ex-exp' });
-      if (q.explain) exp.appendChild(el('p', { text: q.explain }));
-      if (q.explain_vi) {
-        var vi = el('div', { class: 'ex-vi-body', hidden: true, text: q.explain_vi });
-        var btn = el('button', { type: 'button', class: 'chip ex-vi-btn', 'aria-expanded': 'false', onclick: function(){
-          var on = vi.hidden; vi.hidden = !on; btn.setAttribute('aria-expanded', on ? 'true' : 'false');
-          btn.textContent = on ? 'Hide Vietnamese explanation' : 'Vietnamese explanation';
-        } }, ['Vietnamese explanation']);
-        exp.appendChild(btn); exp.appendChild(vi);
-      }
-      item.appendChild(exp);
-    }
-    var c = CHBY[q.chapter], lk = c && lessonLink(c, 'Review lesson ' + (document.getElementById(c.lesson) ? (document.getElementById(c.lesson).dataset.no || '') : ''));
-    if (lk) item.appendChild(el('p', { class: 'ex-links ex-noprint' }, [lk, ' · ' + c.t]));
-    return item;
-  }
+  window.addEventListener('pageshow', paintEntry);
+  window.addEventListener('storage', function(e){ if (e.key === DKEY || e.key === HKEY) paintEntry(); });
 
   /* ═══ Khởi động ═══ */
   markNx();
   swapStats(mode()); rewireNav(mode());
   $$('.mode-sw button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.mode === mode() ? 'true' : 'false'); });
-  if (mode() === 'exam') ensureBank();
+  paintEntry();
   if (window.dmvRefresh) window.dmvRefresh();
   onHash(true);
-  window.addEventListener('beforeunload', persist);
 })();
 </script>
 </body>
