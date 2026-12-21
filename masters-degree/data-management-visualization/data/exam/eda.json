@@ -2023,17 +2023,17 @@
    "id": "eda-127",
    "set": 3,
    "level": 1,
-   "q": "Besides PCA, which matrix factorization does the lecture title name for dimensionality reduction?",
+   "q": "The lecture pairs PCA with Singular Value Decomposition (SVD). How are the two related?",
    "options": [
-    "LU decomposition",
-    "Singular Value Decomposition (SVD)",
-    "Cholesky decomposition",
-    "QR (orthogonal-triangular) decomposition"
+    "SVD is a clustering method that must be run before PCA",
+    "PCA's components can be computed from the SVD of the mean-centred data",
+    "SVD keeps a subset of the original columns, whereas PCA builds new ones",
+    "SVD works only on categorical data, while PCA needs numeric data"
    ],
    "answer": 1,
-   "explain": "The section is titled 'Principal Components Analysis and Singular Value Decomposition'.",
-   "explain_vi": "Phân tích giá trị suy biến (SVD).",
-   "src": "slide 5.1 p.67"
+   "explain": "If X is the mean-centred data matrix and X = U Σ Vᵀ, the columns of V are the principal directions and the squared singular values are proportional to the variance along them. SVD is the usual way to compute PCA.",
+   "explain_vi": "Đáp án đúng: tách SVD ma trận dữ liệu đã trừ trung bình, X = U Σ Vᵀ, thì các cột của V chính là các hướng thành phần chính, còn bình phương giá trị kỳ dị tỉ lệ với phương sai theo hướng đó; phần mềm thường tính PCA bằng SVD. SVD không phải thuật toán phân cụm. SVD cũng tạo hướng mới chứ không chọn bớt cột gốc. SVD làm việc trên ma trận số, không dành cho dữ liệu phân loại.",
+   "src": "slide 5.1 p.67, p.75"
   },
   {
    "id": "eda-128",
@@ -2055,7 +2055,7 @@
    "id": "eda-129",
    "set": 9,
    "level": 2,
-   "q": "In the Tableau exercise, which chart is requested to explore the relationship between latitude and population?",
+   "q": "A table of cities has two numeric columns, latitude and population. To explore whether they are related, which chart should you draw first?",
    "options": [
     "Scatter plot",
     "Pie chart",
@@ -2063,9 +2063,9 @@
     "Box plot"
    ],
    "answer": 0,
-   "explain": "Relationship between two numeric variables → scatter plot.",
-   "explain_vi": "Quan hệ hai biến số: scatter plot.",
-   "src": "slide 5.1 p.80"
+   "explain": "A scatter plot puts one numeric variable on each axis, one point per city, so any relationship, cluster or outlier is visible. A pie chart shows parts of a whole, a stacked bar chart shows composition across categories, and a box plot summarises one variable's distribution.",
+   "explain_vi": "Đáp án scatter plot: hai biến số, mỗi thành phố một điểm, nên thấy ngay có quan hệ, cụm hay ngoại lai. Pie chart cho tỉ lệ phần trên tổng. Stacked bar cho cơ cấu theo nhóm. Box plot tóm tắt phân phối của một biến, không cho thấy quan hệ giữa hai biến.",
+   "src": "slide 5.1 p.32"
   },
   {
    "id": "eda-130",

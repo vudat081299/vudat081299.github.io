@@ -135,16 +135,16 @@
    "id": "percep-009",
    "set": 9,
    "level": 1,
-   "q": "Complete Tufte's definition: \"Graphical excellence is that which gives to the viewer the greatest number of ideas in the shortest time with the least ink in the ___.\"",
+   "q": "A report fills a whole page with a 3D pie chart to show just two numbers, 62% and 38%. Judged by Tufte's idea of graphical excellence, what is wrong?",
    "options": [
-    "largest font",
-    "smallest space",
-    "fewest charts",
-    "brightest colors"
+    "It shows too many ideas at once for the reader to follow",
+    "It spends a lot of ink and space to convey very little",
+    "Pie charts cannot show percentages that add up to 100",
+    "It uses too few colours to separate the two slices"
    ],
    "answer": 1,
-   "explain": "Tufte (1983): the greatest number of ideas in the shortest time with the least ink in the smallest space.",
-   "explain_vi": "Tufte: nhiều ý nhất, trong thời gian ngắn nhất, ít mực nhất, trên không gian nhỏ nhất.",
+   "explain": "Graphical excellence gives the viewer the most ideas in the shortest time with the least ink in the smallest space. Two numbers carry one idea; a full-page 3D pie uses a lot of ink and space for it and the 3D tilt even distorts the slices. A sentence or a small bar would do.",
+   "explain_vi": "Đáp án đúng: graphical excellence của Tufte là nhiều ý nhất, trong thời gian ngắn nhất, với ít mực nhất, trên diện tích nhỏ nhất; cả trang giấy và hiệu ứng 3D chỉ để nói hai con số là tốn mực, tốn chỗ, lại còn làm méo kích thước lát. Hình này chứa rất ít ý chứ không quá nhiều. Pie chart vẫn biểu diễn được phần trăm có tổng 100. Thiếu màu không phải vấn đề.",
    "src": "slide 8 p.6"
   },
   {
@@ -167,17 +167,17 @@
    "id": "percep-011",
    "set": 1,
    "level": 1,
-   "q": "Which list matches the topics of the graphical perception lecture?",
+   "q": "Which pair of visual channels is usually separable, so that each can be read without interference from the other?",
    "options": [
-    "Bar charts, pie charts, line charts, maps, networks, text",
-    "Signal detection, magnitude estimation, pre-attentive processing, multiple encodings, Gestalt grouping, change blindness",
-    "Marks, channels, expressiveness, effectiveness, APT, Tableau",
-    "Data cleaning, data integration, data reduction, data transformation, sampling, discretization, feature engineering"
+    "Width and height of the same rectangle",
+    "Position and colour hue",
+    "Red and green intensity of the same colour",
+    "Hue and saturation of the same patch"
    ],
    "answer": 1,
-   "explain": "The topics slide lists exactly these six perceptual topics.",
-   "explain_vi": "Sáu chủ đề: phát hiện tín hiệu, ước lượng độ lớn, tiền chú ý, nhiều mã hoá, Gestalt, mù thay đổi.",
-   "src": "slide 8 p.7"
+   "explain": "Separable channels can be attended to one at a time (position and hue are the classic example). Width and height fuse into the perception of area, and the components of one colour (red/green, hue/saturation) are perceived as a single colour, so they are integral.",
+   "explain_vi": "Đáp án đúng: vị trí và màu sắc là cặp kênh tách được (separable), đọc kênh này không bị kênh kia làm nhiễu. Rộng và cao của cùng một hình chữ nhật hoà thành cảm nhận diện tích. Cường độ đỏ và xanh lá, hay sắc độ và độ bão hoà của cùng một mảng màu, được nhìn thành một màu duy nhất. Ba cặp đó là kênh tích hợp (integral), khó đọc riêng từng kênh.",
+   "src": "slide 8 p.38-44; std: Munzner (2014) ch.5"
   },
   {
    "id": "percep-012",
@@ -199,17 +199,17 @@
    "id": "percep-013",
    "set": 3,
    "level": 1,
-   "q": "Harrison et al. (2014) ranked visualizations by how well people perceive which property?",
+   "q": "Harrison et al. ranked chart types for showing correlation by the JND of correlation in each chart. What does a smaller JND mean for a chart type?",
    "options": [
-    "Correlation",
-    "Text sentiment",
-    "Network centrality",
-    "Color hue"
+    "It is better: smaller differences in correlation can be told apart",
+    "It is worse: viewers notice fewer of the changes in correlation",
+    "It is equally good, because the JND is the same for every chart",
+    "It cannot be used, because correlation has no measurable JND"
    ],
    "answer": 0,
-   "explain": "Harrison et al. ranked visualizations of correlation using Weber's law, asking which of two charts appeared more highly correlated.",
-   "explain_vi": "Harrison và cộng sự (2014) xếp hạng biểu đồ theo khả năng cảm nhận tương quan.",
-   "src": "slide 8 p.14"
+   "explain": "The JND is the smallest change that people can detect. A chart in which a smaller change in r is already noticeable lets viewers discriminate correlations more finely, so it ranks higher. JNDs differed between chart types, which is what made the ranking possible.",
+   "explain_vi": "Đáp án đúng: JND là thay đổi nhỏ nhất người xem nhận ra được; JND nhỏ nghĩa là chênh lệch hệ số tương quan rất nhỏ cũng đã thấy, nên loại biểu đồ đó tốt hơn. Phương án thứ hai hiểu ngược ý nghĩa của JND. JND khác nhau giữa các loại biểu đồ, nhờ thế mới xếp hạng được. Thí nghiệm đo được JND của tương quan, nên phương án cuối sai.",
+   "src": "slide 8 p.14-15; std: Harrison, Yang, Franconeri, Chang (2014)"
   },
   {
    "id": "percep-014",
@@ -295,17 +295,17 @@
    "id": "percep-019",
    "set": 9,
    "level": 1,
-   "q": "According to the lecture's chart (after Munzner), what is the Stevens exponent for area?",
+   "q": "Take Stevens' exponent for area to be about 0.7. One circle has 8 times the area of another. Roughly how many times larger does it look?",
    "options": [
-    "About 0.5",
-    "About 0.7",
-    "About 1.0",
-    "About 1.7"
+    "8 times",
+    "About 4.3 times",
+    "About 2.8 times",
+    "About 11 times"
    ],
    "answer": 1,
-   "explain": "Area has an exponent of about 0.7, so larger areas are underestimated.",
-   "explain_vi": "Số mũ của diện tích khoảng 0.7.",
-   "src": "slide 8 p.22"
+   "explain": "Perceived size S = A^0.7, so the perceived ratio is 8^0.7 ≈ 4.3. Viewers see the larger circle as only about half as much bigger as it really is. 2.8 would be 8^0.5, and 11 would need an exponent above 1.",
+   "explain_vi": "Đáp án đúng: cảm nhận S = A^0,7, nên tỉ lệ cảm nhận là 8^0,7 ≈ 4,3; diện tích bị đánh giá thấp nên hình to chỉ trông to hơn khoảng một nửa so với thật. 8 lần là khi số mũ bằng 1. Khoảng 2,8 lần ứng với số mũ 0,5 (chỉ đúng nếu so bán kính). Khoảng 11 lần đòi số mũ lớn hơn 1, tức đánh giá cao.",
+   "src": "slide 8 p.22-24"
   },
   {
    "id": "percep-020",
@@ -343,33 +343,33 @@
    "id": "percep-022",
    "set": 2,
    "level": 1,
-   "q": "In the lecture's Stevens' power law chart, which stimulus has the largest exponent?",
+   "q": "A stimulus has a Stevens exponent greater than 1. Its physical intensity is doubled. How is the change perceived?",
    "options": [
-    "Color saturation",
-    "Brightness of light",
-    "Electric shock",
-    "Length of a line"
+    "As exactly double",
+    "As less than double",
+    "As more than double",
+    "As no change at all"
    ],
    "answer": 2,
-   "explain": "Electric shock has an exponent of about 3.5, the steepest curve on the chart.",
-   "explain_vi": "Sốc điện có số mũ lớn nhất (khoảng 3.5).",
-   "src": "slide 8 p.23"
+   "explain": "With S = I^p, doubling I multiplies S by 2^p, which is larger than 2 when p > 1. Such stimuli are overestimated; for example, with p ≈ 1.7, doubling feels like about 3.2 times.",
+   "explain_vi": "Đáp án đúng: S = I^p, nhân đôi I thì S nhân với 2^p, mà 2^p > 2 khi p > 1, nên thay đổi được cảm nhận lớn hơn thật (ví dụ p ≈ 1,7 thì gấp đôi trông như gấp 3,2). Gấp đúng đôi chỉ khi p = 1. Nhỏ hơn gấp đôi là trường hợp p < 1. Kích thích vẫn được cảm nhận nên không thể là không đổi.",
+   "src": "slide 8 p.22-23"
   },
   {
    "id": "percep-023",
    "set": 3,
    "level": 1,
-   "q": "According to the Stevens' power law chart in the lecture, what is the exponent for perceived length?",
+   "q": "A designer encodes the same 3:1 ratio twice: once as bar length (Stevens exponent about 1) and once as circle area (about 0.7). Roughly what ratios will viewers perceive?",
    "options": [
-    "About 0.5",
-    "About 0.7",
-    "About 1",
-    "About 1.7"
+    "3:1 for both the bars and the circles",
+    "About 2.2:1 for the bars and 3:1 for the circles",
+    "About 3:1 for the bars and 2.2:1 for the circles",
+    "About 3:1 for the bars and 5:1 for the circles"
    ],
    "answer": 2,
-   "explain": "Length has an exponent close to 1, so perceived length is nearly proportional to actual length (unbiased).",
-   "explain_vi": "Số mũ của độ dài xấp xỉ 1.",
-   "src": "slide 8 p.22"
+   "explain": "With exponent 1, perceived length is proportional to actual length, so the bars look 3:1. For area, 3^0.7 ≈ 2.2, so the circles look less different than they are. This is one reason length is preferred to area for quantities.",
+   "explain_vi": "Đáp án đúng: số mũ của chiều dài xấp xỉ 1 nên cột trông đúng 3:1; diện tích có số mũ 0,7 nên 3^0,7 ≈ 2,2, hình tròn trông chênh ít hơn thật. Đây là một lý do nên dùng chiều dài thay diện tích cho đại lượng. Phương án thứ hai đảo ngược hai kênh. Tỉ lệ 5:1 cho hình tròn đòi số mũ lớn hơn 1, tức đánh giá cao, trái với diện tích.",
+   "src": "slide 8 p.22-23"
   },
   {
    "id": "percep-024",
@@ -391,33 +391,33 @@
    "id": "percep-025",
    "set": 5,
    "level": 2,
-   "q": "Which stimulus in the lecture's chart is overestimated because its exponent is greater than 1?",
+   "q": "According to Stevens' power law, which pair of channels is biased in opposite directions?",
    "options": [
-    "Color saturation (exponent about 1.7)",
-    "Length (exponent about 1)",
-    "Brightness of a light patch (exponent about 0.5)",
-    "Area (exponent about 0.7)"
+    "Colour saturation (overestimated) and area (underestimated)",
+    "Length (overestimated) and area (overestimated)",
+    "Brightness (overestimated) and saturation (underestimated)",
+    "Area (overestimated) and length (underestimated)"
    ],
    "answer": 0,
-   "explain": "Saturation (1.7) and electric shock (3.5) have exponents above 1, so they are overestimated. Length is unbiased; area and brightness are underestimated.",
-   "explain_vi": "Độ bão hoà màu (1.7) có số mũ > 1 nên bị đánh giá cao.",
-   "src": "slide 8 p.23"
+   "explain": "Saturation has an exponent above 1, so differences look larger than they are; area has an exponent below 1, so they look smaller. Length is close to 1 and nearly unbiased, and brightness (about 0.5) is underestimated.",
+   "explain_vi": "Đáp án đúng: độ bão hoà màu có số mũ lớn hơn 1 nên bị đánh giá cao, diện tích có số mũ nhỏ hơn 1 nên bị đánh giá thấp: hai hướng ngược nhau. Chiều dài có số mũ xấp xỉ 1, gần như không lệch, nên các phương án gán cho nó 'đánh giá cao' hay 'thấp' đều sai. Độ sáng (khoảng 0,5) bị đánh giá thấp chứ không cao, và diện tích không bị đánh giá cao.",
+   "src": "slide 8 p.22-23"
   },
   {
    "id": "percep-026",
    "set": 6,
    "level": 2,
-   "q": "According to the lecture's chart, what is the approximate Stevens exponent for brightness?",
+   "q": "Take the Stevens exponent for brightness to be about 0.5. To make a patch look twice as bright as another, roughly how much must its luminance be increased?",
    "options": [
-    "0.5",
-    "1.0",
-    "1.7",
-    "3.5"
+    "About 4 times",
+    "About 2 times",
+    "About 1.4 times",
+    "About 8 times"
    ],
    "answer": 0,
-   "explain": "The chart from Munzner gives brightness about 0.5 (Stevens reported 0.33 to 0.5 depending on viewing conditions), so brightness differences are strongly underestimated.",
-   "explain_vi": "Theo biểu đồ trong slide, số mũ của độ sáng khoảng 0.5.",
-   "src": "slide 8 p.22"
+   "explain": "S = I^0.5, so S doubles when I is multiplied by 2^(1/0.5) = 4. Brightness differences are strongly compressed: doubling luminance only looks about 1.4 times as bright.",
+   "explain_vi": "Đáp án đúng: S = I^0,5, muốn S gấp đôi thì I phải nhân 2^(1/0,5) = 4. Gấp 2 lần độ sáng vật lý chỉ trông sáng hơn khoảng 1,4 lần (2^0,5), nên phương án 2 lần và 1,4 lần là nhầm chiều tính. Gấp 8 lần thì trông sáng hơn khoảng 2,8 lần, quá mức cần.",
+   "src": "slide 8 p.22-23"
   },
   {
    "id": "percep-027",
@@ -823,17 +823,17 @@
    "id": "percep-052",
    "set": 2,
    "level": 2,
-   "q": "Roughly how fast are pre-attentive tasks typically performed?",
+   "q": "In a feature (pop-out) search, how does the time to find the target change as more distractors are added?",
    "options": [
-    "Only after reading all labels",
-    "In about 1 minute",
-    "In about 2 to 5 seconds of focused visual search",
-    "In less than about 200 to 250 milliseconds"
+    "It grows roughly in proportion to the number of items",
+    "It grows exponentially with the number of items",
+    "It falls, because more items make the target stand out more",
+    "It stays roughly constant, because items are processed in parallel"
    ],
    "answer": 3,
-   "explain": "Healey defines pre-attentive tasks as those completed in under 200-250 ms, too fast for eye movements to scan the scene.",
-   "explain_vi": "Tác vụ tiền chú ý hoàn tất trong khoảng dưới 200-250 ms.",
-   "src": "std: Healey & Enns (2012) Attention and Visual Memory in Visualization"
+   "explain": "In feature search the low-level visual system checks all items at once, so search time is almost flat as the display grows. In conjunction search items are checked one by one, so time grows roughly linearly with the number of items.",
+   "explain_vi": "Đáp án đúng: trong feature search, hệ thị giác cấp thấp xét mọi phần tử song song nên thời gian tìm gần như không đổi khi thêm phần tử nhiễu. Tăng tỉ lệ thuận với số phần tử là đặc trưng của conjunction search, nơi phải dò tuần tự. Không có tăng theo hàm mũ. Thêm phần tử nhiễu không làm mục tiêu nổi hơn.",
+   "src": "slide 8 p.32-37"
   },
   {
    "id": "percep-053",
@@ -1015,7 +1015,7 @@
    "id": "percep-064",
    "set": 4,
    "level": 2,
-   "q": "Chart annotation tools such as ChartAccent use which two Gestalt principles to highlight data?",
+   "q": "To annotate a chart, a designer draws a shaded box around a group of points and a thin line from a text note to one point. Which Gestalt principles do these two devices use?",
    "options": [
     "Similarity and closure",
     "Enclosure and connection",
@@ -1023,9 +1023,9 @@
     "Proximity and symmetry"
    ],
    "answer": 1,
-   "explain": "The slide labels annotation examples as enclosure (shapes around points) and connection (lines linking a note to data).",
-   "explain_vi": "Chú thích biểu đồ dùng bao chứa và kết nối.",
-   "src": "slide 8 p.53"
+   "explain": "A box drawn around points groups them by enclosure; a line linking a note to a point groups the two by connection. Annotation tools such as ChartAccent rely on exactly these two cues.",
+   "explain_vi": "Đáp án đúng: khung tô bao quanh nhóm điểm là enclosure (vùng bao), đường nối ghi chú với một điểm là connection (nối liền). Similarity cần các phần tử giống màu hay hình. Symmetry là đối xứng hai nửa. Continuity là đường trơn nối tiếp. Proximity là đặt gần nhau. Không cái nào là cơ chế của khung bao và đường nối.",
+   "src": "slide 8 p.52-53"
   },
   {
    "id": "percep-065",
@@ -1095,16 +1095,16 @@
    "id": "percep-069",
    "set": 9,
    "level": 2,
-   "q": "Which set visualization technique draws a line through elements of a set while keeping the traversed path relatively short?",
+   "q": "LineSets draws one continuous line through all members of a set; Bubble Sets draws a smooth contour around them. Which Gestalt principles do they rely on?",
    "options": [
-    "Bubble Sets",
-    "LineSets",
-    "Venn diagrams",
-    "Treemaps"
+    "Similarity for LineSets; proximity for Bubble Sets",
+    "Connection for LineSets; enclosure for Bubble Sets",
+    "Enclosure for LineSets; connection for Bubble Sets",
+    "Symmetry for LineSets; continuity for Bubble Sets"
    ],
    "answer": 1,
-   "explain": "LineSets connect set members with a smooth, short curve; Bubble Sets draw enclosing contours; Kelp diagrams combine both ideas.",
-   "explain_vi": "LineSets nối phần tử cùng tập bằng đường đi ngắn.",
+   "explain": "A line through items groups them by connection (helped by smooth continuity); a contour around items groups them by enclosure. Both let set membership be shown without moving the items from their positions.",
+   "explain_vi": "Đáp án đúng: một đường chạy qua các phần tử gom chúng bằng connection (nối liền, thêm continuity nhờ đường trơn), còn đường viền bao quanh gom bằng enclosure (vùng bao). Phương án thứ ba đảo ngược hai kỹ thuật. Similarity, proximity, symmetry không phải cơ chế của đường nối hay đường bao.",
    "src": "slide 8 p.54"
   },
   {
@@ -1255,17 +1255,17 @@
    "id": "percep-079",
    "set": 9,
    "level": 1,
-   "q": "Complete Rensink's statement: \"To see an object change, it is necessary to ___ it.\"",
+   "q": "An analyst watches one panel of a dashboard while a number changes in another panel, and does not notice the change. How does the change-blindness research explain this?",
    "options": [
-    "remember",
-    "touch",
-    "name",
-    "attend to"
+    "The change was smaller than the resolution of the human eye",
+    "The analyst's colour vision is weaker than average",
+    "Changes are noticed only in the centre of the screen",
+    "The analyst was not attending to that object when it changed"
    ],
    "answer": 3,
-   "explain": "Ronald Rensink: to see an object change, it is necessary to attend to it.",
-   "explain_vi": "Rensink: muốn thấy vật thay đổi thì phải chú ý vào nó.",
-   "src": "slide 8 p.63"
+   "explain": "Rensink's point is that to see an object change, you must attend to it. Without focused attention on the changed object, even large changes are missed; this is a limit of attention, not of eyesight.",
+   "explain_vi": "Đáp án đúng: theo Rensink, muốn thấy một vật thay đổi thì phải đang chú ý vào nó; không chú ý thì thay đổi lớn cũng bị bỏ qua. Đây là giới hạn của sự chú ý, không phải thị lực hay sắc giác. Thay đổi ở rìa màn hình vẫn nhận ra được nếu có gì kéo sự chú ý tới đó.",
+   "src": "slide 8 p.60-63"
   },
   {
    "id": "percep-080",
@@ -1383,16 +1383,16 @@
    "id": "percep-087",
    "set": 7,
    "level": 1,
-   "q": "Which Gestalt principle does NOT appear among the grouping slides of this lecture?",
+   "q": "A line chart's legend sits far from the lines, so readers keep looking back and forth. The designer puts each label right next to the end of its line. Which Gestalt principle does this use?",
    "options": [
-    "Connectedness",
+    "Symmetry",
+    "Enclosure",
     "Proximity",
-    "Figure-ground",
-    "Enclosure"
+    "Continuity"
    ],
    "answer": 2,
-   "explain": "The lecture covers similarity, proximity, connectedness, enclosure, continuity and symmetry; figure-ground is another Gestalt principle that it does not cover.",
-   "explain_vi": "Figure-ground không có trong các slide nhóm Gestalt của bài này.",
+   "explain": "Elements that are close together are seen as belonging together. A label placed next to its line is grouped with it at once, so no back-and-forth lookup is needed.",
+   "explain_vi": "Đáp án đúng: proximity (gần nhau): phần tử đặt sát nhau được nhìn là một nhóm, nên nhãn cạnh đường được gắn với đường ngay, khỏi phải dò chú giải. Symmetry là đối xứng hai nửa. Enclosure cần một vùng bao quanh. Continuity nói về đường trơn nối tiếp, không phải vị trí của nhãn.",
    "src": "slide 8 p.47"
   },
   {
@@ -1431,17 +1431,17 @@
    "id": "percep-090",
    "set": 10,
    "level": 1,
-   "q": "In the lecture's \"uniform connectedness\" slides, connection is compared against which two principles?",
+   "q": "In a line chart with several series, readers can follow one series straight through a point where it crosses another series. Which Gestalt principle helps them?",
    "options": [
-    "Proximity and similarity",
-    "Enclosure and closure",
-    "Symmetry and good continuity",
-    "Figure and ground"
+    "Continuity: the eye follows the smooth path through the crossing",
+    "Symmetry: the two series mirror each other at the crossing",
+    "Enclosure: each series is drawn inside its own region",
+    "Proximity: the eye jumps to the closest point at the crossing"
    ],
    "answer": 0,
-   "explain": "The examples pit proximity (columns) vs connection (rows) and similarity (rows) vs connection (columns).",
-   "explain_vi": "Kết nối được so với gần nhau và tương đồng.",
-   "src": "slide 8 p.52"
+   "explain": "We prefer smooth, continuous contours over abrupt changes in direction, so at a crossing the eye keeps to the line that continues smoothly. Proximity would actually suggest switching lines, since the other series is just as close there.",
+   "explain_vi": "Đáp án đúng: continuity: mắt ưu tiên đường trơn, không đổi hướng đột ngột, nên ở chỗ cắt vẫn đi tiếp theo đường đang theo. Hai chuỗi không đối xứng với nhau. Không có vùng bao cho từng chuỗi. Proximity còn dễ làm mắt nhảy sang chuỗi kia, vì ở chỗ cắt hai đường sát nhau.",
+   "src": "slide 8 p.56"
   }
  ]
 }
