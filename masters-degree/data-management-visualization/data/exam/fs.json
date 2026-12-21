@@ -471,32 +471,32 @@
    "id": "fs-030",
    "set": 10,
    "level": 1,
-   "q": "Which file systems does the lecture give as examples of the client-server architecture?",
+   "q": "The lecture lists GFS as a client-server DFS even though it spreads file data over many chunkservers. What makes it client-server rather than peer-to-peer?",
    "options": [
-    "Ivy and the Chord distributed hash table",
-    "NTFS and the ext3 local file system",
-    "Ivy and the Sun Network File System",
-    "Sun NFS and the Google File System (GFS)"
+    "Every node holds a full copy of the metadata and can answer any lookup",
+    "Clients store chunks for each other and find them by hashing chunk keys",
+    "All file data flows through one server, which forwards it to the disks",
+    "Dedicated servers manage and store the files; clients only send requests"
    ],
    "answer": 3,
-   "explain": "Client-server examples are Sun's NFS and GFS. Ivy (on the Chord DHT) is the symmetric/peer-to-peer example.",
-   "explain_vi": "Ví dụ client–server: NFS của Sun và GFS. Ivy (dựa trên Chord) là ví dụ ngang hàng.",
-   "src": "slide 2.1 p.8"
+   "explain": "In client-server, dedicated server machines (in GFS, one master plus chunkservers) manage the file system and hold the files, while clients only issue requests. Spreading data over many servers does not make a system P2P; in P2P every node is both client and storage peer, as in Ivy on Chord. GFS metadata lives only on the master, and file data does not pass through it.",
+   "explain_vi": "Client–server nghĩa là có những máy chủ chuyên trách quản lý hệ thống tệp và giữ dữ liệu (ở GFS là một master cùng nhiều chunkserver), còn client chỉ gửi yêu cầu. Dữ liệu trải trên nhiều máy chủ không làm hệ thống thành ngang hàng. Ngang hàng (P2P) là khi mọi nút vừa là client vừa lưu dữ liệu cho nhau và tìm dữ liệu bằng băm khoá (như Ivy dùng Chord). Metadata ở GFS chỉ nằm ở master, không phải nút nào cũng có. Dữ liệu cũng không chảy qua master: client hỏi master vị trí rồi đọc thẳng từ chunkserver.",
+   "src": "slide 2.1 p.8; std: Ghemawat, Gobioff & Leung, The Google File System, SOSP 2003"
   },
   {
    "id": "fs-031",
    "set": 1,
    "level": 1,
-   "q": "Ivy is an example of which DFS architecture?",
+   "q": "Which weakness of the client-server architecture does a symmetric (peer-to-peer) DFS avoid?",
    "options": [
-    "Client-server, with one central metadata server",
-    "Object-based, with OSDs and an MDS",
-    "Network attached storage",
-    "Symmetric (peer-to-peer), using a Chord DHT"
+    "Having to keep several replicas of each file for reliability",
+    "Having to split large files into blocks spread over disks",
+    "Having to resolve file names before the files can be read",
+    "Depending on central servers that can bottleneck or fail"
    ],
    "answer": 3,
-   "explain": "Ivy is a fully decentralized, peer-to-peer file system built on the Chord distributed hash table.",
-   "explain_vi": "Ivy là hệ thống file ngang hàng, phi tập trung, xây trên DHT Chord.",
+   "explain": "Client-server centralizes storage and management, so the servers can become a bottleneck or a single point of failure. A symmetric design is fully decentralized. It still needs replication, splitting of large data and name resolution (for example a DHT lookup).",
+   "explain_vi": "Client–server dồn lưu trữ và quản lý về máy chủ, nên máy chủ dễ thành nút cổ chai hoặc điểm hỏng duy nhất. Kiến trúc đối xứng (ngang hàng) phân tán hoàn toàn nên tránh được điểm yếu này. Còn nhân bản, chia tệp thành khối và phân giải tên thì hệ ngang hàng vẫn phải làm — tra DHT để tìm nút giữ khối chính là một kiểu phân giải tên.",
    "src": "slide 2.1 p.8"
   },
   {
@@ -615,17 +615,17 @@
    "id": "fs-039",
    "set": 9,
    "level": 1,
-   "q": "Which sequence reflects the evolution of storage in the lecture?",
+   "q": "A user opens /projects/plan.doc without knowing which server or disk holds it. Which DFS goal is being met?",
    "options": [
-    "SAN, NAS, DAS, combined technologies",
-    "NAS, DAS, SAN, object storage only",
-    "DAS, SAN, NAS, tape libraries",
-    "DAS, NAS, SAN, combined technologies"
+    "Availability",
+    "Centralized administration",
+    "Replication consistency",
+    "Network (access) transparency"
    ],
    "answer": 3,
-   "explain": "The lecture lists Direct Attached Storage, Network Attached Storage, Storage Area Network, then combined technologies.",
-   "explain_vi": "Thứ tự trong slide: DAS → NAS → SAN → công nghệ kết hợp.",
-   "src": "slide 2.1 p.9"
+   "explain": "Network (access) transparency means remote files are accessed as easily as local ones, without knowing their physical location; location transparency is its naming side. Availability is about access surviving load and failures; centralized administration and replica consistency are other concerns.",
+   "explain_vi": "Tính trong suốt mạng (truy cập) nghĩa là người dùng truy cập tệp qua mạng dễ như tệp cục bộ, không cần biết tệp nằm trên máy chủ hay ổ đĩa nào; trong suốt vị trí là mặt đặt tên của mục tiêu này. Tính sẵn sàng (availability) nói về việc vẫn truy cập được khi đông người dùng hay có sự cố. Quản trị tập trung và nhất quán bản sao là những vấn đề khác, không liên quan đến việc giấu vị trí.",
+   "src": "slide 2.1 p.6"
   },
   {
    "id": "fs-040",
@@ -1367,16 +1367,16 @@
    "id": "fs-086",
    "set": 6,
    "level": 1,
-   "q": "According to the lecture, server caching in main memory is used in:",
+   "q": "Server caching in main memory is 'still slow due to network delay'. What does it gain, then?",
    "options": [
-    "high-performance web-search engine servers",
-    "diskless workstations that have no local storage",
-    "laptops that work while disconnected from the network",
-    "embedded sensor nodes with very little memory"
+    "Hot data is served from the server's RAM, so it avoids slow disk reads",
+    "Clients no longer need to send their requests over the network",
+    "It removes the cache-consistency problem between client caches",
+    "It lets workstations keep working while disconnected from the network"
    ],
    "answer": 0,
-   "explain": "The slide cites high-performance web-search engine servers as a use of server memory caching; diskless workstations use client memory caches.",
-   "explain_vi": "Slide nêu máy chủ công cụ tìm kiếm web dùng cache RAM phía server; máy không đĩa dùng cache RAM phía client.",
+   "explain": "A server memory cache keeps frequently read data in RAM, so requests skip the server's disk; this is why heavily loaded servers such as web-search engines use it. Clients still cross the network, consistency between client caches is a separate problem, and disconnected operation needs a client disk cache.",
+   "explain_vi": "Cache trong RAM của server giữ sẵn dữ liệu hay được đọc, nên yêu cầu không phải chờ đọc đĩa của server; vì thế các máy chủ tải nặng như máy tìm kiếm web dùng cách này. Nó không bỏ được chặng mạng (client vẫn phải gửi yêu cầu qua mạng — đó là lý do slide nói 'vẫn chậm'), không liên quan đến nhất quán giữa các cache phía client, và muốn làm việc khi mất mạng thì cần cache trên đĩa cục bộ của client.",
    "src": "slide 2.1 p.21"
   },
   {
@@ -1463,33 +1463,33 @@
    "id": "fs-092",
    "set": 2,
    "level": 1,
-   "q": "NFS was originally developed by:",
+   "q": "A company keeps a second copy of every file on another server so that a disk crash does not lose any data. Which replication goal does this mainly serve?",
    "options": [
-    "Google",
-    "Sun Microsystems",
-    "Microsoft",
-    "the Apache Software Foundation"
+    "Balancing the servers' workload",
+    "Increasing reliability",
+    "Reducing the storage used per file",
+    "Hiding the file's location from users"
    ],
    "answer": 1,
-   "explain": "The lecture calls it 'Sun Microsystem Network File System'; Sun released NFS in the mid-1980s.",
-   "explain_vi": "NFS do Sun Microsystems phát triển giữa thập niên 1980.",
-   "src": "slide 2.1 p.8; std: Sandberg et al., Design and Implementation of the Sun Network Filesystem, 1985"
+   "explain": "Keeping a copy elsewhere means a failed disk does not destroy the data: that is reliability. Load balancing spreads reads over copies; replication increases storage use; hiding the location is transparency, not a replication goal.",
+   "explain_vi": "Giữ thêm bản sao ở máy chủ khác để hỏng một ổ đĩa không mất dữ liệu là mục tiêu tăng độ tin cậy (reliability). Cân bằng tải là chia lượt đọc cho nhiều bản sao, đề không nói tới. Nhân bản làm tăng chứ không giảm dung lượng. Giấu vị trí tệp là tính trong suốt, không phải mục tiêu của nhân bản.",
+   "src": "slide 2.1 p.23"
   },
   {
    "id": "fs-093",
    "set": 3,
    "level": 1,
-   "q": "Which distributed file system uses 64 MB chunks, a single master and chunkservers, and inspired the design of HDFS?",
+   "q": "In DFS naming, what is a name space?",
    "options": [
-    "NFS",
-    "AFS",
-    "GFS",
-    "Ivy"
+    "The mapping of a name to the object it refers to",
+    "The disk area that stores the directory blocks",
+    "The collection of names a system offers",
+    "The set of servers that hold a file's replicas"
    ],
    "answer": 2,
-   "explain": "The Google File System (2003) introduced the master/chunkserver design with 64 MB chunks that HDFS adopted.",
-   "explain_vi": "GFS (2003) với master, chunkserver và chunk 64 MB là hình mẫu của HDFS.",
-   "src": "slide 2.1 p.8; std: Ghemawat et al., SOSP 2003"
+   "explain": "A name space is the collection of names; mapping a name to an object is name resolution. The two are paired on the naming slide.",
+   "explain_vi": "Không gian tên (name space) là tập hợp mọi tên mà hệ thống cung cấp, ví dụ cây thư mục người dùng nhìn thấy. Ánh xạ một tên tới đối tượng thật là phân giải tên (name resolution) — khái niệm đi cặp nhưng khác. Vùng đĩa chứa khối thư mục là chi tiết lưu trữ vật lý, còn tập máy chủ giữ bản sao là chuyện nhân bản.",
+   "src": "slide 2.1 p.18"
   },
   {
    "id": "fs-094",

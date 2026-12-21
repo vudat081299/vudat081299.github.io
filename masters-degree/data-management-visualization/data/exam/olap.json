@@ -23,33 +23,33 @@
    "id": "olap-002",
    "set": 7,
    "level": 1,
-   "q": "Which definition of a data warehouse does the lecture attribute to Barry Devlin?",
+   "q": "A data warehouse is described as a 'single, complete and consistent store' of data from many sources. Why does 'consistent' matter to its users?",
    "options": [
-    "A copy of transaction data that is specifically structured for query and analysis by business users",
-    "A single, complete and consistent store of data from many sources, usable by end users in a business context",
-    "A subject-oriented, integrated, time-variant and non-volatile collection of data supporting management decisions",
-    "A central repository that keeps raw data of any type, structured or not, in its native format until some business unit finds a use for it"
+    "So that every source update reaches the warehouse at the same instant",
+    "So that users in every department get the same answer to the same question",
+    "So that the warehouse can skip the transform step of ETL entirely",
+    "So that analysts can edit warehouse rows to keep them up to date"
    ],
    "answer": 1,
-   "explain": "Devlin stresses a single, complete, consistent store usable in a business context; the 'copy of transaction data' wording is Kimball's.",
-   "explain_vi": "Định nghĩa của Devlin nhấn mạnh kho duy nhất, đầy đủ, nhất quán, dùng được trong ngữ cảnh kinh doanh; câu 'bản sao dữ liệu giao dịch' là của Kimball.",
+   "explain": "Consistency means the same business fact has one definition and one value in the warehouse, so reports from different departments agree. It is achieved by transforming data during ETL, not by skipping it; the warehouse is loaded periodically, not in real time, and users do not edit it.",
+   "explain_vi": "Nhất quán nghĩa là một sự kiện kinh doanh chỉ có một định nghĩa và một giá trị trong kho, nên báo cáo của các phòng ban khớp nhau thay vì mỗi nơi một con số. Muốn nhất quán thì phải biến đổi (transform) dữ liệu trong ETL, không thể bỏ bước này. Kho được nạp theo chu kỳ chứ không cập nhật tức thời theo nguồn, và dữ liệu trong kho chỉ đọc nên người dùng không sửa trực tiếp.",
    "src": "slide 3.2 p.6"
   },
   {
    "id": "olap-003",
    "set": 4,
    "level": 1,
-   "q": "Who defined a data warehouse as 'a subject-oriented, integrated, time-variant, and non-volatile collection of data in support of management's decision-making process'?",
+   "q": "A warehouse is reloaded every night. What does an analyst who queries it at 3 p.m. see?",
    "options": [
-    "W. H. Inmon",
-    "Ralph Kimball",
-    "Barry Devlin",
-    "E. F. Codd"
+    "Data as of last night's load; today's transactions are not yet in it",
+    "Every transaction up to the current second, read live from the sources",
+    "Only today's data, because each nightly load overwrites the older loads",
+    "The rows that other analysts have edited since the last nightly load"
    ],
    "answer": 0,
-   "explain": "This classic four-property definition comes from Inmon's 'Building the Data Warehouse'; the lecture lists the same four characteristics.",
-   "explain_vi": "Định nghĩa bốn tính chất (hướng chủ đề, tích hợp, gắn thời gian, không thay đổi) là của Inmon.",
-   "src": "std: Inmon, Building the Data Warehouse (1996); slide 3.2 p.10"
+   "explain": "A warehouse is loaded on a periodic basis and does not change within the period, so it trades currency for query performance. It keeps history rather than overwriting it, and it is read-only for users.",
+   "explain_vi": "Kho dữ liệu được nạp theo chu kỳ (hằng ngày, hằng giờ...) và không đổi trong chu kỳ đó, nên lúc 3 giờ chiều người phân tích thấy dữ liệu tính đến lần nạp đêm qua; giao dịch hôm nay chưa có. Đây chính là đánh đổi 'truy vấn nhanh nhưng không phải thông tin mới nhất'. Kho không đọc trực tiếp từ nguồn, không ghi đè lịch sử (tính time-variant và non-volatile), và người dùng không sửa được dữ liệu trong kho.",
+   "src": "slide 3.2 p.9; p.13-14"
   },
   {
    "id": "olap-004",
@@ -855,16 +855,16 @@
    "id": "olap-054",
    "set": 10,
    "level": 1,
-   "q": "According to the comparison table, the typical database size of OLTP vs OLAP is:",
+   "q": "In the OLTP vs OLAP comparison, an OLAP database is typically far larger than an OLTP database. Why?",
    "options": [
-    "100 MB-GB vs 100 GB-TB",
-    "100 GB-TB vs 100 MB-GB",
-    "1-10 KB vs 1-10 MB",
-    "TB-PB vs MB-GB"
+    "It keeps years of history integrated from many sources, not only current data",
+    "It stores every record several times across fully normalized 3NF tables",
+    "It must hold the locks and undo logs of many concurrent short transactions",
+    "It stores raw images and documents that OLTP systems are unable to hold"
    ],
    "answer": 0,
-   "explain": "Warehouses keep long histories from many sources, so they are larger (100 GB-TB) than OLTP databases (100 MB-GB).",
-   "explain_vi": "Kích thước: OLTP 100MB-GB, OLAP 100GB-TB.",
+   "explain": "OLAP keeps historical, integrated data (often 5-10 years from many sources), so it reaches hundreds of GB to TB, while OLTP keeps the current data of one application. Normalization reduces redundancy; locks and undo logs belong to OLTP; a warehouse holds structured data, not raw files.",
+   "explain_vi": "Kho OLAP giữ dữ liệu lịch sử nhiều năm, gộp từ nhiều nguồn, nên thường lớn tới hàng trăm GB đến TB; còn cơ sở dữ liệu OLTP chỉ giữ dữ liệu hiện hành của một ứng dụng. Chuẩn hoá 3NF là để giảm dư thừa chứ không nhân bản bản ghi, và OLAP thường phi chuẩn hoá. Khoá và nhật ký undo cho nhiều giao dịch đồng thời là đặc trưng của OLTP. Lưu ảnh và tài liệu thô là chuyện của data lake, không phải kho OLAP.",
    "src": "slide 3.2 p.24"
   },
   {

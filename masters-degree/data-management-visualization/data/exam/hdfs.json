@@ -823,17 +823,17 @@
    "id": "hdfs-052",
    "set": 2,
    "level": 1,
-   "q": "The lecture says HDFS uses CRC32 checksums. What is the default checksum type (dfs.checksum.type) in Hadoop 2.x and later?",
+   "q": "HDFS protects blocks with CRC checksums rather than cryptographic hashes such as SHA-256. Why is a CRC enough here?",
    "options": [
-    "CRC32C",
-    "MD5",
-    "SHA-256",
-    "Adler-32"
+    "It only has to catch accidental disk or network corruption, cheaply",
+    "A CRC can repair corrupted bytes, so a second replica is not needed",
+    "The NameNode uses the CRC values to locate blocks on the DataNodes",
+    "Cryptographic hashes cannot be computed over more than 512 bytes"
    ],
    "answer": 0,
-   "explain": "Since Hadoop 2 the default is CRC32C (Castagnoli polynomial, hardware-accelerated), still computed every 512 bytes. MD5 and SHA are not used for block checksums.",
-   "explain_vi": "Từ Hadoop 2 mặc định là CRC32C, vẫn mỗi 512 byte.",
-   "src": "slide 2.2 p.11; std: Apache Hadoop hdfs-default.xml (dfs.checksum.type)"
+   "explain": "HDFS checksums guard against accidental corruption from disks, memory or the network. A CRC detects such errors very cheaply; resisting deliberate tampering, which needs a cryptographic hash, is not the goal. A CRC only detects errors, so the client recovers by reading another replica.",
+   "explain_vi": "Checksum trong HDFS nhằm phát hiện hỏng dữ liệu ngẫu nhiên do đĩa, bộ nhớ hay đường truyền. CRC phát hiện loại lỗi này rất rẻ; chống kẻ cố tình sửa dữ liệu (việc của hàm băm mật mã như SHA-256) không phải mục tiêu ở đây. CRC chỉ phát hiện chứ không sửa được lỗi — khi sai lệch, client đọc bản sao khác. NameNode định vị khối bằng bảng ánh xạ khối → DataNode, không dùng CRC. Hàm băm mật mã tính được trên dữ liệu dài bất kỳ; 512 byte chỉ là kích thước đoạn mà HDFS tính một checksum.",
+   "src": "slide 2.2 p.11"
   },
   {
    "id": "hdfs-053",
@@ -1751,16 +1751,16 @@
    "id": "hdfs-110",
    "set": 10,
    "level": 1,
-   "q": "According to the lecture's Parquet configuration table, the default page size is:",
+   "q": "A Parquet file is built from nested storage units. Which order runs from the largest unit to the smallest?",
    "options": [
-    "128 MB",
-    "64 KB",
-    "512 bytes",
-    "1 MB"
+    "Page > column chunk > row group > file",
+    "Column chunk > row group > page > file",
+    "File > page > row group > column chunk",
+    "File > row group > column chunk > page"
    ],
    "answer": 3,
-   "explain": "parquet.page.size defaults to 1 MB; parquet.block.size (row group) defaults to 128 MB.",
-   "explain_vi": "parquet.page.size mặc định 1 MB; row group 128 MB.",
+   "explain": "A Parquet file is split horizontally into row groups (default 128 MB); each row group holds one column chunk per column; each column chunk is divided into pages (default 1 MB), the unit of encoding and compression.",
+   "explain_vi": "Tệp Parquet chia theo chiều ngang thành các row group (mặc định 128 MB). Trong mỗi row group, mỗi cột nằm liền trong một column chunk. Mỗi column chunk lại chia thành các page (mặc định 1 MB) — đơn vị nhỏ nhất để mã hoá và nén. Vậy thứ tự từ lớn đến nhỏ là file > row group > column chunk > page; các phương án khác đảo lộn quan hệ chứa nhau.",
    "src": "slide 2.2 p.29"
   },
   {
@@ -1783,16 +1783,16 @@
    "id": "hdfs-112",
    "set": 2,
    "level": 1,
-   "q": "What does ORC stand for?",
+   "q": "Why can an ORC file be split so that several tasks process it in parallel?",
    "options": [
-    "Optimized Row Columnar",
-    "Ordered Record Compression",
-    "Object Row Container",
-    "Optimized Relational Cache"
+    "Its rows are grouped into stripes that can be read independently",
+    "Each column of the table is stored in its own separate HDFS file",
+    "Every record carries its own JSON schema, so any byte can be a start",
+    "ORC files are always stored uncompressed, so any offset is readable"
    ],
    "answer": 0,
-   "explain": "ORC = Optimized Row Columnar, a successor of RCFile.",
-   "explain_vi": "ORC = Optimized Row Columnar.",
+   "explain": "ORC stores collections of rows called stripes, each with its own column data and index, so different tasks can read different stripes. ORC keeps all columns in one file, stores its schema once, and uses block-mode compression.",
+   "explain_vi": "ORC gom các dòng thành từng stripe; mỗi stripe tự chứa dữ liệu cột và chỉ mục của nó, nên mỗi tác vụ có thể đọc một stripe riêng — đó là lý do ORC chia nhỏ được để xử lý song song. ORC giữ mọi cột trong cùng một tệp chứ không tách mỗi cột một tệp; schema lưu một lần trong tệp chứ không lặp ở từng bản ghi; và ORC có nén theo khối, nên không phải 'luôn không nén'.",
    "src": "slide 2.2 p.30"
   },
   {
@@ -1831,17 +1831,17 @@
    "id": "hdfs-115",
    "set": 5,
    "level": 1,
-   "q": "ORC evolved from which earlier format, in which every column was compressed individually within a row group?",
+   "q": "SequenceFile and Avro are row-based, while Parquet and ORC are columnar. Which workload favours a row-based format?",
    "options": [
-    "SequenceFile",
-    "RCFile",
-    "Avro",
-    "Parquet"
+    "Aggregating two columns over a table with hundreds of columns",
+    "Writing and reading complete records one by one, as in an event stream",
+    "Skipping blocks of rows by using per-column min and max statistics",
+    "Compressing each column with an encoding suited to its data type"
    ],
    "answer": 1,
-   "explain": "The slide presents RCFile as the predecessor: each column compressed within the row group; ORC adds block-mode compression, types and indexes.",
-   "explain_vi": "Tiền thân của ORC là RCFile.",
-   "src": "slide 2.2 p.30"
+   "explain": "Row-based formats keep all fields of a record together, which suits writing records as they arrive and reading whole records. Reading a few columns of a wide table, skipping rows with min/max indexes and per-column encoding are strengths of columnar formats.",
+   "explain_vi": "Định dạng theo dòng đặt mọi trường của một bản ghi cạnh nhau, nên hợp khi ghi từng bản ghi ngay khi nó tới và đọc lại trọn bản ghi — như luồng sự kiện hay dữ liệu trung gian giữa các job MapReduce. Ba phương án còn lại là thế mạnh của định dạng cột: chỉ đọc vài cột của bảng rộng, bỏ qua khối dòng nhờ min/max của cột, và nén từng cột theo kiểu dữ liệu của nó.",
+   "src": "slide 2.2 p.25-26; p.28-30"
   },
   {
    "id": "hdfs-116",

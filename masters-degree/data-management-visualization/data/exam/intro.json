@@ -119,23 +119,23 @@
    "id": "intro-008",
    "set": 8,
    "level": 1,
-   "q": "Who is credited with describing data-intensive science as the 'fourth paradigm' of scientific discovery?",
+   "q": "Data-intensive science is called the 'fourth paradigm' of scientific discovery. What sets it apart from the third, computational paradigm?",
    "options": [
-    "Edgar F. Codd",
-    "Jim Gray",
-    "Ralph Kimball",
-    "Bill Inmon"
+    "It derives laws by hand from first principles and mathematical models",
+    "It extracts knowledge by exploring huge datasets from instruments and simulations",
+    "It runs simulations of a model on computers instead of observing the world",
+    "It describes natural phenomena through direct observation and experiment"
    ],
    "answer": 1,
-   "explain": "Jim Gray (Turing Award winner) proposed the fourth paradigm; the 2009 book of that name was dedicated to him. Codd invented the relational model; Kimball and Inmon are data warehousing pioneers.",
-   "explain_vi": "Jim Gray đề xuất mô hình thứ tư. Codd là cha đẻ mô hình quan hệ; Kimball và Inmon là người tiên phong về kho dữ liệu.",
-   "src": "slide 1 p.13; std: Hey, Tansley & Tolle (eds.), The Fourth Paradigm, 2009"
+   "explain": "The four paradigms are empirical (observation and experiment), theoretical (laws and models), computational (simulation) and data-intensive. The fourth extracts knowledge from huge datasets captured by instruments or produced by simulations, rather than from running the simulation itself.",
+   "explain_vi": "Bốn mô thức lần lượt là: thực nghiệm (quan sát, thí nghiệm), lý thuyết (định luật, mô hình toán), tính toán (mô phỏng trên máy tính) và dữ liệu chuyên sâu. Mô thức thứ tư rút tri thức từ việc khai phá khối dữ liệu khổng lồ do thiết bị đo hoặc mô phỏng sinh ra. 'Chạy mô phỏng thay cho quan sát' là mô thức thứ ba; 'suy ra định luật từ mô hình toán' là mô thức thứ hai; 'quan sát và thí nghiệm trực tiếp' là mô thức thứ nhất.",
+   "src": "slide 1 p.13; std: Hey, Tansley & Tolle (eds.), The Fourth Paradigm, Microsoft Research 2009"
   },
   {
    "id": "intro-009",
    "set": 9,
    "level": 2,
-   "q": "The slide 'Data is the new oil' shows The Economist cover 'The world's most valuable resource' beside Dubai in 1990 and in 2015. What does it mainly convey?",
+   "q": "The lecture's motivation uses the slogan 'data is the new oil'. What point does the analogy make?",
    "options": [
     "data is a finite resource that will run out unless organizations conserve it",
     "data should always be stored in a few centralized reserves, like oil fields",
@@ -143,25 +143,25 @@
     "the cost of storing data grows steadily, like the price of crude oil"
    ],
    "answer": 2,
-   "explain": "The cover reads 'The world's most valuable resource: data and the new rules of competition', and the Dubai 1990 vs 2015 photos show how a resource (oil) can transform an economy. The slide does not say data runs out, must be centralized, or has a rising storage cost.",
-   "explain_vi": "Bìa The Economist ghi dữ liệu là “tài nguyên quý nhất thế giới”, ảnh Dubai 1990 và 2015 cho thấy một tài nguyên (dầu) đổi được cả nền kinh tế. Slide không nói dữ liệu cạn kiệt, phải tập trung hay tốn kém lưu trữ.",
+   "explain": "The analogy says data has become the most valuable resource, as oil was in the industrial age, and that those who can refine it gain a competitive edge. It is not about scarcity, centralized storage or rising storage costs.",
+   "explain_vi": "Phép so sánh muốn nói dữ liệu đã thành tài nguyên giá trị nhất, như dầu mỏ thời công nghiệp, và ai biết 'tinh chế' dữ liệu thì có lợi thế cạnh tranh. Dữ liệu không cạn kiệt như dầu (càng dùng càng sinh thêm), không cần dồn về vài 'mỏ' tập trung, và chi phí lưu trữ mỗi byte thực tế giảm dần chứ không tăng như giá dầu.",
    "src": "slide 1 p.15"
   },
   {
    "id": "intro-010",
    "set": 10,
    "level": 1,
-   "q": "According to the lecture, data is the most valuable asset in an organization after:",
+   "q": "Which V of big data asks whether the data can actually be turned into business benefit?",
    "options": [
-    "its brand",
-    "its financial capital",
-    "its people",
-    "its software systems"
+    "Volume",
+    "Variety",
+    "Value",
+    "Velocity"
    ],
    "answer": 2,
-   "explain": "The slide states that data is the most valuable asset in an organisation after its people.",
-   "explain_vi": "Slide ghi: dữ liệu là tài sản quý nhất của tổ chức, chỉ sau con người.",
-   "src": "slide 1 p.17"
+   "explain": "Value is the V about the benefit extracted from data. Volume is size, Variety is the range of formats, and Velocity is the speed at which data is generated and must be processed.",
+   "explain_vi": "Value (giá trị) là chữ V hỏi dữ liệu có đem lại lợi ích kinh doanh hay không; nhiều dữ liệu mà không khai thác được thì vô ích. Volume là khối lượng, Variety là sự đa dạng định dạng, Velocity là tốc độ sinh ra và cần xử lý dữ liệu — cả ba mô tả bản thân dữ liệu chứ không nói về lợi ích.",
+   "src": "slide 1 p.16"
   },
   {
    "id": "intro-011",
@@ -199,16 +199,16 @@
    "id": "intro-013",
    "set": 3,
    "level": 2,
-   "q": "Data governance applies to the end-to-end lifecycle of data. Which list matches the lifecycle named on the data governance definition slide?",
+   "q": "Data governance is defined as covering the end-to-end lifecycle of data. What does this imply?",
    "options": [
-    "Plan, collect, assure, describe, preserve and discover",
-    "Extract, transform, load, query, report and archive",
-    "Collection, storage, use, protection, archiving and deletion",
-    "Capture, cleanse, model, visualize, publish and delete"
+    "Rules are needed only at collection time; later stages are purely technical",
+    "Governance ends once data is archived, because archived data carries no risk",
+    "Rules and roles are needed at every stage, from collection and use to deletion",
+    "Governance concerns only the analytics stage, where decisions are made"
    ],
    "answer": 2,
-   "explain": "The definition slide lists collection, storage, use, protection, archiving and deletion. 'Plan, collect, assure, describe...' is the separate data life cycle model presented later in the chapter.",
-   "explain_vi": "Slide định nghĩa liệt kê thu thập, lưu trữ (storage), sử dụng, bảo vệ, lưu kho (archiving) và xoá. Chuỗi Plan–Collect–Assure… là mô hình vòng đời dữ liệu ở phần sau.",
+   "explain": "End-to-end means governance applies to collection, storage, use, protection, archiving and deletion. Archived data can still leak or break retention rules, and deletion itself must follow policy.",
+   "explain_vi": "'Đầu cuối' nghĩa là quản trị dữ liệu phủ mọi giai đoạn: thu thập, lưu trữ, sử dụng, bảo vệ, lưu trữ lâu dài (archive) và xoá. Không thể chỉ quản ở lúc thu thập hay lúc phân tích. Dữ liệu đã archive vẫn có thể bị lộ hoặc vi phạm quy định thời hạn lưu giữ, và việc xoá cũng phải theo chính sách, nên quản trị không dừng ở archive.",
    "src": "slide 1 p.20"
   },
   {
@@ -375,32 +375,32 @@
    "id": "intro-024",
    "set": 4,
    "level": 1,
-   "q": "The lecture cites an IBM estimate of how much poor data quality costs the US economy every year. What is the figure?",
+   "q": "The lecture places poor data quality under the 'Cost' objective of data governance. Why does poor data quality cost an organization money?",
    "options": [
-    "$3.1 billion",
-    "$310 million",
-    "$31 trillion",
-    "$3.1 trillion"
+    "Low-quality records take more storage space than clean ones",
+    "Cleansing tools are licensed per record, so cost grows with volume",
+    "It only matters for compliance fines and does not affect daily work",
+    "Staff waste time fixing errors, and decisions made on wrong data fail"
    ],
    "answer": 3,
-   "explain": "The cost-control slide quotes IBM: poor data quality costs the US economy $3.1 trillion per year.",
-   "explain_vi": "Slide dẫn IBM: dữ liệu kém chất lượng làm nền kinh tế Mỹ tốn 3,1 nghìn tỷ USD mỗi năm.",
+   "explain": "Bad data creates rework (finding, reconciling and correcting errors) and leads to wrong decisions, failed campaigns and lost customers. Size on disk and licence models are not the issue, and the damage goes well beyond fines.",
+   "explain_vi": "Dữ liệu kém chất lượng gây tốn kém vì nhân viên phải mất công dò, đối chiếu và sửa lỗi lặp đi lặp lại, và quyết định dựa trên dữ liệu sai sẽ sai (gửi nhầm khách, dự báo lệch, mất khách hàng). Bản ghi bẩn không chiếm nhiều dung lượng hơn bản ghi sạch; chi phí cũng không đến từ cách tính phí bản quyền công cụ; và thiệt hại không chỉ nằm ở tiền phạt tuân thủ mà ở chính hoạt động hằng ngày.",
    "src": "slide 1 p.28"
   },
   {
    "id": "intro-025",
    "set": 5,
    "level": 1,
-   "q": "The Gartner warning quoted in the lecture says that a third of Fortune 100 organizations will experience:",
+   "q": "Under the 'Cost' objective, the lecture warns that large organizations can fall into an 'information crisis'. What root cause does it name?",
    "options": [
-    "a large data breach that exposes millions of their customer records to the public and to criminals",
-    "an information crisis due to their inability to value, govern and trust their enterprise information",
-    "a failed migration of their core business systems from on-premises servers to a public cloud",
-    "heavy regulatory fines for not complying with data protection laws such as GDPR and CCPA"
+    "Collecting too little data to feed their analytics and reports",
+    "Being unable to value, govern and trust their own information",
+    "Keeping their data on too many servers in different data centers",
+    "Running reports on hardware too old to handle the data volume"
    ],
    "answer": 1,
-   "explain": "Gartner predicted an 'information crisis' caused by the inability to effectively value, govern and trust enterprise information; the lecture uses it to motivate cost control.",
-   "explain_vi": "Gartner dự báo một 'khủng hoảng thông tin' do không định giá, quản trị và tin được thông tin của doanh nghiệp.",
+   "explain": "The warning blames the inability to value, govern and trust enterprise information, which is a governance problem, not a shortage of data or a hardware problem.",
+   "explain_vi": "Slide cảnh báo khủng hoảng thông tin xảy ra vì tổ chức không định giá được, không quản trị được và không tin được dữ liệu của chính mình — tức là vấn đề quản trị. Thiếu dữ liệu, dữ liệu nằm rải ở nhiều máy chủ hay phần cứng cũ là vấn đề khối lượng hoặc hạ tầng, không phải nguyên nhân slide nêu; tổ chức lớn thường thừa chứ không thiếu dữ liệu.",
    "src": "slide 1 p.27"
   },
   {
@@ -423,7 +423,7 @@
    "id": "intro-027",
    "set": 7,
    "level": 3,
-   "q": "AT&T's 2015 payout to the FCC, after call-center employees disclosed customers' personal information to third parties for financial gain, is the lecture's example of which risk?",
+   "q": "Call-center employees used their normal access to customer records to sell customers' personal information to third parties for their own gain. Which data risk named in the lecture is this?",
    "options": [
     "Misuse",
     "Theft",
@@ -431,8 +431,8 @@
     "Data loss"
    ],
    "answer": 0,
-   "explain": "Insiders with legitimate access used personal data for an unauthorized purpose, which the lecture classifies as misuse. Theft is the taking of data as a valuable product; corruption is wrong data driving decisions.",
-   "explain_vi": "Nhân viên có quyền truy cập lại dùng dữ liệu cá nhân sai mục đích, slide xếp vào lạm dụng (misuse).",
+   "explain": "People with legitimate access used personal data for an unauthorized purpose: that is misuse. Theft is data being taken because it is the product or a key source of value; corruption is drawing business conclusions from wrong data; data loss is not one of the lecture's three risks.",
+   "explain_vi": "Người trong nội bộ có quyền truy cập hợp lệ nhưng dùng dữ liệu cá nhân sai mục đích để trục lợi: đó là lạm dụng (misuse) — điểm mấu chốt là quyền truy cập hợp lệ bị dùng sai. Đánh cắp (theft) là dữ liệu bị lấy đi vì bản thân nó có giá trị. Hỏng dữ liệu (data corruption) là rút kết luận kinh doanh từ dữ liệu sai. Mất dữ liệu (data loss) không nằm trong ba rủi ro slide nêu.",
    "src": "slide 1 p.29"
   },
   {
@@ -951,16 +951,16 @@
    "id": "intro-060",
    "set": 10,
    "level": 1,
-   "q": "According to the lecture, which item of the Plan stage is 'most of the time overlooked'?",
+   "q": "Why does the data life cycle put Plan before Collect?",
    "options": [
-    "Data formats and standards",
-    "Budget",
-    "Policies for sharing and reuse",
-    "Collection methods"
+    "Because a regulator must approve a written plan before any data is collected",
+    "Because formats, methods, sharing rules and budget must be settled before data exists",
+    "Because planning can only begin after the first analysis results are known",
+    "Because the plan is generated automatically from the collected data's metadata"
    ],
    "answer": 1,
-   "explain": "The planning slide explicitly notes that the budget is most of the time overlooked.",
-   "explain_vi": "Slide Plan ghi rõ ngân sách thường bị bỏ quên.",
+   "explain": "The lecture says to consider data management before collecting data: what data, which methods, formats and standards, how it will be shared, and the budget. Choices made late, such as an unsuitable format, are costly to fix once the data exists.",
+   "explain_vi": "Bài giảng dặn: nghĩ về quản lý dữ liệu trước khi thu thập — thu dữ liệu gì, bằng phương pháp nào, định dạng và chuẩn nào, chia sẻ ra sao, ngân sách bao nhiêu. Để sau thì dữ liệu đã thu theo định dạng sai hay thiếu thông tin sẽ rất tốn để sửa. Không có quy định chung buộc cơ quan quản lý duyệt kế hoạch; kế hoạch phải có trước khi phân tích chứ không phải sau; và kế hoạch là tài liệu do con người soạn, không tự sinh ra từ metadata.",
    "src": "slide 1 p.48"
   },
   {
@@ -1159,16 +1159,16 @@
    "id": "intro-073",
    "set": 3,
    "level": 1,
-   "q": "The lecture concludes: 'Starting data governance is hard work; ______ is harder.'",
+   "q": "Besides people and written processes, which factor do the lecture's takeaways name as needed for data governance to succeed?",
    "options": [
-    "funding it",
-    "sustaining it",
-    "automating it",
-    "auditing it"
+    "Buying the most complete governance software suite available",
+    "Leadership support and broad-based consultation with stakeholders",
+    "Moving all of the organization's data to a single cloud provider",
+    "Letting the IT department define every data policy on its own"
    ],
    "answer": 1,
-   "explain": "The final takeaway: starting data governance is hard work; sustaining it is harder.",
-   "explain_vi": "Bắt đầu quản trị dữ liệu đã khó, duy trì còn khó hơn.",
+   "explain": "The takeaways list leadership support and broad-based consultation and representation. Software can help but will not fix broken processes; governance is about people across the business, not IT alone or a storage platform.",
+   "explain_vi": "Phần tổng kết nêu: cần lãnh đạo ủng hộ và tham vấn rộng rãi, có đại diện các bên liên quan. Phần mềm chỉ hỗ trợ, không sửa được quy trình hay tổ chức đang hỏng. Dồn dữ liệu về một nhà cung cấp đám mây là quyết định kỹ thuật, không trả lời câu hỏi ai được quyết định gì về dữ liệu. Để IT tự đặt mọi chính sách chính là kiểu tổ chức 'Undisciplined' với dự án do IT dẫn dắt.",
    "src": "slide 1 p.55"
   },
   {
@@ -1207,17 +1207,17 @@
    "id": "intro-076",
    "set": 6,
    "level": 1,
-   "q": "The lecture's IDC chart 'The Number of Interactions/Capita/Day' projects that by 2025 each connected person will have a digital interaction roughly once every:",
+   "q": "A company's clickstream logs grow by several petabytes a year, far more than a single server can store. Which V of big data does this mainly illustrate?",
    "options": [
-    "18 minutes",
-    "1.8 seconds",
-    "18 seconds",
-    "3 minutes"
+    "Velocity",
+    "Variety",
+    "Volume",
+    "Veracity"
    ],
    "answer": 2,
-   "explain": "The chart gives 4,909 interactions per person per day for 2025 (IDC, Data Age 2025), and the slide states it as one interaction every eighteen seconds (86,400 s / 4,909 ≈ 17.6 s).",
-   "explain_vi": "Biểu đồ IDC dự báo 4.909 tương tác số mỗi người mỗi ngày vào 2025, slide ghi là cứ 18 giây một lần (86.400 s / 4.909 ≈ 17,6 s).",
-   "src": "slide 1 p.11"
+   "explain": "Volume is about sheer size: data too large for one machine. Velocity is the speed of arrival and processing, Variety is the diversity of formats, and Veracity is trustworthiness.",
+   "explain_vi": "Volume (khối lượng) nói về độ lớn: dữ liệu nhiều đến mức một máy chủ không chứa nổi. Đề bài nhấn vào kích thước tăng theo năm, không nói phải xử lý trong vài giây (Velocity), không nói nhiều loại định dạng (Variety), cũng không nói dữ liệu đáng tin hay không (Veracity).",
+   "src": "slide 1 p.16"
   },
   {
    "id": "intro-077",
