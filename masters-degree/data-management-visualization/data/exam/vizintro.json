@@ -119,33 +119,33 @@
    "id": "vizintro-008",
    "set": 8,
    "level": 1,
-   "q": "Who defined visualization as \"the transformation of the symbolic into the geometric\"?",
+   "q": "McCormick et al. define visualization as 'the transformation of the symbolic into the geometric'. Which activity fits this definition best?",
    "options": [
-    "Tufte (1983)",
-    "McCormick et al. (1987)",
-    "Card, Mackinlay and Shneiderman (1999)",
-    "Bertin (1967)"
+    "Writing a paragraph that summarizes a table of monthly sales figures",
+    "Turning a column of sales figures into bars whose lengths match the values",
+    "Sorting a table of sales figures from the largest to the smallest",
+    "Saving the sales table in a compressed binary file format"
    ],
    "answer": 1,
-   "explain": "The phrase comes from the 1987 NSF report by McCormick, DeFanti and Brown. Bertin's definition is about the 'artificial memory', and Card et al. speak of 'amplifying cognition'.",
-   "explain_vi": "Câu \"biến cái ký hiệu thành cái hình học\" là của McCormick và cộng sự (1987).",
+   "explain": "Numbers are symbols; turning them into bar lengths maps each symbol to a geometric property that the eye can compare. Writing text, sorting and compressing keep the data symbolic.",
+   "explain_vi": "Đáp án đúng: con số là ký hiệu, đổi chúng thành chiều dài cột là chuyển ký hiệu sang thuộc tính hình học mà mắt so sánh được. Viết đoạn văn tóm tắt vẫn là ký hiệu (chữ). Sắp xếp bảng chỉ đổi thứ tự các con số. Nén file là chuyện lưu trữ, không tạo ra hình.",
    "src": "slide 6 p.4"
   },
   {
    "id": "vizintro-009",
    "set": 9,
    "level": 1,
-   "q": "In Anscombe's quartet, what is the common linear regression line of the four datasets?",
+   "q": "A company builds a dashboard of monthly revenue, costs and margin from its sales database to support management decisions. Which branch of visualization is this, in the lecture's terms?",
    "options": [
-    "y = 0.5 + 3x",
-    "y = 3 + 0.5x",
-    "y = 7.5 + 0.9x",
-    "y = 9 + 0.5x"
+    "Scientific visualization, since the figures are measured precisely",
+    "Data visualization: structured data shown to reveal trends for decisions",
+    "Information visualization of non-numerical data such as mind maps",
+    "None of them, since a dashboard is a report and not a visualization"
    ],
    "answer": 1,
-   "explain": "Each of the four datasets fits y = 3.00 + 0.500x with R squared about 0.67.",
-   "explain_vi": "Đường hồi quy chung của bốn tập Anscombe là y = 3 + 0.5x.",
-   "src": "slide 6 p.6"
+   "explain": "The lecture describes data visualization as representing structured data sets to uncover patterns, trends and insights for decision-making, with charts, graphs and dashboards as examples. Scientific visualization deals with physical phenomena and simulations; the dashboard's data are numeric tables, not mind-map-like abstract structures.",
+   "explain_vi": "Đáp án đúng: dữ liệu có cấu trúc (bảng doanh thu, chi phí) được vẽ thành dashboard để thấy xu hướng và ra quyết định đúng là định nghĩa data visualization của bài. Scientific visualization dành cho hiện tượng vật lý, mô phỏng có vị trí không gian sẵn, chứ không phải vì số đo chính xác. Phương án information visualization nói về dữ liệu phi số như mind map, không khớp bảng số này. Dashboard chính là một ví dụ của trực quan hoá.",
+   "src": "slide 6 p.10-12"
   },
   {
    "id": "vizintro-010",
@@ -407,17 +407,17 @@
    "id": "vizintro-026",
    "set": 6,
    "level": 1,
-   "q": "The lecture adapts a famous proverb: \"A picture is worth a thousand words, and a well-designed visualization is worth...\"",
+   "q": "Why can one well-designed chart convey more than a long table of the same numbers?",
    "options": [
-    "a thousand tables",
-    "a thousand numbers",
-    "a thousand queries",
-    "a thousand charts"
+    "A chart always shows each value with more decimal places than a table",
+    "The eye sees the pattern of many values at once; a table is read value by value",
+    "A chart removes the outliers, so only the typical values are left to read",
+    "A table cannot hold more than a few dozen numbers on one page"
    ],
    "answer": 1,
-   "explain": "The slide states that a well-designed visualization is worth a thousand numbers.",
-   "explain_vi": "Một hình trực quan tốt đáng giá một nghìn con số.",
-   "src": "slide 6 p.14"
+   "explain": "The lecture's slogan is that a well-designed visualization is worth a thousand numbers: visual perception grasps trends, clusters and outliers across all values in parallel, whereas a table must be scanned one number at a time. Charts are not more precise, and they should not hide outliers.",
+   "explain_vi": "Đáp án đúng: mắt nắm được hình dạng chung của rất nhiều giá trị cùng lúc (xu hướng, cụm, ngoại lai), còn bảng số phải đọc từng ô một. Biểu đồ không chính xác hơn bảng, đọc giá trị cụ thể thì bảng còn tốt hơn. Biểu đồ không được bỏ ngoại lai, chính nhờ vẽ ra mới thấy ngoại lai. Bảng chứa được rất nhiều số, vấn đề là đọc chậm.",
+   "src": "slide 6 p.3, p.14"
   },
   {
    "id": "vizintro-027",
@@ -471,17 +471,17 @@
    "id": "vizintro-030",
    "set": 10,
    "level": 1,
-   "q": "Which historical example in the lecture illustrates visualization used to record observations of the sky?",
+   "q": "Galileo's sketches of the Moon, drawn from what he saw through his telescope, are the lecture's example of 'record information'. What separates this function from 'support reasoning'?",
    "options": [
-    "Snow's map of cholera deaths",
-    "Nightingale's coxcomb diagram",
-    "Galileo's sketches of the Moon (1609)",
-    "Minard's flow map of Napoleon's march on Moscow"
+    "Recording uses colour, while reasoning graphics are always drawn in black and white",
+    "Recording is done only by hand, while reasoning graphics are always made by computer",
+    "Recording preserves what was observed; reasoning uses a graphic to form or test ideas",
+    "Recording is meant for the public, while reasoning graphics are kept secret"
    ],
    "answer": 2,
-   "explain": "Galileo's 1609 drawings of the Moon's phases record what he observed through his telescope. The other three are analytical or communicative graphics.",
-   "explain_vi": "Phác hoạ Mặt Trăng của Galileo (1609) là ví dụ ghi lại quan sát.",
-   "src": "slide 6 p.18"
+   "explain": "A record keeps an observation so that it is not lost (sketches, photographs, seismographs). Support reasoning uses the graphic as a tool for analysis: developing and assessing hypotheses, exploring patterns. The difference is the purpose, not the medium or colour.",
+   "explain_vi": "Đáp án đúng: ghi lại là giữ nguyên điều đã quan sát để khỏi mất (phác hoạ Mặt Trăng, ảnh chụp, địa chấn đồ); hỗ trợ suy luận là dùng hình làm công cụ để đặt và kiểm giả thuyết, tìm mẫu hình. Khác nhau ở mục đích, không phải ở màu sắc, cách vẽ tay hay máy, hay việc giữ bí mật.",
+   "src": "slide 6 p.15, p.18, p.34"
   },
   {
    "id": "vizintro-031",
@@ -503,32 +503,32 @@
    "id": "vizintro-032",
    "set": 2,
    "level": 1,
-   "q": "Joseph Priestley's 1765 chart is known as an early example of what?",
+   "q": "Priestley's 1765 chart draws each person as a horizontal bar on a common time axis. What do the start, the end and the length of a bar encode?",
    "options": [
-    "The first thematic map of a disease outbreak in a city",
-    "The first pie chart of a nation's economic data",
-    "A timeline using individual bars for people's life spans",
-    "The first scatterplot relating two measured variables"
+    "Birth year, year of death and how important the person was",
+    "Birth year, year of death and the country the person came from",
+    "Year of birth, year of death and the length of the life span",
+    "Rank, number of works and the person's reputation"
    ],
    "answer": 2,
-   "explain": "Priestley's Chart of Biography drew each person's life span as a horizontal bar on a time axis, an early timeline chart.",
-   "explain_vi": "Biểu đồ của Priestley (1765) là dòng thời gian dùng thanh ngang cho tuổi đời từng người.",
+   "explain": "On a shared year axis, the left end of a bar is the birth year, the right end the year of death, and therefore the bar's length is the life span. Lining bars up on one axis lets readers see who lived at the same time.",
+   "explain_vi": "Đáp án đúng: trên một trục năm chung, đầu trái thanh là năm sinh, đầu phải là năm mất, nên độ dài thanh là tuổi thọ; xếp các thanh trên cùng trục thì thấy ngay ai sống cùng thời với ai. Độ dài thanh do hai đầu quyết định nên không thể mã hoá thêm tầm quan trọng hay danh tiếng. Quốc gia là dữ liệu phân loại, không phải thứ độ dài thanh thể hiện.",
    "src": "slide 6 p.32"
   },
   {
    "id": "vizintro-033",
    "set": 3,
    "level": 1,
-   "q": "William Playfair is credited with inventing which chart types in 1786?",
+   "q": "Playfair's charts of imports, exports and national debt place time on the x-axis and money on the y-axis. Why was this an important step compared with maps?",
    "options": [
-    "The line, area and bar chart of economic data",
-    "The pie chart and the scatterplot",
-    "The box plot and the histogram",
-    "The treemap and the node-link diagram of networks"
+    "Position was used for abstract quantities instead of places on the ground",
+    "The charts showed real geographic coordinates more accurately than maps",
+    "The charts were the first to use colour to show a category",
+    "Position was used only for decoration, while the values were printed as text"
    ],
    "answer": 0,
-   "explain": "In The Commercial and Political Atlas (1786) Playfair introduced line, area and bar charts; the pie chart followed in 1801.",
-   "explain_vi": "Playfair (1786) phát minh biểu đồ đường, miền và cột cho dữ liệu kinh tế; biểu đồ tròn năm 1801.",
+   "explain": "On a map, x and y are physical locations. Playfair used the two positional axes for non-spatial quantities (years and amounts of money), which is the basis of statistical graphics such as line, area and bar charts.",
+   "explain_vi": "Đáp án đúng: trên bản đồ, x và y là vị trí thật trên mặt đất; Playfair dùng hai trục vị trí cho đại lượng trừu tượng (năm và số tiền), đặt nền cho biểu đồ đường, miền, cột. Biểu đồ của ông không chứa toạ độ địa lý. Màu không phải điểm mới then chốt. Vị trí ở đây mang chính giá trị dữ liệu chứ không để trang trí.",
    "src": "slide 6 p.33"
   },
   {
@@ -567,17 +567,17 @@
    "id": "vizintro-036",
    "set": 6,
    "level": 1,
-   "q": "According to the lecture's example, John Snow's map of the 1854 cholera outbreak supported which hypothesis about its cause?",
+   "q": "Snow drew one mark for each cholera death at its house on the street map. Why does this show his point better than shading each district by its total deaths?",
    "options": [
-    "The water pump on Broad Street",
-    "Polluted air (miasma) near the river",
-    "Rats arriving on ships in the port",
-    "Infected food sold in local markets"
+    "District totals would hide that the deaths cluster around one point, the pump",
+    "Shading by district would need more colours than a printed map can hold",
+    "Individual marks give a more exact total number of deaths for the whole city",
+    "District shading can only be used for data that has no geographic location"
    ],
    "answer": 0,
-   "explain": "Deaths clustered around the Broad Street pump, supporting the hypothesis that contaminated water from it spread cholera. Snow had proposed water-borne transmission in 1849; the map, presented in December 1854, illustrated and argued for it rather than first suggesting it.",
-   "explain_vi": "Ca tử vong dồn quanh vòi nước phố Broad, củng cố giả thuyết nước bẩn lây dịch tả. Snow đưa ra giả thuyết lây qua nước từ 1849; bản đồ trình tháng 12/1854 để thuyết phục, không phải để nảy ra giả thuyết.",
-   "src": "slide 6 p.21"
+   "explain": "The cause was a single location. Aggregating to districts spreads the cluster over district areas and can split it across boundaries; individual marks keep the exact positions, so the concentration around the Broad Street pump becomes visible.",
+   "explain_vi": "Đáp án đúng: nguyên nhân nằm ở một điểm (cái giếng), nếu gộp theo quận thì cụm ca tử vong bị dàn đều trên cả diện tích quận, thậm chí bị cắt đôi qua ranh giới quận, nên không thấy nó dồn quanh giếng. Số màu không phải vấn đề. Tổng số ca của cả thành phố như nhau ở hai cách vẽ. Tô màu theo quận chính là cách vẽ dữ liệu có vị trí địa lý, nên phương án cuối sai.",
+   "src": "slide 6 p.20-21"
   },
   {
    "id": "vizintro-037",
@@ -631,17 +631,17 @@
    "id": "vizintro-040",
    "set": 10,
    "level": 1,
-   "q": "What physical cause of the 1986 Space Shuttle Challenger disaster is presented in the lecture?",
+   "q": "An epidemiologist suspects that cases of a disease are linked to one water source and plots each case against its distance from that source to check. Which use of visualization is this?",
    "options": [
-    "Rubber O-rings had problems at cold temperatures",
-    "Foam insulation striking the wing",
-    "A fuel leak in the external tank caused by high temperatures",
-    "A software bug in the guidance computer"
+    "Supporting reasoning by developing and assessing a hypothesis",
+    "Recording information so that the cases are kept for archives",
+    "Conveying a known result to persuade the general public",
+    "Decorating a report so that it attracts more readers"
    ],
    "answer": 0,
-   "explain": "The O-ring seals on the solid rocket boosters lost resiliency in the cold, which caused the failure about 73 seconds after launch.",
-   "explain_vi": "Nguyên nhân: gioăng cao su O-ring hoạt động kém khi trời lạnh.",
-   "src": "slide 6 p.23"
+   "explain": "Under 'analyze data to support reasoning', the lecture lists developing and assessing hypotheses. Here the plot is drawn to test a specific suspicion, not to store data or to persuade an audience.",
+   "explain_vi": "Đáp án đúng: vẽ để kiểm một giả thuyết cụ thể (bệnh liên quan tới nguồn nước) thuộc chức năng hỗ trợ suy luận, mục lập và kiểm giả thuyết. Ghi lại là lưu giữ quan sát, không nhằm kiểm điều gì. Truyền đạt là trình bày kết quả đã biết cho người khác. Trang trí không phải một chức năng của trực quan hoá.",
+   "src": "slide 6 p.20, p.34"
   },
   {
    "id": "vizintro-041",
@@ -695,16 +695,16 @@
    "id": "vizintro-044",
    "set": 4,
    "level": 1,
-   "q": "Florence Nightingale's coxcomb (polar area) diagram showed that most soldiers in the Crimean War died from what?",
+   "q": "In Nightingale's coxcomb (polar area) diagram, each month is a wedge, and the parts of a wedge are coloured blue, red or black. What does the colour encode?",
    "options": [
-    "Food shortage",
-    "Wounds received in battle",
-    "Disease",
-    "Cold weather exposure"
+    "The month in which the deaths were recorded by the army",
+    "The number of soldiers who died during that month",
+    "The cause of death: disease, wounds or other causes",
+    "The hospital where the soldiers were treated"
    ],
    "answer": 2,
-   "explain": "The large blue wedges for deaths from preventable disease dwarfed those for battle wounds, supporting sanitary reform.",
-   "explain_vi": "Biểu đồ của Nightingale cho thấy phần lớn binh sĩ chết vì bệnh tật chứ không phải vết thương.",
+   "explain": "Angle position around the centre gives the month, the area of each segment gives the number of deaths, and hue separates the causes (preventable disease, battle wounds, other). Hue suits this nominal attribute, and the large blue areas show that disease killed far more soldiers than wounds.",
+   "explain_vi": "Đáp án đúng: màu tách nguyên nhân tử vong (bệnh, vết thương, nguyên nhân khác), một thuộc tính danh nghĩa nên hợp với kênh màu sắc. Tháng được mã hoá bằng vị trí góc quanh tâm. Số người chết được mã hoá bằng diện tích từng múi. Biểu đồ không có dữ liệu bệnh viện.",
    "src": "slide 6 p.27"
   },
   {
@@ -743,33 +743,33 @@
    "id": "vizintro-047",
    "set": 7,
    "level": 1,
-   "q": "Minard's 1869 graphic depicts which historical event?",
+   "q": "Why is it possible for very different datasets to share the same mean, variance, correlation and regression line?",
    "options": [
-    "British army deaths in the Crimean War",
-    "The spread of cholera in London",
-    "The trade balance between England and Denmark over the 18th century",
-    "Napoleon's march on Moscow and retreat (1812-1813)"
+    "Because these statistics are rounded, so small differences disappear",
+    "Because the datasets must have been generated from the same points",
+    "Because statistics are computed only from the largest values",
+    "Because many different point sets map to the same few summary numbers"
    ],
    "answer": 3,
-   "explain": "Minard's flow map shows the size of Napoleon's army on its march to Moscow and back.",
-   "explain_vi": "Đồ hoạ của Minard (1869) mô tả cuộc hành quân của Napoleon tới Moscow và rút lui.",
-   "src": "slide 6 p.28"
+   "explain": "A handful of summary numbers cannot pin down the positions of all points: infinitely many configurations share them. This is why Anscombe's quartet and the Datasaurus datasets can look completely different while their statistics match.",
+   "explain_vi": "Đáp án đúng: mỗi số tóm tắt nén cả tập điểm thành một con số, mà có vô số cách xếp điểm cho ra cùng mấy con số ấy, nên số giống nhau không có nghĩa dữ liệu giống nhau (Anscombe, Datasaurus). Không phải do làm tròn: các bộ này trùng số tới hai chữ số thập phân dù hình khác hẳn. Các bộ dữ liệu khác điểm nhau thật. Thống kê dùng mọi điểm, không chỉ điểm lớn nhất.",
+   "src": "slide 6 p.6-9"
   },
   {
    "id": "vizintro-048",
    "set": 8,
    "level": 1,
-   "q": "Herbert Simon observed that \"a wealth of information creates a poverty of ___.\"",
+   "q": "A dashboard shows 40 charts of equal size and emphasis. In the light of Simon's 'poverty of attention', what is the main risk?",
    "options": [
-    "storage",
-    "attention",
-    "memory",
-    "computation"
+    "The data behind the charts become less accurate as charts are added",
+    "Viewers' limited attention is spread thin and the key signal is missed",
+    "The charts take up too much disk space on the reporting server",
+    "Viewers will read every single chart far too carefully and slowly"
    ],
    "answer": 1,
-   "explain": "Simon noted that information consumes the attention of its recipients, so abundant information makes attention scarce. Visualization helps allocate attention efficiently.",
-   "explain_vi": "Herbert Simon: thừa thông tin sinh ra thiếu sự chú ý.",
-   "src": "slide 6 p.48"
+   "explain": "Simon argued that information consumes the attention of its recipients, so abundant information creates a scarcity of attention. A design that gives everything equal weight leaves the viewer to allocate attention alone; good visualization directs it to what matters.",
+   "explain_vi": "Đáp án đúng: thông tin tiêu thụ sự chú ý của người nhận, 40 hình nặng như nhau khiến sự chú ý vốn có hạn bị chia mỏng và tín hiệu quan trọng bị bỏ sót. Số lượng hình không làm dữ liệu kém chính xác. Dung lượng lưu trữ không phải vấn đề của người xem. Người xem không đọc kỹ hơn khi bị ngợp, mà đọc lướt hơn.",
+   "src": "slide 6 p.48-49"
   },
   {
    "id": "vizintro-049",
@@ -871,16 +871,16 @@
    "id": "vizintro-055",
    "set": 5,
    "level": 1,
-   "q": "Hal Varian (2009) predicted that which ability would be a hugely important skill in the coming decades?",
+   "q": "An analyst builds an accurate model, but managers do not act on it because the results are delivered as raw output tables. Which part of data literacy is missing?",
    "options": [
-    "Designing new hardware for large-scale data storage",
-    "Writing low-level code for relational database engines and query optimizers",
-    "Understanding, processing, visualizing and communicating data",
-    "Memorizing large statistical tables for quick lookup"
+    "Collecting more data before building the next model",
+    "Processing the data with a faster database",
+    "Visualizing and communicating the results to others",
+    "Memorizing the model's coefficients"
    ],
    "answer": 2,
-   "explain": "Varian, Google's chief economist, said the ability to take data, understand it, process it, extract value, visualize and communicate it would be hugely important. The lecture calls this data literacy.",
-   "explain_vi": "Hal Varian: kỹ năng hiểu, xử lý, khai thác, trực quan hoá và truyền đạt dữ liệu sẽ cực kỳ quan trọng.",
+   "explain": "The lecture's notion of data literacy (after Varian) is the whole chain: understand data, process it, extract value, visualize it and communicate it. The analyst has done the first steps; the missing link is turning the result into something decision-makers can see and understand.",
+   "explain_vi": "Đáp án đúng: data literacy là cả chuỗi hiểu, xử lý, rút giá trị, trực quan hoá và truyền đạt dữ liệu; mô hình đã đúng nhưng kết quả không tới được người ra quyết định vì thiếu khâu vẽ và truyền đạt. Thu thêm dữ liệu hay dùng cơ sở dữ liệu nhanh hơn không giúp quản lý hiểu kết quả. Thuộc lòng hệ số không phải kỹ năng nào trong chuỗi đó.",
    "src": "slide 6 p.47"
   },
   {
@@ -951,65 +951,65 @@
    "id": "vizintro-060",
    "set": 10,
    "level": 1,
-   "q": "According to the lecture, roughly what share of the brain's cortex is dedicated to visual processing?",
+   "q": "A chart lets viewers see the overall pattern of the data almost instantly. Which task still needs slow, focused reading?",
    "options": [
-    "About 5%",
-    "About 30%",
-    "About 60%",
-    "About 90%"
+    "Noticing that one bar is much taller than all the others",
+    "Reading the exact value of one particular data point",
+    "Seeing that a line rises steadily over time",
+    "Spotting a single red point among many grey points"
    ],
    "answer": 1,
-   "explain": "The lecture quotes the common estimate that about 30% of the cortex is devoted to vision, which is why patterns, trends and outliers are spotted so quickly. It is a rough, often-cited figure, not an exact measurement (Van Essen's human cortical map gives about 27%).",
-   "explain_vi": "Slide nêu khoảng 30% vỏ não dành cho xử lý thị giác (con số ước lượng hay được trích), nên ta thấy mẫu và điểm ngoại lai rất nhanh.",
+   "explain": "Visual perception grasps gist, trends and outliers very quickly, which is why visualization helps. Reading a precise value requires locating the mark, following it to an axis and interpolating; that is slow and error-prone, and a table or label does it better.",
+   "explain_vi": "Đáp án đúng: đọc giá trị chính xác của một điểm phải dò tới trục rồi nội suy, chậm và dễ sai; việc này bảng số hay nhãn làm tốt hơn. Ba phương án còn lại là nắm mẫu hình chung: thấy cột cao vượt hẳn, thấy đường đi lên, thấy điểm đỏ giữa nền xám. Đó là những việc mắt làm gần như tức thì, nên chúng không phải đáp án.",
    "src": "slide 6 p.3"
   },
   {
    "id": "vizintro-061",
    "set": 1,
    "level": 1,
-   "q": "Edward Tufte is best known in visualization for which contribution?",
+   "q": "Tufte's data-ink ratio is the share of a graphic's ink that shows data. Which change raises it?",
    "options": [
-    "Principles of graphical excellence, such as the data-ink ratio",
-    "The APT system that automatically designs charts from data types",
-    "Inventing the line, area and bar charts of economic data",
-    "The Semiology of Graphics and its seven visual variables"
+    "Removing heavy gridlines, 3D effects and background fills",
+    "Adding a decorative photograph behind the bars of the chart",
+    "Giving every bar a thick drop shadow to add depth",
+    "Repeating the full legend under each of the panels"
    ],
    "answer": 0,
-   "explain": "Tufte wrote The Visual Display of Quantitative Information (1983): graphical excellence (quoted in the Graphical Perception lecture) and the data-ink ratio (Principles of figure design lecture). Bertin wrote the Semiology; Mackinlay built APT; Playfair invented line, bar and pie charts.",
-   "explain_vi": "Tufte nổi tiếng với các nguyên tắc 'graphical excellence', tỉ lệ data-ink.",
+   "explain": "Data-ink is ink that encodes data; ink that can be erased without losing information (heavy grids, 3D effects, shading, redundant legends) lowers the ratio. Removing it raises the ratio, while decoration and repetition lower it.",
+   "explain_vi": "Đáp án đúng: bỏ lưới đậm, hiệu ứng 3D, nền tô màu là bỏ phần mực không mang dữ liệu, nên tỉ lệ mực dữ liệu tăng. Ảnh trang trí, bóng đổ và chú giải lặp lại đều thêm mực không mang dữ liệu, làm tỉ lệ giảm.",
    "src": "slide 8 p.6; slide 11 p.74; std: Tufte, The Visual Display of Quantitative Information (1983)"
   },
   {
    "id": "vizintro-062",
    "set": 2,
    "level": 1,
-   "q": "Jacques Bertin's influential 1967 book on graphics is titled what?",
+   "q": "Bertin describes visualization as finding 'the artificial memory' that best supports perception. What does a graphic do as an artificial memory?",
    "options": [
-    "Envisioning Information",
-    "Semiology of Graphics",
-    "The Elements of Graphing Data",
-    "The Grammar of Graphics"
+    "It makes the viewer memorize every value shown for later recall",
+    "It keeps values outside the head, so they are compared, not remembered",
+    "It deletes the data that the viewer no longer needs to see",
+    "It replaces the database in which the values are stored"
    ],
    "answer": 1,
-   "explain": "Bertin published Sémiologie graphique (Semiology of Graphics) in 1967. The Grammar of Graphics is by Wilkinson, Envisioning Information by Tufte, Elements of Graphing Data by Cleveland.",
-   "explain_vi": "Sách của Bertin năm 1967: Semiology of Graphics (Sémiologie graphique).",
+   "explain": "Working memory holds only a few items. A graphic keeps all the values visible on the page, so the viewer can look back and compare them instead of remembering them; the design should fit how perception reads such an external memory.",
+   "explain_vi": "Đáp án đúng: trí nhớ làm việc chỉ giữ được vài thứ, hình giữ mọi giá trị trên giấy để người xem nhìn lại và so sánh thay vì phải nhớ. Hình không bắt người xem học thuộc, cũng không xoá dữ liệu. Hình là một cách trình bày, không thay chỗ cơ sở dữ liệu lưu trữ.",
    "src": "slide 6 p.4"
   },
   {
    "id": "vizintro-063",
    "set": 3,
    "level": 1,
-   "q": "The Space Shuttle Challenger broke apart roughly how long after launch?",
+   "q": "Before the Challenger launch, managers compared only the flights that had O-ring damage and saw no clear link with temperature. Why was this comparison misleading?",
    "options": [
-    "About 7 seconds",
-    "About 73 seconds",
-    "About 7 minutes",
-    "About 73 minutes"
+    "Damaged flights are too few to be plotted on any kind of chart",
+    "Leaving out undamaged flights hid that they were all warm launches",
+    "Temperature and damage cannot be compared on one single chart",
+    "Flights with damage should have been shown as a pie chart"
    ],
    "answer": 1,
-   "explain": "Challenger broke apart approximately 73 seconds after launch on 28 January 1986.",
-   "explain_vi": "Tàu Challenger vỡ khoảng 73 giây sau khi phóng.",
-   "src": "slide 6 p.22"
+   "explain": "Among damaged flights alone, damage occurs at both cool and warm temperatures, so no pattern appears. Adding the flights without damage shows that they were all at warmer temperatures, while every cold launch had damage. Selecting only the cases with the outcome removes the evidence.",
+   "explain_vi": "Đáp án đúng: chỉ xét các lần có hư hại thì hư hại xuất hiện ở cả nhiệt độ thấp lẫn cao nên không thấy quy luật; thêm các lần không hư hại mới thấy chúng đều ở ngày ấm, còn ngày lạnh nào cũng hư. Chỉ chọn các ca có kết cục là tự xoá mất bằng chứng. Ít điểm vẫn vẽ được. Đặt nhiệt độ cạnh hư hại trên một biểu đồ phân tán chính là cách đúng. Pie chart không cho thấy quan hệ giữa hai biến số.",
+   "src": "slide 6 p.24-25"
   },
   {
    "id": "vizintro-064",
@@ -1047,49 +1047,49 @@
    "id": "vizintro-066",
    "set": 6,
    "level": 2,
-   "q": "In Anscombe's quartet, the standard deviation of x is about 3.32 in every dataset. What is the shared mean of x?",
+   "q": "In one of Anscombe's datasets, ten points have x = 8 and one point has x = 19. If the point at x = 19 is removed, what happens to the least-squares slope?",
    "options": [
-    "3.0",
-    "7.5",
-    "9.0",
-    "11.0"
+    "It stays at 0.5, the slope of the full dataset",
+    "It doubles, because the remaining points are closer together",
+    "It cannot be estimated, since every remaining x is equal",
+    "It becomes negative, because the trend reverses"
    ],
    "answer": 2,
-   "explain": "Mean x = 9.0 and mean y = 7.5 for all four datasets; the variance of x is 11, so sd is about 3.317.",
-   "explain_vi": "Trung bình x bằng 9.0 trong cả bốn tập.",
-   "src": "slide 6 p.6"
+   "explain": "The slope is Σ(x - x̄)(y - ȳ) / Σ(x - x̄)². With all remaining x equal to 8, the denominator is 0, so no line can be fitted. The whole apparent relationship came from the single high-leverage point.",
+   "explain_vi": "Đáp án đúng: độ dốc bằng Σ(x − x̄)(y − ȳ) / Σ(x − x̄)²; bỏ điểm x = 19 thì mọi x còn lại đều bằng 8, mẫu số bằng 0, không ước lượng được độ dốc. Cả quan hệ tuyến tính bề ngoài do đúng một điểm đòn bẩy tạo ra. Vì vậy độ dốc không thể giữ 0,5, không thể gấp đôi hay đổi dấu.",
+   "src": "slide 6 p.6-7"
   },
   {
    "id": "vizintro-067",
    "set": 7,
    "level": 1,
-   "q": "Which person is described in the lecture as the founder of graphical methods of statistics?",
+   "q": "Playfair's chart of England's trade shades the area between the import line and the export line. What does the shaded area let readers see directly?",
    "options": [
-    "John Snow",
-    "Joseph Priestley",
-    "William Playfair",
-    "Charles Minard"
+    "The total of imports and exports added together",
+    "The number of ships used each year",
+    "The trade balance and the years when it changed sign",
+    "The average price of the goods traded"
    ],
    "answer": 2,
-   "explain": "Playfair invented line, area and bar charts (1786) and the pie chart (1801), and is called the founder of graphical methods of statistics.",
-   "explain_vi": "William Playfair được xem là người sáng lập phương pháp đồ hoạ trong thống kê.",
-   "src": "slide 6 p.33"
+   "explain": "The gap between the two lines is exports minus imports. Shading it turns the difference into a visible band whose width is the size of the surplus or deficit; where the lines cross, the balance changes sign.",
+   "explain_vi": "Đáp án đúng: khoảng giữa hai đường là xuất trừ nhập, tô màu khoảng đó biến hiệu số thành một dải nhìn thấy được: dải rộng là thặng dư hay thâm hụt lớn, chỗ hai đường cắt nhau là lúc cán cân đổi chiều. Tổng nhập cộng xuất không phải khoảng cách giữa hai đường. Biểu đồ không có dữ liệu số tàu hay giá hàng.",
+   "src": "slide 6 p.33; slide 7 p.30"
   },
   {
    "id": "vizintro-068",
    "set": 8,
    "level": 2,
-   "q": "Tufte praises Minard's map because a single two-dimensional graphic shows how many variables (army size, two-dimensional location, direction, temperature and dates)?",
+   "q": "In Minard's map, the advance (tan) and the retreat (black) follow nearly the same route. What does comparing the two band widths at the same place show?",
    "options": [
-    "Two",
-    "Four",
-    "Six",
-    "Eight"
+    "How fast the army was marching when it passed that place",
+    "The temperature at that place when the army marched out",
+    "How many soldiers were lost between the outbound and return passes",
+    "The latitude of that place, read from the thickness of the band"
    ],
    "answer": 2,
-   "explain": "Tufte counts six variables: size of the army, its location in two dimensions (latitude and longitude), direction of movement, temperature and dates.",
-   "explain_vi": "Bản đồ của Minard thể hiện sáu biến trong một hình hai chiều.",
-   "src": "slide 6 p.28"
+   "explain": "Band width encodes army size. At the same location, the difference between the outbound and the return width is the number of soldiers lost in between. Speed is not encoded, temperature is in the lower chart, and latitude is the y position.",
+   "explain_vi": "Đáp án đúng: độ rộng dải là quân số, nên ở cùng một chỗ, hiệu giữa độ rộng dải đi và dải về là số quân mất trong khoảng giữa hai lần đi qua. Tốc độ hành quân không được mã hoá. Nhiệt độ nằm ở biểu đồ phía dưới, đi theo đường rút lui. Vĩ độ là vị trí dọc của dải, không phải độ rộng.",
+   "src": "slide 6 p.29-31"
   },
   {
    "id": "vizintro-069",
@@ -1111,17 +1111,17 @@
    "id": "vizintro-070",
    "set": 10,
    "level": 2,
-   "q": "The lecture's definition of data visualization uses which source?",
+   "q": "Card, Mackinlay and Shneiderman speak of computer-supported, interactive visual representations that amplify cognition. What does interactivity add?",
    "options": [
-    "McCormick et al. (1987)",
-    "Bertin (1967)",
-    "Anscombe (1973)",
-    "Schroeder et al. (2002)"
+    "It guarantees that every conclusion drawn from the chart is correct",
+    "It removes the need to choose any visual encoding for the data",
+    "It makes a chart readable without the user having to look at it",
+    "It lets users filter, zoom and change views as new questions arise"
    ],
    "answer": 3,
-   "explain": "The data visualization slide cites Schroeder et al. 2002 (spelled 'Shroeder' on the slide) for the definition of an interdisciplinary field dealing with the graphic representation of data. McCormick et al. 1987 and Bertin 1967 are cited for other definitions on p.4.",
-   "explain_vi": "Định nghĩa data visualization trong slide trích Schroeder và cộng sự (2002).",
-   "src": "slide 6 p.10"
+   "explain": "A static chart answers the questions its designer anticipated. Interaction lets the user change the view (filter, zoom, re-encode, drill down) in response to what they have just seen, which extends what a single picture can support.",
+   "explain_vi": "Đáp án đúng: hình tĩnh chỉ trả lời những câu người vẽ đã tính trước; tương tác cho người dùng lọc, phóng to, đổi cách nhìn theo câu hỏi vừa nảy ra. Tương tác không bảo đảm kết luận đúng. Vẫn phải chọn cách mã hoá. Không có hình nào đọc được mà không cần nhìn.",
+   "src": "slide 6 p.4"
   },
   {
    "id": "vizintro-071",
@@ -1191,17 +1191,17 @@
    "id": "vizintro-075",
    "set": 5,
    "level": 1,
-   "q": "Which Anscombe dataset looks like a typical noisy linear relationship that the regression describes well?",
+   "q": "When are a correlation coefficient and a fitted line an adequate summary of a scatterplot, as in the first of Anscombe's datasets?",
    "options": [
-    "Dataset I",
-    "Dataset II",
-    "Dataset III",
-    "Dataset IV"
+    "When points scatter evenly around a straight line, with no curve or outlier",
+    "Whenever the correlation coefficient r is larger than about 0.8",
+    "Whenever the dataset has at least eleven points, as Anscombe's do",
+    "When a single point lies far away from all the other points in the plot"
    ],
    "answer": 0,
-   "explain": "Dataset I is a scatter around a straight line, the case where the linear model is appropriate. II is curved, III has an outlier, IV has one leverage point.",
-   "explain_vi": "Tập I là quan hệ tuyến tính có nhiễu, phù hợp với hồi quy tuyến tính.",
-   "src": "slide 6 p.7"
+   "explain": "r and the least-squares line describe a linear relationship with roughly even scatter. If the data curve, contain an outlier or depend on one high-leverage point, the same numbers misdescribe them. r = 0.82 holds in all four of Anscombe's sets, so the value of r alone does not tell you.",
+   "explain_vi": "Đáp án đúng: r và đường hồi quy chỉ mô tả tốt khi các điểm rải đều quanh một đường thẳng, không cong, không có điểm kéo lệch. Cả bốn bộ Anscombe đều có r ≈ 0,82, nên r cao không bảo đảm gì. Số điểm không quyết định điều này. Một điểm nằm xa hẳn chính là trường hợp làm đường hồi quy sai lệch.",
+   "src": "slide 6 p.6-8"
   },
   {
    "id": "vizintro-076",

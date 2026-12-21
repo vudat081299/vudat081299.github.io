@@ -87,16 +87,16 @@
    "id": "integ-006",
    "set": 5,
    "level": 1,
-   "q": "According to the lecture, roughly what share of a BI (data integration / data warehouse) project is the reliable ETL process?",
+   "q": "In an ETL process, which step performs calculations on the extracted data, such as converting currencies or computing derived totals?",
    "options": [
-    "10-20%",
-    "30-40%",
-    "90-100%",
-    "70-80%"
+    "Extract",
+    "Load",
+    "Refresh",
+    "Transform"
    ],
    "answer": 3,
-   "explain": "The slide states that 70-80% of a BI/DI/DW project is a reliable ETL process.",
-   "explain_vi": "ETL chiếm 70-80% công sức dự án BI.",
+   "explain": "Extract gets the data from the source systems, Transform performs calculations and conversions on it, and Load writes the result into the target store. Refresh is a later re-run of the process, not a step of it.",
+   "explain_vi": "Đáp án Transform: bước biến đổi là nơi tính toán trên dữ liệu (đổi tiền tệ, tính cột dẫn xuất, chuẩn hoá mã). Extract chỉ lấy dữ liệu ra khỏi hệ thống nguồn; Load chỉ ghi kết quả vào kho đích; Refresh là chạy lại cả quy trình định kỳ chứ không phải một bước trong E-T-L.",
    "src": "slide 4 p.10"
   },
   {
@@ -231,16 +231,16 @@
    "id": "integ-015",
    "set": 6,
    "level": 1,
-   "q": "In the lecture's wrapper example, a book listing marked up in HTML with bold and italic tags is turned into a structured record with title, author, publisher and year elements. What is the target format?",
+   "q": "A wrapper turns a book listing marked up with HTML presentation tags (bold, italic) into elements named title, author, publisher and year. What does this conversion achieve?",
    "options": [
-    "XML",
-    "CSV",
-    "JSON",
-    "SQL INSERT statements"
+    "It swaps formatting tags for tags naming each field, so the mediator can query it",
+    "It compresses the page so that it reaches the mediator faster over the network",
+    "It stores a full copy of the source data in a central warehouse for analysis",
+    "It encrypts the data before it leaves the source system, so it stays private"
    ],
    "answer": 0,
-   "explain": "The wrapper example converts HTML formatting into XML elements such as book, title, author, publisher and year.",
-   "explain_vi": "Ví dụ wrapper chuyển HTML sang XML.",
+   "explain": "HTML tags only say how text looks (bold, italic); the wrapper turns them into tags that say what each value means (title, author, year). That structured form is what the mediator needs to answer queries over the mediated schema.",
+   "explain_vi": "Đáp án đúng: wrapper đổi thẻ trình bày (in đậm, in nghiêng chỉ nói chữ trông thế nào) thành thẻ mang nghĩa (title, author, year), nhờ vậy mediator truy vấn được từng trường. Wrapper không nén dữ liệu, không chép dữ liệu vào kho trung tâm (đó là cách tiếp cận data warehouse), và không mã hoá dữ liệu.",
    "src": "slide 4 p.19"
   },
   {
@@ -1831,33 +1831,33 @@
    "id": "integ-115",
    "set": 2,
    "level": 1,
-   "q": "Which two pre-processing tools does the lecturer call more user-friendly?",
+   "q": "When is cleaning data with Python libraries a better choice than an interactive tool such as OpenRefine?",
    "options": [
-    "OpenRefine and Trifacta Wrangler",
-    "Pandas and NumPy",
-    "Apache NiFi and Apache Hadoop",
-    "Tableau and Power BI"
+    "When you need fine control and a reusable script for every cleaning step",
+    "When you want to fix a few values by clicking, without writing code",
+    "When you want to skip cleaning and analyse the raw data directly",
+    "When nobody on the team is able to read or write any program code"
    ],
    "answer": 0,
-   "explain": "The slide recommends OpenRefine and Trifacta Wrangler as user-friendly; Python libraries give more control.",
-   "explain_vi": "OpenRefine và Trifacta Wrangler thân thiện hơn.",
+   "explain": "The lecture contrasts the tools: OpenRefine and Trifacta Wrangler are more user-friendly, while Python libraries give more control. A script can also be re-run on the next batch of data.",
+   "explain_vi": "Đáp án đúng: thư viện Python cho quyền kiểm soát từng bước và để lại một script chạy lại được cho lô dữ liệu sau. Sửa vài giá trị bằng cách bấm chuột, không viết code, là thế mạnh của công cụ tương tác như OpenRefine. Bỏ qua bước làm sạch không phải lựa chọn nào cả. Nhóm không ai viết được code thì càng nên dùng công cụ giao diện.",
    "src": "slide 4 p.55"
   },
   {
    "id": "integ-116",
    "set": 7,
    "level": 1,
-   "q": "Which statement about OpenRefine is made in the lecture?",
+   "q": "A customer name stored as 'Nguyễn' shows up as 'Nguyá»…n' after a file is imported. What is the most likely cause?",
    "options": [
-    "It is a cloud web service by Google that stores the data being cleaned",
-    "It is a Python library used in the 5-day data-cleaning challenge",
-    "It is a processor bundled with Apache NiFi for cleaning FlowFiles",
-    "It was formerly Google Refine and is a desktop application, not a web service"
+    "A typing error made by the person who entered the record",
+    "A homonym: two different customers share the same name",
+    "A duplicate record created when two sources were merged",
+    "The bytes were decoded with a different character encoding"
    ],
    "answer": 3,
-   "explain": "OpenRefine (formerly Google Refine) runs locally as a desktop application, so sensitive data stays local.",
-   "explain_vi": "OpenRefine trước là Google Refine, là ứng dụng desktop.",
-   "src": "slide 4 p.56"
+   "explain": "Garbled characters such as 'á»…' appear when text written in one encoding (UTF-8) is read as another (e.g. Latin-1). The fix is to detect the original encoding and decode with it; this is the 'character encodings' task of data cleaning.",
+   "explain_vi": "Đáp án đúng: chuỗi ký tự rác kiểu 'á»…' xuất hiện khi chữ được ghi bằng một bảng mã (UTF-8) nhưng bị đọc bằng bảng mã khác (ví dụ Latin-1); cách sửa là đoán đúng bảng mã gốc rồi đọc lại. Lỗi gõ phím chỉ sai một vài chữ cái chứ không sinh ra chuỗi ký tự lạ có quy luật. Homonym và bản ghi trùng là chuyện nhiều bản ghi, không làm méo chữ trong một ô.",
+   "src": "slide 4 p.57"
   },
   {
    "id": "integ-117",
@@ -1879,49 +1879,49 @@
    "id": "integ-118",
    "set": 4,
    "level": 2,
-   "q": "In the 5-day Python cleaning challenge, which library is used to detect character encodings?",
+   "q": "A date column is loaded as text, e.g. '03/04/2024'. Why should it be parsed into a date type before analysis?",
    "options": [
-    "chardet",
-    "fuzzywuzzy",
-    "seaborn",
-    "scipy"
+    "Only a date type sorts, subtracts and groups by month correctly",
+    "Dates stored as text always take up more disk space than numbers",
+    "Parsing a column automatically fills in any missing values in it",
+    "Dates must become categories before they can be plotted at all"
    ],
    "answer": 0,
-   "explain": "chardet guesses the encoding of byte strings (Day 4: character encodings).",
-   "explain_vi": "chardet dùng để đoán mã hoá ký tự.",
+   "explain": "As text, dates sort character by character ('10/01' before '02/01'), cannot be subtracted to get durations and cannot be grouped by month or weekday. Parsing also forces a decision on ambiguous formats such as day/month versus month/day.",
+   "explain_vi": "Đáp án đúng: chỉ khi là kiểu ngày thì mới sắp xếp đúng thứ tự thời gian, trừ hai ngày ra khoảng cách và gom theo tháng; để dạng chữ thì '10/01' đứng trước '02/01' vì so từng ký tự. Dung lượng lưu trữ không phải lý do chính. Parse không tự điền giá trị thiếu. Ngày không cần biến thành category mới vẽ được, ngược lại trục thời gian cần kiểu ngày.",
    "src": "slide 4 p.57"
   },
   {
    "id": "integ-119",
    "set": 1,
    "level": 2,
-   "q": "In the 5-day cleaning challenge, which library helps fix inconsistent data entry by fuzzy string matching (e.g. 'Germany' vs 'germany ')?",
+   "q": "A 'country' column contains 'Germany', 'germany ', 'Germny' and 'Deutschland'. Which approach fixes this inconsistent data entry best?",
    "options": [
-    "chardet",
-    "datetime",
-    "mlxtend.preprocessing",
-    "fuzzywuzzy"
+    "Fill every variant with the most frequent value (mode) of the column",
+    "Apply z-score normalization to the column before any analysis",
+    "Delete all rows that are not spelled exactly 'Germany'",
+    "Trim and lower-case, then fuzzy-match and map variants"
    ],
    "answer": 3,
-   "explain": "fuzzywuzzy scores string similarity to find near-duplicate entries (Day 5).",
-   "explain_vi": "fuzzywuzzy so khớp chuỗi gần đúng.",
+   "explain": "Inconsistent entry is fixed by first normalising case and whitespace, then using fuzzy string matching (similarity scores) to find near-identical spellings, plus a mapping table for synonyms such as 'Deutschland'. All variants are mapped to one canonical value.",
+   "explain_vi": "Đáp án đúng: chuẩn hoá chữ hoa thường và khoảng trắng, dùng so khớp chuỗi gần đúng (fuzzy matching) bắt lỗi chính tả như 'Germny', rồi dùng bảng ánh xạ cho từ đồng nghĩa như 'Deutschland', để mọi biến thể về một giá trị chuẩn. Điền mode xoá mất thông tin thật của các nước khác. Z-score chỉ áp cho số. Xoá các dòng viết khác làm mất dữ liệu đúng.",
    "src": "slide 4 p.57"
   },
   {
    "id": "integ-120",
    "set": 8,
    "level": 1,
-   "q": "Which of the following is NOT one of the five days of the Python data-cleaning challenge?",
+   "q": "ETL 'adjusts data from multiple sources to be used together (conforming)'. Which of the following is an example of conforming?",
    "options": [
-    "Building a star schema",
-    "Handling missing values",
-    "Parsing dates",
-    "Scaling and normalization"
+    "Mapping two sources' product codes and units to one shared set",
+    "Copying each source table unchanged into the warehouse",
+    "Deleting all sales history older than one year",
+    "Locking the source tables while they are being extracted"
    ],
    "answer": 0,
-   "explain": "The five days are missing values, scaling/normalization, parsing dates, character encodings and inconsistent data entry.",
-   "explain_vi": "Dựng lược đồ hình sao không thuộc thử thách 5 ngày.",
-   "src": "slide 4 p.57"
+   "explain": "Conforming makes data from different sources compatible: the same product gets the same code, quantities use the same unit, dates the same format. Copying tables unchanged does not make them compatible; deleting history and locking tables are unrelated.",
+   "explain_vi": "Đáp án đúng: conforming là làm cho dữ liệu từ nhiều nguồn dùng chung được, ví dụ cùng một sản phẩm phải mang cùng một mã, cùng một đơn vị đo. Chép nguyên bảng không làm chúng khớp nhau. Xoá lịch sử cũ và khoá bảng nguồn không liên quan tới việc làm dữ liệu tương thích.",
+   "src": "slide 4 p.11"
   },
   {
    "id": "integ-121",

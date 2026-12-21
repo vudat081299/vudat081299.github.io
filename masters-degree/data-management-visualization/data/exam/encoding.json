@@ -87,17 +87,17 @@
    "id": "encoding-006",
    "set": 6,
    "level": 1,
-   "q": "Who classified variables into four levels of measurement: nominal, ordinal, interval and ratio?",
+   "q": "Survey answers on a five-point scale (strongly disagree … strongly agree) are ordinal. Which measure of the typical answer is meaningful?",
    "options": [
-    "Bertin (1967)",
-    "Mackinlay (1986)",
-    "Stevens (1946)",
-    "Cleveland (1984)"
+    "The arithmetic mean",
+    "The geometric mean",
+    "The median",
+    "The coefficient of variation"
    ],
    "answer": 2,
-   "explain": "S. S. Stevens proposed the four levels of measurement in 1946 ('On the theory of scales of measurement').",
-   "explain_vi": "Stevens (1946) đề xuất bốn mức đo: định danh, thứ bậc, khoảng, tỉ lệ.",
-   "src": "slide 7 p.7"
+   "explain": "Ordinal values have an order but no meaningful distances, so a value based on order alone, the median (or the mode), is meaningful. The arithmetic mean assumes equal gaps between levels; the geometric mean and the coefficient of variation also assume a true zero (ratio scale).",
+   "explain_vi": "Đáp án đúng: dữ liệu thứ bậc có thứ tự nhưng khoảng cách giữa các mức không có nghĩa, nên chỉ trung vị (hoặc mode) là hợp lệ vì nó chỉ dựa vào thứ tự. Trung bình cộng ngầm coi khoảng cách giữa các mức bằng nhau. Trung bình nhân và hệ số biến thiên còn cần số 0 tuyệt đối, tức thang tỉ lệ.",
+   "src": "slide 7 p.7-9, p.12"
   },
   {
    "id": "encoding-007",
@@ -151,17 +151,17 @@
    "id": "encoding-010",
    "set": 10,
    "level": 1,
-   "q": "What is the stated goal of the lecture on visual models and visual encoding?",
+   "q": "Why does a designer need to know the analysis task (e.g. compare, find outliers, see a trend), and not only the data types?",
    "options": [
-    "Learn how to clean data before analysis",
-    "Learn how data is mapped to images",
-    "Learn how images are compressed for storage",
-    "Learn how databases index image files"
+    "Because the task decides which brand colours the chart uses",
+    "Because the same data may need different encodings for different tasks",
+    "Because the task decides how the data is stored in the database",
+    "Because no chart can be drawn at all until a task is written down"
    ],
    "answer": 1,
-   "explain": "The goal slide says: learn how data is mapped to images. Visual encoding is the mapping from data attributes to visual marks and channels.",
-   "explain_vi": "Mục tiêu bài: học cách ánh xạ dữ liệu thành hình ảnh.",
-   "src": "slide 7 p.2"
+   "explain": "In the big-picture model, data and task together drive the encoding. The same sales table might be best as sorted bars for comparing regions, a line for a trend, or a box plot for finding outliers.",
+   "explain_vi": "Đáp án đúng: trong mô hình bức tranh lớn, dữ liệu cùng nhiệm vụ quyết định cách mã hoá; cùng một bảng doanh số có thể là cột sắp xếp để so vùng, đường để xem xu hướng, box plot để tìm ngoại lai. Màu thương hiệu không do nhiệm vụ phân tích quyết định. Cách lưu trữ là chuyện khác. Vẫn vẽ được khi chưa ghi nhiệm vụ, chỉ là dễ vẽ sai cách.",
+   "src": "slide 7 p.3"
   },
   {
    "id": "encoding-011",
@@ -743,17 +743,17 @@
    "id": "encoding-047",
    "set": 7,
    "level": 1,
-   "q": "Wattenberg's Map of the Market visualizes which data?",
+   "q": "The Map of the Market sizes each company's rectangle by market capitalization, although length is read more accurately than area. Why does a treemap use area?",
    "options": [
-    "Cholera deaths around London's water pumps",
-    "Stock market companies grouped by sector",
-    "Imports and exports of England by year",
-    "Napoleon's army size during the campaign"
+    "Area is the most accurate magnitude channel of all",
+    "Rectangles must tile the space by sector, so only their area is free",
+    "Area is an identity channel, which suits market capitalization",
+    "Length cannot be used for quantitative ratio data like market cap"
    ],
    "answer": 1,
-   "explain": "The Map of the Market (SmartMoney, 1998) is a treemap of companies by sector, sized by market cap and colored by gain or loss.",
-   "explain_vi": "Map of the Market của Wattenberg: các công ty niêm yết theo ngành.",
-   "src": "slide 7 p.31"
+   "explain": "A treemap nests rectangles to fill the whole space and show the hierarchy (sector, then company). The rectangles' shapes are fixed by the tiling, so the quantity has to go into area. The trade-off is less accurate size comparison in exchange for showing hierarchy and size in one compact view.",
+   "explain_vi": "Đáp án đúng: treemap phải lát kín mặt phẳng theo phân cấp ngành rồi công ty, nên hình dạng từng ô do cách lát quyết định, chỉ còn diện tích để mang giá trị; đổi lại, so kích thước kém chính xác hơn. Diện tích không phải kênh chính xác nhất. Diện tích là kênh độ lớn, không phải kênh định danh. Chiều dài hoàn toàn mã hoá được dữ liệu tỉ lệ.",
+   "src": "slide 7 p.31-32"
   },
   {
    "id": "encoding-048",
@@ -1063,17 +1063,17 @@
    "id": "encoding-067",
    "set": 7,
    "level": 1,
-   "q": "What did Mackinlay (1986) contribute regarding visual variables?",
+   "q": "Bertin's table only marks whether each visual variable can express N, O or Q data. What does Mackinlay's ranking add?",
    "options": [
-    "He expanded Bertin's variables and ranked their effectiveness by data type",
-    "He measured Stevens' power-law exponents for each visual channel",
-    "He proved in experiments that pie charts are the most accurate chart",
-    "He invented the visual variables of position and color for maps"
+    "An order of effectiveness of the channels within each data type",
+    "The Stevens exponent measured in experiments for every channel",
+    "A rule that every attribute must be encoded with position",
+    "A list of colours that remain distinct when printed"
    ],
    "answer": 0,
-   "explain": "Mackinlay extended Bertin's list (adding e.g., angle, slope, connection, containment) and conjectured an effectiveness ranking for quantitative, ordinal and nominal data.",
-   "explain_vi": "Mackinlay mở rộng biến của Bertin và xếp hạng hiệu quả theo kiểu dữ liệu.",
-   "src": "slide 7 p.38"
+   "explain": "Bertin says yes or no for each variable and level. Mackinlay extended the list of variables and ranked them by how accurately they are perceived, separately for quantitative, ordinal and nominal data, so a designer can pick the best available channel.",
+   "explain_vi": "Đáp án đúng: bảng Bertin chỉ nói biến thị giác dùng được hay không cho từng kiểu dữ liệu; Mackinlay xếp hạng kênh từ hiệu quả nhất tới kém nhất, riêng cho Q, O và N, để chọn kênh tốt nhất còn trống. Số mũ Stevens đến từ thí nghiệm tâm lý vật lý, không phải đóng góp của Mackinlay. Không có luật mọi thuộc tính phải dùng vị trí. Màu in không liên quan.",
+   "src": "slide 7 p.37-38"
   },
   {
    "id": "encoding-068",
@@ -1159,7 +1159,7 @@
    "id": "encoding-073",
    "set": 3,
    "level": 2,
-   "q": "In the coffee sales example, the nominal attribute \"Market\" (Central, East, South, West) is encoded with which channel?",
+   "q": "A scatterplot shows sales on x and profit on y, product type (nominal) by hue, and marketing budget by size. Market region (nominal, four values) must be added. Which channel fits best?",
    "options": [
     "Hue",
     "Shape",
@@ -1167,9 +1167,9 @@
     "Size"
    ],
    "answer": 1,
-   "explain": "Product type uses hue, market uses shape, and marketing (Q) uses size.",
-   "explain_vi": "Thị trường được mã hoá bằng hình dạng.",
-   "src": "slide 7 p.43"
+   "explain": "Region is nominal, so it needs an identity channel. Hue is already taken by product type, and position and size are used for quantities; shape is the remaining identity channel and handles four categories well.",
+   "explain_vi": "Đáp án đúng: vùng thị trường là dữ liệu danh nghĩa nên cần kênh định danh; hue đã dành cho loại sản phẩm, còn vị trí và kích thước đã dùng cho dữ liệu số và lại là kênh độ lớn (gợi thứ tự giả). Hình dạng là kênh định danh còn trống và phân biệt tốt bốn nhóm.",
+   "src": "slide 7 p.41-44"
   },
   {
    "id": "encoding-074",
@@ -1479,17 +1479,17 @@
    "id": "encoding-093",
    "set": 3,
    "level": 1,
-   "q": "What does APT, Mackinlay's 1986 system, stand for?",
+   "q": "A bar chart shows daily temperatures in °C, with bars starting at 0 °C. Why is this encoding misleading?",
    "options": [
-    "A Presentation Tool",
-    "Advanced Perception Test",
-    "Automatic Plotting Toolkit",
-    "Attribute Partition Tree"
+    "Bar length suggests ratios, but °C has an arbitrary zero",
+    "Bars cannot show values that are below zero",
+    "Temperature is nominal, so it should be shown with hue",
+    "Bar length is an identity channel, so it hides the order"
    ],
    "answer": 0,
-   "explain": "APT is 'A Presentation Tool', which automatically designs graphical presentations of relational data.",
-   "explain_vi": "APT là viết tắt của 'A Presentation Tool'.",
-   "src": "slide 7 p.56"
+   "explain": "Bar length invites ratio reading (a bar twice as long looks twice as much), but Celsius is an interval scale whose zero is arbitrary, so 20 °C is not twice 10 °C. Position on a scale (dots or a line) shows the values without implying ratios.",
+   "explain_vi": "Đáp án đúng: chiều dài cột gợi đọc theo tỉ lệ (cột dài gấp đôi là gấp đôi), nhưng °C là thang khoảng có số 0 quy ước, 20 °C không nóng gấp đôi 10 °C; nên dùng vị trí (điểm hay đường). Cột vẫn vẽ được giá trị âm (xuống dưới đường gốc). Nhiệt độ là dữ liệu số chứ không phải danh nghĩa. Chiều dài là kênh độ lớn, không phải kênh định danh.",
+   "src": "slide 7 p.10, p.50"
   },
   {
    "id": "encoding-094",
@@ -1543,17 +1543,17 @@
    "id": "encoding-097",
    "set": 7,
    "level": 2,
-   "q": "How is Tableau related to the ideas in this lecture?",
+   "q": "A tool lets the user pick fields, reads their data types and suggests the chart that encodes them most effectively, as Tableau's Show Me does. Which idea from the lecture does it automate?",
    "options": [
-    "It replaced visual encoding with natural-language answers",
-    "It was the first software tool to invent the pie chart",
-    "It builds on Mackinlay's work on choosing effective encodings by data type",
-    "It implements Bertin's map projections for thematic cartography of statistics"
+    "Bertin's view of graphics as a system of signs and meanings",
+    "Stevens' experiments measuring the perceived magnitude of stimuli",
+    "Mackinlay's search: expressive encodings ranked by effectiveness",
+    "Anscombe's advice to compute statistics and also plot the data"
    ],
    "answer": 2,
-   "explain": "Tableau's Show Me feature applies Mackinlay's effectiveness rankings to recommend charts from the data types of selected fields.",
-   "explain_vi": "Tableau kế thừa ý tưởng của Mackinlay về tự động chọn cách mã hoá hiệu quả.",
-   "src": "slide 7 p.58"
+   "explain": "Mackinlay's APT generates encodings that pass the expressiveness test for the data types, then ranks them by effectiveness. Chart recommenders in tools such as Tableau build on this approach.",
+   "explain_vi": "Đáp án đúng: APT của Mackinlay sinh các cách mã hoá qua được tiêu chí expressiveness theo kiểu dữ liệu, rồi xếp hạng theo effectiveness; các công cụ gợi ý biểu đồ như Tableau dựa trên cách làm này. Bertin bàn về hình như hệ ký hiệu nhưng không tự động chọn biểu đồ. Stevens đo cảm nhận độ lớn. Anscombe khuyên vừa tính vừa vẽ, không phải cơ chế gợi ý biểu đồ.",
+   "src": "slide 7 p.56-58"
   },
   {
    "id": "encoding-098",
@@ -1591,16 +1591,16 @@
    "id": "encoding-100",
    "set": 10,
    "level": 1,
-   "q": "Which of the following is NOT one of the category names on the lecture's 'Taxonomy of datasets' slide?",
+   "q": "Daily closing prices of one stock over five years belong to which category of the lecture's dataset taxonomy?",
    "options": [
-    "Temporal",
     "Trees (hierarchies)",
     "Networks (graphs)",
-    "Text documents"
+    "3D (shapes)",
+    "Temporal"
    ],
    "answer": 3,
-   "explain": "The slide (after Shneiderman, 1996) names 1D (sets and sequences), temporal, 2D (maps), 3D (shapes), nD (relational), trees (hierarchies) and networks (graphs). 'Text documents' is not a category name there; Shneiderman files text under 1D.",
-   "explain_vi": "Slide ghi các loại: 1D, thời gian, 2D bản đồ, 3D hình khối, nD quan hệ, cây, mạng; không có tên 'văn bản' (Shneiderman xếp văn bản vào 1D).",
+   "explain": "Each value is attached to a point in time and the order of time matters, so the data are temporal. There is no parent-child structure (tree), no links between items (network) and no 3D geometry.",
+   "explain_vi": "Đáp án đúng: mỗi giá trị gắn với một thời điểm và thứ tự thời gian quan trọng, nên đây là dữ liệu temporal. Không có quan hệ cha con nên không phải cây. Không có liên kết giữa các phần tử nên không phải mạng. Cũng không có hình khối 3D.",
    "src": "slide 7 p.6"
   },
   {
@@ -1895,17 +1895,17 @@
    "id": "encoding-119",
    "set": 9,
    "level": 1,
-   "q": "In what year did Mackinlay publish APT and his ranking of encodings?",
+   "q": "Which attribute is best encoded with an identity channel such as shape?",
    "options": [
-    "1946",
-    "1967",
-    "1986",
-    "2014"
+    "Annual income",
+    "Age in years",
+    "Blood type",
+    "Exam score"
    ],
    "answer": 2,
-   "explain": "Mackinlay 1986 (ACM Transactions on Graphics). Bertin 1967, Stevens 1946, Munzner 2014.",
-   "explain_vi": "Mackinlay công bố APT năm 1986.",
-   "src": "slide 7 p.56"
+   "explain": "Identity channels (shape, hue, spatial region) say what something is, not how much, so they suit nominal attributes. Blood type is nominal; income, age and exam score are quantitative and need magnitude channels.",
+   "explain_vi": "Đáp án đúng: nhóm máu là dữ liệu danh nghĩa, chỉ nói thứ gì chứ không nói bao nhiêu, nên hợp với kênh định danh như hình dạng. Thu nhập, tuổi, điểm thi là dữ liệu số, cần kênh độ lớn (vị trí, chiều dài) để đọc được nhiều hay ít.",
+   "src": "slide 7 p.25-26"
   },
   {
    "id": "encoding-120",
