@@ -1,4 +1,4 @@
-# `pages/` — trang dạy học và tóm tắt sách
+# `pages/` — trang dạy học
 
 Mỗi trang là một file HTML tự chứa. Luật chung cho trang (giọng, giao diện, theme) ở
 `.claude/rules/book-pages.md`, tự được nạp khi bạn đọc một trang.

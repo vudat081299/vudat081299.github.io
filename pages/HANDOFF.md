@@ -12,9 +12,6 @@
 
 ## CHỜ CHỦ TRANG
 
-- Năm trang sách cũ (how-money-works, how-to-win-every-argument, the-little-blue-reasoning-book,
-  how-to-lie-with-statistics, a-short-history-of-nearly-everything) còn khuôn web-builder. Chuyển sang khuôn
-  PAGES-023 (`.claude/rules/book-pages.md`, mục *Trang tóm tắt sách*) khi chủ trang gọi.
 - ML 101 và Toán cho ML — đề xuất cấu trúc, chỉ làm khi chủ trang gọi (PAGES-004):
   - ML 101: tách chương 10 thành "CNN" và "Dùng CNN"; tách transfer / multi-task / end-to-end khỏi chương 8.
   - ML 101: mô hình attention đủ ba bước; PCA tương tác; thanh ngưỡng precision/recall; cổng kiểm mọi chip
@@ -26,9 +23,6 @@
 - jazz-piano-theory: bản rà nội dung của chủ trang (một artifact, không nằm trong repo) chưa đối chiếu hết.
 - english-from-the-ground-up, mục 05: số unit trong bảng ghép Destination, năm ngăn của unit từ vựng và câu "ba
   quyển không có chữ pronunciation" chưa đối chiếu với sách. Cần bản sách; cổng chỉ kiểm tổng 42 + 28 + 26.
-- Ba trang sách (books-in-brief, how-to-lie-with-statistics, a-short-history-of-nearly-everything): ghi chú
-  biên tập cũ (độ dài so với đề bài, thứ tự chương, giọng vài đoạn) đã gỡ khỏi web ở commit 5bb410d. Muốn
-  làm tiếp thì xem diff của commit ấy; không bắt buộc.
 - hidden-curriculum, đề xuất từ lượt rà toàn trang:
   - Rút bảo hiểm xã hội một lần (luật đổi năm 2025): đưa vào 1.5, 4.1, hay để cho `family-insurance-benefits.html`?
   - Phần 9 kém đòn bẩy với người đọc 26 tuổi: 9.3 "bản đồ văn minh"; "Khoe và không khoe" ở 9.1 lặp 5.6. Gộp hay cắt mục?
@@ -48,12 +42,9 @@
   (ML: M6, M13; Causal: sáu mô hình có quét trạng thái).
 - `scooter-maintenance-guide.html`: mục checklist là `<label>` không có ô input — không dùng được bằng bàn
   phím, không báo trạng thái đã tích.
-- Bốn trang cho `.wb-navbar__brand` co bằng `flex: 0 1 auto`, điều `web-builder/CLAUDE.md` bảo đừng làm:
-  how-to-lie-with-statistics, a-short-history-of-nearly-everything, cryptography, relativity. Đổi sang span
-  cắt chữ.
+- Hai trang cho `.wb-navbar__brand` co bằng `flex: 0 1 auto`, điều `web-builder/CLAUDE.md` bảo đừng làm:
+  cryptography, relativity. Đổi sang span cắt chữ.
 - `jazz-piano-theory.html` lưu theme ở khoá `nlp-theme`, không phải `hub-theme` chung của site.
-- a-short-history-of-nearly-everything: bảng 7.2 ghi một dòng "xác nhận", dòng song song "bị bác" — đối chiếu
-  lại với sách.
 - family-insurance-benefits, wealth-roadmap (không lên web): thanh trên cùng xuống hai hàng ở khoảng 940–1200px.
 - hidden-curriculum: khung đọc chưa có smoke trình duyệt trong CI. Cổng tĩnh không giữ được: thẻ mở đúng mục,
   liên kết sâu `#s-…`, Back và Esc đóng khung, liên kết chéo trong khung, mô hình chạy trong khung, vuốt xuống ở 390px.

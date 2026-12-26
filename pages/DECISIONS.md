@@ -25,10 +25,10 @@ Quyết định chủ trang đã chốt cho từng trang trong `pages/`. Quyết
 - PAGES-020 · hidden-curriculum: điều thường chỉ học được sau khi trả giá · `pages/hidden-curriculum.html`
 - PAGES-021 · hidden-curriculum: tổng quan trước, đọc trong khung · `pages/hidden-curriculum.html`
 - PAGES-022 · hidden-curriculum: Gỡ rối trong đầu · `pages/hidden-curriculum.html`, `pages/data/hidden-curriculum.json`
-- PAGES-023 · Trang sách: nắm đủ tư duy với ít thời gian đọc nhất · `pages/books-in-brief.html`, `pages/seeing-like-a-state.html`, `pages/the-art-of-doing-science-and-engineering.html`, `pages/a-short-history-of-nearly-everything.html`, `pages/how-to-lie-with-statistics.html`, `pages/how-to-win-every-argument.html`, `pages/the-little-blue-reasoning-book.html`, `pages/how-money-works.html`
 - PAGES-024 · finance-econ-rulebook: màu trang chủ · `pages/finance-econ-rulebook.html`
 - PAGES-025 · finance-econ-rulebook: từ hiểu kinh tế tới hành động với tiền · `pages/finance-econ-rulebook.html`
 - PAGES-026 · probability-statistics: bên ngoài để ôn, chi tiết để học · `pages/probability-statistics.html`, `pages/data/probability-statistics.json`
+- PAGES-027 · Tám trang tóm tắt sách chuyển sang Papers · `pages/books-in-brief.html`, `pages/seeing-like-a-state.html`, `pages/the-art-of-doing-science-and-engineering.html`, `pages/a-short-history-of-nearly-everything.html`, `pages/how-to-lie-with-statistics.html`, `pages/how-to-win-every-argument.html`, `pages/the-little-blue-reasoning-book.html`, `pages/how-money-works.html`
 <!-- index:end -->
 
 ## PAGES-001 · Trang giải thích dễ hiểu mà đủ kiến thức
@@ -175,13 +175,6 @@ Khối riêng gần đầu trang, ngoài các phần đánh số: những vòng 
 công việc, gia đình và chính mình, mỗi cái một câu gỡ. Câu gỡ một câu, chỉ dài hơn khi thật cần; lý do tối đa
 một câu ngắn; bỏ câu sáo rỗng. Mỗi suy nghĩ có nhãn độ tin, nguồn khi có, và mục đọc thêm.
 
-## PAGES-023 · Trang sách: nắm đủ tư duy với ít thời gian đọc nhất
-10/11/2026 · `pages/books-in-brief.html`, `pages/seeing-like-a-state.html`, `pages/the-art-of-doing-science-and-engineering.html`, `pages/a-short-history-of-nearly-everything.html`, `pages/how-to-lie-with-statistics.html`, `pages/how-to-win-every-argument.html`, `pages/the-little-blue-reasoning-book.html`, `pages/how-money-works.html`
-
-Mục đích cao nhất: người đọc nắm đủ tư duy và kiến thức của sách mà tốn ít thời gian hơn nhiều so với đọc bản đầy đủ; bố cục logic trước, trang trí sau.
-Sách mà giá trị nằm ở cả mạch lập luận thì có trang riêng; sách chỉ cần lõi ý và cách nghĩ thì vào `books-in-brief.html`.
-Trang sách mới dùng thiết kế mới, không theo khuôn web-builder của các trang sách cũ; trang dài nhiều mục thì đầu trang phải thấy tổng quan mọi mục.
-
 ## PAGES-024 · finance-econ-rulebook: màu trang chủ
 17/11/2026 · `pages/finance-econ-rulebook.html`
 
@@ -209,3 +202,10 @@ Mặc định là tấm đáy trồi từ dưới lên: cao theo nội dung, t�
 rộng khoảng 50–60% màn hình máy tính. Nội dung ngắn không đáng một tấm đáy thì mở thành hộp giữa màn hình.
 Component giao diện chép từ md-annotate. Mọi nút, nhãn bấm và tiêu đề lớp phủ viết bằng tiếng Anh.
 Không câu nào in hai lần giữa bên ngoài và Details; cổng kiến thức kiểm.
+
+## PAGES-027 · Tám trang tóm tắt sách chuyển sang Papers
+26/12/2026 · `pages/books-in-brief.html`, `pages/seeing-like-a-state.html`, `pages/the-art-of-doing-science-and-engineering.html`, `pages/a-short-history-of-nearly-everything.html`, `pages/how-to-lie-with-statistics.html`, `pages/how-to-win-every-argument.html`, `pages/the-little-blue-reasoning-book.html`, `pages/how-money-works.html` · thay cho PAGES-023
+
+Trang tóm tắt sách sống ở repo Papers (`https://vudat081299.github.io/Papers/`); trang sách mới cũng viết ở đó.
+Tám file cũ ở đây chỉ chuyển hướng, giữ `#mục` của link cũ; không xoá, không đưa lại vào danh mục.
+Trang khác muốn trỏ tới một cuốn thì link thẳng sang Papers.

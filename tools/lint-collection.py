@@ -160,6 +160,15 @@ WITHHELD = (
 # Một đường dẫn chỉ được nằm ở ĐÚNG MỘT trong hai danh sách — kiểm ở dưới.
 UNLISTED = (
     'pages/betting-strategy-lab.html',
+    # Tám trang sách đã chuyển sang Papers: file ở đây chỉ chuyển hướng (PAGES-027).
+    'pages/how-money-works.html',
+    'pages/how-to-win-every-argument.html',
+    'pages/the-little-blue-reasoning-book.html',
+    'pages/how-to-lie-with-statistics.html',
+    'pages/the-art-of-doing-science-and-engineering.html',
+    'pages/books-in-brief.html',
+    'pages/a-short-history-of-nearly-everything.html',
+    'pages/seeing-like-a-state.html',
 )
 
 listed = set()

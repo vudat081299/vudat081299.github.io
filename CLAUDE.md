@@ -8,7 +8,7 @@ nằm ở CLAUDE.md trong thư mục của nó; Claude Code tự nạp file ấy
 | Đường dẫn | Loại | Là gì |
 |---|---|---|
 | `index.html` | trang chủ | danh mục mọi trang, đọc từ `data/collection.json`; luật ở `.claude/rules/home.md` |
-| `pages/` | bộ sưu tập | trang dạy học và tóm tắt sách, mỗi trang một file HTML |
+| `pages/` | bộ sưu tập | trang dạy học, mỗi trang một file HTML; trang tóm tắt sách ở repo Papers |
 | `cooking/` | bộ sưu tập | công thức nấu ăn và kiến thức bếp |
 | `facts/` | project | thư viện fact có kiểm chứng |
 | `cashy/` | project | app chi tiêu Vite + React, thứ duy nhất cần build |

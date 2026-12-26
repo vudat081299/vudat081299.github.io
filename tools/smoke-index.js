@@ -416,7 +416,7 @@ const CONTRAST_JS = `
     check('điện thoại: vùng chạm ≥ 44×44px (chip, hàng, nút, chân trang)', small.length === 0,
       small.length ? small.join(', ') : 'đủ');
 
-    await m.evaluate(() => window.scrollTo({ top: document.getElementById('books').offsetTop, behavior: 'instant' }));
+    await m.evaluate(() => window.scrollTo({ top: document.getElementById('thinking').offsetTop, behavior: 'instant' }));
     await m.waitForTimeout(150);
     const st = await m.evaluate(() => {
       const t = document.getElementById('toc');
@@ -495,7 +495,7 @@ const CONTRAST_JS = `
     if (H.length) {
       if (w < 500) { await q.focus('#q'); await q.keyboard.type('?'); } else await chord(q);
     }
-    await q.evaluate(() => window.scrollTo({ top: document.getElementById('books').offsetTop, behavior: 'instant' }));
+    await q.evaluate(() => window.scrollTo({ top: document.getElementById('thinking').offsetTop, behavior: 'instant' }));
     await q.waitForTimeout(400);
     const r = await q.evaluate(`(() => { ${CONTRAST_JS}
       const SEL = ${JSON.stringify(SEL)};
