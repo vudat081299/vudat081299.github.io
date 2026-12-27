@@ -5,6 +5,7 @@
 - DRILL-002 · Nhiều câu một lúc, Enter xuống hàng dưới gõ tiếp · `translation-drill/`
 - DRILL-003 · Bộ câu từ file hai cột: trái tiếng Việt, phải tiếng Anh · `translation-drill/`
 - DRILL-004 · Xuất câu dịch sai thành bảng Markdown để nhờ AI giải thích · `translation-drill/`
+- DRILL-005 · Chuyển sang Papers, thành Sentence bank có bảng học trước khi kiểm tra · `translation-drill/`
 <!-- index:end -->
 
 ## DRILL-001 · Câu Việt trước, gõ câu Anh, chấm % độ sát rồi mới hiện câu mẫu
@@ -30,3 +31,9 @@ chủ trang đưa. Tiến độ lưu trong trình duyệt.
 
 Câu đã chấm dưới 85% xuất được thành bảng Markdown: trái tiếng Việt, phải câu người học đã gõ. Chép bảng trơn, hoặc
 chép kèm lời nhờ AI đọc và giải thích lỗi. Chọn chủ đề đang mở hay cả bộ; câu mẫu là tuỳ chọn.
+
+## DRILL-005 · Chuyển sang Papers, thành Sentence bank có bảng học trước khi kiểm tra
+27/12/2026 · `translation-drill/`
+
+App sống ở `https://vudat081299.github.io/Papers/english/sentences.html`, là một phần của khoá tiếng Anh. Thêm bảng
+mọi câu kèm từ vựng, ngữ pháp để học trước rồi mới kiểm tra. DRILL-001 đến DRILL-004 vẫn đúng ở đó; tiến độ cũ được giữ.

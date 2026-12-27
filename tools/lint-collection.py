@@ -169,6 +169,8 @@ UNLISTED = (
     'pages/books-in-brief.html',
     'pages/a-short-history-of-nearly-everything.html',
     'pages/seeing-like-a-state.html',
+    # Khoá tiếng Anh đã chuyển sang Papers (PAGES-028).
+    'pages/english-from-the-ground-up.html',
 )
 
 listed = set()

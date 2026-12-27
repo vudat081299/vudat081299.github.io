@@ -21,8 +21,6 @@
   - Toán: ô TOÁN cho chặng 3–4; khối "span, cơ sở, số chiều" ở chặng 1; hộp "một phía hay hai phía" ở 4.7.
   - Toán: m6 thêm trục thử tự xoay; m8 thêm hướng u xoay được; mô hình đường hợp lý L(p) cho 4.3.
 - jazz-piano-theory: bản rà nội dung của chủ trang (một artifact, không nằm trong repo) chưa đối chiếu hết.
-- english-from-the-ground-up, mục 05: số unit trong bảng ghép Destination, năm ngăn của unit từ vựng và câu "ba
-  quyển không có chữ pronunciation" chưa đối chiếu với sách. Cần bản sách; cổng chỉ kiểm tổng 42 + 28 + 26.
 - hidden-curriculum, đề xuất từ lượt rà toàn trang:
   - Rút bảo hiểm xã hội một lần (luật đổi năm 2025): đưa vào 1.5, 4.1, hay để cho `family-insurance-benefits.html`?
   - Phần 9 kém đòn bẩy với người đọc 26 tuổi: 9.3 "bản đồ văn minh"; "Khoe và không khoe" ở 9.1 lặp 5.6. Gộp hay cắt mục?

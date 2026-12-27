@@ -270,14 +270,6 @@
               "desc": "Tâm lý học từ nơ-ron tới xã hội, kèm độ vững của phát hiện",
               "href": "pages/psychology.html",
               "tags": "Giáo trình tự học tâm lý học — từ nơ-ron tới xã hội, kèm độ vững của từng phát hiện"
-            },
-            {
-              "key": "g",
-              "icon": "translate",
-              "name": "English From the Ground Up",
-              "desc": "Tiếng Anh từ gốc: âm, ngữ pháp, từ vựng, lộ trình 30 ngày và 12 tháng",
-              "href": "pages/english-from-the-ground-up.html",
-              "tags": "Giáo trình tự học tiếng Anh — âm thanh, ngữ pháp, từ vựng, kỹ năng, lộ trình 30 ngày tăng tốc giao tiếp, viết, phản xạ, lộ trình 12 tháng; IPA, CEFR, shadowing, 4/3/2, standup, phỏng vấn, email, Slack"
             }
           ]
         }
@@ -369,14 +361,6 @@
           "desc": "Trang để dùng, không phải để đọc",
           "kind": "tiles",
           "items": [
-            {
-              "key": "8",
-              "icon": "keyboard",
-              "name": "Translation Drill",
-              "desc": "Luyện dịch câu Việt sang Anh, chấm độ sát với câu mẫu; ~2.400 câu A1–C1 theo chủ đề",
-              "href": "translation-drill/",
-              "tags": "Vietnamese to English translation practice, writing drill, sentence scoring, câu tiếng Anh thực hành, standup, code review, phỏng vấn"
-            },
             {
               "key": "5",
               "icon": "account_tree",

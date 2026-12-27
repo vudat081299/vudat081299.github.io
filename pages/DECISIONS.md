@@ -29,6 +29,7 @@ Quyết định chủ trang đã chốt cho từng trang trong `pages/`. Quyết
 - PAGES-025 · finance-econ-rulebook: từ hiểu kinh tế tới hành động với tiền · `pages/finance-econ-rulebook.html`
 - PAGES-026 · probability-statistics: bên ngoài để ôn, chi tiết để học · `pages/probability-statistics.html`, `pages/data/probability-statistics.json`
 - PAGES-027 · Tám trang tóm tắt sách chuyển sang Papers · `pages/books-in-brief.html`, `pages/seeing-like-a-state.html`, `pages/the-art-of-doing-science-and-engineering.html`, `pages/a-short-history-of-nearly-everything.html`, `pages/how-to-lie-with-statistics.html`, `pages/how-to-win-every-argument.html`, `pages/the-little-blue-reasoning-book.html`, `pages/how-money-works.html`
+- PAGES-028 · Trang tiếng Anh chuyển sang Papers, thành khoá tám chương · `pages/english-from-the-ground-up.html`
 <!-- index:end -->
 
 ## PAGES-001 · Trang giải thích dễ hiểu mà đủ kiến thức
@@ -209,3 +210,9 @@ Không câu nào in hai lần giữa bên ngoài và Details; cổng kiến th�
 Trang tóm tắt sách sống ở repo Papers (`https://vudat081299.github.io/Papers/`); trang sách mới cũng viết ở đó.
 Tám file cũ ở đây chỉ chuyển hướng, giữ `#mục` của link cũ; không xoá, không đưa lại vào danh mục.
 Trang khác muốn trỏ tới một cuốn thì link thẳng sang Papers.
+
+## PAGES-028 · Trang tiếng Anh chuyển sang Papers, thành khoá tám chương
+27/12/2026 · `pages/english-from-the-ground-up.html`
+
+Khoá mới ở `https://vudat081299.github.io/Papers/english/`, hướng tới đọc bài báo và viết luận văn. File ở đây chỉ
+chuyển hướng, đổi `#mục` cũ sang mục mới; không xoá, không đưa lại vào danh mục.
