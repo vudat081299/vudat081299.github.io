@@ -56,21 +56,6 @@ Sửa: cho khối toán tự cuộn ngang thay vì đẩy cả trang:
 .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
 ```
 
-### B. `json-analysis/index.html` đang dùng **một bản kit riêng, cũ hơn**
-
-Nó link `web-builder.css` **tương đối trong thư mục nó** → `json-analysis/web-builder.css` (16/07, 112KB,
-không có `--wb-version`), chứ không dùng bản chung ở `web-builder/`. Nên nó **không** được hưởng lần đồng bộ
-này, và đang tràn 32px ở 390/320.
-
-Hai lựa chọn: trỏ nó sang `../web-builder/web-builder.css` (một bản kit cho cả site — nên làm), hoặc copy
-bản mới đè lên. Trỏ sang bản chung thì lần sau không phải nhớ có hai chỗ.
-
-### C. `vietnamese-home-cooking.html` — `.mc-navhide` giờ đã có cách làm chuẩn
-
-Trang đang ẩn chữ trong `.wb-navbar__actions` dưới 720px để né lỗi #4. Cách này **vẫn chạy đúng**, không gấp.
-Nhưng đúng bài của kit bây giờ là bỏ `.mc-navhide` và **chuyển 3 nút chữ vào cuối `.wb-navbar__menu`** sau một
-`__spacer` lồng trong: khi hẹp chúng chui vào ☰ (vẫn bấm được) thay vì biến mất.
-
 ---
 
 ## Kiểm lại sau mỗi lần đồng bộ kit

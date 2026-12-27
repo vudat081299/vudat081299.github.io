@@ -7,8 +7,6 @@
     giữa hai vách khe và Adam đi gần thẳng. Đổi luật "Chạy cả hai" nên phải sửa cả phép kiểm M3 trong cổng.
   - M8 (#s-backprop): thêm một nút có hai đầu ra để bước ngược cho thấy hai đạo hàm cộng vào một nút.
 
-- `finance-econ-rulebook.html`: số hiện hành ở A5–A12 cần làm mới định kỳ — sửa ô nhập mặc định và bảng nguồn
-  mục 09; cổng `verify-finance-econ-rulebook.py` giữ chúng nhất quán.
 
 ## CHỜ CHỦ TRANG
 
@@ -20,12 +18,6 @@
     μ, σ² và σ ở đầu 3.7 đã đủ để đọc theo thứ tự hiện tại.
   - Toán: ô TOÁN cho chặng 3–4; khối "span, cơ sở, số chiều" ở chặng 1; hộp "một phía hay hai phía" ở 4.7.
   - Toán: m6 thêm trục thử tự xoay; m8 thêm hướng u xoay được; mô hình đường hợp lý L(p) cho 4.3.
-- jazz-piano-theory: bản rà nội dung của chủ trang (một artifact, không nằm trong repo) chưa đối chiếu hết.
-- hidden-curriculum, đề xuất từ lượt rà toàn trang:
-  - Rút bảo hiểm xã hội một lần (luật đổi năm 2025): đưa vào 1.5, 4.1, hay để cho `family-insurance-benefits.html`?
-  - Phần 9 kém đòn bẩy với người đọc 26 tuổi: 9.3 "bản đồ văn minh"; "Khoe và không khoe" ở 9.1 lặp 5.6. Gộp hay cắt mục?
-  - Chưa có cách xử lý khi bị nói xấu, tin đồn ở công sở; nếu thêm thì gộp vào 6.4, phần "Khi bị thiếu tôn trọng".
-  - Lộ trình `dating` đã đủ 5 mục (trần của cổng), nên chưa có 6.1; muốn thêm thì đổi một mục.
 - Chữ SVG trên điện thoại ở bốn trang ML / Toán / Causal: cỡ chữ theo viewBox (thường 620) nên ở 390px còn 4–6px,
   ở 320px còn 4–7px. Phóng chữ bằng media query thì chồng nhãn (Causal 1,5× → 97 chỗ; Toán 1,5× → 8 mô hình). Chọn
   một: bọc hình trong khung cuộn ngang `min-width:540px`, hay vẽ lại từng hình theo bề rộng cột. Đã nâng tạm năm hình
@@ -40,9 +32,4 @@
   (ML: M6, M13; Causal: sáu mô hình có quét trạng thái).
 - `scooter-maintenance-guide.html`: mục checklist là `<label>` không có ô input — không dùng được bằng bàn
   phím, không báo trạng thái đã tích.
-- Hai trang cho `.wb-navbar__brand` co bằng `flex: 0 1 auto`, điều `web-builder/CLAUDE.md` bảo đừng làm:
-  cryptography, relativity. Đổi sang span cắt chữ.
-- `jazz-piano-theory.html` lưu theme ở khoá `nlp-theme`, không phải `hub-theme` chung của site.
 - family-insurance-benefits, wealth-roadmap (không lên web): thanh trên cùng xuống hai hàng ở khoảng 940–1200px.
-- hidden-curriculum: khung đọc chưa có smoke trình duyệt trong CI. Cổng tĩnh không giữ được: thẻ mở đúng mục,
-  liên kết sâu `#s-…`, Back và Esc đóng khung, liên kết chéo trong khung, mô hình chạy trong khung, vuốt xuống ở 390px.

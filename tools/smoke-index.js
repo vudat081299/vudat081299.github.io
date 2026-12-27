@@ -155,7 +155,7 @@ const CONTRAST_JS = `
     ? s.items.map(i => [i.name, i.desc, i.tags || ''].join(' '))
     : s.items.flatMap(i => i.files.map(f => [f.title, f.sub, f.tags || ''].join(' '))));
   const hits = q => ROWS.filter(r => fold(r).includes(fold(q))).length;
-  const DATA_TAGS = { cuped: hits('cuped'), hoahoc: hits('hoá học') };
+  const DATA_TAGS = { cuped: hits('cuped'), lichhoc: hits('lịch học') };
   const H = GROUPS.flatMap(g => g.items);
   const eq = (a, x) => JSON.stringify(a) === JSON.stringify(x);
 
@@ -273,11 +273,11 @@ const CONTRAST_JS = `
     }));
     const type = async v => { await p.fill('#q', v); await p.waitForTimeout(60); };
 
-    await type('json'); let s = await state();
+    await type('annotate'); let s = await state();
     check('lọc: không trơ lại khu/section/nhóm rỗng',
       s.items === 1 && s.emptySecs === 0 && s.emptyZones === 0 && s.emptyTocZ === 0
         && s.toc === 1 && s.zones === 1,
-      `"json" → ${s.items} hàng, ${s.toc} mục lục, ${s.zones} khu`);
+      `"annotate" → ${s.items} hàng, ${s.toc} mục lục, ${s.zones} khu`);
 
     await type('thesis'); s = await state();
     check('lọc: nhóm môn rỗng tự ẩn', s.emptySubj === 0 && s.emptySecs === 0 && s.emptyZones === 0,
@@ -286,8 +286,8 @@ const CONTRAST_JS = `
     await type('cuped'); s = await state();
     const tagsN = DATA_TAGS;
     check('lọc: khớp từ khoá ẩn `tags`', s.items >= 1 && s.items === tagsN.cuped, `"cuped" → ${s.items} hàng`);
-    await type('hoa hoc'); s = await state();
-    check('lọc: không phân biệt dấu', s.items === tagsN.hoahoc, `"hoa hoc" → ${s.items} hàng`);
+    await type('lich hoc'); s = await state();
+    check('lọc: không phân biệt dấu', s.items >= 1 && s.items === tagsN.lichhoc, `"lich hoc" → ${s.items} hàng`);
 
     await type('zzzz'); s = await state();
     const foot = await p.evaluate(() => {
@@ -416,7 +416,7 @@ const CONTRAST_JS = `
     check('điện thoại: vùng chạm ≥ 44×44px (chip, hàng, nút, chân trang)', small.length === 0,
       small.length ? small.join(', ') : 'đủ');
 
-    await m.evaluate(() => window.scrollTo({ top: document.getElementById('thinking').offsetTop, behavior: 'instant' }));
+    await m.evaluate(() => window.scrollTo({ top: document.getElementById('tools').offsetTop, behavior: 'instant' }));
     await m.waitForTimeout(150);
     const st = await m.evaluate(() => {
       const t = document.getElementById('toc');
@@ -426,10 +426,10 @@ const CONTRAST_JS = `
     check('điện thoại: thanh chip section dính trên cùng, tự cuộn ngang trong chính nó',
       st.pos === 'sticky' && Math.abs(st.top) <= 1 && st.own, JSON.stringify(st));
 
-    await m.click('[data-toc="cooking"]');
+    await m.click('[data-toc="data-ai"]');
     await m.waitForTimeout(250);
     const jump = await m.evaluate(() => ({
-      sec: document.getElementById('cooking').getBoundingClientRect().top,
+      sec: document.getElementById('data-ai').getBoundingClientRect().top,
       bar: document.getElementById('toc').getBoundingClientRect().bottom,
     }));
     check('điện thoại: bấm chip thì section hiện ngay dưới thanh chip, không bị che',
@@ -495,7 +495,7 @@ const CONTRAST_JS = `
     if (H.length) {
       if (w < 500) { await q.focus('#q'); await q.keyboard.type('?'); } else await chord(q);
     }
-    await q.evaluate(() => window.scrollTo({ top: document.getElementById('thinking').offsetTop, behavior: 'instant' }));
+    await q.evaluate(() => window.scrollTo({ top: document.getElementById('tools').offsetTop, behavior: 'instant' }));
     await q.waitForTimeout(400);
     const r = await q.evaluate(`(() => { ${CONTRAST_JS}
       const SEL = ${JSON.stringify(SEL)};

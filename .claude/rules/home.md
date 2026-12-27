@@ -56,9 +56,9 @@ Trang chủ không có thư mục riêng (GitHub Pages cần `index.html` ở g�
 - Khu và thứ tự section do chủ trang chốt (REPO-022); các môn cao học giữ thứ tự hiện có (REPO-006).
 - Một section một trục: `Tools` là thứ để dùng, các section khác là chủ đề để đọc. Đừng dựng một ô chứa
   mọi thứ.
-- Section lộ trình học (`Data & AI`, `Science`, `Thinking`, `Cooking`, `Master's`): cửa vào trước, kho tra
+- Section lộ trình học (`Data & AI`, `Master's`): cửa vào trước, kho tra
   cứu cuối.
-- Section cái kệ (`Tools`, `Everyday`, `Books`): cái hay dùng nhất trước.
+- Section cái kệ (`Tools`): cái hay dùng nhất trước.
 - Cùng một mức: cái gần việc chủ trang nhất trước.
 - Thứ tự không có cổng kiểm: "cửa vào" không đo được.
 

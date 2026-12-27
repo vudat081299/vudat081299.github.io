@@ -8,8 +8,8 @@ nằm ở CLAUDE.md trong thư mục của nó; Claude Code tự nạp file ấy
 | Đường dẫn | Loại | Là gì |
 |---|---|---|
 | `index.html` | trang chủ | danh mục mọi trang, đọc từ `data/collection.json`; luật ở `.claude/rules/home.md` |
-| `pages/` | bộ sưu tập | trang dạy học, mỗi trang một file HTML; trang tóm tắt sách ở repo Papers |
-| `cooking/` | bộ sưu tập | công thức nấu ăn và kiến thức bếp |
+| `pages/` | bộ sưu tập | trang dạy học, mỗi trang một file HTML; trang sách, khoa học, tư duy, kinh tế, nhạc ở repo Papers |
+| `cooking/` | bộ sưu tập | chỉ chuyển hướng sang trang bếp ở repo Papers |
 | `facts/` | project | thư viện fact có kiểm chứng |
 | `cashy/` | project | app chi tiêu Vite + React, thứ duy nhất cần build |
 | `masters-degree/data-science-roadmap/` | project | trang dạy Data Science |
@@ -21,12 +21,12 @@ nằm ở CLAUDE.md trong thư mục của nó; Claude Code tự nạp file ấy
 | `masters-degree/data-management-visualization/` | project | môn Data Management and Visualization, theo thứ tự slide |
 | `masters-degree/big-data-storage-processing/` | project | môn Lưu trữ và xử lý dữ liệu lớn, theo thứ tự slide |
 | `web-builder/` | project | design system `wb-*`; nhiều trang link thẳng vào `web-builder.css` |
-| `json-analysis/` | project | công cụ xem, sửa, so JSON |
+| `json-analysis/` | project | chỉ chuyển hướng sang JSON Analysis ở repo Papers |
 | `md-annotate/` | project | nhận xét lên văn bản markdown, gom thành prompt cho AI |
 | `step-planner/` | project | Data Science Step Planner: kế hoạch dự án dữ liệu theo bước và bước con, xuất / nhập Markdown |
 | `translation-drill/` | project | chỉ chuyển hướng sang Sentence bank ở repo Papers |
 | `loto/` | project | thống kê và heatmap xổ số |
-| `read-excel-file-to-table/` | project | đọc file Excel ra bảng |
+| `read-excel-file-to-table/` | project | chỉ chuyển hướng sang Excel to Table ở repo Papers |
 | `poem/` | project | thơ Việt, engine Truyện Kiều |
 | `portfolio/` | project | portfolio và component thử nghiệm |
 | `stuff/` | gác xép | đồ cũ, không lên web, không link từ đâu |

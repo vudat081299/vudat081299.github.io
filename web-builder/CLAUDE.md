@@ -14,10 +14,9 @@
 ## Phụ thuộc
 
 - Kit `@import` font icon Material Symbols từ Google Fonts.
-- Trang trong `pages/`, `cooking/`, `facts/`, `masters-degree/` link `../web-builder/web-builder.css`; liệt kê:
+- Trang trong `pages/`, `facts/`, `masters-degree/` link `../web-builder/web-builder.css`; liệt kê:
   `git grep -l web-builder/web-builder.css -- '*.html'`. Trang chủ cố ý không dùng kit.
-- Hai bản chép không đồng bộ theo: `cashy/src/styles/web-builder.css` cố ý lệch, đừng sync;
-  `json-analysis/web-builder.css` là bản cũ (`PENDING-FIXES.md`, mục B).
+- Một bản chép không đồng bộ theo: `cashy/src/styles/web-builder.css` cố ý lệch, đừng sync.
 
 ## Dựng giao diện bằng `wb-*`
 

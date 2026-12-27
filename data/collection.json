@@ -203,157 +203,10 @@
       ]
     },
     {
-      "id": "foundations",
-      "label": "Foundations",
-      "desc": "Khoa học, tư duy và sách: nền cho mọi việc",
-      "sections": [
-        {
-          "id": "science",
-          "icon": "biotech",
-          "label": "Science",
-          "desc": "Mật mã, hoá học, thuyết tương đối, dạy lại từ số không",
-          "kind": "tiles",
-          "items": [
-            {
-              "key": "x",
-              "icon": "encrypted",
-              "name": "Cryptography",
-              "desc": "Hai khoá của Dan Boneh: giữ bí mật, toàn vẹn, trao đổi khoá",
-              "href": "pages/cryptography.html",
-              "tags": "Dan Boneh's two courses, retold in Vietnamese — keeping secrets, proving integrity, combining the two without breaking either, and how two strangers agree on a key"
-            },
-            {
-              "key": "m",
-              "icon": "science",
-              "name": "Chemistry",
-              "desc": "Từ hạt nhân tới hoá hữu cơ: orbital, electron, bảng tuần hoàn",
-              "href": "pages/chemistry.html",
-              "tags": "Giáo trình tự học hoá học — từ hạt nhân tới hoá hữu cơ: orbital, cấu hình electron, hình dáng bảng tuần hoàn, và sáu niềm tin nghe rất hợp lý mà làm hỏng phần sau"
-            },
-            {
-              "key": "u",
-              "icon": "rocket_launch",
-              "name": "Relativity",
-              "desc": "Tương đối hẹp và rộng: thời gian giãn, không-thời gian cong",
-              "href": "pages/relativity.html",
-              "tags": "Thuyết tương đối hẹp & rộng, giải thích từ số không — đồng hồ chạy chậm, Doppler, không-thời gian cong, kèm phương trình thật"
-            }
-          ]
-        },
-        {
-          "id": "thinking",
-          "icon": "psychology_alt",
-          "label": "Thinking & Communication",
-          "desc": "Lập luận, nói trước người khác, tâm trí và tiếng Anh",
-          "kind": "tiles",
-          "items": [
-            {
-              "key": "7",
-              "icon": "gavel",
-              "name": "Debate & Argumentation",
-              "desc": "Tranh biện: lập luận, phản bác, cân tác động, các thể thức",
-              "href": "pages/debate-argumentation.html",
-              "tags": "Giáo trình tự học tranh biện — lập luận, phản bác, cân tác động, các thể thức"
-            },
-            {
-              "key": "9",
-              "icon": "record_voice_over",
-              "name": "Structured Speaking",
-              "desc": "Khung nói: bảy họ khung, bộ xương chung, khi nào phản tác dụng",
-              "href": "pages/structured-speaking.html",
-              "tags": "Pick the right speaking framework — seven families, the shared skeleton (anchor → tension → exit), and when a framework backfires"
-            },
-            {
-              "key": "y",
-              "icon": "neurology",
-              "name": "Psychology",
-              "desc": "Tâm lý học từ nơ-ron tới xã hội, kèm độ vững của phát hiện",
-              "href": "pages/psychology.html",
-              "tags": "Giáo trình tự học tâm lý học — từ nơ-ron tới xã hội, kèm độ vững của từng phát hiện"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "life",
-      "label": "Life & Tools",
-      "desc": "Ngoài giờ học: kinh tế, âm nhạc, nấu ăn, công cụ",
+      "label": "Tools & Apps",
+      "desc": "Công cụ dùng ngoài giờ học",
       "sections": [
-        {
-          "id": "everyday",
-          "icon": "handyman",
-          "label": "Everyday",
-          "desc": "Kinh tế dùng hằng ngày và âm nhạc",
-          "kind": "tiles",
-          "items": [
-            {
-              "key": "6",
-              "icon": "account_balance",
-              "name": "Economics Handbook",
-              "desc": "Kinh tế Việt Nam: NHNN, lãi suất, tỷ giá, chứng khoán, vàng, nhà; ~75 quy tắc nếu–thì",
-              "href": "pages/finance-econ-rulebook.html",
-              "tags": "Rulebook — economic & financial \"if-then\" rules, SBV State Bank of Vietnam, policy rate, credit growth quota, exchange rate, real estate, gold, oil, deposits, asset allocation"
-            },
-            {
-              "key": "0",
-              "icon": "piano",
-              "name": "Jazz Piano Theory",
-              "desc": "Nhạc lý tới jazz piano: hợp âm, đệm hát, cảm âm, ngẫu hứng",
-              "href": "pages/jazz-piano-theory.html",
-              "tags": "Nhạc lý tới jazz piano — hợp âm & vòng hoà thanh, đệm hát cho người khác hát, cảm âm, đọc nốt & học bản nhạc nhanh, ngẫu hứng & lick jazz"
-            }
-          ]
-        },
-        {
-          "id": "cooking",
-          "icon": "restaurant",
-          "label": "Cooking",
-          "desc": "Món Việt, Hàn, Âu và kiến thức bếp nằm dưới chúng",
-          "kind": "tiles",
-          "items": [
-            {
-              "key": "v",
-              "icon": "soup_kitchen",
-              "name": "Vietnamese Home Cooking",
-              "desc": "Cơm nhà Việt theo vùng miền, kèm nước chấm",
-              "href": "cooking/vietnamese-home-cooking.html",
-              "tags": "Vietnamese home-cooking recipes, by region & dipping sauce"
-            },
-            {
-              "key": "k",
-              "icon": "rice_bowl",
-              "name": "Korean Home Cooking",
-              "desc": "Món Hàn phổ biến: canh cay, cơm trộn, kimbap, tteokbokki",
-              "href": "cooking/korean-home-cooking.html",
-              "tags": "Món Hàn phổ biến — canh cay (kimchi/sundubu/budae), cơm trộn, kimbap, tteokbokki, đồ nướng"
-            },
-            {
-              "key": "e",
-              "icon": "ramen_dining",
-              "name": "European Savoury",
-              "desc": "Món mặn Ý, Pháp: pasta, pizza, món quay, phô mai",
-              "href": "cooking/european-savoury.html",
-              "tags": "Italian & French mains — pasta, pizza, roasts, salads & a cheese guide"
-            },
-            {
-              "key": "p",
-              "icon": "cake",
-              "name": "European Baking",
-              "desc": "Bánh Pháp, Ý: định lượng, nhiệt lò, sốt ăn kèm",
-              "href": "cooking/european-baking.html",
-              "tags": "French & Italian pastry — weights, oven temps, sauces to serve with"
-            },
-            {
-              "key": "h",
-              "icon": "menu_book",
-              "name": "Food Fundamentals",
-              "desc": "Phần thịt, hải sản, nhiệt độ, kỹ thuật, rượu, kết hợp vị",
-              "href": "cooking/food-fundamentals.html",
-              "tags": "Kiến thức nền: sơ đồ thịt lợn/bò, hải sản, nhiệt độ, kỹ thuật, rượu, kết hợp vị — bổ trợ cho công thức"
-            }
-          ]
-        },
         {
           "id": "tools",
           "icon": "apps",
@@ -361,22 +214,6 @@
           "desc": "Trang để dùng, không phải để đọc",
           "kind": "tiles",
           "items": [
-            {
-              "key": "5",
-              "icon": "account_tree",
-              "name": "JSON Analysis",
-              "desc": "Xem, sửa, tìm và so sánh JSON",
-              "href": "json-analysis/",
-              "tags": "Inspect, repair, search & compare JSON"
-            },
-            {
-              "key": "2",
-              "icon": "table_chart",
-              "name": "Excel → Table",
-              "desc": "Đọc file Excel ra bảng",
-              "href": "read-excel-file-to-table/index.html",
-              "tags": "Read Excel files into a table"
-            },
             {
               "key": "3",
               "icon": "rate_review",
@@ -409,12 +246,6 @@
             "name": "Wealth Roadmap",
             "desc": "Kế hoạch tài chính và sự nghiệp mười năm: câu hỏi mở, tiêu chí chốt",
             "href": "pages/wealth-roadmap.html"
-          },
-          {
-            "icon": "key",
-            "name": "Hidden Curriculum",
-            "desc": "Cách giành, giữ và dùng của cải, quyền lực, lòng tin",
-            "href": "pages/hidden-curriculum.html"
           },
           {
             "icon": "account_balance_wallet",

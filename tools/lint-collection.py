@@ -171,6 +171,21 @@ UNLISTED = (
     'pages/seeing-like-a-state.html',
     # Khoá tiếng Anh đã chuyển sang Papers (PAGES-028).
     'pages/english-from-the-ground-up.html',
+    # Trang khoa học, tư duy, kinh tế, nhạc, bếp đã chuyển sang Papers (PAGES-029).
+    'pages/structured-speaking.html',
+    'pages/debate-argumentation.html',
+    'pages/psychology.html',
+    'pages/chemistry.html',
+    'pages/relativity.html',
+    'pages/cryptography.html',
+    'pages/finance-econ-rulebook.html',
+    'pages/jazz-piano-theory.html',
+    'pages/hidden-curriculum.html',
+    'cooking/vietnamese-home-cooking.html',
+    'cooking/korean-home-cooking.html',
+    'cooking/european-savoury.html',
+    'cooking/european-baking.html',
+    'cooking/food-fundamentals.html',
 )
 
 listed = set()
